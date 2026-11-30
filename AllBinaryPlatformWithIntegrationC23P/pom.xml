@@ -38,16 +38,16 @@
 <!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryC23M</module>-->
         <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryC23M</module>
         
-        <!--<module>../j2me/FullScreenJavaLibraryC23M</module>-->
+        <module>../j2me/FullScreenJavaLibraryC23M</module>
 
-        <!--<module>../j2me/SWTToJ2MELibraryC23M</module>-->
+        <module>../j2me/SWTToJ2MELibraryC23M</module>
         
         <module>../j2me/media/graphics/ImageCacheOpenGLESJavaLibraryC23M</module>
         <module>../graphics/opengl/Min3dForNullJavaLibraryC23M</module>
         <module>../graphics/opengl/OpenGLESFileConfigurationJavaLibraryC23M</module>
         <module>../graphics/opengl/OpenGLESJavaLibraryC23M</module>
         <module>../j2me/media/graphics/animation/vector/SVGToAllBinaryJavaLibraryC23M</module>
-        <!--<module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryC23M</module>-->
+        <module>../j2me/media/graphics/animation/image/ImageSwtJ2SEJavaLibraryC23M</module>
 
         <module>../j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryC23M</module>        
         <module>../j2me/media/graphics/geography/map/GeographicMapLibraryC23M</module>
