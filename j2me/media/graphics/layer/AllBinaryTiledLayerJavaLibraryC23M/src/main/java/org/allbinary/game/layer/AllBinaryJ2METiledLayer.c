@@ -137,7 +137,7 @@ void AllBinaryJ2METiledLayer_moveDXY(AllBinaryJ2METiledLayer* this, int32_t dx, 
 
 void AllBinaryJ2METiledLayer_setPosition(AllBinaryJ2METiledLayer* this, int32_t x, int32_t y, int32_t z) {
         Layer_setPosition(this->tiledLayerP, x, y);
-        Layer_setPosition((&this->base), -x, -y, z);
+        Layer_setPosition((void*) (&this->base), -x, -y, z);
 }
 
 

@@ -45,6 +45,15 @@ typedef struct SwtMutableImage SwtMutableImage;
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
 #if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
 #include "org/allbinary/media/image/ImageCopyUtil.h"
 #endif

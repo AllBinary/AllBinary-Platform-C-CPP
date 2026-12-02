@@ -1469,7 +1469,7 @@ UnitLayer* UnitLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* pare
 
 // throws Exception
 void UnitLayer_setAllBinaryGameLayerManager(UnitLayer* this, AllBinaryGameLayerManager* allBinaryGameLayerManager) {
-        RTSLayer_setAllBinaryGameLayerManager((&this->base), allBinaryGameLayerManager);
+        RTSLayer_setAllBinaryGameLayerManager((void*) (&this->base), allBinaryGameLayerManager);
         PathAnimation_setAllBinaryGameLayerManager(this->initPathAnimation, allBinaryGameLayerManager);
 }
 
@@ -1550,13 +1550,13 @@ BasicArrayList* UnitLayer_getSensorGeographicMapCellPositionList(UnitLayer* this
 
 void UnitLayer_select(UnitLayer* this) {
         this->pathAnimation = this->initPathAnimation;
-        RTSLayer_select((&this->base));
+        RTSLayer_select((void*) (&this->base));
 }
 
 
 void UnitLayer_deselect(UnitLayer* this) {
         this->pathAnimation = JAVA_CALL(NullAnimationFactory_getFactoryInstance(), getInstance, 0);
-        RTSLayer_deselect((&this->base));
+        RTSLayer_deselect((void*) (&this->base));
 }
 
 
@@ -1660,7 +1660,7 @@ void UnitLayer_processBuiltTick(UnitLayer* this, AllBinaryLayerManager* allBinar
                 MultiPlayerGameLayer_setReadyForExplosion((void*) this, true);
             }
         } else {
-            RTSLayer_processBuiltTick((&this->base), allBinaryLayerManager);
+            RTSLayer_processBuiltTick((void*) (&this->base), allBinaryLayerManager);
         }
         CaptionAnimationHelperBase_tick(this->captionAnimationHelper);
         WaypointBehaviorBase_processTick(UnitLayer_getUnitWaypointBehavior(this), allBinaryLayerManager);
@@ -1735,7 +1735,7 @@ void UnitLayer_initInputProcessors(UnitLayer* this) {
         this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_POUND)] = this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM0)];
         this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_DOWN)] = SpecialDownGameInputProcessor_new(this);
         this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_UP)] = SpecialUpGameInputProcessor_new(this);
-        RTSLayer_initInputProcessors((&this->base));
+        RTSLayer_initInputProcessors((void*) (&this->base));
 }
 
 
@@ -1771,13 +1771,13 @@ void UnitLayer_fireAll(UnitLayer* this, AllBinaryLayerManager* layerManager) {
 
 void UnitLayer_downgrade(UnitLayer* this) {
         if (RTSLayer_getLevel((void*) this) > 1) {
-            RTSLayer_downgrade((&this->base));
+            RTSLayer_downgrade((void*) (&this->base));
         }
 }
 
 
 void UnitLayer_upgrade(UnitLayer* this) {
-        RTSLayer_upgrade((&this->base));
+        RTSLayer_upgrade((void*) (&this->base));
         UnitLayer_initRangeHack(this);
 }
 
@@ -1990,7 +1990,7 @@ void UnitLayer_allStop(UnitLayer* this) {
 
 void UnitLayer_paint(UnitLayer* this, Graphics* graphics) {
         if (MultiPlayerGameLayer_isVisible((void*) this)) {
-            RTSLayer_paint((&this->base), graphics);
+            RTSLayer_paint((void*) (&this->base), graphics);
             ViewPositionBase* viewPosition = MultiPlayerGameLayer_getViewPosition((void*) this);
             int32_t viewX = ViewPositionBase_getX(viewPosition);
             int32_t viewY = ViewPositionBase_getY(viewPosition);
@@ -2020,7 +2020,7 @@ VehicleProperties* UnitLayer_getVehicleProperties(UnitLayer* this) {
 
 // throws Exception
 void UnitLayer_damage(UnitLayer* this, int32_t damage, int32_t damageType) {
-        RTSLayer_damage((&this->base), damage, damageType);
+        RTSLayer_damage((void*) (&this->base), damage, damageType);
         DamageFloaters_add(this->damageFloaters, damage);
         if (damage > 0) {
             Health_damage(RTSLayer_getHealthInterface((void*) this), damage);

@@ -462,7 +462,7 @@ void BuildingLayer_processBuiltTick(BuildingLayer* this, AllBinaryLayerManager* 
                 MultiPlayerGameLayer_setReadyForExplosion((void*) this, true);
             }
         } else {
-            RTSLayer_processBuiltTick((&this->base), allBinaryLayerManager);
+            RTSLayer_processBuiltTick((void*) (&this->base), allBinaryLayerManager);
         }
         IndexedAnimation_nextFrame(this->base.base.indexedButShouldBeRotationAnimationInterface);
 }
@@ -493,7 +493,7 @@ int32_t BuildingLayer_getUpgradeCost(BuildingLayer* this) {
 
 
 void BuildingLayer_downgrade(BuildingLayer* this) {
-        RTSLayer_downgrade((&this->base));
+        RTSLayer_downgrade((void*) (&this->base));
         BuildingLayer_setProductivity(this, BuildingLayer_getProductivity(this) - 1);
         BuildingLayer_setEfficiency(this, BuildingLayer_getEfficiency(this) - BuildingLayer_calculateEfficiency(this));
         Health_setMaxHealth(RTSLayer_getHealthInterface((void*) this), Health_getMaxHealth(RTSLayer_getHealthInterface((void*) this)) - ((RTSLayer_getLevel((void*) this) + 1) * 100));
@@ -501,7 +501,7 @@ void BuildingLayer_downgrade(BuildingLayer* this) {
 
 
 void BuildingLayer_upgrade(BuildingLayer* this) {
-        RTSLayer_upgrade((&this->base));
+        RTSLayer_upgrade((void*) (&this->base));
         BuildingLayer_setProductivity(this, BuildingLayer_getProductivity(this) + 1);
         BuildingLayer_setEfficiency(this, BuildingLayer_getEfficiency(this) + BuildingLayer_calculateEfficiency(this));
         Health_setMaxHealth(RTSLayer_getHealthInterface((void*) this), Health_getMaxHealth(RTSLayer_getHealthInterface((void*) this)) + (RTSLayer_getLevel((void*) this) * 100));
@@ -582,7 +582,7 @@ bool BuildingLayer_shouldHandleStartSameAsEnd(BuildingLayer* this) {
 
 void BuildingLayer_paint(BuildingLayer* this, Graphics* graphics) {
         if (MultiPlayerGameLayer_isVisible((void*) this)) {
-            RTSLayer_paint((&this->base), graphics);
+            RTSLayer_paint((void*) (&this->base), graphics);
             Paintable_paint(this->damageFloatersPaintableInterface, graphics);
             Paintable_paint(this->healthBar, graphics);
         }
@@ -591,7 +591,7 @@ void BuildingLayer_paint(BuildingLayer* this, Graphics* graphics) {
 
 // throws Exception
 void BuildingLayer_damage(BuildingLayer* this, int32_t damage, int32_t damageType) {
-        RTSLayer_damage((&this->base), damage, damageType);
+        RTSLayer_damage((void*) (&this->base), damage, damageType);
         DamageFloaters_add(this->damageFloaters, damage);
         if (damage > 0) {
             Health_damage(RTSLayer_getHealthInterface((void*) this), damage);
@@ -676,11 +676,11 @@ int32_t BuildingLayer_getStaticType(void) {
 
 
 RotationAnimation* BuildingLayer_getRotationAnimationInterface(BuildingLayer* this) {
-        return RTSLayer_getRotationAnimationInterface((&this->base));
+        return RTSLayer_getRotationAnimationInterface((void*) (&this->base));
 }
 
 
 void BuildingLayer_setFrame(BuildingLayer* this, int32_t index) {
-        RTSLayer_setFrame((&this->base), index);
+        RTSLayer_setFrame((void*) (&this->base), index);
 }
 

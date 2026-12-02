@@ -65,6 +65,10 @@ typedef struct SwtMutableImage SwtMutableImage;
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
 
 typedef struct ImageCopyUtil ImageCopyUtil;
 struct ImageCopyUtil {

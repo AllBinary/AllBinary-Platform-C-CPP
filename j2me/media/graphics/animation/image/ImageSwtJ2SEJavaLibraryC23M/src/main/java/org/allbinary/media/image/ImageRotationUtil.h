@@ -38,6 +38,10 @@ typedef struct SwtMutableImage SwtMutableImage;
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif
 // #include "org/microemu/device/swt/SwtImmutableImage.h"
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
+typedef struct Image Image;
 #if __has_include("org/allbinary/media/image/ImageSwtRotationUtil.h")
 #include "org/allbinary/media/image/ImageSwtRotationUtil.h"
 #endif

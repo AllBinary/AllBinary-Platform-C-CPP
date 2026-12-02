@@ -127,7 +127,7 @@ void WaypointLayer_construct(WaypointLayer* this, RTSPlayerLayerInterface* rtsPl
 
 void WaypointLayer_paint(WaypointLayer* this, Graphics* graphics) {
         if (MultiPlayerGameLayer_isVisible((void*) this)) {
-            RTSLayer_paint((&this->base), graphics);
+            RTSLayer_paint((void*) (&this->base), graphics);
         }
 }
 
