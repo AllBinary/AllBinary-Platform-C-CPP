@@ -1,49 +1,45 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/CellPositionsUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/util/BasicArrayListS.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 
-typedef struct CellPositionsUtil CellPositionsUtil;
-struct CellPositionsUtil {
-    BasicArrayList* reusableSingleThreadedSurroundingList;
-    int32_t** surroundArray;
-};
 
 static CellPositionsUtil* CellPositionsUtil_instance;
 
-CellPositionsUtil* CellPositionsUtil_new(void);
-CellPositionsUtil* CellPositionsUtil_getInstance(void);
-BasicArrayList* CellPositionsUtil_getAll(CellPositionsUtil* this, BasicGeographicMap* geographicMapInterface, GeographicMapCellPosition* topRightGeographicMapCellPosition, int32_t columns, int32_t rows, BasicArrayList* reusableList);
-BasicArrayList* CellPositionsUtil_getAllSurrounding(CellPositionsUtil* this, BasicGeographicMap* geographicMapInterface, BasicArrayList* occupyList, BasicArrayList* reusableList);
-BasicArrayList* CellPositionsUtil_getAllSurroundingAt(CellPositionsUtil* this, BasicGeographicMap* geographicMapInterface, GeographicMapCellPosition* layerGeographicMapCellPosition, BasicArrayList* reusableSurroundingList);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
 void CellPositionsUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     CellPositionsUtil_instance = CellPositionsUtil_new();
+}
+
+void CellPositionsUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CellPositionsUtil", nullptr);
+    java_register_method("CellPositionsUtil", "<new>", (void*) CellPositionsUtil_new);
+    java_register_method("CellPositionsUtil", "getAll", (void*) CellPositionsUtil_getAll);
+    java_register_method("CellPositionsUtil", "getAllSurrounding", (void*) CellPositionsUtil_getAllSurrounding);
+    java_register_method("CellPositionsUtil", "getAllSurroundingAt", (void*) CellPositionsUtil_getAllSurroundingAt);
 }
 
 static void CellPositionsUtil_initFields(CellPositionsUtil* this) {
@@ -52,18 +48,19 @@ static void CellPositionsUtil_initFields(CellPositionsUtil* this) {
 }
 
 void CellPositionsUtil_init(CellPositionsUtil* this) {
+    CellPositionsUtil_register();
     CellPositionsUtil_initFields(this);
 }
 
 CellPositionsUtil* CellPositionsUtil_new(void) {
-    CellPositionsUtil* this = calloc(1, sizeof(CellPositionsUtil));
+    CellPositionsUtil* this = java_object_alloc(sizeof(CellPositionsUtil), "CellPositionsUtil");
     CellPositionsUtil_init(this);
     return this;
 }
 
 
 CellPositionsUtil* CellPositionsUtil_getInstance(void) {
-        return CellPositionsUtil_instance;
+        return (CellPositionsUtil_staticInit(), CellPositionsUtil_instance);
 }
 
 
@@ -71,14 +68,14 @@ CellPositionsUtil* CellPositionsUtil_getInstance(void) {
 BasicArrayList* CellPositionsUtil_getAll(CellPositionsUtil* this, BasicGeographicMap* geographicMapInterface, GeographicMapCellPosition* topRightGeographicMapCellPosition, int32_t columns, int32_t rows, BasicArrayList* reusableList) {
         BasicArrayList_clear(reusableList);
         BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface);
-        int32_t lastColumn = GeographicMapCellPosition_getColumn(topRightGeographicMapCellPosition) + columns;
-        int32_t lastRow = GeographicMapCellPosition_getRow(topRightGeographicMapCellPosition) + rows;
-        if ((columns > 1 && lastColumn > JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), getColumns)) || (rows > 1 && lastRow > JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), getRows))) {
+        int32_t lastColumn = CellPosition_getColumn(topRightGeographicMapCellPosition) + columns;
+        int32_t lastRow = CellPosition_getRow(topRightGeographicMapCellPosition) + rows;
+        if ((columns > 1 && lastColumn > AllBinaryTiledLayer_getColumns(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface))) || (rows > 1 && lastRow > AllBinaryTiledLayer_getRows(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface)))) {
             return reusableList;
         }
         for (int32_t rowIndex = 0; rowIndex < rows; rowIndex++) {
             for (int32_t columnIndex = 0; columnIndex < columns; columnIndex++) {
-                GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(topRightGeographicMapCellPosition) + columnIndex, GeographicMapCellPosition_getRow(topRightGeographicMapCellPosition) + rowIndex);
+                GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, CellPosition_getColumn(topRightGeographicMapCellPosition) + columnIndex, CellPosition_getRow(topRightGeographicMapCellPosition) + rowIndex);
                 BasicArrayList_add(reusableList, geographicMapCellPosition);
             }
         }
@@ -111,8 +108,8 @@ BasicArrayList* CellPositionsUtil_getAllSurroundingAt(CellPositionsUtil* this, B
         int32_t row = 0;
         int32_t column = 0;
         for (int32_t index = 0; index < 8; index++) {
-            column = GeographicMapCellPosition_getColumn(layerGeographicMapCellPosition) + this->surroundArray[index][0];
-            row = GeographicMapCellPosition_getRow(layerGeographicMapCellPosition) + this->surroundArray[index][1];
+            column = CellPosition_getColumn(layerGeographicMapCellPosition) + this->surroundArray[index][0];
+            row = CellPosition_getRow(layerGeographicMapCellPosition) + this->surroundArray[index][1];
             if (AllBinaryTiledLayer_isOnTileLayer(tiledLayer, column, row)) {
                 GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, column, row);
                 BasicArrayList_add(reusableSurroundingList, geographicMapCellPosition);

@@ -1,55 +1,44 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.image
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/media/image/ImageRotationUtil.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/eclipse/swt/graphics/GC.h"
-#include "org/microemu/device/swt/SwtImmutableImage.h"
 #include "org/microemu/device/swt/SwtMutableImage.h"
+#include "org/allbinary/media/image/ImageSwtRotationUtil.h"
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
 
-typedef struct ImageRotationUtil ImageRotationUtil;
-struct ImageRotationUtil {
-    ImageSwtRotationUtil* imageSwtRotationUtil;
-    Features* features;
-};
 
 static ImageRotationUtil* ImageRotationUtil_instance;
 
-ImageRotationUtil* ImageRotationUtil_new(void);
-ImageRotationUtil* ImageRotationUtil_getInstance(void);
 
-void ImageRotationUtil_init(ImageRotationUtil* this);
-void ImageRotationUtil_rotateImage(ImageRotationUtil* this, Image* originalImage, Image* image, int32_t totalAngle);
-Image* ImageRotationUtil_createRotatedImage(ImageRotationUtil* this, Image* originalImage, int32_t rotationInDegrees);
 
-// Static fields with runtime initializers: call this once at startup
+
+
 void ImageRotationUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ImageRotationUtil_instance = ImageRotationUtil_new();
+}
+
+void ImageRotationUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ImageRotationUtil", nullptr);
+    java_register_method("ImageRotationUtil", "<new>", (void*) ImageRotationUtil_new);
+    java_register_method("ImageRotationUtil", "rotateImage", (void*) ImageRotationUtil_rotateImage);
+    java_register_method("ImageRotationUtil", "createRotatedImage", (void*) ImageRotationUtil_createRotatedImage);
 }
 
 static void ImageRotationUtil_initFields(ImageRotationUtil* this) {
@@ -59,16 +48,17 @@ static void ImageRotationUtil_initFields(ImageRotationUtil* this) {
 
 
 ImageRotationUtil* ImageRotationUtil_getInstance(void) {
-        return ImageRotationUtil_instance;
+        return (ImageRotationUtil_staticInit(), ImageRotationUtil_instance);
 }
 
 
 void ImageRotationUtil_init(ImageRotationUtil* this) {
+    ImageRotationUtil_register();
     ImageRotationUtil_initFields(this);
 }
 
 ImageRotationUtil* ImageRotationUtil_new(void) {
-    ImageRotationUtil* this = calloc(1, sizeof(ImageRotationUtil));
+    ImageRotationUtil* this = java_object_alloc(sizeof(ImageRotationUtil), "ImageRotationUtil");
     ImageRotationUtil_init(this);
     return this;
 }
@@ -77,8 +67,8 @@ ImageRotationUtil* ImageRotationUtil_new(void) {
 void ImageRotationUtil_rotateImage(ImageRotationUtil* this, Image* originalImage, Image* image, int32_t totalAngle) {
         Image* originalImage2 = originalImage;
         if (Features_isFeature(this->features, OpenGLFeatureFactory_getInstance()->OPENGL)) {
-            if (Image_getType(image) >= OpenGLESImage_TYPE) {
-                OpenGLESImage* openGLESImage = (((OpenGLESImage*) image));
+            if (Image_getType(image) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
+                OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(image);
                 openGLESImage->openGLESImageProperties->angle = totalAngle;
                 return;
             } else {
@@ -94,7 +84,7 @@ void ImageRotationUtil_rotateImage(ImageRotationUtil* this, Image* originalImage
             gc = SwtMutableImage_getGc(swtImage);
             ImageSwtRotationUtil_rotateImage(this->imageSwtRotationUtil, originalSwtImage, copySwtImage, gc, totalAngle);
         } else {
-            PreLogUtil_put(java_concat("No rotation for: ", Image_toString(image)), this, "rotateImage");
+            PreLogUtil_put(java_concat("No rotation for: ", java_string_of(image)), this, "rotateImage");
         }
 }
 

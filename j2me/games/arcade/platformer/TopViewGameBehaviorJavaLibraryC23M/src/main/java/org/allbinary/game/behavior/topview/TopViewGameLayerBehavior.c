@@ -1,51 +1,38 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.behavior.topview
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/game/layer/behavior/GameLayerBehavior.h"
+#include "org/allbinary/game/behavior/topview/TopViewGameLayerBehavior.h"
 #include "org/allbinary/game/physics/acceleration/BasicAccelerationProperties.h"
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
-
-typedef struct TopViewGameLayerBehavior TopViewGameLayerBehavior;
-struct TopViewGameLayerBehavior {
-    GameLayerBehavior base;
-    int32_t maxGravityActionIndex;
-    bool isJumpAction;
-    bool isJumpOver;
-    bool isFallingWithoutJumpAttempt;
-    int32_t gravityActionIndex;
-};
+#include "org/allbinary/game/behavior/topview/InitialJumpBehavior.h"
 
 
-TopViewGameLayerBehavior* TopViewGameLayerBehavior_new(int32_t maxGravityActionIndex);
 
-void TopViewGameLayerBehavior_init(TopViewGameLayerBehavior* this, int32_t maxGravityActionIndex);
-void TopViewGameLayerBehavior_gravity(TopViewGameLayerBehavior* this);
-void TopViewGameLayerBehavior_land(TopViewGameLayerBehavior* this, VelocityProperties* velocityProperties);
-void TopViewGameLayerBehavior_landReset(TopViewGameLayerBehavior* this);
-void TopViewGameLayerBehavior_up(TopViewGameLayerBehavior* this, VelocityProperties* velocityProperties, BasicAccelerationProperties* acceleration, InitialJumpBehavior* jumpBehavior, int32_t accelerationMultiplier);
-void TopViewGameLayerBehavior_inputFrames(TopViewGameLayerBehavior* this, VelocityProperties* velocityProperties);
+
+
+
+
+
+
+void TopViewGameLayerBehavior_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void TopViewGameLayerBehavior_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TopViewGameLayerBehavior", "GameLayerBehavior");
+    java_register_method("TopViewGameLayerBehavior", "gravity", (void*) TopViewGameLayerBehavior_gravity);
+    java_register_method("TopViewGameLayerBehavior", "land", (void*) TopViewGameLayerBehavior_land);
+    java_register_method("TopViewGameLayerBehavior", "landReset", (void*) TopViewGameLayerBehavior_landReset);
+    java_register_method("TopViewGameLayerBehavior", "up", (void*) TopViewGameLayerBehavior_up);
+    java_register_method("TopViewGameLayerBehavior", "inputFrames", (void*) TopViewGameLayerBehavior_inputFrames);
+}
 
 static void TopViewGameLayerBehavior_initFields(TopViewGameLayerBehavior* this) {
     
@@ -57,13 +44,14 @@ static void TopViewGameLayerBehavior_initFields(TopViewGameLayerBehavior* this) 
 
 
 void TopViewGameLayerBehavior_init(TopViewGameLayerBehavior* this, int32_t maxGravityActionIndex) {
+    TopViewGameLayerBehavior_register();
     GameLayerBehavior_init(&this->base);
     TopViewGameLayerBehavior_initFields(this);
         this->maxGravityActionIndex = maxGravityActionIndex;
 }
 
 TopViewGameLayerBehavior* TopViewGameLayerBehavior_new(int32_t maxGravityActionIndex) {
-    TopViewGameLayerBehavior* this = calloc(1, sizeof(TopViewGameLayerBehavior));
+    TopViewGameLayerBehavior* this = java_object_alloc(sizeof(TopViewGameLayerBehavior), "TopViewGameLayerBehavior");
     TopViewGameLayerBehavior_init(this, maxGravityActionIndex);
     return this;
 }

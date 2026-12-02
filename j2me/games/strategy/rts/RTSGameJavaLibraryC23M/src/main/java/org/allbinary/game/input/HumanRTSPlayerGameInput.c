@@ -1,29 +1,6 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/input/HumanRTSPlayerGameInput.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/game/input/form/RTSFormInput.h"
 #include "org/allbinary/game/layer/MultiSelectPaintable.h"
 #include "org/allbinary/game/layer/RTSGameStrings.h"
@@ -55,7 +32,6 @@
 #include "org/allbinary/input/motion/button/TouchButtonsBuilderFactory.h"
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
 #include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
-#include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
 #include "org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h"
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
@@ -69,49 +45,1583 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/view/ViewPositionBase.h"
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h")
+#include "org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/input/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PlayerOwnedRTSLayers.h")
+#include "javax/microedition/lcdui/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/input/form/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/state/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/state/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/media/audio/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/util/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/string/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/string/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/logic/string/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/logic/communication/log/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/logic/java/bool/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/displayable/canvas/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/hud/event/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/hud/event/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/special/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/graphics/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/graphics/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/graphics/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/graphics/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/graphics/color/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/graphics/form/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/graphics/form/item/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/graphics/paint/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/button/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/gesture/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/gesture/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/gesture/observer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/gesture/observer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/input/motion/gesture/observer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/logic/math/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/logic/math/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/string/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/string/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/logic/string/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/math/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/math/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/media/audio/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/view/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/view/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
+#include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/state/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/util/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/util/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/communication/log/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/java/bool/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/displayable/canvas/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/hud/event/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/layer/special/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/color/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/form/item/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/graphics/paint/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/button/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/input/motion/gesture/observer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/layer/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/logic/string/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/math/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/math/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/audio/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/media/graphics/geography/map/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerInfoPaintable.h")
+#include "org/allbinary/game/layer/RTSLayerInfoPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerInfoPaintable.h")
+#include "org/allbinary/game/layer/RTSLayerInfoPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerInfoPaintable.h")
+#include "org/allbinary/game/layer/RTSLayerInfoPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
-typedef struct HumanRTSPlayerGameInput HumanRTSPlayerGameInput;
-struct HumanRTSPlayerGameInput {
-    RTSPlayerGameInput base;
-    BaseMotionGestureEventListener BaseMotionGestureEventListener_interface;
-    bool isDragging;
-    GameStateFactory* gameStateFactory;
-    RectangleCollisionUtil* rectangleCollisionUtil;
-    TouchMotionGestureFactory* touchMotionGestureFactory;
-    MotionGestureInput* PRESSED;
-    MotionGestureInput* RELEASED;
-    TouchButtonsBuilderFactory* touchButtonsBuilderFactory;
-    GameNotificationEvent* notYoursGameNotificationEvent;
-    CollidableDestroyableDamageableLayer* selectedRtsLayer;
-    GPoint* startPoint;
-    GPoint* endPoint;
-    const char* POSSIBLE;
-    const char* AT;
-    const char* METHOD;
-    const char* ADDING;
-    const char* SPACE;
-    MultiSelectPaintable* multiSelectPaintable;
-};
 
 
-HumanRTSPlayerGameInput* HumanRTSPlayerGameInput_new(AllBinaryGameCanvas* gameCanvas, BasicArrayList* inputList, int32_t playerInputId, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, LayerPositionFinderInterface* layerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory* touchButtonsBuilderFactory);
 
-void HumanRTSPlayerGameInput_init(HumanRTSPlayerGameInput* this, AllBinaryGameCanvas* gameCanvas, BasicArrayList* inputList, int32_t playerInputId, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, LayerPositionFinderInterface* layerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory* touchButtonsBuilderFactory);
-void HumanRTSPlayerGameInput_setAllBinaryGameLayerManager(HumanRTSPlayerGameInput* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
+
 static bool HumanRTSPlayerGameInput_processDraggingMotionInput(HumanRTSPlayerGameInput* this, AllBinaryLayerManager* layerManager);
+
 static void HumanRTSPlayerGameInput_makeSelection(HumanRTSPlayerGameInput* this);
+
 static void HumanRTSPlayerGameInput_processSelectionBoxMotionInput(HumanRTSPlayerGameInput* this, AllBinaryLayerManager* layerManager);
-void HumanRTSPlayerGameInput_processMotionInput(HumanRTSPlayerGameInput* this, AllBinaryLayerManager* layerManager);
-void HumanRTSPlayerGameInput_setSelectedRtsFormInput(HumanRTSPlayerGameInput* this, RTSFormInput* selectedRtsFormInput);
+
+
+
 static void HumanRTSPlayerGameInput_updateFormForLayer(HumanRTSPlayerGameInput* this, RTSLayer* rtsLayer);
+
 static void HumanRTSPlayerGameInput_updateForm(HumanRTSPlayerGameInput* this, ScrollSelectionForm* scrollSelectionForm, RTSFormInput* rtfFormInput);
-void HumanRTSPlayerGameInput_setSelectedRTSLayer(HumanRTSPlayerGameInput* this, CollidableDestroyableDamageableLayer* rtSLayer, GeographicMapCellPosition* geographicMapCellPosition);
-void HumanRTSPlayerGameInput_updatePaintable(HumanRTSPlayerGameInput* this);
-void HumanRTSPlayerGameInput_paint(HumanRTSPlayerGameInput* this, Graphics* graphics);
-void HumanRTSPlayerGameInput_onMotionGestureEvent(HumanRTSPlayerGameInput* this, MotionGestureEvent* motionGestureEvent);
-void HumanRTSPlayerGameInput_onScrolledMotionGestureEvent(HumanRTSPlayerGameInput* this, MotionGestureEvent* motionGestureEvent);
+
+
+
+
+
+
 static CollidableDestroyableDamageableLayer* HumanRTSPlayerGameInput_getSelectedRtsLayer(HumanRTSPlayerGameInput* this);
+
 static void HumanRTSPlayerGameInput_setSelectedRtsLayer(HumanRTSPlayerGameInput* this, CollidableDestroyableDamageableLayer* selectedRtsLayer);
+
+void HumanRTSPlayerGameInput_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void HumanRTSPlayerGameInput_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("HumanRTSPlayerGameInput", "RTSPlayerGameInput");
+    java_register_method("HumanRTSPlayerGameInput", "setAllBinaryGameLayerManager", (void*) HumanRTSPlayerGameInput_setAllBinaryGameLayerManager);
+    java_register_method("HumanRTSPlayerGameInput", "processDraggingMotionInput", (void*) HumanRTSPlayerGameInput_processDraggingMotionInput);
+    java_register_method("HumanRTSPlayerGameInput", "makeSelection", (void*) HumanRTSPlayerGameInput_makeSelection);
+    java_register_method("HumanRTSPlayerGameInput", "processSelectionBoxMotionInput", (void*) HumanRTSPlayerGameInput_processSelectionBoxMotionInput);
+    java_register_method("HumanRTSPlayerGameInput", "processMotionInput", (void*) HumanRTSPlayerGameInput_processMotionInput);
+    java_register_method("HumanRTSPlayerGameInput", "setSelectedRtsFormInput", (void*) HumanRTSPlayerGameInput_setSelectedRtsFormInput);
+    java_register_method("HumanRTSPlayerGameInput", "updateFormForLayer", (void*) HumanRTSPlayerGameInput_updateFormForLayer);
+    java_register_method("HumanRTSPlayerGameInput", "updateForm", (void*) HumanRTSPlayerGameInput_updateForm);
+    java_register_method("HumanRTSPlayerGameInput", "setSelectedRTSLayer", (void*) HumanRTSPlayerGameInput_setSelectedRTSLayer);
+    java_register_method("HumanRTSPlayerGameInput", "updatePaintable", (void*) HumanRTSPlayerGameInput_updatePaintable);
+    java_register_method("HumanRTSPlayerGameInput", "paint", (void*) HumanRTSPlayerGameInput_paint);
+    java_register_method("HumanRTSPlayerGameInput", "onMotionGestureEvent", (void*) HumanRTSPlayerGameInput_onMotionGestureEvent);
+    java_register_method("HumanRTSPlayerGameInput", "onScrolledMotionGestureEvent", (void*) HumanRTSPlayerGameInput_onScrolledMotionGestureEvent);
+    java_register_method("HumanRTSPlayerGameInput", "getSelectedRtsLayer", (void*) HumanRTSPlayerGameInput_getSelectedRtsLayer);
+    java_register_method("HumanRTSPlayerGameInput", "setSelectedRtsLayer", (void*) HumanRTSPlayerGameInput_setSelectedRtsLayer);
+}
 
 static void HumanRTSPlayerGameInput_initFields(HumanRTSPlayerGameInput* this) {
     this->isDragging = false;
@@ -135,6 +1645,7 @@ static void HumanRTSPlayerGameInput_initFields(HumanRTSPlayerGameInput* this) {
 
 
 void HumanRTSPlayerGameInput_init(HumanRTSPlayerGameInput* this, AllBinaryGameCanvas* gameCanvas, BasicArrayList* inputList, int32_t playerInputId, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, LayerPositionFinderInterface* layerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory* touchButtonsBuilderFactory) {
+    HumanRTSPlayerGameInput_register();
         RTSPlayerGameInput_init(&this->base, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface);
         HumanRTSPlayerGameInput_initFields(this);
         this->touchButtonsBuilderFactory = touchButtonsBuilderFactory;
@@ -144,7 +1655,7 @@ void HumanRTSPlayerGameInput_init(HumanRTSPlayerGameInput* this, AllBinaryGameCa
 }
 
 HumanRTSPlayerGameInput* HumanRTSPlayerGameInput_new(AllBinaryGameCanvas* gameCanvas, BasicArrayList* inputList, int32_t playerInputId, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, LayerPositionFinderInterface* layerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory* touchButtonsBuilderFactory) {
-    HumanRTSPlayerGameInput* this = calloc(1, sizeof(HumanRTSPlayerGameInput));
+    HumanRTSPlayerGameInput* this = java_object_alloc(sizeof(HumanRTSPlayerGameInput), "HumanRTSPlayerGameInput");
     HumanRTSPlayerGameInput_init(this, gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface, touchButtonsBuilderFactory);
     return this;
 }
@@ -160,26 +1671,26 @@ void HumanRTSPlayerGameInput_setAllBinaryGameLayerManager(HumanRTSPlayerGameInpu
 
 // throws Exception
 static bool HumanRTSPlayerGameInput_processDraggingMotionInput(HumanRTSPlayerGameInput* this, AllBinaryLayerManager* layerManager) {
-        MotionGestureEvent* motionGestureEvent = ((MotionGestureEvent*) JAVA_CALL(HumanRTSPlayerGameInput_getMotionGestureInputList(this), get, JAVA_CALL(HumanRTSPlayerGameInput_getMotionGestureInputList(this), size) - 1));
+        MotionGestureEvent* motionGestureEvent = ((MotionGestureEvent*) BasicArrayList_get(RTSPlayerGameInput_getMotionGestureInputList((void*) this), BasicArrayList_size(RTSPlayerGameInput_getMotionGestureInputList((void*) this)) - 1));
         MotionGestureInput* motionGestureInput = MotionGestureEvent_getMotionGesture(motionGestureEvent);
-        RTSFormInput* rtsFormInput = HumanRTSPlayerGameInput_getSelectedRtsFormInput(this);
+        RTSFormInput* rtsFormInput = RTSPlayerGameInput_getSelectedRtsFormInput((void*) this);
         if (motionGestureInput == this->PRESSED) {
             GPoint* point = MotionGestureEvent_getCurrentPoint(motionGestureEvent);
-            if (JAVA_CALL(JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getCurrentScrollSelectionForm), isInForm, point)) {
-                this->isDragging = RTSFormInput_processSticky(rtsFormInput, HumanRTSPlayerGameInput_getSelectedRtsLayer(this), HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), layerManager, point);
+            if (ScrollSelectionForm_isInForm(BuildMenuCompositeInterface_getCurrentScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)), point)) {
+                this->isDragging = RTSFormInput_processSticky(rtsFormInput, HumanRTSPlayerGameInput_getSelectedRtsLayer(this), RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), layerManager, point);
             }
         } else if (motionGestureInput == this->RELEASED) {
             GPoint* point = MotionGestureEvent_getCurrentPoint(motionGestureEvent);
-            if (JAVA_CALL(JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getCurrentScrollSelectionForm), isInForm, point)) {
-                RTSFormInput_processAtPoint(rtsFormInput, HumanRTSPlayerGameInput_getSelectedRtsLayer(this), HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), layerManager, point);
+            if (ScrollSelectionForm_isInForm(BuildMenuCompositeInterface_getCurrentScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)), point)) {
+                RTSFormInput_processAtPoint(rtsFormInput, HumanRTSPlayerGameInput_getSelectedRtsLayer(this), RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), layerManager, point);
             } else if (RTSFormInput_isStickyItemSelected(rtsFormInput)) {
                 RTSFormInput* previousRtsFormInput = rtsFormInput;
-                HumanRTSPlayerGameInput_select(this, motionGestureEvent);
-                JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), selectAllPreselected);
-                RTSFormInput_processAtPoint(previousRtsFormInput, HumanRTSPlayerGameInput_getSelectedRtsLayer(this), HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), layerManager, point);
-                JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), deselectAllPreselected);
+                RTSPlayerGameInput_select((void*) this, motionGestureEvent);
+                SelectedRTSLayersPlayerGameInput_selectAllPreselected(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this));
+                RTSFormInput_processAtPoint(previousRtsFormInput, HumanRTSPlayerGameInput_getSelectedRtsLayer(this), RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), layerManager, point);
+                SelectedRTSLayersPlayerGameInput_deselectAllPreselected(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this));
             } else {
-                HumanRTSPlayerGameInput_select(this, motionGestureEvent);
+                RTSPlayerGameInput_select((void*) this, motionGestureEvent);
             }
             RTSFormInput_setStickyItemSelected(rtsFormInput, false);
             RTSFormInput_setSelectedStickyItem(rtsFormInput, ABCustomItem_getNullInstance());
@@ -191,7 +1702,7 @@ static bool HumanRTSPlayerGameInput_processDraggingMotionInput(HumanRTSPlayerGam
 
 
 static void HumanRTSPlayerGameInput_makeSelection(HumanRTSPlayerGameInput* this) {
-        BasicArrayList* rtsLayerList = JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getPlayerOwnedRTSLayers)->rtsLayerList;
+        BasicArrayList* rtsLayerList = RTSPlayerLayerInterface_getPlayerOwnedRTSLayers(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this))->rtsLayerList;
         int32_t rectX1 = GPoint_getX(this->startPoint);
         int32_t rectY1 = GPoint_getY(this->startPoint);
         int32_t rectX2 = GPoint_getX(this->endPoint);
@@ -213,27 +1724,27 @@ static void HumanRTSPlayerGameInput_makeSelection(HumanRTSPlayerGameInput* this)
         StringMaker_appendint(stringBuffer, rectX2);
         StringMaker_append(stringBuffer, this->SPACE);
         StringMaker_appendint(stringBuffer, rectY2);
-        LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, this->METHOD);
+        JAVA_CALL(this->base.base.logUtil, putF, java_string_of(stringBuffer), this, this->METHOD);
         RTSLayer* rtsLayer = nullptr;
         for (int32_t index = BasicArrayList_size(rtsLayerList) - 1; index >= 0; index--) {
             rtsLayer = ((RTSLayer*) BasicArrayList_get(rtsLayerList, index));
             StringMaker_delete(stringBuffer, 0, StringMaker_length(stringBuffer));
-            ViewPositionBase* viewPosition = RTSLayer_getViewPosition(rtsLayer);
+            ViewPositionBase* viewPosition = MultiPlayerGameLayer_getViewPosition(rtsLayer);
             StringMaker_append(stringBuffer, this->POSSIBLE);
-            StringMaker_append(stringBuffer, RTSLayer_getName(rtsLayer));
+            StringMaker_append(stringBuffer, MultiPlayerGameLayer_getName(rtsLayer));
             StringMaker_append(stringBuffer, this->SPACE);
             StringMaker_append(stringBuffer, this->AT);
-            StringMaker_appendint(stringBuffer, ((int32_t) (ViewPositionBase_getX(viewPosition) + RTSLayer_getHalfWidth(rtsLayer))));
+            StringMaker_appendint(stringBuffer, (ViewPositionBase_getX(viewPosition) + MultiPlayerGameLayer_getHalfWidth(rtsLayer)));
             StringMaker_append(stringBuffer, this->SPACE);
-            StringMaker_appendint(stringBuffer, ((int32_t) (ViewPositionBase_getY(viewPosition) + RTSLayer_getHalfHeight(rtsLayer))));
-            LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, this->METHOD);
-            if (RectangleCollisionUtil_isInside(this->rectangleCollisionUtil, rectX1, rectY1, rectX2, rectY2, ViewPositionBase_getX(viewPosition) + RTSLayer_getHalfWidth(rtsLayer), ViewPositionBase_getY(viewPosition) + RTSLayer_getHalfHeight(rtsLayer))) {
-                LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), this->ADDING), append, RTSLayer_getName(rtsLayer)), toString), this, this->METHOD);
+            StringMaker_appendint(stringBuffer, (ViewPositionBase_getY(viewPosition) + MultiPlayerGameLayer_getHalfHeight(rtsLayer)));
+            JAVA_CALL(this->base.base.logUtil, putF, java_string_of(stringBuffer), this, this->METHOD);
+            if (RectangleCollisionUtil_isInside(this->rectangleCollisionUtil, rectX1, rectY1, rectX2, rectY2, ViewPositionBase_getX(viewPosition) + MultiPlayerGameLayer_getHalfWidth(rtsLayer), ViewPositionBase_getY(viewPosition) + MultiPlayerGameLayer_getHalfHeight(rtsLayer))) {
+                JAVA_CALL(this->base.base.logUtil, putF, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->ADDING), MultiPlayerGameLayer_getName(rtsLayer))), this, this->METHOD);
                 RTSLayer_select(rtsLayer);
-                JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), addSelectedRTSLayer, rtsLayer);
+                SelectedRTSLayersPlayerGameInput_addSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), rtsLayer);
             }
         }
-        CollidableDestroyableDamageableLayer* gameLayer = JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), getLastSelectedRtsLayer);
+        CollidableDestroyableDamageableLayer* gameLayer = SelectedRTSLayersPlayerGameInput_getLastSelectedRtsLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this));
         if (gameLayer != CollidableDestroyableDamageableLayer_getNullInstance()) {
             RTSLayer* lastRTSLayer = ((RTSLayer*) gameLayer);
             if (RTSLayer_getScrollSelectionForm(lastRTSLayer) != ScrollSelectionForm_getNullScrollSelectionForm()) {
@@ -247,8 +1758,8 @@ static void HumanRTSPlayerGameInput_makeSelection(HumanRTSPlayerGameInput* this)
 
 // throws Exception
 static void HumanRTSPlayerGameInput_processSelectionBoxMotionInput(HumanRTSPlayerGameInput* this, AllBinaryLayerManager* layerManager) {
-        for (int32_t index = JAVA_CALL(HumanRTSPlayerGameInput_getMotionGestureInputList(this), size) - 1; index >= 0; index--) {
-            MotionGestureEvent* motionGestureEvent = ((MotionGestureEvent*) JAVA_CALL(HumanRTSPlayerGameInput_getMotionGestureInputList(this), get, index));
+        for (int32_t index = BasicArrayList_size(RTSPlayerGameInput_getMotionGestureInputList((void*) this)) - 1; index >= 0; index--) {
+            MotionGestureEvent* motionGestureEvent = ((MotionGestureEvent*) BasicArrayList_get(RTSPlayerGameInput_getMotionGestureInputList((void*) this), index));
             MotionGestureInput* motionGestureInput = MotionGestureEvent_getMotionGesture(motionGestureEvent);
             GPoint* point = MotionGestureEvent_getCurrentPoint(motionGestureEvent);
             if (motionGestureInput == this->touchMotionGestureFactory->PRESSED) {
@@ -268,7 +1779,7 @@ static void HumanRTSPlayerGameInput_processSelectionBoxMotionInput(HumanRTSPlaye
 
 // throws Exception
 void HumanRTSPlayerGameInput_processMotionInput(HumanRTSPlayerGameInput* this, AllBinaryLayerManager* layerManager) {
-        if (JAVA_CALL(HumanRTSPlayerGameInput_getMotionGestureInputList(this), size) > 0) {
+        if (BasicArrayList_size(RTSPlayerGameInput_getMotionGestureInputList((void*) this)) > 0) {
             bool endDrag = HumanRTSPlayerGameInput_processDraggingMotionInput(this, layerManager);
             if (!this->isDragging) {
                 HumanRTSPlayerGameInput_processSelectionBoxMotionInput(this, layerManager);
@@ -277,13 +1788,13 @@ void HumanRTSPlayerGameInput_processMotionInput(HumanRTSPlayerGameInput* this, A
                 this->isDragging = false;
             }
         }
-        JAVA_CALL(HumanRTSPlayerGameInput_getMotionGestureInputList(this), clear);
+        BasicArrayList_clear(RTSPlayerGameInput_getMotionGestureInputList((void*) this));
 }
 
 
 void HumanRTSPlayerGameInput_setSelectedRtsFormInput(HumanRTSPlayerGameInput* this, RTSFormInput* selectedRtsFormInput) {
         LogUtil* logUtil = LogUtil_getInstance();
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), CommonLabels_getInstance()->START), append, StringUtil_toString(StringUtil_getInstance(), selectedRtsFormInput)), toString), this, "setSelectedRtsFormInput");
+        JAVA_CALL(this->base.base.logUtil, putF, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), CommonLabels_getInstance()->START), StringUtil_toString(StringUtil_getInstance(), selectedRtsFormInput))), this, "setSelectedRtsFormInput");
         RTSPlayerGameInput_setSelectedRtsFormInput((&this->base), selectedRtsFormInput);
         HumanRTSPlayerGameInput_setSelectedRtsLayer(this, CollidableDestroyableDamageableLayer_getNullInstance());
 }
@@ -291,34 +1802,34 @@ void HumanRTSPlayerGameInput_setSelectedRtsFormInput(HumanRTSPlayerGameInput* th
 
 static void HumanRTSPlayerGameInput_updateFormForLayer(HumanRTSPlayerGameInput* this, RTSLayer* rtsLayer) {
         ScrollSelectionForm* scrollSelectionForm = RTSLayer_getScrollSelectionForm(rtsLayer);
-        if (scrollSelectionForm != ScrollSelectionForm_getNullScrollSelectionForm() && JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getGroupInterface)[0] == RTSLayer_getGroupInterface(rtsLayer)[0]) {
+        if (scrollSelectionForm != ScrollSelectionForm_getNullScrollSelectionForm() && RTSPlayerLayerInterface_getGroupInterface(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this))[0] == MultiPlayerGameLayer_getGroupInterface(rtsLayer)[0]) {
             HumanRTSPlayerGameInput_updateForm(this, scrollSelectionForm, RTSLayer_getRTSFormInput(rtsLayer));
-            JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), setSelectedRTSLayer, CollidableDestroyableDamageableLayer_getNullInstance());
+            SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), CollidableDestroyableDamageableLayer_getNullInstance());
             HumanRTSPlayerGameInput_setSelectedRtsLayer(this, rtsLayer);
         } else {
-            JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), setCurrentScrollSelectionForm, JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getBuildingScrollSelectionForm));
-            HumanRTSPlayerGameInput_setSelectedRtsFormInput(this, JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getRTSFormInput));
-            JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), setSelectedRTSLayer, CollidableDestroyableDamageableLayer_getNullInstance());
+            BuildMenuCompositeInterface_setCurrentScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), BuildMenuCompositeInterface_getBuildingScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)));
+            HumanRTSPlayerGameInput_setSelectedRtsFormInput(this, RTSPlayerLayerInterface_getRTSFormInput(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)));
+            SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), CollidableDestroyableDamageableLayer_getNullInstance());
         }
 }
 
 
 static void HumanRTSPlayerGameInput_updateForm(HumanRTSPlayerGameInput* this, ScrollSelectionForm* scrollSelectionForm, RTSFormInput* rtfFormInput) {
-        JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), setCurrentScrollSelectionForm, scrollSelectionForm);
+        BuildMenuCompositeInterface_setCurrentScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), scrollSelectionForm);
         HumanRTSPlayerGameInput_setSelectedRtsFormInput(this, rtfFormInput);
 }
 
 
 // throws Exception
 void HumanRTSPlayerGameInput_setSelectedRTSLayer(HumanRTSPlayerGameInput* this, CollidableDestroyableDamageableLayer* rtSLayer, GeographicMapCellPosition* geographicMapCellPosition) {
-        if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance() && JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getGroupInterface)[0] != CollidableDestroyableDamageableLayer_getGroupInterface(rtSLayer)[0]) {
-            JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), add, ErrorSound_getInstance());
+        if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance() && RTSPlayerLayerInterface_getGroupInterface(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this))[0] != CollidableDestroyableDamageableLayer_getGroupInterface(rtSLayer)[0]) {
+            RTSPlayerLayerInterface_add(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), ErrorSound_getInstance());
             GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->notYoursGameNotificationEvent);
             return;
         }
-        AllBinaryGameCanvas* gameCanvas = HumanRTSPlayerGameInput_getGameCanvas(this);
+        AllBinaryGameCanvas* gameCanvas = RTSPlayerGameInput_getGameCanvas((void*) this);
         if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance()) {
-            JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), add, SelectBuildingSound_getInstance());
+            RTSPlayerLayerInterface_add(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), SelectBuildingSound_getInstance());
             RTSLayer* rtsLayer = ((RTSLayer*) rtSLayer);
             RTSLayer_select(rtsLayer);
             HumanRTSPlayerGameInput_updateFormForLayer(this, rtsLayer);
@@ -331,44 +1842,44 @@ void HumanRTSPlayerGameInput_setSelectedRTSLayer(HumanRTSPlayerGameInput* this, 
             } else {
                 EndLevelTouchButtonsBuilder* endLevelTouchButtonsBuilder = EndLevelTouchButtonsBuilder_new();
                 if (this->touchButtonsBuilderFactory != nullptr) {
-                    EndLevelTouchButtonsBuilder_add(endLevelTouchButtonsBuilder, TouchButtonsBuilderFactory_getInstance(this->touchButtonsBuilderFactory));
+                    TouchButtonsListBuilder_add(endLevelTouchButtonsBuilder, TouchButtonsBuilderFactory_getInstance(this->touchButtonsBuilderFactory));
                 }
                 AllBinaryGameCanvas_updateCurrentTouchInputFactory(gameCanvas, endLevelTouchButtonsBuilder);
             }
         } else {
-            LogUtil_putF(this->logUtil, "Set Player Default Form", this, "setSelectedRTSLayer");
-            JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), setCurrentScrollSelectionForm, JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getBuildingScrollSelectionForm));
-            HumanRTSPlayerGameInput_setSelectedRtsFormInput(this, JAVA_CALL(HumanRTSPlayerGameInput_getRtsPlayerLayerInterface(this), getRTSFormInput));
-            JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), setSelectedRTSLayer, CollidableDestroyableDamageableLayer_getNullInstance());
+            JAVA_CALL(this->base.base.logUtil, putF, "Set Player Default Form", this, "setSelectedRTSLayer");
+            BuildMenuCompositeInterface_setCurrentScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), BuildMenuCompositeInterface_getBuildingScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)));
+            HumanRTSPlayerGameInput_setSelectedRtsFormInput(this, RTSPlayerLayerInterface_getRTSFormInput(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)));
+            SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), CollidableDestroyableDamageableLayer_getNullInstance());
             if (AllBinaryGameCanvas_getGameState(gameCanvas) == this->gameStateFactory->PLAYING_GAME_STATE) {
                 AllBinaryGameCanvas_updateCurrentTouchInputFactory(gameCanvas, NoBuildingSelectedTouchButtonsBuilder_new());
             } else {
                 EndLevelNoBuildingSelectedTouchButtonsBuilder* endLevelNoBuildingSelectedTouchButtonsBuilder = EndLevelNoBuildingSelectedTouchButtonsBuilder_new();
                 if (this->touchButtonsBuilderFactory != nullptr) {
-                    EndLevelNoBuildingSelectedTouchButtonsBuilder_add(endLevelNoBuildingSelectedTouchButtonsBuilder, TouchButtonsBuilderFactory_getInstance(this->touchButtonsBuilderFactory));
+                    TouchButtonsListBuilder_add(endLevelNoBuildingSelectedTouchButtonsBuilder, TouchButtonsBuilderFactory_getInstance(this->touchButtonsBuilderFactory));
                 }
                 AllBinaryGameCanvas_updateCurrentTouchInputFactory(gameCanvas, endLevelNoBuildingSelectedTouchButtonsBuilder);
             }
         }
-        JAVA_CALL(HumanRTSPlayerGameInput_getSelectedRtsFormInput(this), setSelectedGeographicCellPosition, geographicMapCellPosition);
-        JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), setSelectedRTSLayer, rtSLayer);
+        RTSFormInput_setSelectedGeographicCellPosition(RTSPlayerGameInput_getSelectedRtsFormInput((void*) this), geographicMapCellPosition);
+        SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), rtSLayer);
         HumanRTSPlayerGameInput_updatePaintable(this);
 }
 
 
 void HumanRTSPlayerGameInput_updatePaintable(HumanRTSPlayerGameInput* this) {
-        BasicArrayList* list = JAVA_CALL(HumanRTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this), getSelectedBasicArrayList);
+        BasicArrayList* list = SelectedRTSLayersPlayerGameInput_getSelectedBasicArrayList(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this));
         if (BasicArrayList_size(list) > 1) {
-            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) HumanRTSPlayerGameInput_getGameCanvas(this));
+            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) RTSPlayerGameInput_getGameCanvas((void*) this));
             BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
-            MultiSelectPaintable_setBasicColorP(this->multiSelectPaintable, BasicGeographicMap_getForegroundBasicColor(geographicMapInterface));
+            SelectionHudPaintable_setBasicColorP(this->multiSelectPaintable, BasicGeographicMap_getForegroundBasicColor(geographicMapInterface));
             MultiSelectPaintable_update(this->multiSelectPaintable, list);
-            JAVA_CALL(HumanRTSPlayerGameInput_getRTSLayerInfoPaintable(this), updateRTSLayerInfoSelection, this->multiSelectPaintable);
+            RTSLayerInfoPaintable_updateRTSLayerInfoSelection(RTSPlayerGameInput_getRTSLayerInfoPaintable((void*) this), this->multiSelectPaintable);
         } else if (BasicArrayList_size(list) == 1) {
             RTSLayer* rtsLayer = ((RTSLayer*) BasicArrayList_get(list, 0));
-            JAVA_CALL(HumanRTSPlayerGameInput_getRTSLayerInfoPaintable(this), updateRTSLayerInfoSelection, RTSLayer_createHudPaintable(rtsLayer));
+            RTSLayerInfoPaintable_updateRTSLayerInfoSelection(RTSPlayerGameInput_getRTSLayerInfoPaintable((void*) this), RTSLayer_createHudPaintable(rtsLayer));
         } else {
-            JAVA_CALL(HumanRTSPlayerGameInput_getRTSLayerInfoPaintable(this), updateRTSLayerInfoInit, NullInitUpdatePaintable_getInstance());
+            RTSLayerInfoPaintable_updateRTSLayerInfoInit(RTSPlayerGameInput_getRTSLayerInfoPaintable((void*) this), NullInitUpdatePaintable_getInstance());
         }
 }
 
@@ -395,7 +1906,7 @@ void HumanRTSPlayerGameInput_paint(HumanRTSPlayerGameInput* this, Graphics* grap
 
 
 void HumanRTSPlayerGameInput_onMotionGestureEvent(HumanRTSPlayerGameInput* this, MotionGestureEvent* motionGestureEvent) {
-        JAVA_CALL(HumanRTSPlayerGameInput_getMotionGestureInputList(this), add, motionGestureEvent);
+        BasicArrayList_add(RTSPlayerGameInput_getMotionGestureInputList((void*) this), motionGestureEvent);
 }
 
 

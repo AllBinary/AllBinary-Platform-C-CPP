@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/TechRTSFormInput.h"
 #include "org/allbinary/game/layer/RTSGameStrings.h"
 #include "org/allbinary/game/layer/RTSInterface.h"
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
@@ -47,20 +24,60 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/rts/technology/event/TechEventHandler.h")
+#include "org/allbinary/game/rts/technology/event/TechEventHandler.h"
+#endif
 
-typedef struct TechRTSFormInput TechRTSFormInput;
-struct TechRTSFormInput {
-    RTSFormInput base;
-    AllBinaryEventObject* EVENT;
-    GameNotificationEvent* noMoneyGameNotificationEvent;
-};
 
 
-TechRTSFormInput* TechRTSFormInput_new(Group** groupInterface);
 
-void TechRTSFormInput_init(TechRTSFormInput* this, Group** groupInterface);
-void TechRTSFormInput_setAllBinaryGameLayerManager(TechRTSFormInput* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void TechRTSFormInput_processGameSpecific(TechRTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t itemIndex);
+
+
+void TechRTSFormInput_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void TechRTSFormInput_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TechRTSFormInput", "RTSFormInput");
+    java_register_method("TechRTSFormInput", "setAllBinaryGameLayerManager", (void*) TechRTSFormInput_setAllBinaryGameLayerManager);
+    java_register_method("TechRTSFormInput", "processGameSpecific", (void*) TechRTSFormInput_processGameSpecific);
+}
 
 static void TechRTSFormInput_initFields(TechRTSFormInput* this) {
     this->EVENT = AllBinaryEventObject_new(this);
@@ -69,6 +86,7 @@ static void TechRTSFormInput_initFields(TechRTSFormInput* this) {
 
 
 void TechRTSFormInput_init(TechRTSFormInput* this, Group** groupInterface) {
+    TechRTSFormInput_register();
         RTSFormInput_init(&this->base, groupInterface);
         TechRTSFormInput_initFields(this);
         BasicColorFactory* basicColorFactory = BasicColorFactory_getInstance();
@@ -76,7 +94,7 @@ void TechRTSFormInput_init(TechRTSFormInput* this, Group** groupInterface) {
 }
 
 TechRTSFormInput* TechRTSFormInput_new(Group** groupInterface) {
-    TechRTSFormInput* this = calloc(1, sizeof(TechRTSFormInput));
+    TechRTSFormInput* this = java_object_alloc(sizeof(TechRTSFormInput), "TechRTSFormInput");
     TechRTSFormInput_init(this, groupInterface);
     return this;
 }
@@ -98,18 +116,18 @@ void TechRTSFormInput_processGameSpecific(TechRTSFormInput* this, CollidableDest
         StringMaker* stringMaker = StringMaker_new();
         TechnologyRTSInterfaceImageItem* technologyRTSInterfaceImageItem = ((TechnologyRTSInterfaceImageItem*) item);
         RTSInterface* rtsInterface = TechnologyRTSInterfaceImageItem_getRtsInterface(technologyRTSInterfaceImageItem);
-        JAVA_CALL(this->logUtil, putF, JAVA_CALL(JAVA_CALL(StringMaker_append(stringMaker, "isUpgradeable: "), appendboolean, RTSInterface_isUpgradeable(rtsInterface)), toString), this, commonStrings->PROCESS);
+        LogUtil_putF(this->base.logUtil, java_string_of(StringMaker_appendboolean(StringMaker_append(stringMaker, "isUpgradeable: "), RTSInterface_isUpgradeable(rtsInterface))), this, commonStrings->PROCESS);
         if (RTSInterface_isUpgradeable(rtsInterface)) {
             int32_t cost = RTSInterface_getUpgradeCost(rtsInterface);
             Capital* capital = RTSPlayerLayerInterface_getCapital(rtsPlayerLayerInterface);
             StringMaker_delete(stringMaker, 0, StringMaker_length(stringMaker));
-            JAVA_CALL(this->logUtil, putF, JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_appendint(stringMaker, cost), append, "<="), appendint, ((int32_t) Capital_getTotalMoney(capital))), toString), this, commonStrings->PROCESS);
+            LogUtil_putF(this->base.logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_appendint(stringMaker, cost), "<="), Capital_getTotalMoney(capital))), this, commonStrings->PROCESS);
             if (cost <= Capital_getTotalMoney(capital)) {
                 RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, BuildingSound_getInstance());
                 Capital_removeMoney(capital, cost);
                 RTSInterface_upgrade(rtsInterface);
                 TechnologyRTSInterfaceImageItem_update(technologyRTSInterfaceImageItem);
-                TechEventHandler_fireEvent(TechEventHandler_getInstance(), this->EVENT);
+                BasicEventHandler_fireEvent(TechEventHandler_getInstance(), this->EVENT);
             } else {
                 RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {

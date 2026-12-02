@@ -1,53 +1,50 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.rts.technology
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/game/layer/RTSInterface.h"
-
-typedef struct DamageTechnology DamageTechnology;
-struct DamageTechnology {
-    RTSInterface RTSInterface_interface;
-    int32_t level;
-    int32_t maxLevel;
-};
+#include "org/allbinary/game/rts/technology/DamageTechnology.h"
+#include "org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h"
 
 
-DamageTechnology* DamageTechnology_new(int32_t maxLevel);
 
-void DamageTechnology_init(DamageTechnology* this, int32_t maxLevel);
-bool DamageTechnology_isCompleted(DamageTechnology* this);
-int32_t DamageTechnology_getPercentComplete(DamageTechnology* this);
-int32_t DamageTechnology_getLevel(DamageTechnology* this);
-int32_t DamageTechnology_getMaxLevel(DamageTechnology* this);
-int32_t DamageTechnology_getCost(DamageTechnology* this);
-void DamageTechnology_downgrade(DamageTechnology* this);
-int32_t DamageTechnology_getDowngradeCost(DamageTechnology* this);
-bool DamageTechnology_isDowngradeable(DamageTechnology* this);
-int32_t DamageTechnology_getUpgradeCost(DamageTechnology* this);
-bool DamageTechnology_isUpgradeable(DamageTechnology* this);
-void DamageTechnology_upgrade(DamageTechnology* this);
-bool DamageTechnology_isSelfUpgradeable(DamageTechnology* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+void DamageTechnology_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void DamageTechnology_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("DamageTechnology", nullptr);
+    java_register_method("DamageTechnology", "isCompleted", (void*) DamageTechnology_isCompleted);
+    java_register_method("DamageTechnology", "getPercentComplete", (void*) DamageTechnology_getPercentComplete);
+    java_register_method("DamageTechnology", "getLevel", (void*) DamageTechnology_getLevel);
+    java_register_method("DamageTechnology", "getMaxLevel", (void*) DamageTechnology_getMaxLevel);
+    java_register_method("DamageTechnology", "getCost", (void*) DamageTechnology_getCost);
+    java_register_method("DamageTechnology", "downgrade", (void*) DamageTechnology_downgrade);
+    java_register_method("DamageTechnology", "getDowngradeCost", (void*) DamageTechnology_getDowngradeCost);
+    java_register_method("DamageTechnology", "isDowngradeable", (void*) DamageTechnology_isDowngradeable);
+    java_register_method("DamageTechnology", "getUpgradeCost", (void*) DamageTechnology_getUpgradeCost);
+    java_register_method("DamageTechnology", "isUpgradeable", (void*) DamageTechnology_isUpgradeable);
+    java_register_method("DamageTechnology", "upgrade", (void*) DamageTechnology_upgrade);
+    java_register_method("DamageTechnology", "isSelfUpgradeable", (void*) DamageTechnology_isSelfUpgradeable);
+}
 
 static void DamageTechnology_initFields(DamageTechnology* this) {
     this->level = 0;
@@ -56,12 +53,13 @@ static void DamageTechnology_initFields(DamageTechnology* this) {
 
 
 void DamageTechnology_init(DamageTechnology* this, int32_t maxLevel) {
+    DamageTechnology_register();
     DamageTechnology_initFields(this);
         this->maxLevel = maxLevel;
 }
 
 DamageTechnology* DamageTechnology_new(int32_t maxLevel) {
-    DamageTechnology* this = calloc(1, sizeof(DamageTechnology));
+    DamageTechnology* this = java_object_alloc(sizeof(DamageTechnology), "DamageTechnology");
     DamageTechnology_init(this, maxLevel);
     return this;
 }

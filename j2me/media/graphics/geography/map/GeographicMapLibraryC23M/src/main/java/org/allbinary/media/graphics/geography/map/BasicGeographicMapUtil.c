@@ -1,51 +1,72 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.h"
 #include "org/allbinary/layer/Layer.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
+#include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AllBinaryTiledLayer.h")
+#include "org/allbinary/logic/communication/log/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
+#include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AllBinaryTiledLayer.h")
+#include "org/allbinary/logic/communication/log/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
+#include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AllBinaryTiledLayer.h")
+#include "org/allbinary/logic/communication/log/AllBinaryTiledLayer.h"
+#endif
 
-typedef struct BasicGeographicMapUtil BasicGeographicMapUtil;
-struct BasicGeographicMapUtil {
-    LogUtil* logUtil;
-};
 
 static BasicGeographicMapUtil* BasicGeographicMapUtil_instance;
 
-BasicGeographicMapUtil* BasicGeographicMapUtil_new(void);
-BasicGeographicMapUtil* BasicGeographicMapUtil_getInstance(void);
-int32_t BasicGeographicMapUtil_getBorderingRow(BasicGeographicMapUtil* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition);
-int32_t BasicGeographicMapUtil_getBorderingColumn(BasicGeographicMapUtil* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition);
-bool BasicGeographicMapUtil_isSameCellPosition(BasicGeographicMapUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition);
-Layer** BasicGeographicMapUtil_createAllBinaryTiledLayerArray(BasicGeographicMapUtil* this, BasicGeographicMap** geographicMapInterfaceArray);
-Layer** BasicGeographicMapUtil_getAllBinaryTiledLayerArray(BasicGeographicMapUtil* this, BasicGeographicMap** geographicMapInterfaceArray, Layer** tiledLayerArray, int32_t startIndex);
-void BasicGeographicMapUtil_move(BasicGeographicMapUtil* this, BasicGeographicMap** geographicMapInterfaceArray, int32_t dx, int32_t dy);
-void BasicGeographicMapUtil_setPosition(BasicGeographicMapUtil* this, BasicGeographicMap** geographicMapInterfaceArray, int32_t x, int32_t y);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
 void BasicGeographicMapUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     BasicGeographicMapUtil_instance = BasicGeographicMapUtil_new();
+}
+
+void BasicGeographicMapUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasicGeographicMapUtil", nullptr);
+    java_register_method("BasicGeographicMapUtil", "<new>", (void*) BasicGeographicMapUtil_new);
+    java_register_method("BasicGeographicMapUtil", "getBorderingRow", (void*) BasicGeographicMapUtil_getBorderingRow);
+    java_register_method("BasicGeographicMapUtil", "getBorderingColumn", (void*) BasicGeographicMapUtil_getBorderingColumn);
+    java_register_method("BasicGeographicMapUtil", "isSameCellPosition", (void*) BasicGeographicMapUtil_isSameCellPosition);
+    java_register_method("BasicGeographicMapUtil", "createAllBinaryTiledLayerArray", (void*) BasicGeographicMapUtil_createAllBinaryTiledLayerArray);
+    java_register_method("BasicGeographicMapUtil", "getAllBinaryTiledLayerArray", (void*) BasicGeographicMapUtil_getAllBinaryTiledLayerArray);
+    java_register_method("BasicGeographicMapUtil", "move", (void*) BasicGeographicMapUtil_move);
+    java_register_method("BasicGeographicMapUtil", "setPosition", (void*) BasicGeographicMapUtil_setPosition);
 }
 
 static void BasicGeographicMapUtil_initFields(BasicGeographicMapUtil* this) {
@@ -53,18 +74,19 @@ static void BasicGeographicMapUtil_initFields(BasicGeographicMapUtil* this) {
 }
 
 void BasicGeographicMapUtil_init(BasicGeographicMapUtil* this) {
+    BasicGeographicMapUtil_register();
     BasicGeographicMapUtil_initFields(this);
 }
 
 BasicGeographicMapUtil* BasicGeographicMapUtil_new(void) {
-    BasicGeographicMapUtil* this = calloc(1, sizeof(BasicGeographicMapUtil));
+    BasicGeographicMapUtil* this = java_object_alloc(sizeof(BasicGeographicMapUtil), "BasicGeographicMapUtil");
     BasicGeographicMapUtil_init(this);
     return this;
 }
 
 
 BasicGeographicMapUtil* BasicGeographicMapUtil_getInstance(void) {
-        return BasicGeographicMapUtil_instance;
+        return (BasicGeographicMapUtil_staticInit(), BasicGeographicMapUtil_instance);
 }
 
 
@@ -73,16 +95,16 @@ int32_t BasicGeographicMapUtil_getBorderingRow(BasicGeographicMapUtil* this, int
         int32_t LOCATION_CHANGE = 1;
         switch (direction) {
             case 0: {
-                return GeographicMapCellPosition_getRow(oldGeographicMapCellPosition);
+                return CellPosition_getRow(oldGeographicMapCellPosition);
             }
             case 1: {
-                return GeographicMapCellPosition_getRow(oldGeographicMapCellPosition);
+                return CellPosition_getRow(oldGeographicMapCellPosition);
             }
             case 2: {
-                return GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) + LOCATION_CHANGE;
+                return CellPosition_getRow(oldGeographicMapCellPosition) + LOCATION_CHANGE;
             }
             case 3: {
-                return GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) - LOCATION_CHANGE;
+                return CellPosition_getRow(oldGeographicMapCellPosition) - LOCATION_CHANGE;
             }
             default: {
                 java_throw(java_exception_new("Exception", "Only Four Directions"));
@@ -96,16 +118,16 @@ int32_t BasicGeographicMapUtil_getBorderingColumn(BasicGeographicMapUtil* this, 
         int32_t LOCATION_CHANGE = 1;
         switch (direction) {
             case 0: {
-                return GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) - LOCATION_CHANGE;
+                return CellPosition_getColumn(oldGeographicMapCellPosition) - LOCATION_CHANGE;
             }
             case 1: {
-                return GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) + LOCATION_CHANGE;
+                return CellPosition_getColumn(oldGeographicMapCellPosition) + LOCATION_CHANGE;
             }
             case 2: {
-                return GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition);
+                return CellPosition_getColumn(oldGeographicMapCellPosition);
             }
             case 3: {
-                return GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition);
+                return CellPosition_getColumn(oldGeographicMapCellPosition);
             }
             default: {
                 java_throw(java_exception_new("Exception", "Only Four Directions"));
@@ -116,10 +138,10 @@ int32_t BasicGeographicMapUtil_getBorderingColumn(BasicGeographicMapUtil* this, 
 
 // throws Exception
 bool BasicGeographicMapUtil_isSameCellPosition(BasicGeographicMapUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition) {
-        int32_t fromColumn = GeographicMapCellPosition_getColumn(fromGeographicMapCellPosition);
-        int32_t fromRow = GeographicMapCellPosition_getRow(fromGeographicMapCellPosition);
-        int32_t goColumn = GeographicMapCellPosition_getColumn(toGeographicMapCellPosition);
-        int32_t goRow = GeographicMapCellPosition_getRow(toGeographicMapCellPosition);
+        int32_t fromColumn = CellPosition_getColumn(fromGeographicMapCellPosition);
+        int32_t fromRow = CellPosition_getRow(fromGeographicMapCellPosition);
+        int32_t goColumn = CellPosition_getColumn(toGeographicMapCellPosition);
+        int32_t goRow = CellPosition_getRow(toGeographicMapCellPosition);
         if (fromColumn == goColumn && fromRow == goRow) {
             return true;
         } else {
@@ -151,7 +173,7 @@ void BasicGeographicMapUtil_move(BasicGeographicMapUtil* this, BasicGeographicMa
         int32_t size = java_array_length(geographicMapInterfaceArray);
         for (int32_t index = size; --index >= 0; ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), moveDXY, dx, dy);
+            AllBinaryTiledLayer_moveDXY(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), dx, dy);
         }
 }
 
@@ -161,7 +183,7 @@ void BasicGeographicMapUtil_setPosition(BasicGeographicMapUtil* this, BasicGeogr
         int32_t size = java_array_length(geographicMapInterfaceArray);
         for (int32_t index = size; --index >= 0; ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), setPosition, x, y, JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), getZP));
+            Layer_setPosition(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), x, y, AllBinaryTiledLayer_getZP(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface)));
         }
 }
 

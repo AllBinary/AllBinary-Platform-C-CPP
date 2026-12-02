@@ -1,34 +1,41 @@
 // Generated Code Do Not Modify
-// package org.allbinary.animation
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/animation/PathParser.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
-#include "org/allbinary/logic/StdUtil.h"
-
-typedef struct PathParser PathParser;
-struct PathParser {
-    char unused;
-};
+#include "org/allbinary/animation/FixedPoint.h"
+#include "org/allbinary/animation/PGUtil.h"
 
 
-PathParser* PathParser_new(void);
+
 static const char** PathParser_tokenize(const char* d);
-int32_t PathParser_parsePath(const char* d, int32_t* outX, int32_t* outY, int32_t maxPoints);
+
+
 static bool PathParser_isCommand(const char* tok);
 
+void PathParser_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathParser_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathParser", nullptr);
+    java_register_method("PathParser", "<new>", (void*) PathParser_new);
+}
+
 void PathParser_init(PathParser* this) {
+    PathParser_register();
 }
 
 PathParser* PathParser_new(void) {
-    PathParser* this = calloc(1, sizeof(PathParser));
+    PathParser* this = java_object_alloc(sizeof(PathParser), "PathParser");
     PathParser_init(this);
     return this;
 }
@@ -41,12 +48,12 @@ static const char** PathParser_tokenize(const char* d) {
             uint16_t c = ((uint16_t) d[i]);
             if (c == u' ' || c == u',' || c == u'\t' || c == u'\n' || c == u'\r') {
                 if (StringBuffer_length(sb) > 0) {
-                    BasicArrayList_add(tokens, StringBuffer_toString(sb));
+                    BasicArrayList_add(tokens, java_string_of(sb));
                     StringBuffer_setLength(sb, 0);
                 }
             } else if (c == u'M' || c == u'm' || c == u'L' || c == u'l' || c == u'V' || c == u'v' || c == u'C' || c == u'c' || c == u'Z' || c == u'z') {
                 if (StringBuffer_length(sb) > 0) {
-                    BasicArrayList_add(tokens, StringBuffer_toString(sb));
+                    BasicArrayList_add(tokens, java_string_of(sb));
                     StringBuffer_setLength(sb, 0);
                 }
                 BasicArrayList_add(tokens, java_string_of(c));
@@ -55,7 +62,7 @@ static const char** PathParser_tokenize(const char* d) {
             }
         }
         if (StringBuffer_length(sb) > 0) {
-            BasicArrayList_add(tokens, StringBuffer_toString(sb));
+            BasicArrayList_add(tokens, java_string_of(sb));
         }
         const char** res = ((const char**) java_array_new(sizeof(const char*), BasicArrayList_size(tokens)));
         BasicArrayList_toArrayType(tokens, res);

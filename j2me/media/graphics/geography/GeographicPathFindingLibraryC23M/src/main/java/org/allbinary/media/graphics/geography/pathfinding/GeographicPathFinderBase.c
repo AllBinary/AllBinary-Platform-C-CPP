@@ -1,45 +1,33 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
 
-typedef struct GeographicPathFinderBase GeographicPathFinderBase;
-struct GeographicPathFinderBase {
-    CommonStrings* commonStrings;
-};
 
 GeographicPathFinderBase* GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE;
 
-GeographicPathFinderBase* GeographicPathFinderBase_new(void);
-BasicArrayList* GeographicPathFinderBase_searchTotalPath(GeographicPathFinderBase* this, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList, int32_t totalPaths);
-BasicArrayList* GeographicPathFinderBase_searchTotalPathN(GeographicPathFinderBase* this, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList, int32_t totalPaths, MultipassState* multipassState);
 
-// Static fields with runtime initializers: call this once at startup
+
 void GeographicPathFinderBase_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE = GeographicPathFinderBase_new();
+}
+
+void GeographicPathFinderBase_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicPathFinderBase", nullptr);
+    java_register_method("GeographicPathFinderBase", "<new>", (void*) GeographicPathFinderBase_new);
+    java_register_method("GeographicPathFinderBase", "searchTotalPath", (void*) GeographicPathFinderBase_searchTotalPath);
+    java_register_method("GeographicPathFinderBase", "searchTotalPathN", (void*) GeographicPathFinderBase_searchTotalPathN);
 }
 
 static void GeographicPathFinderBase_initFields(GeographicPathFinderBase* this) {
@@ -47,11 +35,12 @@ static void GeographicPathFinderBase_initFields(GeographicPathFinderBase* this) 
 }
 
 void GeographicPathFinderBase_init(GeographicPathFinderBase* this) {
+    GeographicPathFinderBase_register();
     GeographicPathFinderBase_initFields(this);
 }
 
 GeographicPathFinderBase* GeographicPathFinderBase_new(void) {
-    GeographicPathFinderBase* this = calloc(1, sizeof(GeographicPathFinderBase));
+    GeographicPathFinderBase* this = java_object_alloc(sizeof(GeographicPathFinderBase), "GeographicPathFinderBase");
     GeographicPathFinderBase_init(this);
     return this;
 }

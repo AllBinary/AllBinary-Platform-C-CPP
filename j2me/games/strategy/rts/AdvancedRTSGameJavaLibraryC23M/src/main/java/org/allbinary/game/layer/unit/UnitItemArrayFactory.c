@@ -1,30 +1,7 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.unit
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Image.h"
-// #include "javax/microedition/lcdui/ImageItem.h"
+#include "org/allbinary/game/layer/unit/UnitItemArrayFactory.h"
+#include "javax/microedition/lcdui/Image.h"
+#include "javax/microedition/lcdui/ImageItem.h"
 #include "org/allbinary/game/layer/RTSGameStrings.h"
 #include "org/allbinary/game/layer/item/LayerInterfaceFactoryImageItem.h"
 #include "org/allbinary/game/layer/item/RTSLayerTextAnimation.h"
@@ -37,32 +14,51 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/graphics/form/item/CustomItemUtil.h"
-#include "org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.h"
 #include "org/allbinary/image/ImageCache.h"
 #include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/CustomItemUtil.h")
+#include "org/allbinary/graphics/form/item/CustomItemUtil.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
 
-typedef struct UnitItemArrayFactory UnitItemArrayFactory;
-struct UnitItemArrayFactory {
-    ItemArraySingletonFactoryInterface ItemArraySingletonFactoryInterface_interface;
-    CommonSeps* commonSeps;
-    BasicColor* basicColor;
-    BasicGameResources** resources;
-};
 
 static ABCustomItem** UnitItemArrayFactory_ITEMS;
 
-UnitItemArrayFactory* UnitItemArrayFactory_new(BasicGameResources** resources);
 
-void UnitItemArrayFactory_init(UnitItemArrayFactory* this, BasicGameResources** resources);
-ABCustomItem* UnitItemArrayFactory_createFlagItem(UnitItemArrayFactory* this, FlagGameResources* flagResources, LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface);
-ABCustomItem* UnitItemArrayFactory_createNamedFlagItem(UnitItemArrayFactory* this, FlagGameResources* flagResources, const char* name, LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface);
-ABCustomItem** UnitItemArrayFactory_getItems(UnitItemArrayFactory* this);
-BasicGameResources** UnitItemArrayFactory_getResources(UnitItemArrayFactory* this);
-int32_t UnitItemArrayFactory_indexOf(UnitItemArrayFactory* this, BasicGameResources* basicGameResources);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void UnitItemArrayFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     UnitItemArrayFactory_ITEMS = CustomItemUtil_getInstance()->CUSTOM_ITEM_ARRAY;
+}
+
+void UnitItemArrayFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("UnitItemArrayFactory", nullptr);
+    java_register_method("UnitItemArrayFactory", "createFlagItem", (void*) UnitItemArrayFactory_createFlagItem);
+    java_register_method("UnitItemArrayFactory", "createNamedFlagItem", (void*) UnitItemArrayFactory_createNamedFlagItem);
+    java_register_method("UnitItemArrayFactory", "getItems", (void*) UnitItemArrayFactory_getItems);
+    java_register_method("UnitItemArrayFactory", "getResources", (void*) UnitItemArrayFactory_getResources);
+    java_register_method("UnitItemArrayFactory", "indexOf", (void*) UnitItemArrayFactory_indexOf);
 }
 
 static void UnitItemArrayFactory_initFields(UnitItemArrayFactory* this) {
@@ -73,12 +69,13 @@ static void UnitItemArrayFactory_initFields(UnitItemArrayFactory* this) {
 
 
 void UnitItemArrayFactory_init(UnitItemArrayFactory* this, BasicGameResources** resources) {
+    UnitItemArrayFactory_register();
     UnitItemArrayFactory_initFields(this);
         this->resources = resources;
 }
 
 UnitItemArrayFactory* UnitItemArrayFactory_new(BasicGameResources** resources) {
-    UnitItemArrayFactory* this = calloc(1, sizeof(UnitItemArrayFactory));
+    UnitItemArrayFactory* this = java_object_alloc(sizeof(UnitItemArrayFactory), "UnitItemArrayFactory");
     UnitItemArrayFactory_init(this, resources);
     return this;
 }
@@ -99,14 +96,14 @@ ABCustomItem* UnitItemArrayFactory_createFlagItem(UnitItemArrayFactory* this, Fl
 ABCustomItem* UnitItemArrayFactory_createNamedFlagItem(UnitItemArrayFactory* this, FlagGameResources* flagResources, const char* name, LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface) {
         ImageCache* IMAGE_CACHE = GameFeatureImageCacheFactory_getInstance();
         Image* image = ImageCache_getWithKey(IMAGE_CACHE, flagResources->RESOURCE_ICON);
-        ABCustomItem* item = LayerInterfaceFactoryImageItem_new(name, image, ImageItem_LAYOUT_DEFAULT, flagResources->NAME, this->basicColor, ((Animation**) java_array_from(sizeof(Animation*), sizeof((Animation*[]){ RTSLayerTextAnimation_new(RTSGameStrings_getInstance()->DRAGGABLE, image) }) / sizeof(Animation*), (Animation*[]){ RTSLayerTextAnimation_new(RTSGameStrings_getInstance()->DRAGGABLE, image) })), layerInterfaceFactoryInterface);
+        ABCustomItem* item = LayerInterfaceFactoryImageItem_new(name, image, (ImageItem_staticInit(), ImageItem_LAYOUT_DEFAULT), flagResources->NAME, this->basicColor, ((Animation**) java_array_from(sizeof(Animation*), sizeof((Animation*[]){ RTSLayerTextAnimation_new(RTSGameStrings_getInstance()->DRAGGABLE, image) }) / sizeof(Animation*), (Animation*[]){ RTSLayerTextAnimation_new(RTSGameStrings_getInstance()->DRAGGABLE, image) })), layerInterfaceFactoryInterface);
         return item;
 }
 
 
 // throws Exception
 ABCustomItem** UnitItemArrayFactory_getItems(UnitItemArrayFactory* this) {
-        return UnitItemArrayFactory_ITEMS;
+        return (UnitItemArrayFactory_staticInit(), UnitItemArrayFactory_ITEMS);
 }
 
 

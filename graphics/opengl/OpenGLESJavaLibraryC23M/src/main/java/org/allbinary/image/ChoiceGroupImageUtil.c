@@ -1,69 +1,69 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.image
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/khronos/opengles/GL.h"
-// #include "javax/microedition/lcdui/ChoiceGroupImageFactory.h"
-// #include "javax/microedition/lcdui/Graphics.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/image/ChoiceGroupImageUtil.h"
+#include "javax/microedition/khronos/opengles/GL.h"
+#include "javax/microedition/lcdui/ChoiceGroupImageFactory.h"
+#include "javax/microedition/lcdui/Graphics.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
+#include "org/allbinary/image/PreResourceImageUtil.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
 
-typedef struct ChoiceGroupImageUtil ChoiceGroupImageUtil;
-struct ChoiceGroupImageUtil {
-    char unused;
-};
 
 static ChoiceGroupImageUtil* ChoiceGroupImageUtil_instance;
 
-ChoiceGroupImageUtil* ChoiceGroupImageUtil_new(void);
-ChoiceGroupImageUtil* ChoiceGroupImageUtil_getInstance(void);
-void ChoiceGroupImageUtil_init(ChoiceGroupImageUtil* this);
-void ChoiceGroupImageUtil_update(ChoiceGroupImageUtil* this, GL* gl);
-void ChoiceGroupImageUtil_update(ChoiceGroupImageUtil* this, Graphics* graphics);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
 void ChoiceGroupImageUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ChoiceGroupImageUtil_instance = ChoiceGroupImageUtil_new();
 }
 
+void ChoiceGroupImageUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ChoiceGroupImageUtil", nullptr);
+    java_register_method("ChoiceGroupImageUtil", "<new>", (void*) ChoiceGroupImageUtil_new);
+    java_register_method("ChoiceGroupImageUtil", "init", (void*) ChoiceGroupImageUtil_initMethod);
+    java_register_method("ChoiceGroupImageUtil", "update", (void*) ChoiceGroupImageUtil_update2_1);
+    java_register_method("ChoiceGroupImageUtil", "update@2_1", (void*) ChoiceGroupImageUtil_update2_1);
+    java_register_method("ChoiceGroupImageUtil", "update@2_2", (void*) ChoiceGroupImageUtil_update2_2);
+}
+
 void ChoiceGroupImageUtil_init(ChoiceGroupImageUtil* this) {
+    ChoiceGroupImageUtil_register();
 }
 
 ChoiceGroupImageUtil* ChoiceGroupImageUtil_new(void) {
-    ChoiceGroupImageUtil* this = calloc(1, sizeof(ChoiceGroupImageUtil));
+    ChoiceGroupImageUtil* this = java_object_alloc(sizeof(ChoiceGroupImageUtil), "ChoiceGroupImageUtil");
     ChoiceGroupImageUtil_init(this);
     return this;
 }
 
 
 ChoiceGroupImageUtil* ChoiceGroupImageUtil_getInstance(void) {
-        return ChoiceGroupImageUtil_instance;
+        return (ChoiceGroupImageUtil_staticInit(), ChoiceGroupImageUtil_instance);
 }
 
 
-void ChoiceGroupImageUtil_init(ChoiceGroupImageUtil* this) {
+void ChoiceGroupImageUtil_initMethod(ChoiceGroupImageUtil* this) {
         Features* features = Features_getInstance();
         ChoiceGroupImageFactory* choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
         Image** imageArray = ChoiceGroupImageFactory_getImageArray(choiceGroupFactory);
@@ -73,12 +73,12 @@ void ChoiceGroupImageUtil_init(ChoiceGroupImageUtil* this) {
             for (int32_t index = 0; index < size; index++) {
                 imageArray[index] = PreResourceImageUtil_encapsulate(preResourceImageUtil, imageArray[index]);
             }
-            ChoiceGroupImageFactory_init(choiceGroupFactory, imageArray);
+            ChoiceGroupImageFactory_initMethod(choiceGroupFactory, imageArray);
         }
 }
 
 
-void ChoiceGroupImageUtil_update(ChoiceGroupImageUtil* this, GL* gl) {
+void ChoiceGroupImageUtil_update2_1(ChoiceGroupImageUtil* this, GL* gl) {
         Features* features = Features_getInstance();
         ChoiceGroupImageFactory* choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
         Image** imageArray = ChoiceGroupImageFactory_getImageArray(choiceGroupFactory);
@@ -89,12 +89,12 @@ void ChoiceGroupImageUtil_update(ChoiceGroupImageUtil* this, GL* gl) {
                 PreResourceImageUtil_updateGL(preResourceImageUtil, gl, imageArray[index]);
             }
         }
-        ChoiceGroupImageFactory_init(choiceGroupFactory, imageArray);
+        ChoiceGroupImageFactory_initMethod(choiceGroupFactory, imageArray);
 }
 
 
 // Java overloaded method: C needs a different name
-void ChoiceGroupImageUtil_update(ChoiceGroupImageUtil* this, Graphics* graphics) {
+void ChoiceGroupImageUtil_update2_2(ChoiceGroupImageUtil* this, Graphics* graphics) {
         Features* features = Features_getInstance();
         ChoiceGroupImageFactory* choiceGroupFactory = ChoiceGroupImageFactory_getInstance();
         Image** imageArray = ChoiceGroupImageFactory_getImageArray(choiceGroupFactory);
@@ -105,6 +105,6 @@ void ChoiceGroupImageUtil_update(ChoiceGroupImageUtil* this, Graphics* graphics)
                 PreResourceImageUtil_update(preResourceImageUtil, graphics, imageArray[index]);
             }
         }
-        ChoiceGroupImageFactory_init(choiceGroupFactory, imageArray);
+        ChoiceGroupImageFactory_initMethod(choiceGroupFactory, imageArray);
 }
 

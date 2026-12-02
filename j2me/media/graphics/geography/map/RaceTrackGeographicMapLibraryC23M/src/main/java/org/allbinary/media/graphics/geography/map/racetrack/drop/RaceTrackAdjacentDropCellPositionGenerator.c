@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack.drop
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropCellPositionGenerator.h"
 #include "org/allbinary/game/identification/GroupCommonFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
@@ -48,30 +25,121 @@
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.h"
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
+#if __has_include("org/allbinary/game/identification/BasicGroupFactory.h")
+#include "org/allbinary/game/identification/BasicGroupFactory.h"
+#endif
+#if __has_include("org/allbinary/direction/DirectionFactory.h")
+#include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/identification/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/identification/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/util/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/util/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/util/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/util/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/direction/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/direction/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/direction/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/direction/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/identification/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/identification/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geographic/map/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/geographic/map/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/graphics/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/logic/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/drop/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/drop/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/util/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/util/LayerInterfaceFactoryInterface.h"
+#endif
 
-typedef struct RaceTrackAdjacentDropCellPositionGenerator RaceTrackAdjacentDropCellPositionGenerator;
-struct RaceTrackAdjacentDropCellPositionGenerator {
-    RaceTrackDropCellPositionGenerator base;
-    LayerCoveringCellPositionsUtil* layerCoveringCellPositionsUtil;
-    GroupCommonFactory* groupCommonFactory;
-    GeographicMapCellPosition** surroundingCellPositions;
-    ABHashtable* hashtable;
-    GeographicMapDirectionUtil* geographicMapDirectionUtil;
-};
 
 static RaceTrackAdjacentDropCellPositionGenerator* RaceTrackAdjacentDropCellPositionGenerator_SINGLETON;
 
-RaceTrackAdjacentDropCellPositionGenerator* RaceTrackAdjacentDropCellPositionGenerator_new(void);
-DropCellPositionGeneratorInterface* RaceTrackAdjacentDropCellPositionGenerator_getInstance(void);
 
-void RaceTrackAdjacentDropCellPositionGenerator_init(RaceTrackAdjacentDropCellPositionGenerator* this);
+
 static GeographicMapCellPosition* RaceTrackAdjacentDropCellPositionGenerator_getFirstNonRoadAdjacentCellPosition(RaceTrackAdjacentDropCellPositionGenerator* this, int32_t column, int32_t row);
-void RaceTrackAdjacentDropCellPositionGenerator_update(RaceTrackAdjacentDropCellPositionGenerator* this, AllBinaryGameLayerManager* allBinaryGameLayerManager, BasicGeographicMap* geographicMapInterface);
-void RaceTrackAdjacentDropCellPositionGenerator_drop(RaceTrackAdjacentDropCellPositionGenerator* this, AllBinaryLayerManager* allBinaryLayerManager, int32_t index);
 
-// Static fields with runtime initializers: call this once at startup
+
+
 void RaceTrackAdjacentDropCellPositionGenerator_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     RaceTrackAdjacentDropCellPositionGenerator_SINGLETON = RaceTrackAdjacentDropCellPositionGenerator_new();
+}
+
+void RaceTrackAdjacentDropCellPositionGenerator_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RaceTrackAdjacentDropCellPositionGenerator", "RaceTrackDropCellPositionGenerator");
+    java_register_method("RaceTrackAdjacentDropCellPositionGenerator", "<new>", (void*) RaceTrackAdjacentDropCellPositionGenerator_new);
+    java_register_method("RaceTrackAdjacentDropCellPositionGenerator", "getFirstNonRoadAdjacentCellPosition", (void*) RaceTrackAdjacentDropCellPositionGenerator_getFirstNonRoadAdjacentCellPosition);
+    java_register_method("RaceTrackAdjacentDropCellPositionGenerator", "update", (void*) RaceTrackAdjacentDropCellPositionGenerator_update);
+    java_register_method("RaceTrackAdjacentDropCellPositionGenerator", "drop", (void*) RaceTrackAdjacentDropCellPositionGenerator_drop);
 }
 
 static void RaceTrackAdjacentDropCellPositionGenerator_initFields(RaceTrackAdjacentDropCellPositionGenerator* this) {
@@ -84,17 +152,18 @@ static void RaceTrackAdjacentDropCellPositionGenerator_initFields(RaceTrackAdjac
 
 
 DropCellPositionGeneratorInterface* RaceTrackAdjacentDropCellPositionGenerator_getInstance(void) {
-        return RaceTrackAdjacentDropCellPositionGenerator_SINGLETON;
+        return (RaceTrackAdjacentDropCellPositionGenerator_staticInit(), RaceTrackAdjacentDropCellPositionGenerator_SINGLETON);
 }
 
 
 void RaceTrackAdjacentDropCellPositionGenerator_init(RaceTrackAdjacentDropCellPositionGenerator* this) {
+    RaceTrackAdjacentDropCellPositionGenerator_register();
     RaceTrackDropCellPositionGenerator_init(&this->base);
     RaceTrackAdjacentDropCellPositionGenerator_initFields(this);
 }
 
 RaceTrackAdjacentDropCellPositionGenerator* RaceTrackAdjacentDropCellPositionGenerator_new(void) {
-    RaceTrackAdjacentDropCellPositionGenerator* this = calloc(1, sizeof(RaceTrackAdjacentDropCellPositionGenerator));
+    RaceTrackAdjacentDropCellPositionGenerator* this = java_object_alloc(sizeof(RaceTrackAdjacentDropCellPositionGenerator), "RaceTrackAdjacentDropCellPositionGenerator");
     RaceTrackAdjacentDropCellPositionGenerator_init(this);
     return this;
 }
@@ -102,19 +171,19 @@ RaceTrackAdjacentDropCellPositionGenerator* RaceTrackAdjacentDropCellPositionGen
 
 // throws Exception
 static GeographicMapCellPosition* RaceTrackAdjacentDropCellPositionGenerator_getFirstNonRoadAdjacentCellPosition(RaceTrackAdjacentDropCellPositionGenerator* this, int32_t column, int32_t row) {
-        GeographicMapCellPosition* nonRoadGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-        BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory = JAVA_CALL(this->raceTrackGeographicMap, getGeographicMapCellPositionFactory);
+        GeographicMapCellPosition* nonRoadGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
+        BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory = GeographicMapInterface_getGeographicMapCellPositionFactory(this->base.raceTrackGeographicMap);
         this->surroundingCellPositions[0] = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, column, row - 1);
         this->surroundingCellPositions[1] = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, column, row + 1);
         this->surroundingCellPositions[2] = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, column - 1, row);
         this->surroundingCellPositions[3] = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, column + 1, row);
-        BaseRaceTrackGeographicMap* baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap*) this->raceTrackGeographicMap);
-        RaceTrackGeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory*) BaseRaceTrackGeographicMap_getGeographicMapCellTypeFactory(baseRaceTrackGeographicMap));
+        BaseRaceTrackGeographicMap* baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap*) this->base.raceTrackGeographicMap);
+        RaceTrackGeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory*) BasicGeographicMap_getGeographicMapCellTypeFactory(baseRaceTrackGeographicMap));
         GeographicMapCellPosition* geographicMapCellPosition = nullptr;
         RaceTrackGeographicMapCellType* raceTrackGeographicMapCellType = nullptr;
         for (int32_t index = java_array_length(this->surroundingCellPositions); --index >= 0; ) {
             geographicMapCellPosition = this->surroundingCellPositions[index];
-            raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType*) JAVA_CALL(this->raceTrackGeographicMap, getCellTypeAt, geographicMapCellPosition));
+            raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType*) GeographicMapInterface_getCellTypeAt(this->base.raceTrackGeographicMap, geographicMapCellPosition));
             if (!RaceTrackGeographicMapCellTypeFactory_isPath(raceTrackGeographicMapCellTypeFactory, raceTrackGeographicMapCellType)) {
                 nonRoadGeographicMapCellPosition = geographicMapCellPosition;
                 break;
@@ -126,22 +195,22 @@ static GeographicMapCellPosition* RaceTrackAdjacentDropCellPositionGenerator_get
 
 // throws Exception
 void RaceTrackAdjacentDropCellPositionGenerator_update(RaceTrackAdjacentDropCellPositionGenerator* this, AllBinaryGameLayerManager* allBinaryGameLayerManager, BasicGeographicMap* geographicMapInterface) {
-        ABHashtable_put(this->hashtable, AllBinaryGameLayerManager_ID, allBinaryGameLayerManager);
+        ABHashtable_put(this->hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), allBinaryGameLayerManager);
         RaceTrackDropCellPositionGenerator_update((&this->base), allBinaryGameLayerManager, geographicMapInterface);
 }
 
 
 // throws Exception
 void RaceTrackAdjacentDropCellPositionGenerator_drop(RaceTrackAdjacentDropCellPositionGenerator* this, AllBinaryLayerManager* allBinaryLayerManager, int32_t index) {
-        GeographicMapCellPosition* geographicMapCellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(this->list, index));
-        GeographicMapCellPosition* randomGeographicMapCellPosition = RaceTrackAdjacentDropCellPositionGenerator_getFirstNonRoadAdjacentCellPosition(this, GeographicMapCellPosition_getColumn(geographicMapCellPosition), GeographicMapCellPosition_getRow(geographicMapCellPosition));
+        GeographicMapCellPosition* geographicMapCellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(this->base.list, index));
+        GeographicMapCellPosition* randomGeographicMapCellPosition = RaceTrackAdjacentDropCellPositionGenerator_getFirstNonRoadAdjacentCellPosition(this, CellPosition_getColumn(geographicMapCellPosition), CellPosition_getRow(geographicMapCellPosition));
         if (randomGeographicMapCellPosition == nullptr) {
             return;
         }
         DropCellPositionHistory* dropCellPositionHistory = DropCellPositionHistory_getInstance();
         if (!DropCellPositionHistory_isCellPositionWithDrop(dropCellPositionHistory, geographicMapCellPosition)) {
             Direction* direction = GeographicMapDirectionUtil_getDirectionFromCellPositionToAdjacentCellPosition(this->geographicMapDirectionUtil, randomGeographicMapCellPosition, geographicMapCellPosition);
-            Any* objectCanBeNull = ABHashtable_get(this->hashtable, this->groupCommonFactory->ID);
+            void* objectCanBeNull = ABHashtable_get(this->hashtable, this->groupCommonFactory->ID);
             if (objectCanBeNull != nullptr) {
             } else {
                 ABHashtable_put(this->hashtable, this->groupCommonFactory->ID, BasicGroupFactory_getInstance()->NONE_ARRAY);
@@ -151,16 +220,16 @@ void RaceTrackAdjacentDropCellPositionGenerator_drop(RaceTrackAdjacentDropCellPo
             int32_t x = GPoint_getX(point);
             int32_t y = GPoint_getY(point);
             int32_t z = GPoint_getZ(point);
-            AllBinaryLayer* layerInterface = JAVA_CALL(RaceTrackAdjacentDropLayerFactory_getRandomInstance(RaceTrackAdjacentDropLayerFactory_getInstance()), getNextInstance, this->hashtable, x, y, z);
-            BaseRaceTrackGeographicMap* baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap*) this->raceTrackGeographicMap);
+            AllBinaryLayer* layerInterface = LayerInterfaceFactoryInterface_getNextInstance(RaceTrackAdjacentDropLayerFactory_getRandomInstance(RaceTrackAdjacentDropLayerFactory_getInstance()), this->hashtable, x, y, z);
+            BaseRaceTrackGeographicMap* baseRaceTrackGeographicMap = ((BaseRaceTrackGeographicMap*) this->base.raceTrackGeographicMap);
             BasicArrayList* list = LayerCoveringCellPositionsUtil_getAll(this->layerCoveringCellPositionsUtil, baseRaceTrackGeographicMap, randomGeographicMapCellPosition, layerInterface, BasicArrayListD_new());
             if (DropCellPositionHistory_anyCellPositionWithDrop(dropCellPositionHistory, list)) {
                 return;
             }
             GeographicMapCellType* geographicMapCellType = nullptr;
             for (int32_t index2 = BasicArrayList_size(list); --index2 >= 0; ) {
-                geographicMapCellType = JAVA_CALL(this->raceTrackGeographicMap, getCellTypeAt, ((GeographicMapCellPosition*) BasicArrayList_get(list, index2)));
-                if (RaceTrackGeographicMapCellTypeFactory_isPath(this->raceTrackGeographicMapCellTypeFactory, geographicMapCellType)) {
+                geographicMapCellType = GeographicMapInterface_getCellTypeAt(this->base.raceTrackGeographicMap, ((GeographicMapCellPosition*) BasicArrayList_get(list, index2)));
+                if (GeographicMapCellTypeFactory_isPath(this->base.raceTrackGeographicMapCellTypeFactory, geographicMapCellType)) {
                     return;
                 }
             }

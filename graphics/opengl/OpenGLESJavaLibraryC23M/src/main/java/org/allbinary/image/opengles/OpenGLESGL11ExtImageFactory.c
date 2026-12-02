@@ -1,48 +1,40 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.image.opengles
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/image/opengles/OpenGLESGL11ExtImageFactory.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
 #include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
 #include "org/allbinary/image/opengles/OpenGLImageFactory.h"
-
-typedef struct OpenGLESGL11ExtImageFactory OpenGLESGL11ExtImageFactory;
-struct OpenGLESGL11ExtImageFactory {
-    OpenGLImageFactory base;
-};
+#include "org/allbinary/image/opengles/OpenGLESGL11ExtImage.h"
 
 
-OpenGLESGL11ExtImageFactory* OpenGLESGL11ExtImageFactory_new(void);
-Image* OpenGLESGL11ExtImageFactory_getInstance(OpenGLESGL11ExtImageFactory* this, Image* image, PlatformBitmapBaseFactory* bitmapFactory, PlatformTextureBaseFactory* textureFactory);
+
+
+void OpenGLESGL11ExtImageFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void OpenGLESGL11ExtImageFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("OpenGLESGL11ExtImageFactory", "OpenGLImageFactory");
+    java_register_method("OpenGLESGL11ExtImageFactory", "<new>", (void*) OpenGLESGL11ExtImageFactory_new);
+    java_register_method("OpenGLESGL11ExtImageFactory", "getInstance", (void*) OpenGLESGL11ExtImageFactory_getInstance);
+}
 
 void OpenGLESGL11ExtImageFactory_init(OpenGLESGL11ExtImageFactory* this) {
+    OpenGLESGL11ExtImageFactory_register();
     OpenGLImageFactory_init(&this->base);
 }
 
 OpenGLESGL11ExtImageFactory* OpenGLESGL11ExtImageFactory_new(void) {
-    OpenGLESGL11ExtImageFactory* this = calloc(1, sizeof(OpenGLESGL11ExtImageFactory));
+    OpenGLESGL11ExtImageFactory* this = java_object_alloc(sizeof(OpenGLESGL11ExtImageFactory), "OpenGLESGL11ExtImageFactory");
     OpenGLESGL11ExtImageFactory_init(this);
     return this;
 }

@@ -1,0 +1,55 @@
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKSTARTPOINTUTIL_H
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKSTARTPOINTUTIL_H
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct BasicArrayList BasicArrayList;
+typedef struct GPoint GPoint;
+typedef struct PointFactory PointFactory;
+typedef struct BasicGeographicMap BasicGeographicMap;
+typedef struct GeographicMapCellPosition GeographicMapCellPosition;
+typedef struct PathFindingInfo PathFindingInfo;
+typedef struct PathFindingNode PathFindingNode;
+
+typedef struct RaceTrackStartPointUtil RaceTrackStartPointUtil;
+struct RaceTrackStartPointUtil {
+    char unused;
+};
+
+
+RaceTrackStartPointUtil* RaceTrackStartPointUtil_new(void);
+void RaceTrackStartPointUtil_init(RaceTrackStartPointUtil* this);
+
+GPoint* RaceTrackStartPointUtil_get(BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t index);
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void RaceTrackStartPointUtil_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void RaceTrackStartPointUtil_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKSTARTPOINTUTIL_H

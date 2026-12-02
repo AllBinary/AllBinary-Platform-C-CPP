@@ -1,46 +1,37 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/RTSLayerFormFactory.h"
 #include "org/allbinary/game/layer/RTSLayer.h"
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #include "org/allbinary/game/input/RTSLayerFormFactoryInterface.h"
 
-typedef struct RTSLayerFormFactory RTSLayerFormFactory;
-struct RTSLayerFormFactory {
-    RTSLayerFormFactoryInterface RTSLayerFormFactoryInterface_interface;
-};
 
 
-RTSLayerFormFactory* RTSLayerFormFactory_new(void);
-ScrollSelectionForm* RTSLayerFormFactory_getInstance(RTSLayerFormFactory* this, RTSLayer* rtsLayer);
+
+void RTSLayerFormFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RTSLayerFormFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSLayerFormFactory", nullptr);
+    java_register_method("RTSLayerFormFactory", "<new>", (void*) RTSLayerFormFactory_new);
+    java_register_method("RTSLayerFormFactory", "getInstance", (void*) RTSLayerFormFactory_getInstance);
+}
 
 void RTSLayerFormFactory_init(RTSLayerFormFactory* this) {
+    RTSLayerFormFactory_register();
 }
 
 RTSLayerFormFactory* RTSLayerFormFactory_new(void) {
-    RTSLayerFormFactory* this = calloc(1, sizeof(RTSLayerFormFactory));
+    RTSLayerFormFactory* this = java_object_alloc(sizeof(RTSLayerFormFactory), "RTSLayerFormFactory");
     RTSLayerFormFactory_init(this);
     return this;
 }

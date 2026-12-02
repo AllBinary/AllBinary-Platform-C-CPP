@@ -1,69 +1,86 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Font.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#include "javax/microedition/lcdui/Font.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/game/layer/RTSLayer.h"
-#include "org/allbinary/game/layer/SelectionHudPaintable.h"
 #include "org/allbinary/graphics/draw/KeyValueDrawString.h"
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Animation.h")
+#include "org/allbinary/game/layer/waypoint/Animation.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Animation.h")
+#include "javax/microedition/lcdui/Animation.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Animation.h")
+#include "javax/microedition/lcdui/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Animation.h")
+#include "org/allbinary/game/layer/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Animation.h")
+#include "org/allbinary/game/layer/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Animation.h")
+#include "org/allbinary/game/layer/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Animation.h")
+#include "org/allbinary/game/layer/Animation.h"
+#endif
+#if __has_include("org/allbinary/graphics/draw/Animation.h")
+#include "org/allbinary/graphics/draw/Animation.h"
+#endif
 
-typedef struct WaypointInfoHudPaintable WaypointInfoHudPaintable;
-struct WaypointInfoHudPaintable {
-    SelectionHudPaintable base;
-    KeyValueDrawString* keyvalueDrawString;
-    PathFindingLayerInterface* rtsLayerP;
-    int32_t textLine2Y;
-};
 
 
-WaypointInfoHudPaintable* WaypointInfoHudPaintable_new(void);
 
-void WaypointInfoHudPaintable_init(WaypointInfoHudPaintable* this);
-void WaypointInfoHudPaintable_updateMeasurement(WaypointInfoHudPaintable* this, Graphics* graphics);
-void WaypointInfoHudPaintable_updateSelectionInfo(WaypointInfoHudPaintable* this);
-void WaypointInfoHudPaintable_setRtsLayer(WaypointInfoHudPaintable* this, RTSLayer* rtsLayer);
-PathFindingLayerInterface* WaypointInfoHudPaintable_getRtsLayer(WaypointInfoHudPaintable* this);
-void WaypointInfoHudPaintable_paint(WaypointInfoHudPaintable* this, Graphics* graphics);
+
+
+
+
+
+void WaypointInfoHudPaintable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void WaypointInfoHudPaintable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WaypointInfoHudPaintable", "SelectionHudPaintable");
+    java_register_method("WaypointInfoHudPaintable", "<new>", (void*) WaypointInfoHudPaintable_new);
+    java_register_method("WaypointInfoHudPaintable", "updateMeasurement", (void*) WaypointInfoHudPaintable_updateMeasurement);
+    java_register_method("WaypointInfoHudPaintable", "updateSelectionInfo", (void*) WaypointInfoHudPaintable_updateSelectionInfo);
+    java_register_method("WaypointInfoHudPaintable", "setRtsLayer", (void*) WaypointInfoHudPaintable_setRtsLayer);
+    java_register_method("WaypointInfoHudPaintable", "getRtsLayer", (void*) WaypointInfoHudPaintable_getRtsLayer);
+    java_register_method("WaypointInfoHudPaintable", "paint", (void*) WaypointInfoHudPaintable_paint);
+}
 
 static void WaypointInfoHudPaintable_initFields(WaypointInfoHudPaintable* this) {
     
-    this->rtsLayerP = NullPathFindingLayer_NULL_PATH_FINDING_LAYER;
+    this->rtsLayerP = (NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
     this->textLine2Y = 0;
 }
 
 
 void WaypointInfoHudPaintable_init(WaypointInfoHudPaintable* this) {
+    WaypointInfoHudPaintable_register();
     SelectionHudPaintable_init(&this->base);
     WaypointInfoHudPaintable_initFields(this);
-        this->keyvalueDrawString = KeyValueDrawString_new("Owner: ", this->textX);
+        this->keyvalueDrawString = KeyValueDrawString_new("Owner: ", this->base.textX);
 }
 
 WaypointInfoHudPaintable* WaypointInfoHudPaintable_new(void) {
-    WaypointInfoHudPaintable* this = calloc(1, sizeof(WaypointInfoHudPaintable));
+    WaypointInfoHudPaintable* this = java_object_alloc(sizeof(WaypointInfoHudPaintable), "WaypointInfoHudPaintable");
     WaypointInfoHudPaintable_init(this);
     return this;
 }
@@ -72,15 +89,15 @@ WaypointInfoHudPaintable* WaypointInfoHudPaintable_new(void) {
 void WaypointInfoHudPaintable_updateMeasurement(WaypointInfoHudPaintable* this, Graphics* graphics) {
         SelectionHudPaintable_updateMeasurement((&this->base), graphics);
         Font* font = Graphics_getFont(graphics);
-        this->textLine2Y = (this->y + Font_getHeight(font));
+        this->textLine2Y = (this->base.y + Font_getHeight(font));
 }
 
 
 void WaypointInfoHudPaintable_updateSelectionInfo(WaypointInfoHudPaintable* this) {
         RTSLayer* rtsLayer = ((RTSLayer*) this->rtsLayerP);
-        WaypointInfoHudPaintable_setName(this, RTSLayer_getName(rtsLayer));
-        WaypointInfoHudPaintable_setAnimationInterface(this, RTSLayer_getVerticleBuildAnimationInterface(rtsLayer));
-        KeyValueDrawString_update(this->keyvalueDrawString, JAVA_CALL(RTSLayer_getParentLayer(rtsLayer), getName));
+        SelectionHudPaintable_setName((void*) this, MultiPlayerGameLayer_getName(rtsLayer));
+        SelectionHudPaintable_setAnimationInterface((void*) this, RTSLayer_getVerticleBuildAnimationInterface(rtsLayer));
+        KeyValueDrawString_update(this->keyvalueDrawString, PathFindingLayerInterface_getName(RTSLayer_getParentLayer(rtsLayer)));
 }
 
 
@@ -97,6 +114,6 @@ PathFindingLayerInterface* WaypointInfoHudPaintable_getRtsLayer(WaypointInfoHudP
 void WaypointInfoHudPaintable_paint(WaypointInfoHudPaintable* this, Graphics* graphics) {
         SelectionHudPaintable_paint((&this->base), graphics);
         KeyValueDrawString_paint(this->keyvalueDrawString, graphics, this->textLine2Y);
-        JAVA_CALL(WaypointInfoHudPaintable_getAnimationInterface(this), paintXY, graphics, this->imageX, this->y);
+        Animation_paintXY(SelectionHudPaintable_getAnimationInterface((void*) this), graphics, this->base.imageX, this->base.y);
 }
 

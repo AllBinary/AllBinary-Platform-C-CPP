@@ -1,66 +1,57 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
+#include "org/allbinary/game/layer/TiledLayerUtil.h"
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct TiledLayerUtil TiledLayerUtil;
-struct TiledLayerUtil {
-    char unused;
-};
 
 static TiledLayerUtil* TiledLayerUtil_instance;
 
-TiledLayerUtil* TiledLayerUtil_new(void);
-TiledLayerUtil* TiledLayerUtil_getInstance(void);
-int32_t TiledLayerUtil_keepOnBorderdMapX(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t x, int32_t width, int32_t mapBorderBufferWidth);
-int32_t TiledLayerUtil_keepOnBorderdMapY(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t y, int32_t height, int32_t mapBorderBufferHeight);
-int32_t TiledLayerUtil_keepOnMapX(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t x, int32_t width);
-int32_t TiledLayerUtil_keepOnMapY(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t y, int32_t height);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void TiledLayerUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     TiledLayerUtil_instance = TiledLayerUtil_new();
 }
 
+void TiledLayerUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TiledLayerUtil", nullptr);
+    java_register_method("TiledLayerUtil", "<new>", (void*) TiledLayerUtil_new);
+    java_register_method("TiledLayerUtil", "keepOnBorderdMapX", (void*) TiledLayerUtil_keepOnBorderdMapX);
+    java_register_method("TiledLayerUtil", "keepOnBorderdMapY", (void*) TiledLayerUtil_keepOnBorderdMapY);
+    java_register_method("TiledLayerUtil", "keepOnMapX", (void*) TiledLayerUtil_keepOnMapX);
+    java_register_method("TiledLayerUtil", "keepOnMapY", (void*) TiledLayerUtil_keepOnMapY);
+}
+
 void TiledLayerUtil_init(TiledLayerUtil* this) {
+    TiledLayerUtil_register();
 }
 
 TiledLayerUtil* TiledLayerUtil_new(void) {
-    TiledLayerUtil* this = calloc(1, sizeof(TiledLayerUtil));
+    TiledLayerUtil* this = java_object_alloc(sizeof(TiledLayerUtil), "TiledLayerUtil");
     TiledLayerUtil_init(this);
     return this;
 }
 
 
 TiledLayerUtil* TiledLayerUtil_getInstance(void) {
-        return TiledLayerUtil_instance;
+        return (TiledLayerUtil_staticInit(), TiledLayerUtil_instance);
 }
 
 
 int32_t TiledLayerUtil_keepOnBorderdMapX(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t x, int32_t width, int32_t mapBorderBufferWidth) {
         int32_t newX = x;
-        int32_t maxRight = AllBinaryTiledLayer_getWidth(terrainTiledLayer) - width - mapBorderBufferWidth;
+        int32_t maxRight = Layer_getWidth(terrainTiledLayer) - width - mapBorderBufferWidth;
         if (x + width > maxRight) {
             newX = maxRight;
         }
@@ -73,7 +64,7 @@ int32_t TiledLayerUtil_keepOnBorderdMapX(TiledLayerUtil* this, AllBinaryTiledLay
 
 int32_t TiledLayerUtil_keepOnBorderdMapY(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t y, int32_t height, int32_t mapBorderBufferHeight) {
         int32_t newY = y;
-        int32_t maxBottom = AllBinaryTiledLayer_getHeight(terrainTiledLayer) - height - mapBorderBufferHeight;
+        int32_t maxBottom = Layer_getHeight(terrainTiledLayer) - height - mapBorderBufferHeight;
         if (y + height > maxBottom) {
             newY = maxBottom;
         }
@@ -86,7 +77,7 @@ int32_t TiledLayerUtil_keepOnBorderdMapY(TiledLayerUtil* this, AllBinaryTiledLay
 
 int32_t TiledLayerUtil_keepOnMapX(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t x, int32_t width) {
         int32_t newX = x;
-        int32_t maxRight = AllBinaryTiledLayer_getWidth(terrainTiledLayer) - width;
+        int32_t maxRight = Layer_getWidth(terrainTiledLayer) - width;
         if (x >= maxRight) {
             newX = maxRight;
         }
@@ -99,7 +90,7 @@ int32_t TiledLayerUtil_keepOnMapX(TiledLayerUtil* this, AllBinaryTiledLayer* ter
 
 int32_t TiledLayerUtil_keepOnMapY(TiledLayerUtil* this, AllBinaryTiledLayer* terrainTiledLayer, int32_t y, int32_t height) {
         int32_t newY = y;
-        int32_t maxBottom = AllBinaryTiledLayer_getHeight(terrainTiledLayer) - height;
+        int32_t maxBottom = Layer_getHeight(terrainTiledLayer) - height;
         if (y >= maxBottom) {
             newY = maxBottom;
         }

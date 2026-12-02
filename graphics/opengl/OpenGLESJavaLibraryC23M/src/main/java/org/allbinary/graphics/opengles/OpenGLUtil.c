@@ -1,16 +1,7 @@
 // Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/khronos/opengles/GL10.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/graphics/opengles/OpenGLUtil.h"
+#include "javax/microedition/khronos/opengles/GL10.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/device/LoadTextures.h"
 #include "org/allbinary/device/OpenGLESGraphics.h"
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
@@ -29,39 +20,52 @@
 #include "org/allbinary/thread/SynchObject.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#include "org/allbinary/graphics/opengles/OpenGLCapabilities.h"
+#include "org/allbinary/graphics/opengles/OpenGLLogUtil.h"
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
 
-typedef struct OpenGLUtil OpenGLUtil;
-struct OpenGLUtil {
-    LogUtil* logUtil;
-    CommonStrings* commonStrings;
-    RendererStrings* renderStrings;
-    CanvasStrings* canvasStrings;
-    DisplayInfoSingleton* displayInfoSingleton;
-    PreResourceImageUtil* preResourceImageUtil;
-    SynchObject* lockObject;
-    SynchObject* anyType;
-    BasicArrayList* list;
-    BasicArrayList* runnableList;
-    bool created;
-    bool surfaceCreatedAndInitialized;
-};
 
 static OpenGLUtil* OpenGLUtil_instance;
 
-OpenGLUtil* OpenGLUtil_new(void);
-OpenGLUtil* OpenGLUtil_getInstance(void);
-void OpenGLUtil_onSurfaceCreated(OpenGLUtil* this, GL10* gl);
-void OpenGLUtil_onSurfaceCreated(OpenGLUtil* this, GL10* gl, LoadTextures* loadTextures);
-void OpenGLUtil_onSurfaceChanged(OpenGLUtil* this, GL10* gl, OpenGLESGraphics* graphics);
-Image* OpenGLUtil_addImage(OpenGLUtil* this, Image* image);
-void OpenGLUtil_clear(OpenGLUtil* this);
-void OpenGLUtil_addRunnable(OpenGLUtil* this, Runnable* runnable);
+
+
+
+
+
+
+
 static void OpenGLUtil_processRunnables(OpenGLUtil* this);
+
 static void OpenGLUtil_set(OpenGLUtil* this, GL10* gl);
 
-// Static fields with runtime initializers: call this once at startup
 void OpenGLUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     OpenGLUtil_instance = OpenGLUtil_new();
+}
+
+void OpenGLUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("OpenGLUtil", nullptr);
+    java_register_method("OpenGLUtil", "<new>", (void*) OpenGLUtil_new);
+    java_register_method("OpenGLUtil", "onSurfaceCreated", (void*) OpenGLUtil_onSurfaceCreated2);
+    java_register_method("OpenGLUtil", "onSurfaceCreated@2", (void*) OpenGLUtil_onSurfaceCreated2);
+    java_register_method("OpenGLUtil", "onSurfaceCreated@3", (void*) OpenGLUtil_onSurfaceCreated3);
+    java_register_method("OpenGLUtil", "onSurfaceChanged", (void*) OpenGLUtil_onSurfaceChanged);
+    java_register_method("OpenGLUtil", "addImage", (void*) OpenGLUtil_addImage);
+    java_register_method("OpenGLUtil", "clear", (void*) OpenGLUtil_clear);
+    java_register_method("OpenGLUtil", "addRunnable", (void*) OpenGLUtil_addRunnable);
+    java_register_method("OpenGLUtil", "processRunnables", (void*) OpenGLUtil_processRunnables);
+    java_register_method("OpenGLUtil", "set", (void*) OpenGLUtil_set);
 }
 
 static void OpenGLUtil_initFields(OpenGLUtil* this) {
@@ -80,26 +84,27 @@ static void OpenGLUtil_initFields(OpenGLUtil* this) {
 }
 
 void OpenGLUtil_init(OpenGLUtil* this) {
+    OpenGLUtil_register();
     OpenGLUtil_initFields(this);
 }
 
 OpenGLUtil* OpenGLUtil_new(void) {
-    OpenGLUtil* this = calloc(1, sizeof(OpenGLUtil));
+    OpenGLUtil* this = java_object_alloc(sizeof(OpenGLUtil), "OpenGLUtil");
     OpenGLUtil_init(this);
     return this;
 }
 
 
 OpenGLUtil* OpenGLUtil_getInstance(void) {
-        return OpenGLUtil_instance;
+        return (OpenGLUtil_staticInit(), OpenGLUtil_instance);
 }
 
 
-void OpenGLUtil_onSurfaceCreated(OpenGLUtil* this, GL10* gl) {
+void OpenGLUtil_onSurfaceCreated2(OpenGLUtil* this, GL10* gl) {
         JAVA_TRY {
             if (!this->created) {
                 this->created = true;
-                PreLogUtil_put(java_concat(java_string_of(CommonLabels_getInstance()->START_LABEL), OpenGLCapabilities_toString(OpenGLCapabilities_getInstance())), this, this->renderStrings->ON_SURFACE_CREATED);
+                PreLogUtil_put(java_concat(java_string_of(CommonLabels_getInstance()->START_LABEL), java_string_of(OpenGLCapabilities_getInstance())), this, this->renderStrings->ON_SURFACE_CREATED);
             }
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->logUtil, this->commonStrings->EXCEPTION, this, this->renderStrings->ON_SURFACE_CREATED, e);
@@ -108,7 +113,7 @@ void OpenGLUtil_onSurfaceCreated(OpenGLUtil* this, GL10* gl) {
 
 
 // Java overloaded method: C needs a different name
-void OpenGLUtil_onSurfaceCreated(OpenGLUtil* this, GL10* gl, LoadTextures* loadTextures) {
+void OpenGLUtil_onSurfaceCreated3(OpenGLUtil* this, GL10* gl, LoadTextures* loadTextures) {
         JAVA_TRY {
             LoadTextures_load(loadTextures, gl);
             OpenGLLogUtil_logError(OpenGLLogUtil_getInstance(), gl);
@@ -121,7 +126,7 @@ void OpenGLUtil_onSurfaceCreated(OpenGLUtil* this, GL10* gl, LoadTextures* loadT
 // throws Exception
 void OpenGLUtil_onSurfaceChanged(OpenGLUtil* this, GL10* gl, OpenGLESGraphics* graphics) {
         if (!this->surfaceCreatedAndInitialized) {
-            OpenGLESGraphics_init(graphics);
+            OpenGLESGraphics_initMethod(graphics);
             this->surfaceCreatedAndInitialized = true;
         }
         OpenGLESGraphics_update(graphics);
@@ -189,7 +194,7 @@ static void OpenGLUtil_set(OpenGLUtil* this, GL10* gl) {
         OpenGLESImage* image = nullptr;
         for (int32_t index2 = 0; index2 < size; index2++) {
             image = ((OpenGLESImage*) BasicArrayList_get(this->list, index2));
-            Image_set(image, gl);
+            OpenGLESImage_set(image, gl);
         }
 }
 

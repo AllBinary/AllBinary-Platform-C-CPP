@@ -1,45 +1,71 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/WaypointPathRunnable.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#if __has_include("org/allbinary/game/layer/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/WaypointRunnableLogHelper.h")
+#include "org/allbinary/logic/communication/log/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointRunnableLogHelper.h")
+#include "org/allbinary/string/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBase.h")
+#include "org/allbinary/game/layer/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/WaypointBase.h")
+#include "org/allbinary/logic/communication/log/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointBase.h")
+#include "org/allbinary/string/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointBase.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/WaypointRunnableLogHelper.h")
+#include "org/allbinary/logic/communication/log/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointRunnableLogHelper.h")
+#include "org/allbinary/string/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h"
+#endif
 
-typedef struct WaypointPathRunnable WaypointPathRunnable;
-struct WaypointPathRunnable {
-    WaypointPathRunnableBase base;
-    LogUtil* logUtil;
-};
 
 
-WaypointPathRunnable* WaypointPathRunnable_new(void);
 
-void WaypointPathRunnable_init(WaypointPathRunnable* this);
-void WaypointPathRunnable_run(WaypointPathRunnable* this);
-bool WaypointPathRunnable_isDone(WaypointPathRunnable* this);
+
+
+void WaypointPathRunnable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void WaypointPathRunnable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WaypointPathRunnable", "WaypointPathRunnableBase");
+    java_register_method("WaypointPathRunnable", "<new>", (void*) WaypointPathRunnable_new);
+    java_register_method("WaypointPathRunnable", "run", (void*) WaypointPathRunnable_run);
+    java_register_method("WaypointPathRunnable", "isDone", (void*) WaypointPathRunnable_isDone);
+}
 
 static void WaypointPathRunnable_initFields(WaypointPathRunnable* this) {
     this->logUtil = LogUtil_getInstance();
@@ -47,12 +73,13 @@ static void WaypointPathRunnable_initFields(WaypointPathRunnable* this) {
 
 
 void WaypointPathRunnable_init(WaypointPathRunnable* this) {
+    WaypointPathRunnable_register();
     WaypointPathRunnableBase_init(&this->base);
     WaypointPathRunnable_initFields(this);
 }
 
 WaypointPathRunnable* WaypointPathRunnable_new(void) {
-    WaypointPathRunnable* this = calloc(1, sizeof(WaypointPathRunnable));
+    WaypointPathRunnable* this = java_object_alloc(sizeof(WaypointPathRunnable), "WaypointPathRunnable");
     WaypointPathRunnable_init(this);
     return this;
 }
@@ -60,19 +87,19 @@ WaypointPathRunnable* WaypointPathRunnable_new(void) {
 
 void WaypointPathRunnable_run(WaypointPathRunnable* this) {
         JAVA_TRY {
-            JAVA_CALL(JAVA_CALL(this->pathFindingLayer, getWaypointRunnableLogHelper), start, this->pathFindingLayer);
-            WaypointBehaviorBase* waypointBehavior = JAVA_CALL(this->pathFindingLayer, getWaypointBehavior);
-            GeographicMapCellPosition* geographicMapCellPosition = JAVA_CALL(this->pathFindingLayer, getCurrentGeographicMapCellPosition);
+            WaypointRunnableLogHelper_start(WaypointLayerInterface_getWaypointRunnableLogHelper(this->base.pathFindingLayer), this->base.pathFindingLayer);
+            WaypointBehaviorBase* waypointBehavior = WaypointLayerInterface_getWaypointBehavior(this->base.pathFindingLayer);
+            GeographicMapCellPosition* geographicMapCellPosition = WaypointLayerInterface_getCurrentGeographicMapCellPosition(this->base.pathFindingLayer);
             if (geographicMapCellPosition == nullptr) {
                 java_throw(java_exception_new("Exception", "Should never be running here"));
             }
-            WaypointBehaviorBase_setWaypointPathsList(waypointBehavior, JAVA_CALL(JAVA_CALL(JAVA_CALL(this->targetPathFindingLayer, getWaypointBehavior), getWaypoint), getPathsListRunnable, geographicMapCellPosition));
-            JAVA_CALL(JAVA_CALL(this->pathFindingLayer, getWaypointRunnableLogHelper), end, this->pathFindingLayer);
-            java_sleep(15LL + (this->priorityP * 2));
+            WaypointBehaviorBase_setWaypointPathsList(waypointBehavior, WaypointBase_getPathsListRunnable(WaypointBehaviorBase_getWaypoint(WaypointLayerInterface_getWaypointBehavior(this->base.targetPathFindingLayer)), geographicMapCellPosition));
+            WaypointRunnableLogHelper_end(WaypointLayerInterface_getWaypointRunnableLogHelper(this->base.pathFindingLayer), this->base.pathFindingLayer);
+            java_sleep(15LL + (this->base.priorityP * 2));
         } JAVA_CATCH(Exception, e) {
             CommonStrings* commonStrings = CommonStrings_getInstance();
             LogUtil_put(this->logUtil, commonStrings->EXCEPTION, this, commonStrings->RUN, e);
-            WaypointPathRunnable_setRunning(this, false);
+            WaypointPathRunnableBase_setRunning((void*) this, false);
         } JAVA_END_TRY;
 }
 

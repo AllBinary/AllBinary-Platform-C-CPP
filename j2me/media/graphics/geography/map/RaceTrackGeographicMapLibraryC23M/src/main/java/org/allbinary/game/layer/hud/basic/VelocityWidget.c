@@ -1,63 +1,54 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.hud.basic
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Font.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/hud/basic/VelocityWidget.h"
+#include "javax/microedition/lcdui/Font.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
-#include "org/allbinary/game/graphics/hud/BasicHud.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/logic/math/MathUtil.h"
 #include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
 #include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-
-typedef struct VelocityWidget VelocityWidget;
-struct VelocityWidget {
-    BasicHud base;
-    uint16_t* KILOMETERS_PER_HOUR_STR;
-    int32_t totalChars;
-    int32_t velocity;
-    int32_t maxVelocity;
-    uint16_t* string;
-    int32_t totalDigits;
-    int32_t powerOfTenVelocity;
-    PrimitiveLongUtil* primitiveLongUtil;
-    int32_t offset;
-    int32_t offset2;
-};
+#if __has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h")
+#include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
+#endif
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
+#include "org/allbinary/logic/math/MathUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureUtil.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
+#endif
 
 
-VelocityWidget* VelocityWidget_new(int32_t powerOfTenVelocity, int32_t location, int32_t direction, BasicColor* basicColor);
 
-void VelocityWidget_init(VelocityWidget* this, int32_t powerOfTenVelocity, int32_t location, int32_t direction, BasicColor* basicColor);
-void VelocityWidget_updateMeasurement(VelocityWidget* this, Graphics* graphics);
-int32_t VelocityWidget_get(VelocityWidget* this);
-void VelocityWidget_add(VelocityWidget* this, int32_t value);
-void VelocityWidget_set(VelocityWidget* this, int32_t value);
-void VelocityWidget_reduce(VelocityWidget* this, int32_t value);
-void VelocityWidget_paint(VelocityWidget* this, Graphics* graphics);
+
+
+
+
+
+
+
+void VelocityWidget_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void VelocityWidget_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("VelocityWidget", "BasicHud");
+    java_register_method("VelocityWidget", "updateMeasurement", (void*) VelocityWidget_updateMeasurement);
+    java_register_method("VelocityWidget", "get", (void*) VelocityWidget_get);
+    java_register_method("VelocityWidget", "add", (void*) VelocityWidget_add);
+    java_register_method("VelocityWidget", "set", (void*) VelocityWidget_set);
+    java_register_method("VelocityWidget", "reduce", (void*) VelocityWidget_reduce);
+    java_register_method("VelocityWidget", "paint", (void*) VelocityWidget_paint);
+}
 
 static void VelocityWidget_initFields(VelocityWidget* this) {
     this->KILOMETERS_PER_HOUR_STR = ((uint16_t*) java_array_from(sizeof(uint16_t), sizeof((uint16_t[]){ u' ', u'k', u'm', u'/', u'h' }) / sizeof(uint16_t), (uint16_t[]){ u' ', u'k', u'm', u'/', u'h' }));
@@ -74,17 +65,18 @@ static void VelocityWidget_initFields(VelocityWidget* this) {
 
 
 void VelocityWidget_init(VelocityWidget* this, int32_t powerOfTenVelocity, int32_t location, int32_t direction, BasicColor* basicColor) {
+    VelocityWidget_register();
         BasicHud_init(&this->base, location, direction, 2, basicColor);
         VelocityWidget_initFields(this);
         this->powerOfTenVelocity = powerOfTenVelocity;
         this->maxVelocity = powerOfTenVelocity;
         this->velocity = 0;
         this->primitiveLongUtil = PrimitiveLongUtil_createPowerOfTen(powerOfTenVelocity);
-        this->updateMaxHeight = 14;
+        this->base.updateMaxHeight = 14;
 }
 
 VelocityWidget* VelocityWidget_new(int32_t powerOfTenVelocity, int32_t location, int32_t direction, BasicColor* basicColor) {
-    VelocityWidget* this = calloc(1, sizeof(VelocityWidget));
+    VelocityWidget* this = java_object_alloc(sizeof(VelocityWidget), "VelocityWidget");
     VelocityWidget_init(this, powerOfTenVelocity, location, direction, basicColor);
     return this;
 }
@@ -92,7 +84,7 @@ VelocityWidget* VelocityWidget_new(int32_t powerOfTenVelocity, int32_t location,
 
 void VelocityWidget_updateMeasurement(VelocityWidget* this, Graphics* graphics) {
         Font* font = Graphics_getFont(graphics);
-        this->updateMaxWidth = Font_getSize(font) * (5 + MathUtil_getTotalDigits(MathUtil_getInstance(), this->powerOfTenVelocity) + 1);
+        this->base.updateMaxWidth = Font_getSize(font) * (5 + MathUtil_getTotalDigits(MathUtil_getInstance(), this->powerOfTenVelocity) + 1);
         BasicHud_updateMeasurement((&this->base), graphics);
         this->offset = MyFontProcessor_defaultStringWidth(font, PrimitiveLongUtil_getMaxDigits(this->primitiveLongUtil)) + MyFontProcessor_defaultStringWidth(font, 2);
         this->offset2 = this->offset - MyFontProcessor_defaultStringWidth(font, this->totalDigits) - MyFontProcessor_defaultStringWidth(font, 2);
@@ -122,7 +114,7 @@ void VelocityWidget_set(VelocityWidget* this, int32_t value) {
             } else {
                 this->totalDigits = PrimitiveLongUtil_getCurrentTotalDigits(this->primitiveLongUtil);
             }
-            this->myFontProcessor = this->updateMyFontProcessor;
+            this->base.myFontProcessor = this->base.updateMyFontProcessor;
         }
 }
 

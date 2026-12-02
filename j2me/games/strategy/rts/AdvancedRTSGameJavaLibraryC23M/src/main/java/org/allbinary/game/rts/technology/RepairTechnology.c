@@ -1,53 +1,50 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.rts.technology
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/game/layer/RTSInterface.h"
-
-typedef struct RepairTechnology RepairTechnology;
-struct RepairTechnology {
-    RTSInterface RTSInterface_interface;
-    int32_t level;
-    int32_t maxLevel;
-};
+#include "org/allbinary/game/rts/technology/RepairTechnology.h"
+#include "org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h"
 
 
-RepairTechnology* RepairTechnology_new(int32_t maxLevel);
 
-void RepairTechnology_init(RepairTechnology* this, int32_t maxLevel);
-bool RepairTechnology_isCompleted(RepairTechnology* this);
-int32_t RepairTechnology_getPercentComplete(RepairTechnology* this);
-int32_t RepairTechnology_getLevel(RepairTechnology* this);
-int32_t RepairTechnology_getMaxLevel(RepairTechnology* this);
-int32_t RepairTechnology_getCost(RepairTechnology* this);
-void RepairTechnology_downgrade(RepairTechnology* this);
-int32_t RepairTechnology_getDowngradeCost(RepairTechnology* this);
-bool RepairTechnology_isDowngradeable(RepairTechnology* this);
-int32_t RepairTechnology_getUpgradeCost(RepairTechnology* this);
-bool RepairTechnology_isUpgradeable(RepairTechnology* this);
-void RepairTechnology_upgrade(RepairTechnology* this);
-bool RepairTechnology_isSelfUpgradeable(RepairTechnology* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+void RepairTechnology_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RepairTechnology_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RepairTechnology", nullptr);
+    java_register_method("RepairTechnology", "isCompleted", (void*) RepairTechnology_isCompleted);
+    java_register_method("RepairTechnology", "getPercentComplete", (void*) RepairTechnology_getPercentComplete);
+    java_register_method("RepairTechnology", "getLevel", (void*) RepairTechnology_getLevel);
+    java_register_method("RepairTechnology", "getMaxLevel", (void*) RepairTechnology_getMaxLevel);
+    java_register_method("RepairTechnology", "getCost", (void*) RepairTechnology_getCost);
+    java_register_method("RepairTechnology", "downgrade", (void*) RepairTechnology_downgrade);
+    java_register_method("RepairTechnology", "getDowngradeCost", (void*) RepairTechnology_getDowngradeCost);
+    java_register_method("RepairTechnology", "isDowngradeable", (void*) RepairTechnology_isDowngradeable);
+    java_register_method("RepairTechnology", "getUpgradeCost", (void*) RepairTechnology_getUpgradeCost);
+    java_register_method("RepairTechnology", "isUpgradeable", (void*) RepairTechnology_isUpgradeable);
+    java_register_method("RepairTechnology", "upgrade", (void*) RepairTechnology_upgrade);
+    java_register_method("RepairTechnology", "isSelfUpgradeable", (void*) RepairTechnology_isSelfUpgradeable);
+}
 
 static void RepairTechnology_initFields(RepairTechnology* this) {
     this->level = 0;
@@ -56,12 +53,13 @@ static void RepairTechnology_initFields(RepairTechnology* this) {
 
 
 void RepairTechnology_init(RepairTechnology* this, int32_t maxLevel) {
+    RepairTechnology_register();
     RepairTechnology_initFields(this);
         this->maxLevel = maxLevel;
 }
 
 RepairTechnology* RepairTechnology_new(int32_t maxLevel) {
-    RepairTechnology* this = calloc(1, sizeof(RepairTechnology));
+    RepairTechnology* this = java_object_alloc(sizeof(RepairTechnology), "RepairTechnology");
     RepairTechnology_init(this, maxLevel);
     return this;
 }

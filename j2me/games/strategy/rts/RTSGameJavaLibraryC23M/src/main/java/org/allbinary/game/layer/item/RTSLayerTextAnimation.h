@@ -1,0 +1,70 @@
+#ifndef ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERTEXTANIMATION_H
+#define ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERTEXTANIMATION_H
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.item
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct Font Font;
+typedef struct Graphics Graphics;
+typedef struct Image Image;
+typedef struct Animation Animation;
+typedef struct MyFontProcessor MyFontProcessor;
+typedef struct UpdateMyFontInterface UpdateMyFontInterface;
+typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#include "org/allbinary/animation/Animation.h"
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+
+typedef struct RTSLayerTextAnimation RTSLayerTextAnimation;
+struct RTSLayerTextAnimation {
+    Animation base;
+    UpdateMyFontInterface UpdateMyFontInterface_interface;
+    Image* image;
+    const char* text;
+    MyFontProcessor* myFontProcessor;
+    int32_t fontHeight;
+};
+
+
+RTSLayerTextAnimation* RTSLayerTextAnimation_new(const char* text, Image* image);
+
+void RTSLayerTextAnimation_init(RTSLayerTextAnimation* this, const char* text, Image* image);
+
+void RTSLayerTextAnimation_updateMeasurement(RTSLayerTextAnimation* this, Graphics* graphics);
+
+void RTSLayerTextAnimation_paintXY(RTSLayerTextAnimation* this, Graphics* graphics, int32_t x, int32_t y);
+#define RTSLayerTextAnimation_new2 RTSLayerTextAnimation_new
+#define RTSLayerTextAnimation_init2 RTSLayerTextAnimation_init
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void RTSLayerTextAnimation_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void RTSLayerTextAnimation_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERTEXTANIMATION_H

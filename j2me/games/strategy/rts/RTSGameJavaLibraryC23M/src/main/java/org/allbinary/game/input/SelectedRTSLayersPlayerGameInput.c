@@ -1,29 +1,6 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Canvas.h"
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#include "javax/microedition/lcdui/Canvas.h"
 #include "org/allbinary/game/layer/RTSGameStrings.h"
 #include "org/allbinary/game/layer/RTSLayer.h"
 #include "org/allbinary/game/layer/RTSLayerInfoPaintable.h"
@@ -51,44 +28,124 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#include "org/allbinary/game/input/GameInputProcessor.h"
+#include "org/allbinary/game/input/InputFactory.h"
+#include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerUpgradeGameInputProcessor.h"
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.h"
+#include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/InputFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/InputFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/InputFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/InputFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct SelectedRTSLayersPlayerGameInput SelectedRTSLayersPlayerGameInput;
-struct SelectedRTSLayersPlayerGameInput {
-    PlayerGameInput base;
-    GameInputProcessor** inputProcessorArray;
-    BasicArrayList* list;
-    bool isSingleKeyProcessing;
-    BasicArrayList* selectedRTSLayersList;
-    BasicArrayList* preSelectedRTSLayersList;
-    BasicArrayList* paintSelectedRTSLayersList;
-    RTSPlayerLayerInterface* rtsPlayerLayerInterface;
-    Visitor* selectRTSLayerVisitorInterface;
-    GameNotificationEvent* upgradeGameNotificationEvent;
-    GameNotificationEvent* noMoneyGameNotificationEvent;
-    GameNotificationEvent* downgradeGameNotificationEvent;
-};
 
 
-SelectedRTSLayersPlayerGameInput* SelectedRTSLayersPlayerGameInput_new(RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, BasicArrayList* list, int32_t playerInputId, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface);
 
-void SelectedRTSLayersPlayerGameInput_init(SelectedRTSLayersPlayerGameInput* this, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, BasicArrayList* list, int32_t playerInputId, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface);
-void SelectedRTSLayersPlayerGameInput_setAllBinaryGameLayerManager(SelectedRTSLayersPlayerGameInput* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-bool SelectedRTSLayersPlayerGameInput_isSelected(SelectedRTSLayersPlayerGameInput* this, RTSLayer* rtsLayer);
-void SelectedRTSLayersPlayerGameInput_upgrade(SelectedRTSLayersPlayerGameInput* this);
-void SelectedRTSLayersPlayerGameInput_downgrade(SelectedRTSLayersPlayerGameInput* this);
-void SelectedRTSLayersPlayerGameInput_initInputProcessors(SelectedRTSLayersPlayerGameInput* this);
-void SelectedRTSLayersPlayerGameInput_processInputKey(SelectedRTSLayersPlayerGameInput* this, int32_t key);
-void SelectedRTSLayersPlayerGameInput_processInput(SelectedRTSLayersPlayerGameInput* this, AllBinaryLayerManager* layerManager);
-BasicArrayList* SelectedRTSLayersPlayerGameInput_getSelectedBasicArrayList(SelectedRTSLayersPlayerGameInput* this);
-void SelectedRTSLayersPlayerGameInput_addSelectedRTSLayer(SelectedRTSLayersPlayerGameInput* this, RTSLayer* selectedLayer);
-void SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(SelectedRTSLayersPlayerGameInput* this, CollidableDestroyableDamageableLayer* selectedLayer);
-CollidableDestroyableDamageableLayer* SelectedRTSLayersPlayerGameInput_getLastSelectedRtsLayer(SelectedRTSLayersPlayerGameInput* this);
-void SelectedRTSLayersPlayerGameInput_selectAllPreselected(SelectedRTSLayersPlayerGameInput* this);
-void SelectedRTSLayersPlayerGameInput_deselectAllPreselected(SelectedRTSLayersPlayerGameInput* this);
-void SelectedRTSLayersPlayerGameInput_deselectAll(SelectedRTSLayersPlayerGameInput* this);
-bool SelectedRTSLayersPlayerGameInput_isAnyRTSLayerSelected(SelectedRTSLayersPlayerGameInput* this);
-BasicArrayList* SelectedRTSLayersPlayerGameInput_getPaintSelectedRTSLayersList(SelectedRTSLayersPlayerGameInput* this);
-BasicArrayList* SelectedRTSLayersPlayerGameInput_getPreSelectedRTSLayersList(SelectedRTSLayersPlayerGameInput* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void SelectedRTSLayersPlayerGameInput_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void SelectedRTSLayersPlayerGameInput_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("SelectedRTSLayersPlayerGameInput", "PlayerGameInput");
+    java_register_method("SelectedRTSLayersPlayerGameInput", "setAllBinaryGameLayerManager", (void*) SelectedRTSLayersPlayerGameInput_setAllBinaryGameLayerManager);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "isSelected", (void*) SelectedRTSLayersPlayerGameInput_isSelected);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "upgrade", (void*) SelectedRTSLayersPlayerGameInput_upgrade);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "downgrade", (void*) SelectedRTSLayersPlayerGameInput_downgrade);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "initInputProcessors", (void*) SelectedRTSLayersPlayerGameInput_initInputProcessors);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "processInputKey", (void*) SelectedRTSLayersPlayerGameInput_processInputKey);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "processInput", (void*) SelectedRTSLayersPlayerGameInput_processInput);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "getSelectedBasicArrayList", (void*) SelectedRTSLayersPlayerGameInput_getSelectedBasicArrayList);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "addSelectedRTSLayer", (void*) SelectedRTSLayersPlayerGameInput_addSelectedRTSLayer);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "setSelectedRTSLayer", (void*) SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "getLastSelectedRtsLayer", (void*) SelectedRTSLayersPlayerGameInput_getLastSelectedRtsLayer);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "selectAllPreselected", (void*) SelectedRTSLayersPlayerGameInput_selectAllPreselected);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "deselectAllPreselected", (void*) SelectedRTSLayersPlayerGameInput_deselectAllPreselected);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "deselectAll", (void*) SelectedRTSLayersPlayerGameInput_deselectAll);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "isAnyRTSLayerSelected", (void*) SelectedRTSLayersPlayerGameInput_isAnyRTSLayerSelected);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "getPaintSelectedRTSLayersList", (void*) SelectedRTSLayersPlayerGameInput_getPaintSelectedRTSLayersList);
+    java_register_method("SelectedRTSLayersPlayerGameInput", "getPreSelectedRTSLayersList", (void*) SelectedRTSLayersPlayerGameInput_getPreSelectedRTSLayersList);
+}
 
 static void SelectedRTSLayersPlayerGameInput_initFields(SelectedRTSLayersPlayerGameInput* this) {
     this->inputProcessorArray = ((GameInputProcessor**) java_array_new(sizeof(GameInputProcessor*), InputFactory_getInstance()->MAX));
@@ -106,6 +163,7 @@ static void SelectedRTSLayersPlayerGameInput_initFields(SelectedRTSLayersPlayerG
 
 
 void SelectedRTSLayersPlayerGameInput_init(SelectedRTSLayersPlayerGameInput* this, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, BasicArrayList* list, int32_t playerInputId, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface) {
+    SelectedRTSLayersPlayerGameInput_register();
         PlayerGameInput_init(&this->base, list, BasicArrayListD_new(), playerInputId);
         SelectedRTSLayersPlayerGameInput_initFields(this);
         SelectedRTSLayersPlayerGameInput_initInputProcessors(this);
@@ -120,7 +178,7 @@ void SelectedRTSLayersPlayerGameInput_init(SelectedRTSLayersPlayerGameInput* thi
 }
 
 SelectedRTSLayersPlayerGameInput* SelectedRTSLayersPlayerGameInput_new(RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, BasicArrayList* list, int32_t playerInputId, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface) {
-    SelectedRTSLayersPlayerGameInput* this = calloc(1, sizeof(SelectedRTSLayersPlayerGameInput));
+    SelectedRTSLayersPlayerGameInput* this = java_object_alloc(sizeof(SelectedRTSLayersPlayerGameInput), "SelectedRTSLayersPlayerGameInput");
     SelectedRTSLayersPlayerGameInput_init(this, towerInfoPaintable, rtsPlayerLayerInterface, list, playerInputId, selectRTSLayerVisitorFactoryInterface);
     return this;
 }
@@ -201,16 +259,16 @@ void SelectedRTSLayersPlayerGameInput_downgrade(SelectedRTSLayersPlayerGameInput
 
 
 void SelectedRTSLayersPlayerGameInput_initInputProcessors(SelectedRTSLayersPlayerGameInput* this) {
-        this->inputProcessorArray[Canvas_KEY_NUM1] = SelectedRTSLayersPlayerUpgradeGameInputProcessor_new(this);
-        this->inputProcessorArray[Canvas_KEY_NUM3] = SelectedRTSLayersPlayerDowngradeGameInputProcessor_new(this);
-        GameInputProcessorUtil_init(this->inputProcessorArray);
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM1)] = SelectedRTSLayersPlayerUpgradeGameInputProcessor_new(this);
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM3)] = SelectedRTSLayersPlayerDowngradeGameInputProcessor_new(this);
+        GameInputProcessorUtil_initMethod(this->inputProcessorArray);
 }
 
 
 // throws Exception
 void SelectedRTSLayersPlayerGameInput_processInputKey(SelectedRTSLayersPlayerGameInput* this, int32_t key) {
         if (this->selectedRTSLayersList != nullptr) {
-            JAVA_CALL(this->inputProcessorArray[key], processEvent, AllBinaryGameLayerManager_getNullInstance(), GameKeyEvent_NONE);
+            GameInputProcessor_processEvent(this->inputProcessorArray[key], AllBinaryGameLayerManager_getNullInstance(), (GameKeyEvent_staticInit(), GameKeyEvent_NONE));
         }
 }
 
@@ -226,12 +284,12 @@ void SelectedRTSLayersPlayerGameInput_processInput(SelectedRTSLayersPlayerGameIn
                 SelectedRTSLayersPlayerGameInput_processInputKey(this, key);
             }
             if (this->isSingleKeyProcessing) {
-                SelectedRTSLayersPlayerGameInput_clear(this);
+                PlayerGameInput_clear((void*) this);
             } else {
-                SelectedRTSLayersPlayerGameInput_update(this);
+                PlayerGameInput_update((void*) this);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, this->gameInputStrings->PROCESS_INPUT, e);
+            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, this->base.gameInputStrings->PROCESS_INPUT, e);
         } JAVA_END_TRY;
 }
 
@@ -259,18 +317,18 @@ void SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(SelectedRTSLayersPlaye
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Selected Layer: ");
         if (selectedLayer != nullptr) {
-            StringMaker_append(stringBuffer, RTSLayer_getName(selectedLayer));
+            StringMaker_append(stringBuffer, CollidableDestroyableDamageableLayer_getName(selectedLayer));
         }
-        JAVA_CALL(this->logUtil, putF, StringMaker_toString(stringBuffer), this, "setSelectedRTSLayer");
+        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "setSelectedRTSLayer");
         this->paintSelectedRTSLayersList = BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance());
         Visitor_visit(this->selectRTSLayerVisitorInterface, selectedLayer);
         SelectedRTSLayersPlayerGameInput_deselectAll(this);
         if (BasicArrayList_size(this->selectedRTSLayersList) > 0) {
-            JAVA_CALL(SelectedRTSLayersPlayerGameInput_getPreSelectedRTSLayersList(this), clear);
+            BasicArrayList_clear(SelectedRTSLayersPlayerGameInput_getPreSelectedRTSLayersList(this));
             BasicArrayList* tempList = SelectedRTSLayersPlayerGameInput_getPreSelectedRTSLayersList(this);
             this->preSelectedRTSLayersList = this->selectedRTSLayersList;
             this->selectedRTSLayersList = tempList;
-            JAVA_CALL(this->logUtil, putF, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Preselected: "), append, BasicArrayList_toString(this->preSelectedRTSLayersList)), toString), this, "setSelectedRTSLayer");
+            JAVA_CALL(this->base.logUtil, putF, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Preselected: "), java_string_of(this->preSelectedRTSLayersList))), this, "setSelectedRTSLayer");
         }
         if (selectedLayer != CollidableDestroyableDamageableLayer_getNullInstance()) {
             BasicArrayList_add(this->selectedRTSLayersList, selectedLayer);
@@ -291,8 +349,8 @@ CollidableDestroyableDamageableLayer* SelectedRTSLayersPlayerGameInput_getLastSe
 void SelectedRTSLayersPlayerGameInput_selectAllPreselected(SelectedRTSLayersPlayerGameInput* this) {
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Select all Preselected: ");
-        StringMaker_append(stringBuffer, BasicArrayList_toString(this->preSelectedRTSLayersList));
-        JAVA_CALL(this->logUtil, putF, StringMaker_toString(stringBuffer), this, "selectAllPreselected");
+        StringMaker_append(stringBuffer, java_string_of(this->preSelectedRTSLayersList));
+        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "selectAllPreselected");
         for (int32_t index = BasicArrayList_size(this->preSelectedRTSLayersList) - 1; index >= 0; index--) {
             RTSLayer* rtsLayer = ((RTSLayer*) BasicArrayList_get(this->preSelectedRTSLayersList, index));
             RTSLayer_select(rtsLayer);
@@ -303,8 +361,8 @@ void SelectedRTSLayersPlayerGameInput_selectAllPreselected(SelectedRTSLayersPlay
 void SelectedRTSLayersPlayerGameInput_deselectAllPreselected(SelectedRTSLayersPlayerGameInput* this) {
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Deselect all Preselected: ");
-        StringMaker_append(stringBuffer, BasicArrayList_toString(this->preSelectedRTSLayersList));
-        JAVA_CALL(this->logUtil, putF, StringMaker_toString(stringBuffer), this, "deselectAllPreselected");
+        StringMaker_append(stringBuffer, java_string_of(this->preSelectedRTSLayersList));
+        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "deselectAllPreselected");
         for (int32_t index = BasicArrayList_size(this->preSelectedRTSLayersList) - 1; index >= 0; index--) {
             RTSLayer* rtsLayer = ((RTSLayer*) BasicArrayList_get(this->preSelectedRTSLayersList, index));
             RTSLayer_deselect(rtsLayer);

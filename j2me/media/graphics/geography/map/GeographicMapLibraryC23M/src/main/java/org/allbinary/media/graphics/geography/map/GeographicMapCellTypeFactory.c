@@ -1,50 +1,41 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
 
-typedef struct GeographicMapCellTypeFactory GeographicMapCellTypeFactory;
-struct GeographicMapCellTypeFactory {
-    LogUtil* logUtil;
-    GeographicMapCellType** geographicMapCellTypeArray;
-};
 
 static GeographicMapCellTypeFactory* GeographicMapCellTypeFactory_instance;
 
-GeographicMapCellTypeFactory* GeographicMapCellTypeFactory_new(void);
-GeographicMapCellTypeFactory* GeographicMapCellTypeFactory_getInstance(void);
-GeographicMapCellType* GeographicMapCellTypeFactory_get(GeographicMapCellTypeFactory* this, int32_t type);
-GeographicMapCellType** GeographicMapCellTypeFactory_getGeographicMapCellTypeArray(GeographicMapCellTypeFactory* this);
-int32_t GeographicMapCellTypeFactory_getStartType(GeographicMapCellTypeFactory* this);
-int32_t GeographicMapCellTypeFactory_getEndType(GeographicMapCellTypeFactory* this);
-int32_t GeographicMapCellTypeFactory_getEmptyType(GeographicMapCellTypeFactory* this);
-bool GeographicMapCellTypeFactory_isPath(GeographicMapCellTypeFactory* this, GeographicMapCellType* cellType);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
 void GeographicMapCellTypeFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicMapCellTypeFactory_instance = GeographicMapCellTypeFactory_new();
+}
+
+void GeographicMapCellTypeFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapCellTypeFactory", nullptr);
+    java_register_method("GeographicMapCellTypeFactory", "<new>", (void*) GeographicMapCellTypeFactory_new);
+    java_register_method("GeographicMapCellTypeFactory", "get", (void*) GeographicMapCellTypeFactory_get);
+    java_register_method("GeographicMapCellTypeFactory", "getGeographicMapCellTypeArray", (void*) GeographicMapCellTypeFactory_getGeographicMapCellTypeArray);
+    java_register_method("GeographicMapCellTypeFactory", "getStartType", (void*) GeographicMapCellTypeFactory_getStartType);
+    java_register_method("GeographicMapCellTypeFactory", "getEndType", (void*) GeographicMapCellTypeFactory_getEndType);
+    java_register_method("GeographicMapCellTypeFactory", "getEmptyType", (void*) GeographicMapCellTypeFactory_getEmptyType);
+    java_register_method("GeographicMapCellTypeFactory", "isPath", (void*) GeographicMapCellTypeFactory_isPath);
 }
 
 static void GeographicMapCellTypeFactory_initFields(GeographicMapCellTypeFactory* this) {
@@ -53,18 +44,19 @@ static void GeographicMapCellTypeFactory_initFields(GeographicMapCellTypeFactory
 }
 
 void GeographicMapCellTypeFactory_init(GeographicMapCellTypeFactory* this) {
+    GeographicMapCellTypeFactory_register();
     GeographicMapCellTypeFactory_initFields(this);
 }
 
 GeographicMapCellTypeFactory* GeographicMapCellTypeFactory_new(void) {
-    GeographicMapCellTypeFactory* this = calloc(1, sizeof(GeographicMapCellTypeFactory));
+    GeographicMapCellTypeFactory* this = java_object_alloc(sizeof(GeographicMapCellTypeFactory), "GeographicMapCellTypeFactory");
     GeographicMapCellTypeFactory_init(this);
     return this;
 }
 
 
 GeographicMapCellTypeFactory* GeographicMapCellTypeFactory_getInstance(void) {
-        return GeographicMapCellTypeFactory_instance;
+        return (GeographicMapCellTypeFactory_staticInit(), GeographicMapCellTypeFactory_instance);
 }
 
 

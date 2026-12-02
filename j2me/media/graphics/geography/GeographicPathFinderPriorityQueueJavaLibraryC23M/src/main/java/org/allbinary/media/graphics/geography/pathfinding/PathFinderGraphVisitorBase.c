@@ -1,55 +1,48 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h"
 #include "org/allbinary/util/BasicArrayList.h"
 
-//1.4.2
-typedef struct PathFinderGraphVisitorBase PathFinderGraphVisitorBase;
-struct PathFinderGraphVisitorBase {
-    char unused;
-};
 
 
-PathFinderGraphVisitorBase* PathFinderGraphVisitorBase_new(void);
-void PathFinderGraphVisitorBase_visit(PathFinderGraphVisitorBase* this, Any* graph, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList);
-void PathFinderGraphVisitorBase_fixPath(PathFinderGraphVisitorBase* this, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList, BasicArrayList* pathList);
-bool PathFinderGraphVisitorBase_isValid(PathFinderGraphVisitorBase* this, Any* graphPath);
-const char* PathFinderGraphVisitorBase_getInvalidReason(PathFinderGraphVisitorBase* this, Any* graphPath);
+
+
+
+
+void PathFinderGraphVisitorBase_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathFinderGraphVisitorBase_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFinderGraphVisitorBase", nullptr);
+    java_register_method("PathFinderGraphVisitorBase", "<new>", (void*) PathFinderGraphVisitorBase_new);
+    java_register_method("PathFinderGraphVisitorBase", "visit", (void*) PathFinderGraphVisitorBase_visit);
+    java_register_method("PathFinderGraphVisitorBase", "fixPath", (void*) PathFinderGraphVisitorBase_fixPath);
+    java_register_method("PathFinderGraphVisitorBase", "isValid", (void*) PathFinderGraphVisitorBase_isValid);
+    java_register_method("PathFinderGraphVisitorBase", "getInvalidReason", (void*) PathFinderGraphVisitorBase_getInvalidReason);
+}
 
 void PathFinderGraphVisitorBase_init(PathFinderGraphVisitorBase* this) {
+    PathFinderGraphVisitorBase_register();
 }
 
 PathFinderGraphVisitorBase* PathFinderGraphVisitorBase_new(void) {
-    PathFinderGraphVisitorBase* this = calloc(1, sizeof(PathFinderGraphVisitorBase));
+    PathFinderGraphVisitorBase* this = java_object_alloc(sizeof(PathFinderGraphVisitorBase), "PathFinderGraphVisitorBase");
     PathFinderGraphVisitorBase_init(this);
     return this;
 }
 
 
 // throws Exception
-void PathFinderGraphVisitorBase_visit(PathFinderGraphVisitorBase* this, Any* graph, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList) {
+void PathFinderGraphVisitorBase_visit(PathFinderGraphVisitorBase* this, void* graph, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList) {
         java_throw(java_exception_new("RuntimeException", ""));
 }
 
@@ -60,12 +53,12 @@ void PathFinderGraphVisitorBase_fixPath(PathFinderGraphVisitorBase* this, BasicA
 }
 
 
-bool PathFinderGraphVisitorBase_isValid(PathFinderGraphVisitorBase* this, Any* graphPath) {
+bool PathFinderGraphVisitorBase_isValid(PathFinderGraphVisitorBase* this, void* graphPath) {
         java_throw(java_exception_new("RuntimeException", ""));
 }
 
 
-const char* PathFinderGraphVisitorBase_getInvalidReason(PathFinderGraphVisitorBase* this, Any* graphPath) {
+const char* PathFinderGraphVisitorBase_getInvalidReason(PathFinderGraphVisitorBase* this, void* graphPath) {
         java_throw(java_exception_new("RuntimeException", ""));
 }
 

@@ -1,31 +1,7 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/RTSLayer.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/game/input/form/RTSFormInput.h"
-#include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/IndexedAnimation.h"
@@ -38,16 +14,13 @@
 #include "org/allbinary/game/health/Health.h"
 #include "org/allbinary/game/identification/Group.h"
 #include "org/allbinary/game/identification/GroupFactory.h"
-#include "org/allbinary/game/input/GameInputInterface.h"
 #include "org/allbinary/game/input/GameInputProcessor.h"
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
-#include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
 #include "org/allbinary/game/input/InputFactory.h"
 #include "org/allbinary/game/input/form/NullRTSFormInputFactory.h"
 #include "org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h"
 #include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
 #include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
-#include "org/allbinary/game/tick/TickableInterface.h"
 #include "org/allbinary/game/tracking/TrackingEvent.h"
 #include "org/allbinary/game/view/TileLayerPositionIntoViewPosition.h"
 #include "org/allbinary/graphics/Rectangle.h"
@@ -70,141 +43,227 @@
 #include "org/allbinary/view/ViewPositionBase.h"
 #include "org/allbinary/game/layer/RTSInterface.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#include "org/allbinary/game/layer/GeographicMapCellPositionArea.h"
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#include "org/allbinary/game/layer/RTSLayerUtil.h"
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#if __has_include("org/allbinary/game/identification/GroupFactory.h")
+#include "org/allbinary/game/identification/GroupFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
+#include "org/allbinary/game/input/InputFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
+#if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
+#include "org/allbinary/view/event/ViewPositionEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h")
+#include "org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
+#include "org/allbinary/view/event/ViewPositionEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
+#endif
 
-typedef struct RTSLayer RTSLayer;
-struct RTSLayer {
-    MultiPlayerGameLayer base;
-    TickableInterface TickableInterface_interface;
-    GameInputInterface GameInputInterface_interface;
-    GameKeyEventSourceInterface GameKeyEventSourceInterface_interface;
-    RTSInterface RTSInterface_interface;
-    PathFindingLayerInterface PathFindingLayerInterface_interface;
-    bool debug;
-    bool showMoreCaptionStates;
-    GameInputProcessor** inputProcessorArray;
-    RTSLayer2LogHelper* rtsLayer2LogHelper;
-    WaypointLogHelper* waypointLogHelperP;
-    Waypoint2LogHelper* waypoint2LogHelperP;
-    WaypointRunnableLogHelper* waypointRunnableLogHelperP;
-    RTSFormInput* rtsFormInput;
-    IndexedAnimation* verticleBuildAnimationInterface;
-    Animation* rangeAnimation;
-    Animation* initRangeAnimation;
-    Animation* sensorRangeAnimation;
-    Animation* initSensorRangeAnimation;
-    Animation* baseAnimationInterface;
-    TimeDelayHelper* buildFrameTimeHelper;
-    Animation* buildAnimationInterface;
-    Animation* animationInterface;
-    IndexedAnimation* initAnimationInterface;
-    IndexedAnimation* indexedButShouldBeRotationAnimationInterface;
-    IndexedAnimation* emptyAnimationInterface;
-    IndexedAnimation* destroyAnimationInterface;
-    TimeDelayHelper* fireTimeHelper;
-    const char* rootName;
-    ABHashtable* hashtable;
-    int32_t BUILD_VALUE;
-    GeographicMapCellPositionAreaBase* geographicMapCellPositionAreaBase;
-    Health* healthInterface;
-    int32_t level;
-    int32_t maxLevel;
-    int32_t hackVerticleBuild;
-    int32_t slightAngle;
-    int32_t percentCompleteP;
-    bool destroyed;
-    bool selected;
-    RTSLayerUtil* rtsLayerUtil;
-    LayerDistanceUtil* layerDistanceUtil;
-};
 
 static constexpr int32_t RTSLayer_id = 0;
-constexpr int32_t RTSLayer_MAIN_INDEX = 0;
-constexpr int32_t RTSLayer_SECONDARY_INDEX = 1;
 
-RTSLayer* RTSLayer_new(RemoteInfo* remoteInfo, Group** groupInterface, const char* rootName, const char* name, Health* healthInterface, RTSFormInput* rtsFormInput, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y, ViewPositionBase* viewPosition);
-RTSLayer* RTSLayer_createSimulatedInstance(RemoteInfo* remoteInfo);
 
-void RTSLayer_init(RTSLayer* this, RemoteInfo* remoteInfo, Group** groupInterface, const char* rootName, const char* name, Health* healthInterface, RTSFormInput* rtsFormInput, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y, ViewPositionBase* viewPosition);
-void RTSLayer_setAllBinaryGameLayerManager(RTSLayer* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void RTSLayer_updateWaypointBehavior(RTSLayer* this, BasicGeographicMap* geographicMapInterface);
-void RTSLayer_construct(RTSLayer* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface);
-void RTSLayer_select(RTSLayer* this);
-void RTSLayer_deselect(RTSLayer* this);
-void RTSLayer_setSelected(RTSLayer* this, bool selected);
-bool RTSLayer_isSelected(RTSLayer* this);
-int32_t RTSLayer_getPercentComplete(RTSLayer* this);
-ScrollSelectionForm* RTSLayer_getScrollSelectionForm(RTSLayer* this);
-void RTSLayer_initInputProcessors(RTSLayer* this);
-void RTSLayer_processBuiltTick(RTSLayer* this, AllBinaryLayerManager* allBinaryLayerManager);
-void RTSLayer_processTick(RTSLayer* this, AllBinaryLayerManager* allBinaryLayerManager);
-void RTSLayer_processInput(RTSLayer* this, AllBinaryLayerManager* layerManager);
-void RTSLayer_reload(RTSLayer* this);
-void RTSLayer_onMovement(RTSLayer* this, TrackingEvent* trackingEvent);
-void RTSLayer_onMovementFound(RTSLayer* this, TrackingEvent* trackingEvent);
-void RTSLayer_paint(RTSLayer* this, Graphics* graphics);
-void RTSLayer_damage(RTSLayer* this, int32_t damage, int32_t damageType);
-int32_t RTSLayer_getSourceId(RTSLayer* this);
-void RTSLayer_downgrade(RTSLayer* this);
-void RTSLayer_upgrade(RTSLayer* this);
-bool RTSLayer_isCompleted(RTSLayer* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 static void RTSLayer_build(RTSLayer* this);
-bool RTSLayer_isSelfUpgradeable(RTSLayer* this);
-int32_t RTSLayer_getCost(RTSLayer* this);
-int32_t RTSLayer_getDowngradeCost(RTSLayer* this);
-int32_t RTSLayer_getUpgradeCost(RTSLayer* this);
-bool RTSLayer_isUpgradeable(RTSLayer* this);
-bool RTSLayer_isDowngradeable(RTSLayer* this);
-int32_t RTSLayer_getLevel(RTSLayer* this);
-void RTSLayer_setLevel(RTSLayer* this, int32_t level);
-Animation* RTSLayer_getVerticleBuildAnimationInterface(RTSLayer* this);
-Animation* RTSLayer_getAnimationInterface(RTSLayer* this);
-void RTSLayer_setAnimationInterface(RTSLayer* this, Animation* animationInterface);
-void RTSLayer_setTarget(RTSLayer* this, PathFindingLayerInterface* targetGameLayer);
-SelectionHudPaintable* RTSLayer_createHudPaintable(RTSLayer* this);
-SelectionHudPaintable* RTSLayer_getHudPaintable(RTSLayer* this);
-int32_t RTSLayer_getMaxLevel(RTSLayer* this);
-void RTSLayer_setMaxLevel(RTSLayer* this, int32_t maxLevel);
-Health* RTSLayer_getHealthInterface(RTSLayer* this);
-void RTSLayer_setHealthInterface(RTSLayer* this, Health* healthInterface);
-RTSFormInput* RTSLayer_getRTSFormInput(RTSLayer* this);
-bool RTSLayer_isDestroyed(RTSLayer* this);
-void RTSLayer_setDestroyed(RTSLayer* this, bool destroyed);
-BasicArrayList* RTSLayer_getEndGeographicMapCellPositionList(RTSLayer* this);
-GeographicMapCellPositionAreaBase* RTSLayer_getGeographicMapCellPositionArea(RTSLayer* this);
-bool RTSLayer_shouldHandleStartSameAsEnd(RTSLayer* this);
-void RTSLayer_handleCost(RTSLayer* this, PathFindingLayerInterface* ownerLayer);
-WaypointBehaviorBase* RTSLayer_getWaypointBehavior(RTSLayer* this);
-PathFindingLayerInterface* RTSLayer_getParentLayer(RTSLayer* this);
-RTSLayer2LogHelper* RTSLayer_getRTSLayer2LogHelper(RTSLayer* this);
-WaypointLogHelper* RTSLayer_getWaypointLogHelper(RTSLayer* this);
-Waypoint2LogHelper* RTSLayer_getWaypoint2LogHelper(RTSLayer* this);
-WaypointRunnableLogHelper* RTSLayer_getWaypointRunnableLogHelper(RTSLayer* this);
-bool RTSLayer_shouldAddWaypointFromBuilding(RTSLayer* this);
-CaptionAnimationHelperBase* RTSLayer_getCaptionAnimationHelper(RTSLayer* this);
-bool RTSLayer_isShowMoreCaptionStates(RTSLayer* this);
-void RTSLayer_init(RTSLayer* this, GeographicMapCellHistory* geographicMapCellHistory, BasicArrayList* geographicMapCellPositionBasicArrayList);
-GeographicMapCellPosition* RTSLayer_getCurrentGeographicMapCellPosition(RTSLayer* this);
-GeographicMapCellPosition* RTSLayer_getTopLeftGeographicMapCellPosition(RTSLayer* this);
-BasicArrayList* RTSLayer_getMoveOutOfBuildAreaPath(RTSLayer* this, GeographicMapCellPosition* geographicMapCellPosition);
-void RTSLayer_setClosestGeographicMapCellHistory(RTSLayer* this, BasicArrayList* pathsList);
-void RTSLayer_teleportTo(RTSLayer* this, GeographicMapCellPosition* geographicMapCellPosition);
-void RTSLayer_setLoad(RTSLayer* this, int32_t resource);
-BasicArrayList* RTSLayer_getSurroundingGeographicMapCellPositionList(RTSLayer* this);
-void RTSLayer_trackTo(RTSLayer* this, const char* reason);
-void RTSLayer_trackToDXY(RTSLayer* this, int32_t dx, int32_t dy);
-bool RTSLayer_isWaypointListEmptyOrOnlyTargets(RTSLayer* this);
-TrackingEvent* RTSLayer_getTrackingEvent(RTSLayer* this);
-bool RTSLayer_buildingChase(RTSLayer* this, AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
-void RTSLayer_allStop(RTSLayer* this);
-int32_t RTSLayer_getMinStaticType(void);
-int32_t RTSLayer_getMaxStaticType(void);
-bool RTSLayer_isRTSLayer(AllBinaryLayer* layerInterface);
-bool RTSLayer_implmentsTickableInterface(RTSLayer* this);
-bool RTSLayer_implmentsGameInputInterface(RTSLayer* this);
-const char* RTSLayer_getRootName(RTSLayer* this);
-RotationAnimation* RTSLayer_getRotationAnimationInterface(RTSLayer* this);
-void RTSLayer_setFrame(RTSLayer* this, int32_t index);
-void RTSLayer_setRotationAnimationInterface(RTSLayer* this, RotationAnimation* rotationAnimationInterface);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void RTSLayer_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RTSLayer_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSLayer", "MultiPlayerGameLayer");
+    java_register_method("RTSLayer", "setAllBinaryGameLayerManager", (void*) RTSLayer_setAllBinaryGameLayerManager);
+    java_register_method("RTSLayer", "updateWaypointBehavior", (void*) RTSLayer_updateWaypointBehavior);
+    java_register_method("RTSLayer", "construct", (void*) RTSLayer_construct);
+    java_register_method("RTSLayer", "select", (void*) RTSLayer_select);
+    java_register_method("RTSLayer", "deselect", (void*) RTSLayer_deselect);
+    java_register_method("RTSLayer", "setSelected", (void*) RTSLayer_setSelected);
+    java_register_method("RTSLayer", "isSelected", (void*) RTSLayer_isSelected);
+    java_register_method("RTSLayer", "getPercentComplete", (void*) RTSLayer_getPercentComplete);
+    java_register_method("RTSLayer", "getScrollSelectionForm", (void*) RTSLayer_getScrollSelectionForm);
+    java_register_method("RTSLayer", "initInputProcessors", (void*) RTSLayer_initInputProcessors);
+    java_register_method("RTSLayer", "processBuiltTick", (void*) RTSLayer_processBuiltTick);
+    java_register_method("RTSLayer", "processTick", (void*) RTSLayer_processTick);
+    java_register_method("RTSLayer", "processInput", (void*) RTSLayer_processInput);
+    java_register_method("RTSLayer", "reload", (void*) RTSLayer_reload);
+    java_register_method("RTSLayer", "onMovement", (void*) RTSLayer_onMovement);
+    java_register_method("RTSLayer", "onMovementFound", (void*) RTSLayer_onMovementFound);
+    java_register_method("RTSLayer", "paint", (void*) RTSLayer_paint);
+    java_register_method("RTSLayer", "damage", (void*) RTSLayer_damage);
+    java_register_method("RTSLayer", "getSourceId", (void*) RTSLayer_getSourceId);
+    java_register_method("RTSLayer", "downgrade", (void*) RTSLayer_downgrade);
+    java_register_method("RTSLayer", "upgrade", (void*) RTSLayer_upgrade);
+    java_register_method("RTSLayer", "isCompleted", (void*) RTSLayer_isCompleted);
+    java_register_method("RTSLayer", "build", (void*) RTSLayer_build);
+    java_register_method("RTSLayer", "isSelfUpgradeable", (void*) RTSLayer_isSelfUpgradeable);
+    java_register_method("RTSLayer", "getCost", (void*) RTSLayer_getCost);
+    java_register_method("RTSLayer", "getDowngradeCost", (void*) RTSLayer_getDowngradeCost);
+    java_register_method("RTSLayer", "getUpgradeCost", (void*) RTSLayer_getUpgradeCost);
+    java_register_method("RTSLayer", "isUpgradeable", (void*) RTSLayer_isUpgradeable);
+    java_register_method("RTSLayer", "isDowngradeable", (void*) RTSLayer_isDowngradeable);
+    java_register_method("RTSLayer", "getLevel", (void*) RTSLayer_getLevel);
+    java_register_method("RTSLayer", "setLevel", (void*) RTSLayer_setLevel);
+    java_register_method("RTSLayer", "getVerticleBuildAnimationInterface", (void*) RTSLayer_getVerticleBuildAnimationInterface);
+    java_register_method("RTSLayer", "getAnimationInterface", (void*) RTSLayer_getAnimationInterface);
+    java_register_method("RTSLayer", "setAnimationInterface", (void*) RTSLayer_setAnimationInterface);
+    java_register_method("RTSLayer", "setTarget", (void*) RTSLayer_setTarget);
+    java_register_method("RTSLayer", "createHudPaintable", (void*) RTSLayer_createHudPaintable);
+    java_register_method("RTSLayer", "getHudPaintable", (void*) RTSLayer_getHudPaintable);
+    java_register_method("RTSLayer", "getMaxLevel", (void*) RTSLayer_getMaxLevel);
+    java_register_method("RTSLayer", "setMaxLevel", (void*) RTSLayer_setMaxLevel);
+    java_register_method("RTSLayer", "getHealthInterface", (void*) RTSLayer_getHealthInterface);
+    java_register_method("RTSLayer", "setHealthInterface", (void*) RTSLayer_setHealthInterface);
+    java_register_method("RTSLayer", "getRTSFormInput", (void*) RTSLayer_getRTSFormInput);
+    java_register_method("RTSLayer", "isDestroyed", (void*) RTSLayer_isDestroyed);
+    java_register_method("RTSLayer", "setDestroyed", (void*) RTSLayer_setDestroyed);
+    java_register_method("RTSLayer", "getEndGeographicMapCellPositionList", (void*) RTSLayer_getEndGeographicMapCellPositionList);
+    java_register_method("RTSLayer", "getGeographicMapCellPositionArea", (void*) RTSLayer_getGeographicMapCellPositionArea);
+    java_register_method("RTSLayer", "shouldHandleStartSameAsEnd", (void*) RTSLayer_shouldHandleStartSameAsEnd);
+    java_register_method("RTSLayer", "handleCost", (void*) RTSLayer_handleCost);
+    java_register_method("RTSLayer", "getWaypointBehavior", (void*) RTSLayer_getWaypointBehavior);
+    java_register_method("RTSLayer", "getParentLayer", (void*) RTSLayer_getParentLayer);
+    java_register_method("RTSLayer", "getRTSLayer2LogHelper", (void*) RTSLayer_getRTSLayer2LogHelper);
+    java_register_method("RTSLayer", "getWaypointLogHelper", (void*) RTSLayer_getWaypointLogHelper);
+    java_register_method("RTSLayer", "getWaypoint2LogHelper", (void*) RTSLayer_getWaypoint2LogHelper);
+    java_register_method("RTSLayer", "getWaypointRunnableLogHelper", (void*) RTSLayer_getWaypointRunnableLogHelper);
+    java_register_method("RTSLayer", "shouldAddWaypointFromBuilding", (void*) RTSLayer_shouldAddWaypointFromBuilding);
+    java_register_method("RTSLayer", "getCaptionAnimationHelper", (void*) RTSLayer_getCaptionAnimationHelper);
+    java_register_method("RTSLayer", "isShowMoreCaptionStates", (void*) RTSLayer_isShowMoreCaptionStates);
+    java_register_method("RTSLayer", "init", (void*) RTSLayer_initMethod);
+    java_register_method("RTSLayer", "getCurrentGeographicMapCellPosition", (void*) RTSLayer_getCurrentGeographicMapCellPosition);
+    java_register_method("RTSLayer", "getTopLeftGeographicMapCellPosition", (void*) RTSLayer_getTopLeftGeographicMapCellPosition);
+    java_register_method("RTSLayer", "getMoveOutOfBuildAreaPath", (void*) RTSLayer_getMoveOutOfBuildAreaPath);
+    java_register_method("RTSLayer", "setClosestGeographicMapCellHistory", (void*) RTSLayer_setClosestGeographicMapCellHistory);
+    java_register_method("RTSLayer", "teleportTo", (void*) RTSLayer_teleportTo);
+    java_register_method("RTSLayer", "setLoad", (void*) RTSLayer_setLoad);
+    java_register_method("RTSLayer", "getSurroundingGeographicMapCellPositionList", (void*) RTSLayer_getSurroundingGeographicMapCellPositionList);
+    java_register_method("RTSLayer", "trackTo", (void*) RTSLayer_trackTo);
+    java_register_method("RTSLayer", "trackToDXY", (void*) RTSLayer_trackToDXY);
+    java_register_method("RTSLayer", "isWaypointListEmptyOrOnlyTargets", (void*) RTSLayer_isWaypointListEmptyOrOnlyTargets);
+    java_register_method("RTSLayer", "getTrackingEvent", (void*) RTSLayer_getTrackingEvent);
+    java_register_method("RTSLayer", "buildingChase", (void*) RTSLayer_buildingChase);
+    java_register_method("RTSLayer", "allStop", (void*) RTSLayer_allStop);
+    java_register_method("RTSLayer", "implmentsTickableInterface", (void*) RTSLayer_implmentsTickableInterface);
+    java_register_method("RTSLayer", "implmentsGameInputInterface", (void*) RTSLayer_implmentsGameInputInterface);
+    java_register_method("RTSLayer", "getRootName", (void*) RTSLayer_getRootName);
+    java_register_method("RTSLayer", "getRotationAnimationInterface", (void*) RTSLayer_getRotationAnimationInterface);
+    java_register_method("RTSLayer", "setFrame", (void*) RTSLayer_setFrame);
+    java_register_method("RTSLayer", "setRotationAnimationInterface", (void*) RTSLayer_setRotationAnimationInterface);
+}
 
 static void RTSLayer_initFields(RTSLayer* this) {
     this->debug = true;
@@ -233,7 +292,7 @@ static void RTSLayer_initFields(RTSLayer* this) {
     this->hashtable = StdUtil_createHashtable(StdUtil_getInstance());
     this->BUILD_VALUE = 63;
     
-    this->healthInterface = Health_NULL_HEALTH;
+    this->healthInterface = (Health_staticInit(), Health_NULL_HEALTH);
     this->level = 1;
     this->maxLevel = 1;
     this->hackVerticleBuild = this->BUILD_VALUE;
@@ -250,18 +309,19 @@ static void RTSLayer_initFields(RTSLayer* this) {
 RTSLayer* RTSLayer_createSimulatedInstance(RemoteInfo* remoteInfo) {
         AnimationInterfaceFactoryInterface* nullAnimationInterfaceFactoryInterface = NullAnimationFactory_getFactoryInstance();
         AnimationInterfaceFactoryInterface* nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_getFactoryInstance();
-        return RTSLayer_new(RemoteInfo_REMOTE_INFO, GroupFactory_getInstance()->NULL_GROUP_ARRAY, StringUtil_getInstance()->EMPTY_STRING, StringUtil_getInstance()->EMPTY_STRING, Health_NULL_HEALTH, NullRTSFormInputFactory_getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_getFactoryInstance(), RectangleFactory_SINGLETON, 0, 0, TileLayerPositionIntoViewPosition_new());
+        return RTSLayer_new((RemoteInfo_staticInit(), RemoteInfo_REMOTE_INFO), GroupFactory_getInstance()->NULL_GROUP_ARRAY, StringUtil_getInstance()->EMPTY_STRING, StringUtil_getInstance()->EMPTY_STRING, (Health_staticInit(), Health_NULL_HEALTH), NullRTSFormInputFactory_getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_getFactoryInstance(), (RectangleFactory_staticInit(), RectangleFactory_SINGLETON), 0, 0, TileLayerPositionIntoViewPosition_new());
 }
 
 
 void RTSLayer_init(RTSLayer* this, RemoteInfo* remoteInfo, Group** groupInterface, const char* rootName, const char* name, Health* healthInterface, RTSFormInput* rtsFormInput, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y, ViewPositionBase* viewPosition) {
+    RTSLayer_register();
         MultiPlayerGameLayer_init(&this->base, remoteInfo, groupInterface, name, rectangle, viewPosition);
         RTSLayer_initFields(this);
         RTSLayer_initInputProcessors(this);
         this->rootName = rootName;
         this->healthInterface = healthInterface;
         this->rtsFormInput = rtsFormInput;
-        RTSLayer_setPosition(this, x, y, this->z);
+        MultiPlayerGameLayer_setPosition((void*) this, x, y, this->base.z);
         this->verticleBuildAnimationInterface = ((IndexedAnimation*) AnimationInterfaceFactoryInterface_getInstance(verticleBuildAnimationInterfaceFactoryInterface, 0));
         this->buildAnimationInterface = AnimationInterfaceFactoryInterface_getInstance(buildAnimationInterfaceFactoryInterface, 0);
         this->baseAnimationInterface = AnimationInterfaceFactoryInterface_getInstance(baseAnimationInterfaceFactoryInterface, 0);
@@ -279,7 +339,7 @@ void RTSLayer_init(RTSLayer* this, RemoteInfo* remoteInfo, Group** groupInterfac
 }
 
 RTSLayer* RTSLayer_new(RemoteInfo* remoteInfo, Group** groupInterface, const char* rootName, const char* name, Health* healthInterface, RTSFormInput* rtsFormInput, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y, ViewPositionBase* viewPosition) {
-    RTSLayer* this = calloc(1, sizeof(RTSLayer));
+    RTSLayer* this = java_object_alloc(sizeof(RTSLayer), "RTSLayer");
     RTSLayer_init(this, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
     return this;
 }
@@ -288,10 +348,10 @@ RTSLayer* RTSLayer_new(RemoteInfo* remoteInfo, Group** groupInterface, const cha
 // throws Exception
 void RTSLayer_setAllBinaryGameLayerManager(RTSLayer* this, AllBinaryGameLayerManager* allBinaryGameLayerManager) {
         MultiPlayerGameLayer_setAllBinaryGameLayerManager((&this->base), allBinaryGameLayerManager);
-        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->allBinaryGameLayerManagerP);
+        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.allBinaryGameLayerManagerP);
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
         AllBinaryTiledLayer* tiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
-        TileLayerPositionIntoViewPosition* viewPosition2 = ((TileLayerPositionIntoViewPosition*) RTSLayer_getViewPosition(this));
+        TileLayerPositionIntoViewPosition* viewPosition2 = ((TileLayerPositionIntoViewPosition*) MultiPlayerGameLayer_getViewPosition((void*) this));
         TileLayerPositionIntoViewPosition_setTiledLayer(viewPosition2, tiledLayer);
         RTSLayer_updateWaypointBehavior(this, geographicMapInterface);
 }
@@ -347,7 +407,7 @@ ScrollSelectionForm* RTSLayer_getScrollSelectionForm(RTSLayer* this) {
 
 
 void RTSLayer_initInputProcessors(RTSLayer* this) {
-        GameInputProcessorUtil_init(this->inputProcessorArray);
+        GameInputProcessorUtil_initMethod(this->inputProcessorArray);
 }
 
 
@@ -365,7 +425,7 @@ void RTSLayer_processTick(RTSLayer* this, AllBinaryLayerManager* allBinaryLayerM
                 RTSLayer_build(this);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, "processTick", e);
+            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, "processTick", e);
         } JAVA_END_TRY;
 }
 
@@ -390,10 +450,10 @@ void RTSLayer_onMovementFound(RTSLayer* this, TrackingEvent* trackingEvent) {
 
 void RTSLayer_paint(RTSLayer* this, Graphics* graphics) {
         MultiPlayerGameLayer_paintFirst((&this->base), graphics);
-        ViewPositionBase* viewPosition = RTSLayer_getViewPosition(this);
+        ViewPositionBase* viewPosition = MultiPlayerGameLayer_getViewPosition((void*) this);
         int32_t viewX = ViewPositionBase_getX(viewPosition);
         int32_t viewY = ViewPositionBase_getY(viewPosition);
-        JAVA_CALL(RTSLayer_getAnimationInterface(this), paintXY, graphics, viewX, viewY);
+        Animation_paintXY(RTSLayer_getAnimationInterface(this), graphics, viewX, viewY);
 }
 
 
@@ -434,7 +494,7 @@ static void RTSLayer_build(RTSLayer* this) {
             this->hackVerticleBuild++;
         }
         this->percentCompleteP = 100 * this->hackVerticleBuild / this->BUILD_VALUE;
-        JAVA_CALL(RTSLayer_getHudPaintable(this), updateInfo);
+        SelectionHudPaintable_updateInfo(RTSLayer_getHudPaintable(this));
 }
 
 
@@ -626,7 +686,7 @@ bool RTSLayer_isShowMoreCaptionStates(RTSLayer* this) {
 
 
 // throws Exception
-void RTSLayer_init(RTSLayer* this, GeographicMapCellHistory* geographicMapCellHistory, BasicArrayList* geographicMapCellPositionBasicArrayList) {
+void RTSLayer_initMethod(RTSLayer* this, GeographicMapCellHistory* geographicMapCellHistory, BasicArrayList* geographicMapCellPositionBasicArrayList) {
 }
 
 
@@ -736,7 +796,7 @@ RotationAnimation* RTSLayer_getRotationAnimationInterface(RTSLayer* this) {
 
 
 void RTSLayer_setFrame(RTSLayer* this, int32_t index) {
-        JAVA_CALL(RTSLayer_getRotationAnimationInterface(this), setFrame, index);
+        RotationAnimation_setFrame(RTSLayer_getRotationAnimationInterface(this), index);
 }
 
 

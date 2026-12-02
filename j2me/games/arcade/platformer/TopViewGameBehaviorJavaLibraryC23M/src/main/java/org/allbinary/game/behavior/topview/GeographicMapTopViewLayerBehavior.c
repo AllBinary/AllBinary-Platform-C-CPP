@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.behavior.topview
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h"
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
@@ -32,34 +9,61 @@
 #include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellTypeFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/game/behavior/topview/TopViewGameLayerBehavior.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
 
-typedef struct GeographicMapTopViewLayerBehavior GeographicMapTopViewLayerBehavior;
-struct GeographicMapTopViewLayerBehavior {
-    TopViewGameLayerBehavior base;
-};
 
 
-GeographicMapTopViewLayerBehavior* GeographicMapTopViewLayerBehavior_new(int32_t maxGravityActionIndex);
 
-void GeographicMapTopViewLayerBehavior_init(GeographicMapTopViewLayerBehavior* this, int32_t maxGravityActionIndex);
-GeographicMapCellPosition* GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
-GeographicMapCellPosition* GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionIfNotSolidBlockOrOffMap(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
-GeographicMapCellPosition* GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, BasicArrayList* geographicMapCellPositionList, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
-void GeographicMapTopViewLayerBehavior_gravity(GeographicMapTopViewLayerBehavior* this, VelocityProperties* velocityProperties, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition);
-void GeographicMapTopViewLayerBehavior_left(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
-bool GeographicMapTopViewLayerBehavior_move(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
-void GeographicMapTopViewLayerBehavior_moveAndLand(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
-void GeographicMapTopViewLayerBehavior_right(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
-bool GeographicMapTopViewLayerBehavior_hasSolidBlock(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray);
-bool GeographicMapTopViewLayerBehavior_isOffMap(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray);
+
+
+
+
+
+
+
+
+
+
+void GeographicMapTopViewLayerBehavior_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void GeographicMapTopViewLayerBehavior_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapTopViewLayerBehavior", "TopViewGameLayerBehavior");
+    java_register_method("GeographicMapTopViewLayerBehavior", "getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation", (void*) GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation);
+    java_register_method("GeographicMapTopViewLayerBehavior", "getGeographicMapCellPositionIfNotSolidBlockOrOffMap", (void*) GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionIfNotSolidBlockOrOffMap);
+    java_register_method("GeographicMapTopViewLayerBehavior", "getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap", (void*) GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap);
+    java_register_method("GeographicMapTopViewLayerBehavior", "gravity", (void*) GeographicMapTopViewLayerBehavior_gravity);
+    java_register_method("GeographicMapTopViewLayerBehavior", "left", (void*) GeographicMapTopViewLayerBehavior_left);
+    java_register_method("GeographicMapTopViewLayerBehavior", "move", (void*) GeographicMapTopViewLayerBehavior_move);
+    java_register_method("GeographicMapTopViewLayerBehavior", "moveAndLand", (void*) GeographicMapTopViewLayerBehavior_moveAndLand);
+    java_register_method("GeographicMapTopViewLayerBehavior", "right", (void*) GeographicMapTopViewLayerBehavior_right);
+    java_register_method("GeographicMapTopViewLayerBehavior", "hasSolidBlock", (void*) GeographicMapTopViewLayerBehavior_hasSolidBlock);
+    java_register_method("GeographicMapTopViewLayerBehavior", "isOffMap", (void*) GeographicMapTopViewLayerBehavior_isOffMap);
+}
 
 
 void GeographicMapTopViewLayerBehavior_init(GeographicMapTopViewLayerBehavior* this, int32_t maxGravityActionIndex) {
+    GeographicMapTopViewLayerBehavior_register();
         TopViewGameLayerBehavior_init(&this->base, maxGravityActionIndex);
 }
 
 GeographicMapTopViewLayerBehavior* GeographicMapTopViewLayerBehavior_new(int32_t maxGravityActionIndex) {
-    GeographicMapTopViewLayerBehavior* this = calloc(1, sizeof(GeographicMapTopViewLayerBehavior));
+    GeographicMapTopViewLayerBehavior* this = java_object_alloc(sizeof(GeographicMapTopViewLayerBehavior), "GeographicMapTopViewLayerBehavior");
     GeographicMapTopViewLayerBehavior_init(this, maxGravityActionIndex);
     return this;
 }
@@ -67,19 +71,19 @@ GeographicMapTopViewLayerBehavior* GeographicMapTopViewLayerBehavior_new(int32_t
 
 // throws Exception
 GeographicMapCellPosition* GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) {
-        return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
 }
 
 
 // throws Exception
 GeographicMapCellPosition* GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionIfNotSolidBlockOrOffMap(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer) {
-        return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
 }
 
 
 // throws Exception
 GeographicMapCellPosition* GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionFromListIfNotSolidBlockOrOffMap(GeographicMapTopViewLayerBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, BasicArrayList* geographicMapCellPositionList, VelocityProperties* velocityProperties, AllBinaryLayer* layer) {
-        return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+        return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
 }
 
 
@@ -113,8 +117,8 @@ bool GeographicMapTopViewLayerBehavior_hasSolidBlock(GeographicMapTopViewLayerBe
         int32_t size = java_array_length(geographicMapInterfaceArray);
         BasicTopViewGeographicMapCellTypeFactory* basicTopViewGeographicMapCellTypeFactory = nullptr;
         for (int32_t index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory*) JAVA_CALL(geographicMapInterfaceArray[index], getGeographicMapCellTypeFactory));
-            if (JAVA_CALL(basicTopViewGeographicMapCellTypeFactory->BLOCK_CELL_TYPE, isType, geographicMapCellTypeArray[index])) {
+            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory*) BasicGeographicMap_getGeographicMapCellTypeFactory(geographicMapInterfaceArray[index]));
+            if (BasicTopViewGeographicMapCellType_isType(basicTopViewGeographicMapCellTypeFactory->BLOCK_CELL_TYPE, geographicMapCellTypeArray[index])) {
                 return true;
             }
         }
@@ -126,8 +130,8 @@ bool GeographicMapTopViewLayerBehavior_isOffMap(GeographicMapTopViewLayerBehavio
         int32_t size = java_array_length(geographicMapInterfaceArray);
         BasicTopViewGeographicMapCellTypeFactory* basicTopViewGeographicMapCellTypeFactory = nullptr;
         for (int32_t index = 0; index < size; index++) {
-            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory*) JAVA_CALL(geographicMapInterfaceArray[index], getGeographicMapCellTypeFactory));
-            if (JAVA_CALL(basicTopViewGeographicMapCellTypeFactory->OFF_MAP_CELL_TYPE, isType, geographicMapCellTypeArray[index])) {
+            basicTopViewGeographicMapCellTypeFactory = ((BasicTopViewGeographicMapCellTypeFactory*) BasicGeographicMap_getGeographicMapCellTypeFactory(geographicMapInterfaceArray[index]));
+            if (BasicTopViewGeographicMapCellType_isType(basicTopViewGeographicMapCellTypeFactory->OFF_MAP_CELL_TYPE, geographicMapCellTypeArray[index])) {
                 return true;
             }
         }

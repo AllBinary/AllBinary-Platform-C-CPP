@@ -1,0 +1,83 @@
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_EMPTYRACERACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_EMPTYRACERACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellTypeFactory;
+typedef struct RaceTrackGeographicMapCellType RaceTrackGeographicMapCellType;
+typedef struct CommonStrings CommonStrings;
+typedef struct PathFindingNodeCostInfoData PathFindingNodeCostInfoData;
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+
+typedef struct EmptyRaceRaceTrackGeographicMapCellTypeFactory EmptyRaceRaceTrackGeographicMapCellTypeFactory;
+struct EmptyRaceRaceTrackGeographicMapCellTypeFactory {
+    RaceTrackGeographicMapCellTypeFactory base;
+};
+
+
+EmptyRaceRaceTrackGeographicMapCellTypeFactory* EmptyRaceRaceTrackGeographicMapCellTypeFactory_new(void);
+
+EmptyRaceRaceTrackGeographicMapCellTypeFactory* EmptyRaceRaceTrackGeographicMapCellTypeFactory_getInstance(void);
+
+void EmptyRaceRaceTrackGeographicMapCellTypeFactory_init(EmptyRaceRaceTrackGeographicMapCellTypeFactory* this);
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_new0 EmptyRaceRaceTrackGeographicMapCellTypeFactory_new
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_init0 EmptyRaceRaceTrackGeographicMapCellTypeFactory_init
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_getStartType
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_getStartType RaceTrackGeographicMapCellTypeFactory_getStartType
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEndType
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEndType RaceTrackGeographicMapCellTypeFactory_getEndType
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEmptyType
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEmptyType RaceTrackGeographicMapCellTypeFactory_getEmptyType
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_isPath
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_isPath RaceTrackGeographicMapCellTypeFactory_isPath
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_get
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_get GeographicMapCellTypeFactory_get
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_getGeographicMapCellTypeArray
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_getGeographicMapCellTypeArray GeographicMapCellTypeFactory_getGeographicMapCellTypeArray
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_getStartType
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_getStartType GeographicMapCellTypeFactory_getStartType
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEndType
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEndType GeographicMapCellTypeFactory_getEndType
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEmptyType
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_getEmptyType GeographicMapCellTypeFactory_getEmptyType
+#endif
+#ifndef EmptyRaceRaceTrackGeographicMapCellTypeFactory_isPath
+#define EmptyRaceRaceTrackGeographicMapCellTypeFactory_isPath GeographicMapCellTypeFactory_isPath
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void EmptyRaceRaceTrackGeographicMapCellTypeFactory_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void EmptyRaceRaceTrackGeographicMapCellTypeFactory_register(void);
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_EMPTYRACERACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H

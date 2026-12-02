@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack.drop
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackRandomDropCellPositionGenerator.h"
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
@@ -35,31 +12,39 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#if __has_include("org/allbinary/game/layer/drop/DropLayerFactory.h")
+#include "org/allbinary/game/layer/drop/DropLayerFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickupLayerCircularStaticPool.h")
+#include "org/allbinary/game/layer/pickup/PickupLayerCircularStaticPool.h"
+#endif
 
-typedef struct RaceTrackRandomDropCellPositionGenerator RaceTrackRandomDropCellPositionGenerator;
-struct RaceTrackRandomDropCellPositionGenerator {
-    RaceTrackDropCellPositionGenerator base;
-    MyRandomFactory* myRandomFactory;
-    int32_t cellsPerRowOrColumn;
-    int32_t totalCells;
-    int32_t* rowArray;
-    int32_t* columnArray;
-    int32_t cellWidth;
-    int32_t cellHeight;
-};
 
 static RaceTrackRandomDropCellPositionGenerator* RaceTrackRandomDropCellPositionGenerator_SINGLETON;
 
-RaceTrackRandomDropCellPositionGenerator* RaceTrackRandomDropCellPositionGenerator_new(void);
-RaceTrackRandomDropCellPositionGenerator* RaceTrackRandomDropCellPositionGenerator_getInstance(void);
 
-void RaceTrackRandomDropCellPositionGenerator_init(RaceTrackRandomDropCellPositionGenerator* this);
-void RaceTrackRandomDropCellPositionGenerator_update(RaceTrackRandomDropCellPositionGenerator* this, AllBinaryGameLayerManager* allBinaryGameLayerManager, BasicGeographicMap* geographicMapInterface);
-void RaceTrackRandomDropCellPositionGenerator_drop(RaceTrackRandomDropCellPositionGenerator* this, AllBinaryLayerManager* allBinaryLayerManager, int32_t index);
 
-// Static fields with runtime initializers: call this once at startup
+
+
 void RaceTrackRandomDropCellPositionGenerator_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     RaceTrackRandomDropCellPositionGenerator_SINGLETON = RaceTrackRandomDropCellPositionGenerator_new();
+}
+
+void RaceTrackRandomDropCellPositionGenerator_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RaceTrackRandomDropCellPositionGenerator", "RaceTrackDropCellPositionGenerator");
+    java_register_method("RaceTrackRandomDropCellPositionGenerator", "<new>", (void*) RaceTrackRandomDropCellPositionGenerator_new);
+    java_register_method("RaceTrackRandomDropCellPositionGenerator", "update", (void*) RaceTrackRandomDropCellPositionGenerator_update);
+    java_register_method("RaceTrackRandomDropCellPositionGenerator", "drop", (void*) RaceTrackRandomDropCellPositionGenerator_drop);
 }
 
 static void RaceTrackRandomDropCellPositionGenerator_initFields(RaceTrackRandomDropCellPositionGenerator* this) {
@@ -74,17 +59,18 @@ static void RaceTrackRandomDropCellPositionGenerator_initFields(RaceTrackRandomD
 
 
 RaceTrackRandomDropCellPositionGenerator* RaceTrackRandomDropCellPositionGenerator_getInstance(void) {
-        return RaceTrackRandomDropCellPositionGenerator_SINGLETON;
+        return (RaceTrackRandomDropCellPositionGenerator_staticInit(), RaceTrackRandomDropCellPositionGenerator_SINGLETON);
 }
 
 
 void RaceTrackRandomDropCellPositionGenerator_init(RaceTrackRandomDropCellPositionGenerator* this) {
+    RaceTrackRandomDropCellPositionGenerator_register();
     RaceTrackDropCellPositionGenerator_init(&this->base);
     RaceTrackRandomDropCellPositionGenerator_initFields(this);
 }
 
 RaceTrackRandomDropCellPositionGenerator* RaceTrackRandomDropCellPositionGenerator_new(void) {
-    RaceTrackRandomDropCellPositionGenerator* this = calloc(1, sizeof(RaceTrackRandomDropCellPositionGenerator));
+    RaceTrackRandomDropCellPositionGenerator* this = java_object_alloc(sizeof(RaceTrackRandomDropCellPositionGenerator), "RaceTrackRandomDropCellPositionGenerator");
     RaceTrackRandomDropCellPositionGenerator_init(this);
     return this;
 }
@@ -101,7 +87,7 @@ void RaceTrackRandomDropCellPositionGenerator_update(RaceTrackRandomDropCellPosi
 
 // throws Exception
 void RaceTrackRandomDropCellPositionGenerator_drop(RaceTrackRandomDropCellPositionGenerator* this, AllBinaryLayerManager* allBinaryLayerManager, int32_t index) {
-        GeographicMapCellPosition* geographicMapCellPosition = ((GeographicMapCellPosition*) JAVA_CALL(this->list, get, index));
+        GeographicMapCellPosition* geographicMapCellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(this->base.list, index));
         GPoint* point = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
         int32_t randomCell = MyRandomFactory_getAbsoluteNextInt(this->myRandomFactory, this->totalCells);
         int32_t row = this->rowArray[randomCell];
@@ -109,7 +95,7 @@ void RaceTrackRandomDropCellPositionGenerator_drop(RaceTrackRandomDropCellPositi
         int32_t x = GPoint_getX(point) + (row * this->cellWidth);
         int32_t y = GPoint_getY(point) + (column * this->cellHeight);
         PickedUpLayerInterfaceFactoryInterface* pickedUpLayerInterfaceFactory = DropLayerFactory_getRandomInstance(DropLayerFactory_getInstance());
-        AllBinaryTiledLayer* tiledLayer = JAVA_CALL(this->raceTrackGeographicMap, getAllBinaryTiledLayer);
+        AllBinaryTiledLayer* tiledLayer = GeographicMapInterface_getAllBinaryTiledLayer(this->base.raceTrackGeographicMap);
         RaceTrackPickupLayer* pickupLayer = ((RaceTrackPickupLayer*) PickupLayerCircularStaticPool_getInstanceXYZ(PickupLayerCircularStaticPool_getInstance(), pickedUpLayerInterfaceFactory, x, y, AllBinaryTiledLayer_getZP(tiledLayer) + 3));
         RaceTrackPickupLayer_setTiledLayer(pickupLayer, tiledLayer);
         AllBinaryLayerManager_append(allBinaryLayerManager, pickupLayer);

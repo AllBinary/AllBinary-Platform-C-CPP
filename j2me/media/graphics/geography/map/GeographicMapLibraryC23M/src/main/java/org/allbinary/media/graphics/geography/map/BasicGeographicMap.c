@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/layer/Layer.h"
@@ -30,46 +7,80 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapInterface.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 
-typedef struct BasicGeographicMap BasicGeographicMap;
-struct BasicGeographicMap {
-    SimpleGeographicMap base;
-    GeographicMapInterface GeographicMapInterface_interface;
-    MathUtil* mathUtil;
-    BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory;
-    GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface;
-    GeographicMapCellTypeFactory* geographicMapCellTypeFactory;
-};
 
 BasicGeographicMap** BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
 
-BasicGeographicMap* BasicGeographicMap_new(int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory);
 
-void BasicGeographicMap_init(BasicGeographicMap* this, int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory);
-GeographicMapCellPosition* BasicGeographicMap_getCellPosition(BasicGeographicMap* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition);
-GeographicMapCellPosition* BasicGeographicMap_getCellPositionNoThrow(BasicGeographicMap* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition);
-bool BasicGeographicMap_isOfFourDirections(BasicGeographicMap* this, GeographicMapCellPosition* oldGeographicMapCellPosition, GeographicMapCellPosition* newGeographicMapCellPosition);
-GeographicMapCellPosition* BasicGeographicMap_getCellPositionAtXY(BasicGeographicMap* this, int32_t x, int32_t y);
-GeographicMapCellPosition* BasicGeographicMap_getCellPositionAtXYNoThrow(BasicGeographicMap* this, int32_t x, int32_t y);
-bool BasicGeographicMap_isOnMap(BasicGeographicMap* this, GeographicMapCellPosition* geographicMapCellPosition);
-BasicArrayList* BasicGeographicMap_getCellPositionAtNoThrow(BasicGeographicMap* this, int32_t x, int32_t y, int32_t x2, int32_t y2, BasicArrayList* geographicMapCellPositionList);
-bool BasicGeographicMap_getCellPositionsAt(BasicGeographicMap* this, Layer* layer, GeographicMapCellPosition*** currentCellPositionArray, GeographicMapCellPosition*** cellPositionArray);
-GeographicMapCellType* BasicGeographicMap_getCellTypeAtXY(BasicGeographicMap* this, int32_t x, int32_t y);
-BasicGeographicMapCellPositionFactory* BasicGeographicMap_getGeographicMapCellPositionFactory(BasicGeographicMap* this);
-GeographicMapCellPositionFactoryInterface* BasicGeographicMap_getGeographicMapCellPositionFactoryInterface(BasicGeographicMap* this);
-GeographicMapCellTypeFactory* BasicGeographicMap_getGeographicMapCellTypeFactory(BasicGeographicMap* this);
-int32_t BasicGeographicMap_getId(BasicGeographicMap* this);
-const char* BasicGeographicMap_getName(BasicGeographicMap* this);
-void BasicGeographicMap_reset(BasicGeographicMap* this);
-AllBinaryTiledLayer* BasicGeographicMap_getAllBinaryTiledLayer(BasicGeographicMap* this);
-int32_t BasicGeographicMap_getCellTypeFromMapCellTypeInt(BasicGeographicMap* this, int32_t cellTypeId);
-GeographicMapCellType* BasicGeographicMap_getCellTypeAt(BasicGeographicMap* this, GeographicMapCellPosition* cellPosition);
-BasicColor* BasicGeographicMap_getForegroundBasicColor(BasicGeographicMap* this);
-BasicColor* BasicGeographicMap_getBackgroundBasicColor(BasicGeographicMap* this);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void BasicGeographicMap_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = ((BasicGeographicMap**) java_array_new(sizeof(BasicGeographicMap*), 0));
+}
+
+void BasicGeographicMap_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasicGeographicMap", "SimpleGeographicMap");
+    java_register_method("BasicGeographicMap", "getCellPosition", (void*) BasicGeographicMap_getCellPosition);
+    java_register_method("BasicGeographicMap", "getCellPositionNoThrow", (void*) BasicGeographicMap_getCellPositionNoThrow);
+    java_register_method("BasicGeographicMap", "isOfFourDirections", (void*) BasicGeographicMap_isOfFourDirections);
+    java_register_method("BasicGeographicMap", "getCellPositionAtXY", (void*) BasicGeographicMap_getCellPositionAtXY);
+    java_register_method("BasicGeographicMap", "getCellPositionAtXYNoThrow", (void*) BasicGeographicMap_getCellPositionAtXYNoThrow);
+    java_register_method("BasicGeographicMap", "isOnMap", (void*) BasicGeographicMap_isOnMap);
+    java_register_method("BasicGeographicMap", "getCellPositionAtNoThrow", (void*) BasicGeographicMap_getCellPositionAtNoThrow);
+    java_register_method("BasicGeographicMap", "getCellPositionsAt", (void*) BasicGeographicMap_getCellPositionsAt);
+    java_register_method("BasicGeographicMap", "getCellTypeAtXY", (void*) BasicGeographicMap_getCellTypeAtXY);
+    java_register_method("BasicGeographicMap", "getGeographicMapCellPositionFactory", (void*) BasicGeographicMap_getGeographicMapCellPositionFactory);
+    java_register_method("BasicGeographicMap", "getGeographicMapCellPositionFactoryInterface", (void*) BasicGeographicMap_getGeographicMapCellPositionFactoryInterface);
+    java_register_method("BasicGeographicMap", "getGeographicMapCellTypeFactory", (void*) BasicGeographicMap_getGeographicMapCellTypeFactory);
+    java_register_method("BasicGeographicMap", "getId", (void*) BasicGeographicMap_getId);
+    java_register_method("BasicGeographicMap", "getName", (void*) BasicGeographicMap_getName);
+    java_register_method("BasicGeographicMap", "reset", (void*) BasicGeographicMap_reset);
+    java_register_method("BasicGeographicMap", "getAllBinaryTiledLayer", (void*) BasicGeographicMap_getAllBinaryTiledLayer);
+    java_register_method("BasicGeographicMap", "getCellTypeFromMapCellTypeInt", (void*) BasicGeographicMap_getCellTypeFromMapCellTypeInt);
+    java_register_method("BasicGeographicMap", "getCellTypeAt", (void*) BasicGeographicMap_getCellTypeAt);
+    java_register_method("BasicGeographicMap", "getForegroundBasicColor", (void*) BasicGeographicMap_getForegroundBasicColor);
+    java_register_method("BasicGeographicMap", "getBackgroundBasicColor", (void*) BasicGeographicMap_getBackgroundBasicColor);
 }
 
 static void BasicGeographicMap_initFields(BasicGeographicMap* this) {
@@ -81,6 +92,7 @@ static void BasicGeographicMap_initFields(BasicGeographicMap* this) {
 
 
 void BasicGeographicMap_init(BasicGeographicMap* this, int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory) {
+    BasicGeographicMap_register();
         SimpleGeographicMap_init(&this->base, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
         BasicGeographicMap_initFields(this);
         this->geographicMapCellPositionFactoryInterface = geographicMapCellPositionFactoryInterface;
@@ -89,7 +101,7 @@ void BasicGeographicMap_init(BasicGeographicMap* this, int32_t id, const char* n
 }
 
 BasicGeographicMap* BasicGeographicMap_new(int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory) {
-    BasicGeographicMap* this = calloc(1, sizeof(BasicGeographicMap));
+    BasicGeographicMap* this = java_object_alloc(sizeof(BasicGeographicMap), "BasicGeographicMap");
     BasicGeographicMap_init(this, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor, geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory);
     return this;
 }
@@ -99,16 +111,16 @@ BasicGeographicMap* BasicGeographicMap_new(int32_t id, const char* name, int32_t
 GeographicMapCellPosition* BasicGeographicMap_getCellPosition(BasicGeographicMap* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition) {
         switch (direction) {
             case 0: {
-                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) - 1, GeographicMapCellPosition_getRow(oldGeographicMapCellPosition));
+                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) - 1, CellPosition_getRow(oldGeographicMapCellPosition));
             }
             case 1: {
-                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) + 1, GeographicMapCellPosition_getRow(oldGeographicMapCellPosition));
+                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) + 1, CellPosition_getRow(oldGeographicMapCellPosition));
             }
             case 2: {
-                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition), GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) - 1);
+                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) - 1);
             }
             case 3: {
-                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition), GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) + 1);
+                return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) + 1);
             }
             default: {
                 java_throw(java_exception_new("Exception", "Only Four Directions"));
@@ -121,35 +133,35 @@ GeographicMapCellPosition* BasicGeographicMap_getCellPosition(BasicGeographicMap
 GeographicMapCellPosition* BasicGeographicMap_getCellPositionNoThrow(BasicGeographicMap* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition) {
         switch (direction) {
             case 0: {
-                if (GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) - 1 >= 0) {
-                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) - 1, GeographicMapCellPosition_getRow(oldGeographicMapCellPosition));
+                if (CellPosition_getColumn(oldGeographicMapCellPosition) - 1 >= 0) {
+                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) - 1, CellPosition_getRow(oldGeographicMapCellPosition));
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                    return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
             }
             case 1: {
-                if (GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) + 1 < JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(this), getColumns)) {
-                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition) + 1, GeographicMapCellPosition_getRow(oldGeographicMapCellPosition));
+                if (CellPosition_getColumn(oldGeographicMapCellPosition) + 1 < AllBinaryTiledLayer_getColumns(BasicGeographicMap_getAllBinaryTiledLayer(this))) {
+                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) + 1, CellPosition_getRow(oldGeographicMapCellPosition));
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                    return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
             }
             case 2: {
-                if (GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) - 1 >= 0) {
-                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition), GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) - 1);
+                if (CellPosition_getRow(oldGeographicMapCellPosition) - 1 >= 0) {
+                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) - 1);
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                    return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
             }
             case 3: {
-                if (GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) + 1 < JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(this), getRows)) {
-                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, GeographicMapCellPosition_getColumn(oldGeographicMapCellPosition), GeographicMapCellPosition_getRow(oldGeographicMapCellPosition) + 1);
+                if (CellPosition_getRow(oldGeographicMapCellPosition) + 1 < AllBinaryTiledLayer_getRows(BasicGeographicMap_getAllBinaryTiledLayer(this))) {
+                    return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) + 1);
                 } else {
-                    return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                    return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
             }
             default: {
-                return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
             }
         }
 }
@@ -183,10 +195,10 @@ GeographicMapCellPosition* BasicGeographicMap_getCellPositionAtXYNoThrow(BasicGe
             JAVA_TRY {
                 return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, i_column, i_row);
             } JAVA_CATCH(Exception, e) {
-                return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+                return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
             } JAVA_END_TRY;
         } else {
-            return SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+            return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
         }
 }
 
@@ -194,8 +206,8 @@ GeographicMapCellPosition* BasicGeographicMap_getCellPositionAtXYNoThrow(BasicGe
 // throws Exception
 bool BasicGeographicMap_isOnMap(BasicGeographicMap* this, GeographicMapCellPosition* geographicMapCellPosition) {
         AllBinaryTiledLayer* allBinaryTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(this);
-        int32_t i_column = GeographicMapCellPosition_getColumn(geographicMapCellPosition);
-        int32_t i_row = GeographicMapCellPosition_getRow(geographicMapCellPosition);
+        int32_t i_column = CellPosition_getColumn(geographicMapCellPosition);
+        int32_t i_row = CellPosition_getRow(geographicMapCellPosition);
         if (AllBinaryTiledLayer_getColumns(allBinaryTiledLayer) > i_column && AllBinaryTiledLayer_getRows(allBinaryTiledLayer) > i_row) {
             return true;
         } else {

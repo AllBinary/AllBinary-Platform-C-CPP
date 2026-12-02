@@ -1,63 +1,82 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#include "org/allbinary/media/graphics/geography/map/racetrack/BasePathFindingInfoFactory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFinder.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactory.h"
 #include "org/allbinary/util/BasicArrayListS.h"
+#if __has_include("org/allbinary/game/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h")
+#include "org/allbinary/game/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellHistory.h")
+#include "org/allbinary/game/layer/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/util/GeographicMapCellHistory.h")
+#include "org/allbinary/util/GeographicMapCellHistory.h"
+#endif
 
-//1.4.2
-typedef struct PathFindingInfoFactory PathFindingInfoFactory;
-struct PathFindingInfoFactory {
-    BasePathFindingInfoFactory base;
-    PathFindingInfo* pathFindingInfo;
-    PathFinder* pathFinder;
-};
 
 static PathFindingInfoFactory* PathFindingInfoFactory_instance;
 static int32_t PathFindingInfoFactory_MAX = 32768;
 
-PathFindingInfoFactory* PathFindingInfoFactory_new(void);
-PathFindingInfoFactory* PathFindingInfoFactory_getInstance(void);
-void PathFindingInfoFactory_initMax(int32_t max);
 
-void PathFindingInfoFactory_init(PathFindingInfoFactory* this);
-PathFindingInfo* PathFindingInfoFactory_getInstancePathFindingInfo(PathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, int32_t** mapArray);
-void PathFindingInfoFactory_init(PathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray);
+
+
+
+
 static void PathFindingInfoFactory_buildPathFindingNodesForCellPosition(PathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray, GeographicMapCellPosition* cellPosition);
+
 static void PathFindingInfoFactory_buildPathFindingNodes(PathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray);
 
-// Static fields with runtime initializers: call this once at startup
 void PathFindingInfoFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     PathFindingInfoFactory_instance = PathFindingInfoFactory_new();
+}
+
+void PathFindingInfoFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFindingInfoFactory", "BasePathFindingInfoFactory");
+    java_register_method("PathFindingInfoFactory", "<new>", (void*) PathFindingInfoFactory_new);
+    java_register_method("PathFindingInfoFactory", "getInstancePathFindingInfo", (void*) PathFindingInfoFactory_getInstancePathFindingInfo);
+    java_register_method("PathFindingInfoFactory", "init", (void*) PathFindingInfoFactory_initMethod);
+    java_register_method("PathFindingInfoFactory", "buildPathFindingNodesForCellPosition", (void*) PathFindingInfoFactory_buildPathFindingNodesForCellPosition);
+    java_register_method("PathFindingInfoFactory", "buildPathFindingNodes", (void*) PathFindingInfoFactory_buildPathFindingNodes);
 }
 
 static void PathFindingInfoFactory_initFields(PathFindingInfoFactory* this) {
@@ -67,7 +86,7 @@ static void PathFindingInfoFactory_initFields(PathFindingInfoFactory* this) {
 
 
 PathFindingInfoFactory* PathFindingInfoFactory_getInstance(void) {
-        return PathFindingInfoFactory_instance;
+        return (PathFindingInfoFactory_staticInit(), PathFindingInfoFactory_instance);
 }
 
 
@@ -77,6 +96,7 @@ void PathFindingInfoFactory_initMax(int32_t max) {
 
 
 void PathFindingInfoFactory_init(PathFindingInfoFactory* this) {
+    PathFindingInfoFactory_register();
     BasePathFindingInfoFactory_init(&this->base);
     PathFindingInfoFactory_initFields(this);
         this->pathFindingInfo = PathFindingInfo_new(PathFindingNodeCostInfoFactory_new(PathFindingInfoFactory_MAX), BasicArrayListS_new(1), BasicArrayListS_new(1));
@@ -84,7 +104,7 @@ void PathFindingInfoFactory_init(PathFindingInfoFactory* this) {
 }
 
 PathFindingInfoFactory* PathFindingInfoFactory_new(void) {
-    PathFindingInfoFactory* this = calloc(1, sizeof(PathFindingInfoFactory));
+    PathFindingInfoFactory* this = java_object_alloc(sizeof(PathFindingInfoFactory), "PathFindingInfoFactory");
     PathFindingInfoFactory_init(this);
     return this;
 }
@@ -93,17 +113,17 @@ PathFindingInfoFactory* PathFindingInfoFactory_new(void) {
 // throws Exception
 PathFindingInfo* PathFindingInfoFactory_getInstancePathFindingInfo(PathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, int32_t** mapArray) {
         PathFindingInfo* pathFindingInfo = PathFindingInfo_new(PathFindingInfo_getPathFindingNodeCostInfoFactoryInterface(this->pathFindingInfo), BasicArrayListS_new(1), BasicArrayListS_new(1));
-        RaceTrackRoadsGeographicMapCellHistoryFactory_init(RaceTrackRoadsGeographicMapCellHistoryFactory_getInstance());
-        PathFindingInfoFactory_init(this, geographicMapInterface, pathFindingInfo, mapArray);
-        PathFinder_init(this->pathFinder, geographicMapInterface);
+        GeographicMapCellHistory_initMethod(RaceTrackRoadsGeographicMapCellHistoryFactory_getInstance());
+        PathFindingInfoFactory_initMethod(this, geographicMapInterface, pathFindingInfo, mapArray);
+        PathFinder_initMethod(this->pathFinder, geographicMapInterface);
         PathFindingInfo_setPathFinder(pathFindingInfo, this->pathFinder);
         return pathFindingInfo;
 }
 
 
 // throws Exception
-void PathFindingInfoFactory_init(PathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray) {
-        BasePathFindingInfoFactory_init((&this->base), geographicMapInterface, pathFindingInfo, mapArray);
+void PathFindingInfoFactory_initMethod(PathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray) {
+        BasePathFindingInfoFactory_initMethod((&this->base), geographicMapInterface, pathFindingInfo, mapArray);
         PathFindingInfoFactory_buildPathFindingNodes(this, geographicMapInterface, pathFindingInfo, mapArray);
 }
 

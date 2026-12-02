@@ -1,66 +1,65 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
 #include "org/allbinary/string/CommonLabels.h"
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
 
-typedef struct PathFindingNode PathFindingNode;
-struct PathFindingNode {
-    Any* parent;
-    GeographicMapCellPosition* geographicMapCellPosition;
-};
 
 
-PathFindingNode* PathFindingNode_new(Any* parent, GeographicMapCellPosition* geographicMapCellPosition);
 
-void PathFindingNode_init(PathFindingNode* this, Any* parent, GeographicMapCellPosition* geographicMapCellPosition);
-PathFindingNode* PathFindingNode_getParentP(PathFindingNode* this);
-void PathFindingNode_setGeographicMapCellPositionP(PathFindingNode* this, GeographicMapCellPosition* geographicMapCellPosition);
-const char* PathFindingNode_toString(PathFindingNode* this);
+
+
+
+void PathFindingNode_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathFindingNode_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFindingNode", nullptr);
+    java_register_method("PathFindingNode", "getParentP", (void*) PathFindingNode_getParentP);
+    java_register_method("PathFindingNode", "setGeographicMapCellPositionP", (void*) PathFindingNode_setGeographicMapCellPositionP);
+    java_register_method("PathFindingNode", "toString", (void*) PathFindingNode_toString);
+}
 
 static void PathFindingNode_initFields(PathFindingNode* this) {
     this->parent = NullUtil_getInstance()->NULL_OBJECT;
-    this->geographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this->geographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
 }
 
 
-void PathFindingNode_init(PathFindingNode* this, Any* parent, GeographicMapCellPosition* geographicMapCellPosition) {
+void PathFindingNode_init(PathFindingNode* this, void* parent, GeographicMapCellPosition* geographicMapCellPosition) {
+    PathFindingNode_register();
     PathFindingNode_initFields(this);
         this->parent = parent;
         PathFindingNode_setGeographicMapCellPositionP(this, geographicMapCellPosition);
-        if (this->geographicMapCellPosition == SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        if (this->geographicMapCellPosition == (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             java_throw(java_exception_new("Exception", "No GeographicMapCellPosition"));
         }
 }
 
-PathFindingNode* PathFindingNode_new(Any* parent, GeographicMapCellPosition* geographicMapCellPosition) {
-    PathFindingNode* this = calloc(1, sizeof(PathFindingNode));
+PathFindingNode* PathFindingNode_new(void* parent, GeographicMapCellPosition* geographicMapCellPosition) {
+    PathFindingNode* this = java_object_alloc(sizeof(PathFindingNode), "PathFindingNode");
     PathFindingNode_init(this, parent, geographicMapCellPosition);
     return this;
 }
@@ -81,13 +80,13 @@ const char* PathFindingNode_toString(PathFindingNode* this) {
         StringMaker_append(stringBuffer, java_class_of(this));
         StringMaker_append(stringBuffer, CommonLabels_getInstance()->COLON_SEP);
         StringMaker_append(stringBuffer, " Path: ");
-        StringMaker_append(stringBuffer, GeographicMapCellPosition_toString(this->geographicMapCellPosition));
+        StringMaker_append(stringBuffer, java_string_of(this->geographicMapCellPosition));
         PathFindingNode* pathFindingNode = PathFindingNode_getParentP(this);
         while (pathFindingNode != nullptr) {
-            StringMaker_append(stringBuffer, JAVA_CALL(pathFindingNode->geographicMapCellPosition, toString));
+            StringMaker_append(stringBuffer, java_string_of(pathFindingNode->geographicMapCellPosition));
             StringMaker_append(stringBuffer, CommonSeps_getInstance()->SPACE);
             pathFindingNode = PathFindingNode_getParentP(pathFindingNode);
         }
-        return StringMaker_toString(stringBuffer);
+        return java_string_of(stringBuffer);
 }
 

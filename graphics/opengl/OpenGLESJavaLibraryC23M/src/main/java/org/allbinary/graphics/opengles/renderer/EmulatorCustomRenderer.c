@@ -1,45 +1,34 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles.renderer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/khronos/egl/EGLConfig.h"
-// #include "javax/microedition/khronos/opengles/GL10.h"
+#include "org/allbinary/graphics/opengles/renderer/EmulatorCustomRenderer.h"
+#include "javax/microedition/khronos/egl/EGLConfig.h"
+#include "javax/microedition/khronos/opengles/GL10.h"
 #include "org/allbinary/emulator/InitEmulatorFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
-
-typedef struct EmulatorCustomRenderer EmulatorCustomRenderer;
-struct EmulatorCustomRenderer {
-    LogUtil* logUtil;
-    CommonStrings* commonStrings;
-    RendererStrings* renderStrings;
-};
+#include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
 
 
-EmulatorCustomRenderer* EmulatorCustomRenderer_new(void);
-void EmulatorCustomRenderer_onSurfaceCreated(EmulatorCustomRenderer* this, GL10* gl, EGLConfig* eglConfig);
+
+
+void EmulatorCustomRenderer_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void EmulatorCustomRenderer_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("EmulatorCustomRenderer", nullptr);
+    java_register_method("EmulatorCustomRenderer", "<new>", (void*) EmulatorCustomRenderer_new);
+    java_register_method("EmulatorCustomRenderer", "onSurfaceCreated", (void*) EmulatorCustomRenderer_onSurfaceCreated);
+}
 
 static void EmulatorCustomRenderer_initFields(EmulatorCustomRenderer* this) {
     this->logUtil = LogUtil_getInstance();
@@ -48,11 +37,12 @@ static void EmulatorCustomRenderer_initFields(EmulatorCustomRenderer* this) {
 }
 
 void EmulatorCustomRenderer_init(EmulatorCustomRenderer* this) {
+    EmulatorCustomRenderer_register();
     EmulatorCustomRenderer_initFields(this);
 }
 
 EmulatorCustomRenderer* EmulatorCustomRenderer_new(void) {
-    EmulatorCustomRenderer* this = calloc(1, sizeof(EmulatorCustomRenderer));
+    EmulatorCustomRenderer* this = java_object_alloc(sizeof(EmulatorCustomRenderer), "EmulatorCustomRenderer");
     EmulatorCustomRenderer_init(this);
     return this;
 }

@@ -1,53 +1,44 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.h"
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
-#include "org/allbinary/game/layer/CollidableRTSBehavior.h"
 #include "org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h"
 
-typedef struct CollidableWaypointBehavior CollidableWaypointBehavior;
-struct CollidableWaypointBehavior {
-    CollidableRTSBehavior base;
-};
 
 
-CollidableWaypointBehavior* CollidableWaypointBehavior_new(bool collidable);
 
-void CollidableWaypointBehavior_init(CollidableWaypointBehavior* this, bool collidable);
-bool CollidableWaypointBehavior_isCollision(CollidableWaypointBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer);
-void CollidableWaypointBehavior_collide(CollidableWaypointBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collisionLayer);
-bool CollidableWaypointBehavior_isCollisionInterface(CollidableWaypointBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterface);
-void CollidableWaypointBehavior_collideInterface(CollidableWaypointBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterface);
+
+
+
+
+void CollidableWaypointBehavior_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void CollidableWaypointBehavior_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CollidableWaypointBehavior", "CollidableRTSBehavior");
+    java_register_method("CollidableWaypointBehavior", "isCollision", (void*) CollidableWaypointBehavior_isCollision);
+    java_register_method("CollidableWaypointBehavior", "collide", (void*) CollidableWaypointBehavior_collide);
+    java_register_method("CollidableWaypointBehavior", "isCollisionInterface", (void*) CollidableWaypointBehavior_isCollisionInterface);
+    java_register_method("CollidableWaypointBehavior", "collideInterface", (void*) CollidableWaypointBehavior_collideInterface);
+}
 
 
 void CollidableWaypointBehavior_init(CollidableWaypointBehavior* this, bool collidable) {
+    CollidableWaypointBehavior_register();
         CollidableRTSBehavior_init(&this->base, collidable);
 }
 
 CollidableWaypointBehavior* CollidableWaypointBehavior_new(bool collidable) {
-    CollidableWaypointBehavior* this = calloc(1, sizeof(CollidableWaypointBehavior));
+    CollidableWaypointBehavior* this = java_object_alloc(sizeof(CollidableWaypointBehavior), "CollidableWaypointBehavior");
     CollidableWaypointBehavior_init(this, collidable);
     return this;
 }

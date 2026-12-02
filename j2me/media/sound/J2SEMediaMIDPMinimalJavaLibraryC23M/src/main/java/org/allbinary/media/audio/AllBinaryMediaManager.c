@@ -1,35 +1,8 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.audio
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "java/io/BufferedInputStream.h"
-// #include "java/io/ByteArrayInputStream.h"
-// #include "java/io/IOException.h"
-// #include "java/io/InputStream.h"
-// #include "javax/microedition/media/Manager.h"
-// #include "javax/microedition/media/MediaException.h"
-// #include "javax/microedition/media/Player.h"
+#include "org/allbinary/media/audio/AllBinaryMediaManager.h"
+#include "javax/microedition/media/Manager.h"
+#include "javax/microedition/media/MediaException.h"
+#include "javax/microedition/media/Player.h"
 #include "org/allbinary/TsUtil.h"
 #include "org/allbinary/audio/AudioContentTypeDataFactory.h"
 #include "org/allbinary/data/resource/ResourceUtil.h"
@@ -39,35 +12,71 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#include "org/allbinary/media/audio/Sounds.h"
+#include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#include "org/allbinary/media/audio/NoPlayer.h"
+#include "org/allbinary/media/audio/PCClipWavPlayer.h"
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.h"
+#endif
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/data/resource/ResourceUtil.h")
+#include "org/allbinary/data/resource/ResourceUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/audio/AudioContentTypeDataFactory.h")
+#include "org/allbinary/audio/AudioContentTypeDataFactory.h"
+#endif
 
-//J2SEMediaMIDPMinimalJavaLibrary
-typedef struct AllBinaryMediaManager AllBinaryMediaManager;
-struct AllBinaryMediaManager {
-    char unused;
-};
 
 static const char* AllBinaryMediaManager_THIS = "AllBinaryMediaManagerPC";
 static const char* AllBinaryMediaManager_CREATE_PLAYER = "createPlayer";
 
-AllBinaryMediaManager* AllBinaryMediaManager_new(void);
 
-void AllBinaryMediaManager_init(AllBinaryMediaManager* this);
-bool AllBinaryMediaManager_isMuted(void);
-void AllBinaryMediaManager_setMuted(bool aMuted);
-bool AllBinaryMediaManager_update(void);
-void AllBinaryMediaManager_init(SoundsFactoryInterface* soundsFactoryInterface);
-void AllBinaryMediaManager_shutdown(SoundsFactoryInterface* soundsFactoryInterface);
-Player* AllBinaryMediaManager_createPlayer(const char* resource);
-Player* AllBinaryMediaManager_createPlayerFromInputStream(InputStream* stream, const char* type);
-void AllBinaryMediaManager_playTone(int32_t frequency, int32_t time, int32_t volume);
-bool AllBinaryMediaManager_isInitialized(void);
+
+
+
+
+
+
+
+
+
+void AllBinaryMediaManager_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void AllBinaryMediaManager_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("AllBinaryMediaManager", nullptr);
+    java_register_method("AllBinaryMediaManager", "<new>", (void*) AllBinaryMediaManager_new);
+}
 
 
 void AllBinaryMediaManager_init(AllBinaryMediaManager* this) {
+    AllBinaryMediaManager_register();
 }
 
 AllBinaryMediaManager* AllBinaryMediaManager_new(void) {
-    AllBinaryMediaManager* this = calloc(1, sizeof(AllBinaryMediaManager));
+    AllBinaryMediaManager* this = java_object_alloc(sizeof(AllBinaryMediaManager), "AllBinaryMediaManager");
     AllBinaryMediaManager_init(this);
     return this;
 }
@@ -88,12 +97,12 @@ bool AllBinaryMediaManager_update(void) {
 
 
 // throws Exception
-void AllBinaryMediaManager_init(SoundsFactoryInterface* soundsFactoryInterface) {
+void AllBinaryMediaManager_initMethod(SoundsFactoryInterface* soundsFactoryInterface) {
         LogUtil* logUtil = LogUtil_getInstance();
         CommonStrings* commonString = CommonStrings_getInstance();
         LogUtil_putF(logUtil, commonString->START, AllBinaryMediaManager_THIS, commonString->INIT);
         ProgressCanvasFactory_addNormalPortion(ProgressCanvasFactory_getInstance(), 50, "Media Manager");
-        Sounds_init(Sounds_new(soundsFactoryInterface));
+        Sounds_initMethod(Sounds_new(soundsFactoryInterface));
 }
 
 
@@ -107,7 +116,7 @@ void AllBinaryMediaManager_shutdown(SoundsFactoryInterface* soundsFactoryInterfa
 
 // throws Exception
 Player* AllBinaryMediaManager_createPlayer(const char* resource) {
-        if ((strncmp(resource, Manager_TONE_DEVICE_LOCATOR, strlen(Manager_TONE_DEVICE_LOCATOR)) == 0)) {
+        if ((strncmp(resource, (Manager_staticInit(), Manager_TONE_DEVICE_LOCATOR), strlen((Manager_staticInit(), Manager_TONE_DEVICE_LOCATOR))) == 0)) {
             return AllBinaryMediaManager_createPlayerFromInputStream(ByteArrayInputStream_new(NullUtil_getInstance()->NULL_BYTE_ARRAY), JAVA_CALL(AudioContentTypeDataFactory_getInstance()->MIME_AUDIO_TONE, getName));
         } else if (Features_isFeature(Features_getInstance(), GameFeatureFactory_getInstance()->SOUND)) {
             JAVA_TRY {
@@ -118,24 +127,24 @@ Player* AllBinaryMediaManager_createPlayer(const char* resource) {
                 LogUtil* logUtil = LogUtil_getInstance();
                 CommonStrings* commonString = CommonStrings_getInstance();
                 LogUtil_put(logUtil, commonString->EXCEPTION, AllBinaryMediaManager_THIS, AllBinaryMediaManager_CREATE_PLAYER, e);
-                return NoPlayer_NO_PLAYER;
+                return (NoPlayer_staticInit(), NoPlayer_NO_PLAYER);
             } JAVA_END_TRY;
         } else {
-            return NoPlayer_NO_PLAYER;
+            return (NoPlayer_staticInit(), NoPlayer_NO_PLAYER);
         }
 }
 
 
 // throws IOException, MediaException
 Player* AllBinaryMediaManager_createPlayerFromInputStream(InputStream* stream, const char* type) {
-        java_throw(java_exception_new("MediaException", "No Impl"));
+        java_throw(MediaException_new1("No Impl"));
 }
 
 
 // throws MediaException
 // synchronized
 void AllBinaryMediaManager_playTone(int32_t frequency, int32_t time, int32_t volume) {
-        java_throw(java_exception_new("MediaException", "No Impl"));
+        java_throw(MediaException_new1("No Impl"));
 }
 
 

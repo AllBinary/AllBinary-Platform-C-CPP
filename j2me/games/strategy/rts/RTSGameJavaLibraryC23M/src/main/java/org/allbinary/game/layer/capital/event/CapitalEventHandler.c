@@ -1,49 +1,41 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2002 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.capital.event
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
-#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
-
-typedef struct CapitalEventHandler CapitalEventHandler;
-struct CapitalEventHandler {
-    BasicEventHandler base;
-};
+#include "org/allbinary/game/layer/capital/event/CapitalEventListenerInterface.h"
+#include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
 
 
-CapitalEventHandler* CapitalEventHandler_new(void);
 
-void CapitalEventHandler_init(CapitalEventHandler* this);
-void CapitalEventHandler_process(CapitalEventHandler* this, AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
+
+void CapitalEventHandler_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void CapitalEventHandler_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CapitalEventHandler", "BasicEventHandler");
+    java_register_method("CapitalEventHandler", "<new>", (void*) CapitalEventHandler_new);
+    java_register_method("CapitalEventHandler", "process", (void*) CapitalEventHandler_process);
+}
 
 
 void CapitalEventHandler_init(CapitalEventHandler* this) {
+    CapitalEventHandler_register();
     BasicEventHandler_init(&this->base);
 }
 
 CapitalEventHandler* CapitalEventHandler_new(void) {
-    CapitalEventHandler* this = calloc(1, sizeof(CapitalEventHandler));
+    CapitalEventHandler* this = java_object_alloc(sizeof(CapitalEventHandler), "CapitalEventHandler");
     CapitalEventHandler_init(this);
     return this;
 }

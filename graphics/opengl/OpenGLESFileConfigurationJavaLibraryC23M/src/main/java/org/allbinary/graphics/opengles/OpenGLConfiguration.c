@@ -1,32 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "java/io/Closeable.h"
-// #include "java/io/DataInputStream.h"
-// #include "java/io/InputStream.h"
-// #include "java/io/OutputStream.h"
+#include "org/allbinary/graphics/opengles/OpenGLConfiguration.h"
 #include "org/allbinary/TsUtil.h"
 #include "org/allbinary/logic/io/AbDataOutputStream.h"
 #include "org/allbinary/logic/io/FileStreamFactory.h"
@@ -43,45 +16,86 @@
 #include "org/allbinary/game/configuration/feature/MainFeatureFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/io/NullCloseable.h"
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/io/file/FileFactory.h")
+#include "org/allbinary/logic/io/file/FileFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/io/StreamUtil.h")
+#include "org/allbinary/logic/io/StreamUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/ChangedGameFeatureListener.h")
+#include "org/allbinary/game/configuration/event/ChangedGameFeatureListener.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/MainFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/MainFeatureFactory.h"
+#endif
 
-typedef struct OpenGLConfiguration OpenGLConfiguration;
-struct OpenGLConfiguration {
-    LogUtil* logUtil;
-    const char* FILE;
-    CommonStrings* commonStrings;
-    TsUtil* tsUtil;
-    bool opengl;
-    OpenGLFeature* type;
-    OpenGLFeature* imageColor;
-    OpenGLFeature* color;
-    OpenGLFeature* versionSelector;
-};
 
-static Any* OpenGLConfiguration_instance;
+static void* OpenGLConfiguration_instance;
 
-OpenGLConfiguration* OpenGLConfiguration_new(void);
-OpenGLConfiguration* OpenGLConfiguration_getInstance(void);
 
-void OpenGLConfiguration_init(OpenGLConfiguration* this);
+
 static void OpenGLConfiguration_read(OpenGLConfiguration* this);
-void OpenGLConfiguration_write(OpenGLConfiguration* this);
-void OpenGLConfiguration_init(OpenGLConfiguration* this);
-void OpenGLConfiguration_update(OpenGLConfiguration* this, Feature* gameFeature, bool colorLocked);
-void OpenGLConfiguration_setOpenGL(OpenGLConfiguration* this, bool opengl);
-bool OpenGLConfiguration_isOpenGL(OpenGLConfiguration* this);
-void OpenGLConfiguration_setImageColor(OpenGLConfiguration* this, OpenGLFeature* imageColor);
-OpenGLFeature* OpenGLConfiguration_getImageColor(OpenGLConfiguration* this);
-void OpenGLConfiguration_setColor(OpenGLConfiguration* this, OpenGLFeature* color);
-OpenGLFeature* OpenGLConfiguration_getColor(OpenGLConfiguration* this);
-void OpenGLConfiguration_setVersionSelector(OpenGLConfiguration* this, OpenGLFeature* versionSelector);
-OpenGLFeature* OpenGLConfiguration_getVersionSelector(OpenGLConfiguration* this);
-void OpenGLConfiguration_setType(OpenGLConfiguration* this, OpenGLFeature* type);
-OpenGLFeature* OpenGLConfiguration_getType(OpenGLConfiguration* this);
-const char* OpenGLConfiguration_toString(OpenGLConfiguration* this);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void OpenGLConfiguration_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     OpenGLConfiguration_instance = NullUtil_getInstance()->NULL_OBJECT;
+}
+
+void OpenGLConfiguration_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("OpenGLConfiguration", nullptr);
+    java_register_method("OpenGLConfiguration", "<new>", (void*) OpenGLConfiguration_new);
+    java_register_method("OpenGLConfiguration", "read", (void*) OpenGLConfiguration_read);
+    java_register_method("OpenGLConfiguration", "write", (void*) OpenGLConfiguration_write);
+    java_register_method("OpenGLConfiguration", "init", (void*) OpenGLConfiguration_initMethod);
+    java_register_method("OpenGLConfiguration", "update", (void*) OpenGLConfiguration_update);
+    java_register_method("OpenGLConfiguration", "setOpenGL", (void*) OpenGLConfiguration_setOpenGL);
+    java_register_method("OpenGLConfiguration", "isOpenGL", (void*) OpenGLConfiguration_isOpenGL);
+    java_register_method("OpenGLConfiguration", "setImageColor", (void*) OpenGLConfiguration_setImageColor);
+    java_register_method("OpenGLConfiguration", "getImageColor", (void*) OpenGLConfiguration_getImageColor);
+    java_register_method("OpenGLConfiguration", "setColor", (void*) OpenGLConfiguration_setColor);
+    java_register_method("OpenGLConfiguration", "getColor", (void*) OpenGLConfiguration_getColor);
+    java_register_method("OpenGLConfiguration", "setVersionSelector", (void*) OpenGLConfiguration_setVersionSelector);
+    java_register_method("OpenGLConfiguration", "getVersionSelector", (void*) OpenGLConfiguration_getVersionSelector);
+    java_register_method("OpenGLConfiguration", "setType", (void*) OpenGLConfiguration_setType);
+    java_register_method("OpenGLConfiguration", "getType", (void*) OpenGLConfiguration_getType);
+    java_register_method("OpenGLConfiguration", "toString", (void*) OpenGLConfiguration_toString);
 }
 
 static void OpenGLConfiguration_initFields(OpenGLConfiguration* this) {
@@ -98,14 +112,15 @@ static void OpenGLConfiguration_initFields(OpenGLConfiguration* this) {
 
 
 OpenGLConfiguration* OpenGLConfiguration_getInstance(void) {
-        if (OpenGLConfiguration_instance == NullUtil_getInstance()->NULL_OBJECT) {
+        if ((OpenGLConfiguration_staticInit(), OpenGLConfiguration_instance) == NullUtil_getInstance()->NULL_OBJECT) {
             OpenGLConfiguration_instance = OpenGLConfiguration_new();
         }
-        return ((OpenGLConfiguration*) OpenGLConfiguration_instance);
+        return ((OpenGLConfiguration*) (OpenGLConfiguration_staticInit(), OpenGLConfiguration_instance));
 }
 
 
 void OpenGLConfiguration_init(OpenGLConfiguration* this) {
+    OpenGLConfiguration_register();
     OpenGLConfiguration_initFields(this);
         JAVA_TRY {
             if (FileFactory_isFile(FileFactory_getInstance(), this->FILE)) {
@@ -119,7 +134,7 @@ void OpenGLConfiguration_init(OpenGLConfiguration* this) {
 }
 
 OpenGLConfiguration* OpenGLConfiguration_new(void) {
-    OpenGLConfiguration* this = calloc(1, sizeof(OpenGLConfiguration));
+    OpenGLConfiguration* this = java_object_alloc(sizeof(OpenGLConfiguration), "OpenGLConfiguration");
     OpenGLConfiguration_init(this);
     return this;
 }
@@ -163,7 +178,7 @@ static void OpenGLConfiguration_read(OpenGLConfiguration* this) {
         } else if (TsUtil_compareTo(this->tsUtil, imageColor, JAVA_CALL(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444, getName)) == 0) {
             OpenGLConfiguration_setImageColor(this, openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444);
         } else {
-            java_throw(java_exception_new("Exception", java_concat("OpenGLConfiguration: Error reading image color: ", java_string_of(imageColor))));
+            java_throw(java_exception_new("Exception", java_concat("OpenGLConfiguration: Error reading image color: ", imageColor)));
         }
         const char* color = DataInputStream_readUTF(dataInputStream);
         if (TsUtil_compareTo(this->tsUtil, color, JAVA_CALL(openGLFeatureFactory->OPENGL_COLOR_DEPTH_4444, getName)) == 0) {
@@ -173,7 +188,7 @@ static void OpenGLConfiguration_read(OpenGLConfiguration* this) {
         } else if (TsUtil_compareTo(this->tsUtil, color, JAVA_CALL(openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888, getName)) == 0) {
             OpenGLConfiguration_setColor(this, openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888);
         } else {
-            java_throw(java_exception_new("Exception", java_concat("OpenGLConfiguration: Error reading color: ", java_string_of(color))));
+            java_throw(java_exception_new("Exception", java_concat("OpenGLConfiguration: Error reading color: ", color)));
         }
         PreLogUtil_put(java_concat("Read Configuration: ", OpenGLConfiguration_toString(this)), this, "read");
 }
@@ -181,7 +196,7 @@ static void OpenGLConfiguration_read(OpenGLConfiguration* this) {
 
 // throws Exception
 void OpenGLConfiguration_write(OpenGLConfiguration* this) {
-        Closeable* closeable = NullCloseable_NULL_CLOSEABLE;
+        Closeable* closeable = (NullCloseable_staticInit(), NullCloseable_NULL_CLOSEABLE);
         JAVA_TRY {
             PreLogUtil_put(java_concat("Write Configuration: ", OpenGLConfiguration_toString(this)), this, "write");
             FileStreamFactory* fileInputStreamFactory = FileStreamFactory_getInstance();
@@ -193,10 +208,10 @@ void OpenGLConfiguration_write(OpenGLConfiguration* this) {
             } else {
                 AbDataOutputStream_writeInt(dataOutputStream, 0);
             }
-            AbDataOutputStream_writeUTF(dataOutputStream, JAVA_CALL(OpenGLConfiguration_getVersionSelector(this), getName));
-            AbDataOutputStream_writeUTF(dataOutputStream, JAVA_CALL(OpenGLConfiguration_getType(this), getName));
-            AbDataOutputStream_writeUTF(dataOutputStream, JAVA_CALL(OpenGLConfiguration_getImageColor(this), getName));
-            AbDataOutputStream_writeUTF(dataOutputStream, JAVA_CALL(OpenGLConfiguration_getColor(this), getName));
+            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getVersionSelector(this)));
+            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getType(this)));
+            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getImageColor(this)));
+            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getColor(this)));
             AbDataOutputStream_flush(dataOutputStream);
         } JAVA_CATCH(Exception, e) {
             java_throw(e);
@@ -207,7 +222,7 @@ void OpenGLConfiguration_write(OpenGLConfiguration* this) {
 
 
 // throws Exception
-void OpenGLConfiguration_init(OpenGLConfiguration* this) {
+void OpenGLConfiguration_initMethod(OpenGLConfiguration* this) {
         Features* features = Features_getInstance();
         if (ChangedGameFeatureListener_isChangedFeature(ChangedGameFeatureListener_getInstance(), MainFeatureFactory_getInstance()->STATIC)) {
             OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
@@ -366,6 +381,6 @@ const char* OpenGLConfiguration_toString(OpenGLConfiguration* this) {
         StringMaker_append(stringBuffer, StringUtil_toString(stringUtil, OpenGLConfiguration_getImageColor(this)));
         StringMaker_append(stringBuffer, " Color: ");
         StringMaker_append(stringBuffer, StringUtil_toString(stringUtil, OpenGLConfiguration_getColor(this)));
-        return StringMaker_toString(stringBuffer);
+        return java_string_of(stringBuffer);
 }
 

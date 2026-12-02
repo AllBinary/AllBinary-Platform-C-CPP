@@ -1,91 +1,100 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
-#include "org/allbinary/game/tick/TickableInterface.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/util/BasicArrayListS.h"
-
-typedef struct WaypointBehaviorBase WaypointBehaviorBase;
-struct WaypointBehaviorBase {
-    TickableInterface TickableInterface_interface;
-    BasicArrayList* ownedWaypointList;
-    bool waypointOverridesAttacking;
-    WaypointBase* waypoint;
-    BasicArrayList* steeringVisitorList;
-};
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 
 
-WaypointBehaviorBase* WaypointBehaviorBase_new(void);
 
-void WaypointBehaviorBase_init(WaypointBehaviorBase* this);
-const char* WaypointBehaviorBase_getName(WaypointBehaviorBase* this);
-bool WaypointBehaviorBase_isRunning(WaypointBehaviorBase* this);
-void WaypointBehaviorBase_processTick(WaypointBehaviorBase* this, AllBinaryLayerManager* allBinaryLayerManager);
-BasicArrayList* WaypointBehaviorBase_getOwnedWaypointList(WaypointBehaviorBase* this);
-WaypointBase* WaypointBehaviorBase_getWaypoint(WaypointBehaviorBase* this);
-void WaypointBehaviorBase_setWaypoint(WaypointBehaviorBase* this, WaypointBase* waypoint);
-BasicArrayList* WaypointBehaviorBase_getSteeringVisitorList(WaypointBehaviorBase* this);
-const char* WaypointBehaviorBase_getMovementLogicAsString(WaypointBehaviorBase* this);
-bool WaypointBehaviorBase_isWaypointListEmptyOrOnlyTargets(WaypointBehaviorBase* this);
-bool WaypointBehaviorBase_isInSensorRange(WaypointBehaviorBase* this, CollidableDestroyableDamageableLayer* layerInterface, int32_t targetDistance);
-CollidableDestroyableDamageableLayer* WaypointBehaviorBase_getCurrentTargetLayerInterface(WaypointBehaviorBase* this);
-const char* WaypointBehaviorBase_getCurrentTargetingStateString(WaypointBehaviorBase* this);
-bool WaypointBehaviorBase_isTrackingWaypoint(WaypointBehaviorBase* this);
-GeographicMapCellPosition* WaypointBehaviorBase_getCurrentPathGeographicMapCellPosition(WaypointBehaviorBase* this);
-GeographicMapCellHistory* WaypointBehaviorBase_getCurrentGeographicMapCellHistory(WaypointBehaviorBase* this);
-bool WaypointBehaviorBase_isWaypointOverridesAttacking(WaypointBehaviorBase* this);
-GeographicMapCellPosition* WaypointBehaviorBase_getNextUnvisitedPathGeographicMapCellPosition(WaypointBehaviorBase* this);
-bool WaypointBehaviorBase_needToMove(WaypointBehaviorBase* this);
-void WaypointBehaviorBase_setWaypointPathsList(WaypointBehaviorBase* this, BasicArrayList* waypointPathsList);
-BasicArrayList* WaypointBehaviorBase_getWaypointPathsList(WaypointBehaviorBase* this);
-void WaypointBehaviorBase_setTarget(WaypointBehaviorBase* this, PathFindingLayerInterface* layerInterface);
-void WaypointBehaviorBase_setTargetWithDistance(WaypointBehaviorBase* this, PathFindingLayerInterface* layerInterface, int32_t anotherTargetDistance);
-void WaypointBehaviorBase_clearTarget(WaypointBehaviorBase* this);
-void WaypointBehaviorBase_updatePathOnTargetMove(WaypointBehaviorBase* this, const char* reason);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void WaypointBehaviorBase_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void WaypointBehaviorBase_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WaypointBehaviorBase", nullptr);
+    java_register_method("WaypointBehaviorBase", "<new>", (void*) WaypointBehaviorBase_new);
+    java_register_method("WaypointBehaviorBase", "getName", (void*) WaypointBehaviorBase_getName);
+    java_register_method("WaypointBehaviorBase", "isRunning", (void*) WaypointBehaviorBase_isRunning);
+    java_register_method("WaypointBehaviorBase", "processTick", (void*) WaypointBehaviorBase_processTick);
+    java_register_method("WaypointBehaviorBase", "getOwnedWaypointList", (void*) WaypointBehaviorBase_getOwnedWaypointList);
+    java_register_method("WaypointBehaviorBase", "getWaypoint", (void*) WaypointBehaviorBase_getWaypoint);
+    java_register_method("WaypointBehaviorBase", "setWaypoint", (void*) WaypointBehaviorBase_setWaypoint);
+    java_register_method("WaypointBehaviorBase", "getSteeringVisitorList", (void*) WaypointBehaviorBase_getSteeringVisitorList);
+    java_register_method("WaypointBehaviorBase", "getMovementLogicAsString", (void*) WaypointBehaviorBase_getMovementLogicAsString);
+    java_register_method("WaypointBehaviorBase", "isWaypointListEmptyOrOnlyTargets", (void*) WaypointBehaviorBase_isWaypointListEmptyOrOnlyTargets);
+    java_register_method("WaypointBehaviorBase", "isInSensorRange", (void*) WaypointBehaviorBase_isInSensorRange);
+    java_register_method("WaypointBehaviorBase", "getCurrentTargetLayerInterface", (void*) WaypointBehaviorBase_getCurrentTargetLayerInterface);
+    java_register_method("WaypointBehaviorBase", "getCurrentTargetingStateString", (void*) WaypointBehaviorBase_getCurrentTargetingStateString);
+    java_register_method("WaypointBehaviorBase", "isTrackingWaypoint", (void*) WaypointBehaviorBase_isTrackingWaypoint);
+    java_register_method("WaypointBehaviorBase", "getCurrentPathGeographicMapCellPosition", (void*) WaypointBehaviorBase_getCurrentPathGeographicMapCellPosition);
+    java_register_method("WaypointBehaviorBase", "getCurrentGeographicMapCellHistory", (void*) WaypointBehaviorBase_getCurrentGeographicMapCellHistory);
+    java_register_method("WaypointBehaviorBase", "isWaypointOverridesAttacking", (void*) WaypointBehaviorBase_isWaypointOverridesAttacking);
+    java_register_method("WaypointBehaviorBase", "getNextUnvisitedPathGeographicMapCellPosition", (void*) WaypointBehaviorBase_getNextUnvisitedPathGeographicMapCellPosition);
+    java_register_method("WaypointBehaviorBase", "needToMove", (void*) WaypointBehaviorBase_needToMove);
+    java_register_method("WaypointBehaviorBase", "setWaypointPathsList", (void*) WaypointBehaviorBase_setWaypointPathsList);
+    java_register_method("WaypointBehaviorBase", "getWaypointPathsList", (void*) WaypointBehaviorBase_getWaypointPathsList);
+    java_register_method("WaypointBehaviorBase", "setTarget", (void*) WaypointBehaviorBase_setTarget);
+    java_register_method("WaypointBehaviorBase", "setTargetWithDistance", (void*) WaypointBehaviorBase_setTargetWithDistance);
+    java_register_method("WaypointBehaviorBase", "clearTarget", (void*) WaypointBehaviorBase_clearTarget);
+    java_register_method("WaypointBehaviorBase", "updatePathOnTargetMove", (void*) WaypointBehaviorBase_updatePathOnTargetMove);
+}
 
 static void WaypointBehaviorBase_initFields(WaypointBehaviorBase* this) {
     
     this->waypointOverridesAttacking = true;
-    this->waypoint = WaypointBase_NULL_WAYPOINT_BASE;
+    this->waypoint = (WaypointBase_staticInit(), WaypointBase_NULL_WAYPOINT_BASE);
     this->steeringVisitorList = BasicArrayListD_new();
 }
 
 
 void WaypointBehaviorBase_init(WaypointBehaviorBase* this) {
+    WaypointBehaviorBase_register();
     WaypointBehaviorBase_initFields(this);
         this->ownedWaypointList = BasicArrayListS_new(1);
 }
 
 WaypointBehaviorBase* WaypointBehaviorBase_new(void) {
-    WaypointBehaviorBase* this = calloc(1, sizeof(WaypointBehaviorBase));
+    WaypointBehaviorBase* this = java_object_alloc(sizeof(WaypointBehaviorBase), "WaypointBehaviorBase");
     WaypointBehaviorBase_init(this);
     return this;
 }

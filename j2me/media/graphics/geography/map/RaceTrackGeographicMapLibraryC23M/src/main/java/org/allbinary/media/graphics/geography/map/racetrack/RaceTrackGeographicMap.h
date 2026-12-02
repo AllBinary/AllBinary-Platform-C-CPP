@@ -1,0 +1,199 @@
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAP_H
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAP_H
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct BaseRaceTrackGeographicMap BaseRaceTrackGeographicMap;
+typedef struct CustomMapGeneratorBase CustomMapGeneratorBase;
+typedef struct BasicGeographicMapFactory BasicGeographicMapFactory;
+typedef struct RaceTrackInfo RaceTrackInfo;
+typedef struct RaceTrackData RaceTrackData;
+typedef struct AllBinaryTiledLayerFactoryInterface AllBinaryTiledLayerFactoryInterface;
+typedef struct CustomMapGeneratorBaseFactory CustomMapGeneratorBaseFactory;
+typedef struct StringMaker StringMaker;
+typedef struct GeographicMapCellPosition GeographicMapCellPosition;
+typedef struct GeographicMapCellPositionBaseFactory GeographicMapCellPositionBaseFactory;
+typedef struct GeographicMapCellPositionFactoryInterface GeographicMapCellPositionFactoryInterface;
+typedef struct GeographicMapCellTypeFactory GeographicMapCellTypeFactory;
+#include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#endif
+
+typedef struct RaceTrackGeographicMap RaceTrackGeographicMap;
+struct RaceTrackGeographicMap {
+    BaseRaceTrackGeographicMap base;
+    CustomMapGeneratorBase* customMapGenerator;
+};
+
+
+RaceTrackGeographicMap* RaceTrackGeographicMap_new(RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData, AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory);
+
+void RaceTrackGeographicMap_init(RaceTrackGeographicMap* this, RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData, AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory);
+
+CustomMapGeneratorBase* RaceTrackGeographicMap_getCustomMapGenerator(RaceTrackGeographicMap* this);
+
+bool RaceTrackGeographicMap_isValid(RaceTrackGeographicMap* this, GeographicMapCellPosition* geographicMapCellPosition);
+#define RaceTrackGeographicMap_new7 RaceTrackGeographicMap_new
+#define RaceTrackGeographicMap_init7 RaceTrackGeographicMap_init
+#ifndef RaceTrackGeographicMap_getRaceTrackInfo
+#define RaceTrackGeographicMap_getRaceTrackInfo BaseRaceTrackGeographicMap_getRaceTrackInfo
+#endif
+#ifndef RaceTrackGeographicMap_setRaceTrackInfo
+#define RaceTrackGeographicMap_setRaceTrackInfo BaseRaceTrackGeographicMap_setRaceTrackInfo
+#endif
+#ifndef RaceTrackGeographicMap_setMiniBasicGeographicMap
+#define RaceTrackGeographicMap_setMiniBasicGeographicMap BaseRaceTrackGeographicMap_setMiniBasicGeographicMap
+#endif
+#ifndef RaceTrackGeographicMap_getMiniBasicGeographicMap
+#define RaceTrackGeographicMap_getMiniBasicGeographicMap BaseRaceTrackGeographicMap_getMiniBasicGeographicMap
+#endif
+#ifndef RaceTrackGeographicMap_getRaceTrackData
+#define RaceTrackGeographicMap_getRaceTrackData BaseRaceTrackGeographicMap_getRaceTrackData
+#endif
+#ifndef RaceTrackGeographicMap_setRaceTrackData
+#define RaceTrackGeographicMap_setRaceTrackData BaseRaceTrackGeographicMap_setRaceTrackData
+#endif
+#ifndef RaceTrackGeographicMap_getId
+#define RaceTrackGeographicMap_getId BaseRaceTrackGeographicMap_getId
+#endif
+#ifndef RaceTrackGeographicMap_getName
+#define RaceTrackGeographicMap_getName BaseRaceTrackGeographicMap_getName
+#endif
+#ifndef RaceTrackGeographicMap_reset
+#define RaceTrackGeographicMap_reset BaseRaceTrackGeographicMap_reset
+#endif
+#ifndef RaceTrackGeographicMap_getAllBinaryTiledLayer
+#define RaceTrackGeographicMap_getAllBinaryTiledLayer BaseRaceTrackGeographicMap_getAllBinaryTiledLayer
+#endif
+#ifndef RaceTrackGeographicMap_getCellTypeFromMapCellTypeInt
+#define RaceTrackGeographicMap_getCellTypeFromMapCellTypeInt BaseRaceTrackGeographicMap_getCellTypeFromMapCellTypeInt
+#endif
+#ifndef RaceTrackGeographicMap_getCellTypeAt
+#define RaceTrackGeographicMap_getCellTypeAt BaseRaceTrackGeographicMap_getCellTypeAt
+#endif
+#ifndef RaceTrackGeographicMap_getForegroundBasicColor
+#define RaceTrackGeographicMap_getForegroundBasicColor BaseRaceTrackGeographicMap_getForegroundBasicColor
+#endif
+#ifndef RaceTrackGeographicMap_getBackgroundBasicColor
+#define RaceTrackGeographicMap_getBackgroundBasicColor BaseRaceTrackGeographicMap_getBackgroundBasicColor
+#endif
+#ifndef RaceTrackGeographicMap_getCellPosition
+#define RaceTrackGeographicMap_getCellPosition BasicGeographicMap_getCellPosition
+#endif
+#ifndef RaceTrackGeographicMap_getCellPositionNoThrow
+#define RaceTrackGeographicMap_getCellPositionNoThrow BasicGeographicMap_getCellPositionNoThrow
+#endif
+#ifndef RaceTrackGeographicMap_isOfFourDirections
+#define RaceTrackGeographicMap_isOfFourDirections BasicGeographicMap_isOfFourDirections
+#endif
+#ifndef RaceTrackGeographicMap_getCellPositionAtXY
+#define RaceTrackGeographicMap_getCellPositionAtXY BasicGeographicMap_getCellPositionAtXY
+#endif
+#ifndef RaceTrackGeographicMap_getCellPositionAtXYNoThrow
+#define RaceTrackGeographicMap_getCellPositionAtXYNoThrow BasicGeographicMap_getCellPositionAtXYNoThrow
+#endif
+#ifndef RaceTrackGeographicMap_isOnMap
+#define RaceTrackGeographicMap_isOnMap BasicGeographicMap_isOnMap
+#endif
+#ifndef RaceTrackGeographicMap_getCellPositionAtNoThrow
+#define RaceTrackGeographicMap_getCellPositionAtNoThrow BasicGeographicMap_getCellPositionAtNoThrow
+#endif
+#ifndef RaceTrackGeographicMap_getCellPositionsAt
+#define RaceTrackGeographicMap_getCellPositionsAt BasicGeographicMap_getCellPositionsAt
+#endif
+#ifndef RaceTrackGeographicMap_getCellTypeAtXY
+#define RaceTrackGeographicMap_getCellTypeAtXY BasicGeographicMap_getCellTypeAtXY
+#endif
+#ifndef RaceTrackGeographicMap_getGeographicMapCellPositionFactory
+#define RaceTrackGeographicMap_getGeographicMapCellPositionFactory BasicGeographicMap_getGeographicMapCellPositionFactory
+#endif
+#ifndef RaceTrackGeographicMap_getGeographicMapCellPositionFactoryInterface
+#define RaceTrackGeographicMap_getGeographicMapCellPositionFactoryInterface BasicGeographicMap_getGeographicMapCellPositionFactoryInterface
+#endif
+#ifndef RaceTrackGeographicMap_getGeographicMapCellTypeFactory
+#define RaceTrackGeographicMap_getGeographicMapCellTypeFactory BasicGeographicMap_getGeographicMapCellTypeFactory
+#endif
+#ifndef RaceTrackGeographicMap_getId
+#define RaceTrackGeographicMap_getId BasicGeographicMap_getId
+#endif
+#ifndef RaceTrackGeographicMap_getName
+#define RaceTrackGeographicMap_getName BasicGeographicMap_getName
+#endif
+#ifndef RaceTrackGeographicMap_reset
+#define RaceTrackGeographicMap_reset BasicGeographicMap_reset
+#endif
+#ifndef RaceTrackGeographicMap_getAllBinaryTiledLayer
+#define RaceTrackGeographicMap_getAllBinaryTiledLayer BasicGeographicMap_getAllBinaryTiledLayer
+#endif
+#ifndef RaceTrackGeographicMap_getCellTypeFromMapCellTypeInt
+#define RaceTrackGeographicMap_getCellTypeFromMapCellTypeInt BasicGeographicMap_getCellTypeFromMapCellTypeInt
+#endif
+#ifndef RaceTrackGeographicMap_getCellTypeAt
+#define RaceTrackGeographicMap_getCellTypeAt BasicGeographicMap_getCellTypeAt
+#endif
+#ifndef RaceTrackGeographicMap_getForegroundBasicColor
+#define RaceTrackGeographicMap_getForegroundBasicColor BasicGeographicMap_getForegroundBasicColor
+#endif
+#ifndef RaceTrackGeographicMap_getBackgroundBasicColor
+#define RaceTrackGeographicMap_getBackgroundBasicColor BasicGeographicMap_getBackgroundBasicColor
+#endif
+#ifndef RaceTrackGeographicMap_getId
+#define RaceTrackGeographicMap_getId SimpleGeographicMap_getId
+#endif
+#ifndef RaceTrackGeographicMap_getName
+#define RaceTrackGeographicMap_getName SimpleGeographicMap_getName
+#endif
+#ifndef RaceTrackGeographicMap_reset
+#define RaceTrackGeographicMap_reset SimpleGeographicMap_reset
+#endif
+#ifndef RaceTrackGeographicMap_getAllBinaryTiledLayer
+#define RaceTrackGeographicMap_getAllBinaryTiledLayer SimpleGeographicMap_getAllBinaryTiledLayer
+#endif
+#ifndef RaceTrackGeographicMap_getCellTypeAt
+#define RaceTrackGeographicMap_getCellTypeAt SimpleGeographicMap_getCellTypeAt
+#endif
+#ifndef RaceTrackGeographicMap_getCellTypeFromMapCellTypeInt
+#define RaceTrackGeographicMap_getCellTypeFromMapCellTypeInt SimpleGeographicMap_getCellTypeFromMapCellTypeInt
+#endif
+#ifndef RaceTrackGeographicMap_getForegroundBasicColor
+#define RaceTrackGeographicMap_getForegroundBasicColor SimpleGeographicMap_getForegroundBasicColor
+#endif
+#ifndef RaceTrackGeographicMap_setForegroundBasicColor
+#define RaceTrackGeographicMap_setForegroundBasicColor SimpleGeographicMap_setForegroundBasicColor
+#endif
+#ifndef RaceTrackGeographicMap_getBackgroundBasicColor
+#define RaceTrackGeographicMap_getBackgroundBasicColor SimpleGeographicMap_getBackgroundBasicColor
+#endif
+#ifndef RaceTrackGeographicMap_setBackgroundBasicColor
+#define RaceTrackGeographicMap_setBackgroundBasicColor SimpleGeographicMap_setBackgroundBasicColor
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void RaceTrackGeographicMap_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void RaceTrackGeographicMap_register(void);
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAP_H

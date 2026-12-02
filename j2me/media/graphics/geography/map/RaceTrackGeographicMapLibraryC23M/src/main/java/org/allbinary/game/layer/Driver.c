@@ -1,52 +1,61 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/Driver.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#include "org/allbinary/game/layer/Aggression.h"
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
 
-typedef struct Driver Driver;
-struct Driver {
-    int32_t turnSpeed;
-    int32_t trackPathSelectionSkill;
-    Aggression* aggression;
-};
 
 Driver* Driver_NULL_DRIVER;
 
-Driver* Driver_new(int32_t turnSpeed, int32_t trackPathSelectionSkill, Aggression* aggression);
 
-void Driver_init(Driver* this, int32_t turnSpeed, int32_t trackPathSelectionSkill, Aggression* aggression);
-int32_t Driver_getTurnSpeed(Driver* this);
-void Driver_setTurnSpeed(Driver* this, int32_t turnSpeed);
-int32_t Driver_getTrackPathSelectionSkill(Driver* this);
-void Driver_setTrackPathSelectionSkill(Driver* this, int32_t trackPathSelectionSkill);
-Aggression* Driver_getAggression(Driver* this);
-void Driver_setAggression(Driver* this, Aggression* aggression);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
 void Driver_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     Driver_NULL_DRIVER = Driver_new(SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 0), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 0), Aggression_new(SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 0), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 0), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 0)));
+}
+
+void Driver_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("Driver", nullptr);
+    java_register_method("Driver", "getTurnSpeed", (void*) Driver_getTurnSpeed);
+    java_register_method("Driver", "setTurnSpeed", (void*) Driver_setTurnSpeed);
+    java_register_method("Driver", "getTrackPathSelectionSkill", (void*) Driver_getTrackPathSelectionSkill);
+    java_register_method("Driver", "setTrackPathSelectionSkill", (void*) Driver_setTrackPathSelectionSkill);
+    java_register_method("Driver", "getAggression", (void*) Driver_getAggression);
+    java_register_method("Driver", "setAggression", (void*) Driver_setAggression);
 }
 
 static void Driver_initFields(Driver* this) {
@@ -57,6 +66,7 @@ static void Driver_initFields(Driver* this) {
 
 
 void Driver_init(Driver* this, int32_t turnSpeed, int32_t trackPathSelectionSkill, Aggression* aggression) {
+    Driver_register();
     Driver_initFields(this);
         Driver_setTurnSpeed(this, turnSpeed);
         Driver_setTrackPathSelectionSkill(this, trackPathSelectionSkill);
@@ -64,7 +74,7 @@ void Driver_init(Driver* this, int32_t turnSpeed, int32_t trackPathSelectionSkil
 }
 
 Driver* Driver_new(int32_t turnSpeed, int32_t trackPathSelectionSkill, Aggression* aggression) {
-    Driver* this = calloc(1, sizeof(Driver));
+    Driver* this = java_object_alloc(sizeof(Driver), "Driver");
     Driver_init(this, turnSpeed, trackPathSelectionSkill, aggression);
     return this;
 }

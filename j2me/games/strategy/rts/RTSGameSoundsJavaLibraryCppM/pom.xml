@@ -45,6 +45,14 @@
             <!-- AllBinary Platform Version End -->
         </dependency>
 
+        <!-- C++: BasicPlayer.h includes javax/microedition/media/Player.h (the integration jsr-135 C++ project) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxCpp</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+
     </dependencies>
 
     <build>

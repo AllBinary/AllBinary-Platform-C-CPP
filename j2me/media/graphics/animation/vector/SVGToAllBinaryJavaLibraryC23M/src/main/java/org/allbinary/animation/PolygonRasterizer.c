@@ -1,54 +1,59 @@
 // Generated Code Do Not Modify
-// package org.allbinary.animation
+#include "org/allbinary/animation/PolygonRasterizer.h"
+#include "org/allbinary/animation/PathParser.h"
+#include "org/allbinary/animation/FixedPoint.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct PolygonRasterizer PolygonRasterizer;
-struct PolygonRasterizer {
-    char unused;
-};
 
 static PolygonRasterizer* PolygonRasterizer_instance;
 
-PolygonRasterizer* PolygonRasterizer_new(void);
-PolygonRasterizer* PolygonRasterizer_getInstance(void);
-int32_t* PolygonRasterizer_getPixelBuffer(PolygonRasterizer* this, const char* svgPath, int32_t* pathX, int32_t* pathY, int32_t* pixelBuffer, int32_t width, int32_t height);
-void PolygonRasterizer_fillPolygon(PolygonRasterizer* this, int32_t* polyX, int32_t* polyY, int32_t numPoints, int32_t* buffer, int32_t width, int32_t height, int32_t colorRGB);
-void PolygonRasterizer_main(PolygonRasterizer* this, const char** args);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
 void PolygonRasterizer_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     PolygonRasterizer_instance = PolygonRasterizer_new();
 }
 
+void PolygonRasterizer_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PolygonRasterizer", nullptr);
+    java_register_method("PolygonRasterizer", "<new>", (void*) PolygonRasterizer_new);
+    java_register_method("PolygonRasterizer", "getPixelBuffer", (void*) PolygonRasterizer_getPixelBuffer);
+    java_register_method("PolygonRasterizer", "fillPolygon", (void*) PolygonRasterizer_fillPolygon);
+    java_register_method("PolygonRasterizer", "main", (void*) PolygonRasterizer_main);
+}
+
 void PolygonRasterizer_init(PolygonRasterizer* this) {
+    PolygonRasterizer_register();
 }
 
 PolygonRasterizer* PolygonRasterizer_new(void) {
-    PolygonRasterizer* this = calloc(1, sizeof(PolygonRasterizer));
+    PolygonRasterizer* this = java_object_alloc(sizeof(PolygonRasterizer), "PolygonRasterizer");
     PolygonRasterizer_init(this);
     return this;
 }
 
 
 PolygonRasterizer* PolygonRasterizer_getInstance(void) {
-        return PolygonRasterizer_instance;
+        return (PolygonRasterizer_staticInit(), PolygonRasterizer_instance);
 }
 
 
 int32_t* PolygonRasterizer_getPixelBuffer(PolygonRasterizer* this, const char* svgPath, int32_t* pathX, int32_t* pathY, int32_t* pixelBuffer, int32_t width, int32_t height) {
         int32_t pointCount = PathParser_parsePath(svgPath, pathX, pathY, java_array_length(pathX));
         for (int32_t i = 0; i < java_array_length(pixelBuffer); i++) {
-            pixelBuffer[i] = 0xFFFFFFFF;
+            pixelBuffer[i] = ((int32_t) 0xFFFFFFFFu);
         }
-        PolygonRasterizer_fillPolygon(PolygonRasterizer_getInstance(), pathX, pathY, pointCount, pixelBuffer, width, height, 0xFFFF00FF);
+        PolygonRasterizer_fillPolygon(PolygonRasterizer_getInstance(), pathX, pathY, pointCount, pixelBuffer, width, height, ((int32_t) 0xFFFF00FFu));
         return pixelBuffer;
 }
 

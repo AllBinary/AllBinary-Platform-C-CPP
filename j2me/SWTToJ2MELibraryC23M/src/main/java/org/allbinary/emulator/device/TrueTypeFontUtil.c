@@ -1,35 +1,12 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.emulator.device
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/khronos/opengles/GL10.h"
-// #include "javax/microedition/lcdui/Graphics.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/emulator/device/TrueTypeFontUtil.h"
+#include "javax/microedition/khronos/opengles/GL10.h"
+#include "javax/microedition/lcdui/Graphics.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/eclipse/swt/SWT.h"
 #include "org/eclipse/swt/graphics/ImageData.h"
 #include "org/eclipse/swt/graphics/ImageLoader.h"
-#include "org/microemu/device/swt/SwtMutableImage.h"
+#include "org/eclipse/swt/graphics/PaletteData.h"
 #include "org/allbinary/AvianUtil.h"
 #include "org/allbinary/data/resource/ResourceUtil.h"
 #include "org/allbinary/graphics/PointFactory.h"
@@ -44,47 +21,75 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+#if __has_include("org/allbinary/data/resource/ResourceUtil.h")
+#include "org/allbinary/data/resource/ResourceUtil.h"
+#endif
+#if __has_include("org/allbinary/data/resource/ResourceUtil.h")
+#include "org/allbinary/data/resource/ResourceUtil.h"
+#endif
+#if __has_include("org/allbinary/data/resource/ResourceUtil.h")
+#include "org/allbinary/data/resource/ResourceUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
+#include "org/allbinary/graphics/displayable/CanvasStrings.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
 
-//TTF
-typedef struct TrueTypeFontUtil TrueTypeFontUtil;
-struct TrueTypeFontUtil {
-    TrueTypeFontUtilBase base;
-    PreResourceImageUtil* preResourceImageUtil;
-    float* widthFloatArray;
-    OpenGLESImage* fontImage;
-    float widthScale;
-};
 
 static TrueTypeFontUtil* TrueTypeFontUtil_instance;
 
-TrueTypeFontUtil* TrueTypeFontUtil_new(void);
-TrueTypeFontUtil* TrueTypeFontUtil_getInstance(void);
 
-void TrueTypeFontUtil_init(TrueTypeFontUtil* this);
-Image* TrueTypeFontUtil_getFontBitmapGL(TrueTypeFontUtil* this, GL10* gl, const char* filename, int32_t cellSize, BasicColor* basicColor);
-void TrueTypeFontUtil_saveFontAtlasAsFile(TrueTypeFontUtil* this);
-Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filename, int32_t cellSize, BasicColor* basicColor);
-int32_t* TrueTypeFontUtil_getFontWidths(TrueTypeFontUtil* this, const char* filename, int32_t fontSize);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void TrueTypeFontUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     TrueTypeFontUtil_instance = TrueTypeFontUtil_new();
+}
+
+void TrueTypeFontUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TrueTypeFontUtil", "TrueTypeFontUtilBase");
+    java_register_method("TrueTypeFontUtil", "<new>", (void*) TrueTypeFontUtil_new);
+    java_register_method("TrueTypeFontUtil", "getFontBitmapGL", (void*) TrueTypeFontUtil_getFontBitmapGL);
+    java_register_method("TrueTypeFontUtil", "saveFontAtlasAsFile", (void*) TrueTypeFontUtil_saveFontAtlasAsFile);
+    java_register_method("TrueTypeFontUtil", "getFontBitmap", (void*) TrueTypeFontUtil_getFontBitmap);
+    java_register_method("TrueTypeFontUtil", "getFontWidths", (void*) TrueTypeFontUtil_getFontWidths);
 }
 
 static void TrueTypeFontUtil_initFields(TrueTypeFontUtil* this) {
     this->preResourceImageUtil = PreResourceImageUtil_getInstance();
     this->widthFloatArray = nullptr;
-    this->fontImage = OpenGLESImage_NULL_OPENGL_IMAGE;
+    this->fontImage = (OpenGLESImage_staticInit(), OpenGLESImage_NULL_OPENGL_IMAGE);
     
 }
 
 
 TrueTypeFontUtil* TrueTypeFontUtil_getInstance(void) {
-        return TrueTypeFontUtil_instance;
+        return (TrueTypeFontUtil_staticInit(), TrueTypeFontUtil_instance);
 }
 
 
 void TrueTypeFontUtil_init(TrueTypeFontUtil* this) {
+    TrueTypeFontUtil_register();
         TrueTypeFontUtilBase_init(&this->base, 2);
         TrueTypeFontUtil_initFields(this);
         if (AvianUtil_isAvian()) {
@@ -92,11 +97,11 @@ void TrueTypeFontUtil_init(TrueTypeFontUtil* this) {
         } else {
             this->widthFloatArray = ((float*) java_array_from(sizeof(float), sizeof((float[]){ 1504.0f, 967.0f, 527.0f, 961.0f, 957.0f, 1087.0f, 920.0f, 954.0f, 973.0f, 961.0f, 955.0f, 1296.0f, 1013.0f, 1106.0f, 1167.0f, 815.0f, 815.0f, 1216.0f, 1110.0f, 170.0f, 520.0f, 1056.0f, 815.0f, 1448.0f, 1142.0f, 1345.0f, 927.0f, 1345.0f, 1030.0f, 920.0f, 1096.0f, 1119.0f, 1219.0f, 1841.0f, 1166.0f, 1147.0f, 1005.0f, 879.0f, 965.0f, 792.0f, 964.0f, 927.0f, 753.0f, 1034.0f, 916.0f, 196.0f, 469.0f, 877.0f, 166.0f, 1563.0f, 916.0f, 1007.0f, 965.0f, 964.0f, 631.0f, 777.0f, 649.0f, 917.0f, 1026.0f, 1548.0f, 993.0f, 1028.0f, 795.0f, 241.0f, 798.0f, 241.0f, 905.0f, 1477.0f, 393.0f, 961.0f, 555.0f, 1029.0f, 1010.0f, 1378.0f, 952.0f, 463.0f, 463.0f, 926.0f, 961.0f, 491.0f, 930.0f, 457.0f, 457.0f, 644.0f, 643.0f, 326.0f, 186.0f, 1219.0f, 241.0f, 1599.0f, 961.0f, 302.0f, 711.0f, 961.0f, 961.0f, 710.0f, 141.0f, 1504.0f, 1504.0f }) / sizeof(float), (float[]){ 1504.0f, 967.0f, 527.0f, 961.0f, 957.0f, 1087.0f, 920.0f, 954.0f, 973.0f, 961.0f, 955.0f, 1296.0f, 1013.0f, 1106.0f, 1167.0f, 815.0f, 815.0f, 1216.0f, 1110.0f, 170.0f, 520.0f, 1056.0f, 815.0f, 1448.0f, 1142.0f, 1345.0f, 927.0f, 1345.0f, 1030.0f, 920.0f, 1096.0f, 1119.0f, 1219.0f, 1841.0f, 1166.0f, 1147.0f, 1005.0f, 879.0f, 965.0f, 792.0f, 964.0f, 927.0f, 753.0f, 1034.0f, 916.0f, 196.0f, 469.0f, 877.0f, 166.0f, 1563.0f, 916.0f, 1007.0f, 965.0f, 964.0f, 631.0f, 777.0f, 649.0f, 917.0f, 1026.0f, 1548.0f, 993.0f, 1028.0f, 795.0f, 241.0f, 798.0f, 241.0f, 905.0f, 1477.0f, 393.0f, 961.0f, 555.0f, 1029.0f, 1010.0f, 1378.0f, 952.0f, 463.0f, 463.0f, 926.0f, 961.0f, 491.0f, 930.0f, 457.0f, 457.0f, 644.0f, 643.0f, 326.0f, 186.0f, 1219.0f, 241.0f, 1599.0f, 961.0f, 302.0f, 711.0f, 961.0f, 961.0f, 710.0f, 141.0f, 1504.0f, 1504.0f }));
         }
-        this->widthScale = ((this->scale == 2) ? 1.2f : 1.0f);
+        this->widthScale = ((this->base.scale == 2) ? 1.2f : 1.0f);
 }
 
 TrueTypeFontUtil* TrueTypeFontUtil_new(void) {
-    TrueTypeFontUtil* this = calloc(1, sizeof(TrueTypeFontUtil));
+    TrueTypeFontUtil* this = java_object_alloc(sizeof(TrueTypeFontUtil), "TrueTypeFontUtil");
     TrueTypeFontUtil_init(this);
     return this;
 }
@@ -104,22 +109,22 @@ TrueTypeFontUtil* TrueTypeFontUtil_new(void) {
 
 Image* TrueTypeFontUtil_getFontBitmapGL(TrueTypeFontUtil* this, GL10* gl, const char* filename, int32_t cellSize, BasicColor* basicColor) {
         JAVA_TRY {
-            if (this->fontImage == OpenGLESImage_NULL_OPENGL_IMAGE) {
+            if (this->fontImage == (OpenGLESImage_staticInit(), OpenGLESImage_NULL_OPENGL_IMAGE)) {
                 CanvasStrings* canvasStrings = CanvasStrings_getInstance();
                 OpenGLCapabilities* openGLCapabilities = OpenGLCapabilities_getInstance();
-                if (OpenGLCapabilities_isTextureSizeValid(openGLCapabilities, 1024) && this->scale == 2) {
+                if (OpenGLCapabilities_isTextureSizeValid(openGLCapabilities, 1024) && this->base.scale == 2) {
                     const char* FONT_ATLAS_1024 = "/font_1024.png";
-                    Image* image = Image_createImage(ResourceUtil_getResourceAsStream(ResourceUtil_getInstance(), FONT_ATLAS_1024));
+                    Image* image = Image_createImageFromInputStream(ResourceUtil_getResourceAsStream(ResourceUtil_getInstance(), FONT_ATLAS_1024));
                     Image_setName(image, canvasStrings->FONT_ATLAS);
                     this->fontImage = ((OpenGLESImage*) PreResourceImageUtil_encapsulate(this->preResourceImageUtil, image));
                 } else if (OpenGLCapabilities_isTextureSizeValid(openGLCapabilities, 512)) {
                     const char* FONT_ATLAS_512 = "/font_512.png";
-                    Image* image = Image_createImage(ResourceUtil_getResourceAsStream(ResourceUtil_getInstance(), FONT_ATLAS_512));
+                    Image* image = Image_createImageFromInputStream(ResourceUtil_getResourceAsStream(ResourceUtil_getInstance(), FONT_ATLAS_512));
                     Image_setName(image, canvasStrings->FONT_ATLAS);
                     this->fontImage = ((OpenGLESImage*) PreResourceImageUtil_encapsulate(this->preResourceImageUtil, image));
                 } else {
                     const char* FONT_ATLAS_512 = "/font_512.png";
-                    Image* image = Image_createImage(ResourceUtil_getResourceAsStream(ResourceUtil_getInstance(), FONT_ATLAS_512));
+                    Image* image = Image_createImageFromInputStream(ResourceUtil_getResourceAsStream(ResourceUtil_getInstance(), FONT_ATLAS_512));
                     Image_setName(image, canvasStrings->FONT_ATLAS);
                     this->fontImage = ((OpenGLESImage*) PreResourceImageUtil_encapsulate(this->preResourceImageUtil, image));
                 }
@@ -138,21 +143,31 @@ Image* TrueTypeFontUtil_getFontBitmapGL(TrueTypeFontUtil* this, GL10* gl, const 
 void TrueTypeFontUtil_saveFontAtlasAsFile(TrueTypeFontUtil* this) {
         Image* image = TrueTypeFontUtil_getFontBitmap(this, nullptr, this->base.cellSize, BasicColorFactory_getInstance()->WHITE);
         ImageLoader* imageLoader = ImageLoader_new();
-        ImageData* imageData = JAVA_CALL((((SwtMutableImage*) image))->image, getImageData);
+        int32_t width = Image_getWidth(image);
+        int32_t height = Image_getHeight(image);
+        int32_t* pixels = ((int32_t*) java_array_new(sizeof(int32_t), width * height));
+        Image_getRGB(image, pixels, 0, width, 0, 0, width, height);
+        ImageData* imageData = ImageData_new(width, height, 32, PaletteData_new(0xFF0000, 0xFF00, 0xFF));
+        for (int32_t index = 0; index < java_array_length(pixels); index++) {
+            pixels[index] &= 0xFFFFFF;
+        }
+        for (int32_t row = 0; row < height; row++) {
+            ImageData_setPixels(imageData, 0, row, width, pixels, row * width);
+        }
         imageData->transparentPixel = ImageData_getPixel(imageData, 0, 0);
         imageLoader->data = ((ImageData**) java_array_from(sizeof(ImageData*), sizeof((ImageData*[]){ imageData }) / sizeof(ImageData*), (ImageData*[]){ imageData }));
-        ImageLoader_save(imageLoader, CommonSeps_getInstance()->PERIOD + CanvasStrings_getInstance()->FONT_ATLAS, SWT_IMAGE_PNG);
+        ImageLoader_save(imageLoader, CommonSeps_getInstance()->PERIOD + CanvasStrings_getInstance()->FONT_ATLAS, (SWT_staticInit(), SWT_IMAGE_PNG));
 }
 
 
 Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filename, int32_t cellSize, BasicColor* basicColor) {
-        int32_t cellsPerRow2 = this->CELLS_PER_ROW * 2;
-        int32_t cellsPerRow3 = this->CELLS_PER_ROW * 3;
-        int32_t cellsPerRow4 = this->CELLS_PER_ROW * 4;
-        int32_t cellsPerRow5 = this->CELLS_PER_ROW * 5;
-        int32_t cellsPerRow6 = this->CELLS_PER_ROW * 6;
-        int32_t cellsPerRow7 = this->CELLS_PER_ROW * 7;
-        Image* image = Image_createImage(this->base.textureSize, this->base.textureSize);
+        int32_t cellsPerRow2 = this->base.CELLS_PER_ROW * 2;
+        int32_t cellsPerRow3 = this->base.CELLS_PER_ROW * 3;
+        int32_t cellsPerRow4 = this->base.CELLS_PER_ROW * 4;
+        int32_t cellsPerRow5 = this->base.CELLS_PER_ROW * 5;
+        int32_t cellsPerRow6 = this->base.CELLS_PER_ROW * 6;
+        int32_t cellsPerRow7 = this->base.CELLS_PER_ROW * 7;
+        Image* image = Image_createImageWH(this->base.textureSize, this->base.textureSize);
         Graphics* graphics = Image_getGraphics(image);
         Graphics_setColor(graphics, BasicColor_intValue(basicColor));
         int32_t biggestHeight = 0;
@@ -160,16 +175,16 @@ Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filena
         int32_t x = 0;
         int32_t y = 0;
         for (int32_t index = 0; index < this->base.size; index++) {
-            this->characterArray[0] = JAVA_CALL(this->base.pattern, charAt, index);
+            this->base.characterArray[0] = JAVA_CALL(this->base.pattern, charAt, index);
             this->base._characterWidth[index] = Rectangle_getMaxX(bounds);
             if (Rectangle_getMaxY(bounds) - JAVA_CALL(Rectangle_getPoint(bounds), getX) > biggestHeight) {
                 biggestHeight = Rectangle_getMaxY(bounds) - JAVA_CALL(Rectangle_getPoint(bounds), getX);
             }
-            x = (index % this->CELLS_PER_ROW) * cellSize;
+            x = (index % this->base.CELLS_PER_ROW) * cellSize;
             x += (cellSize >> 1);
             x -= (this->base._characterWidth[index] >> 1);
             y = -(cellSize >> 1);
-            if (index >= this->CELLS_PER_ROW) {
+            if (index >= this->base.CELLS_PER_ROW) {
                 y += cellSize;
             }
             if (index >= cellsPerRow2) {
@@ -192,7 +207,7 @@ Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filena
             }
             y += cellSize;
             y -= (cellSize >> 2);
-            Graphics_drawChar(graphics, this->characterArray[0], x, y, 0);
+            Graphics_drawChar(graphics, this->base.characterArray[0], x, y, 0);
         }
         return image;
 }
@@ -201,33 +216,33 @@ Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filena
 int32_t* TrueTypeFontUtil_getFontWidths(TrueTypeFontUtil* this, const char* filename, int32_t fontSize) {
         CommonStrings* commonStrings = CommonStrings_getInstance();
         for (int32_t index = 0; index < this->base.size; index++) {
-            this->characterArray[0] = JAVA_CALL(this->base.pattern, charAt, index);
-            if (this->characterArray[0] == u' ') {
+            this->base.characterArray[0] = JAVA_CALL(this->base.pattern, charAt, index);
+            if (this->base.characterArray[0] == u' ') {
                 this->base._characterWidth[index] = (fontSize / 4);
             } else {
-                int32_t shortPatternIndex = JAVA_CALL(this->shortPattern, indexOf, this->characterArray[0]);
+                int32_t shortPatternIndex = JAVA_CALL(this->base.shortPattern, indexOf, this->base.characterArray[0]);
                 int32_t w = ((int32_t) (this->widthFloatArray[shortPatternIndex] / 75.0f)) + 19;
                 this->base._characterWidth[index] = w;
-                if (this->characterArray[0] == u'.' || this->characterArray[0] == u'1') {
+                if (this->base.characterArray[0] == u'.' || this->base.characterArray[0] == u'1') {
                     this->base._characterWidth[index] += 4;
                 }
-                if (this->characterArray[0] >= u'a' && this->characterArray[0] < u'k') {
+                if (this->base.characterArray[0] >= u'a' && this->base.characterArray[0] < u'k') {
                     this->base._characterWidth[index] -= 2;
                 }
-                if (this->characterArray[0] >= u'k' && this->characterArray[0] < u'v') {
+                if (this->base.characterArray[0] >= u'k' && this->base.characterArray[0] < u'v') {
                     this->base._characterWidth[index] -= 4;
                 }
-                if (this->characterArray[0] >= u'v' && this->characterArray[0] < u'z') {
+                if (this->base.characterArray[0] >= u'v' && this->base.characterArray[0] < u'z') {
                     this->base._characterWidth[index] -= 8;
                 }
-                if (this->characterArray[0] == u'D') {
+                if (this->base.characterArray[0] == u'D') {
                     this->base._characterWidth[index] -= 4;
                 }
-                if (this->characterArray[0] >= u'A' && this->characterArray[0] <= u'Z') {
+                if (this->base.characterArray[0] >= u'A' && this->base.characterArray[0] <= u'Z') {
                     this->base._characterWidth[index] -= 2;
                 }
             }
-            this->base._characterWidth[index] *= this->widthScale;
+            this->base._characterWidth[index] = ((int32_t) (this->base._characterWidth[index] * this->widthScale));
         }
         return this->base._characterWidth;
 }

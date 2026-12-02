@@ -1,43 +1,37 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct MultiGeographicMapBehavior MultiGeographicMapBehavior;
-struct MultiGeographicMapBehavior {
-    char unused;
-};
+#include "org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 
 
-MultiGeographicMapBehavior* MultiGeographicMapBehavior_new(void);
-GeographicMapCellType** MultiGeographicMapBehavior_getCellTypeAt(MultiGeographicMapBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition);
+
+
+void MultiGeographicMapBehavior_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void MultiGeographicMapBehavior_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("MultiGeographicMapBehavior", nullptr);
+    java_register_method("MultiGeographicMapBehavior", "<new>", (void*) MultiGeographicMapBehavior_new);
+    java_register_method("MultiGeographicMapBehavior", "getCellTypeAt", (void*) MultiGeographicMapBehavior_getCellTypeAt);
+}
 
 void MultiGeographicMapBehavior_init(MultiGeographicMapBehavior* this) {
+    MultiGeographicMapBehavior_register();
 }
 
 MultiGeographicMapBehavior* MultiGeographicMapBehavior_new(void) {
-    MultiGeographicMapBehavior* this = calloc(1, sizeof(MultiGeographicMapBehavior));
+    MultiGeographicMapBehavior* this = java_object_alloc(sizeof(MultiGeographicMapBehavior), "MultiGeographicMapBehavior");
     MultiGeographicMapBehavior_init(this);
     return this;
 }
@@ -46,9 +40,9 @@ MultiGeographicMapBehavior* MultiGeographicMapBehavior_new(void) {
 // throws Exception
 GeographicMapCellType** MultiGeographicMapBehavior_getCellTypeAt(MultiGeographicMapBehavior* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition) {
         int32_t size = java_array_length(geographicMapInterfaceArray);
-        GeographicMapCellType* cellType = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE;
+        GeographicMapCellType* cellType = (GeographicMapCellType_staticInit(), GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE);
         for (int32_t index = size; --index >= 0; ) {
-            cellType = JAVA_CALL(geographicMapInterfaceArray[index], getCellTypeAt, geographicMapCellPosition);
+            cellType = BasicGeographicMap_getCellTypeAt(geographicMapInterfaceArray[index], geographicMapCellPosition);
             geographicMapCellTypeArray[index] = cellType;
         }
         return geographicMapCellTypeArray;

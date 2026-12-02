@@ -1,0 +1,102 @@
+#ifndef ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERCOSTANIMATION_H
+#define ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERCOSTANIMATION_H
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2003 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.item
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct Font Font;
+typedef struct Graphics Graphics;
+typedef struct Image Image;
+typedef struct CostLayerInterfaceFactoryInterface CostLayerInterfaceFactoryInterface;
+typedef struct TechEventListenerInterface TechEventListenerInterface;
+typedef struct CommonStrings CommonStrings;
+typedef struct ForcedLogUtil ForcedLogUtil;
+typedef struct LogUtil LogUtil;
+typedef struct Animation Animation;
+typedef struct MyFontProcessor MyFontProcessor;
+typedef struct UpdateMyFontInterface UpdateMyFontInterface;
+typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
+typedef struct NullUtil NullUtil;
+typedef struct AllBinaryEventObject AllBinaryEventObject;
+typedef struct PrimitiveLongUtil PrimitiveLongUtil;
+typedef struct EventStrings EventStrings;
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h"
+#endif
+#include "org/allbinary/game/rts/technology/event/TechEventListenerInterface.h"
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#include "org/allbinary/animation/Animation.h"
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
+
+typedef struct RTSLayerCostAnimation RTSLayerCostAnimation;
+struct RTSLayerCostAnimation {
+    Animation base;
+    TechEventListenerInterface TechEventListenerInterface_interface;
+    UpdateMyFontInterface UpdateMyFontInterface_interface;
+    LogUtil* logUtil;
+    PrimitiveLongUtil* primitiveLongUtil;
+    const char* DOLLAR;
+    Image* image;
+    CostLayerInterfaceFactoryInterface* layerInterfaceFactoryInterface;
+    MyFontProcessor* myFontProcessor;
+    uint16_t* costString;
+    int32_t len;
+    int32_t adjustedCostX;
+    int32_t fontHeight;
+};
+
+
+RTSLayerCostAnimation* RTSLayerCostAnimation_new(Image* image, CostLayerInterfaceFactoryInterface* layerInterfaceFactoryInterface);
+
+void RTSLayerCostAnimation_init(RTSLayerCostAnimation* this, Image* image, CostLayerInterfaceFactoryInterface* layerInterfaceFactoryInterface);
+
+void RTSLayerCostAnimation_updateMeasurement(RTSLayerCostAnimation* this, Graphics* graphics);
+
+void RTSLayerCostAnimation_onEvent(RTSLayerCostAnimation* this, AllBinaryEventObject* event);
+
+void RTSLayerCostAnimation_onTechEvent(RTSLayerCostAnimation* this, AllBinaryEventObject* event);
+
+void RTSLayerCostAnimation_update(RTSLayerCostAnimation* this);
+
+void RTSLayerCostAnimation_paintXY(RTSLayerCostAnimation* this, Graphics* graphics, int32_t x, int32_t y);
+#define RTSLayerCostAnimation_new2 RTSLayerCostAnimation_new
+#define RTSLayerCostAnimation_init2 RTSLayerCostAnimation_init
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void RTSLayerCostAnimation_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void RTSLayerCostAnimation_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERCOSTANIMATION_H

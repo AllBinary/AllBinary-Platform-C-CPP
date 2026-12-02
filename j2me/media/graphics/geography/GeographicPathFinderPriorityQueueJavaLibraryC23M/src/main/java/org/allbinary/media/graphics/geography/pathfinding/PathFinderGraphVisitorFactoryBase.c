@@ -1,44 +1,36 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
-
-typedef struct PathFinderGraphVisitorFactoryBase PathFinderGraphVisitorFactoryBase;
-struct PathFinderGraphVisitorFactoryBase {
-    char unused;
-};
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h"
 
 
-PathFinderGraphVisitorFactoryBase* PathFinderGraphVisitorFactoryBase_new(void);
-PathFinderGraphVisitorBase* PathFinderGraphVisitorFactoryBase_getInstance(PathFinderGraphVisitorFactoryBase* this, BasicGeographicMap* geographicMapInterface);
+
+
+void PathFinderGraphVisitorFactoryBase_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathFinderGraphVisitorFactoryBase_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFinderGraphVisitorFactoryBase", nullptr);
+    java_register_method("PathFinderGraphVisitorFactoryBase", "<new>", (void*) PathFinderGraphVisitorFactoryBase_new);
+    java_register_method("PathFinderGraphVisitorFactoryBase", "getInstance", (void*) PathFinderGraphVisitorFactoryBase_getInstance);
+}
 
 void PathFinderGraphVisitorFactoryBase_init(PathFinderGraphVisitorFactoryBase* this) {
+    PathFinderGraphVisitorFactoryBase_register();
 }
 
 PathFinderGraphVisitorFactoryBase* PathFinderGraphVisitorFactoryBase_new(void) {
-    PathFinderGraphVisitorFactoryBase* this = calloc(1, sizeof(PathFinderGraphVisitorFactoryBase));
+    PathFinderGraphVisitorFactoryBase* this = java_object_alloc(sizeof(PathFinderGraphVisitorFactoryBase), "PathFinderGraphVisitorFactoryBase");
     PathFinderGraphVisitorFactoryBase_init(this);
     return this;
 }

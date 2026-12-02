@@ -1,72 +1,67 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/math/LayerDistanceUtil.h"
-#include "org/allbinary/thread/PriorityRunnable.h"
-#include "org/allbinary/thread/RunnableInterface.h"
-
-typedef struct WaypointPathRunnableBase WaypointPathRunnableBase;
-struct WaypointPathRunnableBase {
-    RunnableInterface RunnableInterface_interface;
-    PriorityRunnable PriorityRunnable_interface;
-    LayerDistanceUtil* layerDistanceUtil;
-    PathFindingLayerInterface* pathFindingLayer;
-    PathFindingLayerInterface* targetPathFindingLayer;
-    int32_t priorityP;
-    bool runningP;
-};
+#include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 
 
-WaypointPathRunnableBase* WaypointPathRunnableBase_new(void);
-bool WaypointPathRunnableBase_isRunning(WaypointPathRunnableBase* this);
-void WaypointPathRunnableBase_setRunning(WaypointPathRunnableBase* this, bool isRunning);
-void WaypointPathRunnableBase_setThread(WaypointPathRunnableBase* this, Thread* thread);
-void WaypointPathRunnableBase_setTargetLayer(WaypointPathRunnableBase* this, PathFindingLayerInterface* waypointLayer);
-void WaypointPathRunnableBase_setPriority(WaypointPathRunnableBase* this);
-PathFindingLayerInterface* WaypointPathRunnableBase_getTargetLayer(WaypointPathRunnableBase* this);
-void WaypointPathRunnableBase_setUnitLayer(WaypointPathRunnableBase* this, PathFindingLayerInterface* unitLayer);
-int32_t WaypointPathRunnableBase_getPriority(WaypointPathRunnableBase* this);
-bool WaypointPathRunnableBase_isDone(WaypointPathRunnableBase* this);
-void WaypointPathRunnableBase_run(WaypointPathRunnableBase* this);
-void WaypointPathRunnableBase_reset(WaypointPathRunnableBase* this);
+
+
+
+
+
+
+
+
+
+
+
+
+void WaypointPathRunnableBase_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void WaypointPathRunnableBase_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WaypointPathRunnableBase", nullptr);
+    java_register_method("WaypointPathRunnableBase", "<new>", (void*) WaypointPathRunnableBase_new);
+    java_register_method("WaypointPathRunnableBase", "isRunning", (void*) WaypointPathRunnableBase_isRunning);
+    java_register_method("WaypointPathRunnableBase", "setRunning", (void*) WaypointPathRunnableBase_setRunning);
+    java_register_method("WaypointPathRunnableBase", "setThread", (void*) WaypointPathRunnableBase_setThread);
+    java_register_method("WaypointPathRunnableBase", "setTargetLayer", (void*) WaypointPathRunnableBase_setTargetLayer);
+    java_register_method("WaypointPathRunnableBase", "setPriority", (void*) WaypointPathRunnableBase_setPriority);
+    java_register_method("WaypointPathRunnableBase", "getTargetLayer", (void*) WaypointPathRunnableBase_getTargetLayer);
+    java_register_method("WaypointPathRunnableBase", "setUnitLayer", (void*) WaypointPathRunnableBase_setUnitLayer);
+    java_register_method("WaypointPathRunnableBase", "getPriority", (void*) WaypointPathRunnableBase_getPriority);
+    java_register_method("WaypointPathRunnableBase", "isDone", (void*) WaypointPathRunnableBase_isDone);
+    java_register_method("WaypointPathRunnableBase", "run", (void*) WaypointPathRunnableBase_run);
+    java_register_method("WaypointPathRunnableBase", "reset", (void*) WaypointPathRunnableBase_reset);
+}
 
 static void WaypointPathRunnableBase_initFields(WaypointPathRunnableBase* this) {
     this->layerDistanceUtil = LayerDistanceUtil_getInstance();
-    this->pathFindingLayer = NullPathFindingLayer_NULL_PATH_FINDING_LAYER;
-    this->targetPathFindingLayer = NullPathFindingLayer_NULL_PATH_FINDING_LAYER;
-    this->priorityP = Integer_MAX_VALUE;
+    this->pathFindingLayer = (NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
+    this->targetPathFindingLayer = (NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
+    this->priorityP = (Integer_staticInit(), Integer_MAX_VALUE);
     this->runningP = false;
 }
 
 void WaypointPathRunnableBase_init(WaypointPathRunnableBase* this) {
+    WaypointPathRunnableBase_register();
     WaypointPathRunnableBase_initFields(this);
 }
 
 WaypointPathRunnableBase* WaypointPathRunnableBase_new(void) {
-    WaypointPathRunnableBase* this = calloc(1, sizeof(WaypointPathRunnableBase));
+    WaypointPathRunnableBase* this = java_object_alloc(sizeof(WaypointPathRunnableBase), "WaypointPathRunnableBase");
     WaypointPathRunnableBase_init(this);
     return this;
 }

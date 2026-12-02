@@ -1,45 +1,36 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.view
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/view/StaticTileLayerViewPositionFactory.h"
 #include "org/allbinary/view/ViewPositionBase.h"
-#include "org/allbinary/view/ViewPositionFactoryInterface.h"
-
-typedef struct StaticTileLayerViewPositionFactory StaticTileLayerViewPositionFactory;
-struct StaticTileLayerViewPositionFactory {
-    ViewPositionFactoryInterface ViewPositionFactoryInterface_interface;
-};
+#include "org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h"
 
 
-StaticTileLayerViewPositionFactory* StaticTileLayerViewPositionFactory_new(void);
-ViewPositionBase* StaticTileLayerViewPositionFactory_getInstance(StaticTileLayerViewPositionFactory* this);
+
+
+void StaticTileLayerViewPositionFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void StaticTileLayerViewPositionFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("StaticTileLayerViewPositionFactory", nullptr);
+    java_register_method("StaticTileLayerViewPositionFactory", "<new>", (void*) StaticTileLayerViewPositionFactory_new);
+    java_register_method("StaticTileLayerViewPositionFactory", "getInstance", (void*) StaticTileLayerViewPositionFactory_getInstance);
+}
 
 void StaticTileLayerViewPositionFactory_init(StaticTileLayerViewPositionFactory* this) {
+    StaticTileLayerViewPositionFactory_register();
 }
 
 StaticTileLayerViewPositionFactory* StaticTileLayerViewPositionFactory_new(void) {
-    StaticTileLayerViewPositionFactory* this = calloc(1, sizeof(StaticTileLayerViewPositionFactory));
+    StaticTileLayerViewPositionFactory* this = java_object_alloc(sizeof(StaticTileLayerViewPositionFactory), "StaticTileLayerViewPositionFactory");
     StaticTileLayerViewPositionFactory_init(this);
     return this;
 }

@@ -1,58 +1,123 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/RTSLayer2SelectedLogHelper.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct RTSLayer2SelectedLogHelper RTSLayer2SelectedLogHelper;
-struct RTSLayer2SelectedLogHelper {
-    RTSLayer2LogHelper base;
-    LogUtil* logUtil;
-    const char* TRACK_TO_FIRE_OR_MOVE;
-    const char* BUILDING_CHASE;
-};
 
 static RTSLayer2SelectedLogHelper* RTSLayer2SelectedLogHelper_instanceC;
 
-RTSLayer2SelectedLogHelper* RTSLayer2SelectedLogHelper_new(void);
-RTSLayer2SelectedLogHelper* RTSLayer2SelectedLogHelper_getInstance(void);
-void RTSLayer2SelectedLogHelper_steeringUp(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
-void RTSLayer2SelectedLogHelper_steeringFireOrStop(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
-void RTSLayer2SelectedLogHelper_buildingAbove(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
-void RTSLayer2SelectedLogHelper_buildingChaseLeft(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle);
-void RTSLayer2SelectedLogHelper_buildingChaseRight(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle);
-void RTSLayer2SelectedLogHelper_buildingDown(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
-void RTSLayer2SelectedLogHelper_buildingChaseDown(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle);
-void RTSLayer2SelectedLogHelper_buildingChaseUp(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle);
-void RTSLayer2SelectedLogHelper_buildingLeft(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
-void RTSLayer2SelectedLogHelper_buildingRight(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
+
 void RTSLayer2SelectedLogHelper_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     RTSLayer2SelectedLogHelper_instanceC = RTSLayer2SelectedLogHelper_new();
+}
+
+void RTSLayer2SelectedLogHelper_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSLayer2SelectedLogHelper", "RTSLayer2LogHelper");
+    java_register_method("RTSLayer2SelectedLogHelper", "<new>", (void*) RTSLayer2SelectedLogHelper_new);
+    java_register_method("RTSLayer2SelectedLogHelper", "steeringUp", (void*) RTSLayer2SelectedLogHelper_steeringUp);
+    java_register_method("RTSLayer2SelectedLogHelper", "steeringFireOrStop", (void*) RTSLayer2SelectedLogHelper_steeringFireOrStop);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingAbove", (void*) RTSLayer2SelectedLogHelper_buildingAbove);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingChaseLeft", (void*) RTSLayer2SelectedLogHelper_buildingChaseLeft);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingChaseRight", (void*) RTSLayer2SelectedLogHelper_buildingChaseRight);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingDown", (void*) RTSLayer2SelectedLogHelper_buildingDown);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingChaseDown", (void*) RTSLayer2SelectedLogHelper_buildingChaseDown);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingChaseUp", (void*) RTSLayer2SelectedLogHelper_buildingChaseUp);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingLeft", (void*) RTSLayer2SelectedLogHelper_buildingLeft);
+    java_register_method("RTSLayer2SelectedLogHelper", "buildingRight", (void*) RTSLayer2SelectedLogHelper_buildingRight);
 }
 
 static void RTSLayer2SelectedLogHelper_initFields(RTSLayer2SelectedLogHelper* this) {
@@ -62,68 +127,69 @@ static void RTSLayer2SelectedLogHelper_initFields(RTSLayer2SelectedLogHelper* th
 }
 
 void RTSLayer2SelectedLogHelper_init(RTSLayer2SelectedLogHelper* this) {
+    RTSLayer2SelectedLogHelper_register();
     RTSLayer2LogHelper_init(&this->base);
     RTSLayer2SelectedLogHelper_initFields(this);
 }
 
 RTSLayer2SelectedLogHelper* RTSLayer2SelectedLogHelper_new(void) {
-    RTSLayer2SelectedLogHelper* this = calloc(1, sizeof(RTSLayer2SelectedLogHelper));
+    RTSLayer2SelectedLogHelper* this = java_object_alloc(sizeof(RTSLayer2SelectedLogHelper), "RTSLayer2SelectedLogHelper");
     RTSLayer2SelectedLogHelper_init(this);
     return this;
 }
 
 
 RTSLayer2SelectedLogHelper* RTSLayer2SelectedLogHelper_getInstance(void) {
-        return RTSLayer2SelectedLogHelper_instanceC;
+        return (RTSLayer2SelectedLogHelper_staticInit(), RTSLayer2SelectedLogHelper_instanceC);
 }
 
 
 void RTSLayer2SelectedLogHelper_steeringUp(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " steering - Up"), toString), this, this->TRACK_TO_FIRE_OR_MOVE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " steering - Up")), this, this->TRACK_TO_FIRE_OR_MOVE);
 }
 
 
 void RTSLayer2SelectedLogHelper_steeringFireOrStop(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " steering - Fire/All Stop"), toString), this, this->TRACK_TO_FIRE_OR_MOVE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " steering - Fire/All Stop")), this, this->TRACK_TO_FIRE_OR_MOVE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingAbove(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " Building Above"), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " Building Above")), this, this->BUILDING_CHASE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingChaseLeft(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " steering - Going Left: "), appendint, angle), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " steering - Going Left: "), angle)), this, this->BUILDING_CHASE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingChaseRight(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " steering - Going Right: "), appendint, angle), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " steering - Going Right: "), angle)), this, this->BUILDING_CHASE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingDown(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " Building Below"), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " Building Below")), this, this->BUILDING_CHASE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingChaseDown(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " steering - Going Down: "), appendint, angle), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " steering - Going Down: "), angle)), this, this->BUILDING_CHASE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingChaseUp(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface, int32_t angle) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " steering - Going Up: "), appendint, angle), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " steering - Going Up: "), angle)), this, this->BUILDING_CHASE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingLeft(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " Building Left"), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " Building Left")), this, this->BUILDING_CHASE);
 }
 
 
 void RTSLayer2SelectedLogHelper_buildingRight(RTSLayer2SelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, " Building Right"), toString), this, this->BUILDING_CHASE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), " Building Right")), this, this->BUILDING_CHASE);
 }
 

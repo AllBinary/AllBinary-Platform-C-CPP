@@ -1,52 +1,43 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/CollidableRTSBehavior.h"
 #include "org/allbinary/game/collision/CollisionType.h"
 #include "org/allbinary/game/collision/CollisionTypeFactory.h"
-#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h"
-
-typedef struct CollidableRTSBehavior CollidableRTSBehavior;
-struct CollidableRTSBehavior {
-    CollidableDestroyableDamageableBehavior base;
-};
+#include "org/allbinary/game/layer/CollidableCompositeLayer.h"
 
 
-CollidableRTSBehavior* CollidableRTSBehavior_new(bool collidable);
 
-void CollidableRTSBehavior_init(CollidableRTSBehavior* this, bool collidable);
-bool CollidableRTSBehavior_isCollision(CollidableRTSBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterfaceCompositeInterface);
-void CollidableRTSBehavior_collide(CollidableRTSBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterfaceCompositeInterface);
-void CollidableRTSBehavior_collideNone(CollidableRTSBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterface);
+
+
+
+
+void CollidableRTSBehavior_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void CollidableRTSBehavior_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CollidableRTSBehavior", "CollidableDestroyableDamageableBehavior");
+    java_register_method("CollidableRTSBehavior", "isCollision", (void*) CollidableRTSBehavior_isCollision);
+    java_register_method("CollidableRTSBehavior", "collide", (void*) CollidableRTSBehavior_collide);
+    java_register_method("CollidableRTSBehavior", "collideNone", (void*) CollidableRTSBehavior_collideNone);
+}
 
 
 void CollidableRTSBehavior_init(CollidableRTSBehavior* this, bool collidable) {
+    CollidableRTSBehavior_register();
         CollidableDestroyableDamageableBehavior_init(&this->base, collidable);
 }
 
 CollidableRTSBehavior* CollidableRTSBehavior_new(bool collidable) {
-    CollidableRTSBehavior* this = calloc(1, sizeof(CollidableRTSBehavior));
+    CollidableRTSBehavior* this = java_object_alloc(sizeof(CollidableRTSBehavior), "CollidableRTSBehavior");
     CollidableRTSBehavior_init(this, collidable);
     return this;
 }

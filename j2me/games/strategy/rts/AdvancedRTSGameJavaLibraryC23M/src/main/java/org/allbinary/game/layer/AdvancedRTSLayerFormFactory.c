@@ -1,47 +1,34 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/game/input/RTSLayerFormFactory.h"
+#include "org/allbinary/game/layer/AdvancedRTSLayerFormFactory.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #include "org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.h"
-
-typedef struct AdvancedRTSLayerFormFactory AdvancedRTSLayerFormFactory;
-struct AdvancedRTSLayerFormFactory {
-    RTSLayerFormFactory base;
-    LogUtil* logUtil;
-    ScrollSelectionForm* scrollSelectionForm;
-};
+#include "org/allbinary/game/layer/RTSScrollSelectionFormFactory.h"
+#include "org/allbinary/game/layer/RTSLayer.h"
 
 
-AdvancedRTSLayerFormFactory* AdvancedRTSLayerFormFactory_new(const char* label, ItemArraySingletonFactoryInterface* itemArrayFactoryInterface);
 
-void AdvancedRTSLayerFormFactory_init(AdvancedRTSLayerFormFactory* this, const char* label, ItemArraySingletonFactoryInterface* itemArrayFactoryInterface);
-ScrollSelectionForm* AdvancedRTSLayerFormFactory_getInstance(AdvancedRTSLayerFormFactory* this, RTSLayer* rtsLayer);
+
+
+void AdvancedRTSLayerFormFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void AdvancedRTSLayerFormFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("AdvancedRTSLayerFormFactory", "RTSLayerFormFactory");
+    java_register_method("AdvancedRTSLayerFormFactory", "getInstance", (void*) AdvancedRTSLayerFormFactory_getInstance);
+}
 
 static void AdvancedRTSLayerFormFactory_initFields(AdvancedRTSLayerFormFactory* this) {
     this->logUtil = LogUtil_getInstance();
@@ -50,6 +37,7 @@ static void AdvancedRTSLayerFormFactory_initFields(AdvancedRTSLayerFormFactory* 
 
 
 void AdvancedRTSLayerFormFactory_init(AdvancedRTSLayerFormFactory* this, const char* label, ItemArraySingletonFactoryInterface* itemArrayFactoryInterface) {
+    AdvancedRTSLayerFormFactory_register();
     RTSLayerFormFactory_init(&this->base);
     AdvancedRTSLayerFormFactory_initFields(this);
         ScrollSelectionForm* scrollSelectionForm = ScrollSelectionForm_getNullScrollSelectionForm();
@@ -64,7 +52,7 @@ void AdvancedRTSLayerFormFactory_init(AdvancedRTSLayerFormFactory* this, const c
 }
 
 AdvancedRTSLayerFormFactory* AdvancedRTSLayerFormFactory_new(const char* label, ItemArraySingletonFactoryInterface* itemArrayFactoryInterface) {
-    AdvancedRTSLayerFormFactory* this = calloc(1, sizeof(AdvancedRTSLayerFormFactory));
+    AdvancedRTSLayerFormFactory* this = java_object_alloc(sizeof(AdvancedRTSLayerFormFactory), "AdvancedRTSLayerFormFactory");
     AdvancedRTSLayerFormFactory_init(this, label, itemArrayFactoryInterface);
     return this;
 }

@@ -1,44 +1,28 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2002 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
+#include "org/allbinary/game/layer/LayerCaptionResources.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct LayerCaptionResources LayerCaptionResources;
-struct LayerCaptionResources {
-    const char* RESOURCE;
-};
 
 static LayerCaptionResources* LayerCaptionResources_instance;
 
-LayerCaptionResources* LayerCaptionResources_new(void);
-LayerCaptionResources* LayerCaptionResources_getInstance(void);
 
-void LayerCaptionResources_init(LayerCaptionResources* this);
 
-// Static fields with runtime initializers: call this once at startup
 void LayerCaptionResources_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     LayerCaptionResources_instance = LayerCaptionResources_new();
+}
+
+void LayerCaptionResources_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("LayerCaptionResources", nullptr);
+    java_register_method("LayerCaptionResources", "<new>", (void*) LayerCaptionResources_new);
 }
 
 static void LayerCaptionResources_initFields(LayerCaptionResources* this) {
@@ -47,16 +31,17 @@ static void LayerCaptionResources_initFields(LayerCaptionResources* this) {
 
 
 LayerCaptionResources* LayerCaptionResources_getInstance(void) {
-        return LayerCaptionResources_instance;
+        return (LayerCaptionResources_staticInit(), LayerCaptionResources_instance);
 }
 
 
 void LayerCaptionResources_init(LayerCaptionResources* this) {
+    LayerCaptionResources_register();
     LayerCaptionResources_initFields(this);
 }
 
 LayerCaptionResources* LayerCaptionResources_new(void) {
-    LayerCaptionResources* this = calloc(1, sizeof(LayerCaptionResources));
+    LayerCaptionResources* this = java_object_alloc(sizeof(LayerCaptionResources), "LayerCaptionResources");
     LayerCaptionResources_init(this);
     return this;
 }

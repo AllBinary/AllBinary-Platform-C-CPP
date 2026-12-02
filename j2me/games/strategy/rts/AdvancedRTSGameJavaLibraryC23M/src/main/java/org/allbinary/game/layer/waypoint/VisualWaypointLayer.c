@@ -1,27 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2002 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/VisualWaypointLayer.h"
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
@@ -30,26 +8,41 @@
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/game/multiplayer/layer/RemoteInfo.h"
 #include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
-
-typedef struct VisualWaypointLayer VisualWaypointLayer;
-struct VisualWaypointLayer {
-    WaypointLayer base;
-};
+#include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.h"
+#include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
 
 
-VisualWaypointLayer* VisualWaypointLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y);
 
-void VisualWaypointLayer_init(VisualWaypointLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y);
-SelectionHudPaintable* VisualWaypointLayer_createHudPaintable(VisualWaypointLayer* this);
-SelectionHudPaintable* VisualWaypointLayer_getHudPaintable(VisualWaypointLayer* this);
+
+
+
+void VisualWaypointLayer_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void VisualWaypointLayer_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("VisualWaypointLayer", "WaypointLayer");
+    java_register_method("VisualWaypointLayer", "createHudPaintable", (void*) VisualWaypointLayer_createHudPaintable);
+    java_register_method("VisualWaypointLayer", "getHudPaintable", (void*) VisualWaypointLayer_getHudPaintable);
+}
 
 
 void VisualWaypointLayer_init(VisualWaypointLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y) {
+    VisualWaypointLayer_register();
         WaypointLayer_init(&this->base, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y);
 }
 
 VisualWaypointLayer* VisualWaypointLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y) {
-    VisualWaypointLayer* this = calloc(1, sizeof(VisualWaypointLayer));
+    VisualWaypointLayer* this = java_object_alloc(sizeof(VisualWaypointLayer), "VisualWaypointLayer");
     VisualWaypointLayer_init(this, remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y);
     return this;
 }
@@ -57,7 +50,7 @@ VisualWaypointLayer* VisualWaypointLayer_new(RemoteInfo* remoteInfo, PathFinding
 
 SelectionHudPaintable* VisualWaypointLayer_createHudPaintable(VisualWaypointLayer* this) {
         WaypointInfoHudPaintable* rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton_getInstance();
-        WaypointInfoHudPaintable_setBasicColorP(rtsLayerHudPaintable, JAVA_CALL(this->allBinaryGameLayerManagerP, getForegroundBasicColor));
+        SelectionHudPaintable_setBasicColorP(rtsLayerHudPaintable, JAVA_CALL(this->base.base.base.base.allBinaryGameLayerManagerP, getForegroundBasicColor));
         WaypointInfoHudPaintable_setRtsLayer(rtsLayerHudPaintable, this);
         return rtsLayerHudPaintable;
 }

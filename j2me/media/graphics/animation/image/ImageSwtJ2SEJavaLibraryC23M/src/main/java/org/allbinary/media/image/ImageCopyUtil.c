@@ -1,29 +1,6 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.image
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/media/image/ImageCopyUtil.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
@@ -41,37 +18,40 @@
 #include "org/microemu/device/swt/PostLoadSwtMutableImageProcessor.h"
 #include "org/microemu/device/swt/SwtImmutableImage.h"
 #include "org/microemu/device/swt/SwtMutableImage.h"
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
 
-typedef struct ImageCopyUtil ImageCopyUtil;
-struct ImageCopyUtil {
-    LogUtil* logUtil;
-    CommonStrings* commonStrings;
-    GameFeatureFactory* gameFeatureFactory;
-    Features* features;
-    OpenGLFeatureFactory* openGLFeatureFactory;
-    OpenGLUtil* openGLUtil;
-    OpenGLESImageExclusionUtil* openGLESImageExclusionUtil;
-    const char* NO_COPY;
-    const char* UNABLE;
-    const char* INFORMATION;
-    const char* LEADERBOARD;
-};
 
 static ImageCopyUtil* ImageCopyUtil_instance;
 
-ImageCopyUtil* ImageCopyUtil_new(void);
-ImageCopyUtil* ImageCopyUtil_getInstance(void);
 
-void ImageCopyUtil_init(ImageCopyUtil* this);
-Image* ImageCopyUtil_createImageForRotation(ImageCopyUtil* this, Image* originalImage);
-Image* ImageCopyUtil_createImage(ImageCopyUtil* this, Image* originalImage);
-Image* ImageCopyUtil_createImageWH(ImageCopyUtil* this, Image* originalImage, int32_t width, int32_t height, bool mutable);
-Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int32_t width, int32_t height, bool mutable);
-Image* ImageCopyUtil_createImageScale(ImageCopyUtil* this, Image* originalImage, float canvasScale, bool resize);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
 void ImageCopyUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ImageCopyUtil_instance = ImageCopyUtil_new();
+}
+
+void ImageCopyUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ImageCopyUtil", nullptr);
+    java_register_method("ImageCopyUtil", "<new>", (void*) ImageCopyUtil_new);
+    java_register_method("ImageCopyUtil", "createImageForRotation", (void*) ImageCopyUtil_createImageForRotation);
+    java_register_method("ImageCopyUtil", "createImage", (void*) ImageCopyUtil_createImage);
+    java_register_method("ImageCopyUtil", "createImageWH", (void*) ImageCopyUtil_createImageWH);
+    java_register_method("ImageCopyUtil", "createImage2", (void*) ImageCopyUtil_createImage2);
+    java_register_method("ImageCopyUtil", "createImageScale", (void*) ImageCopyUtil_createImageScale);
 }
 
 static void ImageCopyUtil_initFields(ImageCopyUtil* this) {
@@ -90,16 +70,17 @@ static void ImageCopyUtil_initFields(ImageCopyUtil* this) {
 
 
 ImageCopyUtil* ImageCopyUtil_getInstance(void) {
-        return ImageCopyUtil_instance;
+        return (ImageCopyUtil_staticInit(), ImageCopyUtil_instance);
 }
 
 
 void ImageCopyUtil_init(ImageCopyUtil* this) {
+    ImageCopyUtil_register();
     ImageCopyUtil_initFields(this);
 }
 
 ImageCopyUtil* ImageCopyUtil_new(void) {
-    ImageCopyUtil* this = calloc(1, sizeof(ImageCopyUtil));
+    ImageCopyUtil* this = java_object_alloc(sizeof(ImageCopyUtil), "ImageCopyUtil");
     ImageCopyUtil_init(this);
     return this;
 }
@@ -109,7 +90,7 @@ ImageCopyUtil* ImageCopyUtil_new(void) {
 Image* ImageCopyUtil_createImageForRotation(ImageCopyUtil* this, Image* originalImage) {
         if (Features_isFeature(this->features, this->openGLFeatureFactory->OPENGL)) {
             Image* image = originalImage;
-            image = OpenGLUtil_addImage(this->openGLUtil, image);
+            image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
             return image;
         } else {
             return ImageCopyUtil_createImage(this, originalImage);
@@ -125,9 +106,9 @@ Image* ImageCopyUtil_createImage(ImageCopyUtil* this, Image* originalImage) {
         }
         Image* originalImage2 = originalImage;
         if (Features_isFeature(this->features, this->openGLFeatureFactory->OPENGL)) {
-            if (Image_getType(originalImage) >= OpenGLESImage_TYPE) {
-                OpenGLESImage* openGLESImage = (((OpenGLESImage*) originalImage));
-                originalImage2 = JAVA_CALL(openGLESImage->openGLBitmap, getImage);
+            if (Image_getType(originalImage) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
+                OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(originalImage);
+                originalImage2 = SwtOpenGLESImageBridge_getBitmapImage(openGLESImage);
             }
         }
         Image* image = nullptr;
@@ -138,7 +119,7 @@ Image* ImageCopyUtil_createImage(ImageCopyUtil* this, Image* originalImage) {
             SwtImmutableImage* originalImmutableImage = ((SwtImmutableImage*) originalImage2);
             image = SwtMutableImage_new(SwtDeviceComponent_createImage(JAVA_CALL(originalImmutableImage->image, getImageData)));
         }
-        image = OpenGLUtil_addImage(this->openGLUtil, image);
+        image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
         return image;
 }
 
@@ -151,12 +132,12 @@ Image* ImageCopyUtil_createImageWH(ImageCopyUtil* this, Image* originalImage, in
             return originalImage;
         }
         if (Features_isFeature(this->features, this->openGLFeatureFactory->OPENGL)) {
-            if (OpenGLESImageExclusionUtil_isCustomScaling(this->openGLESImageExclusionUtil, originalImage)) {
+            if (SwtOpenGLESImageBridge_isCustomScaling(this->openGLESImageExclusionUtil, originalImage)) {
                 return ImageCopyUtil_createImage2(this, originalImage, width, height, mutable);
             }
-            if (Image_getType(originalImage) >= OpenGLESImage_TYPE) {
-                OpenGLESImage* openGLESImage = (((OpenGLESImage*) originalImage));
-                originalImage2 = JAVA_CALL(openGLESImage->openGLBitmap, getImage);
+            if (Image_getType(originalImage) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
+                OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(originalImage);
+                originalImage2 = SwtOpenGLESImageBridge_getBitmapImage(openGLESImage);
             }
         }
         Image* image = nullptr;
@@ -184,7 +165,7 @@ Image* ImageCopyUtil_createImageWH(ImageCopyUtil* this, Image* originalImage, in
                 image = SwtImmutableImage_new(SwtImmutableImage_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
             }
         }
-        image = OpenGLUtil_addImage(this->openGLUtil, image);
+        image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
         return image;
 }
 
@@ -199,8 +180,8 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
         Image* image = nullptr;
         if (Features_isFeature(this->features, this->openGLFeatureFactory->OPENGL)) {
             DisplayInfoSingleton* displayInfoSingleton = DisplayInfoSingleton_getInstance();
-            if (Image_getType(originalImage) >= OpenGLESImage_TYPE) {
-                OpenGLESImage* openGLESImage = (((OpenGLESImage*) originalImage));
+            if (Image_getType(originalImage) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
+                OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(originalImage);
                 OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;
                 int32_t openGLWidth = JAVA_CALL(openGLESImage->openGLBitmap, getWidth);
                 int32_t openGLHeight = JAVA_CALL(openGLESImage->openGLBitmap, getHeight);
@@ -214,14 +195,14 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                     openGLESImageProperties->scaleX2 += 1.0f / ((float) openGLWidth);
                     openGLESImageProperties->scaleY2 += 1.0f / ((float) openGLHeight);
                 }
-                image = openGLESImage;
+                image = SwtOpenGLESImageBridge_asImage(openGLESImage);
             } else {
                 image = originalImage;
-                OpenGLESImage* openGLESImage = ((OpenGLESImage*) OpenGLUtil_addImage(this->openGLUtil, image));
+                OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(SwtOpenGLESImageBridge_addImage(this->openGLUtil, image));
                 OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;
-                openGLESImageProperties->scaleX2 = ((float) ((((float) width)) / OpenGLESImage_getWidth(openGLESImage)));
+                openGLESImageProperties->scaleX2 = ((((float) width)) / ((float) OpenGLESImage_getWidth(openGLESImage)));
                 openGLESImageProperties->scaleX = openGLESImageProperties->scaleX2;
-                openGLESImageProperties->scaleY2 = ((float) ((((float) height)) / OpenGLESImage_getHeight(openGLESImage)));
+                openGLESImageProperties->scaleY2 = ((((float) height)) / ((float) OpenGLESImage_getHeight(openGLESImage)));
                 openGLESImageProperties->scaleY = openGLESImageProperties->scaleY2;
                 if (JAVA_CALL(Image_getName(image), startsWith, this->INFORMATION)) {
                     openGLESImage->openGLESImageTranslate = OpenGLESDeviceImageTranslate_new();
@@ -244,7 +225,7 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                         openGLESImageProperties->scaleY = 1.0f;
                     }
                 }
-                image = openGLESImage;
+                image = SwtOpenGLESImageBridge_asImage(openGLESImage);
             }
         } else {
             if (Image_isMutable(originalImage2) && mutable) {
@@ -266,7 +247,7 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                     image = SwtImmutableImage_new(SwtImmutableImage_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
                 }
             }
-            image = OpenGLUtil_addImage(this->openGLUtil, image);
+            image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
         }
         return image;
 }
@@ -278,8 +259,8 @@ Image* ImageCopyUtil_createImageScale(ImageCopyUtil* this, Image* originalImage,
             LogUtil_putF(this->logUtil, this->NO_COPY, this, this->commonStrings->CONSTRUCTOR);
             return originalImage;
         }
-        int32_t newWidth = ((int32_t) (Image_getWidth(originalImage) * canvasScale));
-        int32_t newHeight = ((int32_t) (Image_getHeight(originalImage) * canvasScale));
+        int32_t newWidth = ((int32_t) (((float) Image_getWidth(originalImage)) * canvasScale));
+        int32_t newHeight = ((int32_t) (((float) Image_getHeight(originalImage)) * canvasScale));
         if (resize) {
             if (newWidth < newHeight) {
                 newWidth = newHeight;

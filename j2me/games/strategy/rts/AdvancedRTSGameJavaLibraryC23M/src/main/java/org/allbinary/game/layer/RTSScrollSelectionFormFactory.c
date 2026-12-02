@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/RTSScrollSelectionFormFactory.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
 #include "org/allbinary/graphics/PointFactory.h"
 #include "org/allbinary/graphics/Rectangle.h"
@@ -33,21 +10,46 @@
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #include "org/allbinary/input/motion/button/CommonButtons.h"
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
+#include "org/allbinary/input/motion/button/CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
+#include "org/allbinary/input/motion/button/CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
+#include "org/allbinary/graphics/form/FormTypeFactory.h"
+#endif
 
-typedef struct RTSScrollSelectionFormFactory RTSScrollSelectionFormFactory;
-struct RTSScrollSelectionFormFactory {
-    char unused;
-};
 
 
-RTSScrollSelectionFormFactory* RTSScrollSelectionFormFactory_new(void);
-ScrollSelectionForm* RTSScrollSelectionFormFactory_getInstance(const char* formLabel, ABCustomItem** items);
+
+void RTSScrollSelectionFormFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RTSScrollSelectionFormFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSScrollSelectionFormFactory", nullptr);
+    java_register_method("RTSScrollSelectionFormFactory", "<new>", (void*) RTSScrollSelectionFormFactory_new);
+}
 
 void RTSScrollSelectionFormFactory_init(RTSScrollSelectionFormFactory* this) {
+    RTSScrollSelectionFormFactory_register();
 }
 
 RTSScrollSelectionFormFactory* RTSScrollSelectionFormFactory_new(void) {
-    RTSScrollSelectionFormFactory* this = calloc(1, sizeof(RTSScrollSelectionFormFactory));
+    RTSScrollSelectionFormFactory* this = java_object_alloc(sizeof(RTSScrollSelectionFormFactory), "RTSScrollSelectionFormFactory");
     RTSScrollSelectionFormFactory_init(this);
     return this;
 }

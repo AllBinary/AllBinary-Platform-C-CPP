@@ -1,46 +1,49 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.geological.resources
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPositionFactoryInitVisitor.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
+#include "org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h"
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeologicalResource.h")
+#include "org/allbinary/game/layer/GeologicalResource.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeologicalResource.h")
+#include "org/allbinary/media/graphics/geography/map/GeologicalResource.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeologicalResource.h")
+#include "org/allbinary/media/graphics/geography/map/GeologicalResource.h"
+#endif
 
-typedef struct GeologicalGeographicMapCellPositionFactoryInitVisitor GeologicalGeographicMapCellPositionFactoryInitVisitor;
-struct GeologicalGeographicMapCellPositionFactoryInitVisitor {
-    GeographicMapCellPositionFactoryInitVisitorInterface GeographicMapCellPositionFactoryInitVisitorInterface_interface;
-};
 
 
-GeologicalGeographicMapCellPositionFactoryInitVisitor* GeologicalGeographicMapCellPositionFactoryInitVisitor_new(void);
-void GeologicalGeographicMapCellPositionFactoryInitVisitor_visit(GeologicalGeographicMapCellPositionFactoryInitVisitor* this, AllBinaryTiledLayer* tiledLayer, GeographicMapCellPosition* cellPosition);
+
+void GeologicalGeographicMapCellPositionFactoryInitVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void GeologicalGeographicMapCellPositionFactoryInitVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeologicalGeographicMapCellPositionFactoryInitVisitor", nullptr);
+    java_register_method("GeologicalGeographicMapCellPositionFactoryInitVisitor", "<new>", (void*) GeologicalGeographicMapCellPositionFactoryInitVisitor_new);
+    java_register_method("GeologicalGeographicMapCellPositionFactoryInitVisitor", "visit", (void*) GeologicalGeographicMapCellPositionFactoryInitVisitor_visit);
+}
 
 void GeologicalGeographicMapCellPositionFactoryInitVisitor_init(GeologicalGeographicMapCellPositionFactoryInitVisitor* this) {
+    GeologicalGeographicMapCellPositionFactoryInitVisitor_register();
 }
 
 GeologicalGeographicMapCellPositionFactoryInitVisitor* GeologicalGeographicMapCellPositionFactoryInitVisitor_new(void) {
-    GeologicalGeographicMapCellPositionFactoryInitVisitor* this = calloc(1, sizeof(GeologicalGeographicMapCellPositionFactoryInitVisitor));
+    GeologicalGeographicMapCellPositionFactoryInitVisitor* this = java_object_alloc(sizeof(GeologicalGeographicMapCellPositionFactoryInitVisitor), "GeologicalGeographicMapCellPositionFactoryInitVisitor");
     GeologicalGeographicMapCellPositionFactoryInitVisitor_init(this);
     return this;
 }
@@ -49,6 +52,6 @@ GeologicalGeographicMapCellPositionFactoryInitVisitor* GeologicalGeographicMapCe
 // throws Exception
 void GeologicalGeographicMapCellPositionFactoryInitVisitor_visit(GeologicalGeographicMapCellPositionFactoryInitVisitor* this, AllBinaryTiledLayer* tiledLayer, GeographicMapCellPosition* cellPosition) {
         GeologicalGeographicMapCellPosition* geologicalGeographicMapCellPosition = (((GeologicalGeographicMapCellPosition*) cellPosition));
-        JAVA_CALL(GeologicalGeographicMapCellPosition_getGeologicalResource(geologicalGeographicMapCellPosition), init);
+        GeologicalResource_initMethod(GeologicalGeographicMapCellPosition_getGeologicalResource(geologicalGeographicMapCellPosition));
 }
 

@@ -1,59 +1,50 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.rts.technology
+#include "org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct UnitTechnologySingletonFactory UnitTechnologySingletonFactory;
-struct UnitTechnologySingletonFactory {
-    int32_t damage;
-    int32_t health;
-    int32_t reload;
-    int32_t repair;
-    int32_t speed;
-};
 
 static UnitTechnologySingletonFactory* UnitTechnologySingletonFactory_instance;
 
-UnitTechnologySingletonFactory* UnitTechnologySingletonFactory_new(void);
-UnitTechnologySingletonFactory* UnitTechnologySingletonFactory_getInstance(void);
 
-void UnitTechnologySingletonFactory_init(UnitTechnologySingletonFactory* this);
-void UnitTechnologySingletonFactory_init(UnitTechnologySingletonFactory* this);
-int32_t UnitTechnologySingletonFactory_getDamage(UnitTechnologySingletonFactory* this);
-void UnitTechnologySingletonFactory_setDamage(UnitTechnologySingletonFactory* this, int32_t damage);
-int32_t UnitTechnologySingletonFactory_getHealth(UnitTechnologySingletonFactory* this);
-void UnitTechnologySingletonFactory_setHealth(UnitTechnologySingletonFactory* this, int32_t health);
-int32_t UnitTechnologySingletonFactory_getReload(UnitTechnologySingletonFactory* this);
-void UnitTechnologySingletonFactory_setReload(UnitTechnologySingletonFactory* this, int32_t reload);
-int32_t UnitTechnologySingletonFactory_getRepair(UnitTechnologySingletonFactory* this);
-void UnitTechnologySingletonFactory_setRepair(UnitTechnologySingletonFactory* this, int32_t repair);
-int32_t UnitTechnologySingletonFactory_getSpeed(UnitTechnologySingletonFactory* this);
-void UnitTechnologySingletonFactory_setSpeed(UnitTechnologySingletonFactory* this, int32_t speed);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
+
+
 void UnitTechnologySingletonFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     UnitTechnologySingletonFactory_instance = UnitTechnologySingletonFactory_new();
+}
+
+void UnitTechnologySingletonFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("UnitTechnologySingletonFactory", nullptr);
+    java_register_method("UnitTechnologySingletonFactory", "<new>", (void*) UnitTechnologySingletonFactory_new);
+    java_register_method("UnitTechnologySingletonFactory", "init", (void*) UnitTechnologySingletonFactory_initMethod);
+    java_register_method("UnitTechnologySingletonFactory", "getDamage", (void*) UnitTechnologySingletonFactory_getDamage);
+    java_register_method("UnitTechnologySingletonFactory", "setDamage", (void*) UnitTechnologySingletonFactory_setDamage);
+    java_register_method("UnitTechnologySingletonFactory", "getHealth", (void*) UnitTechnologySingletonFactory_getHealth);
+    java_register_method("UnitTechnologySingletonFactory", "setHealth", (void*) UnitTechnologySingletonFactory_setHealth);
+    java_register_method("UnitTechnologySingletonFactory", "getReload", (void*) UnitTechnologySingletonFactory_getReload);
+    java_register_method("UnitTechnologySingletonFactory", "setReload", (void*) UnitTechnologySingletonFactory_setReload);
+    java_register_method("UnitTechnologySingletonFactory", "getRepair", (void*) UnitTechnologySingletonFactory_getRepair);
+    java_register_method("UnitTechnologySingletonFactory", "setRepair", (void*) UnitTechnologySingletonFactory_setRepair);
+    java_register_method("UnitTechnologySingletonFactory", "getSpeed", (void*) UnitTechnologySingletonFactory_getSpeed);
+    java_register_method("UnitTechnologySingletonFactory", "setSpeed", (void*) UnitTechnologySingletonFactory_setSpeed);
 }
 
 static void UnitTechnologySingletonFactory_initFields(UnitTechnologySingletonFactory* this) {
@@ -66,22 +57,23 @@ static void UnitTechnologySingletonFactory_initFields(UnitTechnologySingletonFac
 
 
 UnitTechnologySingletonFactory* UnitTechnologySingletonFactory_getInstance(void) {
-        return UnitTechnologySingletonFactory_instance;
+        return (UnitTechnologySingletonFactory_staticInit(), UnitTechnologySingletonFactory_instance);
 }
 
 
 void UnitTechnologySingletonFactory_init(UnitTechnologySingletonFactory* this) {
+    UnitTechnologySingletonFactory_register();
     UnitTechnologySingletonFactory_initFields(this);
 }
 
 UnitTechnologySingletonFactory* UnitTechnologySingletonFactory_new(void) {
-    UnitTechnologySingletonFactory* this = calloc(1, sizeof(UnitTechnologySingletonFactory));
+    UnitTechnologySingletonFactory* this = java_object_alloc(sizeof(UnitTechnologySingletonFactory), "UnitTechnologySingletonFactory");
     UnitTechnologySingletonFactory_init(this);
     return this;
 }
 
 
-void UnitTechnologySingletonFactory_init(UnitTechnologySingletonFactory* this) {
+void UnitTechnologySingletonFactory_initMethod(UnitTechnologySingletonFactory* this) {
         UnitTechnologySingletonFactory_setDamage(this, 0);
         UnitTechnologySingletonFactory_setHealth(this, 0);
         UnitTechnologySingletonFactory_setReload(this, 0);

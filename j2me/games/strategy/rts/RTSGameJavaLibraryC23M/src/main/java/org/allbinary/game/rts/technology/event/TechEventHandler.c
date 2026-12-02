@@ -1,63 +1,50 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2002 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.rts.technology.event
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/rts/technology/event/TechEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
-#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+#include "org/allbinary/game/rts/technology/event/TechEventListenerInterface.h"
 
-typedef struct TechEventHandler TechEventHandler;
-struct TechEventHandler {
-    BasicEventHandler base;
-};
 
 static TechEventHandler* TechEventHandler_eventHandler;
 
-TechEventHandler* TechEventHandler_new(void);
 
-void TechEventHandler_init(TechEventHandler* this);
-TechEventHandler* TechEventHandler_getInstance(void);
-void TechEventHandler_process(TechEventHandler* this, AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
 void TechEventHandler_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     TechEventHandler_eventHandler = TechEventHandler_new();
+}
+
+void TechEventHandler_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TechEventHandler", "BasicEventHandler");
+    java_register_method("TechEventHandler", "<new>", (void*) TechEventHandler_new);
+    java_register_method("TechEventHandler", "process", (void*) TechEventHandler_process);
 }
 
 
 void TechEventHandler_init(TechEventHandler* this) {
+    TechEventHandler_register();
     BasicEventHandler_init(&this->base);
 }
 
 TechEventHandler* TechEventHandler_new(void) {
-    TechEventHandler* this = calloc(1, sizeof(TechEventHandler));
+    TechEventHandler* this = java_object_alloc(sizeof(TechEventHandler), "TechEventHandler");
     TechEventHandler_init(this);
     return this;
 }
 
 
 TechEventHandler* TechEventHandler_getInstance(void) {
-        return TechEventHandler_eventHandler;
+        return (TechEventHandler_staticInit(), TechEventHandler_eventHandler);
 }
 
 

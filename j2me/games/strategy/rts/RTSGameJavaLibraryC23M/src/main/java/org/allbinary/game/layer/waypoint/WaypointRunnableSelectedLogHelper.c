@@ -1,51 +1,48 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- * 
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- * 
- * Created By: Travis Berthelot 
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/WaypointRunnableSelectedLogHelper.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct WaypointRunnableSelectedLogHelper WaypointRunnableSelectedLogHelper;
-struct WaypointRunnableSelectedLogHelper {
-    WaypointRunnableLogHelper base;
-    LogUtil* logUtil;
-    CommonStrings* commonStrings;
-};
 
 static WaypointRunnableSelectedLogHelper* WaypointRunnableSelectedLogHelper_instanceC;
 
-WaypointRunnableSelectedLogHelper* WaypointRunnableSelectedLogHelper_new(void);
-WaypointRunnableSelectedLogHelper* WaypointRunnableSelectedLogHelper_getInstance(void);
-void WaypointRunnableSelectedLogHelper_start(WaypointRunnableSelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
-void WaypointRunnableSelectedLogHelper_end(WaypointRunnableSelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
+
 void WaypointRunnableSelectedLogHelper_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     WaypointRunnableSelectedLogHelper_instanceC = WaypointRunnableSelectedLogHelper_new();
+}
+
+void WaypointRunnableSelectedLogHelper_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WaypointRunnableSelectedLogHelper", "WaypointRunnableLogHelper");
+    java_register_method("WaypointRunnableSelectedLogHelper", "<new>", (void*) WaypointRunnableSelectedLogHelper_new);
+    java_register_method("WaypointRunnableSelectedLogHelper", "start", (void*) WaypointRunnableSelectedLogHelper_start);
+    java_register_method("WaypointRunnableSelectedLogHelper", "end", (void*) WaypointRunnableSelectedLogHelper_end);
 }
 
 static void WaypointRunnableSelectedLogHelper_initFields(WaypointRunnableSelectedLogHelper* this) {
@@ -54,28 +51,29 @@ static void WaypointRunnableSelectedLogHelper_initFields(WaypointRunnableSelecte
 }
 
 void WaypointRunnableSelectedLogHelper_init(WaypointRunnableSelectedLogHelper* this) {
+    WaypointRunnableSelectedLogHelper_register();
     WaypointRunnableLogHelper_init(&this->base);
     WaypointRunnableSelectedLogHelper_initFields(this);
 }
 
 WaypointRunnableSelectedLogHelper* WaypointRunnableSelectedLogHelper_new(void) {
-    WaypointRunnableSelectedLogHelper* this = calloc(1, sizeof(WaypointRunnableSelectedLogHelper));
+    WaypointRunnableSelectedLogHelper* this = java_object_alloc(sizeof(WaypointRunnableSelectedLogHelper), "WaypointRunnableSelectedLogHelper");
     WaypointRunnableSelectedLogHelper_init(this);
     return this;
 }
 
 
 WaypointRunnableSelectedLogHelper* WaypointRunnableSelectedLogHelper_getInstance(void) {
-        return WaypointRunnableSelectedLogHelper_instanceC;
+        return (WaypointRunnableSelectedLogHelper_staticInit(), WaypointRunnableSelectedLogHelper_instanceC);
 }
 
 
 void WaypointRunnableSelectedLogHelper_start(WaypointRunnableSelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, this->commonStrings->START_RUNNABLE), toString), this, this->commonStrings->RUN);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), this->commonStrings->START_RUNNABLE)), this, this->commonStrings->RUN);
 }
 
 
 void WaypointRunnableSelectedLogHelper_end(WaypointRunnableSelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), append, this->commonStrings->END_RUNNABLE), toString), this, this->commonStrings->RUN);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), this->commonStrings->END_RUNNABLE)), this, this->commonStrings->RUN);
 }
 

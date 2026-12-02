@@ -1,29 +1,6 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.image
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/media/image/ImageModifierUtil.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
@@ -35,30 +12,52 @@
 #include "org/eclipse/swt/graphics/ImageData.h"
 #include "org/microemu/device/swt/SwtImmutableImage.h"
 #include "org/microemu/device/swt/SwtMutableImage.h"
+#include "org/allbinary/media/image/ImageCopyUtil.h"
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
 
-typedef struct ImageModifierUtil ImageModifierUtil;
-struct ImageModifierUtil {
-    LogUtil* logUtil;
-    ImageCopyUtil* imageCopyUtil;
-    Features* features;
-};
 
 static ImageModifierUtil* ImageModifierUtil_instance;
 
-ImageModifierUtil* ImageModifierUtil_new(void);
-ImageModifierUtil* ImageModifierUtil_getInstanceOrCreate(void);
-void ImageModifierUtil_setBasicColorP(ImageModifierUtil* this, BasicColor* basicColor);
-void ImageModifierUtil_setColor(ImageModifierUtil* this, Image* unusedOriginalImage, Image* image, int32_t imageIndex, BasicColor* basicColor);
-void ImageModifierUtil_changeColor(ImageModifierUtil* this, Image* unusedOriginalImage, Image* image, int32_t imageIndex, BasicColor* basicColor);
-void ImageModifierUtil_setAlpha(ImageModifierUtil* this, Image* unusedOriginalImage, Image* image, int32_t imageIndex, int32_t alphaInt);
-void ImageModifierUtil_setAlphaSWT(ImageModifierUtil* this, Image* image, int32_t alphaInt);
-Image** ImageModifierUtil_getImageArray(ImageModifierUtil* this, Image** originalImageArray);
-void ImageModifierUtil_handleImage(ImageModifierUtil* this, Image** imageArray, int32_t index, Image* image);
-void ImageModifierUtil_reset(ImageModifierUtil* this);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
 void ImageModifierUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ImageModifierUtil_instance = ImageModifierUtil_new();
+}
+
+void ImageModifierUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ImageModifierUtil", nullptr);
+    java_register_method("ImageModifierUtil", "<new>", (void*) ImageModifierUtil_new);
+    java_register_method("ImageModifierUtil", "setBasicColorP", (void*) ImageModifierUtil_setBasicColorP);
+    java_register_method("ImageModifierUtil", "setColor", (void*) ImageModifierUtil_setColor);
+    java_register_method("ImageModifierUtil", "changeColor", (void*) ImageModifierUtil_changeColor);
+    java_register_method("ImageModifierUtil", "setAlpha", (void*) ImageModifierUtil_setAlpha);
+    java_register_method("ImageModifierUtil", "setAlphaSWT", (void*) ImageModifierUtil_setAlphaSWT);
+    java_register_method("ImageModifierUtil", "getImageArray", (void*) ImageModifierUtil_getImageArray);
+    java_register_method("ImageModifierUtil", "handleImage", (void*) ImageModifierUtil_handleImage);
+    java_register_method("ImageModifierUtil", "reset", (void*) ImageModifierUtil_reset);
 }
 
 static void ImageModifierUtil_initFields(ImageModifierUtil* this) {
@@ -68,18 +67,19 @@ static void ImageModifierUtil_initFields(ImageModifierUtil* this) {
 }
 
 void ImageModifierUtil_init(ImageModifierUtil* this) {
+    ImageModifierUtil_register();
     ImageModifierUtil_initFields(this);
 }
 
 ImageModifierUtil* ImageModifierUtil_new(void) {
-    ImageModifierUtil* this = calloc(1, sizeof(ImageModifierUtil));
+    ImageModifierUtil* this = java_object_alloc(sizeof(ImageModifierUtil), "ImageModifierUtil");
     ImageModifierUtil_init(this);
     return this;
 }
 
 
 ImageModifierUtil* ImageModifierUtil_getInstanceOrCreate(void) {
-        return ImageModifierUtil_instance;
+        return (ImageModifierUtil_staticInit(), ImageModifierUtil_instance);
 }
 
 
@@ -126,8 +126,8 @@ void ImageModifierUtil_setColor(ImageModifierUtil* this, Image* unusedOriginalIm
 
 void ImageModifierUtil_changeColor(ImageModifierUtil* this, Image* unusedOriginalImage, Image* image, int32_t imageIndex, BasicColor* basicColor) {
         if (Features_isFeature(this->features, OpenGLFeatureFactory_getInstance()->OPENGL)) {
-            if (Image_getType(image) >= OpenGLESImage_TYPE) {
-                OpenGLESImage* openGLESImage = (((OpenGLESImage*) image));
+            if (Image_getType(image) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
+                OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(image);
                 openGLESImage->imageProcessor = ModifierOpenGLESImageProcessor_getInstance();
                 openGLESImage->openGLESImageProperties->redf = BasicColor_getRedComponent(basicColor);
                 openGLESImage->openGLESImageProperties->greenf = BasicColor_getGreenComponent(basicColor);
@@ -170,8 +170,8 @@ void ImageModifierUtil_changeColor(ImageModifierUtil* this, Image* unusedOrigina
 
 void ImageModifierUtil_setAlpha(ImageModifierUtil* this, Image* unusedOriginalImage, Image* image, int32_t imageIndex, int32_t alphaInt) {
         if (Features_isFeature(this->features, OpenGLFeatureFactory_getInstance()->OPENGL)) {
-            if (Image_getType(image) >= OpenGLESImage_TYPE) {
-                OpenGLESImage* openGLESImage = (((OpenGLESImage*) image));
+            if (Image_getType(image) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
+                OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(image);
                 openGLESImage->imageProcessor = ModifierOpenGLESImageProcessor_getInstance();
                 openGLESImage->openGLESImageProperties->alphaf = (((float) alphaInt)) / 255.0f;
                 return;

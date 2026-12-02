@@ -1,63 +1,43 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.paint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Font.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/paint/FullScreenPaintable.h"
+#include "javax/microedition/lcdui/Font.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/Anchor.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
-#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
-#include "org/allbinary/graphics/paint/Paintable.h"
-
-//SwtToJ2ME
-typedef struct FullScreenPaintable FullScreenPaintable;
-struct FullScreenPaintable {
-    Paintable base;
-    UpdateMyFontInterface UpdateMyFontInterface_interface;
-    DisplayInfoSingleton* displayInfo;
-    MyFontProcessor* myFontProcessor;
-    const char* FULLSCREEN_TEXT;
-    int32_t anchor;
-    int32_t Y;
-    int32_t beginWidth;
-};
 
 
-FullScreenPaintable* FullScreenPaintable_new(void);
-FullScreenPaintable* FullScreenPaintable_getInstance(void);
 
-void FullScreenPaintable_init(FullScreenPaintable* this);
-void FullScreenPaintable_updateMeasurement(FullScreenPaintable* this, Graphics* graphics);
-void FullScreenPaintable_paint(FullScreenPaintable* this, Graphics* graphics);
+
+
+
+
+void FullScreenPaintable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void FullScreenPaintable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("FullScreenPaintable", "Paintable");
+    java_register_method("FullScreenPaintable", "<new>", (void*) FullScreenPaintable_new);
+    java_register_method("FullScreenPaintable", "updateMeasurement", (void*) FullScreenPaintable_updateMeasurement);
+    java_register_method("FullScreenPaintable", "paint", (void*) FullScreenPaintable_paint);
+}
 
 static void FullScreenPaintable_initFields(FullScreenPaintable* this) {
     this->displayInfo = DisplayInfoSingleton_getInstance();
     this->myFontProcessor = UpdateMyFontProcessor_new(this);
     this->FULLSCREEN_TEXT = "F11 - Toggle Fullscreen";
-    this->anchor = Anchor_TOP_LEFT;
+    this->anchor = (Anchor_staticInit(), Anchor_TOP_LEFT);
     this->Y = 0;
     this->beginWidth = 0;
 }
@@ -69,12 +49,13 @@ FullScreenPaintable* FullScreenPaintable_getInstance(void) {
 
 
 void FullScreenPaintable_init(FullScreenPaintable* this) {
+    FullScreenPaintable_register();
     Paintable_init(&this->base);
     FullScreenPaintable_initFields(this);
 }
 
 FullScreenPaintable* FullScreenPaintable_new(void) {
-    FullScreenPaintable* this = calloc(1, sizeof(FullScreenPaintable));
+    FullScreenPaintable* this = java_object_alloc(sizeof(FullScreenPaintable), "FullScreenPaintable");
     FullScreenPaintable_init(this);
     return this;
 }

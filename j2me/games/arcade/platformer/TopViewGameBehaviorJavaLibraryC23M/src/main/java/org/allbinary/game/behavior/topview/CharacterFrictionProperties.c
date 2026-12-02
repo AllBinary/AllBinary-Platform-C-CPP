@@ -1,46 +1,32 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.behavior.topview
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/game/physics/FrictionProperties.h"
+#include "org/allbinary/game/behavior/topview/CharacterFrictionProperties.h"
 #include "org/allbinary/game/physics/friction/FrictionData.h"
 
-typedef struct CharacterFrictionProperties CharacterFrictionProperties;
-struct CharacterFrictionProperties {
-    FrictionProperties base;
-    int32_t WATER_FRICTION_NOMINATOR;
-    int32_t AIR_FRICTION_NOMINATOR;
-    int32_t COLLISION_FRICTION_NOMINATOR;
-};
 
 
-CharacterFrictionProperties* CharacterFrictionProperties_new(int32_t airFriction, int32_t waterFriction, int32_t collisionFriction);
 
-void CharacterFrictionProperties_init(CharacterFrictionProperties* this, int32_t airFriction, int32_t waterFriction, int32_t collisionFriction);
-int32_t CharacterFrictionProperties_getWATER_FRICTION_NOMINATOR(CharacterFrictionProperties* this);
-int32_t CharacterFrictionProperties_getAIR_FRICTION_NOMINATOR(CharacterFrictionProperties* this);
-int32_t CharacterFrictionProperties_getCOLLISION_FRICTION_NOMINATOR(CharacterFrictionProperties* this);
+
+
+
+void CharacterFrictionProperties_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void CharacterFrictionProperties_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CharacterFrictionProperties", "FrictionProperties");
+    java_register_method("CharacterFrictionProperties", "getWATER_FRICTION_NOMINATOR", (void*) CharacterFrictionProperties_getWATER_FRICTION_NOMINATOR);
+    java_register_method("CharacterFrictionProperties", "getAIR_FRICTION_NOMINATOR", (void*) CharacterFrictionProperties_getAIR_FRICTION_NOMINATOR);
+    java_register_method("CharacterFrictionProperties", "getCOLLISION_FRICTION_NOMINATOR", (void*) CharacterFrictionProperties_getCOLLISION_FRICTION_NOMINATOR);
+}
 
 static void CharacterFrictionProperties_initFields(CharacterFrictionProperties* this) {
     
@@ -50,6 +36,7 @@ static void CharacterFrictionProperties_initFields(CharacterFrictionProperties* 
 
 
 void CharacterFrictionProperties_init(CharacterFrictionProperties* this, int32_t airFriction, int32_t waterFriction, int32_t collisionFriction) {
+    CharacterFrictionProperties_register();
     FrictionProperties_init(&this->base);
     CharacterFrictionProperties_initFields(this);
         this->AIR_FRICTION_NOMINATOR = FrictionData_getFrictionDenominator() - airFriction;
@@ -58,7 +45,7 @@ void CharacterFrictionProperties_init(CharacterFrictionProperties* this, int32_t
 }
 
 CharacterFrictionProperties* CharacterFrictionProperties_new(int32_t airFriction, int32_t waterFriction, int32_t collisionFriction) {
-    CharacterFrictionProperties* this = calloc(1, sizeof(CharacterFrictionProperties));
+    CharacterFrictionProperties* this = java_object_alloc(sizeof(CharacterFrictionProperties), "CharacterFrictionProperties");
     CharacterFrictionProperties_init(this, airFriction, waterFriction, collisionFriction);
     return this;
 }

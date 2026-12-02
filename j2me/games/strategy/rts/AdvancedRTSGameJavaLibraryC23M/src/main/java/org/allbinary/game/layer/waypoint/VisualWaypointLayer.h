@@ -1,0 +1,378 @@
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_VISUALWAYPOINTLAYER_H
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_VISUALWAYPOINTLAYER_H
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2002 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct WaypointLayer WaypointLayer;
+typedef struct WaypointInfoHudPaintableSingleton WaypointInfoHudPaintableSingleton;
+typedef struct WaypointInfoHudPaintable WaypointInfoHudPaintable;
+typedef struct SelectionHudPaintable SelectionHudPaintable;
+typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
+typedef struct ProceduralAnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface;
+typedef struct Group Group;
+typedef struct PathFindingLayerInterface PathFindingLayerInterface;
+typedef struct Rectangle Rectangle;
+typedef struct RemoteInfo RemoteInfo;
+#include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
+
+typedef struct VisualWaypointLayer VisualWaypointLayer;
+struct VisualWaypointLayer {
+    WaypointLayer base;
+};
+
+
+VisualWaypointLayer* VisualWaypointLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y);
+
+void VisualWaypointLayer_init(VisualWaypointLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y);
+
+SelectionHudPaintable* VisualWaypointLayer_createHudPaintable(VisualWaypointLayer* this);
+
+SelectionHudPaintable* VisualWaypointLayer_getHudPaintable(VisualWaypointLayer* this);
+#define VisualWaypointLayer_new10 VisualWaypointLayer_new
+#define VisualWaypointLayer_init10 VisualWaypointLayer_init
+#ifndef VisualWaypointLayer_construct
+#define VisualWaypointLayer_construct WaypointLayer_construct
+#endif
+#ifndef VisualWaypointLayer_paint
+#define VisualWaypointLayer_paint WaypointLayer_paint
+#endif
+#ifndef VisualWaypointLayer_processTick
+#define VisualWaypointLayer_processTick WaypointLayer_processTick
+#endif
+#ifndef VisualWaypointLayer_damage
+#define VisualWaypointLayer_damage WaypointLayer_damage
+#endif
+#ifndef VisualWaypointLayer_getDamage
+#define VisualWaypointLayer_getDamage WaypointLayer_getDamage
+#endif
+#ifndef VisualWaypointLayer_setDestroyed
+#define VisualWaypointLayer_setDestroyed WaypointLayer_setDestroyed
+#endif
+#ifndef VisualWaypointLayer_getType
+#define VisualWaypointLayer_getType WaypointLayer_getType
+#endif
+#ifndef VisualWaypointLayer_getStaticType
+#define VisualWaypointLayer_getStaticType WaypointLayer_getStaticType
+#endif
+#ifndef VisualWaypointLayer_isSelfUpgradeable
+#define VisualWaypointLayer_isSelfUpgradeable WaypointLayer_isSelfUpgradeable
+#endif
+#ifndef VisualWaypointLayer_createSimulated
+#define VisualWaypointLayer_createSimulated AdvancedRTSGameLayer_createSimulated
+#endif
+#ifndef VisualWaypointLayer_updateWaypointBehavior
+#define VisualWaypointLayer_updateWaypointBehavior AdvancedRTSGameLayer_updateWaypointBehavior
+#endif
+#ifndef VisualWaypointLayer_initVisibility
+#define VisualWaypointLayer_initVisibility AdvancedRTSGameLayer_initVisibility
+#endif
+#ifndef VisualWaypointLayer_construct
+#define VisualWaypointLayer_construct AdvancedRTSGameLayer_construct
+#endif
+#ifndef VisualWaypointLayer_setDestroyed
+#define VisualWaypointLayer_setDestroyed AdvancedRTSGameLayer_setDestroyed
+#endif
+#ifndef VisualWaypointLayer_getParentLayer
+#define VisualWaypointLayer_getParentLayer AdvancedRTSGameLayer_getParentLayer
+#endif
+#ifndef VisualWaypointLayer_setParentLayer
+#define VisualWaypointLayer_setParentLayer AdvancedRTSGameLayer_setParentLayer
+#endif
+#ifndef VisualWaypointLayer_getWaypointBehavior
+#define VisualWaypointLayer_getWaypointBehavior AdvancedRTSGameLayer_getWaypointBehavior
+#endif
+#ifndef VisualWaypointLayer_setWaypointBehavior
+#define VisualWaypointLayer_setWaypointBehavior AdvancedRTSGameLayer_setWaypointBehavior
+#endif
+#ifndef VisualWaypointLayer_getWaypointLogHelper
+#define VisualWaypointLayer_getWaypointLogHelper AdvancedRTSGameLayer_getWaypointLogHelper
+#endif
+#ifndef VisualWaypointLayer_getWaypoint2LogHelper
+#define VisualWaypointLayer_getWaypoint2LogHelper AdvancedRTSGameLayer_getWaypoint2LogHelper
+#endif
+#ifndef VisualWaypointLayer_getWaypointRunnableLogHelper
+#define VisualWaypointLayer_getWaypointRunnableLogHelper AdvancedRTSGameLayer_getWaypointRunnableLogHelper
+#endif
+#ifndef VisualWaypointLayer_shouldAddWaypointFromBuilding
+#define VisualWaypointLayer_shouldAddWaypointFromBuilding AdvancedRTSGameLayer_shouldAddWaypointFromBuilding
+#endif
+#ifndef VisualWaypointLayer_isWaypointListEmptyOrOnlyTargets
+#define VisualWaypointLayer_isWaypointListEmptyOrOnlyTargets AdvancedRTSGameLayer_isWaypointListEmptyOrOnlyTargets
+#endif
+#ifndef VisualWaypointLayer_buildingChase
+#define VisualWaypointLayer_buildingChase AdvancedRTSGameLayer_buildingChase
+#endif
+#ifndef VisualWaypointLayer_getSurroundingGeographicMapCellPositionList
+#define VisualWaypointLayer_getSurroundingGeographicMapCellPositionList AdvancedRTSGameLayer_getSurroundingGeographicMapCellPositionList
+#endif
+#ifndef VisualWaypointLayer_setSelected
+#define VisualWaypointLayer_setSelected AdvancedRTSGameLayer_setSelected
+#endif
+#ifndef VisualWaypointLayer_onDestroyed
+#define VisualWaypointLayer_onDestroyed AdvancedRTSGameLayer_onDestroyed
+#endif
+#ifndef VisualWaypointLayer_createSimulatedInstance
+#define VisualWaypointLayer_createSimulatedInstance RTSLayer_createSimulatedInstance
+#endif
+#ifndef VisualWaypointLayer_setAllBinaryGameLayerManager
+#define VisualWaypointLayer_setAllBinaryGameLayerManager RTSLayer_setAllBinaryGameLayerManager
+#endif
+#ifndef VisualWaypointLayer_updateWaypointBehavior
+#define VisualWaypointLayer_updateWaypointBehavior RTSLayer_updateWaypointBehavior
+#endif
+#ifndef VisualWaypointLayer_construct
+#define VisualWaypointLayer_construct RTSLayer_construct
+#endif
+#ifndef VisualWaypointLayer_select
+#define VisualWaypointLayer_select RTSLayer_select
+#endif
+#ifndef VisualWaypointLayer_deselect
+#define VisualWaypointLayer_deselect RTSLayer_deselect
+#endif
+#ifndef VisualWaypointLayer_setSelected
+#define VisualWaypointLayer_setSelected RTSLayer_setSelected
+#endif
+#ifndef VisualWaypointLayer_isSelected
+#define VisualWaypointLayer_isSelected RTSLayer_isSelected
+#endif
+#ifndef VisualWaypointLayer_getPercentComplete
+#define VisualWaypointLayer_getPercentComplete RTSLayer_getPercentComplete
+#endif
+#ifndef VisualWaypointLayer_getScrollSelectionForm
+#define VisualWaypointLayer_getScrollSelectionForm RTSLayer_getScrollSelectionForm
+#endif
+#ifndef VisualWaypointLayer_initInputProcessors
+#define VisualWaypointLayer_initInputProcessors RTSLayer_initInputProcessors
+#endif
+#ifndef VisualWaypointLayer_processBuiltTick
+#define VisualWaypointLayer_processBuiltTick RTSLayer_processBuiltTick
+#endif
+#ifndef VisualWaypointLayer_processTick
+#define VisualWaypointLayer_processTick RTSLayer_processTick
+#endif
+#ifndef VisualWaypointLayer_processInput
+#define VisualWaypointLayer_processInput RTSLayer_processInput
+#endif
+#ifndef VisualWaypointLayer_reload
+#define VisualWaypointLayer_reload RTSLayer_reload
+#endif
+#ifndef VisualWaypointLayer_onMovement
+#define VisualWaypointLayer_onMovement RTSLayer_onMovement
+#endif
+#ifndef VisualWaypointLayer_onMovementFound
+#define VisualWaypointLayer_onMovementFound RTSLayer_onMovementFound
+#endif
+#ifndef VisualWaypointLayer_paint
+#define VisualWaypointLayer_paint RTSLayer_paint
+#endif
+#ifndef VisualWaypointLayer_damage
+#define VisualWaypointLayer_damage RTSLayer_damage
+#endif
+#ifndef VisualWaypointLayer_getSourceId
+#define VisualWaypointLayer_getSourceId RTSLayer_getSourceId
+#endif
+#ifndef VisualWaypointLayer_downgrade
+#define VisualWaypointLayer_downgrade RTSLayer_downgrade
+#endif
+#ifndef VisualWaypointLayer_upgrade
+#define VisualWaypointLayer_upgrade RTSLayer_upgrade
+#endif
+#ifndef VisualWaypointLayer_isCompleted
+#define VisualWaypointLayer_isCompleted RTSLayer_isCompleted
+#endif
+#ifndef VisualWaypointLayer_build
+#define VisualWaypointLayer_build RTSLayer_build
+#endif
+#ifndef VisualWaypointLayer_isSelfUpgradeable
+#define VisualWaypointLayer_isSelfUpgradeable RTSLayer_isSelfUpgradeable
+#endif
+#ifndef VisualWaypointLayer_getCost
+#define VisualWaypointLayer_getCost RTSLayer_getCost
+#endif
+#ifndef VisualWaypointLayer_getDowngradeCost
+#define VisualWaypointLayer_getDowngradeCost RTSLayer_getDowngradeCost
+#endif
+#ifndef VisualWaypointLayer_getUpgradeCost
+#define VisualWaypointLayer_getUpgradeCost RTSLayer_getUpgradeCost
+#endif
+#ifndef VisualWaypointLayer_isUpgradeable
+#define VisualWaypointLayer_isUpgradeable RTSLayer_isUpgradeable
+#endif
+#ifndef VisualWaypointLayer_isDowngradeable
+#define VisualWaypointLayer_isDowngradeable RTSLayer_isDowngradeable
+#endif
+#ifndef VisualWaypointLayer_getLevel
+#define VisualWaypointLayer_getLevel RTSLayer_getLevel
+#endif
+#ifndef VisualWaypointLayer_setLevel
+#define VisualWaypointLayer_setLevel RTSLayer_setLevel
+#endif
+#ifndef VisualWaypointLayer_getVerticleBuildAnimationInterface
+#define VisualWaypointLayer_getVerticleBuildAnimationInterface RTSLayer_getVerticleBuildAnimationInterface
+#endif
+#ifndef VisualWaypointLayer_getAnimationInterface
+#define VisualWaypointLayer_getAnimationInterface RTSLayer_getAnimationInterface
+#endif
+#ifndef VisualWaypointLayer_setAnimationInterface
+#define VisualWaypointLayer_setAnimationInterface RTSLayer_setAnimationInterface
+#endif
+#ifndef VisualWaypointLayer_setTarget
+#define VisualWaypointLayer_setTarget RTSLayer_setTarget
+#endif
+#ifndef VisualWaypointLayer_getMaxLevel
+#define VisualWaypointLayer_getMaxLevel RTSLayer_getMaxLevel
+#endif
+#ifndef VisualWaypointLayer_setMaxLevel
+#define VisualWaypointLayer_setMaxLevel RTSLayer_setMaxLevel
+#endif
+#ifndef VisualWaypointLayer_getHealthInterface
+#define VisualWaypointLayer_getHealthInterface RTSLayer_getHealthInterface
+#endif
+#ifndef VisualWaypointLayer_setHealthInterface
+#define VisualWaypointLayer_setHealthInterface RTSLayer_setHealthInterface
+#endif
+#ifndef VisualWaypointLayer_getRTSFormInput
+#define VisualWaypointLayer_getRTSFormInput RTSLayer_getRTSFormInput
+#endif
+#ifndef VisualWaypointLayer_isDestroyed
+#define VisualWaypointLayer_isDestroyed RTSLayer_isDestroyed
+#endif
+#ifndef VisualWaypointLayer_setDestroyed
+#define VisualWaypointLayer_setDestroyed RTSLayer_setDestroyed
+#endif
+#ifndef VisualWaypointLayer_getEndGeographicMapCellPositionList
+#define VisualWaypointLayer_getEndGeographicMapCellPositionList RTSLayer_getEndGeographicMapCellPositionList
+#endif
+#ifndef VisualWaypointLayer_getGeographicMapCellPositionArea
+#define VisualWaypointLayer_getGeographicMapCellPositionArea RTSLayer_getGeographicMapCellPositionArea
+#endif
+#ifndef VisualWaypointLayer_shouldHandleStartSameAsEnd
+#define VisualWaypointLayer_shouldHandleStartSameAsEnd RTSLayer_shouldHandleStartSameAsEnd
+#endif
+#ifndef VisualWaypointLayer_handleCost
+#define VisualWaypointLayer_handleCost RTSLayer_handleCost
+#endif
+#ifndef VisualWaypointLayer_getWaypointBehavior
+#define VisualWaypointLayer_getWaypointBehavior RTSLayer_getWaypointBehavior
+#endif
+#ifndef VisualWaypointLayer_getParentLayer
+#define VisualWaypointLayer_getParentLayer RTSLayer_getParentLayer
+#endif
+#ifndef VisualWaypointLayer_getRTSLayer2LogHelper
+#define VisualWaypointLayer_getRTSLayer2LogHelper RTSLayer_getRTSLayer2LogHelper
+#endif
+#ifndef VisualWaypointLayer_getWaypointLogHelper
+#define VisualWaypointLayer_getWaypointLogHelper RTSLayer_getWaypointLogHelper
+#endif
+#ifndef VisualWaypointLayer_getWaypoint2LogHelper
+#define VisualWaypointLayer_getWaypoint2LogHelper RTSLayer_getWaypoint2LogHelper
+#endif
+#ifndef VisualWaypointLayer_getWaypointRunnableLogHelper
+#define VisualWaypointLayer_getWaypointRunnableLogHelper RTSLayer_getWaypointRunnableLogHelper
+#endif
+#ifndef VisualWaypointLayer_shouldAddWaypointFromBuilding
+#define VisualWaypointLayer_shouldAddWaypointFromBuilding RTSLayer_shouldAddWaypointFromBuilding
+#endif
+#ifndef VisualWaypointLayer_getCaptionAnimationHelper
+#define VisualWaypointLayer_getCaptionAnimationHelper RTSLayer_getCaptionAnimationHelper
+#endif
+#ifndef VisualWaypointLayer_isShowMoreCaptionStates
+#define VisualWaypointLayer_isShowMoreCaptionStates RTSLayer_isShowMoreCaptionStates
+#endif
+#ifndef VisualWaypointLayer_getCurrentGeographicMapCellPosition
+#define VisualWaypointLayer_getCurrentGeographicMapCellPosition RTSLayer_getCurrentGeographicMapCellPosition
+#endif
+#ifndef VisualWaypointLayer_getTopLeftGeographicMapCellPosition
+#define VisualWaypointLayer_getTopLeftGeographicMapCellPosition RTSLayer_getTopLeftGeographicMapCellPosition
+#endif
+#ifndef VisualWaypointLayer_getMoveOutOfBuildAreaPath
+#define VisualWaypointLayer_getMoveOutOfBuildAreaPath RTSLayer_getMoveOutOfBuildAreaPath
+#endif
+#ifndef VisualWaypointLayer_setClosestGeographicMapCellHistory
+#define VisualWaypointLayer_setClosestGeographicMapCellHistory RTSLayer_setClosestGeographicMapCellHistory
+#endif
+#ifndef VisualWaypointLayer_teleportTo
+#define VisualWaypointLayer_teleportTo RTSLayer_teleportTo
+#endif
+#ifndef VisualWaypointLayer_setLoad
+#define VisualWaypointLayer_setLoad RTSLayer_setLoad
+#endif
+#ifndef VisualWaypointLayer_getSurroundingGeographicMapCellPositionList
+#define VisualWaypointLayer_getSurroundingGeographicMapCellPositionList RTSLayer_getSurroundingGeographicMapCellPositionList
+#endif
+#ifndef VisualWaypointLayer_trackTo
+#define VisualWaypointLayer_trackTo RTSLayer_trackTo
+#endif
+#ifndef VisualWaypointLayer_trackToDXY
+#define VisualWaypointLayer_trackToDXY RTSLayer_trackToDXY
+#endif
+#ifndef VisualWaypointLayer_isWaypointListEmptyOrOnlyTargets
+#define VisualWaypointLayer_isWaypointListEmptyOrOnlyTargets RTSLayer_isWaypointListEmptyOrOnlyTargets
+#endif
+#ifndef VisualWaypointLayer_getTrackingEvent
+#define VisualWaypointLayer_getTrackingEvent RTSLayer_getTrackingEvent
+#endif
+#ifndef VisualWaypointLayer_buildingChase
+#define VisualWaypointLayer_buildingChase RTSLayer_buildingChase
+#endif
+#ifndef VisualWaypointLayer_allStop
+#define VisualWaypointLayer_allStop RTSLayer_allStop
+#endif
+#ifndef VisualWaypointLayer_getMinStaticType
+#define VisualWaypointLayer_getMinStaticType RTSLayer_getMinStaticType
+#endif
+#ifndef VisualWaypointLayer_getMaxStaticType
+#define VisualWaypointLayer_getMaxStaticType RTSLayer_getMaxStaticType
+#endif
+#ifndef VisualWaypointLayer_isRTSLayer
+#define VisualWaypointLayer_isRTSLayer RTSLayer_isRTSLayer
+#endif
+#ifndef VisualWaypointLayer_implmentsTickableInterface
+#define VisualWaypointLayer_implmentsTickableInterface RTSLayer_implmentsTickableInterface
+#endif
+#ifndef VisualWaypointLayer_implmentsGameInputInterface
+#define VisualWaypointLayer_implmentsGameInputInterface RTSLayer_implmentsGameInputInterface
+#endif
+#ifndef VisualWaypointLayer_getRootName
+#define VisualWaypointLayer_getRootName RTSLayer_getRootName
+#endif
+#ifndef VisualWaypointLayer_getRotationAnimationInterface
+#define VisualWaypointLayer_getRotationAnimationInterface RTSLayer_getRotationAnimationInterface
+#endif
+#ifndef VisualWaypointLayer_setFrame
+#define VisualWaypointLayer_setFrame RTSLayer_setFrame
+#endif
+#ifndef VisualWaypointLayer_setRotationAnimationInterface
+#define VisualWaypointLayer_setRotationAnimationInterface RTSLayer_setRotationAnimationInterface
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void VisualWaypointLayer_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void VisualWaypointLayer_register(void);
+
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_VISUALWAYPOINTLAYER_H

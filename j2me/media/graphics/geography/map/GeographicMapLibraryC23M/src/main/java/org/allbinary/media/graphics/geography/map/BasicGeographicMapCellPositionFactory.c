@@ -1,55 +1,66 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonSeps.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct BasicGeographicMapCellPositionFactory BasicGeographicMapCellPositionFactory;
-struct BasicGeographicMapCellPositionFactory {
-    LogUtil* logUtil;
-    GeographicMapCellPosition*** geographicMapCellPositionArray;
-    BasicGeographicMap* geographicMapInterface;
-    GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface;
-    int32_t columns;
-    int32_t rows;
-    AllBinaryTiledLayer* tiledLayer;
-};
 
 
-BasicGeographicMapCellPositionFactory* BasicGeographicMapCellPositionFactory_new(BasicGeographicMap* geographicMapInterface);
 
-void BasicGeographicMapCellPositionFactory_init(BasicGeographicMapCellPositionFactory* this, BasicGeographicMap* geographicMapInterface);
-static void BasicGeographicMapCellPositionFactory_init(BasicGeographicMapCellPositionFactory* this);
-void BasicGeographicMapCellPositionFactory_visit(BasicGeographicMapCellPositionFactory* this, GeographicMapCellPositionFactoryInitVisitorInterface* geographicMapCelPositionFactoryInitVisitorInterface);
-GeographicMapCellPosition* BasicGeographicMapCellPositionFactory_getAt(BasicGeographicMapCellPositionFactory* this, int32_t i_column, int32_t i_row);
-GeographicMapCellPosition* BasicGeographicMapCellPositionFactory_getInstance(BasicGeographicMapCellPositionFactory* this, GeographicMapCellPosition* anotherMapGeographicMapCellPosition);
-GeographicMapCellPosition* BasicGeographicMapCellPositionFactory_createInstance(BasicGeographicMapCellPositionFactory* this, int32_t i_column, int32_t i_row, int32_t width, int32_t height);
-int32_t BasicGeographicMapCellPositionFactory_getColumns(BasicGeographicMapCellPositionFactory* this);
-int32_t BasicGeographicMapCellPositionFactory_getRows(BasicGeographicMapCellPositionFactory* this);
+static void BasicGeographicMapCellPositionFactory_initMethod(BasicGeographicMapCellPositionFactory* this);
+
+
+
+
+
+
+
+void BasicGeographicMapCellPositionFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BasicGeographicMapCellPositionFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasicGeographicMapCellPositionFactory", nullptr);
+    java_register_method("BasicGeographicMapCellPositionFactory", "init", (void*) BasicGeographicMapCellPositionFactory_initMethod);
+    java_register_method("BasicGeographicMapCellPositionFactory", "visit", (void*) BasicGeographicMapCellPositionFactory_visit);
+    java_register_method("BasicGeographicMapCellPositionFactory", "getAt", (void*) BasicGeographicMapCellPositionFactory_getAt);
+    java_register_method("BasicGeographicMapCellPositionFactory", "getInstance", (void*) BasicGeographicMapCellPositionFactory_getInstance);
+    java_register_method("BasicGeographicMapCellPositionFactory", "createInstance", (void*) BasicGeographicMapCellPositionFactory_createInstance);
+    java_register_method("BasicGeographicMapCellPositionFactory", "getColumns", (void*) BasicGeographicMapCellPositionFactory_getColumns);
+    java_register_method("BasicGeographicMapCellPositionFactory", "getRows", (void*) BasicGeographicMapCellPositionFactory_getRows);
+}
 
 static void BasicGeographicMapCellPositionFactory_initFields(BasicGeographicMapCellPositionFactory* this) {
     this->logUtil = LogUtil_getInstance();
@@ -63,6 +74,7 @@ static void BasicGeographicMapCellPositionFactory_initFields(BasicGeographicMapC
 
 
 void BasicGeographicMapCellPositionFactory_init(BasicGeographicMapCellPositionFactory* this, BasicGeographicMap* geographicMapInterface) {
+    BasicGeographicMapCellPositionFactory_register();
     BasicGeographicMapCellPositionFactory_initFields(this);
         this->geographicMapInterface = geographicMapInterface;
         this->geographicMapCellPositionFactoryInterface = BasicGeographicMap_getGeographicMapCellPositionFactoryInterface(this->geographicMapInterface);
@@ -70,18 +82,18 @@ void BasicGeographicMapCellPositionFactory_init(BasicGeographicMapCellPositionFa
         this->columns = AllBinaryTiledLayer_getColumns(this->tiledLayer);
         this->rows = AllBinaryTiledLayer_getRows(this->tiledLayer);
         this->geographicMapCellPositionArray = ((GeographicMapCellPosition***) java_array_new2(sizeof(GeographicMapCellPosition*), this->rows, this->columns));
-        BasicGeographicMapCellPositionFactory_init(this);
+        BasicGeographicMapCellPositionFactory_initMethod(this);
 }
 
 BasicGeographicMapCellPositionFactory* BasicGeographicMapCellPositionFactory_new(BasicGeographicMap* geographicMapInterface) {
-    BasicGeographicMapCellPositionFactory* this = calloc(1, sizeof(BasicGeographicMapCellPositionFactory));
+    BasicGeographicMapCellPositionFactory* this = java_object_alloc(sizeof(BasicGeographicMapCellPositionFactory), "BasicGeographicMapCellPositionFactory");
     BasicGeographicMapCellPositionFactory_init(this, geographicMapInterface);
     return this;
 }
 
 
 // throws Exception
-static void BasicGeographicMapCellPositionFactory_init(BasicGeographicMapCellPositionFactory* this) {
+static void BasicGeographicMapCellPositionFactory_initMethod(BasicGeographicMapCellPositionFactory* this) {
         AllBinaryTiledLayer* tiledLayer = this->tiledLayer;
         int32_t columns = BasicGeographicMapCellPositionFactory_getColumns(this);
         int32_t rows = BasicGeographicMapCellPositionFactory_getRows(this);
@@ -110,7 +122,7 @@ void BasicGeographicMapCellPositionFactory_visit(BasicGeographicMapCellPositionF
             }
         } JAVA_CATCH(Exception, e) {
             CommonSeps* commonSeps = CommonSeps_getInstance();
-            LogUtil_put(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), appendint, rows), append, commonSeps->BRACKET_CLOSE), append, commonSeps->BRACKET_OPEN), appendint, columns), append, commonSeps->BRACKET_CLOSE), toString), this, "visit", e);
+            LogUtil_put(this->logUtil, java_string_of(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), rows), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), columns), commonSeps->BRACKET_CLOSE)), this, "visit", e);
             java_throw(e);
         } JAVA_END_TRY;
 }
@@ -124,13 +136,13 @@ GeographicMapCellPosition* BasicGeographicMapCellPositionFactory_getAt(BasicGeog
 
 // throws Exception
 GeographicMapCellPosition* BasicGeographicMapCellPositionFactory_getInstance(BasicGeographicMapCellPositionFactory* this, GeographicMapCellPosition* anotherMapGeographicMapCellPosition) {
-        return BasicGeographicMapCellPositionFactory_getAt(this, GeographicMapCellPosition_getColumn(anotherMapGeographicMapCellPosition), GeographicMapCellPosition_getRow(anotherMapGeographicMapCellPosition));
+        return BasicGeographicMapCellPositionFactory_getAt(this, CellPosition_getColumn(anotherMapGeographicMapCellPosition), CellPosition_getRow(anotherMapGeographicMapCellPosition));
 }
 
 
 // throws Exception
 GeographicMapCellPosition* BasicGeographicMapCellPositionFactory_createInstance(BasicGeographicMapCellPositionFactory* this, int32_t i_column, int32_t i_row, int32_t width, int32_t height) {
-        Any* cellPositionCanBeNull = this->geographicMapCellPositionArray[i_row][i_column];
+        void* cellPositionCanBeNull = this->geographicMapCellPositionArray[i_row][i_column];
         if (cellPositionCanBeNull == nullptr) {
             cellPositionCanBeNull = GeographicMapCellPositionFactoryInterface_getInstance(this->geographicMapCellPositionFactoryInterface, this->geographicMapInterface, i_column, i_row, this->columns, this->rows, width, height);
             this->geographicMapCellPositionArray[i_row][i_column] = ((GeographicMapCellPosition*) cellPositionCanBeNull);

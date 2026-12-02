@@ -1,30 +1,7 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Font.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/MultiSelectPaintable.h"
+#include "javax/microedition/lcdui/Font.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/string/CommonSeps.h"
@@ -33,27 +10,109 @@
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#include "org/allbinary/game/layer/RTSLayer.h"
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PrimitiveLongUtil.h")
+#include "org/allbinary/game/layer/PrimitiveLongUtil.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
+#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
+#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/util/PrimitiveLongUtil.h")
+#include "org/allbinary/util/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/util/PrimitiveLongUtil.h")
+#include "org/allbinary/util/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/string/PrimitiveLongUtil.h")
+#include "org/allbinary/string/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/string/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/string/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/PrimitiveLongUtil.h")
+#include "org/allbinary/graphics/color/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PrimitiveLongUtil.h")
+#include "org/allbinary/game/layer/PrimitiveLongUtil.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
+#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
+#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/util/PrimitiveLongUtil.h")
+#include "org/allbinary/util/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/util/PrimitiveLongUtil.h")
+#include "org/allbinary/util/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/string/PrimitiveLongUtil.h")
+#include "org/allbinary/string/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/string/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/string/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/PrimitiveLongUtil.h")
+#include "org/allbinary/graphics/color/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/PrimitiveLongUtil.h"
+#endif
 
-typedef struct MultiSelectPaintable MultiSelectPaintable;
-struct MultiSelectPaintable {
-    SelectionHudPaintable base;
-    BasicArrayList* rootNameList;
-    uint16_t* totalCharArray;
-    const char* rootNamesString;
-    const char* TOTAL;
-    int32_t backgroundColor;
-    int32_t totalWidth;
-    int32_t textLine2Y;
-};
 
 
-MultiSelectPaintable* MultiSelectPaintable_new(void);
 
-void MultiSelectPaintable_init(MultiSelectPaintable* this);
-void MultiSelectPaintable_updateMeasurement(MultiSelectPaintable* this, Graphics* graphics);
-void MultiSelectPaintable_update(MultiSelectPaintable* this, BasicArrayList* list);
+
+
 static void MultiSelectPaintable_clear(MultiSelectPaintable* this);
-void MultiSelectPaintable_paint(MultiSelectPaintable* this, Graphics* graphics);
+
+
+void MultiSelectPaintable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void MultiSelectPaintable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("MultiSelectPaintable", "SelectionHudPaintable");
+    java_register_method("MultiSelectPaintable", "<new>", (void*) MultiSelectPaintable_new);
+    java_register_method("MultiSelectPaintable", "updateMeasurement", (void*) MultiSelectPaintable_updateMeasurement);
+    java_register_method("MultiSelectPaintable", "update", (void*) MultiSelectPaintable_update);
+    java_register_method("MultiSelectPaintable", "clear", (void*) MultiSelectPaintable_clear);
+    java_register_method("MultiSelectPaintable", "paint", (void*) MultiSelectPaintable_paint);
+}
 
 static void MultiSelectPaintable_initFields(MultiSelectPaintable* this) {
     this->rootNameList = BasicArrayListD_new();
@@ -67,12 +126,13 @@ static void MultiSelectPaintable_initFields(MultiSelectPaintable* this) {
 
 
 void MultiSelectPaintable_init(MultiSelectPaintable* this) {
+    MultiSelectPaintable_register();
     SelectionHudPaintable_init(&this->base);
     MultiSelectPaintable_initFields(this);
 }
 
 MultiSelectPaintable* MultiSelectPaintable_new(void) {
-    MultiSelectPaintable* this = calloc(1, sizeof(MultiSelectPaintable));
+    MultiSelectPaintable* this = java_object_alloc(sizeof(MultiSelectPaintable), "MultiSelectPaintable");
     MultiSelectPaintable_init(this);
     return this;
 }
@@ -82,14 +142,14 @@ void MultiSelectPaintable_updateMeasurement(MultiSelectPaintable* this, Graphics
         SelectionHudPaintable_updateMeasurement((&this->base), graphics);
         Font* font = Graphics_getFont(graphics);
         this->totalWidth = Font_stringWidth(font, this->TOTAL);
-        this->textLine2Y = (this->y + Font_getHeight(font));
+        this->textLine2Y = (this->base.y + Font_getHeight(font));
 }
 
 
 void MultiSelectPaintable_update(MultiSelectPaintable* this, BasicArrayList* list) {
         MultiSelectPaintable_clear(this);
         int32_t size = BasicArrayList_size(list);
-        this->totalCharArray = JAVA_CALL(MultiSelectPaintable_getPrimitiveLongUtil(this), getCharArray, size);
+        this->totalCharArray = PrimitiveLongUtil_getCharArray(SelectionHudPaintable_getPrimitiveLongUtil((void*) this), size);
         for (int32_t index = BasicArrayList_size(list) - 1; index >= 0; index--) {
             RTSLayer* rtsLayer = ((RTSLayer*) BasicArrayList_get(list, index));
             if (!BasicArrayList_contains(this->rootNameList, RTSLayer_getRootName(rtsLayer))) {
@@ -105,7 +165,7 @@ void MultiSelectPaintable_update(MultiSelectPaintable* this, BasicArrayList* lis
                 StringMaker_append(stringBuffer, COMMA_SEP);
             }
         }
-        this->rootNamesString = StringMaker_toString(stringBuffer);
+        this->rootNamesString = java_string_of(stringBuffer);
 }
 
 
@@ -116,10 +176,10 @@ static void MultiSelectPaintable_clear(MultiSelectPaintable* this) {
 
 void MultiSelectPaintable_paint(MultiSelectPaintable* this, Graphics* graphics) {
         Graphics_setColor(graphics, this->backgroundColor);
-        Graphics_drawRect(graphics, MultiSelectPaintable_getX(this), this->y, MultiSelectPaintable_getWidth(this), MultiSelectPaintable_getHeight(this));
-        Graphics_setColor(graphics, MultiSelectPaintable_getColor(this));
-        Graphics_drawString(graphics, this->TOTAL, this->textX, this->y, 0);
-        Graphics_drawChars(graphics, this->totalCharArray, 0, JAVA_CALL(MultiSelectPaintable_getPrimitiveLongUtil(this), getCurrentTotalDigits), this->textX + this->totalWidth, this->y, 0);
-        Graphics_drawString(graphics, this->rootNamesString, this->textX, this->textLine2Y, 0);
+        Graphics_drawRect(graphics, SelectionHudPaintable_getX((void*) this), this->base.y, SelectionHudPaintable_getWidth((void*) this), SelectionHudPaintable_getHeight((void*) this));
+        Graphics_setColor(graphics, SelectionHudPaintable_getColor((void*) this));
+        Graphics_drawString(graphics, this->TOTAL, this->base.textX, this->base.y, 0);
+        Graphics_drawChars(graphics, this->totalCharArray, 0, PrimitiveLongUtil_getCurrentTotalDigits(SelectionHudPaintable_getPrimitiveLongUtil((void*) this)), this->base.textX + this->totalWidth, this->base.y, 0);
+        Graphics_drawString(graphics, this->rootNamesString, this->base.textX, this->textLine2Y, 0);
 }
 

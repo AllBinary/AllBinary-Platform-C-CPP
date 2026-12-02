@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.image
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/image/ImageSwtRotationUtil.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
@@ -30,33 +7,44 @@
 #include "org/eclipse/swt/SWT.h"
 #include "org/eclipse/swt/graphics/GC.h"
 #include "org/eclipse/swt/graphics/ImageData.h"
+#include "org/eclipse/swt/graphics/Image.h"
+#include "org/allbinary/media/image/ImageUtil.h"
 
-typedef struct ImageSwtRotationUtil ImageSwtRotationUtil;
-struct ImageSwtRotationUtil {
-    LogUtil* logUtil;
-    CommonStrings* commonStrings;
-    ImageUtil* imageUtil;
-    GameFeatureFactory* gameFeatureFactory;
-    Features* features;
-    const char* NO_COPY;
-};
 
 static ImageSwtRotationUtil* ImageSwtRotationUtil_instance;
 
-ImageSwtRotationUtil* ImageSwtRotationUtil_new(void);
-ImageSwtRotationUtil* ImageSwtRotationUtil_getInstance(void);
 
-void ImageSwtRotationUtil_init(ImageSwtRotationUtil* this);
-Image* ImageSwtRotationUtil_getRotatedImage(ImageSwtRotationUtil* this, Image* bufferedImage, int32_t totalAngle);
+
+
 static Image* ImageSwtRotationUtil_getRotatedImage2(ImageSwtRotationUtil* this, Image* bufferedImage, Image* newBufferedImage, GC* gc, float angle);
-Image* ImageSwtRotationUtil_rotateImage(ImageSwtRotationUtil* this, Image* originalSwtImage, Image* newSwtImage, GC* gc, int32_t totalAngle);
-Image* ImageSwtRotationUtil_getRotatedImageSWT(ImageSwtRotationUtil* this, Image* bufferedImage, Image* newSwtImage, GC* gc, int32_t totalAngle);
-Image** ImageSwtRotationUtil_getRotatedImages(ImageSwtRotationUtil* this, Image* bufferedImage, int32_t numberOfFrames, int32_t totalAngle);
-Image* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, Image** bufferedImageArray);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void ImageSwtRotationUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ImageSwtRotationUtil_instance = ImageSwtRotationUtil_new();
+}
+
+void ImageSwtRotationUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ImageSwtRotationUtil", nullptr);
+    java_register_method("ImageSwtRotationUtil", "<new>", (void*) ImageSwtRotationUtil_new);
+    java_register_method("ImageSwtRotationUtil", "getRotatedImage", (void*) ImageSwtRotationUtil_getRotatedImage);
+    java_register_method("ImageSwtRotationUtil", "getRotatedImage2", (void*) ImageSwtRotationUtil_getRotatedImage2);
+    java_register_method("ImageSwtRotationUtil", "rotateImage", (void*) ImageSwtRotationUtil_rotateImage);
+    java_register_method("ImageSwtRotationUtil", "getRotatedImageSWT", (void*) ImageSwtRotationUtil_getRotatedImageSWT);
+    java_register_method("ImageSwtRotationUtil", "getRotatedImages", (void*) ImageSwtRotationUtil_getRotatedImages);
+    java_register_method("ImageSwtRotationUtil", "createSpriteImage", (void*) ImageSwtRotationUtil_createSpriteImage);
 }
 
 static void ImageSwtRotationUtil_initFields(ImageSwtRotationUtil* this) {
@@ -70,16 +58,17 @@ static void ImageSwtRotationUtil_initFields(ImageSwtRotationUtil* this) {
 
 
 ImageSwtRotationUtil* ImageSwtRotationUtil_getInstance(void) {
-        return ImageSwtRotationUtil_instance;
+        return (ImageSwtRotationUtil_staticInit(), ImageSwtRotationUtil_instance);
 }
 
 
 void ImageSwtRotationUtil_init(ImageSwtRotationUtil* this) {
+    ImageSwtRotationUtil_register();
     ImageSwtRotationUtil_initFields(this);
 }
 
 ImageSwtRotationUtil* ImageSwtRotationUtil_new(void) {
-    ImageSwtRotationUtil* this = calloc(1, sizeof(ImageSwtRotationUtil));
+    ImageSwtRotationUtil* this = java_object_alloc(sizeof(ImageSwtRotationUtil), "ImageSwtRotationUtil");
     ImageSwtRotationUtil_init(this);
     return this;
 }
@@ -140,8 +129,8 @@ Image* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, Image*
         ImageData* imageData = Image_getImageData(firstBufferedImage);
         Image* bufferedImage = ImageUtil_create(this->imageUtil, imageData->width * columns, imageData->height * rows);
         GC* gc = GC_new(bufferedImage);
-        GC_setAntialias(gc, SWT_ON);
-        GC_setInterpolation(gc, SWT_HIGH);
+        JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
+        JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
         int32_t columnIndex = 0;
         int32_t rowIndex = 0;
         Image* nextBufferedImage = nullptr;
@@ -152,10 +141,10 @@ Image* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, Image*
             }
             nextBufferedImage = bufferedImageArray[index];
             imageData = Image_getImageData(nextBufferedImage);
-            GC_drawImage(gc, bufferedImage, 0, 0, Image_getBounds(bufferedImage)->width, Image_getBounds(bufferedImage)->height, imageData->width * columnIndex, imageData->height * rowIndex, imageData->width, imageData->height);
+            JAVA_CALL(gc, drawImage, bufferedImage, 0, 0, Image_getBounds(bufferedImage)->width, Image_getBounds(bufferedImage)->height, imageData->width * columnIndex, imageData->height * rowIndex, imageData->width, imageData->height);
             columnIndex++;
         }
-        GC_dispose(gc);
+        JAVA_CALL(gc, dispose);
         return bufferedImage;
 }
 

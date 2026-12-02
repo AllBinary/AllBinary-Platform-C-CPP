@@ -1,58 +1,50 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.drop
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/graphics/CellPosition.h"
 #include "org/allbinary/graphics/CellPositionFactory.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 
-typedef struct DropCellPositionHistory DropCellPositionHistory;
-struct DropCellPositionHistory {
-    CellPositionFactory* cellPositionFactory;
-    BasicArrayList* positionList;
-    BasicArrayList* layerList;
-};
 
 static DropCellPositionHistory* DropCellPositionHistory_SINGLETON;
 
-DropCellPositionHistory* DropCellPositionHistory_new(void);
-DropCellPositionHistory* DropCellPositionHistory_getInstance(void);
-void DropCellPositionHistory_add(DropCellPositionHistory* this, CellPosition* cellPosition, AllBinaryLayer* layerInterface);
-void DropCellPositionHistory_addAll(DropCellPositionHistory* this, BasicArrayList* list, AllBinaryLayer* layerInterface);
-void DropCellPositionHistory_remove(DropCellPositionHistory* this, CellPosition* cellPosition);
-void DropCellPositionHistory_removeAll(DropCellPositionHistory* this, AllBinaryLayer* layerInterface);
-void DropCellPositionHistory_clear(DropCellPositionHistory* this);
-bool DropCellPositionHistory_isCellPositionWithDrop(DropCellPositionHistory* this, CellPosition* cellPosition);
-bool DropCellPositionHistory_anyCellPositionWithDrop(DropCellPositionHistory* this, BasicArrayList* list);
-CellPosition* DropCellPositionHistory_getCellPositionWithDrop(DropCellPositionHistory* this, BasicArrayList* list);
-AllBinaryLayer* DropCellPositionHistory_getLayerInterface(DropCellPositionHistory* this, CellPosition* cellPosition);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
 void DropCellPositionHistory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     DropCellPositionHistory_SINGLETON = DropCellPositionHistory_new();
+}
+
+void DropCellPositionHistory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("DropCellPositionHistory", nullptr);
+    java_register_method("DropCellPositionHistory", "<new>", (void*) DropCellPositionHistory_new);
+    java_register_method("DropCellPositionHistory", "add", (void*) DropCellPositionHistory_add);
+    java_register_method("DropCellPositionHistory", "addAll", (void*) DropCellPositionHistory_addAll);
+    java_register_method("DropCellPositionHistory", "remove", (void*) DropCellPositionHistory_remove);
+    java_register_method("DropCellPositionHistory", "removeAll", (void*) DropCellPositionHistory_removeAll);
+    java_register_method("DropCellPositionHistory", "clear", (void*) DropCellPositionHistory_clear);
+    java_register_method("DropCellPositionHistory", "isCellPositionWithDrop", (void*) DropCellPositionHistory_isCellPositionWithDrop);
+    java_register_method("DropCellPositionHistory", "anyCellPositionWithDrop", (void*) DropCellPositionHistory_anyCellPositionWithDrop);
+    java_register_method("DropCellPositionHistory", "getCellPositionWithDrop", (void*) DropCellPositionHistory_getCellPositionWithDrop);
+    java_register_method("DropCellPositionHistory", "getLayerInterface", (void*) DropCellPositionHistory_getLayerInterface);
 }
 
 static void DropCellPositionHistory_initFields(DropCellPositionHistory* this) {
@@ -62,18 +54,19 @@ static void DropCellPositionHistory_initFields(DropCellPositionHistory* this) {
 }
 
 void DropCellPositionHistory_init(DropCellPositionHistory* this) {
+    DropCellPositionHistory_register();
     DropCellPositionHistory_initFields(this);
 }
 
 DropCellPositionHistory* DropCellPositionHistory_new(void) {
-    DropCellPositionHistory* this = calloc(1, sizeof(DropCellPositionHistory));
+    DropCellPositionHistory* this = java_object_alloc(sizeof(DropCellPositionHistory), "DropCellPositionHistory");
     DropCellPositionHistory_init(this);
     return this;
 }
 
 
 DropCellPositionHistory* DropCellPositionHistory_getInstance(void) {
-        return DropCellPositionHistory_SINGLETON;
+        return (DropCellPositionHistory_staticInit(), DropCellPositionHistory_SINGLETON);
 }
 
 
@@ -149,7 +142,7 @@ AllBinaryLayer* DropCellPositionHistory_getLayerInterface(DropCellPositionHistor
         if (index >= 0) {
             return ((AllBinaryLayer*) BasicArrayList_get(this->layerList, index));
         } else {
-            return AllBinaryLayer_NULL_ALLBINARY_LAYER;
+            return (AllBinaryLayer_staticInit(), AllBinaryLayer_NULL_ALLBINARY_LAYER);
         }
 }
 

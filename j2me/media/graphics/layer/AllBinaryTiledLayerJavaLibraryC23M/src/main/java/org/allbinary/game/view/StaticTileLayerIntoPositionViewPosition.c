@@ -1,80 +1,67 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.view
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/Layer.h"
 #include "org/allbinary/layer/NullLayer.h"
-#include "org/allbinary/view/ViewPosition.h"
 
-typedef struct StaticTileLayerIntoPositionViewPosition StaticTileLayerIntoPositionViewPosition;
-struct StaticTileLayerIntoPositionViewPosition {
-    ViewPosition base;
-};
 
 static Layer* StaticTileLayerIntoPositionViewPosition_tiledLayer;
 AllBinaryLayer* StaticTileLayerIntoPositionViewPosition_layer;
 
-StaticTileLayerIntoPositionViewPosition* StaticTileLayerIntoPositionViewPosition_new(void);
 
-void StaticTileLayerIntoPositionViewPosition_init(StaticTileLayerIntoPositionViewPosition* this);
-int32_t StaticTileLayerIntoPositionViewPosition_getX(StaticTileLayerIntoPositionViewPosition* this);
-int32_t StaticTileLayerIntoPositionViewPosition_getY(StaticTileLayerIntoPositionViewPosition* this);
-int32_t StaticTileLayerIntoPositionViewPosition_getZ(StaticTileLayerIntoPositionViewPosition* this);
-void StaticTileLayerIntoPositionViewPosition_setTiledLayer(AllBinaryTiledLayer* tiledLayer);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
 void StaticTileLayerIntoPositionViewPosition_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     StaticTileLayerIntoPositionViewPosition_tiledLayer = NullLayer_getInstance();
-    StaticTileLayerIntoPositionViewPosition_layer = AllBinaryLayer_NULL_ALLBINARY_LAYER;
+    StaticTileLayerIntoPositionViewPosition_layer = (AllBinaryLayer_staticInit(), AllBinaryLayer_NULL_ALLBINARY_LAYER);
+}
+
+void StaticTileLayerIntoPositionViewPosition_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("StaticTileLayerIntoPositionViewPosition", "ViewPosition");
+    java_register_method("StaticTileLayerIntoPositionViewPosition", "<new>", (void*) StaticTileLayerIntoPositionViewPosition_new);
+    java_register_method("StaticTileLayerIntoPositionViewPosition", "getX", (void*) StaticTileLayerIntoPositionViewPosition_getX);
+    java_register_method("StaticTileLayerIntoPositionViewPosition", "getY", (void*) StaticTileLayerIntoPositionViewPosition_getY);
+    java_register_method("StaticTileLayerIntoPositionViewPosition", "getZ", (void*) StaticTileLayerIntoPositionViewPosition_getZ);
 }
 
 
 void StaticTileLayerIntoPositionViewPosition_init(StaticTileLayerIntoPositionViewPosition* this) {
+    StaticTileLayerIntoPositionViewPosition_register();
         ViewPosition_init(&this->base, 0, 0, 0);
 }
 
 StaticTileLayerIntoPositionViewPosition* StaticTileLayerIntoPositionViewPosition_new(void) {
-    StaticTileLayerIntoPositionViewPosition* this = calloc(1, sizeof(StaticTileLayerIntoPositionViewPosition));
+    StaticTileLayerIntoPositionViewPosition* this = java_object_alloc(sizeof(StaticTileLayerIntoPositionViewPosition), "StaticTileLayerIntoPositionViewPosition");
     StaticTileLayerIntoPositionViewPosition_init(this);
     return this;
 }
 
 
 int32_t StaticTileLayerIntoPositionViewPosition_getX(StaticTileLayerIntoPositionViewPosition* this) {
-        return ViewPosition_getX((&this->base)) - JAVA_CALL(StaticTileLayerIntoPositionViewPosition_tiledLayer, getXP);
+        return ViewPosition_getX((&this->base)) - Layer_getXP((StaticTileLayerIntoPositionViewPosition_staticInit(), StaticTileLayerIntoPositionViewPosition_tiledLayer));
 }
 
 
 int32_t StaticTileLayerIntoPositionViewPosition_getY(StaticTileLayerIntoPositionViewPosition* this) {
-        return ViewPosition_getY((&this->base)) - JAVA_CALL(StaticTileLayerIntoPositionViewPosition_tiledLayer, getYP);
+        return ViewPosition_getY((&this->base)) - Layer_getYP((StaticTileLayerIntoPositionViewPosition_staticInit(), StaticTileLayerIntoPositionViewPosition_tiledLayer));
 }
 
 
 int32_t StaticTileLayerIntoPositionViewPosition_getZ(StaticTileLayerIntoPositionViewPosition* this) {
-        return ViewPosition_getZ((&this->base)) - JAVA_CALL(StaticTileLayerIntoPositionViewPosition_tiledLayer, getZP);
+        return ViewPosition_getZ((&this->base)) - Layer_getZP((StaticTileLayerIntoPositionViewPosition_staticInit(), StaticTileLayerIntoPositionViewPosition_tiledLayer));
 }
 
 

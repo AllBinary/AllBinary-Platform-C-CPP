@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFinder.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
@@ -39,31 +16,60 @@
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
 
-typedef struct PathFinder PathFinder;
-struct PathFinder {
-    GeographicPathFinderBase base;
-    LogUtil* logUtil;
-    BasicArrayListUtil* basicArrayListUtil;
-    MathUtil* mathUtil;
-    ABPriorityQueue* openPriorityQueue;
-    ABHashSet* closedSet;
-    Any* geographicMapInterface;
-    PathFindingNodeCost*** costArray;
-};
 
 
-PathFinder* PathFinder_new(void);
-void PathFinder_init(PathFinder* this, BasicGeographicMap* geographicMapInterface);
-BasicArrayList* PathFinder_searchTotalPath(PathFinder* this, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList, int32_t totalPaths);
-BasicArrayList* PathFinder_searchTotalPathN(PathFinder* this, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList, int32_t totalPaths, MultipassState* multipassState);
-BasicArrayList* PathFinder_search(PathFinder* this, PathFindingNode* startPathFindingNode, PathFindingNode* endPathFindingNode);
-void PathFinder_searchStart(PathFinder* this, PathFindingNode* startPathFindingNode, PathFindingNode* endPathFindingNode, MultipassState* multipassState);
-BasicArrayList* PathFinder_searchN(PathFinder* this, PathFindingNode* startPathFindingNode, PathFindingNode* endPathFindingNode, MultipassState* multipassState);
-BasicArrayList* PathFinder_findPath(PathFinder* this, GeographicMapCellPosition* start, GeographicMapCellPosition* target);
-void PathFinder_findPathStart(PathFinder* this, GeographicMapCellPosition* start, GeographicMapCellPosition* target, MultipassState* multipassState);
-BasicArrayList* PathFinder_findPathEnd(PathFinder* this, GeographicMapCellPosition* start, GeographicMapCellPosition* target, MultipassState* multipassState);
+
+
+
+
+
+
+
+
+
 static BasicArrayList* PathFinder_extractPath(PathFinder* this, GeographicMapCellPosition* start, PathFindingNodeCost* current);
+
+void PathFinder_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathFinder_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFinder", "GeographicPathFinderBase");
+    java_register_method("PathFinder", "<new>", (void*) PathFinder_new);
+    java_register_method("PathFinder", "init", (void*) PathFinder_initMethod);
+    java_register_method("PathFinder", "searchTotalPath", (void*) PathFinder_searchTotalPath);
+    java_register_method("PathFinder", "searchTotalPathN", (void*) PathFinder_searchTotalPathN);
+    java_register_method("PathFinder", "search", (void*) PathFinder_search);
+    java_register_method("PathFinder", "searchStart", (void*) PathFinder_searchStart);
+    java_register_method("PathFinder", "searchN", (void*) PathFinder_searchN);
+    java_register_method("PathFinder", "findPath", (void*) PathFinder_findPath);
+    java_register_method("PathFinder", "findPathStart", (void*) PathFinder_findPathStart);
+    java_register_method("PathFinder", "findPathEnd", (void*) PathFinder_findPathEnd);
+    java_register_method("PathFinder", "extractPath", (void*) PathFinder_extractPath);
+}
 
 static void PathFinder_initFields(PathFinder* this) {
     this->logUtil = LogUtil_getInstance();
@@ -72,33 +78,34 @@ static void PathFinder_initFields(PathFinder* this) {
     this->openPriorityQueue = ABPriorityQueue_new();
     this->closedSet = ABHashSet_new();
     this->geographicMapInterface = NullUtil_getInstance()->NULL_OBJECT;
-    this->costArray = PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY;
+    this->costArray = (PathFindingNodeCost_staticInit(), PathFindingNodeCost_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY);
 }
 
 void PathFinder_init(PathFinder* this) {
+    PathFinder_register();
     GeographicPathFinderBase_init(&this->base);
     PathFinder_initFields(this);
 }
 
 PathFinder* PathFinder_new(void) {
-    PathFinder* this = calloc(1, sizeof(PathFinder));
+    PathFinder* this = java_object_alloc(sizeof(PathFinder), "PathFinder");
     PathFinder_init(this);
     return this;
 }
 
 
 // throws Exception
-void PathFinder_init(PathFinder* this, BasicGeographicMap* geographicMapInterface) {
+void PathFinder_initMethod(PathFinder* this, BasicGeographicMap* geographicMapInterface) {
         this->geographicMapInterface = geographicMapInterface;
-        AllBinaryTiledLayer* tiledLayer = Any_getAllBinaryTiledLayer(geographicMapInterface);
+        AllBinaryTiledLayer* tiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
         this->costArray = ((PathFindingNodeCost***) java_array_new2(sizeof(PathFindingNodeCost*), AllBinaryTiledLayer_getColumns(tiledLayer), AllBinaryTiledLayer_getRows(tiledLayer)));
-        BasicGeographicMapCellPositionFactory* basicGeographicMapCellPositionFactory = Any_getGeographicMapCellPositionFactory(geographicMapInterface);
+        BasicGeographicMapCellPositionFactory* basicGeographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface);
         PathFindingNodeCost* node = nullptr;
         int32_t sizeX = java_array_length(this->costArray);
         int32_t sizeY = java_array_length(this->costArray[0]);
         for (int32_t column = 0; column < sizeX; column++) {
             for (int32_t row = 0; row < sizeY; row++) {
-                GeographicMapCellType* geographicMapCellType = Any_getCellTypeAt(geographicMapInterface, BasicGeographicMapCellPositionFactory_getAt(basicGeographicMapCellPositionFactory, column, row));
+                GeographicMapCellType* geographicMapCellType = BasicGeographicMap_getCellTypeAt(geographicMapInterface, BasicGeographicMapCellPositionFactory_getAt(basicGeographicMapCellPositionFactory, column, row));
                 RaceTrackGeographicMapCellType* raceTrackGeographicMapCellType = ((RaceTrackGeographicMapCellType*) geographicMapCellType);
                 node = PathFindingNodeCost_new(NullUtil_getInstance()->NULL_OBJECT, BasicGeographicMapCellPositionFactory_getAt(basicGeographicMapCellPositionFactory, column, row), PathFindingNodeCostInfo_new(((int64_t) RaceTrackGeographicMapCellType_getTravelCost(raceTrackGeographicMapCellType)), ((int64_t) (-1))));
                 this->costArray[column][row] = node;
@@ -166,24 +173,24 @@ BasicArrayList* PathFinder_findPath(PathFinder* this, GeographicMapCellPosition*
         ABHashSet_clear(this->closedSet);
         int64_t discoveryCalculation = 0;
         PathFindingNodeCost* node = nullptr;
-        int32_t targetColumn = GeographicMapCellPosition_getColumn(target);
-        int32_t targetRow = GeographicMapCellPosition_getRow(target);
+        int32_t targetColumn = CellPosition_getColumn(target);
+        int32_t targetRow = CellPosition_getRow(target);
         int32_t sizeX = java_array_length(this->costArray);
         int32_t sizeY = java_array_length(this->costArray[0]);
         for (int32_t column = 0; column < sizeX; column++) {
             for (int32_t row = 0; row < sizeY; row++) {
                 discoveryCalculation = ((int64_t) MathUtil_abs(this->mathUtil, column - targetColumn)) + MathUtil_abs(this->mathUtil, row - targetRow);
                 node = this->costArray[column][row];
-                node->pathFindingNodeCostInfoP->totalCostP = 0;
+                node->pathFindingNodeCostInfoP->totalCostP = 0LL;
                 node->pathFindingNodeCostInfoP->costToEndP = discoveryCalculation;
             }
         }
-        PathFindingNodeCost* startNode = this->costArray[GeographicMapCellPosition_getColumn(start)][GeographicMapCellPosition_getRow(start)];
+        PathFindingNodeCost* startNode = this->costArray[CellPosition_getColumn(start)][CellPosition_getRow(start)];
         ABPriorityQueue_add(this->openPriorityQueue, startNode);
         BasicGeographicMap* geographicMapInterface = ((BasicGeographicMap*) this->geographicMapInterface);
-        BasicGeographicMapCellPositionFactory* basicGeographicMapCellPositionFactory = Any_getGeographicMapCellPositionFactory(geographicMapInterface);
-        AllBinaryTiledLayer* allBinaryTiledLayer = Any_getAllBinaryTiledLayer(geographicMapInterface);
-        PathFindingNodeCost* targetNode = this->costArray[GeographicMapCellPosition_getColumn(target)][GeographicMapCellPosition_getRow(target)];
+        BasicGeographicMapCellPositionFactory* basicGeographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface);
+        AllBinaryTiledLayer* allBinaryTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
+        PathFindingNodeCost* targetNode = this->costArray[CellPosition_getColumn(target)][CellPosition_getRow(target)];
         PathFindingNodeCost* current = nullptr;
         do {
             current = ABPriorityQueue_poll(this->openPriorityQueue);
@@ -194,9 +201,9 @@ BasicArrayList* PathFinder_findPath(PathFinder* this, GeographicMapCellPosition*
             PathFindingNodeCost* neighbor = nullptr;
             PathFindingNodeCostInfo* neighborInfo = nullptr;
             int64_t calculatedCost = 0;
-            for (int32_t column = JAVA_CALL(current->geographicMapCellPosition, getColumn) - 1; column < JAVA_CALL(current->geographicMapCellPosition, getColumn) + 2; column++) {
-                for (int32_t row = JAVA_CALL(current->geographicMapCellPosition, getRow) - 1; row < JAVA_CALL(current->geographicMapCellPosition, getRow) + 2; row++) {
-                    if (column > 0 && row > 0 && column < AllBinaryTiledLayer_getColumns(allBinaryTiledLayer) && row < AllBinaryTiledLayer_getRows(allBinaryTiledLayer) && Any_isOnMap(geographicMapInterface, BasicGeographicMapCellPositionFactory_getAt(basicGeographicMapCellPositionFactory, column, row))) {
+            for (int32_t column = CellPosition_getColumn(current->base.geographicMapCellPosition) - 1; column < CellPosition_getColumn(current->base.geographicMapCellPosition) + 2; column++) {
+                for (int32_t row = CellPosition_getRow(current->base.geographicMapCellPosition) - 1; row < CellPosition_getRow(current->base.geographicMapCellPosition) + 2; row++) {
+                    if (column > 0 && row > 0 && column < AllBinaryTiledLayer_getColumns(allBinaryTiledLayer) && row < AllBinaryTiledLayer_getRows(allBinaryTiledLayer) && BasicGeographicMap_isOnMap(geographicMapInterface, BasicGeographicMapCellPositionFactory_getAt(basicGeographicMapCellPositionFactory, column, row))) {
                         neighbor = this->costArray[column][row];
                         if (ABHashSet_contains(this->closedSet, neighbor)) {
                             continue;
@@ -205,9 +212,9 @@ BasicArrayList* PathFinder_findPath(PathFinder* this, GeographicMapCellPosition*
                         calculatedCost = neighborInfo->costToEndP + neighborInfo->costFromStartP + current->pathFindingNodeCostInfoP->totalCostP;
                         if (calculatedCost < neighborInfo->totalCostP || !ABPriorityQueue_contains(this->openPriorityQueue, neighbor)) {
                             neighborInfo->totalCostP = calculatedCost;
-                            neighbor->parent = current;
+                            neighbor->base.parent = current;
                             if (!ABPriorityQueue_contains(this->openPriorityQueue, neighbor)) {
-                                if (Any_isOfFourDirections(geographicMapInterface, current->geographicMapCellPosition, neighbor->geographicMapCellPosition)) {
+                                if (BasicGeographicMap_isOfFourDirections(geographicMapInterface, current->base.geographicMapCellPosition, neighbor->base.geographicMapCellPosition)) {
                                     ABPriorityQueue_add(this->openPriorityQueue, neighbor);
                                 }
                             }
@@ -226,19 +233,19 @@ void PathFinder_findPathStart(PathFinder* this, GeographicMapCellPosition* start
         ABHashSet_clear(this->closedSet);
         int64_t discoveryCalculation = 0;
         PathFindingNodeCost* node = nullptr;
-        int32_t targetColumn = GeographicMapCellPosition_getColumn(target);
-        int32_t targetRow = GeographicMapCellPosition_getRow(target);
+        int32_t targetColumn = CellPosition_getColumn(target);
+        int32_t targetRow = CellPosition_getRow(target);
         int32_t sizeX = java_array_length(this->costArray);
         int32_t sizeY = java_array_length(this->costArray[0]);
         for (int32_t column = 0; column < sizeX; column++) {
             for (int32_t row = 0; row < sizeY; row++) {
                 discoveryCalculation = ((int64_t) MathUtil_abs(this->mathUtil, column - targetColumn)) + MathUtil_abs(this->mathUtil, row - targetRow);
                 node = this->costArray[column][row];
-                node->pathFindingNodeCostInfoP->totalCostP = 0;
+                node->pathFindingNodeCostInfoP->totalCostP = 0LL;
                 node->pathFindingNodeCostInfoP->costToEndP = discoveryCalculation;
             }
         }
-        PathFindingNodeCost* startNode = this->costArray[GeographicMapCellPosition_getColumn(start)][GeographicMapCellPosition_getRow(start)];
+        PathFindingNodeCost* startNode = this->costArray[CellPosition_getColumn(start)][CellPosition_getRow(start)];
         ABPriorityQueue_add(this->openPriorityQueue, startNode);
         multipassState->step++;
 }
@@ -247,9 +254,9 @@ void PathFinder_findPathStart(PathFinder* this, GeographicMapCellPosition* start
 // throws Exception
 BasicArrayList* PathFinder_findPathEnd(PathFinder* this, GeographicMapCellPosition* start, GeographicMapCellPosition* target, MultipassState* multipassState) {
         BasicGeographicMap* geographicMapInterface = ((BasicGeographicMap*) this->geographicMapInterface);
-        BasicGeographicMapCellPositionFactory* basicGeographicMapCellPositionFactory = Any_getGeographicMapCellPositionFactory(geographicMapInterface);
-        AllBinaryTiledLayer* allBinaryTiledLayer = Any_getAllBinaryTiledLayer(geographicMapInterface);
-        PathFindingNodeCost* targetNode = this->costArray[GeographicMapCellPosition_getColumn(target)][GeographicMapCellPosition_getRow(target)];
+        BasicGeographicMapCellPositionFactory* basicGeographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface);
+        AllBinaryTiledLayer* allBinaryTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
+        PathFindingNodeCost* targetNode = this->costArray[CellPosition_getColumn(target)][CellPosition_getRow(target)];
         PathFindingNodeCost* current = nullptr;
         int32_t total = 0;
         do {
@@ -261,9 +268,9 @@ BasicArrayList* PathFinder_findPathEnd(PathFinder* this, GeographicMapCellPositi
             PathFindingNodeCost* neighbor = nullptr;
             PathFindingNodeCostInfo* neighborInfo = nullptr;
             int64_t calculatedCost = 0;
-            for (int32_t column = JAVA_CALL(current->geographicMapCellPosition, getColumn) - 1; column < JAVA_CALL(current->geographicMapCellPosition, getColumn) + 2; column++) {
-                for (int32_t row = JAVA_CALL(current->geographicMapCellPosition, getRow) - 1; row < JAVA_CALL(current->geographicMapCellPosition, getRow) + 2; row++) {
-                    if (column > 0 && row > 0 && column < AllBinaryTiledLayer_getColumns(allBinaryTiledLayer) && row < AllBinaryTiledLayer_getRows(allBinaryTiledLayer) && Any_isOnMap(geographicMapInterface, BasicGeographicMapCellPositionFactory_getAt(basicGeographicMapCellPositionFactory, column, row))) {
+            for (int32_t column = CellPosition_getColumn(current->base.geographicMapCellPosition) - 1; column < CellPosition_getColumn(current->base.geographicMapCellPosition) + 2; column++) {
+                for (int32_t row = CellPosition_getRow(current->base.geographicMapCellPosition) - 1; row < CellPosition_getRow(current->base.geographicMapCellPosition) + 2; row++) {
+                    if (column > 0 && row > 0 && column < AllBinaryTiledLayer_getColumns(allBinaryTiledLayer) && row < AllBinaryTiledLayer_getRows(allBinaryTiledLayer) && BasicGeographicMap_isOnMap(geographicMapInterface, BasicGeographicMapCellPositionFactory_getAt(basicGeographicMapCellPositionFactory, column, row))) {
                         neighbor = this->costArray[column][row];
                         if (ABHashSet_contains(this->closedSet, neighbor)) {
                             continue;
@@ -272,9 +279,9 @@ BasicArrayList* PathFinder_findPathEnd(PathFinder* this, GeographicMapCellPositi
                         calculatedCost = neighborInfo->costToEndP + neighborInfo->costFromStartP + current->pathFindingNodeCostInfoP->totalCostP;
                         if (calculatedCost < neighborInfo->totalCostP || !ABPriorityQueue_contains(this->openPriorityQueue, neighbor)) {
                             neighborInfo->totalCostP = calculatedCost;
-                            neighbor->parent = current;
+                            neighbor->base.parent = current;
                             if (!ABPriorityQueue_contains(this->openPriorityQueue, neighbor)) {
-                                if (Any_isOfFourDirections(geographicMapInterface, current->geographicMapCellPosition, neighbor->geographicMapCellPosition)) {
+                                if (BasicGeographicMap_isOfFourDirections(geographicMapInterface, current->base.geographicMapCellPosition, neighbor->base.geographicMapCellPosition)) {
                                     ABPriorityQueue_add(this->openPriorityQueue, neighbor);
                                 }
                             }
@@ -293,9 +300,9 @@ BasicArrayList* PathFinder_findPathEnd(PathFinder* this, GeographicMapCellPositi
 
 static BasicArrayList* PathFinder_extractPath(PathFinder* this, GeographicMapCellPosition* start, PathFindingNodeCost* current) {
         BasicArrayList* path = BasicArrayListD_new();
-        while (current->parent != NullUtil_getInstance()->NULL_OBJECT) {
-            BasicArrayList_add(path, current->geographicMapCellPosition);
-            current = ((PathFindingNodeCost*) current->parent);
+        while (current->base.parent != NullUtil_getInstance()->NULL_OBJECT) {
+            BasicArrayList_add(path, current->base.geographicMapCellPosition);
+            current = ((PathFindingNodeCost*) current->base.parent);
         }
         BasicArrayList_add(path, start);
         BasicArrayListUtil_reverse(this->basicArrayListUtil, path);

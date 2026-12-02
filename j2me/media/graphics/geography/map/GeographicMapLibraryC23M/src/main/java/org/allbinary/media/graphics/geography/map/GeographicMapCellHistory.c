@@ -1,30 +1,7 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Font.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#include "javax/microedition/lcdui/Font.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/string/CommonStrings.h"
@@ -37,56 +14,81 @@
 #include "org/allbinary/graphics/GPoint.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
-#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
 
-typedef struct GeographicMapCellHistory GeographicMapCellHistory;
-struct GeographicMapCellHistory {
-    UpdateMyFontInterface UpdateMyFontInterface_interface;
-    LogUtil* logUtil;
-    BooleanFactory* booleanFactory;
-    BasicArrayList* list;
-    BasicArrayList* visitedList;
-    const char* MISSED_INFO;
-    Animation* animation;
-    MyFontProcessor* myFontProcessor;
-    int32_t totalVisited;
-    int32_t halfWidth;
-    int32_t fontHeight;
-    int32_t RED;
-};
 
 GeographicMapCellHistory** GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY;
 
-GeographicMapCellHistory* GeographicMapCellHistory_new(void);
 
-void GeographicMapCellHistory_init(GeographicMapCellHistory* this);
-void GeographicMapCellHistory_updateMeasurement(GeographicMapCellHistory* this, Graphics* graphics);
-int32_t GeographicMapCellHistory_getTotalVisited(GeographicMapCellHistory* this);
-int32_t GeographicMapCellHistory_getTotalNotVisited(GeographicMapCellHistory* this);
-int32_t GeographicMapCellHistory_getSize(GeographicMapCellHistory* this);
-void GeographicMapCellHistory_trackAll(GeographicMapCellHistory* this, BasicArrayList* list);
-void GeographicMapCellHistory_track(GeographicMapCellHistory* this, GeographicMapCellPosition* geographicMapCellPosition);
-BasicArrayList* GeographicMapCellHistory_getTracked(GeographicMapCellHistory* this);
-BasicArrayList* GeographicMapCellHistory_getVisited(GeographicMapCellHistory* this);
-GeographicMapCellPosition* GeographicMapCellHistory_getAfterIfNotLast(GeographicMapCellHistory* this, GeographicMapCellPosition* geographicMapCellPosition);
-GeographicMapCellPosition* GeographicMapCellHistory_getFirstUnvisited(GeographicMapCellHistory* this);
-int32_t GeographicMapCellHistory_getFirstUnvisitedIndex(GeographicMapCellHistory* this);
-BasicArrayList* GeographicMapCellHistory_getInPathButNotTracked(GeographicMapCellHistory* this, BasicArrayList* pathList);
-bool GeographicMapCellHistory_isVisited(GeographicMapCellHistory* this, GeographicMapCellPosition* geographicMapCellPosition);
-bool GeographicMapCellHistory_visit(GeographicMapCellHistory* this, GeographicMapCellPosition* geographicMapCellPosition);
-bool GeographicMapCellHistory_isAllVisited(GeographicMapCellHistory* this);
-bool GeographicMapCellHistory_isAllVisited2(GeographicMapCellHistory* this);
-bool GeographicMapCellHistory_isPortionVisited(GeographicMapCellHistory* this, BasicDecimal* basicDecimal);
-void GeographicMapCellHistory_reset(GeographicMapCellHistory* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 static void GeographicMapCellHistory_paintNotVisitedRelativeToPoint(GeographicMapCellHistory* this, Graphics* graphics, AllBinaryTiledLayer* tiledLayer, GPoint* point);
-void GeographicMapCellHistory_paintNotVisited(GeographicMapCellHistory* this, Graphics* graphics, BasicGeographicMap* geographicMapInterface);
-void GeographicMapCellHistory_init(GeographicMapCellHistory* this);
 
-// Static fields with runtime initializers: call this once at startup
+
+
 void GeographicMapCellHistory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicMapCellHistory_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = ((GeographicMapCellHistory**) java_array_new(sizeof(GeographicMapCellHistory*), 0));
+}
+
+void GeographicMapCellHistory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapCellHistory", nullptr);
+    java_register_method("GeographicMapCellHistory", "<new>", (void*) GeographicMapCellHistory_new);
+    java_register_method("GeographicMapCellHistory", "updateMeasurement", (void*) GeographicMapCellHistory_updateMeasurement);
+    java_register_method("GeographicMapCellHistory", "getTotalVisited", (void*) GeographicMapCellHistory_getTotalVisited);
+    java_register_method("GeographicMapCellHistory", "getTotalNotVisited", (void*) GeographicMapCellHistory_getTotalNotVisited);
+    java_register_method("GeographicMapCellHistory", "getSize", (void*) GeographicMapCellHistory_getSize);
+    java_register_method("GeographicMapCellHistory", "trackAll", (void*) GeographicMapCellHistory_trackAll);
+    java_register_method("GeographicMapCellHistory", "track", (void*) GeographicMapCellHistory_track);
+    java_register_method("GeographicMapCellHistory", "getTracked", (void*) GeographicMapCellHistory_getTracked);
+    java_register_method("GeographicMapCellHistory", "getVisited", (void*) GeographicMapCellHistory_getVisited);
+    java_register_method("GeographicMapCellHistory", "getAfterIfNotLast", (void*) GeographicMapCellHistory_getAfterIfNotLast);
+    java_register_method("GeographicMapCellHistory", "getFirstUnvisited", (void*) GeographicMapCellHistory_getFirstUnvisited);
+    java_register_method("GeographicMapCellHistory", "getFirstUnvisitedIndex", (void*) GeographicMapCellHistory_getFirstUnvisitedIndex);
+    java_register_method("GeographicMapCellHistory", "getInPathButNotTracked", (void*) GeographicMapCellHistory_getInPathButNotTracked);
+    java_register_method("GeographicMapCellHistory", "isVisited", (void*) GeographicMapCellHistory_isVisited);
+    java_register_method("GeographicMapCellHistory", "visit", (void*) GeographicMapCellHistory_visit);
+    java_register_method("GeographicMapCellHistory", "isAllVisited", (void*) GeographicMapCellHistory_isAllVisited);
+    java_register_method("GeographicMapCellHistory", "isAllVisited2", (void*) GeographicMapCellHistory_isAllVisited2);
+    java_register_method("GeographicMapCellHistory", "isPortionVisited", (void*) GeographicMapCellHistory_isPortionVisited);
+    java_register_method("GeographicMapCellHistory", "reset", (void*) GeographicMapCellHistory_reset);
+    java_register_method("GeographicMapCellHistory", "paintNotVisitedRelativeToPoint", (void*) GeographicMapCellHistory_paintNotVisitedRelativeToPoint);
+    java_register_method("GeographicMapCellHistory", "paintNotVisited", (void*) GeographicMapCellHistory_paintNotVisited);
+    java_register_method("GeographicMapCellHistory", "init", (void*) GeographicMapCellHistory_initMethod);
 }
 
 static void GeographicMapCellHistory_initFields(GeographicMapCellHistory* this) {
@@ -105,14 +107,15 @@ static void GeographicMapCellHistory_initFields(GeographicMapCellHistory* this) 
 
 
 void GeographicMapCellHistory_init(GeographicMapCellHistory* this) {
+    GeographicMapCellHistory_register();
     GeographicMapCellHistory_initFields(this);
         this->list = BasicArrayListD_new();
         this->visitedList = BasicArrayListD_new();
-        GeographicMapCellHistory_init(this);
+        GeographicMapCellHistory_initMethod(this);
 }
 
 GeographicMapCellHistory* GeographicMapCellHistory_new(void) {
-    GeographicMapCellHistory* this = calloc(1, sizeof(GeographicMapCellHistory));
+    GeographicMapCellHistory* this = java_object_alloc(sizeof(GeographicMapCellHistory), "GeographicMapCellHistory");
     GeographicMapCellHistory_init(this);
     return this;
 }
@@ -184,7 +187,7 @@ GeographicMapCellPosition* GeographicMapCellHistory_getFirstUnvisited(Geographic
         BasicArrayList* localList = this->list;
         BasicArrayList* localVisitedList = this->visitedList;
         int32_t size = BasicArrayList_size(localVisitedList);
-        bool value = nullptr;
+        bool value = 0;
         for (int32_t index = 0; index < size; index++) {
             value = ((bool) BasicArrayList_get(this->visitedList, index));
             if (value == this->booleanFactory->FALSE) {
@@ -198,7 +201,7 @@ GeographicMapCellPosition* GeographicMapCellHistory_getFirstUnvisited(Geographic
 int32_t GeographicMapCellHistory_getFirstUnvisitedIndex(GeographicMapCellHistory* this) {
         BasicArrayList* localVisitedList = this->visitedList;
         int32_t size = BasicArrayList_size(localVisitedList);
-        bool value = nullptr;
+        bool value = 0;
         for (int32_t index = 0; index < size; index++) {
             value = ((bool) BasicArrayList_get(this->visitedList, index));
             if (value == this->booleanFactory->FALSE) {
@@ -239,7 +242,7 @@ bool GeographicMapCellHistory_isVisited(GeographicMapCellHistory* this, Geograph
 
 bool GeographicMapCellHistory_visit(GeographicMapCellHistory* this, GeographicMapCellPosition* geographicMapCellPosition) {
         int32_t index = BasicArrayList_indexOf(this->list, geographicMapCellPosition);
-        bool value = nullptr;
+        bool value = 0;
         if (index != -1) {
             value = ((bool) BasicArrayList_get(this->visitedList, index));
             bool TRUE = this->booleanFactory->TRUE;
@@ -303,7 +306,7 @@ static void GeographicMapCellHistory_paintNotVisitedRelativeToPoint(GeographicMa
         int32_t x = GPoint_getX(point) - AllBinaryTiledLayer_getXP(tiledLayer);
         int32_t y = GPoint_getY(point) - AllBinaryTiledLayer_getYP(tiledLayer);
         if (this->halfWidth == 0) {
-            this->halfWidth = (JAVA_CALL(Graphics_getFont(graphics), stringWidth, this->MISSED_INFO) >> 1);
+            this->halfWidth = (Font_stringWidth(Graphics_getFont(graphics), this->MISSED_INFO) >> 1);
         }
         int32_t height = 2 * this->fontHeight;
         Animation_paintXY(this->animation, graphics, x + this->halfWidth, y + (height));
@@ -317,7 +320,7 @@ void GeographicMapCellHistory_paintNotVisited(GeographicMapCellHistory* this, Gr
             BasicArrayList* localVisitedList = this->visitedList;
             int32_t size = BasicArrayList_size(localVisitedList);
             GeographicMapCellPosition* geographicMapCellPosition = nullptr;
-            bool isCellVisitedBoolean = nullptr;
+            bool isCellVisitedBoolean = 0;
             for (int32_t index = size; --index >= 0; ) {
                 geographicMapCellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(this->list, index));
                 isCellVisitedBoolean = ((bool) BasicArrayList_get(localVisitedList, index));
@@ -332,7 +335,7 @@ void GeographicMapCellHistory_paintNotVisited(GeographicMapCellHistory* this, Gr
 }
 
 
-void GeographicMapCellHistory_init(GeographicMapCellHistory* this) {
+void GeographicMapCellHistory_initMethod(GeographicMapCellHistory* this) {
         BasicArrayList_clear(this->list);
         BasicArrayList_clear(this->visitedList);
         this->totalVisited = 0;

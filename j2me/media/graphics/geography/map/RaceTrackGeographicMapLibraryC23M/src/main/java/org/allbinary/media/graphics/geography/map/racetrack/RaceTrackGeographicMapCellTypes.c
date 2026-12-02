@@ -1,51 +1,29 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct RaceTrackGeographicMapCellTypes RaceTrackGeographicMapCellTypes;
-struct RaceTrackGeographicMapCellTypes {
-    RaceTrackGeographicMapCellType* BOTTOM_LEFT_TURN_ROAD_CELL_TYPE;
-    RaceTrackGeographicMapCellType* BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE;
-    RaceTrackGeographicMapCellType* TOP_LEFT_TURN_ROAD_CELL_TYPE;
-    RaceTrackGeographicMapCellType* TOP_RIGHT_TURN_ROAD_CELL_TYPE;
-    RaceTrackGeographicMapCellType* HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE;
-    RaceTrackGeographicMapCellType* VERTICAL_STRAIGHT_ROAD_CELL_TYPE;
-    RaceTrackGeographicMapCellType* START_LINE_ROAD_CELL_TYPE;
-    RaceTrackGeographicMapCellType* DEFAULT_FINISH_LINE_ROAD_CELL_TYPE;
-};
 
 static RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes_instance;
 
-RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes_new(void);
-RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes_getInstance(void);
 
-void RaceTrackGeographicMapCellTypes_init(RaceTrackGeographicMapCellTypes* this);
 
-// Static fields with runtime initializers: call this once at startup
 void RaceTrackGeographicMapCellTypes_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     RaceTrackGeographicMapCellTypes_instance = RaceTrackGeographicMapCellTypes_new();
+}
+
+void RaceTrackGeographicMapCellTypes_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RaceTrackGeographicMapCellTypes", nullptr);
+    java_register_method("RaceTrackGeographicMapCellTypes", "<new>", (void*) RaceTrackGeographicMapCellTypes_new);
 }
 
 static void RaceTrackGeographicMapCellTypes_initFields(RaceTrackGeographicMapCellTypes* this) {
@@ -61,11 +39,12 @@ static void RaceTrackGeographicMapCellTypes_initFields(RaceTrackGeographicMapCel
 
 
 RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes_getInstance(void) {
-        return RaceTrackGeographicMapCellTypes_instance;
+        return (RaceTrackGeographicMapCellTypes_staticInit(), RaceTrackGeographicMapCellTypes_instance);
 }
 
 
 void RaceTrackGeographicMapCellTypes_init(RaceTrackGeographicMapCellTypes* this) {
+    RaceTrackGeographicMapCellTypes_register();
     RaceTrackGeographicMapCellTypes_initFields(this);
         this->BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType_new("Bottom Left Turn", 1, 1, 0);
         this->BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = RaceTrackGeographicMapCellType_new("Bottom Right Turn", 2, 1, 0);
@@ -78,7 +57,7 @@ void RaceTrackGeographicMapCellTypes_init(RaceTrackGeographicMapCellTypes* this)
 }
 
 RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes_new(void) {
-    RaceTrackGeographicMapCellTypes* this = calloc(1, sizeof(RaceTrackGeographicMapCellTypes));
+    RaceTrackGeographicMapCellTypes* this = java_object_alloc(sizeof(RaceTrackGeographicMapCellTypes), "RaceTrackGeographicMapCellTypes");
     RaceTrackGeographicMapCellTypes_init(this);
     return this;
 }

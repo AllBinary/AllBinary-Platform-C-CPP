@@ -1,38 +1,37 @@
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathsCacheFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
-#include "org/allbinary/logic/util/cache/BaseBasicArrayListCache.h"
 #include "org/allbinary/util/BasicArrayListS.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathCacheFactory.h"
 
-typedef struct BasicGeographicMapExtractedPathsCacheFactory BasicGeographicMapExtractedPathsCacheFactory;
-struct BasicGeographicMapExtractedPathsCacheFactory {
-    BaseBasicArrayListCache base;
-    int32_t maxConcurrentPaths;
-    int32_t maxPaths;
-};
 
 static BasicGeographicMapExtractedPathsCacheFactory* BasicGeographicMapExtractedPathsCacheFactory_instance;
 
-BasicGeographicMapExtractedPathsCacheFactory* BasicGeographicMapExtractedPathsCacheFactory_new(void);
-BasicGeographicMapExtractedPathsCacheFactory* BasicGeographicMapExtractedPathsCacheFactory_getInstance(void);
 
-void BasicGeographicMapExtractedPathsCacheFactory_init(BasicGeographicMapExtractedPathsCacheFactory* this);
-void BasicGeographicMapExtractedPathsCacheFactory_init(BasicGeographicMapExtractedPathsCacheFactory* this, int32_t maxConcurrentPaths, int32_t maxPaths);
-BasicArrayList* BasicGeographicMapExtractedPathsCacheFactory_getPaths(BasicGeographicMapExtractedPathsCacheFactory* this);
-void BasicGeographicMapExtractedPathsCacheFactory_release(BasicGeographicMapExtractedPathsCacheFactory* this, BasicArrayList* list);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
 void BasicGeographicMapExtractedPathsCacheFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     BasicGeographicMapExtractedPathsCacheFactory_instance = BasicGeographicMapExtractedPathsCacheFactory_new();
+}
+
+void BasicGeographicMapExtractedPathsCacheFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasicGeographicMapExtractedPathsCacheFactory", "BaseBasicArrayListCache");
+    java_register_method("BasicGeographicMapExtractedPathsCacheFactory", "<new>", (void*) BasicGeographicMapExtractedPathsCacheFactory_new);
+    java_register_method("BasicGeographicMapExtractedPathsCacheFactory", "init", (void*) BasicGeographicMapExtractedPathsCacheFactory_initMethod);
+    java_register_method("BasicGeographicMapExtractedPathsCacheFactory", "getPaths", (void*) BasicGeographicMapExtractedPathsCacheFactory_getPaths);
+    java_register_method("BasicGeographicMapExtractedPathsCacheFactory", "release", (void*) BasicGeographicMapExtractedPathsCacheFactory_release);
 }
 
 static void BasicGeographicMapExtractedPathsCacheFactory_initFields(BasicGeographicMapExtractedPathsCacheFactory* this) {
@@ -42,26 +41,27 @@ static void BasicGeographicMapExtractedPathsCacheFactory_initFields(BasicGeograp
 
 
 BasicGeographicMapExtractedPathsCacheFactory* BasicGeographicMapExtractedPathsCacheFactory_getInstance(void) {
-        return BasicGeographicMapExtractedPathsCacheFactory_instance;
+        return (BasicGeographicMapExtractedPathsCacheFactory_staticInit(), BasicGeographicMapExtractedPathsCacheFactory_instance);
 }
 
 
 void BasicGeographicMapExtractedPathsCacheFactory_init(BasicGeographicMapExtractedPathsCacheFactory* this) {
+    BasicGeographicMapExtractedPathsCacheFactory_register();
     BaseBasicArrayListCache_init(&this->base);
     BasicGeographicMapExtractedPathsCacheFactory_initFields(this);
 }
 
 BasicGeographicMapExtractedPathsCacheFactory* BasicGeographicMapExtractedPathsCacheFactory_new(void) {
-    BasicGeographicMapExtractedPathsCacheFactory* this = calloc(1, sizeof(BasicGeographicMapExtractedPathsCacheFactory));
+    BasicGeographicMapExtractedPathsCacheFactory* this = java_object_alloc(sizeof(BasicGeographicMapExtractedPathsCacheFactory), "BasicGeographicMapExtractedPathsCacheFactory");
     BasicGeographicMapExtractedPathsCacheFactory_init(this);
     return this;
 }
 
 
-void BasicGeographicMapExtractedPathsCacheFactory_init(BasicGeographicMapExtractedPathsCacheFactory* this, int32_t maxConcurrentPaths, int32_t maxPaths) {
+void BasicGeographicMapExtractedPathsCacheFactory_initMethod(BasicGeographicMapExtractedPathsCacheFactory* this, int32_t maxConcurrentPaths, int32_t maxPaths) {
         if (maxConcurrentPaths != this->maxConcurrentPaths) {
             for (int32_t index = maxConcurrentPaths; index >= this->maxConcurrentPaths; index--) {
-                BasicArrayList_add(this->list, BasicArrayListS_new(maxPaths));
+                JAVA_CALL(this->base.list, add, BasicArrayListS_new(maxPaths));
             }
             this->maxConcurrentPaths = maxConcurrentPaths;
         }
@@ -70,8 +70,8 @@ void BasicGeographicMapExtractedPathsCacheFactory_init(BasicGeographicMapExtract
 
 
 BasicArrayList* BasicGeographicMapExtractedPathsCacheFactory_getPaths(BasicGeographicMapExtractedPathsCacheFactory* this) {
-        if (BasicArrayList_size(this->list) > 0) {
-            return ((BasicArrayList*) BasicArrayList_removeAt(this->list, 0));
+        if (JAVA_CALL(this->base.list, size) > 0) {
+            return ((BasicArrayList*) JAVA_CALL(this->base.list, removeAt, 0));
         } else {
             return BasicArrayListS_new(this->maxPaths);
         }
@@ -83,6 +83,6 @@ void BasicGeographicMapExtractedPathsCacheFactory_release(BasicGeographicMapExtr
             BasicGeographicMapExtractedPathCacheFactory_release(BasicGeographicMapExtractedPathCacheFactory_getInstance(), ((BasicArrayList*) BasicArrayList_get(list, index)));
         }
         BasicArrayList_clear(list);
-        BasicArrayList_add(this->list, list);
+        JAVA_CALL(this->base.list, add, list);
 }
 

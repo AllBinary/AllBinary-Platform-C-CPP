@@ -1,53 +1,40 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack.drop
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
 
-typedef struct RaceTrackAdjacentDropLayerFactory RaceTrackAdjacentDropLayerFactory;
-struct RaceTrackAdjacentDropLayerFactory {
-    BasicArrayList* list;
-    BasicArrayListUtil* basicArrayListUtil;
-};
 
 static RaceTrackAdjacentDropLayerFactory* RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY;
 
-RaceTrackAdjacentDropLayerFactory* RaceTrackAdjacentDropLayerFactory_new(void);
 
-void RaceTrackAdjacentDropLayerFactory_init(RaceTrackAdjacentDropLayerFactory* this);
-void RaceTrackAdjacentDropLayerFactory_clear(RaceTrackAdjacentDropLayerFactory* this);
-RaceTrackAdjacentDropLayerFactory* RaceTrackAdjacentDropLayerFactory_getInstance(void);
-int32_t RaceTrackAdjacentDropLayerFactory_getSize(RaceTrackAdjacentDropLayerFactory* this);
-LayerInterfaceFactoryInterface* RaceTrackAdjacentDropLayerFactory_getRandomInstance(RaceTrackAdjacentDropLayerFactory* this);
-void RaceTrackAdjacentDropLayerFactory_add(RaceTrackAdjacentDropLayerFactory* this, LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void RaceTrackAdjacentDropLayerFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY = RaceTrackAdjacentDropLayerFactory_new();
+}
+
+void RaceTrackAdjacentDropLayerFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RaceTrackAdjacentDropLayerFactory", nullptr);
+    java_register_method("RaceTrackAdjacentDropLayerFactory", "<new>", (void*) RaceTrackAdjacentDropLayerFactory_new);
+    java_register_method("RaceTrackAdjacentDropLayerFactory", "clear", (void*) RaceTrackAdjacentDropLayerFactory_clear);
+    java_register_method("RaceTrackAdjacentDropLayerFactory", "getSize", (void*) RaceTrackAdjacentDropLayerFactory_getSize);
+    java_register_method("RaceTrackAdjacentDropLayerFactory", "getRandomInstance", (void*) RaceTrackAdjacentDropLayerFactory_getRandomInstance);
+    java_register_method("RaceTrackAdjacentDropLayerFactory", "add", (void*) RaceTrackAdjacentDropLayerFactory_add);
 }
 
 static void RaceTrackAdjacentDropLayerFactory_initFields(RaceTrackAdjacentDropLayerFactory* this) {
@@ -57,11 +44,12 @@ static void RaceTrackAdjacentDropLayerFactory_initFields(RaceTrackAdjacentDropLa
 
 
 void RaceTrackAdjacentDropLayerFactory_init(RaceTrackAdjacentDropLayerFactory* this) {
+    RaceTrackAdjacentDropLayerFactory_register();
     RaceTrackAdjacentDropLayerFactory_initFields(this);
 }
 
 RaceTrackAdjacentDropLayerFactory* RaceTrackAdjacentDropLayerFactory_new(void) {
-    RaceTrackAdjacentDropLayerFactory* this = calloc(1, sizeof(RaceTrackAdjacentDropLayerFactory));
+    RaceTrackAdjacentDropLayerFactory* this = java_object_alloc(sizeof(RaceTrackAdjacentDropLayerFactory), "RaceTrackAdjacentDropLayerFactory");
     RaceTrackAdjacentDropLayerFactory_init(this);
     return this;
 }
@@ -73,7 +61,7 @@ void RaceTrackAdjacentDropLayerFactory_clear(RaceTrackAdjacentDropLayerFactory* 
 
 
 RaceTrackAdjacentDropLayerFactory* RaceTrackAdjacentDropLayerFactory_getInstance(void) {
-        return RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY;
+        return (RaceTrackAdjacentDropLayerFactory_staticInit(), RaceTrackAdjacentDropLayerFactory_DROP_LAYER_FACTORY);
 }
 
 

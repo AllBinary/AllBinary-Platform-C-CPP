@@ -1,44 +1,35 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.behavior.topview.placement
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
 #include "org/mapeditor/core/TiledMap.h"
 
-typedef struct TileMapPlacementVisitor TileMapPlacementVisitor;
-struct TileMapPlacementVisitor {
-    char unused;
-};
 
 
-TileMapPlacementVisitor* TileMapPlacementVisitor_new(void);
-void TileMapPlacementVisitor_visit(TileMapPlacementVisitor* this, TiledMap* lastMap, int32_t** mapData);
+
+void TileMapPlacementVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void TileMapPlacementVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TileMapPlacementVisitor", nullptr);
+    java_register_method("TileMapPlacementVisitor", "<new>", (void*) TileMapPlacementVisitor_new);
+    java_register_method("TileMapPlacementVisitor", "visit", (void*) TileMapPlacementVisitor_visit);
+}
 
 void TileMapPlacementVisitor_init(TileMapPlacementVisitor* this) {
+    TileMapPlacementVisitor_register();
 }
 
 TileMapPlacementVisitor* TileMapPlacementVisitor_new(void) {
-    TileMapPlacementVisitor* this = calloc(1, sizeof(TileMapPlacementVisitor));
+    TileMapPlacementVisitor* this = java_object_alloc(sizeof(TileMapPlacementVisitor), "TileMapPlacementVisitor");
     TileMapPlacementVisitor_init(this);
     return this;
 }

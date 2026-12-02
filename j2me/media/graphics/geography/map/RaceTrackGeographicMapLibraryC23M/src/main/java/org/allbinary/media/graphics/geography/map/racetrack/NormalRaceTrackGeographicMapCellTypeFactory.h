@@ -1,0 +1,81 @@
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NORMALRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NORMALRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellTypeFactory;
+typedef struct EmptyRaceRaceTrackGeographicMapCellTypeFactory EmptyRaceRaceTrackGeographicMapCellTypeFactory;
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+
+typedef struct NormalRaceTrackGeographicMapCellTypeFactory NormalRaceTrackGeographicMapCellTypeFactory;
+struct NormalRaceTrackGeographicMapCellTypeFactory {
+    RaceTrackGeographicMapCellTypeFactory base;
+};
+
+
+NormalRaceTrackGeographicMapCellTypeFactory* NormalRaceTrackGeographicMapCellTypeFactory_new(void);
+
+NormalRaceTrackGeographicMapCellTypeFactory* NormalRaceTrackGeographicMapCellTypeFactory_getInstance(void);
+
+void NormalRaceTrackGeographicMapCellTypeFactory_init(NormalRaceTrackGeographicMapCellTypeFactory* this);
+#define NormalRaceTrackGeographicMapCellTypeFactory_new0 NormalRaceTrackGeographicMapCellTypeFactory_new
+#define NormalRaceTrackGeographicMapCellTypeFactory_init0 NormalRaceTrackGeographicMapCellTypeFactory_init
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_getStartType
+#define NormalRaceTrackGeographicMapCellTypeFactory_getStartType RaceTrackGeographicMapCellTypeFactory_getStartType
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_getEndType
+#define NormalRaceTrackGeographicMapCellTypeFactory_getEndType RaceTrackGeographicMapCellTypeFactory_getEndType
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_getEmptyType
+#define NormalRaceTrackGeographicMapCellTypeFactory_getEmptyType RaceTrackGeographicMapCellTypeFactory_getEmptyType
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_isPath
+#define NormalRaceTrackGeographicMapCellTypeFactory_isPath RaceTrackGeographicMapCellTypeFactory_isPath
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_get
+#define NormalRaceTrackGeographicMapCellTypeFactory_get GeographicMapCellTypeFactory_get
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_getGeographicMapCellTypeArray
+#define NormalRaceTrackGeographicMapCellTypeFactory_getGeographicMapCellTypeArray GeographicMapCellTypeFactory_getGeographicMapCellTypeArray
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_getStartType
+#define NormalRaceTrackGeographicMapCellTypeFactory_getStartType GeographicMapCellTypeFactory_getStartType
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_getEndType
+#define NormalRaceTrackGeographicMapCellTypeFactory_getEndType GeographicMapCellTypeFactory_getEndType
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_getEmptyType
+#define NormalRaceTrackGeographicMapCellTypeFactory_getEmptyType GeographicMapCellTypeFactory_getEmptyType
+#endif
+#ifndef NormalRaceTrackGeographicMapCellTypeFactory_isPath
+#define NormalRaceTrackGeographicMapCellTypeFactory_isPath GeographicMapCellTypeFactory_isPath
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void NormalRaceTrackGeographicMapCellTypeFactory_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void NormalRaceTrackGeographicMapCellTypeFactory_register(void);
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NORMALRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H

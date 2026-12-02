@@ -1,48 +1,52 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.displayable.canvas
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/image/GameFeatureImageCacheFactory.h"
 #include "org/allbinary/logic/system/security/licensing/LockedResources.h"
 #include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
-#include "org/allbinary/graphics/form/LockablePaintable.h"
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#if __has_include("org/allbinary/image/GameFeatureImageCacheFactory.h")
+#include "org/allbinary/image/GameFeatureImageCacheFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockedResources.h")
+#include "org/allbinary/logic/system/security/licensing/LockedResources.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockedUtil.h")
+#include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
 
-typedef struct PreGameLockablePaintable PreGameLockablePaintable;
-struct PreGameLockablePaintable {
-    LockablePaintable base;
-    int32_t halfWidth;
-    ScrollCurrentSelectionForm* paintableForm;
-};
 
 
-PreGameLockablePaintable* PreGameLockablePaintable_new(ScrollCurrentSelectionForm* paintableForm, int32_t lockedIndex);
 
-void PreGameLockablePaintable_init(PreGameLockablePaintable* this, ScrollCurrentSelectionForm* paintableForm, int32_t lockedIndex);
-void PreGameLockablePaintable_paint(PreGameLockablePaintable* this, Graphics* graphics, int32_t currentIndex, int32_t x, int32_t y);
-ScrollCurrentSelectionForm* PreGameLockablePaintable_getPaintableForm(PreGameLockablePaintable* this);
+
+
+void PreGameLockablePaintable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PreGameLockablePaintable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PreGameLockablePaintable", "LockablePaintable");
+    java_register_method("PreGameLockablePaintable", "paint", (void*) PreGameLockablePaintable_paint);
+    java_register_method("PreGameLockablePaintable", "getPaintableForm", (void*) PreGameLockablePaintable_getPaintableForm);
+}
 
 static void PreGameLockablePaintable_initFields(PreGameLockablePaintable* this) {
     
@@ -51,6 +55,7 @@ static void PreGameLockablePaintable_initFields(PreGameLockablePaintable* this) 
 
 
 void PreGameLockablePaintable_init(PreGameLockablePaintable* this, ScrollCurrentSelectionForm* paintableForm, int32_t lockedIndex) {
+    PreGameLockablePaintable_register();
         LockablePaintable_init(&this->base, lockedIndex);
         PreGameLockablePaintable_initFields(this);
         this->paintableForm = paintableForm;
@@ -58,15 +63,15 @@ void PreGameLockablePaintable_init(PreGameLockablePaintable* this, ScrollCurrent
 }
 
 PreGameLockablePaintable* PreGameLockablePaintable_new(ScrollCurrentSelectionForm* paintableForm, int32_t lockedIndex) {
-    PreGameLockablePaintable* this = calloc(1, sizeof(PreGameLockablePaintable));
+    PreGameLockablePaintable* this = java_object_alloc(sizeof(PreGameLockablePaintable), "PreGameLockablePaintable");
     PreGameLockablePaintable_init(this, paintableForm, lockedIndex);
     return this;
 }
 
 
 void PreGameLockablePaintable_paint(PreGameLockablePaintable* this, Graphics* graphics, int32_t currentIndex, int32_t x, int32_t y) {
-        if (LockedUtil_isLocked(LockedUtil_getInstance()) && JAVA_CALL(PreGameLockablePaintable_getPaintableForm(this), getSelectedIndex) >= PreGameLockablePaintable_getLockedIndex(this)) {
-            JAVA_CALL(PreGameLockablePaintable_getAnimation(this), paintXY, graphics, JAVA_CALL(PreGameLockablePaintable_getPaintableForm(this), getDx) - this->halfWidth, JAVA_CALL(PreGameLockablePaintable_getPaintableForm(this), getDy) + 34);
+        if (LockedUtil_isLocked(LockedUtil_getInstance()) && ScrollCurrentSelectionForm_getSelectedIndex(PreGameLockablePaintable_getPaintableForm(this)) >= LockablePaintable_getLockedIndex((void*) this)) {
+            JAVA_CALL(LockablePaintable_getAnimation((void*) this), paintXY, graphics, ScrollCurrentSelectionForm_getDx(PreGameLockablePaintable_getPaintableForm(this)) - this->halfWidth, ScrollCurrentSelectionForm_getDy(PreGameLockablePaintable_getPaintableForm(this)) + 34);
         }
 }
 

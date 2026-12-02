@@ -1,50 +1,38 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
 
-typedef struct GeographicMapCellType GeographicMapCellType;
-struct GeographicMapCellType {
-    LogUtil* logUtil;
-    int32_t type;
-};
 
 GeographicMapCellType** GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
 GeographicMapCellType* GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE;
 
-GeographicMapCellType* GeographicMapCellType_new(int32_t type, int32_t reset);
 
-void GeographicMapCellType_init(GeographicMapCellType* this, int32_t type, int32_t reset);
-int32_t GeographicMapCellType_getType(GeographicMapCellType* this);
-const char* GeographicMapCellType_toString(GeographicMapCellType* this);
 
-// Static fields with runtime initializers: call this once at startup
+
 void GeographicMapCellType_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = ((GeographicMapCellType**) java_array_new(sizeof(GeographicMapCellType*), 0));
-    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE = GeographicMapCellType_new(Integer_MIN_VALUE, 0);
+    GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE = GeographicMapCellType_new((Integer_staticInit(), Integer_MIN_VALUE), 0);
+}
+
+void GeographicMapCellType_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapCellType", nullptr);
+    java_register_method("GeographicMapCellType", "getType", (void*) GeographicMapCellType_getType);
+    java_register_method("GeographicMapCellType", "toString", (void*) GeographicMapCellType_toString);
 }
 
 static void GeographicMapCellType_initFields(GeographicMapCellType* this) {
@@ -54,9 +42,10 @@ static void GeographicMapCellType_initFields(GeographicMapCellType* this) {
 
 
 void GeographicMapCellType_init(GeographicMapCellType* this, int32_t type, int32_t reset) {
+    GeographicMapCellType_register();
     GeographicMapCellType_initFields(this);
         this->type = type;
-        if (type != Integer_MIN_VALUE) {
+        if (type != (Integer_staticInit(), Integer_MIN_VALUE)) {
             GeographicMapCellTypeFactory* geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
             GeographicMapCellType** geographicMapCellTypeArray = GeographicMapCellTypeFactory_getGeographicMapCellTypeArray(geographicMapCellTypeFactory);
             if (geographicMapCellTypeArray[type] == nullptr || reset == 1) {
@@ -70,7 +59,7 @@ void GeographicMapCellType_init(GeographicMapCellType* this, int32_t type, int32
 }
 
 GeographicMapCellType* GeographicMapCellType_new(int32_t type, int32_t reset) {
-    GeographicMapCellType* this = calloc(1, sizeof(GeographicMapCellType));
+    GeographicMapCellType* this = java_object_alloc(sizeof(GeographicMapCellType), "GeographicMapCellType");
     GeographicMapCellType_init(this, type, reset);
     return this;
 }
@@ -82,6 +71,6 @@ int32_t GeographicMapCellType_getType(GeographicMapCellType* this) {
 
 
 const char* GeographicMapCellType_toString(GeographicMapCellType* this) {
-        return JAVA_CALL(SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), this->type), toString);
+        return java_string_of(SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), this->type));
 }
 

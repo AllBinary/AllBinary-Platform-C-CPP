@@ -1,55 +1,55 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2007 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.input.motion.button
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#include "org/allbinary/input/motion/button/CommonButtons.h"
+#include "org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h"
+#include "org/allbinary/input/motion/button/TouchButton.h"
+#include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#include "org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h"
+#include "org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h"
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
 
-typedef struct BuildingScrollTouchButtonsBuilder BuildingScrollTouchButtonsBuilder;
-struct BuildingScrollTouchButtonsBuilder {
-    BaseTouchInput base;
-    LogUtil* logUtil;
-};
 
 
-BuildingScrollTouchButtonsBuilder* BuildingScrollTouchButtonsBuilder_new(void);
-BasicArrayList* BuildingScrollTouchButtonsBuilder_getList(BuildingScrollTouchButtonsBuilder* this);
+
+void BuildingScrollTouchButtonsBuilder_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BuildingScrollTouchButtonsBuilder_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BuildingScrollTouchButtonsBuilder", "BaseTouchInput");
+    java_register_method("BuildingScrollTouchButtonsBuilder", "<new>", (void*) BuildingScrollTouchButtonsBuilder_new);
+    java_register_method("BuildingScrollTouchButtonsBuilder", "getList", (void*) BuildingScrollTouchButtonsBuilder_getList);
+}
 
 static void BuildingScrollTouchButtonsBuilder_initFields(BuildingScrollTouchButtonsBuilder* this) {
     this->logUtil = LogUtil_getInstance();
 }
 
 void BuildingScrollTouchButtonsBuilder_init(BuildingScrollTouchButtonsBuilder* this) {
+    BuildingScrollTouchButtonsBuilder_register();
     BaseTouchInput_init(&this->base);
     BuildingScrollTouchButtonsBuilder_initFields(this);
 }
 
 BuildingScrollTouchButtonsBuilder* BuildingScrollTouchButtonsBuilder_new(void) {
-    BuildingScrollTouchButtonsBuilder* this = calloc(1, sizeof(BuildingScrollTouchButtonsBuilder));
+    BuildingScrollTouchButtonsBuilder* this = java_object_alloc(sizeof(BuildingScrollTouchButtonsBuilder), "BuildingScrollTouchButtonsBuilder");
     BuildingScrollTouchButtonsBuilder_init(this);
     return this;
 }
@@ -57,7 +57,7 @@ BuildingScrollTouchButtonsBuilder* BuildingScrollTouchButtonsBuilder_new(void) {
 
 BasicArrayList* BuildingScrollTouchButtonsBuilder_getList(BuildingScrollTouchButtonsBuilder* this) {
         JAVA_TRY {
-            LogUtil_putF(this->logUtil, this->commonStrings->START, this, this->commonStrings->CONSTRUCTOR);
+            LogUtil_putF(this->logUtil, this->base.commonStrings->START, this, this->base.commonStrings->CONSTRUCTOR);
             BasicArrayList* list = BasicArrayListD_new();
             TouchButtonLocationHelper* touchButtonLocationHelper = TouchButtonLocationHelper_new();
             CommonButtons* commonButtons = CommonButtons_getInstance();
@@ -68,7 +68,7 @@ BasicArrayList* BuildingScrollTouchButtonsBuilder_getList(BuildingScrollTouchBut
             BasicArrayList_add(list, RIGHT);
             return list;
         } JAVA_CATCH(Exception, e) {
-            LogUtil_put(this->logUtil, this->commonStrings->EXCEPTION, this, this->commonStrings->CONSTRUCTOR, e);
+            LogUtil_put(this->logUtil, this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->CONSTRUCTOR, e);
             return BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance());
         } JAVA_END_TRY;
 }

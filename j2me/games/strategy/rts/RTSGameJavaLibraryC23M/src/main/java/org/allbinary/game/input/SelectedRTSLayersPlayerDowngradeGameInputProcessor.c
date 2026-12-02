@@ -1,50 +1,40 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.h"
-
-typedef struct SelectedRTSLayersPlayerDowngradeGameInputProcessor SelectedRTSLayersPlayerDowngradeGameInputProcessor;
-struct SelectedRTSLayersPlayerDowngradeGameInputProcessor {
-    SelectedRTSLayersPlayerGameInputProcessor base;
-};
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 
 
-SelectedRTSLayersPlayerDowngradeGameInputProcessor* SelectedRTSLayersPlayerDowngradeGameInputProcessor_new(SelectedRTSLayersPlayerGameInput* selectedRTSLayersPlayerGameInput);
 
-void SelectedRTSLayersPlayerDowngradeGameInputProcessor_init(SelectedRTSLayersPlayerDowngradeGameInputProcessor* this, SelectedRTSLayersPlayerGameInput* selectedRTSLayersPlayerGameInput);
-void SelectedRTSLayersPlayerDowngradeGameInputProcessor_processEvent(SelectedRTSLayersPlayerDowngradeGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
+
+void SelectedRTSLayersPlayerDowngradeGameInputProcessor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void SelectedRTSLayersPlayerDowngradeGameInputProcessor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("SelectedRTSLayersPlayerDowngradeGameInputProcessor", "SelectedRTSLayersPlayerGameInputProcessor");
+    java_register_method("SelectedRTSLayersPlayerDowngradeGameInputProcessor", "processEvent", (void*) SelectedRTSLayersPlayerDowngradeGameInputProcessor_processEvent);
+}
 
 
 void SelectedRTSLayersPlayerDowngradeGameInputProcessor_init(SelectedRTSLayersPlayerDowngradeGameInputProcessor* this, SelectedRTSLayersPlayerGameInput* selectedRTSLayersPlayerGameInput) {
+    SelectedRTSLayersPlayerDowngradeGameInputProcessor_register();
         SelectedRTSLayersPlayerGameInputProcessor_init(&this->base, selectedRTSLayersPlayerGameInput);
 }
 
 SelectedRTSLayersPlayerDowngradeGameInputProcessor* SelectedRTSLayersPlayerDowngradeGameInputProcessor_new(SelectedRTSLayersPlayerGameInput* selectedRTSLayersPlayerGameInput) {
-    SelectedRTSLayersPlayerDowngradeGameInputProcessor* this = calloc(1, sizeof(SelectedRTSLayersPlayerDowngradeGameInputProcessor));
+    SelectedRTSLayersPlayerDowngradeGameInputProcessor* this = java_object_alloc(sizeof(SelectedRTSLayersPlayerDowngradeGameInputProcessor), "SelectedRTSLayersPlayerDowngradeGameInputProcessor");
     SelectedRTSLayersPlayerDowngradeGameInputProcessor_init(this, selectedRTSLayersPlayerGameInput);
     return this;
 }
@@ -52,6 +42,6 @@ SelectedRTSLayersPlayerDowngradeGameInputProcessor* SelectedRTSLayersPlayerDowng
 
 // throws Exception
 void SelectedRTSLayersPlayerDowngradeGameInputProcessor_processEvent(SelectedRTSLayersPlayerDowngradeGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-        SelectedRTSLayersPlayerGameInput_downgrade(this->selectedRTSLayersPlayerGameInput);
+        SelectedRTSLayersPlayerGameInput_downgrade(this->base.selectedRTSLayersPlayerGameInput);
 }
 

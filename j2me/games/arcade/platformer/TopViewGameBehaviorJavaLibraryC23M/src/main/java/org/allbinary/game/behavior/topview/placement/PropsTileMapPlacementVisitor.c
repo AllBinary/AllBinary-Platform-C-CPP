@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.behavior.topview.placement
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/behavior/topview/placement/PropsTileMapPlacementVisitor.h"
 #include "org/allbinary/game/rand/MyRandomFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
@@ -30,17 +7,29 @@
 #include "org/mapeditor/core/TiledMap.h"
 #include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
 
-typedef struct PropsTileMapPlacementVisitor PropsTileMapPlacementVisitor;
-struct PropsTileMapPlacementVisitor {
-    TileMapPlacementVisitor base;
-    LogUtil* logUtil;
-    MyRandomFactory* randomFactory;
-};
 
 
-PropsTileMapPlacementVisitor* PropsTileMapPlacementVisitor_new(void);
-void PropsTileMapPlacementVisitor_visit(PropsTileMapPlacementVisitor* this, TiledMap* lastMap, int32_t** mapData);
-void PropsTileMapPlacementVisitor_visit2(PropsTileMapPlacementVisitor* this, int32_t** mapArray, int32_t** mapData, int32_t index, int32_t index2);
+
+
+void PropsTileMapPlacementVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PropsTileMapPlacementVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PropsTileMapPlacementVisitor", "TileMapPlacementVisitor");
+    java_register_method("PropsTileMapPlacementVisitor", "<new>", (void*) PropsTileMapPlacementVisitor_new);
+    java_register_method("PropsTileMapPlacementVisitor", "visit", (void*) PropsTileMapPlacementVisitor_visit);
+    java_register_method("PropsTileMapPlacementVisitor", "visit2", (void*) PropsTileMapPlacementVisitor_visit2);
+}
 
 static void PropsTileMapPlacementVisitor_initFields(PropsTileMapPlacementVisitor* this) {
     this->logUtil = LogUtil_getInstance();
@@ -48,12 +37,13 @@ static void PropsTileMapPlacementVisitor_initFields(PropsTileMapPlacementVisitor
 }
 
 void PropsTileMapPlacementVisitor_init(PropsTileMapPlacementVisitor* this) {
+    PropsTileMapPlacementVisitor_register();
     TileMapPlacementVisitor_init(&this->base);
     PropsTileMapPlacementVisitor_initFields(this);
 }
 
 PropsTileMapPlacementVisitor* PropsTileMapPlacementVisitor_new(void) {
-    PropsTileMapPlacementVisitor* this = calloc(1, sizeof(PropsTileMapPlacementVisitor));
+    PropsTileMapPlacementVisitor* this = java_object_alloc(sizeof(PropsTileMapPlacementVisitor), "PropsTileMapPlacementVisitor");
     PropsTileMapPlacementVisitor_init(this);
     return this;
 }

@@ -1,27 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2002 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/UnitRTSFormInput.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers.h"
@@ -51,26 +29,318 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#include "org/allbinary/game/input/form/AssignWaypointsUtil.h"
+#include "org/allbinary/game/input/form/PlayersSingletonFactory.h"
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/ABHashtable.h")
+#include "org/allbinary/game/input/form/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABHashtable.h")
+#include "org/allbinary/graphics/form/item/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ABHashtable.h")
+#include "org/allbinary/logic/string/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/ABHashtable.h")
+#include "org/allbinary/game/layer/capital/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/ABHashtable.h")
+#include "org/allbinary/game/layer/unit/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/ABHashtable.h")
+#include "org/allbinary/game/layer/waypoint/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/ABHashtable.h")
+#include "org/allbinary/logic/java/bool/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/identification/ABHashtable.h")
+#include "org/allbinary/game/identification/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/ABHashtable.h")
+#include "org/allbinary/game/layer/special/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/ABHashtable.h")
+#include "org/allbinary/graphics/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/ABHashtable.h")
+#include "org/allbinary/graphics/color/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/math/ABHashtable.h")
+#include "org/allbinary/logic/math/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/ABHashtable.h")
+#include "org/allbinary/game/input/form/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABHashtable.h")
+#include "org/allbinary/graphics/form/item/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ABHashtable.h")
+#include "org/allbinary/logic/string/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/ABHashtable.h")
+#include "org/allbinary/game/layer/capital/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/ABHashtable.h")
+#include "org/allbinary/game/layer/unit/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/ABHashtable.h")
+#include "org/allbinary/game/layer/waypoint/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/ABHashtable.h")
+#include "org/allbinary/logic/java/bool/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/identification/ABHashtable.h")
+#include "org/allbinary/game/identification/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/ABHashtable.h")
+#include "org/allbinary/game/layer/special/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/ABHashtable.h")
+#include "org/allbinary/graphics/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/ABHashtable.h")
+#include "org/allbinary/graphics/color/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/math/ABHashtable.h")
+#include "org/allbinary/logic/math/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/ABHashtable.h")
+#include "org/allbinary/game/input/form/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABHashtable.h")
+#include "org/allbinary/graphics/form/item/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ABHashtable.h")
+#include "org/allbinary/logic/string/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/ABHashtable.h")
+#include "org/allbinary/game/layer/capital/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/ABHashtable.h")
+#include "org/allbinary/game/layer/unit/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/ABHashtable.h")
+#include "org/allbinary/game/layer/waypoint/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/ABHashtable.h")
+#include "org/allbinary/logic/java/bool/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/identification/ABHashtable.h")
+#include "org/allbinary/game/identification/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/ABHashtable.h")
+#include "org/allbinary/game/layer/special/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/ABHashtable.h")
+#include "org/allbinary/graphics/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/ABHashtable.h")
+#include "org/allbinary/graphics/color/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/math/ABHashtable.h")
+#include "org/allbinary/logic/math/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
 
-typedef struct UnitRTSFormInput UnitRTSFormInput;
-struct UnitRTSFormInput {
-    RTSFormInput base;
-    GameNotificationEvent* noMoneyGameNotificationEvent;
-    GameNotificationEvent* newUnitGameNotificationEvent;
-};
 
 int32_t UnitRTSFormInput_DECAL_ID;
 
-UnitRTSFormInput* UnitRTSFormInput_new(Group** groupInterface);
 
-void UnitRTSFormInput_init(UnitRTSFormInput* this, Group** groupInterface);
-void UnitRTSFormInput_setAllBinaryGameLayerManager(UnitRTSFormInput* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void UnitRTSFormInput_processGameSpecific(UnitRTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t itemIndex);
+
+
 static void UnitRTSFormInput_attemptBuild(UnitRTSFormInput* this, RTSLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface, int32_t itemIndex);
 
-// Static fields with runtime initializers: call this once at startup
 void UnitRTSFormInput_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     UnitRTSFormInput_DECAL_ID = SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 23);
+}
+
+void UnitRTSFormInput_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("UnitRTSFormInput", "RTSFormInput");
+    java_register_method("UnitRTSFormInput", "setAllBinaryGameLayerManager", (void*) UnitRTSFormInput_setAllBinaryGameLayerManager);
+    java_register_method("UnitRTSFormInput", "processGameSpecific", (void*) UnitRTSFormInput_processGameSpecific);
+    java_register_method("UnitRTSFormInput", "attemptBuild", (void*) UnitRTSFormInput_attemptBuild);
 }
 
 static void UnitRTSFormInput_initFields(UnitRTSFormInput* this) {
@@ -80,17 +350,18 @@ static void UnitRTSFormInput_initFields(UnitRTSFormInput* this) {
 
 
 void UnitRTSFormInput_init(UnitRTSFormInput* this, Group** groupInterface) {
+    UnitRTSFormInput_register();
         RTSFormInput_init(&this->base, groupInterface);
         UnitRTSFormInput_initFields(this);
         SmallIntegerSingletonFactory* smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
         BasicColorFactory* basicColorFactory = BasicColorFactory_getInstance();
         this->noMoneyGameNotificationEvent = GameNotificationEvent_new(this, RTSGameStrings_getInstance()->NO_MONEY, SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 2), basicColorFactory->WHITE, BooleanFactory_getInstance()->FALSE);
         this->newUnitGameNotificationEvent = GameNotificationEvent_new(this, RTSGameStrings_getInstance()->NEW_UNIT, SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 2), basicColorFactory->WHITE, BooleanFactory_getInstance()->FALSE);
-        JAVA_CALL(UnitRTSFormInput_getHashtable(this), put, WorkWaypoint_ID, SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 50));
+        ABHashtable_put(RTSFormInput_getHashtable((void*) this), (WorkWaypoint_staticInit(), WorkWaypoint_ID), SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 50));
 }
 
 UnitRTSFormInput* UnitRTSFormInput_new(Group** groupInterface) {
-    UnitRTSFormInput* this = calloc(1, sizeof(UnitRTSFormInput));
+    UnitRTSFormInput* this = java_object_alloc(sizeof(UnitRTSFormInput), "UnitRTSFormInput");
     UnitRTSFormInput_init(this, groupInterface);
     return this;
 }
@@ -112,21 +383,21 @@ void UnitRTSFormInput_processGameSpecific(UnitRTSFormInput* this, CollidableDest
         RTSLayer* associatedRtsLayer2 = ((RTSLayer*) associatedRtsLayer);
         GeographicMapCellPositionAreaBase* geographicMapCellPositionArea = associatedRtsLayer2->geographicMapCellPositionAreaBase;
         GeographicMapCellPosition* geographicMapCellPosition = GeographicMapCellPositionAreaBase_getNextSurroundingGeographicMapCellPosition(geographicMapCellPositionArea);
-        JAVA_CALL(UnitRTSFormInput_getHashtable(this), put, Layer_ID, associatedRtsLayer);
-        JAVA_CALL(UnitRTSFormInput_getHashtable(this), put, UnitRTSFormInput_DECAL_ID, AdvancedRTSPlayerLayerInterface_getDecalBasicColor((((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface))));
-        if (this->newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
-            this->newUnconstructedRTSLayerInterfaceArray[itemIndex] = UnitRTSFormInput_getInstance(this, layerManager, item, geographicMapCellPosition);
+        ABHashtable_put(RTSFormInput_getHashtable((void*) this), (Layer_staticInit(), Layer_ID), associatedRtsLayer);
+        ABHashtable_put(RTSFormInput_getHashtable((void*) this), (UnitRTSFormInput_staticInit(), UnitRTSFormInput_DECAL_ID), AdvancedRTSPlayerLayerInterface_getDecalBasicColor((((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface))));
+        if (this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
+            this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] = RTSFormInput_getInstance((void*) this, layerManager, item, geographicMapCellPosition);
         } else {
-            GPoint* cellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
-            RTSLayer* rtsLayer = ((RTSLayer*) this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);
-            RTSLayer_setPosition(rtsLayer, GPoint_getX(cellPoint), GPoint_getY(cellPoint), RTSLayer_getZP(rtsLayer));
-            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) rtsLayer->allBinaryGameLayerManagerP);
+            GPoint* selectedCellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
+            RTSLayer* positionedLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
+            MultiPlayerGameLayer_setPosition(positionedLayer, GPoint_getX(selectedCellPoint), GPoint_getY(selectedCellPoint), MultiPlayerGameLayer_getZP(positionedLayer));
+            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) positionedLayer->base.allBinaryGameLayerManagerP);
             BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
-            JAVA_CALL(rtsLayer->geographicMapCellPositionAreaBase, update, geographicMapInterface);
+            GeographicMapCellPositionAreaBase_update(positionedLayer->geographicMapCellPositionAreaBase, geographicMapInterface);
         }
         GPoint* cellPoint = GeographicMapCellPosition_getMidPoint(geographicMapCellPosition);
-        RTSLayer* rtsLayer = ((RTSLayer*) this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);
-        RTSLayer_setPosition(rtsLayer, GPoint_getX(cellPoint) - RTSLayer_getHalfWidth(rtsLayer), GPoint_getY(cellPoint) - RTSLayer_getHalfHeight(rtsLayer), RTSLayer_getZP(rtsLayer));
+        RTSLayer* rtsLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
+        MultiPlayerGameLayer_setPosition(rtsLayer, GPoint_getX(cellPoint) - MultiPlayerGameLayer_getHalfWidth(rtsLayer), GPoint_getY(cellPoint) - MultiPlayerGameLayer_getHalfHeight(rtsLayer), MultiPlayerGameLayer_getZP(rtsLayer));
         UnitRTSFormInput_attemptBuild(this, associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, ((RTSLayer*) rtsLayer), itemIndex);
 }
 
@@ -137,19 +408,19 @@ static void UnitRTSFormInput_attemptBuild(UnitRTSFormInput* this, RTSLayer* asso
         Capital* capital = RTSPlayerLayerInterface_getCapital(rtsPlayerLayerInterface);
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Trying to Build: ");
-        StringMaker_append(stringBuffer, RTSLayer_getName(layerInterface));
+        StringMaker_append(stringBuffer, MultiPlayerGameLayer_getName(layerInterface));
         StringMaker_append(stringBuffer, " for: $");
         StringMaker_appendint(stringBuffer, cost);
         StringMaker_append(stringBuffer, " with ");
-        StringMaker_appendint(stringBuffer, ((int32_t) Capital_getTotalMoney(capital)));
-        JAVA_CALL(this->logUtil, putF, StringMaker_toString(stringBuffer), this, "attemptBuild");
+        StringMaker_appendint(stringBuffer, Capital_getTotalMoney(capital));
+        LogUtil_putF(this->base.logUtil, java_string_of(stringBuffer), this, "attemptBuild");
         if (cost <= Capital_getTotalMoney(capital)) {
             RTSLayer_construct(layerInterface, rtsPlayerLayerInterface);
-            this->newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
+            this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, BuildingSound_getInstance());
             Capital_removeMoney(capital, cost);
             AssignWaypointsUtil_set(AssignWaypointsUtil_getInstance(), ((UnitLayer*) layerInterface), ((AdvancedRTSGameLayer*) associatedRtsLayer));
-            AllBinaryLayerManager_appendAt(layerManager, layerInterface, PlayersSingletonFactory_total);
+            AllBinaryLayerManager_appendAt(layerManager, layerInterface, (PlayersSingletonFactory_staticInit(), PlayersSingletonFactory_total));
             AdvancedRTSPlayerLayerInterface* advancedRTSPlayerLayerInterface = ((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface);
             AdvancedPlayerOwnedRTSLayers* advancedPlayerOwnedRTSLayers = AdvancedRTSPlayerLayerInterface_getAdvancedPlayerOwnedRTSLayers(advancedRTSPlayerLayerInterface);
             AdvancedPlayerOwnedRTSLayers_addUnit(advancedPlayerOwnedRTSLayers, layerInterface);

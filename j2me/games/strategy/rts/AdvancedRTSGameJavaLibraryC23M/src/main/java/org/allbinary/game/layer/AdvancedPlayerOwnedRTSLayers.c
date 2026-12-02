@@ -1,68 +1,107 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#include "org/allbinary/game/layer/RTSLayer.h"
+#include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
-typedef struct AdvancedPlayerOwnedRTSLayers AdvancedPlayerOwnedRTSLayers;
-struct AdvancedPlayerOwnedRTSLayers {
-    PlayerOwnedRTSLayers base;
-    BasicArrayList* unitsList;
-    BasicArrayList* waypointsList;
-    BasicArrayList* buildingList;
-    BasicArrayList* baseList;
-    BasicArrayList* garrisonList;
-    BasicArrayList* houseList;
-    BasicArrayList* labList;
-    BasicArrayList* factoryList;
-};
 
 
-AdvancedPlayerOwnedRTSLayers* AdvancedPlayerOwnedRTSLayers_new(void);
-void AdvancedPlayerOwnedRTSLayers_addUnit(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer);
-void AdvancedPlayerOwnedRTSLayers_addWaypoint(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer);
-void AdvancedPlayerOwnedRTSLayers_addBase(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer);
-void AdvancedPlayerOwnedRTSLayers_addGarrison(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer);
-void AdvancedPlayerOwnedRTSLayers_addHouse(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer);
-void AdvancedPlayerOwnedRTSLayers_addLab(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer);
-void AdvancedPlayerOwnedRTSLayers_addFactory(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer);
-void AdvancedPlayerOwnedRTSLayers_removeUnit(AdvancedPlayerOwnedRTSLayers* this, AllBinaryGameLayer* gameLayer);
-void AdvancedPlayerOwnedRTSLayers_removeWaypoint(AdvancedPlayerOwnedRTSLayers* this, AllBinaryGameLayer* gameLayer);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getUnitsList(AdvancedPlayerOwnedRTSLayers* this);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getWaypointsList(AdvancedPlayerOwnedRTSLayers* this);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getBaseList(AdvancedPlayerOwnedRTSLayers* this);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getGarrisonList(AdvancedPlayerOwnedRTSLayers* this);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getHouseList(AdvancedPlayerOwnedRTSLayers* this);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getLabList(AdvancedPlayerOwnedRTSLayers* this);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getFactoryList(AdvancedPlayerOwnedRTSLayers* this);
-int32_t AdvancedPlayerOwnedRTSLayers_getTotalBuildings(AdvancedPlayerOwnedRTSLayers* this);
-void AdvancedPlayerOwnedRTSLayers_removeBuilding(AdvancedPlayerOwnedRTSLayers* this, AllBinaryGameLayer* layerInterface);
-const char* AdvancedPlayerOwnedRTSLayers_toString(AdvancedPlayerOwnedRTSLayers* this);
-BasicArrayList* AdvancedPlayerOwnedRTSLayers_getBuildingList(AdvancedPlayerOwnedRTSLayers* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void AdvancedPlayerOwnedRTSLayers_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void AdvancedPlayerOwnedRTSLayers_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("AdvancedPlayerOwnedRTSLayers", "PlayerOwnedRTSLayers");
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "<new>", (void*) AdvancedPlayerOwnedRTSLayers_new);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "addUnit", (void*) AdvancedPlayerOwnedRTSLayers_addUnit);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "addWaypoint", (void*) AdvancedPlayerOwnedRTSLayers_addWaypoint);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "addBase", (void*) AdvancedPlayerOwnedRTSLayers_addBase);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "addGarrison", (void*) AdvancedPlayerOwnedRTSLayers_addGarrison);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "addHouse", (void*) AdvancedPlayerOwnedRTSLayers_addHouse);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "addLab", (void*) AdvancedPlayerOwnedRTSLayers_addLab);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "addFactory", (void*) AdvancedPlayerOwnedRTSLayers_addFactory);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "removeUnit", (void*) AdvancedPlayerOwnedRTSLayers_removeUnit);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "removeWaypoint", (void*) AdvancedPlayerOwnedRTSLayers_removeWaypoint);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getUnitsList", (void*) AdvancedPlayerOwnedRTSLayers_getUnitsList);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getWaypointsList", (void*) AdvancedPlayerOwnedRTSLayers_getWaypointsList);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getBaseList", (void*) AdvancedPlayerOwnedRTSLayers_getBaseList);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getGarrisonList", (void*) AdvancedPlayerOwnedRTSLayers_getGarrisonList);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getHouseList", (void*) AdvancedPlayerOwnedRTSLayers_getHouseList);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getLabList", (void*) AdvancedPlayerOwnedRTSLayers_getLabList);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getFactoryList", (void*) AdvancedPlayerOwnedRTSLayers_getFactoryList);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getTotalBuildings", (void*) AdvancedPlayerOwnedRTSLayers_getTotalBuildings);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "removeBuilding", (void*) AdvancedPlayerOwnedRTSLayers_removeBuilding);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "toString", (void*) AdvancedPlayerOwnedRTSLayers_toString);
+    java_register_method("AdvancedPlayerOwnedRTSLayers", "getBuildingList", (void*) AdvancedPlayerOwnedRTSLayers_getBuildingList);
+}
 
 static void AdvancedPlayerOwnedRTSLayers_initFields(AdvancedPlayerOwnedRTSLayers* this) {
     this->unitsList = BasicArrayListD_new();
@@ -76,12 +115,13 @@ static void AdvancedPlayerOwnedRTSLayers_initFields(AdvancedPlayerOwnedRTSLayers
 }
 
 void AdvancedPlayerOwnedRTSLayers_init(AdvancedPlayerOwnedRTSLayers* this) {
+    AdvancedPlayerOwnedRTSLayers_register();
     PlayerOwnedRTSLayers_init(&this->base);
     AdvancedPlayerOwnedRTSLayers_initFields(this);
 }
 
 AdvancedPlayerOwnedRTSLayers* AdvancedPlayerOwnedRTSLayers_new(void) {
-    AdvancedPlayerOwnedRTSLayers* this = calloc(1, sizeof(AdvancedPlayerOwnedRTSLayers));
+    AdvancedPlayerOwnedRTSLayers* this = java_object_alloc(sizeof(AdvancedPlayerOwnedRTSLayers), "AdvancedPlayerOwnedRTSLayers");
     AdvancedPlayerOwnedRTSLayers_init(this);
     return this;
 }
@@ -89,60 +129,60 @@ AdvancedPlayerOwnedRTSLayers* AdvancedPlayerOwnedRTSLayers_new(void) {
 
 void AdvancedPlayerOwnedRTSLayers_addUnit(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer) {
         BasicArrayList_add(this->unitsList, rtsLayer);
-        JAVA_CALL(this->rtsLayerList, add, rtsLayer);
+        BasicArrayList_add(this->base.rtsLayerList, rtsLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_addWaypoint(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer) {
         BasicArrayList_add(this->waypointsList, rtsLayer);
-        JAVA_CALL(this->rtsLayerList, add, rtsLayer);
+        BasicArrayList_add(this->base.rtsLayerList, rtsLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_addBase(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer) {
         BasicArrayList_add(this->baseList, rtsLayer);
         BasicArrayList_add(this->buildingList, rtsLayer);
-        JAVA_CALL(this->rtsLayerList, add, rtsLayer);
+        BasicArrayList_add(this->base.rtsLayerList, rtsLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_addGarrison(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer) {
         BasicArrayList_add(this->garrisonList, rtsLayer);
         BasicArrayList_add(this->buildingList, rtsLayer);
-        JAVA_CALL(this->rtsLayerList, add, rtsLayer);
+        BasicArrayList_add(this->base.rtsLayerList, rtsLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_addHouse(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer) {
         BasicArrayList_add(this->houseList, rtsLayer);
         BasicArrayList_add(this->buildingList, rtsLayer);
-        JAVA_CALL(this->rtsLayerList, add, rtsLayer);
+        BasicArrayList_add(this->base.rtsLayerList, rtsLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_addLab(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer) {
         BasicArrayList_add(this->labList, rtsLayer);
         BasicArrayList_add(this->buildingList, rtsLayer);
-        JAVA_CALL(this->rtsLayerList, add, rtsLayer);
+        BasicArrayList_add(this->base.rtsLayerList, rtsLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_addFactory(AdvancedPlayerOwnedRTSLayers* this, RTSLayer* rtsLayer) {
         BasicArrayList_add(this->factoryList, rtsLayer);
         BasicArrayList_add(this->buildingList, rtsLayer);
-        JAVA_CALL(this->rtsLayerList, add, rtsLayer);
+        BasicArrayList_add(this->base.rtsLayerList, rtsLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_removeUnit(AdvancedPlayerOwnedRTSLayers* this, AllBinaryGameLayer* gameLayer) {
         BasicArrayList_remove(this->unitsList, gameLayer);
-        JAVA_CALL(this->rtsLayerList, remove, gameLayer);
+        BasicArrayList_remove(this->base.rtsLayerList, gameLayer);
 }
 
 
 void AdvancedPlayerOwnedRTSLayers_removeWaypoint(AdvancedPlayerOwnedRTSLayers* this, AllBinaryGameLayer* gameLayer) {
         BasicArrayList_remove(this->waypointsList, gameLayer);
-        JAVA_CALL(this->rtsLayerList, remove, gameLayer);
+        BasicArrayList_remove(this->base.rtsLayerList, gameLayer);
 }
 
 
@@ -188,16 +228,16 @@ int32_t AdvancedPlayerOwnedRTSLayers_getTotalBuildings(AdvancedPlayerOwnedRTSLay
 
 void AdvancedPlayerOwnedRTSLayers_removeBuilding(AdvancedPlayerOwnedRTSLayers* this, AllBinaryGameLayer* layerInterface) {
         BasicArrayList_add(this->buildingList, layerInterface);
-        if (JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getBaseList(this), remove, layerInterface)) {
-            JAVA_CALL(this->rtsLayerList, remove, layerInterface);
-        } else if (JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getFactoryList(this), remove, layerInterface)) {
-            JAVA_CALL(this->rtsLayerList, remove, layerInterface);
-        } else if (JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getGarrisonList(this), remove, layerInterface)) {
-            JAVA_CALL(this->rtsLayerList, remove, layerInterface);
-        } else if (JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getLabList(this), remove, layerInterface)) {
-            JAVA_CALL(this->rtsLayerList, remove, layerInterface);
-        } else if (JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getHouseList(this), remove, layerInterface)) {
-            JAVA_CALL(this->rtsLayerList, remove, layerInterface);
+        if (BasicArrayList_remove(AdvancedPlayerOwnedRTSLayers_getBaseList(this), layerInterface)) {
+            BasicArrayList_remove(this->base.rtsLayerList, layerInterface);
+        } else if (BasicArrayList_remove(AdvancedPlayerOwnedRTSLayers_getFactoryList(this), layerInterface)) {
+            BasicArrayList_remove(this->base.rtsLayerList, layerInterface);
+        } else if (BasicArrayList_remove(AdvancedPlayerOwnedRTSLayers_getGarrisonList(this), layerInterface)) {
+            BasicArrayList_remove(this->base.rtsLayerList, layerInterface);
+        } else if (BasicArrayList_remove(AdvancedPlayerOwnedRTSLayers_getLabList(this), layerInterface)) {
+            BasicArrayList_remove(this->base.rtsLayerList, layerInterface);
+        } else if (BasicArrayList_remove(AdvancedPlayerOwnedRTSLayers_getHouseList(this), layerInterface)) {
+            BasicArrayList_remove(this->base.rtsLayerList, layerInterface);
         }
 }
 
@@ -206,20 +246,20 @@ const char* AdvancedPlayerOwnedRTSLayers_toString(AdvancedPlayerOwnedRTSLayers* 
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, PlayerOwnedRTSLayers_toString((&this->base)));
         StringMaker_append(stringBuffer, " Bases: ");
-        StringMaker_appendint(stringBuffer, JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getBaseList(this), size));
+        StringMaker_appendint(stringBuffer, BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getBaseList(this)));
         StringMaker_append(stringBuffer, " Factory: ");
-        StringMaker_appendint(stringBuffer, JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getFactoryList(this), size));
+        StringMaker_appendint(stringBuffer, BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getFactoryList(this)));
         StringMaker_append(stringBuffer, " Garrison: ");
-        StringMaker_appendint(stringBuffer, JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getGarrisonList(this), size));
+        StringMaker_appendint(stringBuffer, BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getGarrisonList(this)));
         StringMaker_append(stringBuffer, " Labs: ");
-        StringMaker_appendint(stringBuffer, JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getLabList(this), size));
+        StringMaker_appendint(stringBuffer, BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getLabList(this)));
         StringMaker_append(stringBuffer, " Houses: ");
-        StringMaker_appendint(stringBuffer, JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getHouseList(this), size));
+        StringMaker_appendint(stringBuffer, BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getHouseList(this)));
         StringMaker_append(stringBuffer, " Waypoints: ");
-        StringMaker_appendint(stringBuffer, JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getWaypointsList(this), size));
+        StringMaker_appendint(stringBuffer, BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getWaypointsList(this)));
         StringMaker_append(stringBuffer, " Units: ");
-        StringMaker_appendint(stringBuffer, JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getUnitsList(this), size));
-        return StringMaker_toString(stringBuffer);
+        StringMaker_appendint(stringBuffer, BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getUnitsList(this)));
+        return java_string_of(stringBuffer);
 }
 
 

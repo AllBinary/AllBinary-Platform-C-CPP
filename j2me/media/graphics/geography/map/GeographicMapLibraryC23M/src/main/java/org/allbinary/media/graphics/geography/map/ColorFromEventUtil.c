@@ -1,47 +1,37 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/ColorFromEventUtil.h"
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
 
-typedef struct ColorFromEventUtil ColorFromEventUtil;
-struct ColorFromEventUtil {
-    BasicColor* YELLOW;
-    int32_t COLOR_INT;
-};
 
 static ColorFromEventUtil* ColorFromEventUtil_instance;
 
-ColorFromEventUtil* ColorFromEventUtil_new(void);
-ColorFromEventUtil* ColorFromEventUtil_getInstance(void);
-BasicColor* ColorFromEventUtil_getForegroundColor(ColorFromEventUtil* this, AllBinaryGameCanvas* gameCanvasInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
 void ColorFromEventUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ColorFromEventUtil_instance = ColorFromEventUtil_new();
+}
+
+void ColorFromEventUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ColorFromEventUtil", nullptr);
+    java_register_method("ColorFromEventUtil", "<new>", (void*) ColorFromEventUtil_new);
+    java_register_method("ColorFromEventUtil", "getForegroundColor", (void*) ColorFromEventUtil_getForegroundColor);
 }
 
 static void ColorFromEventUtil_initFields(ColorFromEventUtil* this) {
@@ -50,18 +40,19 @@ static void ColorFromEventUtil_initFields(ColorFromEventUtil* this) {
 }
 
 void ColorFromEventUtil_init(ColorFromEventUtil* this) {
+    ColorFromEventUtil_register();
     ColorFromEventUtil_initFields(this);
 }
 
 ColorFromEventUtil* ColorFromEventUtil_new(void) {
-    ColorFromEventUtil* this = calloc(1, sizeof(ColorFromEventUtil));
+    ColorFromEventUtil* this = java_object_alloc(sizeof(ColorFromEventUtil), "ColorFromEventUtil");
     ColorFromEventUtil_init(this);
     return this;
 }
 
 
 ColorFromEventUtil* ColorFromEventUtil_getInstance(void) {
-        return ColorFromEventUtil_instance;
+        return (ColorFromEventUtil_staticInit(), ColorFromEventUtil_instance);
 }
 
 

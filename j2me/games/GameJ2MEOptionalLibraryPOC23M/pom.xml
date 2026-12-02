@@ -63,7 +63,7 @@
         <module>../../../../workcpp/j2me/media/graphics/FormJSEJavaLibraryC23M</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryC23M</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryC23M</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryC23M</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryC23M</module>-->
 

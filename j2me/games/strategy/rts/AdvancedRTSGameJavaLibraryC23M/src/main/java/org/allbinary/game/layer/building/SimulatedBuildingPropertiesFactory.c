@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.building
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory.h"
 #include "org/allbinary/game/combat/damage/DamageFloaters.h"
 #include "org/allbinary/game/tracking/TrackingEvent.h"
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
@@ -31,40 +8,58 @@
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+#include "org/allbinary/game/layer/building/BuildingLayer.h"
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
 
-typedef struct SimulatedBuildingPropertiesFactory SimulatedBuildingPropertiesFactory;
-struct SimulatedBuildingPropertiesFactory {
-    BuildingPropertiesFactory base;
-};
 
 static SimulatedBuildingPropertiesFactory* SimulatedBuildingPropertiesFactory_instanceC;
 
-SimulatedBuildingPropertiesFactory* SimulatedBuildingPropertiesFactory_new(void);
-SimulatedBuildingPropertiesFactory* SimulatedBuildingPropertiesFactory_getInstance(void);
-int32_t SimulatedBuildingPropertiesFactory_getEfficiencyPerLevel(SimulatedBuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
-DamageFloaters* SimulatedBuildingPropertiesFactory_getDamageFloaters(SimulatedBuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
-Paintable* SimulatedBuildingPropertiesFactory_getHealthBar(SimulatedBuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
-ABHashtable* SimulatedBuildingPropertiesFactory_getHashtable(SimulatedBuildingPropertiesFactory* this);
-TrackingEvent* SimulatedBuildingPropertiesFactory_getTrackingEvent(SimulatedBuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
 void SimulatedBuildingPropertiesFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     SimulatedBuildingPropertiesFactory_instanceC = SimulatedBuildingPropertiesFactory_new();
 }
 
+void SimulatedBuildingPropertiesFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("SimulatedBuildingPropertiesFactory", "BuildingPropertiesFactory");
+    java_register_method("SimulatedBuildingPropertiesFactory", "<new>", (void*) SimulatedBuildingPropertiesFactory_new);
+    java_register_method("SimulatedBuildingPropertiesFactory", "getEfficiencyPerLevel", (void*) SimulatedBuildingPropertiesFactory_getEfficiencyPerLevel);
+    java_register_method("SimulatedBuildingPropertiesFactory", "getDamageFloaters", (void*) SimulatedBuildingPropertiesFactory_getDamageFloaters);
+    java_register_method("SimulatedBuildingPropertiesFactory", "getHealthBar", (void*) SimulatedBuildingPropertiesFactory_getHealthBar);
+    java_register_method("SimulatedBuildingPropertiesFactory", "getHashtable", (void*) SimulatedBuildingPropertiesFactory_getHashtable);
+    java_register_method("SimulatedBuildingPropertiesFactory", "getTrackingEvent", (void*) SimulatedBuildingPropertiesFactory_getTrackingEvent);
+}
+
 void SimulatedBuildingPropertiesFactory_init(SimulatedBuildingPropertiesFactory* this) {
+    SimulatedBuildingPropertiesFactory_register();
     BuildingPropertiesFactory_init(&this->base);
 }
 
 SimulatedBuildingPropertiesFactory* SimulatedBuildingPropertiesFactory_new(void) {
-    SimulatedBuildingPropertiesFactory* this = calloc(1, sizeof(SimulatedBuildingPropertiesFactory));
+    SimulatedBuildingPropertiesFactory* this = java_object_alloc(sizeof(SimulatedBuildingPropertiesFactory), "SimulatedBuildingPropertiesFactory");
     SimulatedBuildingPropertiesFactory_init(this);
     return this;
 }
 
 
 SimulatedBuildingPropertiesFactory* SimulatedBuildingPropertiesFactory_getInstance(void) {
-        return SimulatedBuildingPropertiesFactory_instanceC;
+        return (SimulatedBuildingPropertiesFactory_staticInit(), SimulatedBuildingPropertiesFactory_instanceC);
 }
 
 
@@ -75,7 +70,7 @@ int32_t SimulatedBuildingPropertiesFactory_getEfficiencyPerLevel(SimulatedBuildi
 
 DamageFloaters* SimulatedBuildingPropertiesFactory_getDamageFloaters(SimulatedBuildingPropertiesFactory* this, BuildingLayer* buildingLayer) {
         DamageFloaters* damageFloaters = DamageFloaters_getInstance();
-        this->damageFloatersPaintableInterface = damageFloaters;
+        this->base.damageFloatersPaintableInterface = damageFloaters;
         return damageFloaters;
 }
 

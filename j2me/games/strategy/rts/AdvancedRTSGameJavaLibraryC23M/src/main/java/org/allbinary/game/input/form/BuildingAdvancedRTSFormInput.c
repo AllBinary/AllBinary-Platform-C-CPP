@@ -1,27 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2002 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/BuildingAdvancedRTSFormInput.h"
 #include "org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers.h"
 #include "org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface.h"
 #include "org/allbinary/game/layer/RTSLayer.h"
@@ -44,30 +22,130 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #include "org/allbinary/game/input/form/BuildingRTSFormInput.h"
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h")
+#include "org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/BasicArrayList.h")
+#include "org/allbinary/game/input/form/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/BasicArrayList.h")
+#include "org/allbinary/game/layer/building/event/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/BasicArrayList.h")
+#include "org/allbinary/game/layer/building/event/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/BasicArrayList.h")
+#include "org/allbinary/game/layer/waypoint/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BasicArrayList.h")
+#include "org/allbinary/logic/java/bool/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/identification/BasicArrayList.h")
+#include "org/allbinary/game/identification/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/BasicArrayList.h")
+#include "org/allbinary/game/layer/hud/event/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/BasicArrayList.h")
+#include "org/allbinary/game/layer/hud/event/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicArrayList.h")
+#include "org/allbinary/graphics/color/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicArrayList.h")
+#include "org/allbinary/layer/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicArrayList.h")
+#include "org/allbinary/logic/math/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/media/audio/BasicArrayList.h")
+#include "org/allbinary/media/audio/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicArrayList.h")
+#include "org/allbinary/media/graphics/geography/map/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicArrayList.h")
+#include "org/allbinary/media/graphics/geography/map/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/BasicArrayList.h")
+#include "org/allbinary/media/graphics/geography/map/drop/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/BuildingEventHandler.h")
+#include "org/allbinary/game/layer/building/event/BuildingEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/LocalPlayerBuildingEventHandler.h")
+#include "org/allbinary/game/layer/building/event/LocalPlayerBuildingEventHandler.h"
+#endif
 
-typedef struct BuildingAdvancedRTSFormInput BuildingAdvancedRTSFormInput;
-struct BuildingAdvancedRTSFormInput {
-    BuildingRTSFormInput base;
-    GameNotificationEvent* atLeastOneHouseGameNotificationEvent;
-    RTSLayerEvent* BUILD_BUILDING_RTS_LAYER_EVENT;
-};
 
 
-BuildingAdvancedRTSFormInput* BuildingAdvancedRTSFormInput_new(Group** groupInterface, bool isUnitProducer);
 
-void BuildingAdvancedRTSFormInput_init(BuildingAdvancedRTSFormInput* this, Group** groupInterface, bool isUnitProducer);
-void BuildingAdvancedRTSFormInput_setAllBinaryGameLayerManager(BuildingAdvancedRTSFormInput* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-bool BuildingAdvancedRTSFormInput_isPositionBlocked(BuildingAdvancedRTSFormInput* this);
-bool BuildingAdvancedRTSFormInput_isBuildAttemptValid(BuildingAdvancedRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, RTSLayer* layerInterface);
-void BuildingAdvancedRTSFormInput_add(BuildingAdvancedRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface);
+
+
+
+
+void BuildingAdvancedRTSFormInput_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BuildingAdvancedRTSFormInput_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BuildingAdvancedRTSFormInput", "BuildingRTSFormInput");
+    java_register_method("BuildingAdvancedRTSFormInput", "setAllBinaryGameLayerManager", (void*) BuildingAdvancedRTSFormInput_setAllBinaryGameLayerManager);
+    java_register_method("BuildingAdvancedRTSFormInput", "isPositionBlocked", (void*) BuildingAdvancedRTSFormInput_isPositionBlocked);
+    java_register_method("BuildingAdvancedRTSFormInput", "isBuildAttemptValid", (void*) BuildingAdvancedRTSFormInput_isBuildAttemptValid);
+    java_register_method("BuildingAdvancedRTSFormInput", "add", (void*) BuildingAdvancedRTSFormInput_add);
+}
 
 static void BuildingAdvancedRTSFormInput_initFields(BuildingAdvancedRTSFormInput* this) {
     
-    this->BUILD_BUILDING_RTS_LAYER_EVENT = RTSLayerEvent_new(NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
+    this->BUILD_BUILDING_RTS_LAYER_EVENT = RTSLayerEvent_new((NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER));
 }
 
 
 void BuildingAdvancedRTSFormInput_init(BuildingAdvancedRTSFormInput* this, Group** groupInterface, bool isUnitProducer) {
+    BuildingAdvancedRTSFormInput_register();
         BuildingRTSFormInput_init(&this->base, groupInterface, isUnitProducer);
         BuildingAdvancedRTSFormInput_initFields(this);
         BasicColorFactory* basicColorFactory = BasicColorFactory_getInstance();
@@ -75,7 +153,7 @@ void BuildingAdvancedRTSFormInput_init(BuildingAdvancedRTSFormInput* this, Group
 }
 
 BuildingAdvancedRTSFormInput* BuildingAdvancedRTSFormInput_new(Group** groupInterface, bool isUnitProducer) {
-    BuildingAdvancedRTSFormInput* this = calloc(1, sizeof(BuildingAdvancedRTSFormInput));
+    BuildingAdvancedRTSFormInput* this = java_object_alloc(sizeof(BuildingAdvancedRTSFormInput), "BuildingAdvancedRTSFormInput");
     BuildingAdvancedRTSFormInput_init(this, groupInterface, isUnitProducer);
     return this;
 }
@@ -91,7 +169,7 @@ void BuildingAdvancedRTSFormInput_setAllBinaryGameLayerManager(BuildingAdvancedR
 
 
 bool BuildingAdvancedRTSFormInput_isPositionBlocked(BuildingAdvancedRTSFormInput* this) {
-        if (DropCellPositionHistory_isCellPositionWithDrop(DropCellPositionHistory_getInstance(), BuildingAdvancedRTSFormInput_getSelectedGeographicCellPosition(this)) || WaypointCellPositionHistory_isCellPositionWithDrop(WaypointCellPositionHistory_getInstance(), BuildingAdvancedRTSFormInput_getSelectedGeographicCellPosition(this))) {
+        if (DropCellPositionHistory_isCellPositionWithDrop(DropCellPositionHistory_getInstance(), RTSFormInput_getSelectedGeographicCellPosition((void*) this)) || WaypointCellPositionHistory_isCellPositionWithDrop(WaypointCellPositionHistory_getInstance(), RTSFormInput_getSelectedGeographicCellPosition((void*) this))) {
             return true;
         } else {
             return false;
@@ -103,8 +181,8 @@ bool BuildingAdvancedRTSFormInput_isPositionBlocked(BuildingAdvancedRTSFormInput
 bool BuildingAdvancedRTSFormInput_isBuildAttemptValid(BuildingAdvancedRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, RTSLayer* layerInterface) {
         AdvancedRTSPlayerLayerInterface* advancedRTSPlayerLayerInterface = ((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface);
         AdvancedPlayerOwnedRTSLayers* advancedPlayerOwnedRTSLayers = AdvancedRTSPlayerLayerInterface_getAdvancedPlayerOwnedRTSLayers(advancedRTSPlayerLayerInterface);
-        int32_t totalHouses = JAVA_CALL(AdvancedPlayerOwnedRTSLayers_getHouseList(advancedPlayerOwnedRTSLayers), size);
-        if (totalHouses < 1 && JAVA_CALL(RTSLayer_getName(layerInterface), indexOf, " House") < 0) {
+        int32_t totalHouses = BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getHouseList(advancedPlayerOwnedRTSLayers));
+        if (totalHouses < 1 && JAVA_CALL(MultiPlayerGameLayer_getName(layerInterface), indexOf, " House") < 0) {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
                 GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->atLeastOneHouseGameNotificationEvent);
@@ -118,9 +196,9 @@ bool BuildingAdvancedRTSFormInput_isBuildAttemptValid(BuildingAdvancedRTSFormInp
 // throws Exception
 void BuildingAdvancedRTSFormInput_add(BuildingAdvancedRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface) {
         RTSLayerEvent_setRtsLayer(this->BUILD_BUILDING_RTS_LAYER_EVENT, layerInterface);
-        BuildingEventHandler_fireEvent(BuildingEventHandler_getInstance(), this->BUILD_BUILDING_RTS_LAYER_EVENT);
+        BasicEventHandler_fireEvent(BuildingEventHandler_getInstance(), this->BUILD_BUILDING_RTS_LAYER_EVENT);
         if (AdvancedRTSPlayerLayerInterface_isLocalPlayer((((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface)))) {
-            LocalPlayerBuildingEventHandler_fireEvent(LocalPlayerBuildingEventHandler_getInstance(), this->BUILD_BUILDING_RTS_LAYER_EVENT);
+            BasicEventHandler_fireEvent(LocalPlayerBuildingEventHandler_getInstance(), this->BUILD_BUILDING_RTS_LAYER_EVENT);
         }
         BuildingRTSFormInput_add((&this->base), rtsPlayerLayerInterface, layerManager, layerInterface);
 }

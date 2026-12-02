@@ -1,61 +1,56 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfoInterface.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
 
-typedef struct PathFindingInfo PathFindingInfo;
-struct PathFindingInfo {
-    PathFindingInfoInterface PathFindingInfoInterface_interface;
-    GeographicPathFinderBase* pathFinder;
-    BasicArrayList* startPathFindingNodeList;
-    BasicArrayList* endPathFindingNodeList;
-    PathFindingNodeCostInfoFactoryBase* pathFindingNodeCostInfoFactoryInterface;
-};
 
 PathFindingInfo* PathFindingInfo_NULL_PATH_FINDING_INFO;
 
-PathFindingInfo* PathFindingInfo_new(PathFindingNodeCostInfoFactoryBase* pathFindingNodeCostInfoFactoryInterface, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList);
 
-void PathFindingInfo_init(PathFindingInfo* this, PathFindingNodeCostInfoFactoryBase* pathFindingNodeCostInfoFactoryInterface, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList);
-BasicArrayList* PathFindingInfo_getStartPathFindingNodeList(PathFindingInfo* this);
-BasicArrayList* PathFindingInfo_getEndPathFindingNodeList(PathFindingInfo* this);
-GeographicPathFinderBase* PathFindingInfo_getPathFinder(PathFindingInfo* this);
-void PathFindingInfo_addStartPathFindingNode(PathFindingInfo* this, PathFindingNode* startPathFindingNode);
-void PathFindingInfo_addEndPathFindingNode(PathFindingInfo* this, PathFindingNode* endPathFindingNode);
-void PathFindingInfo_setPathFinder(PathFindingInfo* this, GeographicPathFinderBase* pathFinder);
-PathFindingNodeCostInfoFactoryBase* PathFindingInfo_getPathFindingNodeCostInfoFactoryInterface(PathFindingInfo* this);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
 void PathFindingInfo_staticInit(void) {
-    PathFindingInfo_NULL_PATH_FINDING_INFO = PathFindingInfo_new(PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance()), BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance()));
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+    PathFindingInfo_NULL_PATH_FINDING_INFO = PathFindingInfo_new((PathFindingNodeCostInfoFactoryBase_staticInit(), PathFindingNodeCostInfoFactoryBase_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE), BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance()), BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance()));
+}
+
+void PathFindingInfo_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFindingInfo", nullptr);
+    java_register_method("PathFindingInfo", "getStartPathFindingNodeList", (void*) PathFindingInfo_getStartPathFindingNodeList);
+    java_register_method("PathFindingInfo", "getEndPathFindingNodeList", (void*) PathFindingInfo_getEndPathFindingNodeList);
+    java_register_method("PathFindingInfo", "getPathFinder", (void*) PathFindingInfo_getPathFinder);
+    java_register_method("PathFindingInfo", "addStartPathFindingNode", (void*) PathFindingInfo_addStartPathFindingNode);
+    java_register_method("PathFindingInfo", "addEndPathFindingNode", (void*) PathFindingInfo_addEndPathFindingNode);
+    java_register_method("PathFindingInfo", "setPathFinder", (void*) PathFindingInfo_setPathFinder);
+    java_register_method("PathFindingInfo", "getPathFindingNodeCostInfoFactoryInterface", (void*) PathFindingInfo_getPathFindingNodeCostInfoFactoryInterface);
 }
 
 static void PathFindingInfo_initFields(PathFindingInfo* this) {
-    this->pathFinder = GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE;
+    this->pathFinder = (GeographicPathFinderBase_staticInit(), GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE);
     
     
     
@@ -63,6 +58,7 @@ static void PathFindingInfo_initFields(PathFindingInfo* this) {
 
 
 void PathFindingInfo_init(PathFindingInfo* this, PathFindingNodeCostInfoFactoryBase* pathFindingNodeCostInfoFactoryInterface, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList) {
+    PathFindingInfo_register();
     PathFindingInfo_initFields(this);
         this->pathFindingNodeCostInfoFactoryInterface = pathFindingNodeCostInfoFactoryInterface;
         this->startPathFindingNodeList = startPathFindingNodeList;
@@ -70,7 +66,7 @@ void PathFindingInfo_init(PathFindingInfo* this, PathFindingNodeCostInfoFactoryB
 }
 
 PathFindingInfo* PathFindingInfo_new(PathFindingNodeCostInfoFactoryBase* pathFindingNodeCostInfoFactoryInterface, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList) {
-    PathFindingInfo* this = calloc(1, sizeof(PathFindingInfo));
+    PathFindingInfo* this = java_object_alloc(sizeof(PathFindingInfo), "PathFindingInfo");
     PathFindingInfo_init(this, pathFindingNodeCostInfoFactoryInterface, startPathFindingNodeList, endPathFindingNodeList);
     return this;
 }

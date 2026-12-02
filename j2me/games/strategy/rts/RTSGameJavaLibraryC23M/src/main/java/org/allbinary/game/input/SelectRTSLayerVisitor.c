@@ -1,47 +1,35 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/logic/util/visitor/Visitor.h"
-
-typedef struct SelectRTSLayerVisitor SelectRTSLayerVisitor;
-struct SelectRTSLayerVisitor {
-    Visitor base;
-};
+#include "org/allbinary/game/input/SelectRTSLayerVisitor.h"
 
 
-SelectRTSLayerVisitor* SelectRTSLayerVisitor_new(void);
 
-void SelectRTSLayerVisitor_init(SelectRTSLayerVisitor* this);
+
+void SelectRTSLayerVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void SelectRTSLayerVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("SelectRTSLayerVisitor", "Visitor");
+    java_register_method("SelectRTSLayerVisitor", "<new>", (void*) SelectRTSLayerVisitor_new);
+}
 
 
 void SelectRTSLayerVisitor_init(SelectRTSLayerVisitor* this) {
+    SelectRTSLayerVisitor_register();
     Visitor_init(&this->base);
 }
 
 SelectRTSLayerVisitor* SelectRTSLayerVisitor_new(void) {
-    SelectRTSLayerVisitor* this = calloc(1, sizeof(SelectRTSLayerVisitor));
+    SelectRTSLayerVisitor* this = java_object_alloc(sizeof(SelectRTSLayerVisitor), "SelectRTSLayerVisitor");
     SelectRTSLayerVisitor_init(this);
     return this;
 }

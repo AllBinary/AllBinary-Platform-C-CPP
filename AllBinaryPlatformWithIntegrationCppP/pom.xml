@@ -33,7 +33,7 @@
 
         <!--
         -->
-        <module>../../AllBinary-Platform-Integration</module>
+        <module>../../AllBinary-Platform-Integrationcpp</module>
         
 <!--        <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEBasePlatformJavaLibraryCppM</module>-->
         <module>../j2me/games/platform/j2se/AllBinaryOnJ2SEPlatformJavaLibraryCppM</module>
@@ -58,7 +58,7 @@
 
         <module>../j2me/games/GameJ2MEOptionalLibraryPOM</module>
 
-        <module>../j2me/media/graphics/geography/map/GraphP</module>
+        <module>../j2me/media/graphics/geography/map/GraphCppP</module>
         <module>../j2me/games/strategy/rts/RTSGameJavaLibraryCppP</module>
         
         <!--<module>../j2me/android/AllBinaryPlatformAndroidLibraryPOM</module>-->

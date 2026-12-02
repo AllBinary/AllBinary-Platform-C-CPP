@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.topview
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
@@ -31,24 +8,44 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListS.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
 
-typedef struct BasicTopViewGeographicMapCellType BasicTopViewGeographicMapCellType;
-struct BasicTopViewGeographicMapCellType {
-    LogUtil* logUtil;
-    const char* name;
-    int32_t cost;
-    int32_t* types;
-};
 
 
-BasicTopViewGeographicMapCellType* BasicTopViewGeographicMapCellType_new(const char* name, BasicArrayList* types, int32_t cost);
-BasicTopViewGeographicMapCellType* BasicTopViewGeographicMapCellType_createType(const char* name, int32_t type, int32_t cost);
 
-void BasicTopViewGeographicMapCellType_init(BasicTopViewGeographicMapCellType* this, const char* name, BasicArrayList* types, int32_t cost);
-bool BasicTopViewGeographicMapCellType_isType(BasicTopViewGeographicMapCellType* this, GeographicMapCellType* type);
-bool BasicTopViewGeographicMapCellType_hasType(BasicTopViewGeographicMapCellType* this, int32_t type);
-int32_t* BasicTopViewGeographicMapCellType_getTypes(BasicTopViewGeographicMapCellType* this);
-const char* BasicTopViewGeographicMapCellType_toString(BasicTopViewGeographicMapCellType* this);
+
+
+
+
+
+void BasicTopViewGeographicMapCellType_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BasicTopViewGeographicMapCellType_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasicTopViewGeographicMapCellType", nullptr);
+    java_register_method("BasicTopViewGeographicMapCellType", "isType", (void*) BasicTopViewGeographicMapCellType_isType);
+    java_register_method("BasicTopViewGeographicMapCellType", "hasType", (void*) BasicTopViewGeographicMapCellType_hasType);
+    java_register_method("BasicTopViewGeographicMapCellType", "getTypes", (void*) BasicTopViewGeographicMapCellType_getTypes);
+    java_register_method("BasicTopViewGeographicMapCellType", "toString", (void*) BasicTopViewGeographicMapCellType_toString);
+}
 
 static void BasicTopViewGeographicMapCellType_initFields(BasicTopViewGeographicMapCellType* this) {
     this->logUtil = LogUtil_getInstance();
@@ -60,19 +57,20 @@ static void BasicTopViewGeographicMapCellType_initFields(BasicTopViewGeographicM
 
 BasicTopViewGeographicMapCellType* BasicTopViewGeographicMapCellType_createType(const char* name, int32_t type, int32_t cost) {
         BasicArrayList* types = BasicArrayListS_new(1);
-        JAVA_CALL(types, add, type);
+        BasicArrayList_add(types, type);
         return BasicTopViewGeographicMapCellType_new(name, types, cost);
 }
 
 
 void BasicTopViewGeographicMapCellType_init(BasicTopViewGeographicMapCellType* this, const char* name, BasicArrayList* types, int32_t cost) {
+    BasicTopViewGeographicMapCellType_register();
     BasicTopViewGeographicMapCellType_initFields(this);
-        int32_t size = JAVA_CALL(types, size);
+        int32_t size = BasicArrayList_size(types);
         int32_t* typeArray = ((int32_t*) java_array_new(sizeof(int32_t), size));
-        int32_t typeAsInteger = nullptr;
+        int32_t typeAsInteger = 0;
         int32_t type = 0;
         for (int32_t index = 0; index < size; index++) {
-            typeAsInteger = (((int32_t) JAVA_CALL(types, get, index)));
+            typeAsInteger = (((int32_t) BasicArrayList_get(types, index)));
             type = Integer_intValue(typeAsInteger);
             if (GeographicMapCellTypeFactory_getGeographicMapCellTypeArray(GeographicMapCellTypeFactory_getInstance())[type] == nullptr) {
                 RaceTrackGeographicMapCellType_new(name, type, cost, 0);
@@ -86,14 +84,14 @@ void BasicTopViewGeographicMapCellType_init(BasicTopViewGeographicMapCellType* t
 }
 
 BasicTopViewGeographicMapCellType* BasicTopViewGeographicMapCellType_new(const char* name, BasicArrayList* types, int32_t cost) {
-    BasicTopViewGeographicMapCellType* this = calloc(1, sizeof(BasicTopViewGeographicMapCellType));
+    BasicTopViewGeographicMapCellType* this = java_object_alloc(sizeof(BasicTopViewGeographicMapCellType), "BasicTopViewGeographicMapCellType");
     BasicTopViewGeographicMapCellType_init(this, name, types, cost);
     return this;
 }
 
 
 bool BasicTopViewGeographicMapCellType_isType(BasicTopViewGeographicMapCellType* this, GeographicMapCellType* type) {
-        return BasicTopViewGeographicMapCellType_hasType(this, INT_getType(type));
+        return BasicTopViewGeographicMapCellType_hasType(this, GeographicMapCellType_getType(type));
 }
 
 
@@ -117,8 +115,8 @@ const char* BasicTopViewGeographicMapCellType_toString(BasicTopViewGeographicMap
         StringMaker* stringMaker = StringMaker_new();
         int32_t size = java_array_length(this->types);
         for (int32_t index = 0; index < size; index++) {
-            JAVA_CALL(StringMaker_appendint(stringMaker, this->types[index]), append, CommonSeps_getInstance()->COMMA);
+            StringMaker_append(StringMaker_appendint(stringMaker, this->types[index]), CommonSeps_getInstance()->COMMA);
         }
-        return StringMaker_toString(stringMaker);
+        return java_string_of(stringMaker);
 }
 

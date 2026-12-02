@@ -1,55 +1,44 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapEventHandler.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
-#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/logic/util/event/EventStrings.h")
+#include "org/allbinary/logic/util/event/EventStrings.h"
+#endif
 
-typedef struct GeographicMapEventHandler GeographicMapEventHandler;
-struct GeographicMapEventHandler {
-    BasicEventHandler base;
-    BasicArrayList* list;
-};
 
 static GeographicMapEventHandler* GeographicMapEventHandler_instance;
 
-GeographicMapEventHandler* GeographicMapEventHandler_new(void);
-GeographicMapEventHandler* GeographicMapEventHandler_getInstance(void);
 
-void GeographicMapEventHandler_init(GeographicMapEventHandler* this);
-void GeographicMapEventHandler_addListener(GeographicMapEventHandler* this, AllBinaryGameLayer* gameLayer);
-void GeographicMapEventHandler_removeAllListeners(GeographicMapEventHandler* this);
-void GeographicMapEventHandler_removeListener(GeographicMapEventHandler* this, EventListenerInterface* eventListenerInterface);
-void GeographicMapEventHandler_fireEvent(GeographicMapEventHandler* this);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void GeographicMapEventHandler_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicMapEventHandler_instance = GeographicMapEventHandler_new();
+}
+
+void GeographicMapEventHandler_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapEventHandler", "BasicEventHandler");
+    java_register_method("GeographicMapEventHandler", "<new>", (void*) GeographicMapEventHandler_new);
+    java_register_method("GeographicMapEventHandler", "addListener", (void*) GeographicMapEventHandler_addListener);
+    java_register_method("GeographicMapEventHandler", "removeAllListeners", (void*) GeographicMapEventHandler_removeAllListeners);
+    java_register_method("GeographicMapEventHandler", "removeListener", (void*) GeographicMapEventHandler_removeListener);
+    java_register_method("GeographicMapEventHandler", "fireEvent", (void*) GeographicMapEventHandler_fireEvent);
 }
 
 static void GeographicMapEventHandler_initFields(GeographicMapEventHandler* this) {
@@ -58,17 +47,18 @@ static void GeographicMapEventHandler_initFields(GeographicMapEventHandler* this
 
 
 GeographicMapEventHandler* GeographicMapEventHandler_getInstance(void) {
-        return GeographicMapEventHandler_instance;
+        return (GeographicMapEventHandler_staticInit(), GeographicMapEventHandler_instance);
 }
 
 
 void GeographicMapEventHandler_init(GeographicMapEventHandler* this) {
+    GeographicMapEventHandler_register();
     BasicEventHandler_init(&this->base);
     GeographicMapEventHandler_initFields(this);
 }
 
 GeographicMapEventHandler* GeographicMapEventHandler_new(void) {
-    GeographicMapEventHandler* this = calloc(1, sizeof(GeographicMapEventHandler));
+    GeographicMapEventHandler* this = java_object_alloc(sizeof(GeographicMapEventHandler), "GeographicMapEventHandler");
     GeographicMapEventHandler_init(this);
     return this;
 }
@@ -99,7 +89,7 @@ void GeographicMapEventHandler_fireEvent(GeographicMapEventHandler* this) {
                 AllBinaryGameLayer* gameLayer = ((AllBinaryGameLayer*) BasicArrayList_get(this->list, index));
                 AllBinaryGameLayer_move(gameLayer);
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
 }

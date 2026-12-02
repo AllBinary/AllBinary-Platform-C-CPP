@@ -1,60 +1,50 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles.shader
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/khronos/egl/EGLConfig.h"
-// #include "javax/microedition/khronos/opengles/GL10.h"
+#include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#include "javax/microedition/khronos/egl/EGLConfig.h"
+#include "javax/microedition/khronos/opengles/GL10.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
+#include "org/allbinary/graphics/opengles/shader/ShaderStrings.h"
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
 
-typedef struct CompositeShaderUpdater CompositeShaderUpdater;
-struct CompositeShaderUpdater {
-    ShaderUpdater base;
-    CommonSeps* commonSeps;
-    ShaderStrings* shaderStrings;
-    int32_t* uniformBlockHandleArray;
-    const char** uniformBlockArray;
-    int32_t* uniformHandleArray;
-    const char** uniformArray;
-    int32_t* attributeHandleArray;
-    const char** attributeArray;
-};
 
 static CompositeShaderUpdater* CompositeShaderUpdater_instanceC;
 
-CompositeShaderUpdater* CompositeShaderUpdater_new(const char** uniformBlockArray, const char** uniformArray, const char** attributeArray, int32_t* attributeHandleArray);
-CompositeShaderUpdater* CompositeShaderUpdater_getInstance(void);
 
-void CompositeShaderUpdater_init(CompositeShaderUpdater* this, const char** uniformBlockArray, const char** uniformArray, const char** attributeArray, int32_t* attributeHandleArray);
-void CompositeShaderUpdater_onSurfaceCreated(CompositeShaderUpdater* this, GL10* gl, EGLConfig* eglConfig, int32_t programHandle);
-void CompositeShaderUpdater_onSurfaceDestroyed(CompositeShaderUpdater* this, GL10* gl);
 
-// Static fields with runtime initializers: call this once at startup
+
+
 void CompositeShaderUpdater_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     CompositeShaderUpdater_instanceC = CompositeShaderUpdater_new(StringUtil_getArrayInstance(StringUtil_getInstance()), StringUtil_getArrayInstance(StringUtil_getInstance()), StringUtil_getArrayInstance(StringUtil_getInstance()), NullUtil_getInstance()->NULL_INT_ARRAY);
+}
+
+void CompositeShaderUpdater_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CompositeShaderUpdater", "ShaderUpdater");
+    java_register_method("CompositeShaderUpdater", "onSurfaceCreated", (void*) CompositeShaderUpdater_onSurfaceCreated);
+    java_register_method("CompositeShaderUpdater", "onSurfaceDestroyed", (void*) CompositeShaderUpdater_onSurfaceDestroyed);
 }
 
 static void CompositeShaderUpdater_initFields(CompositeShaderUpdater* this) {
@@ -70,11 +60,12 @@ static void CompositeShaderUpdater_initFields(CompositeShaderUpdater* this) {
 
 
 CompositeShaderUpdater* CompositeShaderUpdater_getInstance(void) {
-        return CompositeShaderUpdater_instanceC;
+        return (CompositeShaderUpdater_staticInit(), CompositeShaderUpdater_instanceC);
 }
 
 
 void CompositeShaderUpdater_init(CompositeShaderUpdater* this, const char** uniformBlockArray, const char** uniformArray, const char** attributeArray, int32_t* attributeHandleArray) {
+    CompositeShaderUpdater_register();
     ShaderUpdater_init(&this->base);
     CompositeShaderUpdater_initFields(this);
         this->uniformBlockArray = uniformBlockArray;
@@ -86,7 +77,7 @@ void CompositeShaderUpdater_init(CompositeShaderUpdater* this, const char** unif
 }
 
 CompositeShaderUpdater* CompositeShaderUpdater_new(const char** uniformBlockArray, const char** uniformArray, const char** attributeArray, int32_t* attributeHandleArray) {
-    CompositeShaderUpdater* this = calloc(1, sizeof(CompositeShaderUpdater));
+    CompositeShaderUpdater* this = java_object_alloc(sizeof(CompositeShaderUpdater), "CompositeShaderUpdater");
     CompositeShaderUpdater_init(this, uniformBlockArray, uniformArray, attributeArray, attributeHandleArray);
     return this;
 }

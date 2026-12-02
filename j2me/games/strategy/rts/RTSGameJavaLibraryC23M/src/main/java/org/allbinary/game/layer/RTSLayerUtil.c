@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/RTSLayerUtil.h"
 #include "org/allbinary/game/identification/GroupCommonFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
@@ -37,53 +14,99 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
 #include "org/allbinary/util/ABHashtable.h"
+#include "org/allbinary/game/layer/RTSLayer.h"
+#include "org/allbinary/game/layer/FakeLayerManager.h"
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
+#if __has_include("org/allbinary/direction/DirectionFactory.h")
+#include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/direction/DirectionFactory.h")
+#include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/game/identification/BasicGroupFactory.h")
+#include "org/allbinary/game/identification/BasicGroupFactory.h"
+#endif
 
-typedef struct RTSLayerUtil RTSLayerUtil;
-struct RTSLayerUtil {
-    LogUtil* logUtil;
-    GroupCommonFactory* groupCommonFactory;
-    int64_t MAX_RELOAD_TIME;
-};
 
 static RTSLayerUtil* RTSLayerUtil_instance;
 
-RTSLayerUtil* RTSLayerUtil_new(void);
-RTSLayerUtil* RTSLayerUtil_getInstance(void);
-static WeaponProperties* RTSLayerUtil_createWeaponProperties(RTSLayerUtil* this, WeaponProperties* weaponProperties, int32_t currentLevel, int32_t lastLevel);
-void RTSLayerUtil_downgrade(RTSLayerUtil* this, RTSLayer* rtsLayer);
-void RTSLayerUtil_upgrade(RTSLayerUtil* this, RTSLayer* rtsLayer);
-int64_t RTSLayerUtil_getCostExponential(RTSLayerUtil* this, int64_t cost);
-static int32_t RTSLayerUtil_getWeaponPropertiesCost(RTSLayerUtil* this, WeaponProperties* weaponProperties);
-int32_t RTSLayerUtil_getCost(RTSLayerUtil* this, RTSLayer* rtsLayer);
-int32_t RTSLayerUtil_getDowngradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer);
-int32_t RTSLayerUtil_getUpgradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer);
-void RTSLayerUtil_destroyAndClear(RTSLayerUtil* this, BasicArrayList* list);
-ABHashtable* RTSLayerUtil_createFakeRTSLayerHashtable(RTSLayerUtil* this, BaseRaceTrackGeographicMap* baseRaceTrackGeographicMap);
 
-// Static fields with runtime initializers: call this once at startup
+static WeaponProperties* RTSLayerUtil_createWeaponProperties(RTSLayerUtil* this, WeaponProperties* weaponProperties, int32_t currentLevel, int32_t lastLevel);
+
+
+
+
+static int32_t RTSLayerUtil_getWeaponPropertiesCost(RTSLayerUtil* this, WeaponProperties* weaponProperties);
+
+
+
+
+
+
 void RTSLayerUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     RTSLayerUtil_instance = RTSLayerUtil_new();
+}
+
+void RTSLayerUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSLayerUtil", nullptr);
+    java_register_method("RTSLayerUtil", "<new>", (void*) RTSLayerUtil_new);
+    java_register_method("RTSLayerUtil", "createWeaponProperties", (void*) RTSLayerUtil_createWeaponProperties);
+    java_register_method("RTSLayerUtil", "downgrade", (void*) RTSLayerUtil_downgrade);
+    java_register_method("RTSLayerUtil", "upgrade", (void*) RTSLayerUtil_upgrade);
+    java_register_method("RTSLayerUtil", "getCostExponential", (void*) RTSLayerUtil_getCostExponential);
+    java_register_method("RTSLayerUtil", "getWeaponPropertiesCost", (void*) RTSLayerUtil_getWeaponPropertiesCost);
+    java_register_method("RTSLayerUtil", "getCost", (void*) RTSLayerUtil_getCost);
+    java_register_method("RTSLayerUtil", "getDowngradeCost", (void*) RTSLayerUtil_getDowngradeCost);
+    java_register_method("RTSLayerUtil", "getUpgradeCost", (void*) RTSLayerUtil_getUpgradeCost);
+    java_register_method("RTSLayerUtil", "destroyAndClear", (void*) RTSLayerUtil_destroyAndClear);
+    java_register_method("RTSLayerUtil", "createFakeRTSLayerHashtable", (void*) RTSLayerUtil_createFakeRTSLayerHashtable);
 }
 
 static void RTSLayerUtil_initFields(RTSLayerUtil* this) {
     this->logUtil = LogUtil_getInstance();
     this->groupCommonFactory = GroupCommonFactory_getInstance();
-    this->MAX_RELOAD_TIME = ((int64_t) Integer_MAX_VALUE) / 100000LL;
+    this->MAX_RELOAD_TIME = ((int64_t) (Integer_staticInit(), Integer_MAX_VALUE)) / 100000LL;
 }
 
 void RTSLayerUtil_init(RTSLayerUtil* this) {
+    RTSLayerUtil_register();
     RTSLayerUtil_initFields(this);
 }
 
 RTSLayerUtil* RTSLayerUtil_new(void) {
-    RTSLayerUtil* this = calloc(1, sizeof(RTSLayerUtil));
+    RTSLayerUtil* this = java_object_alloc(sizeof(RTSLayerUtil), "RTSLayerUtil");
     RTSLayerUtil_init(this);
     return this;
 }
 
 
 RTSLayerUtil* RTSLayerUtil_getInstance(void) {
-        return RTSLayerUtil_instance;
+        return (RTSLayerUtil_staticInit(), RTSLayerUtil_instance);
 }
 
 
@@ -101,7 +124,7 @@ static WeaponProperties* RTSLayerUtil_createWeaponProperties(RTSLayerUtil* this,
 
 void RTSLayerUtil_downgrade(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         RTSLayer_setLevel(rtsLayer, RTSLayer_getLevel(rtsLayer) - 1);
-        PartInterface** partInterfaceArray = RTSLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         for (int32_t index = size; --index >= 0; ) {
@@ -114,7 +137,7 @@ void RTSLayerUtil_downgrade(RTSLayerUtil* this, RTSLayer* rtsLayer) {
 
 void RTSLayerUtil_upgrade(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         RTSLayer_setLevel(rtsLayer, RTSLayer_getLevel(rtsLayer) + 1);
-        PartInterface** partInterfaceArray = RTSLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         for (int32_t index = size; --index >= 0; ) {
@@ -139,7 +162,7 @@ static int32_t RTSLayerUtil_getWeaponPropertiesCost(RTSLayerUtil* this, WeaponPr
 
 int32_t RTSLayerUtil_getCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         int32_t total = 0;
-        PartInterface** partInterfaceArray = RTSLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         WeaponProperties* weaponProperties = nullptr;
@@ -153,7 +176,7 @@ int32_t RTSLayerUtil_getCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
 
 
 int32_t RTSLayerUtil_getDowngradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
-        PartInterface** partInterfaceArray = RTSLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         int32_t downgradeCost = 0;
         BasicWeaponPart* partInterface = nullptr;
@@ -168,14 +191,14 @@ int32_t RTSLayerUtil_getDowngradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
             downgradeCost += (currentWeaponCost - downgradeWeaponCost);
         }
         downgradeCost = downgradeCost * 9 / 10;
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Total Cost: "), appendint, downgradeCost), toString), this, "getDowngradeCost");
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_new(), "Total Cost: "), downgradeCost)), this, "getDowngradeCost");
         return downgradeCost;
 }
 
 
 int32_t RTSLayerUtil_getUpgradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         int32_t upgradeCost = 0;
-        PartInterface** partInterfaceArray = RTSLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         WeaponProperties* weaponProperties = nullptr;
@@ -188,7 +211,7 @@ int32_t RTSLayerUtil_getUpgradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
             currentWeaponCost = RTSLayerUtil_getWeaponPropertiesCost(this, weaponProperties);
             upgradeCost += (upgradedWeaponCost - currentWeaponCost);
         }
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Total Cost: "), appendint, upgradeCost), toString), this, "getUpgradeCost");
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_new(), "Total Cost: "), upgradeCost)), this, "getUpgradeCost");
         return upgradeCost;
 }
 
@@ -206,9 +229,9 @@ void RTSLayerUtil_destroyAndClear(RTSLayerUtil* this, BasicArrayList* list) {
 
 ABHashtable* RTSLayerUtil_createFakeRTSLayerHashtable(RTSLayerUtil* this, BaseRaceTrackGeographicMap* baseRaceTrackGeographicMap) {
         ABHashtable* hashtable = StdUtil_createHashtable(StdUtil_getInstance());
-        FakeLayerManager* layerManager = FakeLayerManager_new(GameInfo_NONE);
+        FakeLayerManager* layerManager = FakeLayerManager_new((GameInfo_staticInit(), GameInfo_NONE));
         FakeLayerManager_setGeographicMapInterface(layerManager, ((BasicGeographicMap**) java_array_from(sizeof(BasicGeographicMap*), sizeof((BasicGeographicMap*[]){ baseRaceTrackGeographicMap }) / sizeof(BasicGeographicMap*), (BasicGeographicMap*[]){ baseRaceTrackGeographicMap })));
-        ABHashtable_put(hashtable, AllBinaryGameLayerManager_ID, layerManager);
+        ABHashtable_put(hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), layerManager);
         ABHashtable_put(hashtable, DirectionFactory_getInstance()->NAME, DirectionFactory_getInstance()->LEFT);
         ABHashtable_put(hashtable, this->groupCommonFactory->ID, BasicGroupFactory_getInstance()->NONE_ARRAY);
         return hashtable;

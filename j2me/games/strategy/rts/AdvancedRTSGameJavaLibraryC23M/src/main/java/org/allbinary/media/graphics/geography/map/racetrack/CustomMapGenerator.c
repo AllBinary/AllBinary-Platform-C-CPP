@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.h"
 #include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
 #include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
 #include "org/allbinary/graphics/CellPosition.h"
@@ -31,23 +8,81 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RaceTrackData.h")
+#include "org/allbinary/game/layer/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/RaceTrackData.h")
+#include "org/allbinary/game/layer/waypoint/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/graphics/RaceTrackData.h")
+#include "org/allbinary/graphics/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/layer/RaceTrackData.h")
+#include "org/allbinary/layer/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RaceTrackData.h")
+#include "org/allbinary/game/layer/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/RaceTrackData.h")
+#include "org/allbinary/game/layer/waypoint/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/graphics/RaceTrackData.h")
+#include "org/allbinary/graphics/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/layer/RaceTrackData.h")
+#include "org/allbinary/layer/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h"
+#endif
 
-typedef struct CustomMapGenerator CustomMapGenerator;
-struct CustomMapGenerator {
-    CustomMapGeneratorBase base;
-    int32_t** customMapArray;
-    RaceTrackGeographicMap* raceTrackGeographicMap;
-    GeographicMapCellTypeFactory* geographicMapCellTypeFactory;
-    DropCellPositionHistory* dropCellPositionHistory;
-};
 
 
-CustomMapGenerator* CustomMapGenerator_new(RaceTrackGeographicMap* raceTrackGeographicMap);
 
-void CustomMapGenerator_init(CustomMapGenerator* this, RaceTrackGeographicMap* raceTrackGeographicMap);
-void CustomMapGenerator_copyMapIntoCustomMap(CustomMapGenerator* this);
-int32_t CustomMapGenerator_getCustomType(CustomMapGenerator* this, int32_t column, int32_t row, int32_t currentType);
-int32_t** CustomMapGenerator_getCustomMapArray(CustomMapGenerator* this);
+
+
+
+void CustomMapGenerator_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void CustomMapGenerator_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CustomMapGenerator", "CustomMapGeneratorBase");
+    java_register_method("CustomMapGenerator", "copyMapIntoCustomMap", (void*) CustomMapGenerator_copyMapIntoCustomMap);
+    java_register_method("CustomMapGenerator", "getCustomType", (void*) CustomMapGenerator_getCustomType);
+    java_register_method("CustomMapGenerator", "getCustomMapArray", (void*) CustomMapGenerator_getCustomMapArray);
+}
 
 static void CustomMapGenerator_initFields(CustomMapGenerator* this) {
     
@@ -58,11 +93,12 @@ static void CustomMapGenerator_initFields(CustomMapGenerator* this) {
 
 
 void CustomMapGenerator_init(CustomMapGenerator* this, RaceTrackGeographicMap* raceTrackGeographicMap) {
+    CustomMapGenerator_register();
     CustomMapGeneratorBase_init(&this->base);
     CustomMapGenerator_initFields(this);
         this->raceTrackGeographicMap = raceTrackGeographicMap;
-        this->geographicMapCellTypeFactory = RaceTrackGeographicMap_getGeographicMapCellTypeFactory(this->raceTrackGeographicMap);
-        int32_t** mapArray = JAVA_CALL(RaceTrackGeographicMap_getRaceTrackData(raceTrackGeographicMap), getMapArray);
+        this->geographicMapCellTypeFactory = BasicGeographicMap_getGeographicMapCellTypeFactory(this->raceTrackGeographicMap);
+        int32_t** mapArray = RaceTrackData_getMapArray(BaseRaceTrackGeographicMap_getRaceTrackData(raceTrackGeographicMap));
         int32_t size2 = java_array_length(mapArray[0]);
         this->customMapArray = ((int32_t**) java_array_new2(sizeof(int32_t), java_array_length(mapArray), size2));
         if (java_array_length(mapArray) != java_array_length(this->customMapArray) || java_array_length(mapArray[0]) != java_array_length(this->customMapArray[0])) {
@@ -71,7 +107,7 @@ void CustomMapGenerator_init(CustomMapGenerator* this, RaceTrackGeographicMap* r
 }
 
 CustomMapGenerator* CustomMapGenerator_new(RaceTrackGeographicMap* raceTrackGeographicMap) {
-    CustomMapGenerator* this = calloc(1, sizeof(CustomMapGenerator));
+    CustomMapGenerator* this = java_object_alloc(sizeof(CustomMapGenerator), "CustomMapGenerator");
     CustomMapGenerator_init(this, raceTrackGeographicMap);
     return this;
 }
@@ -79,7 +115,7 @@ CustomMapGenerator* CustomMapGenerator_new(RaceTrackGeographicMap* raceTrackGeog
 
 // throws Exception
 void CustomMapGenerator_copyMapIntoCustomMap(CustomMapGenerator* this) {
-        int32_t** mapArray = JAVA_CALL(RaceTrackGeographicMap_getRaceTrackData(this->raceTrackGeographicMap), getMapArray);
+        int32_t** mapArray = RaceTrackData_getMapArray(BaseRaceTrackGeographicMap_getRaceTrackData(this->raceTrackGeographicMap));
         int32_t startIndex2 = java_array_length(mapArray[0]) - 1;
         for (int32_t index = java_array_length(mapArray) - 1; index >= 0; index--) {
             for (int32_t index2 = startIndex2; index2 >= 0; index2--) {
@@ -92,15 +128,15 @@ void CustomMapGenerator_copyMapIntoCustomMap(CustomMapGenerator* this) {
 // throws Exception
 int32_t CustomMapGenerator_getCustomType(CustomMapGenerator* this, int32_t column, int32_t row, int32_t currentType) {
         int32_t emptyType = GeographicMapCellTypeFactory_getEmptyType(this->geographicMapCellTypeFactory);
-        BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory = RaceTrackGeographicMap_getGeographicMapCellPositionFactory(this->raceTrackGeographicMap);
+        BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(this->raceTrackGeographicMap);
         CellPosition* cellPosition = BasicGeographicMapCellPositionFactory_getAt(geographicMapCellPositionFactory, column, row);
         if (DropCellPositionHistory_isCellPositionWithDrop(this->dropCellPositionHistory, cellPosition)) {
             AllBinaryLayer* layer = DropCellPositionHistory_getLayerInterface(this->dropCellPositionHistory, cellPosition);
-            if (layer == AllBinaryLayer_NULL_ALLBINARY_LAYER) {
+            if (layer == (AllBinaryLayer_staticInit(), AllBinaryLayer_NULL_ALLBINARY_LAYER)) {
                 return emptyType;
             }
             AdvancedRTSGameLayer* rtsLayer = ((AdvancedRTSGameLayer*) layer);
-            if (!(AdvancedRTSGameLayer_getType(rtsLayer) == WaypointLayer_getStaticType())) {
+            if (!(MultiPlayerGameLayer_getType(rtsLayer) == WaypointLayer_getStaticType())) {
                 return emptyType;
             }
         }

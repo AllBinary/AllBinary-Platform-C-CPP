@@ -1,46 +1,37 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.behavior.topview.placement
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/behavior/topview/placement/AllAnimationsEverywhereTileMapPlacementVisitor.h"
 #include "org/mapeditor/core/TiledMap.h"
 #include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
 
-typedef struct AllAnimationsEverywhereTileMapPlacementVisitor AllAnimationsEverywhereTileMapPlacementVisitor;
-struct AllAnimationsEverywhereTileMapPlacementVisitor {
-    TileMapPlacementVisitor base;
-};
 
 
-AllAnimationsEverywhereTileMapPlacementVisitor* AllAnimationsEverywhereTileMapPlacementVisitor_new(void);
-void AllAnimationsEverywhereTileMapPlacementVisitor_visit(AllAnimationsEverywhereTileMapPlacementVisitor* this, TiledMap* lastMap, int32_t** mapData);
+
+void AllAnimationsEverywhereTileMapPlacementVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void AllAnimationsEverywhereTileMapPlacementVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("AllAnimationsEverywhereTileMapPlacementVisitor", "TileMapPlacementVisitor");
+    java_register_method("AllAnimationsEverywhereTileMapPlacementVisitor", "<new>", (void*) AllAnimationsEverywhereTileMapPlacementVisitor_new);
+    java_register_method("AllAnimationsEverywhereTileMapPlacementVisitor", "visit", (void*) AllAnimationsEverywhereTileMapPlacementVisitor_visit);
+}
 
 void AllAnimationsEverywhereTileMapPlacementVisitor_init(AllAnimationsEverywhereTileMapPlacementVisitor* this) {
+    AllAnimationsEverywhereTileMapPlacementVisitor_register();
     TileMapPlacementVisitor_init(&this->base);
 }
 
 AllAnimationsEverywhereTileMapPlacementVisitor* AllAnimationsEverywhereTileMapPlacementVisitor_new(void) {
-    AllAnimationsEverywhereTileMapPlacementVisitor* this = calloc(1, sizeof(AllAnimationsEverywhereTileMapPlacementVisitor));
+    AllAnimationsEverywhereTileMapPlacementVisitor* this = java_object_alloc(sizeof(AllAnimationsEverywhereTileMapPlacementVisitor), "AllAnimationsEverywhereTileMapPlacementVisitor");
     AllAnimationsEverywhereTileMapPlacementVisitor_init(this);
     return this;
 }

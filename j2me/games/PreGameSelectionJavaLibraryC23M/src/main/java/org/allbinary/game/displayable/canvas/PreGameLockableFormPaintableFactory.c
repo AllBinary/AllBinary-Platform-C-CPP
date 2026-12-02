@@ -1,44 +1,31 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.displayable.canvas
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/displayable/canvas/PreGameLockableFormPaintableFactory.h"
 #include "org/allbinary/graphics/form/ItemPaintable.h"
-#include "org/allbinary/graphics/form/ItemPaintableFactory.h"
 #include "org/allbinary/graphics/form/PaintableForm.h"
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
-
-typedef struct PreGameLockableFormPaintableFactory PreGameLockableFormPaintableFactory;
-struct PreGameLockableFormPaintableFactory {
-    ItemPaintableFactory base;
-    int32_t lockedIndex;
-};
+#include "org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h"
 
 
-PreGameLockableFormPaintableFactory* PreGameLockableFormPaintableFactory_new(int32_t lockedIndex);
 
-void PreGameLockableFormPaintableFactory_init(PreGameLockableFormPaintableFactory* this, int32_t lockedIndex);
-ItemPaintable* PreGameLockableFormPaintableFactory_getInstanceItemPaintable(PreGameLockableFormPaintableFactory* this, PaintableForm* paintableForm);
+
+
+void PreGameLockableFormPaintableFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PreGameLockableFormPaintableFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PreGameLockableFormPaintableFactory", "ItemPaintableFactory");
+    java_register_method("PreGameLockableFormPaintableFactory", "getInstanceItemPaintable", (void*) PreGameLockableFormPaintableFactory_getInstanceItemPaintable);
+}
 
 static void PreGameLockableFormPaintableFactory_initFields(PreGameLockableFormPaintableFactory* this) {
     
@@ -46,13 +33,14 @@ static void PreGameLockableFormPaintableFactory_initFields(PreGameLockableFormPa
 
 
 void PreGameLockableFormPaintableFactory_init(PreGameLockableFormPaintableFactory* this, int32_t lockedIndex) {
+    PreGameLockableFormPaintableFactory_register();
     ItemPaintableFactory_init(&this->base);
     PreGameLockableFormPaintableFactory_initFields(this);
         this->lockedIndex = lockedIndex;
 }
 
 PreGameLockableFormPaintableFactory* PreGameLockableFormPaintableFactory_new(int32_t lockedIndex) {
-    PreGameLockableFormPaintableFactory* this = calloc(1, sizeof(PreGameLockableFormPaintableFactory));
+    PreGameLockableFormPaintableFactory* this = java_object_alloc(sizeof(PreGameLockableFormPaintableFactory), "PreGameLockableFormPaintableFactory");
     PreGameLockableFormPaintableFactory_init(this, lockedIndex);
     return this;
 }

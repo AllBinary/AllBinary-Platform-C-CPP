@@ -1,58 +1,46 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct CustomMapGeneratorBaseFactory CustomMapGeneratorBaseFactory;
-struct CustomMapGeneratorBaseFactory {
-    char unused;
-};
 
 static CustomMapGeneratorBaseFactory* CustomMapGeneratorBaseFactory_instance;
 
-CustomMapGeneratorBaseFactory* CustomMapGeneratorBaseFactory_new(void);
-CustomMapGeneratorBaseFactory* CustomMapGeneratorBaseFactory_getInstance(void);
 
-void CustomMapGeneratorBaseFactory_init(CustomMapGeneratorBaseFactory* this);
-CustomMapGeneratorBase* CustomMapGeneratorBaseFactory_create(CustomMapGeneratorBaseFactory* this, RaceTrackGeographicMap* raceTrackGeographicMap);
 
-// Static fields with runtime initializers: call this once at startup
+
 void CustomMapGeneratorBaseFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     CustomMapGeneratorBaseFactory_instance = CustomMapGeneratorBaseFactory_new();
+}
+
+void CustomMapGeneratorBaseFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CustomMapGeneratorBaseFactory", nullptr);
+    java_register_method("CustomMapGeneratorBaseFactory", "<new>", (void*) CustomMapGeneratorBaseFactory_new);
+    java_register_method("CustomMapGeneratorBaseFactory", "create", (void*) CustomMapGeneratorBaseFactory_create);
 }
 
 
 CustomMapGeneratorBaseFactory* CustomMapGeneratorBaseFactory_getInstance(void) {
-        return CustomMapGeneratorBaseFactory_instance;
+        return (CustomMapGeneratorBaseFactory_staticInit(), CustomMapGeneratorBaseFactory_instance);
 }
 
 
 void CustomMapGeneratorBaseFactory_init(CustomMapGeneratorBaseFactory* this) {
+    CustomMapGeneratorBaseFactory_register();
 }
 
 CustomMapGeneratorBaseFactory* CustomMapGeneratorBaseFactory_new(void) {
-    CustomMapGeneratorBaseFactory* this = calloc(1, sizeof(CustomMapGeneratorBaseFactory));
+    CustomMapGeneratorBaseFactory* this = java_object_alloc(sizeof(CustomMapGeneratorBaseFactory), "CustomMapGeneratorBaseFactory");
     CustomMapGeneratorBaseFactory_init(this);
     return this;
 }

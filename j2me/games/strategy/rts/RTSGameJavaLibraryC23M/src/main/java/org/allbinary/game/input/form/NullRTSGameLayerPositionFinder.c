@@ -1,62 +1,50 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#include "org/allbinary/game/input/form/NullRTSGameLayerPositionFinder.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#endif
 
-typedef struct NullRTSGameLayerPositionFinder NullRTSGameLayerPositionFinder;
-struct NullRTSGameLayerPositionFinder {
-    LayerPositionFinderInterface LayerPositionFinderInterface_interface;
-};
 
 static NullRTSGameLayerPositionFinder* NullRTSGameLayerPositionFinder_instance;
 
-NullRTSGameLayerPositionFinder* NullRTSGameLayerPositionFinder_new(void);
-NullRTSGameLayerPositionFinder* NullRTSGameLayerPositionFinder_getInstance(void);
 
-void NullRTSGameLayerPositionFinder_init(NullRTSGameLayerPositionFinder* this);
-AllBinaryLayer* NullRTSGameLayerPositionFinder_getLayerInterface(NullRTSGameLayerPositionFinder* this, GeographicMapCellPosition* geographicMapCellPosition);
 
-// Static fields with runtime initializers: call this once at startup
+
 void NullRTSGameLayerPositionFinder_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     NullRTSGameLayerPositionFinder_instance = NullRTSGameLayerPositionFinder_new();
+}
+
+void NullRTSGameLayerPositionFinder_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("NullRTSGameLayerPositionFinder", nullptr);
+    java_register_method("NullRTSGameLayerPositionFinder", "<new>", (void*) NullRTSGameLayerPositionFinder_new);
+    java_register_method("NullRTSGameLayerPositionFinder", "getLayerInterface", (void*) NullRTSGameLayerPositionFinder_getLayerInterface);
 }
 
 
 NullRTSGameLayerPositionFinder* NullRTSGameLayerPositionFinder_getInstance(void) {
-        return NullRTSGameLayerPositionFinder_instance;
+        return (NullRTSGameLayerPositionFinder_staticInit(), NullRTSGameLayerPositionFinder_instance);
 }
 
 
 void NullRTSGameLayerPositionFinder_init(NullRTSGameLayerPositionFinder* this) {
+    NullRTSGameLayerPositionFinder_register();
 }
 
 NullRTSGameLayerPositionFinder* NullRTSGameLayerPositionFinder_new(void) {
-    NullRTSGameLayerPositionFinder* this = calloc(1, sizeof(NullRTSGameLayerPositionFinder));
+    NullRTSGameLayerPositionFinder* this = java_object_alloc(sizeof(NullRTSGameLayerPositionFinder), "NullRTSGameLayerPositionFinder");
     NullRTSGameLayerPositionFinder_init(this);
     return this;
 }

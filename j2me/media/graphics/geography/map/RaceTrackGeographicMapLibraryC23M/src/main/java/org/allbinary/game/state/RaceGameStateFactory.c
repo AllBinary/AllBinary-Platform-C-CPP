@@ -1,45 +1,36 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.state
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/state/RaceGameStateFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
+#include "org/allbinary/game/state/GameStateFactory.h"
+#include "org/allbinary/game/state/GameState.h"
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
 
-typedef struct RaceGameStateFactory RaceGameStateFactory;
-struct RaceGameStateFactory {
-    GameState* START_GAME_STATE;
-    GameState* YELLOW_LIGHT_GAME_STATE;
-    GameState* RED_LIGHT_GAME_STATE;
-};
 
-static Any* RaceGameStateFactory_instance;
+static void* RaceGameStateFactory_instance;
 
-RaceGameStateFactory* RaceGameStateFactory_new(void);
-RaceGameStateFactory* RaceGameStateFactory_getInstance(void);
 
-// Static fields with runtime initializers: call this once at startup
 void RaceGameStateFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     RaceGameStateFactory_instance = NullUtil_getInstance()->NULL_OBJECT;
+}
+
+void RaceGameStateFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RaceGameStateFactory", nullptr);
+    java_register_method("RaceGameStateFactory", "<new>", (void*) RaceGameStateFactory_new);
 }
 
 static void RaceGameStateFactory_initFields(RaceGameStateFactory* this) {
@@ -49,20 +40,21 @@ static void RaceGameStateFactory_initFields(RaceGameStateFactory* this) {
 }
 
 void RaceGameStateFactory_init(RaceGameStateFactory* this) {
+    RaceGameStateFactory_register();
     RaceGameStateFactory_initFields(this);
 }
 
 RaceGameStateFactory* RaceGameStateFactory_new(void) {
-    RaceGameStateFactory* this = calloc(1, sizeof(RaceGameStateFactory));
+    RaceGameStateFactory* this = java_object_alloc(sizeof(RaceGameStateFactory), "RaceGameStateFactory");
     RaceGameStateFactory_init(this);
     return this;
 }
 
 
 RaceGameStateFactory* RaceGameStateFactory_getInstance(void) {
-        if (RaceGameStateFactory_instance == NullUtil_getInstance()->NULL_OBJECT) {
+        if ((RaceGameStateFactory_staticInit(), RaceGameStateFactory_instance) == NullUtil_getInstance()->NULL_OBJECT) {
             RaceGameStateFactory_instance = RaceGameStateFactory_new();
         }
-        return ((RaceGameStateFactory*) RaceGameStateFactory_instance);
+        return ((RaceGameStateFactory*) (RaceGameStateFactory_staticInit(), RaceGameStateFactory_instance));
 }
 

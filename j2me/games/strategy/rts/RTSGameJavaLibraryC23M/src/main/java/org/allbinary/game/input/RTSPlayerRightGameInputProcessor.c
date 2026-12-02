@@ -1,50 +1,40 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/RTSPlayerRightGameInputProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/game/input/RTSPlayerGameInputProcessor.h"
-
-typedef struct RTSPlayerRightGameInputProcessor RTSPlayerRightGameInputProcessor;
-struct RTSPlayerRightGameInputProcessor {
-    RTSPlayerGameInputProcessor base;
-};
+#include "org/allbinary/game/input/RTSPlayerGameInput.h"
 
 
-RTSPlayerRightGameInputProcessor* RTSPlayerRightGameInputProcessor_new(RTSPlayerGameInput* rtsPlayerGameInput);
 
-void RTSPlayerRightGameInputProcessor_init(RTSPlayerRightGameInputProcessor* this, RTSPlayerGameInput* rtsPlayerGameInput);
-void RTSPlayerRightGameInputProcessor_processEvent(RTSPlayerRightGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
+
+void RTSPlayerRightGameInputProcessor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RTSPlayerRightGameInputProcessor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSPlayerRightGameInputProcessor", "RTSPlayerGameInputProcessor");
+    java_register_method("RTSPlayerRightGameInputProcessor", "processEvent", (void*) RTSPlayerRightGameInputProcessor_processEvent);
+}
 
 
 void RTSPlayerRightGameInputProcessor_init(RTSPlayerRightGameInputProcessor* this, RTSPlayerGameInput* rtsPlayerGameInput) {
+    RTSPlayerRightGameInputProcessor_register();
         RTSPlayerGameInputProcessor_init(&this->base, rtsPlayerGameInput);
 }
 
 RTSPlayerRightGameInputProcessor* RTSPlayerRightGameInputProcessor_new(RTSPlayerGameInput* rtsPlayerGameInput) {
-    RTSPlayerRightGameInputProcessor* this = calloc(1, sizeof(RTSPlayerRightGameInputProcessor));
+    RTSPlayerRightGameInputProcessor* this = java_object_alloc(sizeof(RTSPlayerRightGameInputProcessor), "RTSPlayerRightGameInputProcessor");
     RTSPlayerRightGameInputProcessor_init(this, rtsPlayerGameInput);
     return this;
 }
@@ -52,6 +42,6 @@ RTSPlayerRightGameInputProcessor* RTSPlayerRightGameInputProcessor_new(RTSPlayer
 
 // throws Exception
 void RTSPlayerRightGameInputProcessor_processEvent(RTSPlayerRightGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-        RTSPlayerGameInput_right(this->rtsPlayerGameInput);
+        RTSPlayerGameInput_right(this->base.rtsPlayerGameInput);
 }
 

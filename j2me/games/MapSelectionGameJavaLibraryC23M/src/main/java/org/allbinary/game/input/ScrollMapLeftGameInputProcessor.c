@@ -1,50 +1,40 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/ScrollMapLeftGameInputProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/game/input/ScrollMapGameInputProcessor.h"
-
-typedef struct ScrollMapLeftGameInputProcessor ScrollMapLeftGameInputProcessor;
-struct ScrollMapLeftGameInputProcessor {
-    ScrollMapGameInputProcessor base;
-};
+#include "org/allbinary/game/input/ScrollMapPlayerGameInput.h"
 
 
-ScrollMapLeftGameInputProcessor* ScrollMapLeftGameInputProcessor_new(ScrollMapPlayerGameInput* scrollMapPlayerGameInput);
 
-void ScrollMapLeftGameInputProcessor_init(ScrollMapLeftGameInputProcessor* this, ScrollMapPlayerGameInput* scrollMapPlayerGameInput);
-void ScrollMapLeftGameInputProcessor_processEvent(ScrollMapLeftGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
+
+void ScrollMapLeftGameInputProcessor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void ScrollMapLeftGameInputProcessor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ScrollMapLeftGameInputProcessor", "ScrollMapGameInputProcessor");
+    java_register_method("ScrollMapLeftGameInputProcessor", "processEvent", (void*) ScrollMapLeftGameInputProcessor_processEvent);
+}
 
 
 void ScrollMapLeftGameInputProcessor_init(ScrollMapLeftGameInputProcessor* this, ScrollMapPlayerGameInput* scrollMapPlayerGameInput) {
+    ScrollMapLeftGameInputProcessor_register();
         ScrollMapGameInputProcessor_init(&this->base, scrollMapPlayerGameInput);
 }
 
 ScrollMapLeftGameInputProcessor* ScrollMapLeftGameInputProcessor_new(ScrollMapPlayerGameInput* scrollMapPlayerGameInput) {
-    ScrollMapLeftGameInputProcessor* this = calloc(1, sizeof(ScrollMapLeftGameInputProcessor));
+    ScrollMapLeftGameInputProcessor* this = java_object_alloc(sizeof(ScrollMapLeftGameInputProcessor), "ScrollMapLeftGameInputProcessor");
     ScrollMapLeftGameInputProcessor_init(this, scrollMapPlayerGameInput);
     return this;
 }
@@ -52,6 +42,6 @@ ScrollMapLeftGameInputProcessor* ScrollMapLeftGameInputProcessor_new(ScrollMapPl
 
 // throws Exception
 void ScrollMapLeftGameInputProcessor_processEvent(ScrollMapLeftGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-        ScrollMapPlayerGameInput_left(this->scrollMapPlayerGameInput);
+        ScrollMapPlayerGameInput_left(this->base.scrollMapPlayerGameInput);
 }
 

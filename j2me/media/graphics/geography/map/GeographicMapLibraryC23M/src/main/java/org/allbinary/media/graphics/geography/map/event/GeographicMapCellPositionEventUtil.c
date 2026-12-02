@@ -1,43 +1,36 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.event
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventUtil.h"
 #include "org/allbinary/graphics/CellPositionFactory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h"
+#if __has_include("org/allbinary/graphics/CellPositionFactory.h")
+#include "org/allbinary/graphics/CellPositionFactory.h"
+#endif
 
-typedef struct GeographicMapCellPositionEventUtil GeographicMapCellPositionEventUtil;
-struct GeographicMapCellPositionEventUtil {
-    GeographicMapCellPositionEvent* geographicMapCellPositionEvent;
-    GeographicMapCellPositionEventHandler* geographicMapCellPositionEventHandler;
-};
 
 
-GeographicMapCellPositionEventUtil* GeographicMapCellPositionEventUtil_new(Any* anyType);
 
-void GeographicMapCellPositionEventUtil_init(GeographicMapCellPositionEventUtil* this, Any* anyType);
-void GeographicMapCellPositionEventUtil_update(GeographicMapCellPositionEventUtil* this, GeographicMapCellPositionTracking* geographicMapCellPositionTracking);
-void GeographicMapCellPositionEventUtil_remove(GeographicMapCellPositionEventUtil* this, GeographicMapCellPositionTracking* geographicMapCellPositionTracking);
+
+
+void GeographicMapCellPositionEventUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void GeographicMapCellPositionEventUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapCellPositionEventUtil", nullptr);
+    java_register_method("GeographicMapCellPositionEventUtil", "update", (void*) GeographicMapCellPositionEventUtil_update);
+    java_register_method("GeographicMapCellPositionEventUtil", "remove", (void*) GeographicMapCellPositionEventUtil_remove);
+}
 
 static void GeographicMapCellPositionEventUtil_initFields(GeographicMapCellPositionEventUtil* this) {
     
@@ -45,13 +38,14 @@ static void GeographicMapCellPositionEventUtil_initFields(GeographicMapCellPosit
 }
 
 
-void GeographicMapCellPositionEventUtil_init(GeographicMapCellPositionEventUtil* this, Any* anyType) {
+void GeographicMapCellPositionEventUtil_init(GeographicMapCellPositionEventUtil* this, void* anyType) {
+    GeographicMapCellPositionEventUtil_register();
     GeographicMapCellPositionEventUtil_initFields(this);
         this->geographicMapCellPositionEvent = GeographicMapCellPositionEvent_new(anyType, CellPositionFactory_getInstance()->NONE);
 }
 
-GeographicMapCellPositionEventUtil* GeographicMapCellPositionEventUtil_new(Any* anyType) {
-    GeographicMapCellPositionEventUtil* this = calloc(1, sizeof(GeographicMapCellPositionEventUtil));
+GeographicMapCellPositionEventUtil* GeographicMapCellPositionEventUtil_new(void* anyType) {
+    GeographicMapCellPositionEventUtil* this = java_object_alloc(sizeof(GeographicMapCellPositionEventUtil), "GeographicMapCellPositionEventUtil");
     GeographicMapCellPositionEventUtil_init(this, anyType);
     return this;
 }

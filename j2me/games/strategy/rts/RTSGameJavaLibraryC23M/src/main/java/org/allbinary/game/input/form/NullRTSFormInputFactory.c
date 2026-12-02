@@ -1,56 +1,46 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/NullRTSFormInputFactory.h"
 #include "org/allbinary/game/identification/BasicGroupFactory.h"
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#if __has_include("org/allbinary/game/identification/BasicGroupFactory.h")
+#include "org/allbinary/game/identification/BasicGroupFactory.h"
+#endif
 
-typedef struct NullRTSFormInputFactory NullRTSFormInputFactory;
-struct NullRTSFormInputFactory {
-    char unused;
-};
 
 static RTSFormInput* NullRTSFormInputFactory_SINGLETON;
 
-NullRTSFormInputFactory* NullRTSFormInputFactory_new(void);
-RTSFormInput* NullRTSFormInputFactory_getInstance(void);
 
-// Static fields with runtime initializers: call this once at startup
 void NullRTSFormInputFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     NullRTSFormInputFactory_SINGLETON = RTSFormInput_new(BasicGroupFactory_getInstance()->NONE_ARRAY);
 }
 
+void NullRTSFormInputFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("NullRTSFormInputFactory", nullptr);
+    java_register_method("NullRTSFormInputFactory", "<new>", (void*) NullRTSFormInputFactory_new);
+}
+
 void NullRTSFormInputFactory_init(NullRTSFormInputFactory* this) {
+    NullRTSFormInputFactory_register();
 }
 
 NullRTSFormInputFactory* NullRTSFormInputFactory_new(void) {
-    NullRTSFormInputFactory* this = calloc(1, sizeof(NullRTSFormInputFactory));
+    NullRTSFormInputFactory* this = java_object_alloc(sizeof(NullRTSFormInputFactory), "NullRTSFormInputFactory");
     NullRTSFormInputFactory_init(this);
     return this;
 }
 
 
 RTSFormInput* NullRTSFormInputFactory_getInstance(void) {
-        return NullRTSFormInputFactory_SINGLETON;
+        return (NullRTSFormInputFactory_staticInit(), NullRTSFormInputFactory_SINGLETON);
 }
 

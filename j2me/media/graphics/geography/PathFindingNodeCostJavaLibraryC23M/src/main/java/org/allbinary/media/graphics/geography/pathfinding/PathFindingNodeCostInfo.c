@@ -1,52 +1,45 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2006 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonLabels.h"
-#include "org/allbinary/media/graphics/geography/pathfinding/Comparable.h"
-
-typedef struct PathFindingNodeCostInfo PathFindingNodeCostInfo;
-struct PathFindingNodeCostInfo {
-    Comparable Comparable_interface;
-    PathFindingNodeCostInfoData* pathFindingNodeCostInfoData;
-    int64_t costFromStartP;
-    int64_t costToEndP;
-    int64_t totalCostP;
-};
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.h"
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
 
 
-PathFindingNodeCostInfo* PathFindingNodeCostInfo_new(int64_t costFromStart, int64_t costToGoal);
 
-void PathFindingNodeCostInfo_init(PathFindingNodeCostInfo* this, int64_t costFromStart, int64_t costToGoal);
-void PathFindingNodeCostInfo_setCostToEnd(PathFindingNodeCostInfo* this, int64_t costToEnd);
-void PathFindingNodeCostInfo_setTotalCost(PathFindingNodeCostInfo* this, int64_t totalCost);
-void PathFindingNodeCostInfo_setCalculatedTotalCost(PathFindingNodeCostInfo* this);
-void PathFindingNodeCostInfo_setCostFromStart(PathFindingNodeCostInfo* this, int64_t cost);
-void PathFindingNodeCostInfo_addCostFromStart(PathFindingNodeCostInfo* this, int64_t cost);
-int32_t PathFindingNodeCostInfo_compareTo(PathFindingNodeCostInfo* this, PathFindingNodeCostInfo* pathFindingNodeCostInfo);
-const char* PathFindingNodeCostInfo_toString(PathFindingNodeCostInfo* this);
+
+
+
+
+
+
+
+
+void PathFindingNodeCostInfo_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathFindingNodeCostInfo_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFindingNodeCostInfo", nullptr);
+    java_register_method("PathFindingNodeCostInfo", "setCostToEnd", (void*) PathFindingNodeCostInfo_setCostToEnd);
+    java_register_method("PathFindingNodeCostInfo", "setTotalCost", (void*) PathFindingNodeCostInfo_setTotalCost);
+    java_register_method("PathFindingNodeCostInfo", "setCalculatedTotalCost", (void*) PathFindingNodeCostInfo_setCalculatedTotalCost);
+    java_register_method("PathFindingNodeCostInfo", "setCostFromStart", (void*) PathFindingNodeCostInfo_setCostFromStart);
+    java_register_method("PathFindingNodeCostInfo", "addCostFromStart", (void*) PathFindingNodeCostInfo_addCostFromStart);
+    java_register_method("PathFindingNodeCostInfo", "compareTo", (void*) PathFindingNodeCostInfo_compareTo);
+    java_register_method("PathFindingNodeCostInfo", "toString", (void*) PathFindingNodeCostInfo_toString);
+}
 
 static void PathFindingNodeCostInfo_initFields(PathFindingNodeCostInfo* this) {
     this->pathFindingNodeCostInfoData = PathFindingNodeCostInfoData_getInstance();
@@ -57,6 +50,7 @@ static void PathFindingNodeCostInfo_initFields(PathFindingNodeCostInfo* this) {
 
 
 void PathFindingNodeCostInfo_init(PathFindingNodeCostInfo* this, int64_t costFromStart, int64_t costToGoal) {
+    PathFindingNodeCostInfo_register();
     PathFindingNodeCostInfo_initFields(this);
         this->costFromStartP = costFromStart;
         this->costToEndP = costToGoal;
@@ -64,7 +58,7 @@ void PathFindingNodeCostInfo_init(PathFindingNodeCostInfo* this, int64_t costFro
 }
 
 PathFindingNodeCostInfo* PathFindingNodeCostInfo_new(int64_t costFromStart, int64_t costToGoal) {
-    PathFindingNodeCostInfo* this = calloc(1, sizeof(PathFindingNodeCostInfo));
+    PathFindingNodeCostInfo* this = java_object_alloc(sizeof(PathFindingNodeCostInfo), "PathFindingNodeCostInfo");
     PathFindingNodeCostInfo_init(this, costFromStart, costToGoal);
     return this;
 }
@@ -83,7 +77,7 @@ void PathFindingNodeCostInfo_setTotalCost(PathFindingNodeCostInfo* this, int64_t
 // throws Exception
 void PathFindingNodeCostInfo_setCalculatedTotalCost(PathFindingNodeCostInfo* this) {
         this->totalCostP = this->costFromStartP + this->costToEndP;
-        if (this->totalCostP > this->pathFindingNodeCostInfoData->MAX_NODE_COST) {
+        if (this->totalCostP > ((int64_t) this->pathFindingNodeCostInfoData->MAX_NODE_COST)) {
             java_throw(java_exception_new("Exception", "Max Cost Exceeded"));
         }
 }
@@ -119,6 +113,6 @@ const char* PathFindingNodeCostInfo_toString(PathFindingNodeCostInfo* this) {
         StringMaker_appendlong(stringBuffer, this->costToEndP);
         StringMaker_append(stringBuffer, " TotalCost: ");
         StringMaker_appendlong(stringBuffer, this->totalCostP);
-        return StringMaker_toString(stringBuffer);
+        return java_string_of(stringBuffer);
 }
 

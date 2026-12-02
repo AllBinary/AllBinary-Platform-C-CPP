@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/AssignWaypointsUtil.h"
 #include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
@@ -33,56 +10,99 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
+#if __has_include("org/allbinary/game/input/form/WaypointBehaviorBase.h")
+#include "org/allbinary/game/input/form/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/unit/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/unit/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointBehaviorBase.h")
+#include "org/allbinary/util/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointBehaviorBase.h")
+#include "org/allbinary/string/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/WaypointBehaviorBase.h")
+#include "org/allbinary/logic/communication/log/WaypointBehaviorBase.h"
+#endif
 
-typedef struct AssignWaypointsUtil AssignWaypointsUtil;
-struct AssignWaypointsUtil {
-    LogUtil* logUtil;
-    RTSLayerEvent* WAYPOINT_EVENT;
-};
 
 static AssignWaypointsUtil* AssignWaypointsUtil_instance;
 
-AssignWaypointsUtil* AssignWaypointsUtil_new(void);
-AssignWaypointsUtil* AssignWaypointsUtil_getInstance(void);
-void AssignWaypointsUtil_set(AssignWaypointsUtil* this, UnitLayer* unitLayer, AdvancedRTSGameLayer* ownerAdvancedRTSGameLayer);
 
-// Static fields with runtime initializers: call this once at startup
+
 void AssignWaypointsUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     AssignWaypointsUtil_instance = AssignWaypointsUtil_new();
+}
+
+void AssignWaypointsUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("AssignWaypointsUtil", nullptr);
+    java_register_method("AssignWaypointsUtil", "<new>", (void*) AssignWaypointsUtil_new);
+    java_register_method("AssignWaypointsUtil", "set", (void*) AssignWaypointsUtil_set);
 }
 
 static void AssignWaypointsUtil_initFields(AssignWaypointsUtil* this) {
     this->logUtil = LogUtil_getInstance();
-    this->WAYPOINT_EVENT = RTSLayerEvent_new(NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
+    this->WAYPOINT_EVENT = RTSLayerEvent_new((NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER));
 }
 
 void AssignWaypointsUtil_init(AssignWaypointsUtil* this) {
+    AssignWaypointsUtil_register();
     AssignWaypointsUtil_initFields(this);
 }
 
 AssignWaypointsUtil* AssignWaypointsUtil_new(void) {
-    AssignWaypointsUtil* this = calloc(1, sizeof(AssignWaypointsUtil));
+    AssignWaypointsUtil* this = java_object_alloc(sizeof(AssignWaypointsUtil), "AssignWaypointsUtil");
     AssignWaypointsUtil_init(this);
     return this;
 }
 
 
 AssignWaypointsUtil* AssignWaypointsUtil_getInstance(void) {
-        return AssignWaypointsUtil_instance;
+        return (AssignWaypointsUtil_staticInit(), AssignWaypointsUtil_instance);
 }
 
 
 void AssignWaypointsUtil_set(AssignWaypointsUtil* this, UnitLayer* unitLayer, AdvancedRTSGameLayer* ownerAdvancedRTSGameLayer) {
         JAVA_TRY {
-            BasicArrayList* list = JAVA_CALL(AdvancedRTSGameLayer_getWaypointBehavior(ownerAdvancedRTSGameLayer), getOwnedWaypointList);
-            UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) UnitLayer_getWaypointBehavior(unitLayer));
+            BasicArrayList* list = WaypointBehaviorBase_getOwnedWaypointList(AdvancedRTSGameLayer_getWaypointBehavior(ownerAdvancedRTSGameLayer));
+            UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) AdvancedRTSGameLayer_getWaypointBehavior(unitLayer));
             for (int32_t index = BasicArrayList_size(list) - 1; index >= 0; index--) {
-                RTSLayer* waypointLayer = ((RTSLayer*) BasicArrayList_get(list, index));
-                RTSLayerEvent_setRtsLayer(this->WAYPOINT_EVENT, waypointLayer);
+                RTSLayer* ownedWaypointLayer = ((RTSLayer*) BasicArrayList_get(list, index));
+                RTSLayerEvent_setRtsLayer(this->WAYPOINT_EVENT, ownedWaypointLayer);
                 UnitWaypointBehavior_onWaypointEvent(unitWaypointBehavior, this->WAYPOINT_EVENT);
             }
             PathFindingLayerInterface* waypointLayer = PrimaryWaypointHelper_getWaypointLayer(PrimaryWaypointHelper_getInstance());
-            if (waypointLayer != NullPathFindingLayer_NULL_PATH_FINDING_LAYER) {
+            if (waypointLayer != (NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER)) {
                 RTSLayerEvent_setRtsLayer(this->WAYPOINT_EVENT, waypointLayer);
                 UnitWaypointBehavior_onWaypointEvent(unitWaypointBehavior, this->WAYPOINT_EVENT);
             }

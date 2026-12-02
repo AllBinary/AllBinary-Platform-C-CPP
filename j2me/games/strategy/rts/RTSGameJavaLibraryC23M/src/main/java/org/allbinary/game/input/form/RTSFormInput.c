@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/RTSFormInput.h"
 #include "org/allbinary/game/identification/GroupCommonFactory.h"
 #include "org/allbinary/game/layer/RTSLayer.h"
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
@@ -43,42 +20,95 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
+#if __has_include("org/allbinary/direction/DirectionFactory.h")
+#include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/direction/DirectionFactory.h")
+#include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct RTSFormInput RTSFormInput;
-struct RTSFormInput {
-    LogUtil* logUtil;
-    GroupCommonFactory* groupCommonFactory;
-    ABHashtable* hashtable;
-    CollidableDestroyableDamageableLayer** newUnconstructedRTSLayerInterfaceArray;
-    Group** groupInterfaceArray;
-    GeographicMapCellPosition* selectedGeographicCellPosition;
-    bool stickyItemSelected;
-    int32_t selectedStickyItemIndex;
-    ABCustomItem* selectedStickyItem;
-};
 
 
-RTSFormInput* RTSFormInput_new(Group** groupInterfaceArray);
 
-void RTSFormInput_init(RTSFormInput* this, Group** groupInterfaceArray);
-void RTSFormInput_setAllBinaryGameLayerManager(RTSFormInput* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void RTSFormInput_processAtPoint(RTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, GPoint* point);
-void RTSFormInput_process(RTSFormInput* this, AllBinaryLayerManager* layerManager);
-void RTSFormInput_processGameSpecific(RTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t index);
-bool RTSFormInput_processSticky(RTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, GPoint* point);
-void RTSFormInput_processStickyGameSpecific(RTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t index);
-ABCustomItem* RTSFormInput_getItemAt(RTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, GPoint* point);
-int32_t RTSFormInput_getIndexAt(RTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, GPoint* point);
-CollidableDestroyableDamageableLayer* RTSFormInput_getInstance(RTSFormInput* this, AllBinaryLayerManager* layerManager, ABCustomItem* aItem, GeographicMapCellPosition* geographicMapCellPosition);
-GeographicMapCellPosition* RTSFormInput_getSelectedGeographicCellPosition(RTSFormInput* this);
-void RTSFormInput_setSelectedGeographicCellPosition(RTSFormInput* this, GeographicMapCellPosition* selectedGeographicCellPosition);
-bool RTSFormInput_isStickyItemSelected(RTSFormInput* this);
-void RTSFormInput_setStickyItemSelected(RTSFormInput* this, bool stickyItemSelected);
-ABCustomItem* RTSFormInput_getSelectedStickyItem(RTSFormInput* this);
-void RTSFormInput_setSelectedStickyItem(RTSFormInput* this, ABCustomItem* selectedStickyItem);
-int32_t RTSFormInput_getSelectedStickyItemIndex(RTSFormInput* this);
-void RTSFormInput_setSelectedStickyItemIndex(RTSFormInput* this, int32_t selectedStickyItemIndex);
-ABHashtable* RTSFormInput_getHashtable(RTSFormInput* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void RTSFormInput_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RTSFormInput_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSFormInput", nullptr);
+    java_register_method("RTSFormInput", "setAllBinaryGameLayerManager", (void*) RTSFormInput_setAllBinaryGameLayerManager);
+    java_register_method("RTSFormInput", "processAtPoint", (void*) RTSFormInput_processAtPoint);
+    java_register_method("RTSFormInput", "process", (void*) RTSFormInput_process);
+    java_register_method("RTSFormInput", "processGameSpecific", (void*) RTSFormInput_processGameSpecific);
+    java_register_method("RTSFormInput", "processSticky", (void*) RTSFormInput_processSticky);
+    java_register_method("RTSFormInput", "processStickyGameSpecific", (void*) RTSFormInput_processStickyGameSpecific);
+    java_register_method("RTSFormInput", "getItemAt", (void*) RTSFormInput_getItemAt);
+    java_register_method("RTSFormInput", "getIndexAt", (void*) RTSFormInput_getIndexAt);
+    java_register_method("RTSFormInput", "getInstance", (void*) RTSFormInput_getInstance);
+    java_register_method("RTSFormInput", "getSelectedGeographicCellPosition", (void*) RTSFormInput_getSelectedGeographicCellPosition);
+    java_register_method("RTSFormInput", "setSelectedGeographicCellPosition", (void*) RTSFormInput_setSelectedGeographicCellPosition);
+    java_register_method("RTSFormInput", "isStickyItemSelected", (void*) RTSFormInput_isStickyItemSelected);
+    java_register_method("RTSFormInput", "setStickyItemSelected", (void*) RTSFormInput_setStickyItemSelected);
+    java_register_method("RTSFormInput", "getSelectedStickyItem", (void*) RTSFormInput_getSelectedStickyItem);
+    java_register_method("RTSFormInput", "setSelectedStickyItem", (void*) RTSFormInput_setSelectedStickyItem);
+    java_register_method("RTSFormInput", "getSelectedStickyItemIndex", (void*) RTSFormInput_getSelectedStickyItemIndex);
+    java_register_method("RTSFormInput", "setSelectedStickyItemIndex", (void*) RTSFormInput_setSelectedStickyItemIndex);
+    java_register_method("RTSFormInput", "getHashtable", (void*) RTSFormInput_getHashtable);
+}
 
 static void RTSFormInput_initFields(RTSFormInput* this) {
     this->logUtil = LogUtil_getInstance();
@@ -86,7 +116,7 @@ static void RTSFormInput_initFields(RTSFormInput* this) {
     this->hashtable = StdUtil_createHashtable(StdUtil_getInstance());
     this->newUnconstructedRTSLayerInterfaceArray = ((CollidableDestroyableDamageableLayer**) java_array_new(sizeof(CollidableDestroyableDamageableLayer*), 7));
     
-    this->selectedGeographicCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this->selectedGeographicCellPosition = (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
     this->stickyItemSelected = false;
     this->selectedStickyItemIndex = 0;
     this->selectedStickyItem = ABCustomItem_getNullInstance();
@@ -94,6 +124,7 @@ static void RTSFormInput_initFields(RTSFormInput* this) {
 
 
 void RTSFormInput_init(RTSFormInput* this, Group** groupInterfaceArray) {
+    RTSFormInput_register();
     RTSFormInput_initFields(this);
         int32_t size = java_array_length(this->newUnconstructedRTSLayerInterfaceArray);
         for (int32_t index = 0; index < size; index++) {
@@ -107,7 +138,7 @@ void RTSFormInput_init(RTSFormInput* this, Group** groupInterfaceArray) {
 }
 
 RTSFormInput* RTSFormInput_new(Group** groupInterfaceArray) {
-    RTSFormInput* this = calloc(1, sizeof(RTSFormInput));
+    RTSFormInput* this = java_object_alloc(sizeof(RTSFormInput), "RTSFormInput");
     RTSFormInput_init(this, groupInterfaceArray);
     return this;
 }
@@ -124,7 +155,7 @@ void RTSFormInput_processAtPoint(RTSFormInput* this, CollidableDestroyableDamage
         if (index < 0) {
             return;
         }
-        ScrollSelectionForm* scrollSelectionForm = RTSPlayerLayerInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
+        ScrollSelectionForm* scrollSelectionForm = BuildMenuCompositeInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
         ABCustomItem* item = ScrollSelectionForm_get(scrollSelectionForm, index);
         if (item == nullptr) {
             return;
@@ -150,7 +181,7 @@ bool RTSFormInput_processSticky(RTSFormInput* this, CollidableDestroyableDamagea
         if (index < 0) {
             return false;
         }
-        ScrollSelectionForm* scrollSelectionForm = RTSPlayerLayerInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
+        ScrollSelectionForm* scrollSelectionForm = BuildMenuCompositeInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
         ABCustomItem* item = ScrollSelectionForm_get(scrollSelectionForm, index);
         if (item == nullptr) {
             return false;
@@ -167,16 +198,16 @@ void RTSFormInput_processStickyGameSpecific(RTSFormInput* this, CollidableDestro
 
 // throws Exception
 ABCustomItem* RTSFormInput_getItemAt(RTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, GPoint* point) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Point: "), append, StringUtil_toString(StringUtil_getInstance(), point)), toString), this, "getItemAt");
-        ScrollSelectionForm* scrollSelectionForm = RTSPlayerLayerInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Point: "), StringUtil_toString(StringUtil_getInstance(), point))), this, "getItemAt");
+        ScrollSelectionForm* scrollSelectionForm = BuildMenuCompositeInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
         return ScrollSelectionForm_getSelectedItem(scrollSelectionForm, point);
 }
 
 
 // throws Exception
 int32_t RTSFormInput_getIndexAt(RTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, GPoint* point) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Point: "), append, StringUtil_toString(StringUtil_getInstance(), point)), toString), this, "getItemAt");
-        ScrollSelectionForm* scrollSelectionForm = RTSPlayerLayerInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Point: "), StringUtil_toString(StringUtil_getInstance(), point))), this, "getItemAt");
+        ScrollSelectionForm* scrollSelectionForm = BuildMenuCompositeInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
         return ScrollSelectionForm_getSelectedIndexForPoint(scrollSelectionForm, point);
 }
 
@@ -184,10 +215,10 @@ int32_t RTSFormInput_getIndexAt(RTSFormInput* this, RTSPlayerLayerInterface* rts
 // throws Exception
 CollidableDestroyableDamageableLayer* RTSFormInput_getInstance(RTSFormInput* this, AllBinaryLayerManager* layerManager, ABCustomItem* aItem, GeographicMapCellPosition* geographicMapCellPosition) {
         LayerInterfaceFactoryImageItem* item = ((LayerInterfaceFactoryImageItem*) aItem);
-        LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface = ABCustomItem_getLayerInterfaceFactoryInterface(item);
+        LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface = LayerInterfaceFactoryImageItem_getLayerInterfaceFactoryInterface(item);
         GPoint* cellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
         if (layerInterfaceFactoryInterface != nullptr) {
-            ABHashtable_put(this->hashtable, AllBinaryGameLayerManager_ID, layerManager);
+            ABHashtable_put(this->hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), layerManager);
             return ((RTSLayer*) LayerInterfaceFactoryInterface_getNextInstance(layerInterfaceFactoryInterface, RTSFormInput_getHashtable(this), GPoint_getX(cellPoint), GPoint_getY(cellPoint), GPoint_getZ(cellPoint)));
         }
         return CollidableDestroyableDamageableLayer_getNullInstance();
@@ -200,7 +231,7 @@ GeographicMapCellPosition* RTSFormInput_getSelectedGeographicCellPosition(RTSFor
 
 
 void RTSFormInput_setSelectedGeographicCellPosition(RTSFormInput* this, GeographicMapCellPosition* selectedGeographicCellPosition) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Selected GeographicMapCellPosition: "), append, GeographicMapCellPosition_toString(selectedGeographicCellPosition)), toString), this, "setSelectedGeographicCellPosition");
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Selected GeographicMapCellPosition: "), java_string_of(selectedGeographicCellPosition))), this, "setSelectedGeographicCellPosition");
         this->selectedGeographicCellPosition = selectedGeographicCellPosition;
 }
 

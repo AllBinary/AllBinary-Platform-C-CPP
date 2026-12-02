@@ -1,46 +1,37 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
-#include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+#include "org/allbinary/game/layer/RTSLayerInfoPaintable.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/paint/NullInitUpdatePaintable.h"
-
-typedef struct RTSLayerInfoPaintable RTSLayerInfoPaintable;
-struct RTSLayerInfoPaintable {
-    InitUpdatePaintable base;
-    InitUpdatePaintable* initUpdatePaintable;
-};
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
 
 
-RTSLayerInfoPaintable* RTSLayerInfoPaintable_new(void);
 
-void RTSLayerInfoPaintable_init(RTSLayerInfoPaintable* this);
-void RTSLayerInfoPaintable_update(RTSLayerInfoPaintable* this);
-void RTSLayerInfoPaintable_paint(RTSLayerInfoPaintable* this, Graphics* graphics);
-void RTSLayerInfoPaintable_updateRTSLayerInfoInit(RTSLayerInfoPaintable* this, InitUpdatePaintable* hudPaintable);
-void RTSLayerInfoPaintable_updateRTSLayerInfoSelection(RTSLayerInfoPaintable* this, SelectionHudPaintable* hudPaintable);
+
+
+
+
+
+void RTSLayerInfoPaintable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RTSLayerInfoPaintable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RTSLayerInfoPaintable", "InitUpdatePaintable");
+    java_register_method("RTSLayerInfoPaintable", "<new>", (void*) RTSLayerInfoPaintable_new);
+    java_register_method("RTSLayerInfoPaintable", "update", (void*) RTSLayerInfoPaintable_update);
+    java_register_method("RTSLayerInfoPaintable", "paint", (void*) RTSLayerInfoPaintable_paint);
+    java_register_method("RTSLayerInfoPaintable", "updateRTSLayerInfoInit", (void*) RTSLayerInfoPaintable_updateRTSLayerInfoInit);
+    java_register_method("RTSLayerInfoPaintable", "updateRTSLayerInfoSelection", (void*) RTSLayerInfoPaintable_updateRTSLayerInfoSelection);
+}
 
 static void RTSLayerInfoPaintable_initFields(RTSLayerInfoPaintable* this) {
     this->initUpdatePaintable = NullInitUpdatePaintable_getInstance();
@@ -48,12 +39,13 @@ static void RTSLayerInfoPaintable_initFields(RTSLayerInfoPaintable* this) {
 
 
 void RTSLayerInfoPaintable_init(RTSLayerInfoPaintable* this) {
+    RTSLayerInfoPaintable_register();
     InitUpdatePaintable_init(&this->base);
     RTSLayerInfoPaintable_initFields(this);
 }
 
 RTSLayerInfoPaintable* RTSLayerInfoPaintable_new(void) {
-    RTSLayerInfoPaintable* this = calloc(1, sizeof(RTSLayerInfoPaintable));
+    RTSLayerInfoPaintable* this = java_object_alloc(sizeof(RTSLayerInfoPaintable), "RTSLayerInfoPaintable");
     RTSLayerInfoPaintable_init(this);
     return this;
 }
@@ -75,7 +67,7 @@ void RTSLayerInfoPaintable_updateRTSLayerInfoInit(RTSLayerInfoPaintable* this, I
 
 
 void RTSLayerInfoPaintable_updateRTSLayerInfoSelection(RTSLayerInfoPaintable* this, SelectionHudPaintable* hudPaintable) {
-        InitUpdatePaintable_updateSelectionInfo(hudPaintable);
+        SelectionHudPaintable_updateSelectionInfo(hudPaintable);
         this->initUpdatePaintable = hudPaintable;
 }
 

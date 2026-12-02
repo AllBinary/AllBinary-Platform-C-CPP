@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.image
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/image/ImageUtil.h"
 #include "org/eclipse/swt/SWT.h"
 #include "org/eclipse/swt/widgets/Canvas.h"
 #include "org/eclipse/swt/widgets/Composite.h"
@@ -38,35 +15,93 @@
 #include "org/eclipse/swt/graphics/Transform.h"
 #include "org/eclipse/swt/widgets/Display.h"
 #include "org/microemu/app/BareMain.h"
+#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct ImageUtil ImageUtil;
-struct ImageUtil {
-    LogUtil* logUtil;
-    CommonStrings* commonStrings;
-    CommonSeps* commonSeps;
-    const char* IIOIMAGE_POOL_NAME;
-    const char* CREATE_BUFFERED_IMAGE;
-};
 
 static ImageUtil* ImageUtil_instance;
 
-ImageUtil* ImageUtil_new(void);
-ImageUtil* ImageUtil_getInstance(void);
 
-void ImageUtil_init(ImageUtil* this);
-Image* ImageUtil_create(ImageUtil* this, int32_t width, int32_t height);
-Image** ImageUtil_createBufferedImage(ImageUtil* this, Image** bufferedImageArray, int32_t percent, bool scale);
-Image** ImageUtil_createBufferedImage2(ImageUtil* this, Image** bufferedImageArray, float percent, bool scale);
-Image** ImageUtil_createBufferedImage3(ImageUtil* this, Image** bufferedImageArray, int32_t width, int32_t height, bool scale);
-Image* ImageUtil_createBufferedImage4(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight);
-Image* ImageUtil_createBufferedImage5(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale);
-Image* ImageUtil_createBufferedImage6(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate);
-Canvas* ImageUtil_drawTransformedImage(ImageUtil* this, Image* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height);
-const char* ImageUtil_toString(ImageUtil* this, Image* bufferedImage);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
 void ImageUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ImageUtil_instance = ImageUtil_new();
+}
+
+void ImageUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ImageUtil", nullptr);
+    java_register_method("ImageUtil", "<new>", (void*) ImageUtil_new);
+    java_register_method("ImageUtil", "create", (void*) ImageUtil_create);
+    java_register_method("ImageUtil", "createBufferedImage", (void*) ImageUtil_createBufferedImage);
+    java_register_method("ImageUtil", "createBufferedImage2", (void*) ImageUtil_createBufferedImage2);
+    java_register_method("ImageUtil", "createBufferedImage3", (void*) ImageUtil_createBufferedImage3);
+    java_register_method("ImageUtil", "createBufferedImage4", (void*) ImageUtil_createBufferedImage4);
+    java_register_method("ImageUtil", "createBufferedImage5", (void*) ImageUtil_createBufferedImage5);
+    java_register_method("ImageUtil", "createBufferedImage6", (void*) ImageUtil_createBufferedImage6);
+    java_register_method("ImageUtil", "drawTransformedImage", (void*) ImageUtil_drawTransformedImage);
+    java_register_method("ImageUtil", "toString", (void*) ImageUtil_toString);
 }
 
 static void ImageUtil_initFields(ImageUtil* this) {
@@ -79,11 +114,12 @@ static void ImageUtil_initFields(ImageUtil* this) {
 
 
 ImageUtil* ImageUtil_getInstance(void) {
-        return ImageUtil_instance;
+        return (ImageUtil_staticInit(), ImageUtil_instance);
 }
 
 
 void ImageUtil_init(ImageUtil* this) {
+    ImageUtil_register();
     ImageUtil_initFields(this);
         JAVA_TRY {
             LogUtil_putF(this->logUtil, this->commonStrings->START, this, this->commonStrings->CONSTRUCTOR);
@@ -93,14 +129,14 @@ void ImageUtil_init(ImageUtil* this) {
 }
 
 ImageUtil* ImageUtil_new(void) {
-    ImageUtil* this = calloc(1, sizeof(ImageUtil));
+    ImageUtil* this = java_object_alloc(sizeof(ImageUtil), "ImageUtil");
     ImageUtil_init(this);
     return this;
 }
 
 
 Image* ImageUtil_create(ImageUtil* this, int32_t width, int32_t height) {
-        Display* display = JAVA_CALL(BareMain_shell, getDisplay);
+        Display* display = JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay);
         return Image_new(display, width, height);
 }
 
@@ -114,8 +150,8 @@ Image** ImageUtil_createBufferedImage(ImageUtil* this, Image** bufferedImageArra
         for (int32_t index = 0; index < size; index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = Image_getImageData(bufferedImage);
-            int32_t newWidth = ((int32_t) (imageData->width * percent / 100));
-            int32_t newHeight = ((int32_t) (imageData->height * percent / 100));
+            int32_t newWidth = (imageData->width * percent / 100);
+            int32_t newHeight = (imageData->height * percent / 100);
             scaledBufferedImageArray[index] = ImageUtil_createBufferedImage5(this, bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -131,8 +167,8 @@ Image** ImageUtil_createBufferedImage2(ImageUtil* this, Image** bufferedImageArr
         for (int32_t index = 0; index < size; index++) {
             bufferedImage = bufferedImageArray[index];
             imageData = Image_getImageData(bufferedImage);
-            int32_t newWidth = ((int32_t) (imageData->width * percent));
-            int32_t newHeight = ((int32_t) (imageData->height * percent));
+            int32_t newWidth = ((int32_t) (((float) imageData->width) * percent));
+            int32_t newHeight = ((int32_t) (((float) imageData->height) * percent));
             scaledBufferedImageArray[index] = ImageUtil_createBufferedImage5(this, bufferedImage, newWidth, newHeight, scale);
         }
         return scaledBufferedImageArray;
@@ -165,8 +201,8 @@ Image* ImageUtil_createBufferedImage5(ImageUtil* this, Image* bufferedImage, int
 // throws Exception
 Image* ImageUtil_createBufferedImage6(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate) {
         ImageData* imageData = Image_getImageData(bufferedImage);
-        float width = imageData->width;
-        float height = imageData->height;
+        float width = ((float) imageData->width);
+        float height = ((float) imageData->height);
         float d_newWidth = ((float) newWidth);
         float d_newHeight = ((float) newHeight);
         float widthRatio = d_newWidth / width;
@@ -177,41 +213,41 @@ Image* ImageUtil_createBufferedImage6(ImageUtil* this, Image* bufferedImage, int
             ratioX = widthRatio;
             ratioY = heightRatio;
         }
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_appendfloat(StringMaker_new(), width), append, this->commonSeps->FORWARD_SLASH), appendfloat, height), append, this->commonSeps->COLON), appendint, newWidth), append, this->commonSeps->FORWARD_SLASH), appendint, newHeight), append, this->commonSeps->COLON), appendfloat, widthRatio), append, this->commonSeps->FORWARD_SLASH), appendfloat, heightRatio), toString), this, this->CREATE_BUFFERED_IMAGE);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendfloat(StringMaker_append(StringMaker_appendfloat(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_appendfloat(StringMaker_append(StringMaker_appendfloat(StringMaker_new(), width), this->commonSeps->FORWARD_SLASH), height), this->commonSeps->COLON), newWidth), this->commonSeps->FORWARD_SLASH), newHeight), this->commonSeps->COLON), widthRatio), this->commonSeps->FORWARD_SLASH), heightRatio)), this, this->CREATE_BUFFERED_IMAGE);
         float dx = 0.0f;
         float dy = 0.0f;
         if (!scale && allowTranslate) {
             dx = (((float) newWidth) - width) / 2.0f;
             dy = (((float) newHeight) - height) / 2.0f;
-            LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Translate dx: "), appendfloat, dx), append, " dy: "), appendfloat, dy), toString), this, this->CREATE_BUFFERED_IMAGE);
+            LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendfloat(StringMaker_append(StringMaker_appendfloat(StringMaker_append(StringMaker_new(), "Translate dx: "), dx), " dy: "), dy)), this, this->CREATE_BUFFERED_IMAGE);
         }
-        Image* newBufferedImage = Image_new(JAVA_CALL(BareMain_shell, getDisplay), newWidth, newHeight);
+        Image* newBufferedImage = Image_new(JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay), newWidth, newHeight);
         GC* gc = GC_new(newBufferedImage);
-        Transform* affineTransform = Transform_new(GC_getDevice(gc));
+        Transform* affineTransform = Transform_new(JAVA_CALL(gc, getDevice));
         Transform_scale(affineTransform, ratioX, ratioY);
         Transform_translate(affineTransform, dx, dy);
-        GC_setTransform(gc, affineTransform);
-        GC_setAntialias(gc, SWT_ON);
-        GC_setInterpolation(gc, SWT_HIGH);
-        GC_drawImage(gc, bufferedImage, 0, 0, Image_getBounds(bufferedImage)->width, Image_getBounds(bufferedImage)->height, 0, 0, newWidth, newHeight);
-        GC_dispose(gc);
+        JAVA_CALL(gc, setTransform, affineTransform);
+        JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
+        JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
+        JAVA_CALL(gc, drawImage, bufferedImage, 0, 0, Image_getBounds(bufferedImage)->width, Image_getBounds(bufferedImage)->height, 0, 0, newWidth, newHeight);
+        JAVA_CALL(gc, dispose);
         return newBufferedImage;
 }
 
 
 Canvas* ImageUtil_drawTransformedImage(ImageUtil* this, Image* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height) {
-        Canvas* imageCanvas = Canvas_new(parent, SWT_NONE);
+        Canvas* imageCanvas = Canvas_new(parent, (SWT_staticInit(), SWT_NONE));
         Canvas_addPaintListener(imageCanvas, PaintListener_new()
 #if 0 /* Java anonymous class body: implement it as a named struct */
             
 
         void ImageUtil_paintControl(ImageUtil* this, PaintEvent* event) {
-                GC* gc = event->gc;
-                Transform* affineTransform = Transform_new(GC_getDevice(gc));
+                GC* gc = event->base.gc;
+                Transform* affineTransform = Transform_new(JAVA_CALL(gc, getDevice));
                 Transform_translate(affineTransform, dx, dy);
-                GC_setAntialias(gc, SWT_ON);
-                GC_setInterpolation(gc, SWT_HIGH);
-                GC_drawImage(gc, image, 0, 0, Image_getBounds(image)->width, Image_getBounds(image)->height, 0, 0, width, height);
+                JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
+                JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
+                JAVA_CALL(gc, drawImage, image, 0, 0, Image_getBounds(image)->width, Image_getBounds(image)->height, 0, 0, width, height);
         }
 #endif
 );
@@ -225,11 +261,11 @@ const char* ImageUtil_toString(ImageUtil* this, Image* bufferedImage) {
         ImageData* imageData = Image_getImageData(bufferedImage);
         StringMaker_append(stringBuffer, " org.eclipse.swt.graphics.Image: ");
         StringMaker_append(stringBuffer, commonLabels->WIDTH_LABEL);
-        StringMaker_appendint(stringBuffer, ((int32_t) imageData->width));
+        StringMaker_appendint(stringBuffer, imageData->width);
         StringMaker_append(stringBuffer, commonLabels->HEIGHT_LABEL);
-        StringMaker_appendint(stringBuffer, ((int32_t) imageData->height));
+        StringMaker_appendint(stringBuffer, imageData->height);
         StringMaker_append(stringBuffer, " Type: ");
         StringMaker_appendint(stringBuffer, ((int32_t) imageData->type));
-        return StringMaker_toString(stringBuffer);
+        return java_string_of(stringBuffer);
 }
 

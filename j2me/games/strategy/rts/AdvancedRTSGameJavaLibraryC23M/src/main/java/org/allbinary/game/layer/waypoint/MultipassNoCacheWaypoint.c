@@ -1,32 +1,8 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/MultipassNoCacheWaypoint.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/game/layer/RTSLayerEvent.h"
-#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
 #include "org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.h"
@@ -48,28 +24,83 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#if __has_include("org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.h")
+#include "org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathGenerator.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathGenerator.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/EventStrings.h")
+#include "org/allbinary/logic/util/event/EventStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
-typedef struct MultipassNoCacheWaypoint MultipassNoCacheWaypoint;
-struct MultipassNoCacheWaypoint {
-    WaypointBase base;
-    BuildingEventListenerInterface BuildingEventListenerInterface_interface;
-    LogUtil* logUtil;
-    PathFindingLayerInterface* ownerLayer;
-};
 
 
-MultipassNoCacheWaypoint* MultipassNoCacheWaypoint_new(PathFindingLayerInterface* ownerLayer, Sound* sound);
 
-void MultipassNoCacheWaypoint_init(MultipassNoCacheWaypoint* this, PathFindingLayerInterface* ownerLayer, Sound* sound);
-void MultipassNoCacheWaypoint_setAllBinaryGameLayerManager(MultipassNoCacheWaypoint* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void MultipassNoCacheWaypoint_releaseCachedPaths(MultipassNoCacheWaypoint* this);
-PathFindingInfo* MultipassNoCacheWaypoint_getPathFindingInfo(MultipassNoCacheWaypoint* this, GeographicMapCellPosition* geographicMapCellPosition);
-BasicArrayList* MultipassNoCacheWaypoint_getPathsList(MultipassNoCacheWaypoint* this, GeographicMapCellPosition* geographicMapCellPosition, PathFindingInfo* pathFindingInfo, MultipassState* multipassState);
-GeographicMapCellPosition* MultipassNoCacheWaypoint_getEndGeographicMapCellPosition(MultipassNoCacheWaypoint* this, GeographicMapCellPosition* startGeographicMapCellPosition);
-void MultipassNoCacheWaypoint_onEvent(MultipassNoCacheWaypoint* this, AllBinaryEventObject* eventObject);
-void MultipassNoCacheWaypoint_onBuildingEvent(MultipassNoCacheWaypoint* this, RTSLayerEvent* event);
-void MultipassNoCacheWaypoint_reset(MultipassNoCacheWaypoint* this);
-void MultipassNoCacheWaypoint_visit(MultipassNoCacheWaypoint* this, PathFindingLayerInterface* unitLayer);
+
+
+
+
+
+
+
+
+
+void MultipassNoCacheWaypoint_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void MultipassNoCacheWaypoint_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("MultipassNoCacheWaypoint", "WaypointBase");
+    java_register_method("MultipassNoCacheWaypoint", "setAllBinaryGameLayerManager", (void*) MultipassNoCacheWaypoint_setAllBinaryGameLayerManager);
+    java_register_method("MultipassNoCacheWaypoint", "releaseCachedPaths", (void*) MultipassNoCacheWaypoint_releaseCachedPaths);
+    java_register_method("MultipassNoCacheWaypoint", "getPathFindingInfo", (void*) MultipassNoCacheWaypoint_getPathFindingInfo);
+    java_register_method("MultipassNoCacheWaypoint", "getPathsList", (void*) MultipassNoCacheWaypoint_getPathsList);
+    java_register_method("MultipassNoCacheWaypoint", "getEndGeographicMapCellPosition", (void*) MultipassNoCacheWaypoint_getEndGeographicMapCellPosition);
+    java_register_method("MultipassNoCacheWaypoint", "onEvent", (void*) MultipassNoCacheWaypoint_onEvent);
+    java_register_method("MultipassNoCacheWaypoint", "onBuildingEvent", (void*) MultipassNoCacheWaypoint_onBuildingEvent);
+    java_register_method("MultipassNoCacheWaypoint", "reset", (void*) MultipassNoCacheWaypoint_reset);
+    java_register_method("MultipassNoCacheWaypoint", "visit", (void*) MultipassNoCacheWaypoint_visit);
+}
 
 static void MultipassNoCacheWaypoint_initFields(MultipassNoCacheWaypoint* this) {
     this->logUtil = LogUtil_getInstance();
@@ -78,13 +109,14 @@ static void MultipassNoCacheWaypoint_initFields(MultipassNoCacheWaypoint* this) 
 
 
 void MultipassNoCacheWaypoint_init(MultipassNoCacheWaypoint* this, PathFindingLayerInterface* ownerLayer, Sound* sound) {
+    MultipassNoCacheWaypoint_register();
         WaypointBase_init(&this->base, sound);
         MultipassNoCacheWaypoint_initFields(this);
         this->ownerLayer = ownerLayer;
 }
 
 MultipassNoCacheWaypoint* MultipassNoCacheWaypoint_new(PathFindingLayerInterface* ownerLayer, Sound* sound) {
-    MultipassNoCacheWaypoint* this = calloc(1, sizeof(MultipassNoCacheWaypoint));
+    MultipassNoCacheWaypoint* this = java_object_alloc(sizeof(MultipassNoCacheWaypoint), "MultipassNoCacheWaypoint");
     MultipassNoCacheWaypoint_init(this, ownerLayer, sound);
     return this;
 }
@@ -105,24 +137,24 @@ PathFindingInfo* MultipassNoCacheWaypoint_getPathFindingInfo(MultipassNoCacheWay
         GeographicMapCellPosition* startGeographicMapCellPosition = geographicMapCellPosition;
         GeographicMapCellPosition* endGeographicMapCellPosition = MultipassNoCacheWaypoint_getEndGeographicMapCellPosition(this, startGeographicMapCellPosition);
         if (endGeographicMapCellPosition == nullptr) {
-            return PathFindingInfo_NULL_PATH_FINDING_INFO;
+            return (PathFindingInfo_staticInit(), PathFindingInfo_NULL_PATH_FINDING_INFO);
         }
         if (startGeographicMapCellPosition == endGeographicMapCellPosition) {
             if (PathFindingLayerInterface_shouldHandleStartSameAsEnd(this->ownerLayer)) {
-                return PathFindingInfo_NULL_PATH_FINDING_INFO;
+                return (PathFindingInfo_staticInit(), PathFindingInfo_NULL_PATH_FINDING_INFO);
             } else {
                 java_throw(java_exception_new("Exception", java_concat("Start should not be End: ", java_string_of(endGeographicMapCellPosition))));
             }
         }
-        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->allBinaryGameLayerManagerP);
+        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.allBinaryGameLayerManagerP);
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
         RaceTrackGeographicMap* raceTrackGeographicMap = ((RaceTrackGeographicMap*) geographicMapInterface);
-        GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = RaceTrackGeographicMap_getGeographicMapCellTypeFactory(raceTrackGeographicMap);
+        GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = BasicGeographicMap_getGeographicMapCellTypeFactory(raceTrackGeographicMap);
         CustomMapGenerator* customMapGenerator = ((CustomMapGenerator*) RaceTrackGeographicMap_getCustomMapGenerator(raceTrackGeographicMap));
         CustomMapGenerator_copyMapIntoCustomMap(customMapGenerator);
         int32_t** customMapArray = CustomMapGenerator_getCustomMapArray(customMapGenerator);
-        customMapArray[GeographicMapCellPosition_getRow(startGeographicMapCellPosition)][GeographicMapCellPosition_getColumn(startGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getStartType(raceTrackGeographicMapCellTypeFactory);
-        customMapArray[GeographicMapCellPosition_getRow(endGeographicMapCellPosition)][GeographicMapCellPosition_getColumn(endGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getEndType(raceTrackGeographicMapCellTypeFactory);
+        customMapArray[CellPosition_getRow(startGeographicMapCellPosition)][CellPosition_getColumn(startGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getStartType(raceTrackGeographicMapCellTypeFactory);
+        customMapArray[CellPosition_getRow(endGeographicMapCellPosition)][CellPosition_getColumn(endGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getEndType(raceTrackGeographicMapCellTypeFactory);
         PathFindingInfo* pathFindingInfo = PathFindingInfoFactory_getInstancePathFindingInfo(PathFindingInfoFactory_getInstance(), raceTrackGeographicMap, customMapArray);
         return pathFindingInfo;
 }
@@ -135,7 +167,7 @@ BasicArrayList* MultipassNoCacheWaypoint_getPathsList(MultipassNoCacheWaypoint* 
                 LogUtil_putF(this->logUtil, java_concat("pathFindingInfo: ", java_string_of(pathFindingInfo)), this, "getPathsList");
                 return BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance());
             }
-            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->allBinaryGameLayerManagerP);
+            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.allBinaryGameLayerManagerP);
             BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
             BasicArrayList* list = PathGenerator_createN(PathGenerator_getInstance(), geographicMapInterface, pathFindingInfo, 2, multipassState);
             if (list != nullptr && list != BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance())) {
@@ -180,7 +212,7 @@ void MultipassNoCacheWaypoint_onBuildingEvent(MultipassNoCacheWaypoint* this, RT
 
 
 void MultipassNoCacheWaypoint_reset(MultipassNoCacheWaypoint* this) {
-        JAVA_CALL(MultipassNoCacheWaypoint_getConnectedWaypointList(this), clear);
+        BasicArrayList_clear(WaypointBase_getConnectedWaypointList((void*) this));
 }
 
 
@@ -189,13 +221,13 @@ void MultipassNoCacheWaypoint_visit(MultipassNoCacheWaypoint* this, PathFindingL
         if (PathFindingLayerInterface_getGroupInterface(unitLayer)[0] != PathFindingLayerInterface_getGroupInterface(this->ownerLayer)[0]) {
             return;
         }
-        int32_t size = JAVA_CALL(MultipassNoCacheWaypoint_getConnectedWaypointList(this), size);
+        int32_t size = BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this));
         if (size > 0) {
-            UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) PathFindingLayerInterface_getWaypointBehavior(unitLayer));
-            while (JAVA_CALL(MultipassNoCacheWaypoint_getConnectedWaypointList(this), size) > 0) {
-                CollidableDestroyableDamageableLayer* rtsLayer = ((CollidableDestroyableDamageableLayer*) JAVA_CALL(MultipassNoCacheWaypoint_getConnectedWaypointList(this), get, 0));
+            UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) WaypointLayerInterface_getWaypointBehavior(unitLayer));
+            while (BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this)) > 0) {
+                CollidableDestroyableDamageableLayer* rtsLayer = ((CollidableDestroyableDamageableLayer*) BasicArrayList_get(WaypointBase_getConnectedWaypointList((void*) this), 0));
                 if (CollidableDestroyableDamageableLayer_isDestroyed(rtsLayer)) {
-                    JAVA_CALL(MultipassNoCacheWaypoint_getConnectedWaypointList(this), remove, rtsLayer);
+                    BasicArrayList_remove(WaypointBase_getConnectedWaypointList((void*) this), rtsLayer);
                 } else {
                     PathFindingLayerInterface_handleCost(unitLayer, this->ownerLayer);
                     UnitWaypointBehavior_insertWaypoint(unitWaypointBehavior, 0, rtsLayer);

@@ -1,43 +1,29 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
+#include "org/allbinary/graphics/opengles/OrthogonalLightingOpenGLProcessorFactory.h"
+#include "org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h"
+#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct OrthogonalLightingOpenGLProcessorFactory OrthogonalLightingOpenGLProcessorFactory;
-struct OrthogonalLightingOpenGLProcessorFactory {
-    OpenGLProcessor* sceneLightingOrthogonalModeOpenGLProcessor;
-    OpenGLProcessor* sceneLightsOrthogonalModeOpenGLProcessor;
-};
 
 static OrthogonalLightingOpenGLProcessorFactory* OrthogonalLightingOpenGLProcessorFactory_instance;
 
-OrthogonalLightingOpenGLProcessorFactory* OrthogonalLightingOpenGLProcessorFactory_new(void);
-OrthogonalLightingOpenGLProcessorFactory* OrthogonalLightingOpenGLProcessorFactory_getInstance(void);
 
-// Static fields with runtime initializers: call this once at startup
 void OrthogonalLightingOpenGLProcessorFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     OrthogonalLightingOpenGLProcessorFactory_instance = OrthogonalLightingOpenGLProcessorFactory_new();
+}
+
+void OrthogonalLightingOpenGLProcessorFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("OrthogonalLightingOpenGLProcessorFactory", nullptr);
+    java_register_method("OrthogonalLightingOpenGLProcessorFactory", "<new>", (void*) OrthogonalLightingOpenGLProcessorFactory_new);
 }
 
 static void OrthogonalLightingOpenGLProcessorFactory_initFields(OrthogonalLightingOpenGLProcessorFactory* this) {
@@ -46,17 +32,18 @@ static void OrthogonalLightingOpenGLProcessorFactory_initFields(OrthogonalLighti
 }
 
 void OrthogonalLightingOpenGLProcessorFactory_init(OrthogonalLightingOpenGLProcessorFactory* this) {
+    OrthogonalLightingOpenGLProcessorFactory_register();
     OrthogonalLightingOpenGLProcessorFactory_initFields(this);
 }
 
 OrthogonalLightingOpenGLProcessorFactory* OrthogonalLightingOpenGLProcessorFactory_new(void) {
-    OrthogonalLightingOpenGLProcessorFactory* this = calloc(1, sizeof(OrthogonalLightingOpenGLProcessorFactory));
+    OrthogonalLightingOpenGLProcessorFactory* this = java_object_alloc(sizeof(OrthogonalLightingOpenGLProcessorFactory), "OrthogonalLightingOpenGLProcessorFactory");
     OrthogonalLightingOpenGLProcessorFactory_init(this);
     return this;
 }
 
 
 OrthogonalLightingOpenGLProcessorFactory* OrthogonalLightingOpenGLProcessorFactory_getInstance(void) {
-        return OrthogonalLightingOpenGLProcessorFactory_instance;
+        return (OrthogonalLightingOpenGLProcessorFactory_staticInit(), OrthogonalLightingOpenGLProcessorFactory_instance);
 }
 

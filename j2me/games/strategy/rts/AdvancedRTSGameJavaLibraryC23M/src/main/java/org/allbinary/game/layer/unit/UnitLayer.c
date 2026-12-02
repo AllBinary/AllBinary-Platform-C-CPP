@@ -1,30 +1,7 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.unit
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Canvas.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/unit/UnitLayer.h"
+#include "javax/microedition/lcdui/Canvas.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/J2MEUtil.h"
 #include "org/allbinary/ag/weapon/media/audio/ExplosionBasicSound.h"
 #include "org/allbinary/animation/Animation.h"
@@ -55,7 +32,6 @@
 #include "org/allbinary/game/input/event/GameKeyEventUtil.h"
 #include "org/allbinary/game/input/form/VisibleCellPositionsSingleton.h"
 #include "org/allbinary/game/input/form/WaypointRTSFormInput.h"
-#include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
 #include "org/allbinary/game/layer/AdvancedRTSProperties.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
@@ -79,7 +55,6 @@
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
 #include "org/allbinary/game/layer/building/BuildingLayer.h"
 #include "org/allbinary/game/layer/building/event/BuildingEventHandler.h"
-#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
 #include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
 #include "org/allbinary/game/layer/capital/event/CapitalEventHandlerFactory.h"
 #include "org/allbinary/game/layer/geographic/map/LayerPartialCellPositionsUtil.h"
@@ -98,7 +73,6 @@
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
 #include "org/allbinary/game/tracking/TrackingEvent.h"
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
-#include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
 #include "org/allbinary/graphics/CellPositionFactory.h"
 #include "org/allbinary/graphics/GPoint.h"
 #include "org/allbinary/graphics/Rectangle.h"
@@ -134,113 +108,1290 @@
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListS.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#include "org/allbinary/game/layer/unit/CollidableUnitBehavior.h"
+#include "org/allbinary/game/layer/unit/UnitWaypointBehavior2.h"
+#include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
+#if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
+#include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/LayerCaptionResources.h")
+#include "org/allbinary/game/layer/LayerCaptionResources.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/BasicHudFactory.h")
+#include "org/allbinary/game/graphics/hud/BasicHudFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
+#include "org/allbinary/game/tracking/TrackingEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/unit/WaypointEventHandler.h"
+#endif
+#if __has_include("javax/microedition/lcdui/WaypointEventHandler.h")
+#include "javax/microedition/lcdui/WaypointEventHandler.h"
+#endif
+#if __has_include("javax/microedition/lcdui/WaypointEventHandler.h")
+#include "javax/microedition/lcdui/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/WaypointEventHandler.h")
+#include "org/allbinary/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/ag/weapon/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/ag/weapon/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/WaypointEventHandler.h")
+#include "org/allbinary/animation/caption/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/WaypointEventHandler.h")
+#include "org/allbinary/animation/caption/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/vector/WaypointEventHandler.h")
+#include "org/allbinary/animation/vector/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/direction/WaypointEventHandler.h")
+#include "org/allbinary/direction/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/WaypointEventHandler.h")
+#include "org/allbinary/game/combat/damage/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/WaypointEventHandler.h")
+#include "org/allbinary/game/combat/damage/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/weapon/WaypointEventHandler.h")
+#include "org/allbinary/game/combat/weapon/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/WaypointEventHandler.h")
+#include "org/allbinary/game/configuration/feature/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/WaypointEventHandler.h")
+#include "org/allbinary/game/configuration/feature/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/WaypointEventHandler.h")
+#include "org/allbinary/game/graphics/hud/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/WaypointEventHandler.h")
+#include "org/allbinary/game/health/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/WaypointEventHandler.h")
+#include "org/allbinary/game/health/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/WaypointEventHandler.h")
+#include "org/allbinary/game/health/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/identification/WaypointEventHandler.h")
+#include "org/allbinary/game/identification/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/identification/WaypointEventHandler.h")
+#include "org/allbinary/game/identification/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/WaypointEventHandler.h")
+#include "org/allbinary/game/input/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/WaypointEventHandler.h")
+#include "org/allbinary/game/input/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/WaypointEventHandler.h")
+#include "org/allbinary/game/input/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/WaypointEventHandler.h")
+#include "org/allbinary/game/input/form/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/WaypointEventHandler.h")
+#include "org/allbinary/game/input/form/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/building/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/building/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/building/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geographic/map/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/geographic/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/multiplayer/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/WaypointEventHandler.h")
+#include "org/allbinary/game/part/weapon/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/WaypointEventHandler.h")
+#include "org/allbinary/game/part/weapon/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/WaypointEventHandler.h")
+#include "org/allbinary/game/physics/velocity/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/WaypointEventHandler.h")
+#include "org/allbinary/game/tracking/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/WaypointEventHandler.h")
+#include "org/allbinary/game/tracking/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/WaypointEventHandler.h")
+#include "org/allbinary/game/tracking/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/WaypointEventHandler.h")
+#include "org/allbinary/graphics/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/WaypointEventHandler.h")
+#include "org/allbinary/graphics/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/WaypointEventHandler.h")
+#include "org/allbinary/graphics/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/WaypointEventHandler.h")
+#include "org/allbinary/graphics/color/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/WaypointEventHandler.h")
+#include "org/allbinary/graphics/paint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/WaypointEventHandler.h")
+#include "org/allbinary/graphics/paint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/WaypointEventHandler.h")
+#include "org/allbinary/logic/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/math/WaypointEventHandler.h")
+#include "org/allbinary/logic/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/math/WaypointEventHandler.h")
+#include "org/allbinary/logic/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/drop/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointEventHandler.h")
+#include "org/allbinary/string/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/view/WaypointEventHandler.h")
+#include "org/allbinary/view/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/BuildingEventHandler.h")
+#include "org/allbinary/game/layer/building/event/BuildingEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/VisibleCellPositionsSingleton.h")
+#include "org/allbinary/game/input/form/VisibleCellPositionsSingleton.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
+#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/VelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleFrictionProperties.h")
+#include "org/allbinary/game/layer/VehicleFrictionProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SensorActionFactory.h")
+#include "org/allbinary/game/layer/SensorActionFactory.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
+#include "org/allbinary/math/FrameUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonPhoneStrings.h")
+#include "org/allbinary/string/CommonPhoneStrings.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
+#include "org/allbinary/game/tracking/TrackingEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
+#include "org/allbinary/game/tracking/TrackingEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
+#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/unit/WaypointEventHandler.h"
+#endif
+#if __has_include("javax/microedition/lcdui/WaypointEventHandler.h")
+#include "javax/microedition/lcdui/WaypointEventHandler.h"
+#endif
+#if __has_include("javax/microedition/lcdui/WaypointEventHandler.h")
+#include "javax/microedition/lcdui/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/WaypointEventHandler.h")
+#include "org/allbinary/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/ag/weapon/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/ag/weapon/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/WaypointEventHandler.h")
+#include "org/allbinary/animation/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/WaypointEventHandler.h")
+#include "org/allbinary/animation/caption/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/WaypointEventHandler.h")
+#include "org/allbinary/animation/caption/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/vector/WaypointEventHandler.h")
+#include "org/allbinary/animation/vector/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/direction/WaypointEventHandler.h")
+#include "org/allbinary/direction/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/WaypointEventHandler.h")
+#include "org/allbinary/game/combat/damage/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/WaypointEventHandler.h")
+#include "org/allbinary/game/combat/damage/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/weapon/WaypointEventHandler.h")
+#include "org/allbinary/game/combat/weapon/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/WaypointEventHandler.h")
+#include "org/allbinary/game/configuration/feature/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/WaypointEventHandler.h")
+#include "org/allbinary/game/configuration/feature/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/WaypointEventHandler.h")
+#include "org/allbinary/game/graphics/hud/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/WaypointEventHandler.h")
+#include "org/allbinary/game/health/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/WaypointEventHandler.h")
+#include "org/allbinary/game/health/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/WaypointEventHandler.h")
+#include "org/allbinary/game/health/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/identification/WaypointEventHandler.h")
+#include "org/allbinary/game/identification/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/identification/WaypointEventHandler.h")
+#include "org/allbinary/game/identification/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/WaypointEventHandler.h")
+#include "org/allbinary/game/input/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/WaypointEventHandler.h")
+#include "org/allbinary/game/input/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/WaypointEventHandler.h")
+#include "org/allbinary/game/input/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/WaypointEventHandler.h")
+#include "org/allbinary/game/input/form/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/WaypointEventHandler.h")
+#include "org/allbinary/game/input/form/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/building/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/building/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/building/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geographic/map/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/geographic/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/special/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/WaypointEventHandler.h")
+#include "org/allbinary/game/multiplayer/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/WaypointEventHandler.h")
+#include "org/allbinary/game/part/weapon/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/WaypointEventHandler.h")
+#include "org/allbinary/game/part/weapon/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/WaypointEventHandler.h")
+#include "org/allbinary/game/physics/velocity/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/WaypointEventHandler.h")
+#include "org/allbinary/game/tracking/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/WaypointEventHandler.h")
+#include "org/allbinary/game/tracking/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/WaypointEventHandler.h")
+#include "org/allbinary/game/tracking/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/WaypointEventHandler.h")
+#include "org/allbinary/graphics/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/WaypointEventHandler.h")
+#include "org/allbinary/graphics/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/WaypointEventHandler.h")
+#include "org/allbinary/graphics/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/WaypointEventHandler.h")
+#include "org/allbinary/graphics/color/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/WaypointEventHandler.h")
+#include "org/allbinary/graphics/paint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/WaypointEventHandler.h")
+#include "org/allbinary/graphics/paint/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointEventHandler.h")
+#include "org/allbinary/layer/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/WaypointEventHandler.h")
+#include "org/allbinary/logic/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/math/WaypointEventHandler.h")
+#include "org/allbinary/logic/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/math/WaypointEventHandler.h")
+#include "org/allbinary/logic/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointEventHandler.h")
+#include "org/allbinary/math/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/WaypointEventHandler.h")
+#include "org/allbinary/media/audio/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/drop/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/WaypointEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointEventHandler.h")
+#include "org/allbinary/string/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointEventHandler.h")
+#include "org/allbinary/util/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/view/WaypointEventHandler.h")
+#include "org/allbinary/view/WaypointEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
+#include "org/allbinary/game/tracking/TrackingEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/BuildingEventHandler.h")
+#include "org/allbinary/game/layer/building/event/BuildingEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
+#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/unit/CapitalEventHandler.h"
+#endif
+#if __has_include("javax/microedition/lcdui/CapitalEventHandler.h")
+#include "javax/microedition/lcdui/CapitalEventHandler.h"
+#endif
+#if __has_include("javax/microedition/lcdui/CapitalEventHandler.h")
+#include "javax/microedition/lcdui/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/CapitalEventHandler.h")
+#include "org/allbinary/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/ag/weapon/media/audio/CapitalEventHandler.h")
+#include "org/allbinary/ag/weapon/media/audio/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/CapitalEventHandler.h")
+#include "org/allbinary/animation/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/CapitalEventHandler.h")
+#include "org/allbinary/animation/caption/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/CapitalEventHandler.h")
+#include "org/allbinary/animation/caption/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/vector/CapitalEventHandler.h")
+#include "org/allbinary/animation/vector/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/direction/CapitalEventHandler.h")
+#include "org/allbinary/direction/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/CapitalEventHandler.h")
+#include "org/allbinary/game/combat/damage/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/CapitalEventHandler.h")
+#include "org/allbinary/game/combat/damage/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/combat/weapon/CapitalEventHandler.h")
+#include "org/allbinary/game/combat/weapon/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/CapitalEventHandler.h")
+#include "org/allbinary/game/configuration/feature/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/CapitalEventHandler.h")
+#include "org/allbinary/game/configuration/feature/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/CapitalEventHandler.h")
+#include "org/allbinary/game/graphics/hud/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/CapitalEventHandler.h")
+#include "org/allbinary/game/health/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/CapitalEventHandler.h")
+#include "org/allbinary/game/health/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/health/CapitalEventHandler.h")
+#include "org/allbinary/game/health/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/identification/CapitalEventHandler.h")
+#include "org/allbinary/game/identification/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/identification/CapitalEventHandler.h")
+#include "org/allbinary/game/identification/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/CapitalEventHandler.h")
+#include "org/allbinary/game/input/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/CapitalEventHandler.h")
+#include "org/allbinary/game/input/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/CapitalEventHandler.h")
+#include "org/allbinary/game/input/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/CapitalEventHandler.h")
+#include "org/allbinary/game/input/form/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/CapitalEventHandler.h")
+#include "org/allbinary/game/input/form/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/building/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/building/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/event/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/building/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geographic/map/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/geographic/map/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/special/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/special/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/special/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/special/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/special/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/event/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/event/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/CapitalEventHandler.h")
+#include "org/allbinary/game/multiplayer/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/CapitalEventHandler.h")
+#include "org/allbinary/game/part/weapon/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/CapitalEventHandler.h")
+#include "org/allbinary/game/part/weapon/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/CapitalEventHandler.h")
+#include "org/allbinary/game/physics/velocity/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/CapitalEventHandler.h")
+#include "org/allbinary/game/tracking/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/CapitalEventHandler.h")
+#include "org/allbinary/game/tracking/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/CapitalEventHandler.h")
+#include "org/allbinary/game/tracking/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/CapitalEventHandler.h")
+#include "org/allbinary/graphics/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/CapitalEventHandler.h")
+#include "org/allbinary/graphics/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/CapitalEventHandler.h")
+#include "org/allbinary/graphics/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/CapitalEventHandler.h")
+#include "org/allbinary/graphics/color/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/CapitalEventHandler.h")
+#include "org/allbinary/graphics/paint/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/CapitalEventHandler.h")
+#include "org/allbinary/graphics/paint/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/CapitalEventHandler.h")
+#include "org/allbinary/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/CapitalEventHandler.h")
+#include "org/allbinary/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/CapitalEventHandler.h")
+#include "org/allbinary/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/layer/CapitalEventHandler.h")
+#include "org/allbinary/layer/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/CapitalEventHandler.h")
+#include "org/allbinary/logic/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/math/CapitalEventHandler.h")
+#include "org/allbinary/logic/math/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/math/CapitalEventHandler.h")
+#include "org/allbinary/logic/math/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/CapitalEventHandler.h")
+#include "org/allbinary/math/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/CapitalEventHandler.h")
+#include "org/allbinary/math/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/CapitalEventHandler.h")
+#include "org/allbinary/math/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/CapitalEventHandler.h")
+#include "org/allbinary/math/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/math/CapitalEventHandler.h")
+#include "org/allbinary/math/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/CapitalEventHandler.h")
+#include "org/allbinary/media/audio/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/CapitalEventHandler.h")
+#include "org/allbinary/media/audio/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/audio/CapitalEventHandler.h")
+#include "org/allbinary/media/audio/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/drop/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CapitalEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/string/CapitalEventHandler.h")
+#include "org/allbinary/string/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/CapitalEventHandler.h")
+#include "org/allbinary/util/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/CapitalEventHandler.h")
+#include "org/allbinary/util/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/CapitalEventHandler.h")
+#include "org/allbinary/util/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/util/CapitalEventHandler.h")
+#include "org/allbinary/util/CapitalEventHandler.h"
+#endif
+#if __has_include("org/allbinary/view/CapitalEventHandler.h")
+#include "org/allbinary/view/CapitalEventHandler.h"
+#endif
 
-typedef struct UnitLayer UnitLayer;
-struct UnitLayer {
-    AdvancedRTSGameLayer base;
-    BuildingEventListenerInterface BuildingEventListenerInterface_interface;
-    TrackingEventListenerInterface TrackingEventListenerInterface_interface;
-    BasicColorFactory* basicColorFactory;
-    GroupCommonFactory* groupCommonFactory;
-    LayerPartialCellPositionsUtil* layerPartialCellPositionsUtil;
-    LayerDistanceUtil* layerDistanceUtil;
-    AngleFactory* angleFactory;
-    CellPositionFactory* cellPositionFactory;
-    int16_t maxResourceLoad;
-    VehicleProperties* vehicleProperties;
-    BasicDecimal* accelerationBasicDecimal;
-    BasicDecimal* decelerationBasicDecimal;
-    TrackingEvent* trackingEvent;
-    DamageFloaters* damageFloaters;
-    Paintable* damageFloatersPaintableInterface;
-    Paintable* healthBar;
-    Sound* moveSoundInterface;
-    RotationAnimation* initResourceAnimation;
-    IndexedAnimation* resourceAnimation;
-    PathAnimation* initPathAnimation;
-    Animation* pathAnimation;
-    CaptionAnimationHelperBase* captionAnimationHelper;
-    RotationAnimation* decalAnimation;
-    LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface;
-    int32_t resourceLoad;
-    int32_t weaponRange;
-    RTSLayerLogHelper* rtsLogHelper;
-    RotationAnimation* rotationAnimationInterfaceP;
-    NamedAngle* movementAngle;
-    GeographicMapCellPosition* steeringInsideGeographicMapCellPosition;
-    BasicArrayList* sensorGeographicMapCellPositionList;
-    CapitalEvent* CAPITAL_EVENT;
-};
 
 static BasicArrayList* UnitLayer_partialPositionList;
 static constexpr int32_t UnitLayer_SENSOR_RANGE_MULTIPLIER = 6;
 static const char* UnitLayer_MOVE = "Moving";
 
-UnitLayer* UnitLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, Group** groupInterface, const char* rootName, const char* name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition);
 
-void UnitLayer_init(UnitLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, Group** groupInterface, const char* rootName, const char* name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition);
-void UnitLayer_setAllBinaryGameLayerManager(UnitLayer* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void UnitLayer_updateWaypointBehavior(UnitLayer* this, BasicGeographicMap* geographicMapInterface);
-void UnitLayer_construct(UnitLayer* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface);
-void UnitLayer_updateSensorGeographicMapCellPositionList(UnitLayer* this);
-BasicArrayList* UnitLayer_getSensorGeographicMapCellPositionList(UnitLayer* this);
-void UnitLayer_select(UnitLayer* this);
-void UnitLayer_deselect(UnitLayer* this);
-void UnitLayer_setSelected(UnitLayer* this, bool selected);
-void UnitLayer_setClosestGeographicMapCellHistory(UnitLayer* this, BasicArrayList* pathsList);
-void UnitLayer_init(UnitLayer* this, GeographicMapCellHistory* geographicMapCellHistory, BasicArrayList* geographicMapCellPositionBasicArrayList);
-void UnitLayer_onMovement(UnitLayer* this, TrackingEvent* trackingEvent);
-void UnitLayer_onMovementFound(UnitLayer* this, TrackingEvent* trackingEvent);
-void UnitLayer_initRangeHack(UnitLayer* this);
-void UnitLayer_processBuiltTick(UnitLayer* this, AllBinaryLayerManager* allBinaryLayerManager);
-void UnitLayer_teleportTo(UnitLayer* this, GeographicMapCellPosition* geographicMapCellPosition);
-GeographicMapCellPosition* UnitLayer_getCurrentGeographicMapCellPosition(UnitLayer* this);
-void UnitLayer_fire(UnitLayer* this, AllBinaryLayerManager* layerManager, GameKeyEvent* gameKeyEvent);
-void UnitLayer_left(UnitLayer* this);
-void UnitLayer_right(UnitLayer* this);
-void UnitLayer_down(UnitLayer* this);
-void UnitLayer_up(UnitLayer* this);
-void UnitLayer_initInputProcessors(UnitLayer* this);
-void UnitLayer_processInput(UnitLayer* this, AllBinaryLayerManager* layerManager);
-void UnitLayer_accelerate(UnitLayer* this, BasicDecimal* accelerate);
-void UnitLayer_fireAll(UnitLayer* this, AllBinaryLayerManager* layerManager);
-void UnitLayer_downgrade(UnitLayer* this);
-void UnitLayer_upgrade(UnitLayer* this);
-void UnitLayer_groundFriction(UnitLayer* this);
-void UnitLayer_trackTo(UnitLayer* this, const char* reason);
-void UnitLayer_trackToDXY(UnitLayer* this, int32_t dx, int32_t dy);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 static bool UnitLayer_turnTo(UnitLayer* this, int32_t dx, int32_t dy, int32_t targetAngle);
-static void UnitLayer_handleDeltalX(UnitLayer* this, int32_t dx, int32_t dy);
-static void UnitLayer_handleDeltalY(UnitLayer* this, int32_t dx, int32_t dy);
-static void UnitLayer_trackToDXYTargetAngle(UnitLayer* this, int32_t dx, int32_t dy, int32_t targetAngle);
-void UnitLayer_fireOrMove(UnitLayer* this);
-void UnitLayer_move(UnitLayer* this);
-void UnitLayer_allStop(UnitLayer* this);
-void UnitLayer_paint(UnitLayer* this, Graphics* graphics);
-void UnitLayer_onBuildingEvent(UnitLayer* this, RTSLayerEvent* event);
-VehicleProperties* UnitLayer_getVehicleProperties(UnitLayer* this);
-void UnitLayer_damage(UnitLayer* this, int32_t damage, int32_t damageType);
-int32_t UnitLayer_getDamage(UnitLayer* this, int32_t damageType);
-void UnitLayer_setDestroyed(UnitLayer* this, bool destroyed);
-int32_t UnitLayer_getLoad(UnitLayer* this);
-void UnitLayer_clearResourceAnimation(UnitLayer* this);
-void UnitLayer_setLoad(UnitLayer* this, int32_t resource);
-void UnitLayer_addLoad(UnitLayer* this, int32_t resource);
-void UnitLayer_handleCost(UnitLayer* this, PathFindingLayerInterface* ownerLayer);
-SelectionHudPaintable* UnitLayer_createHudPaintable(UnitLayer* this);
-SelectionHudPaintable* UnitLayer_getHudPaintable(UnitLayer* this);
-int32_t UnitLayer_getType(UnitLayer* this);
-int32_t UnitLayer_getStaticType(void);
-UnitWaypointBehavior* UnitLayer_getUnitWaypointBehavior(UnitLayer* this);
-TrackingEvent* UnitLayer_getTrackingEvent(UnitLayer* this);
-CaptionAnimationHelperBase* UnitLayer_getCaptionAnimationHelper(UnitLayer* this);
-bool UnitLayer_isSelfUpgradeable(UnitLayer* this);
-int16_t UnitLayer_getMaxResourceLoad(UnitLayer* this);
-BasicArrayList* UnitLayer_getPartialpositionlist(void);
 
-// Static fields with runtime initializers: call this once at startup
+static void UnitLayer_handleDeltalX(UnitLayer* this, int32_t dx, int32_t dy);
+
+static void UnitLayer_handleDeltalY(UnitLayer* this, int32_t dx, int32_t dy);
+
+static void UnitLayer_trackToDXYTargetAngle(UnitLayer* this, int32_t dx, int32_t dy, int32_t targetAngle);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void UnitLayer_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     UnitLayer_partialPositionList = BasicArrayListS_new(4);
+}
+
+void UnitLayer_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("UnitLayer", "AdvancedRTSGameLayer");
+    java_register_method("UnitLayer", "setAllBinaryGameLayerManager", (void*) UnitLayer_setAllBinaryGameLayerManager);
+    java_register_method("UnitLayer", "updateWaypointBehavior", (void*) UnitLayer_updateWaypointBehavior);
+    java_register_method("UnitLayer", "construct", (void*) UnitLayer_construct);
+    java_register_method("UnitLayer", "updateSensorGeographicMapCellPositionList", (void*) UnitLayer_updateSensorGeographicMapCellPositionList);
+    java_register_method("UnitLayer", "getSensorGeographicMapCellPositionList", (void*) UnitLayer_getSensorGeographicMapCellPositionList);
+    java_register_method("UnitLayer", "select", (void*) UnitLayer_select);
+    java_register_method("UnitLayer", "deselect", (void*) UnitLayer_deselect);
+    java_register_method("UnitLayer", "setSelected", (void*) UnitLayer_setSelected);
+    java_register_method("UnitLayer", "setClosestGeographicMapCellHistory", (void*) UnitLayer_setClosestGeographicMapCellHistory);
+    java_register_method("UnitLayer", "init", (void*) UnitLayer_initMethod);
+    java_register_method("UnitLayer", "onMovement", (void*) UnitLayer_onMovement);
+    java_register_method("UnitLayer", "onMovementFound", (void*) UnitLayer_onMovementFound);
+    java_register_method("UnitLayer", "initRangeHack", (void*) UnitLayer_initRangeHack);
+    java_register_method("UnitLayer", "processBuiltTick", (void*) UnitLayer_processBuiltTick);
+    java_register_method("UnitLayer", "teleportTo", (void*) UnitLayer_teleportTo);
+    java_register_method("UnitLayer", "getCurrentGeographicMapCellPosition", (void*) UnitLayer_getCurrentGeographicMapCellPosition);
+    java_register_method("UnitLayer", "fire", (void*) UnitLayer_fire);
+    java_register_method("UnitLayer", "left", (void*) UnitLayer_left);
+    java_register_method("UnitLayer", "right", (void*) UnitLayer_right);
+    java_register_method("UnitLayer", "down", (void*) UnitLayer_down);
+    java_register_method("UnitLayer", "up", (void*) UnitLayer_up);
+    java_register_method("UnitLayer", "initInputProcessors", (void*) UnitLayer_initInputProcessors);
+    java_register_method("UnitLayer", "processInput", (void*) UnitLayer_processInput);
+    java_register_method("UnitLayer", "accelerate", (void*) UnitLayer_accelerate);
+    java_register_method("UnitLayer", "fireAll", (void*) UnitLayer_fireAll);
+    java_register_method("UnitLayer", "downgrade", (void*) UnitLayer_downgrade);
+    java_register_method("UnitLayer", "upgrade", (void*) UnitLayer_upgrade);
+    java_register_method("UnitLayer", "groundFriction", (void*) UnitLayer_groundFriction);
+    java_register_method("UnitLayer", "trackTo", (void*) UnitLayer_trackTo);
+    java_register_method("UnitLayer", "trackToDXY", (void*) UnitLayer_trackToDXY);
+    java_register_method("UnitLayer", "turnTo", (void*) UnitLayer_turnTo);
+    java_register_method("UnitLayer", "handleDeltalX", (void*) UnitLayer_handleDeltalX);
+    java_register_method("UnitLayer", "handleDeltalY", (void*) UnitLayer_handleDeltalY);
+    java_register_method("UnitLayer", "trackToDXYTargetAngle", (void*) UnitLayer_trackToDXYTargetAngle);
+    java_register_method("UnitLayer", "fireOrMove", (void*) UnitLayer_fireOrMove);
+    java_register_method("UnitLayer", "move", (void*) UnitLayer_move);
+    java_register_method("UnitLayer", "allStop", (void*) UnitLayer_allStop);
+    java_register_method("UnitLayer", "paint", (void*) UnitLayer_paint);
+    java_register_method("UnitLayer", "onBuildingEvent", (void*) UnitLayer_onBuildingEvent);
+    java_register_method("UnitLayer", "getVehicleProperties", (void*) UnitLayer_getVehicleProperties);
+    java_register_method("UnitLayer", "damage", (void*) UnitLayer_damage);
+    java_register_method("UnitLayer", "getDamage", (void*) UnitLayer_getDamage);
+    java_register_method("UnitLayer", "setDestroyed", (void*) UnitLayer_setDestroyed);
+    java_register_method("UnitLayer", "getLoad", (void*) UnitLayer_getLoad);
+    java_register_method("UnitLayer", "clearResourceAnimation", (void*) UnitLayer_clearResourceAnimation);
+    java_register_method("UnitLayer", "setLoad", (void*) UnitLayer_setLoad);
+    java_register_method("UnitLayer", "addLoad", (void*) UnitLayer_addLoad);
+    java_register_method("UnitLayer", "handleCost", (void*) UnitLayer_handleCost);
+    java_register_method("UnitLayer", "createHudPaintable", (void*) UnitLayer_createHudPaintable);
+    java_register_method("UnitLayer", "getHudPaintable", (void*) UnitLayer_getHudPaintable);
+    java_register_method("UnitLayer", "getType", (void*) UnitLayer_getType);
+    java_register_method("UnitLayer", "getUnitWaypointBehavior", (void*) UnitLayer_getUnitWaypointBehavior);
+    java_register_method("UnitLayer", "getTrackingEvent", (void*) UnitLayer_getTrackingEvent);
+    java_register_method("UnitLayer", "getCaptionAnimationHelper", (void*) UnitLayer_getCaptionAnimationHelper);
+    java_register_method("UnitLayer", "isSelfUpgradeable", (void*) UnitLayer_isSelfUpgradeable);
+    java_register_method("UnitLayer", "getMaxResourceLoad", (void*) UnitLayer_getMaxResourceLoad);
 }
 
 static void UnitLayer_initFields(UnitLayer* this) {
@@ -271,18 +1422,19 @@ static void UnitLayer_initFields(UnitLayer* this) {
     this->rtsLogHelper = RTSLayerLogHelper_getInstance();
     
     this->movementAngle = this->angleFactory->NOT_ANGLE;
-    this->steeringInsideGeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION;
+    this->steeringInsideGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
     this->sensorGeographicMapCellPositionList = BasicArrayListD_new();
     this->CAPITAL_EVENT = CapitalEvent_new(this);
 }
 
 
 void UnitLayer_init(UnitLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, Group** groupInterface, const char* rootName, const char* name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition) {
+    UnitLayer_register();
         AdvancedRTSGameLayer_init(&this->base, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, WaypointRTSFormInput_new(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
         UnitLayer_initFields(this);
-        UnitLayer_setCollidableInferface(this, CollidableUnitBehavior_new(true));
+        MultiPlayerGameLayer_setCollidableInferface((void*) this, CollidableUnitBehavior_new(true));
         this->waypointLayerInterfaceFactoryInterface = waypointLayerInterfaceFactoryInterface;
-        this->maxResourceLoad = SHORT_shortValue(maxResourceLoad);
+        this->maxResourceLoad = Integer_shortValue(maxResourceLoad);
         this->moveSoundInterface = moveSoundInterface;
         if (Features_isFeature(Features_getInstance(), GameFeatureFactory_getInstance()->DAMAGE_FLOATERS)) {
             this->damageFloaters = PtsDamageFloaters_new(this);
@@ -292,7 +1444,7 @@ void UnitLayer_init(UnitLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInt
             this->damageFloaters = DamageFloaters_new();
         }
         if (Features_isFeature(Features_getInstance(), GameFeatureFactory_getInstance()->HEALTH_BARS)) {
-            this->healthBar = HealthBar_new(this, UnitLayer_getHealthInterface(this), HealthBarTwodAnimation_new(((AllBinaryLayer*) this), BasicHudFactory_getInstance()->BOTTOMLEFT), -1);
+            this->healthBar = HealthBar_new(this, RTSLayer_getHealthInterface((void*) this), HealthBarTwodAnimation_new(((AllBinaryLayer*) this), BasicHudFactory_getInstance()->BOTTOMLEFT), -1);
         } else {
             this->healthBar = NullPaintable_getInstance();
         }
@@ -300,16 +1452,16 @@ void UnitLayer_init(UnitLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInt
         this->initResourceAnimation = ((RotationAnimation*) AnimationInterfaceFactoryInterface_getInstance(resourceAnimationInterfaceFactoryInterface, 0));
         RotationAnimation_setFrameByDirection(this->initResourceAnimation, direction);
         RotationAnimation_setFrameByDirection(this->decalAnimation, direction);
-        this->rotationAnimationInterfaceP = ((RotationAnimation*) this->indexedButShouldBeRotationAnimationInterface);
+        this->rotationAnimationInterfaceP = ((RotationAnimation*) this->base.base.indexedButShouldBeRotationAnimationInterface);
         RotationAnimation_setFrameByDirection(this->rotationAnimationInterfaceP, direction);
-        UnitLayer_setMaxLevel(this, 12);
+        RTSLayer_setMaxLevel((void*) this, 12);
         this->vehicleProperties = vehicleProperties;
         this->trackingEvent = TrackingEvent_new(this);
         this->initPathAnimation = PathAnimation_new(this, LinePathRelativeAnimation_getInstance());
 }
 
 UnitLayer* UnitLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, Group** groupInterface, const char* rootName, const char* name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition) {
-    UnitLayer* this = calloc(1, sizeof(UnitLayer));
+    UnitLayer* this = java_object_alloc(sizeof(UnitLayer), "UnitLayer");
     UnitLayer_init(this, remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, vehicleProperties, healthInterface, maxResourceLoad, moveSoundInterface, waypointLayerInterfaceFactoryInterface, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, decalAnimationInterfaceFactoryInterface, resourceAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, direction, x, y, z, viewPosition);
     return this;
 }
@@ -317,7 +1469,7 @@ UnitLayer* UnitLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* pare
 
 // throws Exception
 void UnitLayer_setAllBinaryGameLayerManager(UnitLayer* this, AllBinaryGameLayerManager* allBinaryGameLayerManager) {
-        AdvancedRTSGameLayer_setAllBinaryGameLayerManager((&this->base), allBinaryGameLayerManager);
+        RTSLayer_setAllBinaryGameLayerManager((&this->base), allBinaryGameLayerManager);
         PathAnimation_setAllBinaryGameLayerManager(this->initPathAnimation, allBinaryGameLayerManager);
 }
 
@@ -325,13 +1477,13 @@ void UnitLayer_setAllBinaryGameLayerManager(UnitLayer* this, AllBinaryGameLayerM
 // throws Exception
 void UnitLayer_updateWaypointBehavior(UnitLayer* this, BasicGeographicMap* geographicMapInterface) {
         ABHashtable* hashtable = StdUtil_createHashtable(StdUtil_getInstance());
-        ABHashtable_put(hashtable, this->groupCommonFactory->ID, UnitLayer_getGroupInterface(this));
-        ABHashtable_put(hashtable, Layer_ID, this);
-        ABHashtable_put(hashtable, AllBinaryGameLayerManager_ID, this->allBinaryGameLayerManagerP);
-        UnitLayer_setWaypointBehavior(this, UnitWaypointBehavior2_new(this, ((AdvancedRTSGameLayer*) LayerInterfaceFactoryInterface_getNextInstance(this->waypointLayerInterfaceFactoryInterface, hashtable, this->x, this->y, this->z))));
+        ABHashtable_put(hashtable, this->groupCommonFactory->ID, MultiPlayerGameLayer_getGroupInterface((void*) this));
+        ABHashtable_put(hashtable, (Layer_staticInit(), Layer_ID), this);
+        ABHashtable_put(hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), this->base.base.base.allBinaryGameLayerManagerP);
+        AdvancedRTSGameLayer_setWaypointBehavior((void*) this, UnitWaypointBehavior2_new(this, ((AdvancedRTSGameLayer*) LayerInterfaceFactoryInterface_getNextInstance(this->waypointLayerInterfaceFactoryInterface, hashtable, this->base.base.base.x, this->base.base.base.y, this->base.base.base.z))));
         Features* features = Features_getInstance();
         WaypointBase* waypoint = (J2MEUtil_isHTML() ? MultipassNoCacheWaypoint_new(this, AttackSound_getInstance()) : NoCacheWaypoint_new(this, AttackSound_getInstance()));
-        JAVA_CALL(UnitLayer_getWaypointBehavior(this), setWaypoint, waypoint);
+        WaypointBehaviorBase_setWaypoint(AdvancedRTSGameLayer_getWaypointBehavior((void*) this), waypoint);
         AdvancedRTSGameLayer_updateWaypointBehavior((&this->base), geographicMapInterface);
         UnitLayer_initRangeHack(this);
 }
@@ -341,11 +1493,11 @@ void UnitLayer_updateWaypointBehavior(UnitLayer* this, BasicGeographicMap* geogr
 void UnitLayer_construct(UnitLayer* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface) {
         AdvancedRTSGameLayer_construct((&this->base), rtsPlayerLayerInterface);
         TrackingEventHandler_addListenerInterface(TrackingEventHandler_getInstance(), this);
-        WaypointEventHandlerFactory_addListenerInterface(WaypointEventHandlerFactory_getInstance(UnitLayer_getGroupInterface(this)[0]), UnitLayer_getUnitWaypointBehavior(this));
-        BuildingEventHandler_addListenerInterface(BuildingEventHandler_getInstance(), this);
-        JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), setCurrentPathGeographicMapCellPosition, UnitLayer_getCurrentGeographicMapCellPosition(this));
+        BasicEventHandler_addListenerInterface(WaypointEventHandlerFactory_getInstance(MultiPlayerGameLayer_getGroupInterface((void*) this)[0]), UnitLayer_getUnitWaypointBehavior(this));
+        BasicEventHandler_addListenerInterface(BuildingEventHandler_getInstance(), this);
+        UnitWaypointBehavior_setCurrentPathGeographicMapCellPosition(UnitLayer_getUnitWaypointBehavior(this), UnitLayer_getCurrentGeographicMapCellPosition(this));
         UnitLayer_updateSensorGeographicMapCellPositionList(this);
-        JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), setLastPathGeographicMapCellPosition, JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), getCurrentPathGeographicMapCellPosition));
+        UnitWaypointBehavior_setLastPathGeographicMapCellPosition(UnitLayer_getUnitWaypointBehavior(this), UnitWaypointBehavior_getCurrentPathGeographicMapCellPosition(UnitLayer_getUnitWaypointBehavior(this)));
 }
 
 
@@ -356,13 +1508,13 @@ void UnitLayer_updateSensorGeographicMapCellPositionList(UnitLayer* this) {
             BasicArrayList_clear(this->sensorGeographicMapCellPositionList);
             BasicArrayList_add(this->sensorGeographicMapCellPositionList, currentGeographicMapCellPosition);
             int32_t sensorRange = this->weaponRange * UnitLayer_SENSOR_RANGE_MULTIPLIER;
-            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->allBinaryGameLayerManagerP);
+            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.base.base.allBinaryGameLayerManagerP);
             BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
             AllBinaryTiledLayer* tiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
             int32_t totalCells = (sensorRange / AllBinaryTiledLayer_getCellHeight(tiledLayer)) / 2;
             BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface);
-            int32_t column = GeographicMapCellPosition_getColumn(currentGeographicMapCellPosition);
-            int32_t row = GeographicMapCellPosition_getRow(currentGeographicMapCellPosition);
+            int32_t column = CellPosition_getColumn(currentGeographicMapCellPosition);
+            int32_t row = CellPosition_getRow(currentGeographicMapCellPosition);
             int32_t lastColumn = column + totalCells;
             int32_t lastRow = row + totalCells;
             if (lastColumn > AllBinaryTiledLayer_getColumns(tiledLayer)) {
@@ -398,28 +1550,28 @@ BasicArrayList* UnitLayer_getSensorGeographicMapCellPositionList(UnitLayer* this
 
 void UnitLayer_select(UnitLayer* this) {
         this->pathAnimation = this->initPathAnimation;
-        AdvancedRTSGameLayer_select((&this->base));
+        RTSLayer_select((&this->base));
 }
 
 
 void UnitLayer_deselect(UnitLayer* this) {
         this->pathAnimation = JAVA_CALL(NullAnimationFactory_getFactoryInstance(), getInstance, 0);
-        AdvancedRTSGameLayer_deselect((&this->base));
+        RTSLayer_deselect((&this->base));
 }
 
 
 void UnitLayer_setSelected(UnitLayer* this, bool selected) {
         AdvancedRTSGameLayer_setSelected((&this->base), selected);
         if (selected) {
-            if (this->debug) {
+            if (this->base.base.debug) {
                 this->rtsLogHelper = RTSLayerSelectedLogHelper_getInstance();
             }
-            this->rtsLayer2LogHelper = RTSLayer2SelectedLogHelper_getInstance();
+            this->base.base.rtsLayer2LogHelper = RTSLayer2SelectedLogHelper_getInstance();
         } else {
-            if (this->debug) {
+            if (this->base.base.debug) {
                 this->rtsLogHelper = RTSLayerLogHelper_getInstance();
             }
-            this->rtsLayer2LogHelper = RTSLayer2LogHelper_getInstance();
+            this->base.base.rtsLayer2LogHelper = RTSLayer2LogHelper_getInstance();
         }
 }
 
@@ -428,8 +1580,8 @@ void UnitLayer_setSelected(UnitLayer* this, bool selected) {
 void UnitLayer_setClosestGeographicMapCellHistory(UnitLayer* this, BasicArrayList* pathsList) {
         RTSLayerLogHelper_setClosestGeographicMapCellHistory(this->rtsLogHelper, this, pathsList);
         int32_t closestIndex = -1;
-        int32_t shortestDistance = Integer_MAX_VALUE;
-        int32_t currentDistance = Integer_MAX_VALUE;
+        int32_t shortestDistance = (Integer_staticInit(), Integer_MAX_VALUE);
+        int32_t currentDistance = (Integer_staticInit(), Integer_MAX_VALUE);
         for (int32_t index = BasicArrayList_size(pathsList) - 1; index >= 0; index--) {
             BasicArrayList* geographicMapCellPositionBasicArrayList = ((BasicArrayList*) BasicArrayList_get(pathsList, index));
             GeographicMapCellPosition* geographicMapCellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(geographicMapCellPositionBasicArrayList, BasicArrayList_size(geographicMapCellPositionBasicArrayList) - 1));
@@ -448,7 +1600,7 @@ void UnitLayer_setClosestGeographicMapCellHistory(UnitLayer* this, BasicArrayLis
 
 
 // throws Exception
-void UnitLayer_init(UnitLayer* this, GeographicMapCellHistory* geographicMapCellHistory, BasicArrayList* geographicMapCellPositionBasicArrayList) {
+void UnitLayer_initMethod(UnitLayer* this, GeographicMapCellHistory* geographicMapCellHistory, BasicArrayList* geographicMapCellPositionBasicArrayList) {
         GeographicMapCellHistory_trackAll(geographicMapCellHistory, geographicMapCellPositionBasicArrayList);
 }
 
@@ -456,12 +1608,12 @@ void UnitLayer_init(UnitLayer* this, GeographicMapCellHistory* geographicMapCell
 void UnitLayer_onMovement(UnitLayer* this, TrackingEvent* trackingEvent) {
         JAVA_TRY {
             AdvancedRTSGameLayer* layerInterface = ((AdvancedRTSGameLayer*) TrackingEvent_getLayerInterface(trackingEvent));
-            if (AdvancedRTSGameLayer_getGroupInterface(layerInterface)[0] != UnitLayer_getGroupInterface(this)[0]) {
-                JAVA_CALL(JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), getPossibleTargetList), add, layerInterface);
-                AdvancedRTSGameLayer_onMovementFound(layerInterface, UnitLayer_getTrackingEvent(this));
+            if (MultiPlayerGameLayer_getGroupInterface(layerInterface)[0] != MultiPlayerGameLayer_getGroupInterface((void*) this)[0]) {
+                BasicArrayList_add(UnitWaypointBehavior_getPossibleTargetList(UnitLayer_getUnitWaypointBehavior(this)), layerInterface);
+                RTSLayer_onMovementFound(layerInterface, UnitLayer_getTrackingEvent(this));
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, "onMovement", e);
+            JAVA_CALL(this->base.base.base.logUtil, put, this->base.base.base.commonStrings->EXCEPTION, this, "onMovement", e);
         } JAVA_END_TRY;
 }
 
@@ -469,63 +1621,63 @@ void UnitLayer_onMovement(UnitLayer* this, TrackingEvent* trackingEvent) {
 // throws Exception
 void UnitLayer_onMovementFound(UnitLayer* this, TrackingEvent* trackingEvent) {
         AdvancedRTSGameLayer* layerInterface = ((AdvancedRTSGameLayer*) TrackingEvent_getLayerInterface(trackingEvent));
-        if (AdvancedRTSGameLayer_getGroupInterface(layerInterface)[0] != UnitLayer_getGroupInterface(this)[0]) {
-            JAVA_CALL(JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), getPossibleTargetList), add, layerInterface);
+        if (MultiPlayerGameLayer_getGroupInterface(layerInterface)[0] != MultiPlayerGameLayer_getGroupInterface((void*) this)[0]) {
+            BasicArrayList_add(UnitWaypointBehavior_getPossibleTargetList(UnitLayer_getUnitWaypointBehavior(this)), layerInterface);
         }
 }
 
 
 void UnitLayer_initRangeHack(UnitLayer* this) {
-        BasicWeaponPart* basicWeaponPart = ((BasicWeaponPart*) UnitLayer_getPartInterfaceArray(this)[0]);
+        BasicWeaponPart* basicWeaponPart = ((BasicWeaponPart*) MultiPlayerGameLayer_getPartInterfaceArray((void*) this)[0]);
         WeaponProperties* weaponProperties = BasicWeaponPart_getWeaponProperties(basicWeaponPart);
         this->weaponRange = WeaponProperties_getRange(weaponProperties);
-        this->initRangeAnimation = AdjustedCircleAnimation_createW(this->weaponRange, this->weaponRange, UnitLayer_getWidth(this), this->basicColorFactory->GREEN);
+        this->base.base.initRangeAnimation = AdjustedCircleAnimation_createW(this->weaponRange, this->weaponRange, MultiPlayerGameLayer_getWidth((void*) this), this->basicColorFactory->GREEN);
         int32_t sensorRange = this->weaponRange * UnitLayer_SENSOR_RANGE_MULTIPLIER;
-        this->initSensorRangeAnimation = AdjustedCircleAnimation_createW(sensorRange, sensorRange, UnitLayer_getWidth(this), this->basicColorFactory->RED);
-        JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), initRange, this->weaponRange);
-        this->fireTimeHelper->delay = (((int32_t) WeaponProperties_getReloadTime(weaponProperties)));
+        this->base.base.initSensorRangeAnimation = AdjustedCircleAnimation_createW(sensorRange, sensorRange, MultiPlayerGameLayer_getWidth((void*) this), this->basicColorFactory->RED);
+        UnitWaypointBehavior_initRange(UnitLayer_getUnitWaypointBehavior(this), this->weaponRange);
+        this->base.base.fireTimeHelper->delay = (((int32_t) WeaponProperties_getReloadTime(weaponProperties)));
 }
 
 
 // throws Exception
 void UnitLayer_processBuiltTick(UnitLayer* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        if (!JAVA_CALL(UnitLayer_getHealthInterface(this), isAlive)) {
-            if (UnitLayer_isReadyForExplosion(this)) {
-                int32_t currentFrame = JAVA_CALL(this->destroyAnimationInterface, getFrame);
-                int32_t size = JAVA_CALL(this->destroyAnimationInterface, getSize) - 1;
+        if (!Health_isAlive(RTSLayer_getHealthInterface((void*) this))) {
+            if (MultiPlayerGameLayer_isReadyForExplosion((void*) this)) {
+                int32_t currentFrame = IndexedAnimation_getFrame(this->base.base.destroyAnimationInterface);
+                int32_t size = IndexedAnimation_getSize(this->base.base.destroyAnimationInterface) - 1;
                 if (currentFrame == size) {
-                    if (!JAVA_CALL(UnitLayer_getHealthInterface(this), isAlive)) {
+                    if (!Health_isAlive(RTSLayer_getHealthInterface((void*) this))) {
                         UnitLayer_setDestroyed(this, true);
                     }
                 } else {
-                    JAVA_CALL(this->destroyAnimationInterface, nextFrame);
+                    IndexedAnimation_nextFrame(this->base.base.destroyAnimationInterface);
                 }
             } else {
-                UnitLayer_setAnimationInterface(this, this->destroyAnimationInterface);
+                RTSLayer_setAnimationInterface((void*) this, this->base.base.destroyAnimationInterface);
                 SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), ExplosionBasicSound_getInstance());
-                JAVA_CALL(this->shakeListener, onSmallShakeEvent);
-                JAVA_CALL(this->vibration, vibrate, this->duration, 0, 0);
-                UnitLayer_setReadyForExplosion(this, true);
+                ShakeAnimationListener_onSmallShakeEvent(this->base.shakeListener);
+                AllBinaryVibrationME_vibrate(this->base.vibration, this->base.duration, 0, 0);
+                MultiPlayerGameLayer_setReadyForExplosion((void*) this, true);
             }
         } else {
-            AdvancedRTSGameLayer_processBuiltTick((&this->base), allBinaryLayerManager);
+            RTSLayer_processBuiltTick((&this->base), allBinaryLayerManager);
         }
         CaptionAnimationHelperBase_tick(this->captionAnimationHelper);
-        JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), processTick, allBinaryLayerManager);
+        WaypointBehaviorBase_processTick(UnitLayer_getUnitWaypointBehavior(this), allBinaryLayerManager);
 }
 
 
 void UnitLayer_teleportTo(UnitLayer* this, GeographicMapCellPosition* geographicMapCellPosition) {
         GPoint* point = GeographicMapCellPosition_getMidPoint(geographicMapCellPosition);
-        UnitLayer_setPosition(this, GPoint_getX(point) - UnitLayer_getHalfWidth(this), GPoint_getY(point) - UnitLayer_getHalfHeight(this), this->z);
+        MultiPlayerGameLayer_setPosition((void*) this, GPoint_getX(point) - MultiPlayerGameLayer_getHalfWidth((void*) this), GPoint_getY(point) - MultiPlayerGameLayer_getHalfHeight((void*) this), this->base.base.base.z);
 }
 
 
 // throws Exception
 GeographicMapCellPosition* UnitLayer_getCurrentGeographicMapCellPosition(UnitLayer* this) {
-        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->allBinaryGameLayerManagerP);
+        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.base.base.allBinaryGameLayerManagerP);
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
-        GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMap_getCellPositionAtXY(geographicMapInterface, this->x + UnitLayer_getHalfWidth(this), this->y + UnitLayer_getHalfHeight(this));
+        GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMap_getCellPositionAtXY(geographicMapInterface, this->base.base.base.x + MultiPlayerGameLayer_getHalfWidth((void*) this), this->base.base.base.y + MultiPlayerGameLayer_getHalfHeight((void*) this));
         RaceTrackGeographicMap* raceTrackGeographicMap = ((RaceTrackGeographicMap*) geographicMapInterface);
         if (!RaceTrackGeographicMap_isValid(raceTrackGeographicMap, geographicMapCellPosition)) {
             java_throw(java_exception_new("Exception", java_concat("Position is not really on the map: ", java_string_of(geographicMapCellPosition))));
@@ -536,10 +1688,10 @@ GeographicMapCellPosition* UnitLayer_getCurrentGeographicMapCellPosition(UnitLay
 
 // throws Exception
 void UnitLayer_fire(UnitLayer* this, AllBinaryLayerManager* layerManager, GameKeyEvent* gameKeyEvent) {
-        if (JAVA_CALL(this->fireTimeHelper, isTimeTNT)) {
+        if (TimeDelayHelper_isTimeTNT(this->base.base.fireTimeHelper)) {
             UnitLayer_fireAll(this, layerManager);
         } else {
-            UnitLayer_reload(this);
+            RTSLayer_reload((void*) this);
         }
 }
 
@@ -561,7 +1713,7 @@ void UnitLayer_right(UnitLayer* this) {
 
 
 void UnitLayer_down(UnitLayer* this) {
-        VelocityProperties* velocityProperties = JAVA_CALL(UnitLayer_getVehicleProperties(this), getVelocityProperties);
+        VelocityProperties* velocityProperties = VehicleProperties_getVelocityProperties(UnitLayer_getVehicleProperties(this));
         if (!VelocityProperties_isOverXYMaxForwardVelocity(velocityProperties)) {
             UnitLayer_accelerate(this, this->decelerationBasicDecimal);
         }
@@ -569,7 +1721,7 @@ void UnitLayer_down(UnitLayer* this) {
 
 
 void UnitLayer_up(UnitLayer* this) {
-        VelocityProperties* velocityProperties = JAVA_CALL(UnitLayer_getVehicleProperties(this), getVelocityProperties);
+        VelocityProperties* velocityProperties = VehicleProperties_getVelocityProperties(UnitLayer_getVehicleProperties(this));
         if (!VelocityProperties_isOverXYMaxForwardVelocity(velocityProperties)) {
             UnitLayer_accelerate(this, this->accelerationBasicDecimal);
         }
@@ -577,24 +1729,24 @@ void UnitLayer_up(UnitLayer* this) {
 
 
 void UnitLayer_initInputProcessors(UnitLayer* this) {
-        this->inputProcessorArray[Canvas_RIGHT] = SpecialRightGameInputProcessor_new(this);
-        this->inputProcessorArray[Canvas_LEFT] = SpecialLeftGameInputProcessor_new(this);
-        this->inputProcessorArray[Canvas_KEY_NUM0] = SpecialFireGameInputProcessor_new(this);
-        this->inputProcessorArray[Canvas_KEY_POUND] = this->inputProcessorArray[Canvas_KEY_NUM0];
-        this->inputProcessorArray[Canvas_DOWN] = SpecialDownGameInputProcessor_new(this);
-        this->inputProcessorArray[Canvas_UP] = SpecialUpGameInputProcessor_new(this);
-        AdvancedRTSGameLayer_initInputProcessors((&this->base));
+        this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_RIGHT)] = SpecialRightGameInputProcessor_new(this);
+        this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_LEFT)] = SpecialLeftGameInputProcessor_new(this);
+        this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM0)] = SpecialFireGameInputProcessor_new(this);
+        this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_POUND)] = this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM0)];
+        this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_DOWN)] = SpecialDownGameInputProcessor_new(this);
+        this->base.base.inputProcessorArray[(Canvas_staticInit(), Canvas_UP)] = SpecialUpGameInputProcessor_new(this);
+        RTSLayer_initInputProcessors((&this->base));
 }
 
 
 // throws Exception
 void UnitLayer_processInput(UnitLayer* this, AllBinaryLayerManager* layerManager) {
-        BasicArrayList* list = UnitLayer_getGameKeyEventList(this);
+        BasicArrayList* list = MultiPlayerGameLayer_getGameKeyEventList((void*) this);
         int32_t size = BasicArrayList_size(list);
         for (int32_t index = 0; index < size; index++) {
-            Any* anyType = BasicArrayList_get(list, index);
+            void* anyType = BasicArrayList_get(list, index);
             int32_t key = GameKeyEventUtil_getKey(anyType);
-            JAVA_CALL(this->inputProcessorArray[key], processEvent, layerManager, GameKeyEvent_NONE);
+            JAVA_CALL(this->base.base.inputProcessorArray[key], processEvent, layerManager, (GameKeyEvent_staticInit(), GameKeyEvent_NONE));
         }
         BasicArrayList_clear(list);
         UnitLayer_groundFriction(this);
@@ -603,46 +1755,46 @@ void UnitLayer_processInput(UnitLayer* this, AllBinaryLayerManager* layerManager
 
 
 void UnitLayer_accelerate(UnitLayer* this, BasicDecimal* accelerate) {
-        JAVA_CALL(JAVA_CALL(UnitLayer_getVehicleProperties(this), getVelocityProperties), addVelocityi, BasicDecimal_getUnscaled(accelerate), ((int32_t) JAVA_CALL(RotationAnimation_getAngleInfoP(this->rotationAnimationInterfaceP), getAngle)), 90);
+        VelocityProperties_addVelocityi(VehicleProperties_getVelocityProperties(UnitLayer_getVehicleProperties(this)), BasicDecimal_getUnscaled(accelerate), ((int32_t) JAVA_CALL(RotationAnimation_getAngleInfoP(this->rotationAnimationInterfaceP), getAngle)), 90);
 }
 
 
 // throws Exception
 void UnitLayer_fireAll(UnitLayer* this, AllBinaryLayerManager* layerManager) {
         AngleInfo* angleInfo = RotationAnimation_getAngleInfoP(this->rotationAnimationInterfaceP);
-        int32_t angle = ((int32_t) (AngleInfo_getAngle(angleInfo) + this->slightAngle));
-        ABHashtable_put(this->hashtable, SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 1), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), ((int32_t) JAVA_CALL(AngleFactory_getAt(AngleFactory_getInstance(), angle), getValue))));
-        SalvoInterface* salvoInterface = ((SalvoInterface*) UnitLayer_getPartInterfaceArray(this)[0]);
+        int32_t angle = ((int32_t) (AngleInfo_getAngle(angleInfo) + this->base.base.slightAngle));
+        ABHashtable_put(this->base.base.hashtable, SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 1), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), JAVA_CALL(AngleFactory_getAt(AngleFactory_getInstance(), angle), getValue)));
+        SalvoInterface* salvoInterface = ((SalvoInterface*) MultiPlayerGameLayer_getPartInterfaceArray((void*) this)[0]);
         SalvoInterface_process(salvoInterface, layerManager, ((int16_t) angle), ((int16_t) 90));
 }
 
 
 void UnitLayer_downgrade(UnitLayer* this) {
-        if (UnitLayer_getLevel(this) > 1) {
-            AdvancedRTSGameLayer_downgrade((&this->base));
+        if (RTSLayer_getLevel((void*) this) > 1) {
+            RTSLayer_downgrade((&this->base));
         }
 }
 
 
 void UnitLayer_upgrade(UnitLayer* this) {
-        AdvancedRTSGameLayer_upgrade((&this->base));
+        RTSLayer_upgrade((&this->base));
         UnitLayer_initRangeHack(this);
 }
 
 
 void UnitLayer_groundFriction(UnitLayer* this) {
-        VehicleFrictionProperties* vehicleFrictionProperties = JAVA_CALL(UnitLayer_getVehicleProperties(this), getVehicleFrictionProperties);
-        JAVA_CALL(JAVA_CALL(UnitLayer_getVehicleProperties(this), getVehicleFrictionProperties), friction, JAVA_CALL(UnitLayer_getVehicleProperties(this), getVelocityProperties), VehicleFrictionProperties_getTireFrictionNominator(vehicleFrictionProperties));
+        VehicleFrictionProperties* vehicleFrictionProperties = VehicleProperties_getVehicleFrictionProperties(UnitLayer_getVehicleProperties(this));
+        FrictionProperties_friction(VehicleProperties_getVehicleFrictionProperties(UnitLayer_getVehicleProperties(this)), VehicleProperties_getVelocityProperties(UnitLayer_getVehicleProperties(this)), VehicleFrictionProperties_getTireFrictionNominator(vehicleFrictionProperties));
 }
 
 
 // throws Exception
 void UnitLayer_trackTo(UnitLayer* this, const char* reason) {
-        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->waypointBehaviorBase);
+        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->base.waypointBehaviorBase);
         GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition = WaypointBehaviorBase_getNextUnvisitedPathGeographicMapCellPosition(waypointBehaviorBase);
         GPoint* point = GeographicMapCellPosition_getMidPoint(nextUnvisitedPathGeographicMapCellPosition);
-        int32_t dx = (UnitLayer_getXP(this) + UnitLayer_getHalfWidth(this)) - GPoint_getX(point);
-        int32_t dy = (UnitLayer_getYP(this) + UnitLayer_getHalfHeight(this)) - GPoint_getY(point);
+        int32_t dx = (MultiPlayerGameLayer_getXP((void*) this) + MultiPlayerGameLayer_getHalfWidth((void*) this)) - GPoint_getX(point);
+        int32_t dy = (MultiPlayerGameLayer_getYP((void*) this) + MultiPlayerGameLayer_getHalfHeight((void*) this)) - GPoint_getY(point);
         RTSLayerLogHelper_trackTo(this->rtsLogHelper, this, nextUnvisitedPathGeographicMapCellPosition, dx, dy, reason);
         UnitLayer_trackToDXY(this, dx, dy);
 }
@@ -657,10 +1809,10 @@ void UnitLayer_trackToDXY(UnitLayer* this, int32_t dx, int32_t dy) {
 
 // throws Exception
 static bool UnitLayer_turnTo(UnitLayer* this, int32_t dx, int32_t dy, int32_t targetAngle) {
-        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->waypointBehaviorBase);
+        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->base.waypointBehaviorBase);
         GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition = WaypointBehaviorBase_getNextUnvisitedPathGeographicMapCellPosition(waypointBehaviorBase);
         bool evading = false;
-        if (JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), getSensorAction) == SensorActionFactory_getInstance()->EVADE) {
+        if (UnitWaypointBehavior_getSensorAction(UnitLayer_getUnitWaypointBehavior(this)) == SensorActionFactory_getInstance()->EVADE) {
             RTSLayerLogHelper_evade(this->rtsLogHelper, this);
             evading = true;
             targetAngle += 180;
@@ -672,7 +1824,7 @@ static bool UnitLayer_turnTo(UnitLayer* this, int32_t dx, int32_t dy, int32_t ta
         if (dx == 0 && dy == 0) {
             RTSLayerLogHelper_doneMoving(this->rtsLogHelper, this);
             return true;
-        } else if ((((int32_t) NamedAngle_getValue(this->movementAngle))) == angle) {
+        } else if ((NamedAngle_getValue(this->movementAngle)) == angle) {
             if (dx > 0 && this->movementAngle == this->angleFactory->LEFT) {
                 RTSLayerLogHelper_movingLeft(this->rtsLogHelper, this);
                 return false;
@@ -697,7 +1849,7 @@ static bool UnitLayer_turnTo(UnitLayer* this, int32_t dx, int32_t dy, int32_t ta
             }
             return true;
         } else {
-            if (nextUnvisitedPathGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+            if (nextUnvisitedPathGeographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
                 if (this->steeringInsideGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition) {
                     if (((dx) < 0 ? -(dx) : (dx)) > ((dy) < 0 ? -(dy) : (dy)) && dy != 0) {
                         UnitLayer_handleDeltalY(this, dx, dy);
@@ -710,10 +1862,10 @@ static bool UnitLayer_turnTo(UnitLayer* this, int32_t dx, int32_t dy, int32_t ta
                 int32_t deltaAngle2 = NamedAngle_getValue(this->movementAngle) - angle;
                 if (deltaAngle2 > 0) {
                     RTSLayerLogHelper_rotateRight(this->rtsLogHelper, this);
-                    JAVA_CALL(UnitLayer_getGameKeyEventList(this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, Canvas_RIGHT));
+                    JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
                 } else {
                     RTSLayerLogHelper_rotateLeft(this->rtsLogHelper, this);
-                    JAVA_CALL(UnitLayer_getGameKeyEventList(this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, Canvas_LEFT));
+                    JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
                 }
                 return true;
             } else {
@@ -725,7 +1877,7 @@ static bool UnitLayer_turnTo(UnitLayer* this, int32_t dx, int32_t dy, int32_t ta
 
 
 static void UnitLayer_handleDeltalX(UnitLayer* this, int32_t dx, int32_t dy) {
-        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->waypointBehaviorBase);
+        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->base.waypointBehaviorBase);
         GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition = WaypointBehaviorBase_getNextUnvisitedPathGeographicMapCellPosition(waypointBehaviorBase);
         if (dx > 0) {
             this->movementAngle = this->angleFactory->LEFT;
@@ -739,7 +1891,7 @@ static void UnitLayer_handleDeltalX(UnitLayer* this, int32_t dx, int32_t dy) {
 
 
 static void UnitLayer_handleDeltalY(UnitLayer* this, int32_t dx, int32_t dy) {
-        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->waypointBehaviorBase);
+        WaypointBehaviorBase* waypointBehaviorBase = ((WaypointBehaviorBase*) this->base.waypointBehaviorBase);
         GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition = WaypointBehaviorBase_getNextUnvisitedPathGeographicMapCellPosition(waypointBehaviorBase);
         if (dy > 0) {
             this->movementAngle = this->angleFactory->UP;
@@ -754,11 +1906,11 @@ static void UnitLayer_handleDeltalY(UnitLayer* this, int32_t dx, int32_t dy) {
 
 // throws Exception
 static void UnitLayer_trackToDXYTargetAngle(UnitLayer* this, int32_t dx, int32_t dy, int32_t targetAngle) {
-        BasicArrayList* list = JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), getSteeringVisitorList);
+        BasicArrayList* list = WaypointBehaviorBase_getSteeringVisitorList(UnitLayer_getUnitWaypointBehavior(this));
         if (BasicArrayList_size(list) > 0) {
             for (int32_t index = BasicArrayList_size(list) - 1; index >= 0; index--) {
                 SteeringVisitor* steeringVisitor = ((SteeringVisitor*) BasicArrayList_get(list, index));
-                Any* anyType = SteeringVisitor_visit(steeringVisitor, this);
+                void* anyType = Visitor_visit(steeringVisitor, this);
                 if (anyType == nullptr) {
                     BasicArrayList_removeAt(list, index);
                 }
@@ -773,17 +1925,17 @@ static void UnitLayer_trackToDXYTargetAngle(UnitLayer* this, int32_t dx, int32_t
 // throws Exception
 void UnitLayer_fireOrMove(UnitLayer* this) {
         GameKeyEventFactory* gameKeyEventFactory = GameKeyEventFactory_getInstance();
-        if (JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), needToMove)) {
-            JAVA_CALL(this->rtsLayer2LogHelper, steeringUp, this);
-            if (this->showMoreCaptionStates && !CaptionAnimationHelperBase_isShowing(this->captionAnimationHelper)) {
+        if (UnitWaypointBehavior_needToMove(UnitLayer_getUnitWaypointBehavior(this))) {
+            RTSLayer2LogHelper_steeringUp(this->base.base.rtsLayer2LogHelper, this);
+            if (this->base.base.showMoreCaptionStates && !CaptionAnimationHelperBase_isShowing(this->captionAnimationHelper)) {
                 CaptionAnimationHelperBase_update(this->captionAnimationHelper, UnitLayer_MOVE, this->basicColorFactory->GREEN);
             }
-            JAVA_CALL(UnitLayer_getGameKeyEventList(this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, Canvas_UP));
+            JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_UP)));
         } else {
             CaptionAnimationHelperBase_update(this->captionAnimationHelper, CommonPhoneStrings_getInstance()->FIRE, this->basicColorFactory->RED);
-            JAVA_CALL(this->rtsLayer2LogHelper, steeringFireOrStop, this);
+            RTSLayer2LogHelper_steeringFireOrStop(this->base.base.rtsLayer2LogHelper, this);
             UnitLayer_allStop(this);
-            JAVA_CALL(UnitLayer_getGameKeyEventList(this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, Canvas_KEY_NUM0));
+            JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_KEY_NUM0)));
             TrackingEventHandler_fireEvent(TrackingEventHandler_getInstance(), UnitLayer_getTrackingEvent(this));
         }
 }
@@ -791,60 +1943,60 @@ void UnitLayer_fireOrMove(UnitLayer* this) {
 
 void UnitLayer_move(UnitLayer* this) {
         JAVA_TRY {
-            VelocityProperties* velocityProperties = JAVA_CALL(UnitLayer_getVehicleProperties(this), getVelocityProperties);
+            VelocityProperties* velocityProperties = VehicleProperties_getVelocityProperties(UnitLayer_getVehicleProperties(this));
             int64_t velocityXScaled = ((int64_t) JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(velocityProperties), getScaled));
             int64_t velocityYScaled = ((int64_t) JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(velocityProperties), getScaled));
-            JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), move);
+            UnitWaypointBehavior_move(UnitLayer_getUnitWaypointBehavior(this));
             if (velocityXScaled != 0LL || velocityYScaled != 0LL) {
-                JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), setMoving, true);
-                GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->allBinaryGameLayerManagerP);
+                UnitWaypointBehavior_setMoving(UnitLayer_getUnitWaypointBehavior(this), true);
+                GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.base.base.allBinaryGameLayerManagerP);
                 BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
                 LayerPartialCellPositionsUtil_getAllDXY(this->layerPartialCellPositionsUtil, geographicMapInterface, this, ((int32_t) velocityXScaled), ((int32_t) velocityYScaled), UnitLayer_getPartialpositionlist());
                 GeographicMapCellPosition* cellPosition = ((GeographicMapCellPosition*) DropCellPositionHistory_getCellPositionWithDrop(DropCellPositionHistory_getInstance(), UnitLayer_getPartialpositionlist()));
                 if (cellPosition == this->cellPositionFactory->NONE) {
                     AllBinaryTiledLayer* tiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
                     TiledLayerUtil* tiledLayerUtil = TiledLayerUtil_getInstance();
-                    int32_t x = this->x + ((int32_t) velocityXScaled);
-                    int32_t y = this->y + ((int32_t) velocityYScaled);
-                    x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, UnitLayer_getWidth(this));
-                    y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, UnitLayer_getHeight(this));
-                    UnitLayer_setPosition(this, x, y, this->z);
+                    int32_t x = this->base.base.base.x + ((int32_t) velocityXScaled);
+                    int32_t y = this->base.base.base.y + ((int32_t) velocityYScaled);
+                    x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, MultiPlayerGameLayer_getWidth((void*) this));
+                    y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, MultiPlayerGameLayer_getHeight((void*) this));
+                    MultiPlayerGameLayer_setPosition((void*) this, x, y, this->base.base.base.z);
                 } else {
                     AllBinaryLayer* allbinaryLayer = DropCellPositionHistory_getLayerInterface(DropCellPositionHistory_getInstance(), cellPosition);
-                    JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), setMovingFromStopped, false);
-                    JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), addBuildingChase, allbinaryLayer, cellPosition);
+                    UnitWaypointBehavior_setMovingFromStopped(UnitLayer_getUnitWaypointBehavior(this), false);
+                    UnitWaypointBehavior_addBuildingChase(UnitLayer_getUnitWaypointBehavior(this), allbinaryLayer, cellPosition);
                 }
             }
-            if (JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), isMoving)) {
+            if (UnitWaypointBehavior_isMoving(UnitLayer_getUnitWaypointBehavior(this))) {
                 TrackingEventHandler_fireEvent(TrackingEventHandler_getInstance(), UnitLayer_getTrackingEvent(this));
             } else {
-                JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), setMovingFromStopped, false);
+                UnitWaypointBehavior_setMovingFromStopped(UnitLayer_getUnitWaypointBehavior(this), false);
             }
-            if (JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), isMovingFromStopped) && UnitLayer_isVisible(this)) {
+            if (UnitWaypointBehavior_isMovingFromStopped(UnitLayer_getUnitWaypointBehavior(this)) && MultiPlayerGameLayer_isVisible((void*) this)) {
                 SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), this->moveSoundInterface);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, "move", e);
+            JAVA_CALL(this->base.base.base.logUtil, put, this->base.base.base.commonStrings->EXCEPTION, this, "move", e);
         } JAVA_END_TRY;
 }
 
 
 void UnitLayer_allStop(UnitLayer* this) {
-        VelocityProperties* velocityProperties = JAVA_CALL(UnitLayer_getVehicleProperties(this), getVelocityProperties);
+        VelocityProperties* velocityProperties = VehicleProperties_getVelocityProperties(UnitLayer_getVehicleProperties(this));
         JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(velocityProperties), setint, 0);
         JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(velocityProperties), setint, 0);
 }
 
 
 void UnitLayer_paint(UnitLayer* this, Graphics* graphics) {
-        if (UnitLayer_isVisible(this)) {
-            AdvancedRTSGameLayer_paint((&this->base), graphics);
-            ViewPositionBase* viewPosition = UnitLayer_getViewPosition(this);
+        if (MultiPlayerGameLayer_isVisible((void*) this)) {
+            RTSLayer_paint((&this->base), graphics);
+            ViewPositionBase* viewPosition = MultiPlayerGameLayer_getViewPosition((void*) this);
             int32_t viewX = ViewPositionBase_getX(viewPosition);
             int32_t viewY = ViewPositionBase_getY(viewPosition);
             RotationAnimation_paintXY(this->decalAnimation, graphics, viewX, viewY);
-            JAVA_CALL(this->rangeAnimation, paintXY, graphics, viewX, viewY);
-            JAVA_CALL(this->sensorRangeAnimation, paintXY, graphics, viewX, viewY);
+            Animation_paintXY(this->base.base.rangeAnimation, graphics, viewX, viewY);
+            Animation_paintXY(this->base.base.sensorRangeAnimation, graphics, viewX, viewY);
             Paintable_paint(this->damageFloatersPaintableInterface, graphics);
             Paintable_paint(this->healthBar, graphics);
             CaptionAnimationHelperBase_paintXY(this->captionAnimationHelper, graphics, viewX, viewY);
@@ -857,7 +2009,7 @@ void UnitLayer_paint(UnitLayer* this, Graphics* graphics) {
 // throws Exception
 void UnitLayer_onBuildingEvent(UnitLayer* this, RTSLayerEvent* event) {
         BuildingLayer* buildingLayer = ((BuildingLayer*) RTSLayerEvent_getRtsLayer(event));
-        JAVA_CALL(UnitLayer_getUnitWaypointBehavior(this), moveAwayFromBuilding, buildingLayer);
+        UnitWaypointBehavior_moveAwayFromBuilding(UnitLayer_getUnitWaypointBehavior(this), buildingLayer);
 }
 
 
@@ -868,10 +2020,10 @@ VehicleProperties* UnitLayer_getVehicleProperties(UnitLayer* this) {
 
 // throws Exception
 void UnitLayer_damage(UnitLayer* this, int32_t damage, int32_t damageType) {
-        AdvancedRTSGameLayer_damage((&this->base), damage, damageType);
+        RTSLayer_damage((&this->base), damage, damageType);
         DamageFloaters_add(this->damageFloaters, damage);
         if (damage > 0) {
-            JAVA_CALL(UnitLayer_getHealthInterface(this), damage, damage);
+            Health_damage(RTSLayer_getHealthInterface((void*) this), damage);
         }
 }
 
@@ -884,25 +2036,25 @@ int32_t UnitLayer_getDamage(UnitLayer* this, int32_t damageType) {
 
 // throws Exception
 void UnitLayer_setDestroyed(UnitLayer* this, bool destroyed) {
-        JAVA_CALL(this->logUtil, putF, this->commonStrings->START, this, "setDestroyed");
+        JAVA_CALL(this->base.base.base.logUtil, putF, this->base.base.base.commonStrings->START, this, "setDestroyed");
         AdvancedRTSGameLayer_setDestroyed((&this->base), destroyed);
-        if (UnitLayer_isDestroyed(this)) {
-            WaypointEventHandlerFactory_removeListener(WaypointEventHandlerFactory_getInstance(UnitLayer_getGroupInterface(this)[0]), UnitLayer_getUnitWaypointBehavior(this));
+        if (RTSLayer_isDestroyed((void*) this)) {
+            BasicEventHandler_removeListener(WaypointEventHandlerFactory_getInstance(MultiPlayerGameLayer_getGroupInterface((void*) this)[0]), UnitLayer_getUnitWaypointBehavior(this));
             TrackingEventHandler_removeListener(TrackingEventHandler_getInstance(), this);
-            BuildingEventHandler_removeListener(BuildingEventHandler_getInstance(), this);
-            if (!JAVA_CALL(UnitLayer_getHealthInterface(this), isAlive)) {
-                int32_t damage = JAVA_CALL(UnitLayer_getHealthInterface(this), getMaxHealth);
+            BasicEventHandler_removeListener(BuildingEventHandler_getInstance(), this);
+            if (!Health_isAlive(RTSLayer_getHealthInterface((void*) this))) {
+                int32_t damage = Health_getMaxHealth(RTSLayer_getHealthInterface((void*) this));
                 if (damage > 10) {
                     SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), ExplosionBasicSound_getInstance());
                     if (damage < 100) {
-                        JAVA_CALL(this->shakeListener, onSmallShakeEvent);
-                        JAVA_CALL(this->vibration, vibrate, this->duration, 0, 0);
+                        ShakeAnimationListener_onSmallShakeEvent(this->base.shakeListener);
+                        AllBinaryVibrationME_vibrate(this->base.vibration, this->base.duration, 0, 0);
                     } else if (damage < 1000) {
-                        JAVA_CALL(this->shakeListener, onMediumShakeEvent);
-                        JAVA_CALL(this->vibration, vibrate, this->duration * 2, 0, 0);
+                        ShakeAnimationListener_onMediumShakeEvent(this->base.shakeListener);
+                        AllBinaryVibrationME_vibrate(this->base.vibration, this->base.duration * 2, 0, 0);
                     } else if (damage < 3000) {
-                        JAVA_CALL(this->shakeListener, onLargeShakeEvent);
-                        JAVA_CALL(this->vibration, vibrate, this->duration * 4, 0, 0);
+                        ShakeAnimationListener_onLargeShakeEvent(this->base.shakeListener);
+                        AllBinaryVibrationME_vibrate(this->base.vibration, this->base.duration * 4, 0, 0);
                     }
                 }
             }
@@ -941,7 +2093,7 @@ void UnitLayer_addLoad(UnitLayer* this, int32_t resource) {
 void UnitLayer_handleCost(UnitLayer* this, PathFindingLayerInterface* ownerLayer) {
         if (UnitLayer_getLoad(this) > 0) {
             CapitalEvent_setValue(this->CAPITAL_EVENT, UnitLayer_getLoad(this));
-            CapitalEventHandlerFactory_fireEvent(CapitalEventHandlerFactory_getInstance(PathFindingLayerInterface_getGroupInterface(ownerLayer)[0]), this->CAPITAL_EVENT);
+            BasicEventHandler_fireEvent(CapitalEventHandlerFactory_getInstance(PathFindingLayerInterface_getGroupInterface(ownerLayer)[0]), this->CAPITAL_EVENT);
             UnitLayer_setLoad(this, 0);
         }
 }
@@ -949,7 +2101,7 @@ void UnitLayer_handleCost(UnitLayer* this, PathFindingLayerInterface* ownerLayer
 
 SelectionHudPaintable* UnitLayer_createHudPaintable(UnitLayer* this) {
         RTSLayerHudPaintable* rtsLayerHudPaintable = RTSLayerHudPaintable_getInstance();
-        RTSLayerHudPaintable_setBasicColorP(rtsLayerHudPaintable, JAVA_CALL(this->allBinaryGameLayerManagerP, getForegroundBasicColor));
+        SelectionHudPaintable_setBasicColorP(rtsLayerHudPaintable, JAVA_CALL(this->base.base.base.allBinaryGameLayerManagerP, getForegroundBasicColor));
         RTSLayerHudPaintable_setRtsLayer(rtsLayerHudPaintable, this);
         return rtsLayerHudPaintable;
 }
@@ -972,7 +2124,7 @@ int32_t UnitLayer_getStaticType(void) {
 
 
 UnitWaypointBehavior* UnitLayer_getUnitWaypointBehavior(UnitLayer* this) {
-        return ((UnitWaypointBehavior*) UnitLayer_getWaypointBehavior(this));
+        return ((UnitWaypointBehavior*) AdvancedRTSGameLayer_getWaypointBehavior((void*) this));
 }
 
 
@@ -997,6 +2149,6 @@ int16_t UnitLayer_getMaxResourceLoad(UnitLayer* this) {
 
 
 BasicArrayList* UnitLayer_getPartialpositionlist(void) {
-        return UnitLayer_partialPositionList;
+        return (UnitLayer_staticInit(), UnitLayer_partialPositionList);
 }
 

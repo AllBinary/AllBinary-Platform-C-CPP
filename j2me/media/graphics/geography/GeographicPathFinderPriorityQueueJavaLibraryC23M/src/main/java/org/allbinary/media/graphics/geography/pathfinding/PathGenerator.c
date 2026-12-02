@@ -1,74 +1,70 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathGenerator.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
 
-typedef struct PathGenerator PathGenerator;
-struct PathGenerator {
-    PathGeneratorInterface PathGeneratorInterface_interface;
-};
 
 static PathGenerator* PathGenerator_SINGLETON;
 
-PathGenerator* PathGenerator_new(void);
-PathGenerator* PathGenerator_getInstance(void);
 
-void PathGenerator_init(PathGenerator* this);
-void PathGenerator_init(PathGenerator* this, Any* geographicMapInterface, int32_t totalPaths);
-BasicArrayList* PathGenerator_getInstanceNoCache(PathGenerator* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t totalPaths);
-BasicArrayList* PathGenerator_createList(PathGenerator* this, BasicGeographicMap* geographicMapInterface, GeographicMapCellHistory* geographicMapCellHistory, PathFindingInfo* pathFindingInfo, int32_t totalPaths);
+
+
+
+
 static BasicArrayList* PathGenerator_create(PathGenerator* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t totalPaths);
-BasicArrayList* PathGenerator_createN(PathGenerator* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t totalPaths, MultipassState* multipassState);
+
+
 static bool PathGenerator_isValid(PathGenerator* this, BasicArrayList* pathList, GeographicMapCellHistory* geographicMapCellHistory);
 
-// Static fields with runtime initializers: call this once at startup
 void PathGenerator_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     PathGenerator_SINGLETON = PathGenerator_new();
+}
+
+void PathGenerator_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathGenerator", nullptr);
+    java_register_method("PathGenerator", "<new>", (void*) PathGenerator_new);
+    java_register_method("PathGenerator", "init", (void*) PathGenerator_initMethod);
+    java_register_method("PathGenerator", "getInstanceNoCache", (void*) PathGenerator_getInstanceNoCache);
+    java_register_method("PathGenerator", "createList", (void*) PathGenerator_createList);
+    java_register_method("PathGenerator", "create", (void*) PathGenerator_create);
+    java_register_method("PathGenerator", "createN", (void*) PathGenerator_createN);
+    java_register_method("PathGenerator", "isValid", (void*) PathGenerator_isValid);
 }
 
 
 PathGenerator* PathGenerator_getInstance(void) {
-        return PathGenerator_SINGLETON;
+        return (PathGenerator_staticInit(), PathGenerator_SINGLETON);
 }
 
 
 void PathGenerator_init(PathGenerator* this) {
+    PathGenerator_register();
 }
 
 PathGenerator* PathGenerator_new(void) {
-    PathGenerator* this = calloc(1, sizeof(PathGenerator));
+    PathGenerator* this = java_object_alloc(sizeof(PathGenerator), "PathGenerator");
     PathGenerator_init(this);
     return this;
 }
 
 
 // throws Exception
-void PathGenerator_init(PathGenerator* this, Any* geographicMapInterface, int32_t totalPaths) {
+void PathGenerator_initMethod(PathGenerator* this, void* geographicMapInterface, int32_t totalPaths) {
 }
 
 

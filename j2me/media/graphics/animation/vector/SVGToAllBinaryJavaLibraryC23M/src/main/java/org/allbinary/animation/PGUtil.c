@@ -1,43 +1,45 @@
 // Generated Code Do Not Modify
-// package org.allbinary.animation
+#include "org/allbinary/animation/PGUtil.h"
+#include "org/allbinary/animation/FixedPoint.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct PGUtil PGUtil;
-struct PGUtil {
-    char unused;
-};
 
 static PGUtil* PGUtil_instance;
 
-PGUtil* PGUtil_new(void);
-PGUtil* PGUtil_getInstance(void);
-void PGUtil_flattenCubicBezier(PGUtil* this, int32_t x0, int32_t y0, int32_t x1, int32_t y1, int32_t x2, int32_t y2, int32_t x3, int32_t y3, int32_t* outX, int32_t* outY, int32_t* count, int32_t maxPoints);
 
-// Static fields with runtime initializers: call this once at startup
+
 void PGUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     PGUtil_instance = PGUtil_new();
 }
 
+void PGUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PGUtil", nullptr);
+    java_register_method("PGUtil", "<new>", (void*) PGUtil_new);
+    java_register_method("PGUtil", "flattenCubicBezier", (void*) PGUtil_flattenCubicBezier);
+}
+
 void PGUtil_init(PGUtil* this) {
+    PGUtil_register();
 }
 
 PGUtil* PGUtil_new(void) {
-    PGUtil* this = calloc(1, sizeof(PGUtil));
+    PGUtil* this = java_object_alloc(sizeof(PGUtil), "PGUtil");
     PGUtil_init(this);
     return this;
 }
 
 
 PGUtil* PGUtil_getInstance(void) {
-        return PGUtil_instance;
+        return (PGUtil_staticInit(), PGUtil_instance);
 }
 
 

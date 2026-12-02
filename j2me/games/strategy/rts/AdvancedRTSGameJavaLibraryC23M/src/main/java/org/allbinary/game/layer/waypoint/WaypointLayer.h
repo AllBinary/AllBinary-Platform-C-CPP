@@ -1,0 +1,353 @@
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYER_H
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYER_H
+/*
+ * 
+ * AllBinary Open License Version 1 
+ * Copyright (c) 2006 AllBinary 
+ *  
+ * By agreeing to this license you and any business entity you represent are 
+ * legally bound to the AllBinary Open License Version 1 legal agreement. 
+ *  
+ * You may obtain the AllBinary Open License Version 1 legal agreement from 
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+ *  
+ * Created By: Travis Berthelot 
+ *   
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.waypoint
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct CollidableWaypointBehavior CollidableWaypointBehavior;
+typedef struct Waypoint Waypoint;
+typedef struct WaypointCellPositionHistory WaypointCellPositionHistory;
+typedef struct Graphics Graphics;
+typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
+typedef struct ProceduralAnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface;
+typedef struct Health Health;
+typedef struct Group Group;
+typedef struct NullRTSFormInputFactory NullRTSFormInputFactory;
+typedef struct AdvancedRTSGameLayer AdvancedRTSGameLayer;
+typedef struct AdvancedRTSProperties AdvancedRTSProperties;
+typedef struct PathFindingLayerInterface PathFindingLayerInterface;
+typedef struct TileLayerPositionIntoViewPosition TileLayerPositionIntoViewPosition;
+typedef struct Rectangle Rectangle;
+typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+typedef struct RTSPlayerLayerInterface RTSPlayerLayerInterface;
+typedef struct RemoteInfo RemoteInfo;
+typedef struct AttackSound AttackSound;
+#include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
+
+typedef struct WaypointLayer WaypointLayer;
+struct WaypointLayer {
+    AdvancedRTSGameLayer base;
+};
+
+
+WaypointLayer* WaypointLayer_new(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y);
+
+void WaypointLayer_init(WaypointLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y);
+
+void WaypointLayer_construct(WaypointLayer* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface);
+
+void WaypointLayer_paint(WaypointLayer* this, Graphics* graphics);
+
+void WaypointLayer_processTick(WaypointLayer* this, AllBinaryLayerManager* allBinaryLayerManager);
+
+void WaypointLayer_damage(WaypointLayer* this, int32_t damage, int32_t damageType);
+
+int32_t WaypointLayer_getDamage(WaypointLayer* this, int32_t damageType);
+
+void WaypointLayer_setDestroyed(WaypointLayer* this, bool destroyed);
+
+int32_t WaypointLayer_getType(WaypointLayer* this);
+
+int32_t WaypointLayer_getStaticType(void);
+
+bool WaypointLayer_isSelfUpgradeable(WaypointLayer* this);
+#define WaypointLayer_new10 WaypointLayer_new
+#define WaypointLayer_init10 WaypointLayer_init
+#ifndef WaypointLayer_createSimulated
+#define WaypointLayer_createSimulated AdvancedRTSGameLayer_createSimulated
+#endif
+#ifndef WaypointLayer_updateWaypointBehavior
+#define WaypointLayer_updateWaypointBehavior AdvancedRTSGameLayer_updateWaypointBehavior
+#endif
+#ifndef WaypointLayer_initVisibility
+#define WaypointLayer_initVisibility AdvancedRTSGameLayer_initVisibility
+#endif
+#ifndef WaypointLayer_getParentLayer
+#define WaypointLayer_getParentLayer AdvancedRTSGameLayer_getParentLayer
+#endif
+#ifndef WaypointLayer_setParentLayer
+#define WaypointLayer_setParentLayer AdvancedRTSGameLayer_setParentLayer
+#endif
+#ifndef WaypointLayer_getWaypointBehavior
+#define WaypointLayer_getWaypointBehavior AdvancedRTSGameLayer_getWaypointBehavior
+#endif
+#ifndef WaypointLayer_setWaypointBehavior
+#define WaypointLayer_setWaypointBehavior AdvancedRTSGameLayer_setWaypointBehavior
+#endif
+#ifndef WaypointLayer_getWaypointLogHelper
+#define WaypointLayer_getWaypointLogHelper AdvancedRTSGameLayer_getWaypointLogHelper
+#endif
+#ifndef WaypointLayer_getWaypoint2LogHelper
+#define WaypointLayer_getWaypoint2LogHelper AdvancedRTSGameLayer_getWaypoint2LogHelper
+#endif
+#ifndef WaypointLayer_getWaypointRunnableLogHelper
+#define WaypointLayer_getWaypointRunnableLogHelper AdvancedRTSGameLayer_getWaypointRunnableLogHelper
+#endif
+#ifndef WaypointLayer_shouldAddWaypointFromBuilding
+#define WaypointLayer_shouldAddWaypointFromBuilding AdvancedRTSGameLayer_shouldAddWaypointFromBuilding
+#endif
+#ifndef WaypointLayer_isWaypointListEmptyOrOnlyTargets
+#define WaypointLayer_isWaypointListEmptyOrOnlyTargets AdvancedRTSGameLayer_isWaypointListEmptyOrOnlyTargets
+#endif
+#ifndef WaypointLayer_buildingChase
+#define WaypointLayer_buildingChase AdvancedRTSGameLayer_buildingChase
+#endif
+#ifndef WaypointLayer_getSurroundingGeographicMapCellPositionList
+#define WaypointLayer_getSurroundingGeographicMapCellPositionList AdvancedRTSGameLayer_getSurroundingGeographicMapCellPositionList
+#endif
+#ifndef WaypointLayer_setSelected
+#define WaypointLayer_setSelected AdvancedRTSGameLayer_setSelected
+#endif
+#ifndef WaypointLayer_onDestroyed
+#define WaypointLayer_onDestroyed AdvancedRTSGameLayer_onDestroyed
+#endif
+#ifndef WaypointLayer_createSimulatedInstance
+#define WaypointLayer_createSimulatedInstance RTSLayer_createSimulatedInstance
+#endif
+#ifndef WaypointLayer_setAllBinaryGameLayerManager
+#define WaypointLayer_setAllBinaryGameLayerManager RTSLayer_setAllBinaryGameLayerManager
+#endif
+#ifndef WaypointLayer_updateWaypointBehavior
+#define WaypointLayer_updateWaypointBehavior RTSLayer_updateWaypointBehavior
+#endif
+#ifndef WaypointLayer_select
+#define WaypointLayer_select RTSLayer_select
+#endif
+#ifndef WaypointLayer_deselect
+#define WaypointLayer_deselect RTSLayer_deselect
+#endif
+#ifndef WaypointLayer_setSelected
+#define WaypointLayer_setSelected RTSLayer_setSelected
+#endif
+#ifndef WaypointLayer_isSelected
+#define WaypointLayer_isSelected RTSLayer_isSelected
+#endif
+#ifndef WaypointLayer_getPercentComplete
+#define WaypointLayer_getPercentComplete RTSLayer_getPercentComplete
+#endif
+#ifndef WaypointLayer_getScrollSelectionForm
+#define WaypointLayer_getScrollSelectionForm RTSLayer_getScrollSelectionForm
+#endif
+#ifndef WaypointLayer_initInputProcessors
+#define WaypointLayer_initInputProcessors RTSLayer_initInputProcessors
+#endif
+#ifndef WaypointLayer_processBuiltTick
+#define WaypointLayer_processBuiltTick RTSLayer_processBuiltTick
+#endif
+#ifndef WaypointLayer_processInput
+#define WaypointLayer_processInput RTSLayer_processInput
+#endif
+#ifndef WaypointLayer_reload
+#define WaypointLayer_reload RTSLayer_reload
+#endif
+#ifndef WaypointLayer_onMovement
+#define WaypointLayer_onMovement RTSLayer_onMovement
+#endif
+#ifndef WaypointLayer_onMovementFound
+#define WaypointLayer_onMovementFound RTSLayer_onMovementFound
+#endif
+#ifndef WaypointLayer_getSourceId
+#define WaypointLayer_getSourceId RTSLayer_getSourceId
+#endif
+#ifndef WaypointLayer_downgrade
+#define WaypointLayer_downgrade RTSLayer_downgrade
+#endif
+#ifndef WaypointLayer_upgrade
+#define WaypointLayer_upgrade RTSLayer_upgrade
+#endif
+#ifndef WaypointLayer_isCompleted
+#define WaypointLayer_isCompleted RTSLayer_isCompleted
+#endif
+#ifndef WaypointLayer_build
+#define WaypointLayer_build RTSLayer_build
+#endif
+#ifndef WaypointLayer_getCost
+#define WaypointLayer_getCost RTSLayer_getCost
+#endif
+#ifndef WaypointLayer_getDowngradeCost
+#define WaypointLayer_getDowngradeCost RTSLayer_getDowngradeCost
+#endif
+#ifndef WaypointLayer_getUpgradeCost
+#define WaypointLayer_getUpgradeCost RTSLayer_getUpgradeCost
+#endif
+#ifndef WaypointLayer_isUpgradeable
+#define WaypointLayer_isUpgradeable RTSLayer_isUpgradeable
+#endif
+#ifndef WaypointLayer_isDowngradeable
+#define WaypointLayer_isDowngradeable RTSLayer_isDowngradeable
+#endif
+#ifndef WaypointLayer_getLevel
+#define WaypointLayer_getLevel RTSLayer_getLevel
+#endif
+#ifndef WaypointLayer_setLevel
+#define WaypointLayer_setLevel RTSLayer_setLevel
+#endif
+#ifndef WaypointLayer_getVerticleBuildAnimationInterface
+#define WaypointLayer_getVerticleBuildAnimationInterface RTSLayer_getVerticleBuildAnimationInterface
+#endif
+#ifndef WaypointLayer_getAnimationInterface
+#define WaypointLayer_getAnimationInterface RTSLayer_getAnimationInterface
+#endif
+#ifndef WaypointLayer_setAnimationInterface
+#define WaypointLayer_setAnimationInterface RTSLayer_setAnimationInterface
+#endif
+#ifndef WaypointLayer_setTarget
+#define WaypointLayer_setTarget RTSLayer_setTarget
+#endif
+#ifndef WaypointLayer_createHudPaintable
+#define WaypointLayer_createHudPaintable RTSLayer_createHudPaintable
+#endif
+#ifndef WaypointLayer_getHudPaintable
+#define WaypointLayer_getHudPaintable RTSLayer_getHudPaintable
+#endif
+#ifndef WaypointLayer_getMaxLevel
+#define WaypointLayer_getMaxLevel RTSLayer_getMaxLevel
+#endif
+#ifndef WaypointLayer_setMaxLevel
+#define WaypointLayer_setMaxLevel RTSLayer_setMaxLevel
+#endif
+#ifndef WaypointLayer_getHealthInterface
+#define WaypointLayer_getHealthInterface RTSLayer_getHealthInterface
+#endif
+#ifndef WaypointLayer_setHealthInterface
+#define WaypointLayer_setHealthInterface RTSLayer_setHealthInterface
+#endif
+#ifndef WaypointLayer_getRTSFormInput
+#define WaypointLayer_getRTSFormInput RTSLayer_getRTSFormInput
+#endif
+#ifndef WaypointLayer_isDestroyed
+#define WaypointLayer_isDestroyed RTSLayer_isDestroyed
+#endif
+#ifndef WaypointLayer_getEndGeographicMapCellPositionList
+#define WaypointLayer_getEndGeographicMapCellPositionList RTSLayer_getEndGeographicMapCellPositionList
+#endif
+#ifndef WaypointLayer_getGeographicMapCellPositionArea
+#define WaypointLayer_getGeographicMapCellPositionArea RTSLayer_getGeographicMapCellPositionArea
+#endif
+#ifndef WaypointLayer_shouldHandleStartSameAsEnd
+#define WaypointLayer_shouldHandleStartSameAsEnd RTSLayer_shouldHandleStartSameAsEnd
+#endif
+#ifndef WaypointLayer_handleCost
+#define WaypointLayer_handleCost RTSLayer_handleCost
+#endif
+#ifndef WaypointLayer_getWaypointBehavior
+#define WaypointLayer_getWaypointBehavior RTSLayer_getWaypointBehavior
+#endif
+#ifndef WaypointLayer_getParentLayer
+#define WaypointLayer_getParentLayer RTSLayer_getParentLayer
+#endif
+#ifndef WaypointLayer_getRTSLayer2LogHelper
+#define WaypointLayer_getRTSLayer2LogHelper RTSLayer_getRTSLayer2LogHelper
+#endif
+#ifndef WaypointLayer_getWaypointLogHelper
+#define WaypointLayer_getWaypointLogHelper RTSLayer_getWaypointLogHelper
+#endif
+#ifndef WaypointLayer_getWaypoint2LogHelper
+#define WaypointLayer_getWaypoint2LogHelper RTSLayer_getWaypoint2LogHelper
+#endif
+#ifndef WaypointLayer_getWaypointRunnableLogHelper
+#define WaypointLayer_getWaypointRunnableLogHelper RTSLayer_getWaypointRunnableLogHelper
+#endif
+#ifndef WaypointLayer_shouldAddWaypointFromBuilding
+#define WaypointLayer_shouldAddWaypointFromBuilding RTSLayer_shouldAddWaypointFromBuilding
+#endif
+#ifndef WaypointLayer_getCaptionAnimationHelper
+#define WaypointLayer_getCaptionAnimationHelper RTSLayer_getCaptionAnimationHelper
+#endif
+#ifndef WaypointLayer_isShowMoreCaptionStates
+#define WaypointLayer_isShowMoreCaptionStates RTSLayer_isShowMoreCaptionStates
+#endif
+#ifndef WaypointLayer_getCurrentGeographicMapCellPosition
+#define WaypointLayer_getCurrentGeographicMapCellPosition RTSLayer_getCurrentGeographicMapCellPosition
+#endif
+#ifndef WaypointLayer_getTopLeftGeographicMapCellPosition
+#define WaypointLayer_getTopLeftGeographicMapCellPosition RTSLayer_getTopLeftGeographicMapCellPosition
+#endif
+#ifndef WaypointLayer_getMoveOutOfBuildAreaPath
+#define WaypointLayer_getMoveOutOfBuildAreaPath RTSLayer_getMoveOutOfBuildAreaPath
+#endif
+#ifndef WaypointLayer_setClosestGeographicMapCellHistory
+#define WaypointLayer_setClosestGeographicMapCellHistory RTSLayer_setClosestGeographicMapCellHistory
+#endif
+#ifndef WaypointLayer_teleportTo
+#define WaypointLayer_teleportTo RTSLayer_teleportTo
+#endif
+#ifndef WaypointLayer_setLoad
+#define WaypointLayer_setLoad RTSLayer_setLoad
+#endif
+#ifndef WaypointLayer_getSurroundingGeographicMapCellPositionList
+#define WaypointLayer_getSurroundingGeographicMapCellPositionList RTSLayer_getSurroundingGeographicMapCellPositionList
+#endif
+#ifndef WaypointLayer_trackTo
+#define WaypointLayer_trackTo RTSLayer_trackTo
+#endif
+#ifndef WaypointLayer_trackToDXY
+#define WaypointLayer_trackToDXY RTSLayer_trackToDXY
+#endif
+#ifndef WaypointLayer_isWaypointListEmptyOrOnlyTargets
+#define WaypointLayer_isWaypointListEmptyOrOnlyTargets RTSLayer_isWaypointListEmptyOrOnlyTargets
+#endif
+#ifndef WaypointLayer_getTrackingEvent
+#define WaypointLayer_getTrackingEvent RTSLayer_getTrackingEvent
+#endif
+#ifndef WaypointLayer_buildingChase
+#define WaypointLayer_buildingChase RTSLayer_buildingChase
+#endif
+#ifndef WaypointLayer_allStop
+#define WaypointLayer_allStop RTSLayer_allStop
+#endif
+#ifndef WaypointLayer_getMinStaticType
+#define WaypointLayer_getMinStaticType RTSLayer_getMinStaticType
+#endif
+#ifndef WaypointLayer_getMaxStaticType
+#define WaypointLayer_getMaxStaticType RTSLayer_getMaxStaticType
+#endif
+#ifndef WaypointLayer_isRTSLayer
+#define WaypointLayer_isRTSLayer RTSLayer_isRTSLayer
+#endif
+#ifndef WaypointLayer_implmentsTickableInterface
+#define WaypointLayer_implmentsTickableInterface RTSLayer_implmentsTickableInterface
+#endif
+#ifndef WaypointLayer_implmentsGameInputInterface
+#define WaypointLayer_implmentsGameInputInterface RTSLayer_implmentsGameInputInterface
+#endif
+#ifndef WaypointLayer_getRootName
+#define WaypointLayer_getRootName RTSLayer_getRootName
+#endif
+#ifndef WaypointLayer_getRotationAnimationInterface
+#define WaypointLayer_getRotationAnimationInterface RTSLayer_getRotationAnimationInterface
+#endif
+#ifndef WaypointLayer_setFrame
+#define WaypointLayer_setFrame RTSLayer_setFrame
+#endif
+#ifndef WaypointLayer_setRotationAnimationInterface
+#define WaypointLayer_setRotationAnimationInterface RTSLayer_setRotationAnimationInterface
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void WaypointLayer_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void WaypointLayer_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYER_H

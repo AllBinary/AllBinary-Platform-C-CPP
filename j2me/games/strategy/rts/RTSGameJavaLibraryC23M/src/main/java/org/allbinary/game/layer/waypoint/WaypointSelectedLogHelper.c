@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/WaypointSelectedLogHelper.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
@@ -34,34 +11,95 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct WaypointSelectedLogHelper WaypointSelectedLogHelper;
-struct WaypointSelectedLogHelper {
-    WaypointLogHelper base;
-    LogUtil* logUtil;
-    CommonSeps* commonSeps;
-    StringUtil* stringUtil;
-};
 
 static WaypointSelectedLogHelper* WaypointSelectedLogHelper_instanceC;
 
-WaypointSelectedLogHelper* WaypointSelectedLogHelper_new(void);
-WaypointSelectedLogHelper* WaypointSelectedLogHelper_getInstance(void);
-void WaypointSelectedLogHelper_onWaypointEvent(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, PathFindingLayerInterface* advancedRTSGameLayer);
-void WaypointSelectedLogHelper_addWaypointFromBuilding(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, PathFindingLayerInterface* advancedRTSGameLayer);
-void WaypointSelectedLogHelper_addWaypointFromBuildingList(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, PathFindingLayerInterface* advancedRTSGameLayer, BasicArrayList* list);
-void WaypointSelectedLogHelper_insertWaypoint(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, int32_t index, CollidableDestroyableDamageableLayer* rtsLayer, const char* waypointName);
-void WaypointSelectedLogHelper_insertWaypointList(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, int32_t index, CollidableDestroyableDamageableLayer* rtsLayer, const char* waypointName, BasicArrayList* list);
-void WaypointSelectedLogHelper_setRandomGeographicMapCellHistoryList(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, BasicArrayList* pathsList);
-void WaypointSelectedLogHelper_moveAwayFromBuilding(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer);
-void WaypointSelectedLogHelper_needToMove(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, WaypointBehaviorBase* unitWaypointBehavior);
-void WaypointSelectedLogHelper_setRandomGeographicMapCellHistory(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer);
-void WaypointSelectedLogHelper_setCurrentPathGeographicMapCellPosition(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, GeographicMapCellPosition* existingCurrentPathGeographicMapCellPosition, GeographicMapCellPosition* currentPathGeographicMapCellPosition);
-void WaypointSelectedLogHelper_setNextUnvisitedPathGeographicMapCellPosition(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, GeographicMapCellPosition* existingNextUnvisitedPathGeographicMapCellPosition, GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
+
+
 void WaypointSelectedLogHelper_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     WaypointSelectedLogHelper_instanceC = WaypointSelectedLogHelper_new();
+}
+
+void WaypointSelectedLogHelper_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WaypointSelectedLogHelper", "WaypointLogHelper");
+    java_register_method("WaypointSelectedLogHelper", "<new>", (void*) WaypointSelectedLogHelper_new);
+    java_register_method("WaypointSelectedLogHelper", "onWaypointEvent", (void*) WaypointSelectedLogHelper_onWaypointEvent);
+    java_register_method("WaypointSelectedLogHelper", "addWaypointFromBuilding", (void*) WaypointSelectedLogHelper_addWaypointFromBuilding);
+    java_register_method("WaypointSelectedLogHelper", "addWaypointFromBuildingList", (void*) WaypointSelectedLogHelper_addWaypointFromBuildingList);
+    java_register_method("WaypointSelectedLogHelper", "insertWaypoint", (void*) WaypointSelectedLogHelper_insertWaypoint);
+    java_register_method("WaypointSelectedLogHelper", "insertWaypointList", (void*) WaypointSelectedLogHelper_insertWaypointList);
+    java_register_method("WaypointSelectedLogHelper", "setRandomGeographicMapCellHistoryList", (void*) WaypointSelectedLogHelper_setRandomGeographicMapCellHistoryList);
+    java_register_method("WaypointSelectedLogHelper", "moveAwayFromBuilding", (void*) WaypointSelectedLogHelper_moveAwayFromBuilding);
+    java_register_method("WaypointSelectedLogHelper", "needToMove", (void*) WaypointSelectedLogHelper_needToMove);
+    java_register_method("WaypointSelectedLogHelper", "setRandomGeographicMapCellHistory", (void*) WaypointSelectedLogHelper_setRandomGeographicMapCellHistory);
+    java_register_method("WaypointSelectedLogHelper", "setCurrentPathGeographicMapCellPosition", (void*) WaypointSelectedLogHelper_setCurrentPathGeographicMapCellPosition);
+    java_register_method("WaypointSelectedLogHelper", "setNextUnvisitedPathGeographicMapCellPosition", (void*) WaypointSelectedLogHelper_setNextUnvisitedPathGeographicMapCellPosition);
 }
 
 static void WaypointSelectedLogHelper_initFields(WaypointSelectedLogHelper* this) {
@@ -71,19 +109,20 @@ static void WaypointSelectedLogHelper_initFields(WaypointSelectedLogHelper* this
 }
 
 void WaypointSelectedLogHelper_init(WaypointSelectedLogHelper* this) {
+    WaypointSelectedLogHelper_register();
     WaypointLogHelper_init(&this->base);
     WaypointSelectedLogHelper_initFields(this);
 }
 
 WaypointSelectedLogHelper* WaypointSelectedLogHelper_new(void) {
-    WaypointSelectedLogHelper* this = calloc(1, sizeof(WaypointSelectedLogHelper));
+    WaypointSelectedLogHelper* this = java_object_alloc(sizeof(WaypointSelectedLogHelper), "WaypointSelectedLogHelper");
     WaypointSelectedLogHelper_init(this);
     return this;
 }
 
 
 WaypointSelectedLogHelper* WaypointSelectedLogHelper_getInstance(void) {
-        return WaypointSelectedLogHelper_instanceC;
+        return (WaypointSelectedLogHelper_staticInit(), WaypointSelectedLogHelper_instanceC);
 }
 
 
@@ -94,9 +133,9 @@ void WaypointSelectedLogHelper_onWaypointEvent(WaypointSelectedLogHelper* this, 
         StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(advancedRTSGameLayer));
         if (PathFindingLayerInterface_getParentLayer(advancedRTSGameLayer) != nullptr) {
             StringMaker_append(stringBuffer, " With Parent: ");
-            StringMaker_append(stringBuffer, JAVA_CALL(PathFindingLayerInterface_getParentLayer(advancedRTSGameLayer), getName));
+            StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(PathFindingLayerInterface_getParentLayer(advancedRTSGameLayer)));
         }
-        LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, "onWaypointEvent");
+        LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, "onWaypointEvent");
 }
 
 
@@ -107,9 +146,9 @@ void WaypointSelectedLogHelper_addWaypointFromBuilding(WaypointSelectedLogHelper
         StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(advancedRTSGameLayer));
         if (PathFindingLayerInterface_getParentLayer(advancedRTSGameLayer) != nullptr) {
             StringMaker_append(stringBuffer, " With Parent: ");
-            StringMaker_append(stringBuffer, JAVA_CALL(PathFindingLayerInterface_getParentLayer(advancedRTSGameLayer), getName));
+            StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(PathFindingLayerInterface_getParentLayer(advancedRTSGameLayer)));
         }
-        LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, "selected: onWaypointEvent");
+        LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, "selected: onWaypointEvent");
 }
 
 
@@ -118,7 +157,7 @@ void WaypointSelectedLogHelper_addWaypointFromBuildingList(WaypointSelectedLogHe
         StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer));
         StringMaker_append(stringBuffer, " Waypoints: ");
         StringMaker_append(stringBuffer, StringUtil_toString(this->stringUtil, list));
-        LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, "selected: onWaypointEvent");
+        LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, "selected: onWaypointEvent");
 }
 
 
@@ -130,7 +169,7 @@ void WaypointSelectedLogHelper_insertWaypoint(WaypointSelectedLogHelper* this, P
         StringMaker_append(stringBuffer, " Insert: ");
         StringMaker_append(stringBuffer, CollidableDestroyableDamageableLayer_getName(rtsLayer));
         StringMaker_append(stringBuffer, " for Waypoint: ");
-        LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, "selected: insertWaypoint");
+        LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, "selected: insertWaypoint");
 }
 
 
@@ -143,7 +182,7 @@ void WaypointSelectedLogHelper_insertWaypointList(WaypointSelectedLogHelper* thi
         StringMaker_append(stringBuffer, CollidableDestroyableDamageableLayer_getName(rtsLayer));
         StringMaker_append(stringBuffer, " Waypoints: ");
         StringMaker_append(stringBuffer, StringUtil_toString(this->stringUtil, list));
-        LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, "selected: insertWaypoint");
+        LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, "selected: insertWaypoint");
 }
 
 
@@ -156,35 +195,35 @@ void WaypointSelectedLogHelper_setRandomGeographicMapCellHistoryList(WaypointSel
         StringMaker_appendint(stringBuffer, size);
         StringMaker_append(stringBuffer, " -> ");
         StringMaker_append(stringBuffer, StringUtil_toString(this->stringUtil, pathsList));
-        LogUtil_putF(this->logUtil, StringMaker_toString(stringBuffer), this, "selected: setRandomGeographicMapCellHistory");
+        LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, "selected: setRandomGeographicMapCellHistory");
 }
 
 
 void WaypointSelectedLogHelper_moveAwayFromBuilding(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), append, " Trying to move away from building"), toString), this, "selected: moveAwayFromBuilding");
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " Trying to move away from building")), this, "selected: moveAwayFromBuilding");
 }
 
 
 void WaypointSelectedLogHelper_needToMove(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, WaypointBehaviorBase* unitWaypointBehavior) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), append, WaypointBehaviorBase_getMovementLogicAsString(unitWaypointBehavior)), toString), this, "needToMove");
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), WaypointBehaviorBase_getMovementLogicAsString(unitWaypointBehavior))), this, "needToMove");
 }
 
 
 void WaypointSelectedLogHelper_setRandomGeographicMapCellHistory(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), append, " pathsList is null"), toString), this, "setRandomGeographicMapCellHistory");
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " pathsList is null")), this, "setRandomGeographicMapCellHistory");
 }
 
 
 void WaypointSelectedLogHelper_setCurrentPathGeographicMapCellPosition(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, GeographicMapCellPosition* existingCurrentPathGeographicMapCellPosition, GeographicMapCellPosition* currentPathGeographicMapCellPosition) {
         if (existingCurrentPathGeographicMapCellPosition == nullptr) {
-            LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), append, " currentPathGeographicMapCellPosition: "), append, StringUtil_toString(this->stringUtil, currentPathGeographicMapCellPosition)), toString), this, "setCurrentPathGeographicMapCellPosition");
+            LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " currentPathGeographicMapCellPosition: "), StringUtil_toString(this->stringUtil, currentPathGeographicMapCellPosition))), this, "setCurrentPathGeographicMapCellPosition");
         }
 }
 
 
 void WaypointSelectedLogHelper_setNextUnvisitedPathGeographicMapCellPosition(WaypointSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, GeographicMapCellPosition* existingNextUnvisitedPathGeographicMapCellPosition, GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition) {
         if (existingNextUnvisitedPathGeographicMapCellPosition != nextUnvisitedPathGeographicMapCellPosition) {
-            LogUtil_putF(this->logUtil, JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), append, " nextUnvisitedPathGeographicMapCellPosition: "), append, StringUtil_toString(this->stringUtil, nextUnvisitedPathGeographicMapCellPosition)), toString), this, "setNextUnvisitedPathGeographicMapCellPosition");
+            LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " nextUnvisitedPathGeographicMapCellPosition: "), StringUtil_toString(this->stringUtil, nextUnvisitedPathGeographicMapCellPosition))), this, "setNextUnvisitedPathGeographicMapCellPosition");
         }
 }
 

@@ -1,59 +1,60 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/SimpleGeographicMap.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
-
-typedef struct SimpleGeographicMap SimpleGeographicMap;
-struct SimpleGeographicMap {
-    CommonStrings* commonStrings;
-    int32_t id;
-    const char* name;
-    int32_t* cellTypeIdToGeographicMapCellType;
-    AllBinaryTiledLayer* tiledLayer;
-    BasicColor* foregroundBasicColor;
-    BasicColor* backgroundBasicColor;
-    GeographicMapCellTypeFactory* geographicMapCellTypeFactory;
-};
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
 
 
-SimpleGeographicMap* SimpleGeographicMap_new(int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor);
 
-void SimpleGeographicMap_init(SimpleGeographicMap* this, int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor);
-int32_t SimpleGeographicMap_getId(SimpleGeographicMap* this);
-const char* SimpleGeographicMap_getName(SimpleGeographicMap* this);
-void SimpleGeographicMap_reset(SimpleGeographicMap* this);
-AllBinaryTiledLayer* SimpleGeographicMap_getAllBinaryTiledLayer(SimpleGeographicMap* this);
-GeographicMapCellType* SimpleGeographicMap_getCellTypeAt(SimpleGeographicMap* this, GeographicMapCellPosition* cellPosition);
-int32_t SimpleGeographicMap_getCellTypeFromMapCellTypeInt(SimpleGeographicMap* this, int32_t cellTypeId);
-BasicColor* SimpleGeographicMap_getForegroundBasicColor(SimpleGeographicMap* this);
+
+
+
+
+
+
+
+
 static void SimpleGeographicMap_setForegroundBasicColor(SimpleGeographicMap* this, BasicColor* foregroundBasicColor);
-BasicColor* SimpleGeographicMap_getBackgroundBasicColor(SimpleGeographicMap* this);
+
+
 static void SimpleGeographicMap_setBackgroundBasicColor(SimpleGeographicMap* this, BasicColor* backgroundBasicColor);
+
+void SimpleGeographicMap_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void SimpleGeographicMap_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("SimpleGeographicMap", nullptr);
+    java_register_method("SimpleGeographicMap", "getId", (void*) SimpleGeographicMap_getId);
+    java_register_method("SimpleGeographicMap", "getName", (void*) SimpleGeographicMap_getName);
+    java_register_method("SimpleGeographicMap", "reset", (void*) SimpleGeographicMap_reset);
+    java_register_method("SimpleGeographicMap", "getAllBinaryTiledLayer", (void*) SimpleGeographicMap_getAllBinaryTiledLayer);
+    java_register_method("SimpleGeographicMap", "getCellTypeAt", (void*) SimpleGeographicMap_getCellTypeAt);
+    java_register_method("SimpleGeographicMap", "getCellTypeFromMapCellTypeInt", (void*) SimpleGeographicMap_getCellTypeFromMapCellTypeInt);
+    java_register_method("SimpleGeographicMap", "getForegroundBasicColor", (void*) SimpleGeographicMap_getForegroundBasicColor);
+    java_register_method("SimpleGeographicMap", "setForegroundBasicColor", (void*) SimpleGeographicMap_setForegroundBasicColor);
+    java_register_method("SimpleGeographicMap", "getBackgroundBasicColor", (void*) SimpleGeographicMap_getBackgroundBasicColor);
+    java_register_method("SimpleGeographicMap", "setBackgroundBasicColor", (void*) SimpleGeographicMap_setBackgroundBasicColor);
+}
 
 static void SimpleGeographicMap_initFields(SimpleGeographicMap* this) {
     this->commonStrings = CommonStrings_getInstance();
@@ -68,6 +69,7 @@ static void SimpleGeographicMap_initFields(SimpleGeographicMap* this) {
 
 
 void SimpleGeographicMap_init(SimpleGeographicMap* this, int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor) {
+    SimpleGeographicMap_register();
     SimpleGeographicMap_initFields(this);
         this->id = id;
         this->name = name;
@@ -78,7 +80,7 @@ void SimpleGeographicMap_init(SimpleGeographicMap* this, int32_t id, const char*
 }
 
 SimpleGeographicMap* SimpleGeographicMap_new(int32_t id, const char* name, int32_t* cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor) {
-    SimpleGeographicMap* this = calloc(1, sizeof(SimpleGeographicMap));
+    SimpleGeographicMap* this = java_object_alloc(sizeof(SimpleGeographicMap), "SimpleGeographicMap");
     SimpleGeographicMap_init(this, id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor);
     return this;
 }
@@ -105,8 +107,8 @@ AllBinaryTiledLayer* SimpleGeographicMap_getAllBinaryTiledLayer(SimpleGeographic
 
 // throws Exception
 GeographicMapCellType* SimpleGeographicMap_getCellTypeAt(SimpleGeographicMap* this, GeographicMapCellPosition* cellPosition) {
-        int32_t i_column = GeographicMapCellPosition_getColumn(cellPosition);
-        int32_t i_row = GeographicMapCellPosition_getRow(cellPosition);
+        int32_t i_column = CellPosition_getColumn(cellPosition);
+        int32_t i_row = CellPosition_getRow(cellPosition);
         int32_t cellTypeId = AllBinaryTiledLayer_getCell(this->tiledLayer, i_column, i_row);
         if (cellTypeId < 0) {
             cellTypeId = AllBinaryTiledLayer_getAnimatedTile(this->tiledLayer, cellTypeId);

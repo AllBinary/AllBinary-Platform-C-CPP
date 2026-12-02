@@ -1,51 +1,45 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.drop
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h"
 
-typedef struct BaseDropCellPositionGenerator BaseDropCellPositionGenerator;
-struct BaseDropCellPositionGenerator {
-    DropCellPositionGeneratorInterface DropCellPositionGeneratorInterface_interface;
-};
 
 
-BaseDropCellPositionGenerator* BaseDropCellPositionGenerator_new(void);
-const char* BaseDropCellPositionGenerator_getName(BaseDropCellPositionGenerator* this);
-void BaseDropCellPositionGenerator_update(BaseDropCellPositionGenerator* this, AllBinaryGameLayerManager* allBinaryGameLayerManager, BasicGeographicMap* geographicMapInterface);
-bool BaseDropCellPositionGenerator_isDropAllowedAt(BaseDropCellPositionGenerator* this, GeographicMapCellPosition* geographicMapCellPosition);
-void BaseDropCellPositionGenerator_processTick(BaseDropCellPositionGenerator* this, AllBinaryLayerManager* allBinaryLayerManager);
+
+
+
+
+void BaseDropCellPositionGenerator_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BaseDropCellPositionGenerator_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BaseDropCellPositionGenerator", nullptr);
+    java_register_method("BaseDropCellPositionGenerator", "<new>", (void*) BaseDropCellPositionGenerator_new);
+    java_register_method("BaseDropCellPositionGenerator", "getName", (void*) BaseDropCellPositionGenerator_getName);
+    java_register_method("BaseDropCellPositionGenerator", "update", (void*) BaseDropCellPositionGenerator_update);
+    java_register_method("BaseDropCellPositionGenerator", "isDropAllowedAt", (void*) BaseDropCellPositionGenerator_isDropAllowedAt);
+    java_register_method("BaseDropCellPositionGenerator", "processTick", (void*) BaseDropCellPositionGenerator_processTick);
+}
 
 void BaseDropCellPositionGenerator_init(BaseDropCellPositionGenerator* this) {
+    BaseDropCellPositionGenerator_register();
 }
 
 BaseDropCellPositionGenerator* BaseDropCellPositionGenerator_new(void) {
-    BaseDropCellPositionGenerator* this = calloc(1, sizeof(BaseDropCellPositionGenerator));
+    BaseDropCellPositionGenerator* this = java_object_alloc(sizeof(BaseDropCellPositionGenerator), "BaseDropCellPositionGenerator");
     BaseDropCellPositionGenerator_init(this);
     return this;
 }

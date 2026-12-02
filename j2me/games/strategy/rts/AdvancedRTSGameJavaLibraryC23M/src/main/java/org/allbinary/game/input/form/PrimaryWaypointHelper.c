@@ -1,67 +1,54 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
 
-typedef struct PrimaryWaypointHelper PrimaryWaypointHelper;
-struct PrimaryWaypointHelper {
-    PathFindingLayerInterface* waypointLayer;
-};
 
 static PrimaryWaypointHelper* PrimaryWaypointHelper_instance;
 
-PrimaryWaypointHelper* PrimaryWaypointHelper_new(void);
-PrimaryWaypointHelper* PrimaryWaypointHelper_getInstance(void);
 
-void PrimaryWaypointHelper_init(PrimaryWaypointHelper* this);
-PathFindingLayerInterface* PrimaryWaypointHelper_getWaypointLayer(PrimaryWaypointHelper* this);
-void PrimaryWaypointHelper_setWaypointLayer(PrimaryWaypointHelper* this, WaypointLayer* waypointLayer);
 
-// Static fields with runtime initializers: call this once at startup
+
+
 void PrimaryWaypointHelper_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     PrimaryWaypointHelper_instance = PrimaryWaypointHelper_new();
 }
 
+void PrimaryWaypointHelper_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PrimaryWaypointHelper", nullptr);
+    java_register_method("PrimaryWaypointHelper", "<new>", (void*) PrimaryWaypointHelper_new);
+    java_register_method("PrimaryWaypointHelper", "getWaypointLayer", (void*) PrimaryWaypointHelper_getWaypointLayer);
+    java_register_method("PrimaryWaypointHelper", "setWaypointLayer", (void*) PrimaryWaypointHelper_setWaypointLayer);
+}
+
 static void PrimaryWaypointHelper_initFields(PrimaryWaypointHelper* this) {
-    this->waypointLayer = NullPathFindingLayer_NULL_PATH_FINDING_LAYER;
+    this->waypointLayer = (NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER);
 }
 
 
 PrimaryWaypointHelper* PrimaryWaypointHelper_getInstance(void) {
-        return PrimaryWaypointHelper_instance;
+        return (PrimaryWaypointHelper_staticInit(), PrimaryWaypointHelper_instance);
 }
 
 
 void PrimaryWaypointHelper_init(PrimaryWaypointHelper* this) {
+    PrimaryWaypointHelper_register();
     PrimaryWaypointHelper_initFields(this);
 }
 
 PrimaryWaypointHelper* PrimaryWaypointHelper_new(void) {
-    PrimaryWaypointHelper* this = calloc(1, sizeof(PrimaryWaypointHelper));
+    PrimaryWaypointHelper* this = java_object_alloc(sizeof(PrimaryWaypointHelper), "PrimaryWaypointHelper");
     PrimaryWaypointHelper_init(this);
     return this;
 }

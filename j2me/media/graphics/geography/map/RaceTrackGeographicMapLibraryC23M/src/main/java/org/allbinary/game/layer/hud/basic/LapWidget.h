@@ -1,0 +1,60 @@
+#ifndef ORG_ALLBINARY_GAME_LAYER_HUD_BASIC_LAPWIDGET_H
+#define ORG_ALLBINARY_GAME_LAYER_HUD_BASIC_LAPWIDGET_H
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.game.layer.hud.basic
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct Graphics Graphics;
+typedef struct StringMaker StringMaker;
+typedef struct StringUtil StringUtil;
+typedef struct BasicHud BasicHud;
+typedef struct LapInfo LapInfo;
+typedef struct BasicColor BasicColor;
+#include "org/allbinary/game/graphics/hud/BasicHud.h"
+
+typedef struct LapWidget LapWidget;
+struct LapWidget {
+    BasicHud base;
+    const char* LAP_STR;
+    const char* OF_STR;
+    const char* string;
+};
+
+
+LapWidget* LapWidget_new(int32_t location, int32_t direction, BasicColor* basicColor);
+
+void LapWidget_init(LapWidget* this, int32_t location, int32_t direction, BasicColor* basicColor);
+
+void LapWidget_update(LapWidget* this, LapInfo* lapInfo);
+
+void LapWidget_paint(LapWidget* this, Graphics* graphics);
+#define LapWidget_new3 LapWidget_new
+#define LapWidget_init3 LapWidget_init
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void LapWidget_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void LapWidget_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_HUD_BASIC_LAPWIDGET_H

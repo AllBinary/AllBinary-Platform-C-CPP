@@ -1,44 +1,35 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.geological.resources
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct GeologicalResource GeologicalResource;
-struct GeologicalResource {
-    int32_t total;
-    int32_t initTotal;
-};
+#include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
 
 
-GeologicalResource* GeologicalResource_new(int32_t initTotal);
 
-void GeologicalResource_init(GeologicalResource* this, int32_t initTotal);
-void GeologicalResource_init(GeologicalResource* this);
-void GeologicalResource_add(GeologicalResource* this, int32_t value);
-void GeologicalResource_remove(GeologicalResource* this, int32_t value);
-int32_t GeologicalResource_getTotal(GeologicalResource* this);
-void GeologicalResource_setTotal(GeologicalResource* this, int32_t total);
+
+
+
+
+
+
+void GeologicalResource_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void GeologicalResource_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeologicalResource", nullptr);
+    java_register_method("GeologicalResource", "init", (void*) GeologicalResource_initMethod);
+    java_register_method("GeologicalResource", "add", (void*) GeologicalResource_add);
+    java_register_method("GeologicalResource", "remove", (void*) GeologicalResource_remove);
+    java_register_method("GeologicalResource", "getTotal", (void*) GeologicalResource_getTotal);
+    java_register_method("GeologicalResource", "setTotal", (void*) GeologicalResource_setTotal);
+}
 
 static void GeologicalResource_initFields(GeologicalResource* this) {
     this->total = 0;
@@ -47,25 +38,26 @@ static void GeologicalResource_initFields(GeologicalResource* this) {
 
 
 void GeologicalResource_init(GeologicalResource* this, int32_t initTotal) {
+    GeologicalResource_register();
     GeologicalResource_initFields(this);
         this->initTotal = initTotal;
-        GeologicalResource_init(this);
+        GeologicalResource_initMethod(this);
 }
 
 GeologicalResource* GeologicalResource_new(int32_t initTotal) {
-    GeologicalResource* this = calloc(1, sizeof(GeologicalResource));
+    GeologicalResource* this = java_object_alloc(sizeof(GeologicalResource), "GeologicalResource");
     GeologicalResource_init(this, initTotal);
     return this;
 }
 
 
-void GeologicalResource_init(GeologicalResource* this) {
+void GeologicalResource_initMethod(GeologicalResource* this) {
         GeologicalResource_setTotal(this, this->initTotal);
 }
 
 
 void GeologicalResource_add(GeologicalResource* this, int32_t value) {
-        int32_t max = Integer_MAX_VALUE;
+        int32_t max = (Integer_staticInit(), Integer_MAX_VALUE);
         if (GeologicalResource_getTotal(this) + value > max) {
             GeologicalResource_setTotal(this, max);
         } else {

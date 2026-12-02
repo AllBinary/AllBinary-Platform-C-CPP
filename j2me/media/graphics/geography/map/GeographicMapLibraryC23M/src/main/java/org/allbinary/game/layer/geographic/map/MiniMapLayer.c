@@ -1,29 +1,6 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.geographic.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/geographic/map/MiniMapLayer.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
@@ -36,7 +13,6 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/graphics/color/ColorCompositeInterface.h"
-#include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
@@ -44,31 +20,60 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h"
-#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/EventStrings.h")
+#include "org/allbinary/logic/util/event/EventStrings.h"
+#endif
 
-typedef struct MiniMapLayer MiniMapLayer;
-struct MiniMapLayer {
-    AllBinaryLayer base;
-    GeographicMapCellPositionEventListenerInterface GeographicMapCellPositionEventListenerInterface_interface;
-    AllBinaryTiledLayer* allBinaryTiledLayer;
-    BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory;
-    BasicArrayList* list;
-    BasicArrayList* basicColorList;
-    BasicArrayList* positionList;
-    CircleFilledAnimation* animationInterface;
-};
 
 
-MiniMapLayer* MiniMapLayer_new(BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition);
 
-void MiniMapLayer_init(MiniMapLayer* this, BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition);
-void MiniMapLayer_init(MiniMapLayer* this);
-void MiniMapLayer_onEvent(MiniMapLayer* this, AllBinaryEventObject* eventObject);
-void MiniMapLayer_onRemoveGeographicMapCellPositionEvent(MiniMapLayer* this, GeographicMapCellPositionEvent* geographicMapCellPositionEvent);
-void MiniMapLayer_onGeographicMapCellPositionEvent(MiniMapLayer* this, GeographicMapCellPositionEvent* geographicMapCellPositionEvent);
-void MiniMapLayer_paintDots(MiniMapLayer* this, Graphics* graphics);
-void MiniMapLayer_paint(MiniMapLayer* this, Graphics* graphics);
+
+
+
+
+
+
+void MiniMapLayer_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void MiniMapLayer_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("MiniMapLayer", "AllBinaryLayer");
+    java_register_method("MiniMapLayer", "init", (void*) MiniMapLayer_initMethod);
+    java_register_method("MiniMapLayer", "onEvent", (void*) MiniMapLayer_onEvent);
+    java_register_method("MiniMapLayer", "onRemoveGeographicMapCellPositionEvent", (void*) MiniMapLayer_onRemoveGeographicMapCellPositionEvent);
+    java_register_method("MiniMapLayer", "onGeographicMapCellPositionEvent", (void*) MiniMapLayer_onGeographicMapCellPositionEvent);
+    java_register_method("MiniMapLayer", "paintDots", (void*) MiniMapLayer_paintDots);
+    java_register_method("MiniMapLayer", "paint", (void*) MiniMapLayer_paint);
+}
 
 static void MiniMapLayer_initFields(MiniMapLayer* this) {
     
@@ -81,7 +86,8 @@ static void MiniMapLayer_initFields(MiniMapLayer* this) {
 
 
 void MiniMapLayer_init(MiniMapLayer* this, BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition) {
-        AllBinaryLayer_init(&this->base, StringUtil_getInstance()->EMPTY_STRING, Rectangle_new(PointFactory_createXY(PointFactory_getInstance(), 0, ViewPositionBase_getY(viewPosition)), JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), getWidth), JAVA_CALL(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), getHeight)), viewPosition);
+    MiniMapLayer_register();
+        AllBinaryLayer_init(&this->base, StringUtil_getInstance()->EMPTY_STRING, Rectangle_new(PointFactory_createXY(PointFactory_getInstance(), 0, ViewPositionBase_getY(viewPosition)), Layer_getWidth(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface)), Layer_getHeight(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface))), viewPosition);
         MiniMapLayer_initFields(this);
         this->allBinaryTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
         this->geographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface);
@@ -90,19 +96,19 @@ void MiniMapLayer_init(MiniMapLayer* this, BasicGeographicMap* geographicMapInte
         this->basicColorList = BasicArrayListD_new();
         this->positionList = BasicArrayListD_new();
         GeographicMapCellPositionEventHandler_addListener(GeographicMapCellPositionEventHandler_getInstance(), this);
-        MiniMapLayer_init(this);
+        MiniMapLayer_initMethod(this);
 }
 
 MiniMapLayer* MiniMapLayer_new(BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition) {
-    MiniMapLayer* this = calloc(1, sizeof(MiniMapLayer));
+    MiniMapLayer* this = java_object_alloc(sizeof(MiniMapLayer), "MiniMapLayer");
     MiniMapLayer_init(this, geographicMapInterface, viewPosition);
     return this;
 }
 
 
 // throws Exception
-void MiniMapLayer_init(MiniMapLayer* this) {
-        AllBinaryTiledLayer_setPosition(this->allBinaryTiledLayer, this->x, this->y, this->z);
+void MiniMapLayer_initMethod(MiniMapLayer* this) {
+        Layer_setPosition(this->allBinaryTiledLayer, this->base.x, this->base.y, this->base.z);
 }
 
 
@@ -114,7 +120,7 @@ void MiniMapLayer_onEvent(MiniMapLayer* this, AllBinaryEventObject* eventObject)
 // throws Exception
 // synchronized
 void MiniMapLayer_onRemoveGeographicMapCellPositionEvent(MiniMapLayer* this, GeographicMapCellPositionEvent* geographicMapCellPositionEvent) {
-        ColorCompositeInterface* colorCompositeInterface = ((ColorCompositeInterface*) GeographicMapCellPositionEvent_getSource(geographicMapCellPositionEvent));
+        ColorCompositeInterface* colorCompositeInterface = ((ColorCompositeInterface*) AllBinaryEventObject_getSource(geographicMapCellPositionEvent));
         int32_t index = BasicArrayList_indexOf(this->list, colorCompositeInterface);
         if (index >= 0) {
             BasicArrayList_removeAt(this->list, index);
@@ -127,7 +133,7 @@ void MiniMapLayer_onRemoveGeographicMapCellPositionEvent(MiniMapLayer* this, Geo
 // throws Exception
 // synchronized
 void MiniMapLayer_onGeographicMapCellPositionEvent(MiniMapLayer* this, GeographicMapCellPositionEvent* geographicMapCellPositionEvent) {
-        ColorCompositeInterface* colorCompositeInterface = ((ColorCompositeInterface*) GeographicMapCellPositionEvent_getSource(geographicMapCellPositionEvent));
+        ColorCompositeInterface* colorCompositeInterface = ((ColorCompositeInterface*) AllBinaryEventObject_getSource(geographicMapCellPositionEvent));
         int32_t layerIndex = -1;
         int32_t size = BasicArrayList_size(this->list);
         ColorCompositeInterface* nextColorCompositeInterface = nullptr;
@@ -163,7 +169,7 @@ void MiniMapLayer_paintDots(MiniMapLayer* this, Graphics* graphics) {
             basicColor = ((BasicColor*) BasicArrayList_get(localBasicColorList, index));
             Graphics_setColor(graphics, BasicColor_intValue(basicColor));
             CircleFilledAnimation_setBasicColorP(this->animationInterface, basicColor);
-            CircleFilledAnimation_paintXY(this->animationInterface, graphics, GPoint_getX(point) + this->x, GPoint_getY(point) + this->y);
+            CircleFilledAnimation_paintXY(this->animationInterface, graphics, GPoint_getX(point) + this->base.x, GPoint_getY(point) + this->base.y);
         }
 }
 

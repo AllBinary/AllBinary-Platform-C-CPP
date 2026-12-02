@@ -1,65 +1,51 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.building.event
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/building/event/BuildingEventHandler.h"
 #include "org/allbinary/game/layer/RTSLayerEvent.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
-#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
 
-typedef struct BuildingEventHandler BuildingEventHandler;
-struct BuildingEventHandler {
-    BasicEventHandler base;
-};
 
 static BuildingEventHandler* BuildingEventHandler_eventHandler;
 
-BuildingEventHandler* BuildingEventHandler_new(void);
 
-void BuildingEventHandler_init(BuildingEventHandler* this);
-BuildingEventHandler* BuildingEventHandler_getInstance(void);
-void BuildingEventHandler_process(BuildingEventHandler* this, AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
 void BuildingEventHandler_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     BuildingEventHandler_eventHandler = BuildingEventHandler_new();
+}
+
+void BuildingEventHandler_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BuildingEventHandler", "BasicEventHandler");
+    java_register_method("BuildingEventHandler", "<new>", (void*) BuildingEventHandler_new);
+    java_register_method("BuildingEventHandler", "process", (void*) BuildingEventHandler_process);
 }
 
 
 void BuildingEventHandler_init(BuildingEventHandler* this) {
+    BuildingEventHandler_register();
     BasicEventHandler_init(&this->base);
 }
 
 BuildingEventHandler* BuildingEventHandler_new(void) {
-    BuildingEventHandler* this = calloc(1, sizeof(BuildingEventHandler));
+    BuildingEventHandler* this = java_object_alloc(sizeof(BuildingEventHandler), "BuildingEventHandler");
     BuildingEventHandler_init(this);
     return this;
 }
 
 
 BuildingEventHandler* BuildingEventHandler_getInstance(void) {
-        return BuildingEventHandler_eventHandler;
+        return (BuildingEventHandler_staticInit(), BuildingEventHandler_eventHandler);
 }
 
 

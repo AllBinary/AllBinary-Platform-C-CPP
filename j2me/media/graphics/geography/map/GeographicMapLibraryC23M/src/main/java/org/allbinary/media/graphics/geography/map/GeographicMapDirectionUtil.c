@@ -1,54 +1,56 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/direction/Direction.h"
 #include "org/allbinary/direction/DirectionFactory.h"
 #include "org/allbinary/graphics/CellPosition.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct GeographicMapDirectionUtil GeographicMapDirectionUtil;
-struct GeographicMapDirectionUtil {
-    const char* MESSAGE;
-    const char* ERROR;
-    const char* EQUAL;
-};
 
 static GeographicMapDirectionUtil* GeographicMapDirectionUtil_instance;
 
-GeographicMapDirectionUtil* GeographicMapDirectionUtil_new(void);
-GeographicMapDirectionUtil* GeographicMapDirectionUtil_getInstance(void);
 
-void GeographicMapDirectionUtil_init(GeographicMapDirectionUtil* this);
-Direction* GeographicMapDirectionUtil_getDirectionFromCellPositionToAdjacentCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition);
-Direction* GeographicMapDirectionUtil_getEightDirectionFromCellPositionToAdjacentCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition);
-Direction* GeographicMapDirectionUtil_getDirectionFromCellPositionToCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition);
-Direction* GeographicMapDirectionUtil_getEightDirectionFromCellPositionToCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void GeographicMapDirectionUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicMapDirectionUtil_instance = GeographicMapDirectionUtil_new();
+}
+
+void GeographicMapDirectionUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapDirectionUtil", nullptr);
+    java_register_method("GeographicMapDirectionUtil", "<new>", (void*) GeographicMapDirectionUtil_new);
+    java_register_method("GeographicMapDirectionUtil", "getDirectionFromCellPositionToAdjacentCellPosition", (void*) GeographicMapDirectionUtil_getDirectionFromCellPositionToAdjacentCellPosition);
+    java_register_method("GeographicMapDirectionUtil", "getEightDirectionFromCellPositionToAdjacentCellPosition", (void*) GeographicMapDirectionUtil_getEightDirectionFromCellPositionToAdjacentCellPosition);
+    java_register_method("GeographicMapDirectionUtil", "getDirectionFromCellPositionToCellPosition", (void*) GeographicMapDirectionUtil_getDirectionFromCellPositionToCellPosition);
+    java_register_method("GeographicMapDirectionUtil", "getEightDirectionFromCellPositionToCellPosition", (void*) GeographicMapDirectionUtil_getEightDirectionFromCellPositionToCellPosition);
 }
 
 static void GeographicMapDirectionUtil_initFields(GeographicMapDirectionUtil* this) {
@@ -59,16 +61,17 @@ static void GeographicMapDirectionUtil_initFields(GeographicMapDirectionUtil* th
 
 
 GeographicMapDirectionUtil* GeographicMapDirectionUtil_getInstance(void) {
-        return GeographicMapDirectionUtil_instance;
+        return (GeographicMapDirectionUtil_staticInit(), GeographicMapDirectionUtil_instance);
 }
 
 
 void GeographicMapDirectionUtil_init(GeographicMapDirectionUtil* this) {
+    GeographicMapDirectionUtil_register();
     GeographicMapDirectionUtil_initFields(this);
 }
 
 GeographicMapDirectionUtil* GeographicMapDirectionUtil_new(void) {
-    GeographicMapDirectionUtil* this = calloc(1, sizeof(GeographicMapDirectionUtil));
+    GeographicMapDirectionUtil* this = java_object_alloc(sizeof(GeographicMapDirectionUtil), "GeographicMapDirectionUtil");
     GeographicMapDirectionUtil_init(this);
     return this;
 }
@@ -76,10 +79,10 @@ GeographicMapDirectionUtil* GeographicMapDirectionUtil_new(void) {
 
 // throws Exception
 Direction* GeographicMapDirectionUtil_getDirectionFromCellPositionToAdjacentCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition) {
-        int32_t fromColumn = GeographicMapCellPosition_getColumn(fromGeographicMapCellPosition);
-        int32_t fromRow = GeographicMapCellPosition_getRow(fromGeographicMapCellPosition);
-        int32_t goColumn = GeographicMapCellPosition_getColumn(toGeographicMapCellPosition);
-        int32_t goRow = GeographicMapCellPosition_getRow(toGeographicMapCellPosition);
+        int32_t fromColumn = CellPosition_getColumn(fromGeographicMapCellPosition);
+        int32_t fromRow = CellPosition_getRow(fromGeographicMapCellPosition);
+        int32_t goColumn = CellPosition_getColumn(toGeographicMapCellPosition);
+        int32_t goRow = CellPosition_getRow(toGeographicMapCellPosition);
         DirectionFactory* directionFactory = DirectionFactory_getInstance();
         if (fromColumn - 1 == goColumn) {
             return directionFactory->LEFT;
@@ -100,10 +103,10 @@ Direction* GeographicMapDirectionUtil_getDirectionFromCellPositionToAdjacentCell
 
 // throws Exception
 Direction* GeographicMapDirectionUtil_getEightDirectionFromCellPositionToAdjacentCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition) {
-        int32_t fromColumn = GeographicMapCellPosition_getColumn(fromGeographicMapCellPosition);
-        int32_t fromRow = GeographicMapCellPosition_getRow(fromGeographicMapCellPosition);
-        int32_t goColumn = GeographicMapCellPosition_getColumn(toGeographicMapCellPosition);
-        int32_t goRow = GeographicMapCellPosition_getRow(toGeographicMapCellPosition);
+        int32_t fromColumn = CellPosition_getColumn(fromGeographicMapCellPosition);
+        int32_t fromRow = CellPosition_getRow(fromGeographicMapCellPosition);
+        int32_t goColumn = CellPosition_getColumn(toGeographicMapCellPosition);
+        int32_t goRow = CellPosition_getRow(toGeographicMapCellPosition);
         DirectionFactory* directionFactory = DirectionFactory_getInstance();
         if (fromRow == goRow) {
             if (fromColumn - 1 == goColumn) {
@@ -140,10 +143,10 @@ Direction* GeographicMapDirectionUtil_getEightDirectionFromCellPositionToAdjacen
 
 // throws Exception
 Direction* GeographicMapDirectionUtil_getDirectionFromCellPositionToCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition) {
-        int32_t fromColumn = GeographicMapCellPosition_getColumn(fromGeographicMapCellPosition);
-        int32_t fromRow = GeographicMapCellPosition_getRow(fromGeographicMapCellPosition);
-        int32_t goColumn = GeographicMapCellPosition_getColumn(toGeographicMapCellPosition);
-        int32_t goRow = GeographicMapCellPosition_getRow(toGeographicMapCellPosition);
+        int32_t fromColumn = CellPosition_getColumn(fromGeographicMapCellPosition);
+        int32_t fromRow = CellPosition_getRow(fromGeographicMapCellPosition);
+        int32_t goColumn = CellPosition_getColumn(toGeographicMapCellPosition);
+        int32_t goRow = CellPosition_getRow(toGeographicMapCellPosition);
         DirectionFactory* directionFactory = DirectionFactory_getInstance();
         if (fromColumn > goColumn) {
             return directionFactory->LEFT;
@@ -155,18 +158,18 @@ Direction* GeographicMapDirectionUtil_getDirectionFromCellPositionToCellPosition
             return directionFactory->DOWN;
         }
         StringMaker* stringMaker = StringMaker_new();
-        const char* string = JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(stringMaker, CellPosition_toStringCellPosition(fromGeographicMapCellPosition)), append, " == "), append, CellPosition_toStringCellPosition(toGeographicMapCellPosition)), toString);
+        const char* string = java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(stringMaker, CellPosition_toStringCellPosition(fromGeographicMapCellPosition)), " == "), CellPosition_toStringCellPosition(toGeographicMapCellPosition)));
         StringMaker_delete(stringMaker, 0, StringMaker_length(stringMaker));
-        java_throw(java_exception_new("Exception", JAVA_CALL(JAVA_CALL(StringMaker_append(stringMaker, "Error: "), append, string), toString)));
+        java_throw(java_exception_new("Exception", java_string_of(StringMaker_append(StringMaker_append(stringMaker, "Error: "), string))));
 }
 
 
 // throws Exception
 Direction* GeographicMapDirectionUtil_getEightDirectionFromCellPositionToCellPosition(GeographicMapDirectionUtil* this, GeographicMapCellPosition* fromGeographicMapCellPosition, GeographicMapCellPosition* toGeographicMapCellPosition) {
-        int32_t fromColumn = GeographicMapCellPosition_getColumn(fromGeographicMapCellPosition);
-        int32_t fromRow = GeographicMapCellPosition_getRow(fromGeographicMapCellPosition);
-        int32_t goColumn = GeographicMapCellPosition_getColumn(toGeographicMapCellPosition);
-        int32_t goRow = GeographicMapCellPosition_getRow(toGeographicMapCellPosition);
+        int32_t fromColumn = CellPosition_getColumn(fromGeographicMapCellPosition);
+        int32_t fromRow = CellPosition_getRow(fromGeographicMapCellPosition);
+        int32_t goColumn = CellPosition_getColumn(toGeographicMapCellPosition);
+        int32_t goRow = CellPosition_getRow(toGeographicMapCellPosition);
         DirectionFactory* directionFactory = DirectionFactory_getInstance();
         if (fromGeographicMapCellPosition == toGeographicMapCellPosition) {
             return directionFactory->NO_DIRECTION;
@@ -198,6 +201,6 @@ Direction* GeographicMapDirectionUtil_getEightDirectionFromCellPositionToCellPos
         StringMaker_append(stringBuffer, CellPosition_toStringCellPosition(fromGeographicMapCellPosition));
         StringMaker_append(stringBuffer, this->EQUAL);
         StringMaker_append(stringBuffer, CellPosition_toStringCellPosition(toGeographicMapCellPosition));
-        java_throw(java_exception_new("Exception", StringMaker_toString(stringBuffer)));
+        java_throw(java_exception_new("Exception", java_string_of(stringBuffer)));
 }
 

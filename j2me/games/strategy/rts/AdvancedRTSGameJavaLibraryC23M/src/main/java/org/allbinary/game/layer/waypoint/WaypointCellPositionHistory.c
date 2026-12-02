@@ -1,55 +1,47 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/graphics/CellPosition.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 
-typedef struct WaypointCellPositionHistory WaypointCellPositionHistory;
-struct WaypointCellPositionHistory {
-    BasicArrayList* positionList;
-    BasicArrayList* layerList;
-};
 
 static WaypointCellPositionHistory* WaypointCellPositionHistory_SINGLETON;
 
-WaypointCellPositionHistory* WaypointCellPositionHistory_new(void);
-WaypointCellPositionHistory* WaypointCellPositionHistory_getInstance(void);
-void WaypointCellPositionHistory_add(WaypointCellPositionHistory* this, CellPosition* cellPosition, AllBinaryLayer* layerInterface);
-void WaypointCellPositionHistory_addList(WaypointCellPositionHistory* this, BasicArrayList* list, AllBinaryLayer* layerInterface);
-void WaypointCellPositionHistory_remove(WaypointCellPositionHistory* this, CellPosition* cellPosition);
-void WaypointCellPositionHistory_removeLayer(WaypointCellPositionHistory* this, AllBinaryLayer* layerInterface);
-void WaypointCellPositionHistory_clear(WaypointCellPositionHistory* this);
-bool WaypointCellPositionHistory_isCellPositionWithDrop(WaypointCellPositionHistory* this, CellPosition* cellPosition);
-bool WaypointCellPositionHistory_anyCellPositionWithDrop(WaypointCellPositionHistory* this, BasicArrayList* list);
-AllBinaryLayer* WaypointCellPositionHistory_getLayerInterface(WaypointCellPositionHistory* this, CellPosition* cellPosition);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
 void WaypointCellPositionHistory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     WaypointCellPositionHistory_SINGLETON = WaypointCellPositionHistory_new();
+}
+
+void WaypointCellPositionHistory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WaypointCellPositionHistory", nullptr);
+    java_register_method("WaypointCellPositionHistory", "<new>", (void*) WaypointCellPositionHistory_new);
+    java_register_method("WaypointCellPositionHistory", "add", (void*) WaypointCellPositionHistory_add);
+    java_register_method("WaypointCellPositionHistory", "addList", (void*) WaypointCellPositionHistory_addList);
+    java_register_method("WaypointCellPositionHistory", "remove", (void*) WaypointCellPositionHistory_remove);
+    java_register_method("WaypointCellPositionHistory", "removeLayer", (void*) WaypointCellPositionHistory_removeLayer);
+    java_register_method("WaypointCellPositionHistory", "clear", (void*) WaypointCellPositionHistory_clear);
+    java_register_method("WaypointCellPositionHistory", "isCellPositionWithDrop", (void*) WaypointCellPositionHistory_isCellPositionWithDrop);
+    java_register_method("WaypointCellPositionHistory", "anyCellPositionWithDrop", (void*) WaypointCellPositionHistory_anyCellPositionWithDrop);
+    java_register_method("WaypointCellPositionHistory", "getLayerInterface", (void*) WaypointCellPositionHistory_getLayerInterface);
 }
 
 static void WaypointCellPositionHistory_initFields(WaypointCellPositionHistory* this) {
@@ -58,18 +50,19 @@ static void WaypointCellPositionHistory_initFields(WaypointCellPositionHistory* 
 }
 
 void WaypointCellPositionHistory_init(WaypointCellPositionHistory* this) {
+    WaypointCellPositionHistory_register();
     WaypointCellPositionHistory_initFields(this);
 }
 
 WaypointCellPositionHistory* WaypointCellPositionHistory_new(void) {
-    WaypointCellPositionHistory* this = calloc(1, sizeof(WaypointCellPositionHistory));
+    WaypointCellPositionHistory* this = java_object_alloc(sizeof(WaypointCellPositionHistory), "WaypointCellPositionHistory");
     WaypointCellPositionHistory_init(this);
     return this;
 }
 
 
 WaypointCellPositionHistory* WaypointCellPositionHistory_getInstance(void) {
-        return WaypointCellPositionHistory_SINGLETON;
+        return (WaypointCellPositionHistory_staticInit(), WaypointCellPositionHistory_SINGLETON);
 }
 
 
@@ -133,7 +126,7 @@ AllBinaryLayer* WaypointCellPositionHistory_getLayerInterface(WaypointCellPositi
         if (index >= 0) {
             return ((AllBinaryLayer*) BasicArrayList_get(this->layerList, index));
         } else {
-            return AllBinaryLayer_NULL_ALLBINARY_LAYER;
+            return (AllBinaryLayer_staticInit(), AllBinaryLayer_NULL_ALLBINARY_LAYER);
         }
 }
 

@@ -1,53 +1,50 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.rts.technology
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-#include "org/allbinary/game/layer/RTSInterface.h"
-
-typedef struct HealthTechnology HealthTechnology;
-struct HealthTechnology {
-    RTSInterface RTSInterface_interface;
-    int32_t level;
-    int32_t maxLevel;
-};
+#include "org/allbinary/game/rts/technology/HealthTechnology.h"
+#include "org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h"
 
 
-HealthTechnology* HealthTechnology_new(int32_t maxLevel);
 
-void HealthTechnology_init(HealthTechnology* this, int32_t maxLevel);
-bool HealthTechnology_isCompleted(HealthTechnology* this);
-int32_t HealthTechnology_getPercentComplete(HealthTechnology* this);
-int32_t HealthTechnology_getLevel(HealthTechnology* this);
-int32_t HealthTechnology_getMaxLevel(HealthTechnology* this);
-int32_t HealthTechnology_getCost(HealthTechnology* this);
-void HealthTechnology_downgrade(HealthTechnology* this);
-int32_t HealthTechnology_getDowngradeCost(HealthTechnology* this);
-bool HealthTechnology_isDowngradeable(HealthTechnology* this);
-int32_t HealthTechnology_getUpgradeCost(HealthTechnology* this);
-bool HealthTechnology_isUpgradeable(HealthTechnology* this);
-void HealthTechnology_upgrade(HealthTechnology* this);
-bool HealthTechnology_isSelfUpgradeable(HealthTechnology* this);
+
+
+
+
+
+
+
+
+
+
+
+
+
+void HealthTechnology_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void HealthTechnology_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("HealthTechnology", nullptr);
+    java_register_method("HealthTechnology", "isCompleted", (void*) HealthTechnology_isCompleted);
+    java_register_method("HealthTechnology", "getPercentComplete", (void*) HealthTechnology_getPercentComplete);
+    java_register_method("HealthTechnology", "getLevel", (void*) HealthTechnology_getLevel);
+    java_register_method("HealthTechnology", "getMaxLevel", (void*) HealthTechnology_getMaxLevel);
+    java_register_method("HealthTechnology", "getCost", (void*) HealthTechnology_getCost);
+    java_register_method("HealthTechnology", "downgrade", (void*) HealthTechnology_downgrade);
+    java_register_method("HealthTechnology", "getDowngradeCost", (void*) HealthTechnology_getDowngradeCost);
+    java_register_method("HealthTechnology", "isDowngradeable", (void*) HealthTechnology_isDowngradeable);
+    java_register_method("HealthTechnology", "getUpgradeCost", (void*) HealthTechnology_getUpgradeCost);
+    java_register_method("HealthTechnology", "isUpgradeable", (void*) HealthTechnology_isUpgradeable);
+    java_register_method("HealthTechnology", "upgrade", (void*) HealthTechnology_upgrade);
+    java_register_method("HealthTechnology", "isSelfUpgradeable", (void*) HealthTechnology_isSelfUpgradeable);
+}
 
 static void HealthTechnology_initFields(HealthTechnology* this) {
     this->level = 0;
@@ -56,12 +53,13 @@ static void HealthTechnology_initFields(HealthTechnology* this) {
 
 
 void HealthTechnology_init(HealthTechnology* this, int32_t maxLevel) {
+    HealthTechnology_register();
     HealthTechnology_initFields(this);
         this->maxLevel = maxLevel;
 }
 
 HealthTechnology* HealthTechnology_new(int32_t maxLevel) {
-    HealthTechnology* this = calloc(1, sizeof(HealthTechnology));
+    HealthTechnology* this = java_object_alloc(sizeof(HealthTechnology), "HealthTechnology");
     HealthTechnology_init(this, maxLevel);
     return this;
 }

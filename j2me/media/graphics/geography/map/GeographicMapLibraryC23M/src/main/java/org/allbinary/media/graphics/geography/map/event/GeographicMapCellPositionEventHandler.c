@@ -1,58 +1,57 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.event
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/game/layer/geographic/map/MiniMapLayer.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
 #include "org/allbinary/logic/util/event/EventStrings.h"
-#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.h"
+#if __has_include("org/allbinary/logic/util/event/EventStrings.h")
+#include "org/allbinary/logic/util/event/EventStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/EventStrings.h")
+#include "org/allbinary/logic/util/event/EventStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/EventStrings.h")
+#include "org/allbinary/logic/util/event/EventStrings.h"
+#endif
 
-typedef struct GeographicMapCellPositionEventHandler GeographicMapCellPositionEventHandler;
-struct GeographicMapCellPositionEventHandler {
-    BasicEventHandler base;
-    BasicArrayList* list;
-};
 
 static GeographicMapCellPositionEventHandler* GeographicMapCellPositionEventHandler_instance;
 
-GeographicMapCellPositionEventHandler* GeographicMapCellPositionEventHandler_new(void);
-GeographicMapCellPositionEventHandler* GeographicMapCellPositionEventHandler_getInstance(void);
 
-void GeographicMapCellPositionEventHandler_init(GeographicMapCellPositionEventHandler* this);
-void GeographicMapCellPositionEventHandler_addListener(GeographicMapCellPositionEventHandler* this, MiniMapLayer* miniMapLayer);
-void GeographicMapCellPositionEventHandler_removeAllListeners(GeographicMapCellPositionEventHandler* this);
-void GeographicMapCellPositionEventHandler_removeListener(GeographicMapCellPositionEventHandler* this, EventListenerInterface* eventListenerInterface);
-void GeographicMapCellPositionEventHandler_fireEvent(GeographicMapCellPositionEventHandler* this, AllBinaryEventObject* eventObject);
-void GeographicMapCellPositionEventHandler_fireRemoveEvent(GeographicMapCellPositionEventHandler* this, AllBinaryEventObject* eventObject);
-void GeographicMapCellPositionEventHandler_process(GeographicMapCellPositionEventHandler* this, AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
 void GeographicMapCellPositionEventHandler_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicMapCellPositionEventHandler_instance = GeographicMapCellPositionEventHandler_new();
+}
+
+void GeographicMapCellPositionEventHandler_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapCellPositionEventHandler", "BasicEventHandler");
+    java_register_method("GeographicMapCellPositionEventHandler", "<new>", (void*) GeographicMapCellPositionEventHandler_new);
+    java_register_method("GeographicMapCellPositionEventHandler", "addListener", (void*) GeographicMapCellPositionEventHandler_addListener);
+    java_register_method("GeographicMapCellPositionEventHandler", "removeAllListeners", (void*) GeographicMapCellPositionEventHandler_removeAllListeners);
+    java_register_method("GeographicMapCellPositionEventHandler", "removeListener", (void*) GeographicMapCellPositionEventHandler_removeListener);
+    java_register_method("GeographicMapCellPositionEventHandler", "fireEvent", (void*) GeographicMapCellPositionEventHandler_fireEvent);
+    java_register_method("GeographicMapCellPositionEventHandler", "fireRemoveEvent", (void*) GeographicMapCellPositionEventHandler_fireRemoveEvent);
+    java_register_method("GeographicMapCellPositionEventHandler", "process", (void*) GeographicMapCellPositionEventHandler_process);
 }
 
 static void GeographicMapCellPositionEventHandler_initFields(GeographicMapCellPositionEventHandler* this) {
@@ -61,17 +60,18 @@ static void GeographicMapCellPositionEventHandler_initFields(GeographicMapCellPo
 
 
 GeographicMapCellPositionEventHandler* GeographicMapCellPositionEventHandler_getInstance(void) {
-        return GeographicMapCellPositionEventHandler_instance;
+        return (GeographicMapCellPositionEventHandler_staticInit(), GeographicMapCellPositionEventHandler_instance);
 }
 
 
 void GeographicMapCellPositionEventHandler_init(GeographicMapCellPositionEventHandler* this) {
+    GeographicMapCellPositionEventHandler_register();
     BasicEventHandler_init(&this->base);
     GeographicMapCellPositionEventHandler_initFields(this);
 }
 
 GeographicMapCellPositionEventHandler* GeographicMapCellPositionEventHandler_new(void) {
-    GeographicMapCellPositionEventHandler* this = calloc(1, sizeof(GeographicMapCellPositionEventHandler));
+    GeographicMapCellPositionEventHandler* this = java_object_alloc(sizeof(GeographicMapCellPositionEventHandler), "GeographicMapCellPositionEventHandler");
     GeographicMapCellPositionEventHandler_init(this);
     return this;
 }
@@ -103,7 +103,7 @@ void GeographicMapCellPositionEventHandler_fireEvent(GeographicMapCellPositionEv
                 MiniMapLayer* miniMapLayer = ((MiniMapLayer*) BasicArrayList_get(this->list, index));
                 MiniMapLayer_onGeographicMapCellPositionEvent(miniMapLayer, ((GeographicMapCellPositionEvent*) eventObject));
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
         BasicEventHandler_fireEvent((&this->base), eventObject);
@@ -113,13 +113,13 @@ void GeographicMapCellPositionEventHandler_fireEvent(GeographicMapCellPositionEv
 // throws Exception
 // synchronized
 void GeographicMapCellPositionEventHandler_fireRemoveEvent(GeographicMapCellPositionEventHandler* this, AllBinaryEventObject* eventObject) {
-        BasicArrayList* list = this->eventListenerInterfaceList;
+        BasicArrayList* list = this->base.eventListenerInterfaceList;
         for (int32_t index = BasicArrayList_size(this->list); --index >= 0; ) {
             JAVA_TRY {
                 MiniMapLayer* miniMapLayer = ((MiniMapLayer*) BasicArrayList_get(this->list, index));
                 MiniMapLayer_onRemoveGeographicMapCellPositionEvent(miniMapLayer, ((GeographicMapCellPositionEvent*) eventObject));
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
         EventListenerInterface* eventListenerInterface = nullptr;
@@ -131,7 +131,7 @@ void GeographicMapCellPositionEventHandler_fireRemoveEvent(GeographicMapCellPosi
                 geographicMapCellPositionEventListenerInterface = (((GeographicMapCellPositionEventListenerInterface*) eventListenerInterface));
                 GeographicMapCellPositionEventListenerInterface_onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEventListenerInterface, ((GeographicMapCellPositionEvent*) eventObject));
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
 }

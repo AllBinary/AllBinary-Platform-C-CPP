@@ -1,54 +1,39 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.platform
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "java/util/Enumeration.h"
+#include "org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellTypeFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/EnumerationUtil.h"
-
-typedef struct BasicPlatormGeographicMapCellTypeFactory BasicPlatormGeographicMapCellTypeFactory;
-struct BasicPlatormGeographicMapCellTypeFactory {
-    GeographicMapCellTypeFactory base;
-    EnumerationUtil* enumerationUtil;
-    BasicPlatormGeographicMapCellType* BLOCK_CELL_TYPE;
-    BasicPlatormGeographicMapCellType* JUMP_THRU_CELL_TYPE;
-    BasicPlatormGeographicMapCellType* LADDER_CELL_TYPE;
-    int32_t maxTileId;
-};
+#include "org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h"
 
 
-BasicPlatormGeographicMapCellTypeFactory* BasicPlatormGeographicMapCellTypeFactory_new(ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId);
 
-void BasicPlatormGeographicMapCellTypeFactory_init(BasicPlatormGeographicMapCellTypeFactory* this, ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId);
-int32_t BasicPlatormGeographicMapCellTypeFactory_getStartType(BasicPlatormGeographicMapCellTypeFactory* this);
-int32_t BasicPlatormGeographicMapCellTypeFactory_getEndType(BasicPlatormGeographicMapCellTypeFactory* this);
-int32_t BasicPlatormGeographicMapCellTypeFactory_getEmptyType(BasicPlatormGeographicMapCellTypeFactory* this);
-bool BasicPlatormGeographicMapCellTypeFactory_isPath(BasicPlatormGeographicMapCellTypeFactory* this, GeographicMapCellType* cellType);
+
+
+
+
+
+void BasicPlatormGeographicMapCellTypeFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BasicPlatormGeographicMapCellTypeFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasicPlatormGeographicMapCellTypeFactory", "GeographicMapCellTypeFactory");
+    java_register_method("BasicPlatormGeographicMapCellTypeFactory", "getStartType", (void*) BasicPlatormGeographicMapCellTypeFactory_getStartType);
+    java_register_method("BasicPlatormGeographicMapCellTypeFactory", "getEndType", (void*) BasicPlatormGeographicMapCellTypeFactory_getEndType);
+    java_register_method("BasicPlatormGeographicMapCellTypeFactory", "getEmptyType", (void*) BasicPlatormGeographicMapCellTypeFactory_getEmptyType);
+    java_register_method("BasicPlatormGeographicMapCellTypeFactory", "isPath", (void*) BasicPlatormGeographicMapCellTypeFactory_isPath);
+}
 
 static void BasicPlatormGeographicMapCellTypeFactory_initFields(BasicPlatormGeographicMapCellTypeFactory* this) {
     this->enumerationUtil = EnumerationUtil_getInstance();
@@ -60,10 +45,11 @@ static void BasicPlatormGeographicMapCellTypeFactory_initFields(BasicPlatormGeog
 
 
 void BasicPlatormGeographicMapCellTypeFactory_init(BasicPlatormGeographicMapCellTypeFactory* this, ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId) {
+    BasicPlatormGeographicMapCellTypeFactory_register();
     GeographicMapCellTypeFactory_init(&this->base);
     BasicPlatormGeographicMapCellTypeFactory_initFields(this);
         CommonStrings* commonStrings = CommonStrings_getInstance();
-        JAVA_CALL(this->logUtil, putF, commonStrings->START, this, commonStrings->INIT);
+        LogUtil_putF(this->base.logUtil, commonStrings->START, this, commonStrings->INIT);
         this->maxTileId = maxTileId;
         GeographicMapCellType_new(0, 0);
         BasicPlatormGeographicMapCellType* BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType_createType(1);
@@ -78,7 +64,7 @@ void BasicPlatormGeographicMapCellTypeFactory_init(BasicPlatormGeographicMapCell
         BasicPlatormGeographicMapCellType* basicPlatormGeographicMapCellType = nullptr;
         while (EnumerationUtil_hasMoreElements(this->enumerationUtil, enumeration)) {
             key = ((const char*) EnumerationUtil_nextElement(this->enumerationUtil, enumeration));
-            JAVA_CALL(this->logUtil, putF, key, this, commonStrings->INIT);
+            LogUtil_putF(this->base.logUtil, key, this, commonStrings->INIT);
             idsWithTypeList = ((BasicArrayList*) ABHashtable_get(tileTypeToTileIdsMap, key));
             basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType_new(idsWithTypeList);
             if ((strcmp(key, PLATFORM) == 0)) {
@@ -99,7 +85,7 @@ void BasicPlatormGeographicMapCellTypeFactory_init(BasicPlatormGeographicMapCell
 }
 
 BasicPlatormGeographicMapCellTypeFactory* BasicPlatormGeographicMapCellTypeFactory_new(ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId) {
-    BasicPlatormGeographicMapCellTypeFactory* this = calloc(1, sizeof(BasicPlatormGeographicMapCellTypeFactory));
+    BasicPlatormGeographicMapCellTypeFactory* this = java_object_alloc(sizeof(BasicPlatormGeographicMapCellTypeFactory), "BasicPlatormGeographicMapCellTypeFactory");
     BasicPlatormGeographicMapCellTypeFactory_init(this, tileTypeToTileIdsMap, maxTileId);
     return this;
 }

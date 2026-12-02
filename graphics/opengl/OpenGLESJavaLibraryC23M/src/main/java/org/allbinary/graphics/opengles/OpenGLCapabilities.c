@@ -1,30 +1,7 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/khronos/opengles/GL10.h"
-// #include "javax/microedition/khronos/opengles/GL11.h"
+#include "org/allbinary/graphics/opengles/OpenGLCapabilities.h"
+#include "javax/microedition/khronos/opengles/GL10.h"
+#include "javax/microedition/khronos/opengles/GL11.h"
 #include "org/allbinary/AndroidUtil.h"
 #include "org/allbinary/image/opengles/OpenGLESGL10ImageFactory.h"
 #include "org/allbinary/image/opengles/OpenGLESGL11VBOImageFactory.h"
@@ -39,66 +16,81 @@
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct OpenGLCapabilities OpenGLCapabilities;
-struct OpenGLCapabilities {
-    LogUtil* logUtil;
-    bool CUSTOM_GL_SURFACE_VIEW;
-    StringUtil* stringUtil;
-    bool initialized;
-    const char* glVersionString;
-    const char* glShaderVersionString;
-    int32_t shaderVersion;
-    const char* glRenderer;
-    const char* glVendor;
-    const char* glExtensions;
-    bool possiblyAccelerated;
-    const char* acceleratedString;
-    int32_t maxTextureSize;
-    const char* VERSION_1_0;
-    const char* VERSION_1_1;
-    const char* VERSION_2_0;
-    const char* VERSION_3_0;
-    const char* VERSION_3_1;
-    const char* VERSION_3_2;
-    const char* VERSION_HIGHER_THAN_EXISTS;
-    const char* VERSION_UNK;
-    const char* GL_EXT_GPU_SHADER_100;
-    const char* GL_EXT_GPU_SHADER4;
-    const char* glVersion;
-    const char* glInstanceVersion;
-    bool glExtensionDrawTexture;
-    bool glThreedDrawTexture;
-    bool glExtensionGPUShader4;
-    bool glExtensionGPUShader100;
-    bool vertexBufferObjectSupport;
-};
 
 static OpenGLCapabilities* OpenGLCapabilities_instance;
 
-OpenGLCapabilities* OpenGLCapabilities_new(void);
-OpenGLCapabilities* OpenGLCapabilities_getInstance(void);
 
-void OpenGLCapabilities_init(OpenGLCapabilities* this);
-bool OpenGLCapabilities_isInitialized(OpenGLCapabilities* this);
+
+
 static void OpenGLCapabilities_requireInitialization(OpenGLCapabilities* this);
-void OpenGLCapabilities_initCapabilities(OpenGLCapabilities* this, GL10* gl);
-static bool OpenGLCapabilities_isExtension(OpenGLCapabilities* this, OpenGLFeature* gameFeature);
-bool OpenGLCapabilities_isGlExtensionDrawTexture(OpenGLCapabilities* this);
-bool OpenGLCapabilities_isGlExtensionGPUShader100(OpenGLCapabilities* this);
-bool OpenGLCapabilities_isGlExtensionGPUShader4(OpenGLCapabilities* this);
-const char* OpenGLCapabilities_getGlVersion(OpenGLCapabilities* this);
-const char* OpenGLCapabilities_getGlVersionString(OpenGLCapabilities* this);
-const char* OpenGLCapabilities_getGlShaderVersion(OpenGLCapabilities* this);
-bool OpenGLCapabilities_isGlThreedDrawTexture(OpenGLCapabilities* this);
-const char* OpenGLCapabilities_getGlRenderer(OpenGLCapabilities* this);
-bool OpenGLCapabilities_isVertexBufferObjectSupport(OpenGLCapabilities* this);
-bool OpenGLCapabilities_isTextureSizeValid(OpenGLCapabilities* this, int32_t widthAndHeight);
-const char* OpenGLCapabilities_toString(OpenGLCapabilities* this);
 
-// Static fields with runtime initializers: call this once at startup
+
+static bool OpenGLCapabilities_isExtension(OpenGLCapabilities* this, OpenGLFeature* gameFeature);
+
+
+
+
+
+
+
+
+
+
+
+
 void OpenGLCapabilities_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     OpenGLCapabilities_instance = OpenGLCapabilities_new();
+}
+
+void OpenGLCapabilities_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("OpenGLCapabilities", nullptr);
+    java_register_method("OpenGLCapabilities", "<new>", (void*) OpenGLCapabilities_new);
+    java_register_method("OpenGLCapabilities", "isInitialized", (void*) OpenGLCapabilities_isInitialized);
+    java_register_method("OpenGLCapabilities", "requireInitialization", (void*) OpenGLCapabilities_requireInitialization);
+    java_register_method("OpenGLCapabilities", "initCapabilities", (void*) OpenGLCapabilities_initCapabilities);
+    java_register_method("OpenGLCapabilities", "isExtension", (void*) OpenGLCapabilities_isExtension);
+    java_register_method("OpenGLCapabilities", "isGlExtensionDrawTexture", (void*) OpenGLCapabilities_isGlExtensionDrawTexture);
+    java_register_method("OpenGLCapabilities", "isGlExtensionGPUShader100", (void*) OpenGLCapabilities_isGlExtensionGPUShader100);
+    java_register_method("OpenGLCapabilities", "isGlExtensionGPUShader4", (void*) OpenGLCapabilities_isGlExtensionGPUShader4);
+    java_register_method("OpenGLCapabilities", "getGlVersion", (void*) OpenGLCapabilities_getGlVersion);
+    java_register_method("OpenGLCapabilities", "getGlVersionString", (void*) OpenGLCapabilities_getGlVersionString);
+    java_register_method("OpenGLCapabilities", "getGlShaderVersion", (void*) OpenGLCapabilities_getGlShaderVersion);
+    java_register_method("OpenGLCapabilities", "isGlThreedDrawTexture", (void*) OpenGLCapabilities_isGlThreedDrawTexture);
+    java_register_method("OpenGLCapabilities", "getGlRenderer", (void*) OpenGLCapabilities_getGlRenderer);
+    java_register_method("OpenGLCapabilities", "isVertexBufferObjectSupport", (void*) OpenGLCapabilities_isVertexBufferObjectSupport);
+    java_register_method("OpenGLCapabilities", "isTextureSizeValid", (void*) OpenGLCapabilities_isTextureSizeValid);
+    java_register_method("OpenGLCapabilities", "toString", (void*) OpenGLCapabilities_toString);
 }
 
 static void OpenGLCapabilities_initFields(OpenGLCapabilities* this) {
@@ -136,16 +128,17 @@ static void OpenGLCapabilities_initFields(OpenGLCapabilities* this) {
 
 
 OpenGLCapabilities* OpenGLCapabilities_getInstance(void) {
-        return OpenGLCapabilities_instance;
+        return (OpenGLCapabilities_staticInit(), OpenGLCapabilities_instance);
 }
 
 
 void OpenGLCapabilities_init(OpenGLCapabilities* this) {
+    OpenGLCapabilities_register();
     OpenGLCapabilities_initFields(this);
 }
 
 OpenGLCapabilities* OpenGLCapabilities_new(void) {
-    OpenGLCapabilities* this = calloc(1, sizeof(OpenGLCapabilities));
+    OpenGLCapabilities* this = java_object_alloc(sizeof(OpenGLCapabilities), "OpenGLCapabilities");
     OpenGLCapabilities_init(this);
     return this;
 }
@@ -167,7 +160,7 @@ void OpenGLCapabilities_initCapabilities(OpenGLCapabilities* this, GL10* gl) {
             OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
             OpenGLImageSpecificFactory* openGLImageSpecificFactory = OpenGLImageSpecificFactory_getInstance();
             StringMaker* stringBuffer = StringMaker_new();
-            this->glVersionString = GL10_glGetString(gl, _GL10->GL_VERSION);
+            this->glVersionString = GL10_glGetString(gl, (GL10_staticInit(), GL10_GL_VERSION));
             int32_t GL_SHADING_LANGUAGE_VERSION = 0x8b8c;
             this->glShaderVersionString = GL10_glGetString(gl, GL_SHADING_LANGUAGE_VERSION);
             if (this->glShaderVersionString == nullptr) {
@@ -185,9 +178,9 @@ void OpenGLCapabilities_initCapabilities(OpenGLCapabilities* this, GL10* gl) {
                 CommonStrings* commonStrings = CommonStrings_getInstance();
                 LogUtil_put(this->logUtil, commonStrings->EXCEPTION, this, METHOD_NAME, e);
             } JAVA_END_TRY;
-            this->glRenderer = GL10_glGetString(gl, _GL10->GL_RENDERER);
-            this->glVendor = GL10_glGetString(gl, _GL10->GL_VENDOR);
-            this->glExtensions = GL10_glGetString(gl, _GL10->GL_EXTENSIONS);
+            this->glRenderer = GL10_glGetString(gl, (GL10_staticInit(), GL10_GL_RENDERER));
+            this->glVendor = GL10_glGetString(gl, (GL10_staticInit(), GL10_GL_VENDOR));
+            this->glExtensions = GL10_glGetString(gl, (GL10_staticInit(), GL10_GL_EXTENSIONS));
             if (java_string_indexOf(this->glExtensions, this->GL_EXT_GPU_SHADER_100) >= 0) {
                 this->glExtensionGPUShader100 = true;
             } else {
@@ -231,7 +224,7 @@ void OpenGLCapabilities_initCapabilities(OpenGLCapabilities* this, GL10* gl) {
                 this->glExtensions = this->stringUtil->EMPTY_STRING;
             }
             if (this->possiblyAccelerated) {
-                PreLogUtil_put(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "VBO:?"), appendboolean, (this->glInstanceVersion == this->VERSION_1_1)), append, "||"), appendboolean, OpenGLCapabilities_isExtension(this, openGLFeatureFactory->OPENGL_VERTEX_BUFFER_OBJECT)), toString), this, METHOD_NAME);
+                PreLogUtil_put(java_string_of(StringMaker_appendboolean(StringMaker_append(StringMaker_appendboolean(StringMaker_append(StringMaker_new(), "VBO:?"), (this->glInstanceVersion == this->VERSION_1_1)), "||"), OpenGLCapabilities_isExtension(this, openGLFeatureFactory->OPENGL_VERTEX_BUFFER_OBJECT))), this, METHOD_NAME);
                 if ((this->glInstanceVersion == this->VERSION_1_1 || OpenGLCapabilities_isExtension(this, openGLFeatureFactory->OPENGL_VERTEX_BUFFER_OBJECT))) {
                     if (AndroidUtil_isAndroid()) {
                         PreLogUtil_put("VBO implementation was detected, but disabled by default for Android", this, METHOD_NAME);
@@ -248,17 +241,17 @@ void OpenGLCapabilities_initCapabilities(OpenGLCapabilities* this, GL10* gl) {
                     StringMaker_append(stringBuffer, "OpenGL is on but ");
                     StringMaker_append(stringBuffer, StringUtil_toString(stringUtil, openGLFeatureFactory->OPENGL_DRAW_TEXTURE));
                     StringMaker_append(stringBuffer, " was not available");
-                    PreLogUtil_put(StringMaker_toString(stringBuffer), this, METHOD_NAME);
+                    PreLogUtil_put(java_string_of(stringBuffer), this, METHOD_NAME);
                     OpenGLImageSpecificFactory_setImageFactory(openGLImageSpecificFactory, OpenGLESGL10ImageFactory_new());
                 }
             } else {
                 StringMaker_append(stringBuffer, StringUtil_toString(stringUtil, openGLFeatureFactory->OPENGL_AUTO_SELECT));
                 StringMaker_append(stringBuffer, " is not on");
-                PreLogUtil_put(StringMaker_toString(stringBuffer), this, METHOD_NAME);
+                PreLogUtil_put(java_string_of(stringBuffer), this, METHOD_NAME);
                 OpenGLImageSpecificFactory_setImageFactory(openGLImageSpecificFactory, OpenGLESGL10ImageFactory_new());
             }
             int32_t* maxTextureSizeArray = ((int32_t*) java_array_new(sizeof(int32_t), 1));
-            GL10_glGetIntegerv(gl, _GL10->GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0);
+            GL10_glGetIntegerv(gl, (GL10_staticInit(), GL10_GL_MAX_TEXTURE_SIZE), maxTextureSizeArray, 0);
             this->maxTextureSize = maxTextureSizeArray[0];
             this->initialized = true;
         } JAVA_CATCH(Exception, e) {
@@ -374,6 +367,6 @@ const char* OpenGLCapabilities_toString(OpenGLCapabilities* this) {
             CommonStrings* commonStrings = CommonStrings_getInstance();
             PreLogUtil_putOE(commonStrings->EXCEPTION, this, commonStrings->TOSTRING, e);
         } JAVA_END_TRY;
-        return StringMaker_toString(stringBuffer);
+        return java_string_of(stringBuffer);
 }
 

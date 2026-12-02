@@ -1,49 +1,37 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.hud.basic
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/hud/basic/LapWidget.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
-#include "org/allbinary/game/graphics/hud/BasicHud.h"
 #include "org/allbinary/game/layer/hud/LapInfo.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
-
-typedef struct LapWidget LapWidget;
-struct LapWidget {
-    BasicHud base;
-    const char* LAP_STR;
-    const char* OF_STR;
-    const char* string;
-};
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
 
 
-LapWidget* LapWidget_new(int32_t location, int32_t direction, BasicColor* basicColor);
 
-void LapWidget_init(LapWidget* this, int32_t location, int32_t direction, BasicColor* basicColor);
-void LapWidget_update(LapWidget* this, LapInfo* lapInfo);
-void LapWidget_paint(LapWidget* this, Graphics* graphics);
+
+
+
+void LapWidget_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void LapWidget_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("LapWidget", "BasicHud");
+    java_register_method("LapWidget", "update", (void*) LapWidget_update);
+    java_register_method("LapWidget", "paint", (void*) LapWidget_paint);
+}
 
 static void LapWidget_initFields(LapWidget* this) {
     this->LAP_STR = "Lap ";
@@ -53,14 +41,15 @@ static void LapWidget_initFields(LapWidget* this) {
 
 
 void LapWidget_init(LapWidget* this, int32_t location, int32_t direction, BasicColor* basicColor) {
+    LapWidget_register();
         BasicHud_init(&this->base, location, direction, 2, basicColor);
         LapWidget_initFields(this);
-        this->updateMaxHeight = 15;
-        this->updateMaxWidth = 40;
+        this->base.updateMaxHeight = 15;
+        this->base.updateMaxWidth = 40;
 }
 
 LapWidget* LapWidget_new(int32_t location, int32_t direction, BasicColor* basicColor) {
-    LapWidget* this = calloc(1, sizeof(LapWidget));
+    LapWidget* this = java_object_alloc(sizeof(LapWidget), "LapWidget");
     LapWidget_init(this, location, direction, basicColor);
     return this;
 }
@@ -70,10 +59,10 @@ void LapWidget_update(LapWidget* this, LapInfo* lapInfo) {
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_delete(stringBuffer, 0, StringMaker_length(stringBuffer));
         StringMaker_append(stringBuffer, this->LAP_STR);
-        StringMaker_appendint(stringBuffer, ((int32_t) LapInfo_getCurrentLap(lapInfo)));
+        StringMaker_appendint(stringBuffer, LapInfo_getCurrentLap(lapInfo));
         StringMaker_append(stringBuffer, this->OF_STR);
-        StringMaker_appendint(stringBuffer, ((int32_t) LapInfo_getTotalLaps(lapInfo)));
-        this->string = StringMaker_toString(stringBuffer);
+        StringMaker_appendint(stringBuffer, LapInfo_getTotalLaps(lapInfo));
+        this->string = java_string_of(stringBuffer);
 }
 
 

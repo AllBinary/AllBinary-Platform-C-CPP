@@ -1,54 +1,45 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2007 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.input.motion.button
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/input/motion/button/TouchButtonsListBuilder.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
 
-typedef struct TouchButtonsListBuilder TouchButtonsListBuilder;
-struct TouchButtonsListBuilder {
-    BaseTouchInput base;
-    BasicArrayList* baseTouchInputList;
-};
 
 
-TouchButtonsListBuilder* TouchButtonsListBuilder_new(void);
-void TouchButtonsListBuilder_addList(TouchButtonsListBuilder* this, BasicArrayList* list);
-void TouchButtonsListBuilder_add(TouchButtonsListBuilder* this, BaseTouchInput* baseTouchInput);
+
+
+void TouchButtonsListBuilder_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void TouchButtonsListBuilder_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TouchButtonsListBuilder", "BaseTouchInput");
+    java_register_method("TouchButtonsListBuilder", "<new>", (void*) TouchButtonsListBuilder_new);
+    java_register_method("TouchButtonsListBuilder", "addList", (void*) TouchButtonsListBuilder_addList);
+    java_register_method("TouchButtonsListBuilder", "add", (void*) TouchButtonsListBuilder_add);
+}
 
 static void TouchButtonsListBuilder_initFields(TouchButtonsListBuilder* this) {
     this->baseTouchInputList = BasicArrayListD_new();
 }
 
 void TouchButtonsListBuilder_init(TouchButtonsListBuilder* this) {
+    TouchButtonsListBuilder_register();
     BaseTouchInput_init(&this->base);
     TouchButtonsListBuilder_initFields(this);
 }
 
 TouchButtonsListBuilder* TouchButtonsListBuilder_new(void) {
-    TouchButtonsListBuilder* this = calloc(1, sizeof(TouchButtonsListBuilder));
+    TouchButtonsListBuilder* this = java_object_alloc(sizeof(TouchButtonsListBuilder), "TouchButtonsListBuilder");
     TouchButtonsListBuilder_init(this);
     return this;
 }

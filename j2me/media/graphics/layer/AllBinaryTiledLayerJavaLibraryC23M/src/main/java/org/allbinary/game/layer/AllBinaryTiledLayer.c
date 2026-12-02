@@ -1,75 +1,69 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/logic/string/StringMaker.h"
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#include "org/allbinary/graphics/paint/PaintableInterface.h"
-#include "org/allbinary/layer/Layer.h"
-#include "org/allbinary/layer/NamedInterface.h"
-#include "org/allbinary/string/CommonStrings.h"
-
-typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
-struct AllBinaryTiledLayer {
-    Layer base;
-    NamedInterface NamedInterface_interface;
-    PaintableInterface PaintableInterface_interface;
-    int32_t cellWidth;
-    int32_t cellHeight;
-    int32_t halfWidth;
-    int32_t halfHeight;
-    int32_t halfCellWidth;
-    int32_t halfCellHeight;
-    int32_t dataId;
-};
 
 
-AllBinaryTiledLayer* AllBinaryTiledLayer_new(int32_t dataId, int32_t width, int32_t height, int32_t cellWidth, int32_t cellHeight);
 
-void AllBinaryTiledLayer_init(AllBinaryTiledLayer* this, int32_t dataId, int32_t width, int32_t height, int32_t cellWidth, int32_t cellHeight);
-void AllBinaryTiledLayer_setCells(AllBinaryTiledLayer* this, int32_t** mapTwoDArray);
-void AllBinaryTiledLayer_updateCells(AllBinaryTiledLayer* this, int32_t** mapTwoDArray, int32_t fromTileId, int32_t toTileId);
-const char* AllBinaryTiledLayer_getName(AllBinaryTiledLayer* this);
-void AllBinaryTiledLayer_paint(AllBinaryTiledLayer* this, Graphics* graphics);
-void AllBinaryTiledLayer_paintThreed(AllBinaryTiledLayer* this, Graphics* graphics);
-int32_t AllBinaryTiledLayer_getX2(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getY2(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getZ2(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getCellWidth(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getCellHeight(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getCell(AllBinaryTiledLayer* this, int32_t col, int32_t row);
-int32_t AllBinaryTiledLayer_getColumns(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getRows(AllBinaryTiledLayer* this);
-void AllBinaryTiledLayer_setCell(AllBinaryTiledLayer* this, int32_t col, int32_t row, int32_t tileIndex);
-int32_t AllBinaryTiledLayer_getHalfWidth(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getHalfHeight(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getDataId(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getHalfCellWidth(AllBinaryTiledLayer* this);
-int32_t AllBinaryTiledLayer_getHalfCellHeight(AllBinaryTiledLayer* this);
-bool AllBinaryTiledLayer_isOnTileLayer(AllBinaryTiledLayer* this, int32_t column, int32_t row);
-int32_t AllBinaryTiledLayer_getAnimatedTile(AllBinaryTiledLayer* this, int32_t animationTileIndex);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void AllBinaryTiledLayer_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void AllBinaryTiledLayer_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("AllBinaryTiledLayer", "Layer");
+    java_register_method("AllBinaryTiledLayer", "setCells", (void*) AllBinaryTiledLayer_setCells);
+    java_register_method("AllBinaryTiledLayer", "updateCells", (void*) AllBinaryTiledLayer_updateCells);
+    java_register_method("AllBinaryTiledLayer", "getName", (void*) AllBinaryTiledLayer_getName);
+    java_register_method("AllBinaryTiledLayer", "paint", (void*) AllBinaryTiledLayer_paint);
+    java_register_method("AllBinaryTiledLayer", "paintThreed", (void*) AllBinaryTiledLayer_paintThreed);
+    java_register_method("AllBinaryTiledLayer", "getX2", (void*) AllBinaryTiledLayer_getX2);
+    java_register_method("AllBinaryTiledLayer", "getY2", (void*) AllBinaryTiledLayer_getY2);
+    java_register_method("AllBinaryTiledLayer", "getZ2", (void*) AllBinaryTiledLayer_getZ2);
+    java_register_method("AllBinaryTiledLayer", "getCellWidth", (void*) AllBinaryTiledLayer_getCellWidth);
+    java_register_method("AllBinaryTiledLayer", "getCellHeight", (void*) AllBinaryTiledLayer_getCellHeight);
+    java_register_method("AllBinaryTiledLayer", "getCell", (void*) AllBinaryTiledLayer_getCell);
+    java_register_method("AllBinaryTiledLayer", "getColumns", (void*) AllBinaryTiledLayer_getColumns);
+    java_register_method("AllBinaryTiledLayer", "getRows", (void*) AllBinaryTiledLayer_getRows);
+    java_register_method("AllBinaryTiledLayer", "setCell", (void*) AllBinaryTiledLayer_setCell);
+    java_register_method("AllBinaryTiledLayer", "getHalfWidth", (void*) AllBinaryTiledLayer_getHalfWidth);
+    java_register_method("AllBinaryTiledLayer", "getHalfHeight", (void*) AllBinaryTiledLayer_getHalfHeight);
+    java_register_method("AllBinaryTiledLayer", "getDataId", (void*) AllBinaryTiledLayer_getDataId);
+    java_register_method("AllBinaryTiledLayer", "getHalfCellWidth", (void*) AllBinaryTiledLayer_getHalfCellWidth);
+    java_register_method("AllBinaryTiledLayer", "getHalfCellHeight", (void*) AllBinaryTiledLayer_getHalfCellHeight);
+    java_register_method("AllBinaryTiledLayer", "isOnTileLayer", (void*) AllBinaryTiledLayer_isOnTileLayer);
+    java_register_method("AllBinaryTiledLayer", "getAnimatedTile", (void*) AllBinaryTiledLayer_getAnimatedTile);
+}
 
 static void AllBinaryTiledLayer_initFields(AllBinaryTiledLayer* this) {
     
@@ -83,6 +77,7 @@ static void AllBinaryTiledLayer_initFields(AllBinaryTiledLayer* this) {
 
 
 void AllBinaryTiledLayer_init(AllBinaryTiledLayer* this, int32_t dataId, int32_t width, int32_t height, int32_t cellWidth, int32_t cellHeight) {
+    AllBinaryTiledLayer_register();
         Layer_init(&this->base, 0, 0);
         AllBinaryTiledLayer_initFields(this);
         this->dataId = dataId;
@@ -91,14 +86,14 @@ void AllBinaryTiledLayer_init(AllBinaryTiledLayer* this, int32_t dataId, int32_t
         Layer_setPosition((&this->base), 0, 0, 0);
         this->cellWidth = cellWidth;
         this->cellHeight = cellHeight;
-        this->halfWidth = (AllBinaryTiledLayer_getWidth(this) >> 1);
-        this->halfHeight = (AllBinaryTiledLayer_getHeight(this) >> 1);
+        this->halfWidth = (Layer_getWidth((void*) this) >> 1);
+        this->halfHeight = (Layer_getHeight((void*) this) >> 1);
         this->halfCellWidth = (cellWidth >> 1);
         this->halfCellHeight = (cellHeight >> 1);
 }
 
 AllBinaryTiledLayer* AllBinaryTiledLayer_new(int32_t dataId, int32_t width, int32_t height, int32_t cellWidth, int32_t cellHeight) {
-    AllBinaryTiledLayer* this = calloc(1, sizeof(AllBinaryTiledLayer));
+    AllBinaryTiledLayer* this = java_object_alloc(sizeof(AllBinaryTiledLayer), "AllBinaryTiledLayer");
     AllBinaryTiledLayer_init(this, dataId, width, height, cellWidth, cellHeight);
     return this;
 }
@@ -114,7 +109,7 @@ void AllBinaryTiledLayer_setCells(AllBinaryTiledLayer* this, int32_t** mapTwoDAr
         StringMaker_appendint(stringBuffer, AllBinaryTiledLayer_getRows(this));
         StringMaker_append(stringBuffer, " columns: ");
         StringMaker_appendint(stringBuffer, AllBinaryTiledLayer_getColumns(this));
-        JAVA_CALL(this->logUtil, putF, StringMaker_toString(stringBuffer), this, "setCells");
+        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "setCells");
         int32_t rows = AllBinaryTiledLayer_getRows(this);
         int32_t columns = AllBinaryTiledLayer_getColumns(this);
         for (int32_t col = 0; col < columns; col++) {
@@ -153,17 +148,17 @@ void AllBinaryTiledLayer_paintThreed(AllBinaryTiledLayer* this, Graphics* graphi
 
 
 int32_t AllBinaryTiledLayer_getX2(AllBinaryTiledLayer* this) {
-        return this->x + AllBinaryTiledLayer_getWidth(this);
+        return this->base.x + Layer_getWidth((void*) this);
 }
 
 
 int32_t AllBinaryTiledLayer_getY2(AllBinaryTiledLayer* this) {
-        return this->y + AllBinaryTiledLayer_getHeight(this);
+        return this->base.y + Layer_getHeight((void*) this);
 }
 
 
 int32_t AllBinaryTiledLayer_getZ2(AllBinaryTiledLayer* this) {
-        return ((int32_t) (this->z + AllBinaryTiledLayer_getDepth(this)));
+        return ((int32_t) (this->base.z + AllBinaryTiledLayer_getDepth(this)));
 }
 
 

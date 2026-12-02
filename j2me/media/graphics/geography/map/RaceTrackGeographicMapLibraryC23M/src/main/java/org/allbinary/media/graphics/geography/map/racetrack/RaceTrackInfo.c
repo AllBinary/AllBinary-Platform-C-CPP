@@ -1,62 +1,60 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
-
-typedef struct RaceTrackInfo RaceTrackInfo;
-struct RaceTrackInfo {
-    int32_t id;
-    const char* name;
-    RaceTrackFrictionProperties* raceTrackFrictionProperties;
-    BasicColor* foregroundBasicColor;
-    BasicColor* backgroundBasicColor;
-    int32_t qualifyTime;
-    int32_t worstContinuePosition;
-    int32_t totalLaps;
-};
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h"
 
 
-RaceTrackInfo* RaceTrackInfo_new(int32_t id, const char* name, RaceTrackFrictionProperties* raceTrackFrictionProperties, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, int32_t qualifyTime, int32_t worstContinuePosition, int32_t totalLaps);
 
-void RaceTrackInfo_init(RaceTrackInfo* this, int32_t id, const char* name, RaceTrackFrictionProperties* raceTrackFrictionProperties, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, int32_t qualifyTime, int32_t worstContinuePosition, int32_t totalLaps);
-int32_t RaceTrackInfo_getId(RaceTrackInfo* this);
+
+
 static void RaceTrackInfo_setId(RaceTrackInfo* this, int32_t id);
-const char* RaceTrackInfo_getName(RaceTrackInfo* this);
-void RaceTrackInfo_setName(RaceTrackInfo* this, const char* name);
-int32_t RaceTrackInfo_getQualifyTime(RaceTrackInfo* this);
-void RaceTrackInfo_setQualifyTime(RaceTrackInfo* this, int32_t qualifyTime);
-int32_t RaceTrackInfo_getWorstContinuePosition(RaceTrackInfo* this);
-void RaceTrackInfo_setWorstContinuePosition(RaceTrackInfo* this, int32_t worstContinuePosition);
-int32_t RaceTrackInfo_getTotalLaps(RaceTrackInfo* this);
-void RaceTrackInfo_setTotalLaps(RaceTrackInfo* this, int32_t totalLaps);
-BasicColor* RaceTrackInfo_getForegroundBasicColor(RaceTrackInfo* this);
-void RaceTrackInfo_setForegroundBasicColor(RaceTrackInfo* this, BasicColor* foregroundBasicColor);
-BasicColor* RaceTrackInfo_getBackgroundBasicColor(RaceTrackInfo* this);
-void RaceTrackInfo_setBackgroundBasicColor(RaceTrackInfo* this, BasicColor* backgroundBasicColor);
-RaceTrackFrictionProperties* RaceTrackInfo_getRaceTrackFrictionProperties(RaceTrackInfo* this);
-void RaceTrackInfo_setRaceTrackFrictionProperties(RaceTrackInfo* this, RaceTrackFrictionProperties* raceTrackFrictionProperties);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void RaceTrackInfo_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RaceTrackInfo_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RaceTrackInfo", nullptr);
+    java_register_method("RaceTrackInfo", "getId", (void*) RaceTrackInfo_getId);
+    java_register_method("RaceTrackInfo", "setId", (void*) RaceTrackInfo_setId);
+    java_register_method("RaceTrackInfo", "getName", (void*) RaceTrackInfo_getName);
+    java_register_method("RaceTrackInfo", "setName", (void*) RaceTrackInfo_setName);
+    java_register_method("RaceTrackInfo", "getQualifyTime", (void*) RaceTrackInfo_getQualifyTime);
+    java_register_method("RaceTrackInfo", "setQualifyTime", (void*) RaceTrackInfo_setQualifyTime);
+    java_register_method("RaceTrackInfo", "getWorstContinuePosition", (void*) RaceTrackInfo_getWorstContinuePosition);
+    java_register_method("RaceTrackInfo", "setWorstContinuePosition", (void*) RaceTrackInfo_setWorstContinuePosition);
+    java_register_method("RaceTrackInfo", "getTotalLaps", (void*) RaceTrackInfo_getTotalLaps);
+    java_register_method("RaceTrackInfo", "setTotalLaps", (void*) RaceTrackInfo_setTotalLaps);
+    java_register_method("RaceTrackInfo", "getForegroundBasicColor", (void*) RaceTrackInfo_getForegroundBasicColor);
+    java_register_method("RaceTrackInfo", "setForegroundBasicColor", (void*) RaceTrackInfo_setForegroundBasicColor);
+    java_register_method("RaceTrackInfo", "getBackgroundBasicColor", (void*) RaceTrackInfo_getBackgroundBasicColor);
+    java_register_method("RaceTrackInfo", "setBackgroundBasicColor", (void*) RaceTrackInfo_setBackgroundBasicColor);
+    java_register_method("RaceTrackInfo", "getRaceTrackFrictionProperties", (void*) RaceTrackInfo_getRaceTrackFrictionProperties);
+    java_register_method("RaceTrackInfo", "setRaceTrackFrictionProperties", (void*) RaceTrackInfo_setRaceTrackFrictionProperties);
+}
 
 static void RaceTrackInfo_initFields(RaceTrackInfo* this) {
     
@@ -71,6 +69,7 @@ static void RaceTrackInfo_initFields(RaceTrackInfo* this) {
 
 
 void RaceTrackInfo_init(RaceTrackInfo* this, int32_t id, const char* name, RaceTrackFrictionProperties* raceTrackFrictionProperties, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, int32_t qualifyTime, int32_t worstContinuePosition, int32_t totalLaps) {
+    RaceTrackInfo_register();
     RaceTrackInfo_initFields(this);
         this->id = id;
         this->name = name;
@@ -83,7 +82,7 @@ void RaceTrackInfo_init(RaceTrackInfo* this, int32_t id, const char* name, RaceT
 }
 
 RaceTrackInfo* RaceTrackInfo_new(int32_t id, const char* name, RaceTrackFrictionProperties* raceTrackFrictionProperties, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, int32_t qualifyTime, int32_t worstContinuePosition, int32_t totalLaps) {
-    RaceTrackInfo* this = calloc(1, sizeof(RaceTrackInfo));
+    RaceTrackInfo* this = java_object_alloc(sizeof(RaceTrackInfo), "RaceTrackInfo");
     RaceTrackInfo_init(this, id, name, raceTrackFrictionProperties, foregroundBasicColor, backgroundBasicColor, qualifyTime, worstContinuePosition, totalLaps);
     return this;
 }

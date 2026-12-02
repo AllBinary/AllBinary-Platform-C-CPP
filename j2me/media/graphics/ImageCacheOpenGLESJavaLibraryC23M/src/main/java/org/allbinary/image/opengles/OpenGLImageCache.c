@@ -1,68 +1,54 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.image.opengles
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "java/io/InputStream.h"
-// #include "javax/microedition/khronos/opengles/GL10.h"
-// #include "javax/microedition/lcdui/Image.h"
-// #include "javax/microedition/lcdui/NullImage.h"
+#include "org/allbinary/image/opengles/OpenGLImageCache.h"
+#include "javax/microedition/khronos/opengles/GL10.h"
+#include "javax/microedition/lcdui/Image.h"
+#include "javax/microedition/lcdui/NullImage.h"
 #include "org/allbinary/device/NullGL10.h"
 #include "org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
-#include "org/allbinary/image/ImageCache.h"
 #include "org/allbinary/image/ImageCacheFactory.h"
 #include "org/allbinary/image/PreResourceImageUtil.h"
 #include "org/allbinary/thread/SynchObject.h"
-
-//ImageCacheOpenGLESJavaLibrary
-typedef struct OpenGLImageCache OpenGLImageCache;
-struct OpenGLImageCache {
-    ImageCache base;
-    ImageCache* imageCache;
-    PreResourceImageUtil* preResourceImageUtil;
-    GL10* gl;
-    SynchObject* lock;
-    BasicArrayList* list;
-    AllBinaryRendererBase3* renderer;
-};
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
 
 
-OpenGLImageCache* OpenGLImageCache_new(void);
 
-void OpenGLImageCache_init(OpenGLImageCache* this);
-void OpenGLImageCache_addListener(OpenGLImageCache* this, Any* renderer);
-void OpenGLImageCache_update(OpenGLImageCache* this, GL10* gl);
-Image* OpenGLImageCache_createImage(OpenGLImageCache* this, const char* caller, int32_t width, int32_t height);
-Image* OpenGLImageCache_createImageFromInputStream(OpenGLImageCache* this, Any* key, InputStream* inputStream);
-GL10* OpenGLImageCache_getGlP(OpenGLImageCache* this);
-void OpenGLImageCache_init(OpenGLImageCache* this, Image* image);
+
+
+
+
+
+
+
+void OpenGLImageCache_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void OpenGLImageCache_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("OpenGLImageCache", "ImageCache");
+    java_register_method("OpenGLImageCache", "<new>", (void*) OpenGLImageCache_new);
+    java_register_method("OpenGLImageCache", "addListener", (void*) OpenGLImageCache_addListener);
+    java_register_method("OpenGLImageCache", "update", (void*) OpenGLImageCache_update);
+    java_register_method("OpenGLImageCache", "createImage", (void*) OpenGLImageCache_createImage);
+    java_register_method("OpenGLImageCache", "createImageFromInputStream", (void*) OpenGLImageCache_createImageFromInputStream);
+    java_register_method("OpenGLImageCache", "getGlP", (void*) OpenGLImageCache_getGlP);
+    java_register_method("OpenGLImageCache", "init", (void*) OpenGLImageCache_initMethod);
+}
 
 static void OpenGLImageCache_initFields(OpenGLImageCache* this) {
     this->imageCache = ImageCacheFactory_getInstance();
     this->preResourceImageUtil = PreResourceImageUtil_getInstance();
-    this->gl = NullGL10_NULL_GL10;
+    this->gl = (NullGL10_staticInit(), NullGL10_NULL_GL10);
     this->lock = SynchObject_new();
     this->list = BasicArrayListD_new();
     this->renderer = AllBinaryRendererBase3_new();
@@ -70,18 +56,19 @@ static void OpenGLImageCache_initFields(OpenGLImageCache* this) {
 
 
 void OpenGLImageCache_init(OpenGLImageCache* this) {
+    OpenGLImageCache_register();
     ImageCache_init(&this->base);
     OpenGLImageCache_initFields(this);
 }
 
 OpenGLImageCache* OpenGLImageCache_new(void) {
-    OpenGLImageCache* this = calloc(1, sizeof(OpenGLImageCache));
+    OpenGLImageCache* this = java_object_alloc(sizeof(OpenGLImageCache), "OpenGLImageCache");
     OpenGLImageCache_init(this);
     return this;
 }
 
 
-void OpenGLImageCache_addListener(OpenGLImageCache* this, Any* renderer) {
+void OpenGLImageCache_addListener(OpenGLImageCache* this, void* renderer) {
         this->renderer = ((AllBinaryRendererBase3*) renderer);
 }
 
@@ -93,7 +80,7 @@ void OpenGLImageCache_update(OpenGLImageCache* this, GL10* gl) {
         {
             for (int32_t index = BasicArrayList_size(this->list) - 1; index >= 0; index--) {
                 OpenGLESImage* openGLESImage = (((OpenGLESImage*) this->list->objectArray[index]));
-                if (openGLESImage != OpenGLESImage_NULL_OPENGL_IMAGE) {
+                if (openGLESImage != (OpenGLESImage_staticInit(), OpenGLESImage_NULL_OPENGL_IMAGE)) {
                     OpenGLESImage_set(openGLESImage, gl);
                 }
             }
@@ -117,7 +104,7 @@ Image* OpenGLImageCache_createImage(OpenGLImageCache* this, const char* caller, 
         Image* image = PreResourceImageUtil_encapsulate(this->preResourceImageUtil, image2);
         java_monitor_enter(this->lock);
         {
-            if (image != NullImage_NULL_IMAGE) {
+            if (image != (NullImage_staticInit(), NullImage_NULL_IMAGE)) {
                 BasicArrayList_add(this->list, image);
             }
         }
@@ -127,12 +114,12 @@ Image* OpenGLImageCache_createImage(OpenGLImageCache* this, const char* caller, 
 
 
 // throws Exception
-Image* OpenGLImageCache_createImageFromInputStream(OpenGLImageCache* this, Any* key, InputStream* inputStream) {
+Image* OpenGLImageCache_createImageFromInputStream(OpenGLImageCache* this, void* key, InputStream* inputStream) {
         Image* cachedImage = ImageCache_getWithKey(this->imageCache, key);
         Image* image = PreResourceImageUtil_encapsulate(this->preResourceImageUtil, cachedImage);
         java_monitor_enter(this->lock);
         {
-            if (image != NullImage_NULL_IMAGE) {
+            if (image != (NullImage_staticInit(), NullImage_NULL_IMAGE)) {
                 BasicArrayList_add(this->list, image);
             }
         }
@@ -146,7 +133,7 @@ GL10* OpenGLImageCache_getGlP(OpenGLImageCache* this) {
 }
 
 
-void OpenGLImageCache_init(OpenGLImageCache* this, Image* image) {
+void OpenGLImageCache_initMethod(OpenGLImageCache* this, Image* image) {
         JAVA_TRY {
             java_monitor_enter(this->lock);
             {
@@ -158,7 +145,7 @@ void OpenGLImageCache_init(OpenGLImageCache* this, Image* image) {
             java_monitor_exit(this->lock);
             AllBinaryRendererBase3_add(this->renderer, image);
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->logUtil, put, this->commonStrings->EXCEPTION, this, this->commonStrings->INIT, e);
+            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->INIT, e);
         } JAVA_END_TRY;
 }
 

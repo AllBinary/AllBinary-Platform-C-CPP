@@ -1,20 +1,16 @@
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
 
-typedef struct AllBinaryTiledLayerFactoryInterface AllBinaryTiledLayerFactoryInterface;
-struct AllBinaryTiledLayerFactoryInterface {
-    AllBinaryTiledLayer* (*getInstance)(void* this, RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData);
-    AllBinaryTiledLayer* (*getMiniInstance)(void* this, RaceTrackData* raceTrackData);
-};
 
+
+void AllBinaryTiledLayerFactoryInterface_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
 

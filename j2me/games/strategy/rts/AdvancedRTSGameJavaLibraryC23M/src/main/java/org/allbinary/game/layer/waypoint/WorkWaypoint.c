@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/WorkWaypoint.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/game/layer/RTSLayer.h"
 #include "org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h"
@@ -33,32 +10,87 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/game/layer/waypoint/Waypoint.h"
+#include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/waypoint/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geological/resources/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/geological/resources/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geological/resources/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/geological/resources/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/unit/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/unit/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/media/audio/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/media/audio/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/util/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/util/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/logic/math/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/logic/math/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
-typedef struct WorkWaypoint WorkWaypoint;
-struct WorkWaypoint {
-    Waypoint base;
-};
 
 int32_t WorkWaypoint_ID;
 
-WorkWaypoint* WorkWaypoint_new(PathFindingLayerInterface* ownerLayer);
 
-void WorkWaypoint_init(WorkWaypoint* this, PathFindingLayerInterface* ownerLayer);
-void WorkWaypoint_visit(WorkWaypoint* this, UnitLayer* unitLayer);
-int32_t WorkWaypoint_getType(WorkWaypoint* this);
 
-// Static fields with runtime initializers: call this once at startup
+
 void WorkWaypoint_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     WorkWaypoint_ID = SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 25);
+}
+
+void WorkWaypoint_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("WorkWaypoint", "Waypoint");
+    java_register_method("WorkWaypoint", "visit", (void*) WorkWaypoint_visit);
+    java_register_method("WorkWaypoint", "getType", (void*) WorkWaypoint_getType);
 }
 
 
 void WorkWaypoint_init(WorkWaypoint* this, PathFindingLayerInterface* ownerLayer) {
+    WorkWaypoint_register();
         Waypoint_init(&this->base, ownerLayer, WorkSound_getInstance());
 }
 
 WorkWaypoint* WorkWaypoint_new(PathFindingLayerInterface* ownerLayer) {
-    WorkWaypoint* this = calloc(1, sizeof(WorkWaypoint));
+    WorkWaypoint* this = java_object_alloc(sizeof(WorkWaypoint), "WorkWaypoint");
     WorkWaypoint_init(this, ownerLayer);
     return this;
 }
@@ -66,12 +98,12 @@ WorkWaypoint* WorkWaypoint_new(PathFindingLayerInterface* ownerLayer) {
 
 // throws Exception
 void WorkWaypoint_visit(WorkWaypoint* this, UnitLayer* unitLayer) {
-        if (UnitLayer_getGroupInterface(unitLayer)[0] != PathFindingLayerInterface_getGroupInterface(this->ownerLayer)[0]) {
+        if (MultiPlayerGameLayer_getGroupInterface(unitLayer)[0] != PathFindingLayerInterface_getGroupInterface(this->base.ownerLayer)[0]) {
             return;
         }
-        int32_t size = JAVA_CALL(WorkWaypoint_getConnectedWaypointList(this), size);
+        int32_t size = BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this));
         if (size > 0) {
-            BasicArrayList* occupyList = JAVA_CALL(PathFindingLayerInterface_getGeographicMapCellPositionArea(this->ownerLayer), getOccupyingGeographicMapCellPositionList);
+            BasicArrayList* occupyList = GeographicMapCellPositionAreaBase_getOccupyingGeographicMapCellPositionList(PathFindingLayerInterface_getGeographicMapCellPositionArea(this->base.ownerLayer));
             bool outOfResources = true;
             GeologicalGeographicMapCellPosition* geologicalGeographicMapCellPosition = nullptr;
             GeologicalResource* geologicalResource = nullptr;
@@ -85,17 +117,17 @@ void WorkWaypoint_visit(WorkWaypoint* this, UnitLayer* unitLayer) {
                     UnitLayer_setLoad(unitLayer, maxResourceLoad);
                 }
             }
-            WaypointInfoHudPaintable* waypointInfoHudPaintable = ((WaypointInfoHudPaintable*) PathFindingLayerInterface_getHudPaintable(this->ownerLayer));
-            if (this->ownerLayer == WaypointInfoHudPaintable_getRtsLayer(waypointInfoHudPaintable)) {
+            WaypointInfoHudPaintable* waypointInfoHudPaintable = ((WaypointInfoHudPaintable*) PathFindingLayerInterface_getHudPaintable(this->base.ownerLayer));
+            if (this->base.ownerLayer == WaypointInfoHudPaintable_getRtsLayer(waypointInfoHudPaintable)) {
                 WaypointInfoHudPaintable_updateSelectionInfo(waypointInfoHudPaintable);
             }
             if (!outOfResources) {
-                UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) UnitLayer_getWaypointBehavior(unitLayer));
+                UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) AdvancedRTSGameLayer_getWaypointBehavior(unitLayer));
                 RTSLayer* rtsLayer = nullptr;
-                while (JAVA_CALL(WorkWaypoint_getConnectedWaypointList(this), size) > 0) {
-                    rtsLayer = ((RTSLayer*) JAVA_CALL(WorkWaypoint_getConnectedWaypointList(this), get, 0));
+                while (BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this)) > 0) {
+                    rtsLayer = ((RTSLayer*) BasicArrayList_get(WaypointBase_getConnectedWaypointList((void*) this), 0));
                     if (RTSLayer_isDestroyed(rtsLayer)) {
-                        JAVA_CALL(WorkWaypoint_getConnectedWaypointList(this), remove, rtsLayer);
+                        BasicArrayList_remove(WaypointBase_getConnectedWaypointList((void*) this), rtsLayer);
                     } else {
                         UnitWaypointBehavior_insertWaypoint(unitWaypointBehavior, 0, rtsLayer);
                         break;

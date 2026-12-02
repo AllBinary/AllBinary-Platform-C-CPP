@@ -1,45 +1,39 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorFactory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
-
-typedef struct CustomMapGeneratorFactory CustomMapGeneratorFactory;
-struct CustomMapGeneratorFactory {
-    CustomMapGeneratorBaseFactory base;
-};
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
 
 
-CustomMapGeneratorFactory* CustomMapGeneratorFactory_new(void);
-CustomMapGeneratorBase* CustomMapGeneratorFactory_create(CustomMapGeneratorFactory* this, RaceTrackGeographicMap* raceTrackGeographicMap);
+
+
+void CustomMapGeneratorFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void CustomMapGeneratorFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("CustomMapGeneratorFactory", "CustomMapGeneratorBaseFactory");
+    java_register_method("CustomMapGeneratorFactory", "<new>", (void*) CustomMapGeneratorFactory_new);
+    java_register_method("CustomMapGeneratorFactory", "create", (void*) CustomMapGeneratorFactory_create);
+}
 
 void CustomMapGeneratorFactory_init(CustomMapGeneratorFactory* this) {
+    CustomMapGeneratorFactory_register();
     CustomMapGeneratorBaseFactory_init(&this->base);
 }
 
 CustomMapGeneratorFactory* CustomMapGeneratorFactory_new(void) {
-    CustomMapGeneratorFactory* this = calloc(1, sizeof(CustomMapGeneratorFactory));
+    CustomMapGeneratorFactory* this = java_object_alloc(sizeof(CustomMapGeneratorFactory), "CustomMapGeneratorFactory");
     CustomMapGeneratorFactory_init(this);
     return this;
 }

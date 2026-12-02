@@ -1,50 +1,39 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.hud.basic
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/hud/basic/PositionWidget.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
-#include "org/allbinary/game/graphics/hud/BasicHud.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
-
-//super.paint(graphics, positionString, currentPostString, offset2, offset);
-typedef struct PositionWidget PositionWidget;
-struct PositionWidget {
-    BasicHud base;
-    int32_t position;
-    const char* positionString;
-};
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
 
 
-PositionWidget* PositionWidget_new(int32_t position, int32_t location, int32_t direction, BasicColor* basicColor);
 
-void PositionWidget_init(PositionWidget* this, int32_t position, int32_t location, int32_t direction, BasicColor* basicColor);
-int32_t PositionWidget_get(PositionWidget* this);
-void PositionWidget_set(PositionWidget* this, int32_t position);
-void PositionWidget_paint(PositionWidget* this, Graphics* graphics);
-const char* PositionWidget_toString(int32_t position);
+
+
+
+
+
+void PositionWidget_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PositionWidget_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PositionWidget", "BasicHud");
+    java_register_method("PositionWidget", "get", (void*) PositionWidget_get);
+    java_register_method("PositionWidget", "set", (void*) PositionWidget_set);
+    java_register_method("PositionWidget", "paint", (void*) PositionWidget_paint);
+}
 
 static void PositionWidget_initFields(PositionWidget* this) {
     this->position = 0;
@@ -53,14 +42,15 @@ static void PositionWidget_initFields(PositionWidget* this) {
 
 
 void PositionWidget_init(PositionWidget* this, int32_t position, int32_t location, int32_t direction, BasicColor* basicColor) {
+    PositionWidget_register();
         BasicHud_init(&this->base, location, direction, 2, basicColor);
         PositionWidget_initFields(this);
-        this->updateMaxHeight = 10;
-        this->updateMaxWidth = 40;
+        this->base.updateMaxHeight = 10;
+        this->base.updateMaxWidth = 40;
 }
 
 PositionWidget* PositionWidget_new(int32_t position, int32_t location, int32_t direction, BasicColor* basicColor) {
-    PositionWidget* this = calloc(1, sizeof(PositionWidget));
+    PositionWidget* this = java_object_alloc(sizeof(PositionWidget), "PositionWidget");
     PositionWidget_init(this, position, location, direction, basicColor);
     return this;
 }
@@ -94,6 +84,6 @@ const char* PositionWidget_toString(int32_t position) {
         } else {
             StringMaker_append(stringBuffer, "th");
         }
-        return StringMaker_toString(stringBuffer);
+        return java_string_of(stringBuffer);
 }
 

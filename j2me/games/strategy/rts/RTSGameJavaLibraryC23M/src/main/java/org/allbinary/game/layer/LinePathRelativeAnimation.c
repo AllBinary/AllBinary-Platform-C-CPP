@@ -1,62 +1,49 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/LinePathRelativeAnimation.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/GPoint.h"
 #include "org/allbinary/layer/Layer.h"
 #include "org/allbinary/game/layer/LinePathAnimation.h"
 
-typedef struct LinePathRelativeAnimation LinePathRelativeAnimation;
-struct LinePathRelativeAnimation {
-    LinePathAnimation base;
-};
 
 static LinePathRelativeAnimation* LinePathRelativeAnimation_instanceC;
 
-LinePathRelativeAnimation* LinePathRelativeAnimation_new(void);
-LinePathAnimation* LinePathRelativeAnimation_getInstance(void);
-void LinePathRelativeAnimation_paint(LinePathRelativeAnimation* this, Graphics* graphics, GPoint* point, GPoint* nextPoint, Layer* tiledLayer);
 
-// Static fields with runtime initializers: call this once at startup
+
 void LinePathRelativeAnimation_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     LinePathRelativeAnimation_instanceC = LinePathRelativeAnimation_new();
 }
 
+void LinePathRelativeAnimation_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("LinePathRelativeAnimation", "LinePathAnimation");
+    java_register_method("LinePathRelativeAnimation", "<new>", (void*) LinePathRelativeAnimation_new);
+    java_register_method("LinePathRelativeAnimation", "paint", (void*) LinePathRelativeAnimation_paint);
+}
+
 void LinePathRelativeAnimation_init(LinePathRelativeAnimation* this) {
+    LinePathRelativeAnimation_register();
     LinePathAnimation_init(&this->base);
 }
 
 LinePathRelativeAnimation* LinePathRelativeAnimation_new(void) {
-    LinePathRelativeAnimation* this = calloc(1, sizeof(LinePathRelativeAnimation));
+    LinePathRelativeAnimation* this = java_object_alloc(sizeof(LinePathRelativeAnimation), "LinePathRelativeAnimation");
     LinePathRelativeAnimation_init(this);
     return this;
 }
 
 
 LinePathAnimation* LinePathRelativeAnimation_getInstance(void) {
-        return LinePathRelativeAnimation_instanceC;
+        return (LinePathRelativeAnimation_staticInit(), LinePathRelativeAnimation_instanceC);
 }
 
 

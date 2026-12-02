@@ -1,30 +1,7 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Font.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#include "javax/microedition/lcdui/Font.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/NullAnimationFactory.h"
@@ -32,55 +9,79 @@
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
-#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
-#include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
 #include "org/allbinary/input/motion/button/CommonButtons.h"
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
 #include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-
-typedef struct SelectionHudPaintable SelectionHudPaintable;
-struct SelectionHudPaintable {
-    InitUpdatePaintable base;
-    UpdateMyFontInterface UpdateMyFontInterface_interface;
-    int32_t y;
-    PrimitiveLongUtil* primitiveLongUtil;
-    MyFontProcessor* updateMyFontProcessor;
-    MyFontProcessor* myFontProcessor;
-    int32_t x;
-    int32_t textX;
-    int32_t imageX;
-    BasicColor* basicColor;
-    int32_t color;
-    int32_t width;
-    int32_t height;
-    const char* name;
-    Animation* animationInterface;
-    int32_t backgroundColor;
-};
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
+#include "org/allbinary/input/motion/button/CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
 
 
-SelectionHudPaintable* SelectionHudPaintable_new(void);
 
-void SelectionHudPaintable_init(SelectionHudPaintable* this);
-void SelectionHudPaintable_updateMeasurement(SelectionHudPaintable* this, Graphics* graphics);
-void SelectionHudPaintable_update(SelectionHudPaintable* this);
-void SelectionHudPaintable_updateSelectionInfo(SelectionHudPaintable* this);
-void SelectionHudPaintable_updateInfo(SelectionHudPaintable* this);
-PrimitiveLongUtil* SelectionHudPaintable_getPrimitiveLongUtil(SelectionHudPaintable* this);
-void SelectionHudPaintable_setAnimationInterface(SelectionHudPaintable* this, Animation* animationInterface);
-Animation* SelectionHudPaintable_getAnimationInterface(SelectionHudPaintable* this);
-void SelectionHudPaintable_setName(SelectionHudPaintable* this, const char* name);
-const char* SelectionHudPaintable_getName(SelectionHudPaintable* this);
-void SelectionHudPaintable_setBasicColorP(SelectionHudPaintable* this, BasicColor* basicColor);
-BasicColor* SelectionHudPaintable_getBasicColorP(SelectionHudPaintable* this);
-void SelectionHudPaintable_setColor(SelectionHudPaintable* this, int32_t color);
-int32_t SelectionHudPaintable_getColor(SelectionHudPaintable* this);
-int32_t SelectionHudPaintable_getWidth(SelectionHudPaintable* this);
-void SelectionHudPaintable_setHeight(SelectionHudPaintable* this, int32_t height);
-int32_t SelectionHudPaintable_getHeight(SelectionHudPaintable* this);
-int32_t SelectionHudPaintable_getX(SelectionHudPaintable* this);
-void SelectionHudPaintable_paint(SelectionHudPaintable* this, Graphics* graphics);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+void SelectionHudPaintable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void SelectionHudPaintable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("SelectionHudPaintable", "InitUpdatePaintable");
+    java_register_method("SelectionHudPaintable", "<new>", (void*) SelectionHudPaintable_new);
+    java_register_method("SelectionHudPaintable", "updateMeasurement", (void*) SelectionHudPaintable_updateMeasurement);
+    java_register_method("SelectionHudPaintable", "update", (void*) SelectionHudPaintable_update);
+    java_register_method("SelectionHudPaintable", "updateSelectionInfo", (void*) SelectionHudPaintable_updateSelectionInfo);
+    java_register_method("SelectionHudPaintable", "updateInfo", (void*) SelectionHudPaintable_updateInfo);
+    java_register_method("SelectionHudPaintable", "getPrimitiveLongUtil", (void*) SelectionHudPaintable_getPrimitiveLongUtil);
+    java_register_method("SelectionHudPaintable", "setAnimationInterface", (void*) SelectionHudPaintable_setAnimationInterface);
+    java_register_method("SelectionHudPaintable", "getAnimationInterface", (void*) SelectionHudPaintable_getAnimationInterface);
+    java_register_method("SelectionHudPaintable", "setName", (void*) SelectionHudPaintable_setName);
+    java_register_method("SelectionHudPaintable", "getName", (void*) SelectionHudPaintable_getName);
+    java_register_method("SelectionHudPaintable", "setBasicColorP", (void*) SelectionHudPaintable_setBasicColorP);
+    java_register_method("SelectionHudPaintable", "getBasicColorP", (void*) SelectionHudPaintable_getBasicColorP);
+    java_register_method("SelectionHudPaintable", "setColor", (void*) SelectionHudPaintable_setColor);
+    java_register_method("SelectionHudPaintable", "getColor", (void*) SelectionHudPaintable_getColor);
+    java_register_method("SelectionHudPaintable", "getWidth", (void*) SelectionHudPaintable_getWidth);
+    java_register_method("SelectionHudPaintable", "setHeight", (void*) SelectionHudPaintable_setHeight);
+    java_register_method("SelectionHudPaintable", "getHeight", (void*) SelectionHudPaintable_getHeight);
+    java_register_method("SelectionHudPaintable", "getX", (void*) SelectionHudPaintable_getX);
+    java_register_method("SelectionHudPaintable", "paint", (void*) SelectionHudPaintable_paint);
+}
 
 static void SelectionHudPaintable_initFields(SelectionHudPaintable* this) {
     this->y = CommonButtons_getInstance()->STANDARD_BUTTON_SIZE + 17;
@@ -101,6 +102,7 @@ static void SelectionHudPaintable_initFields(SelectionHudPaintable* this) {
 
 
 void SelectionHudPaintable_init(SelectionHudPaintable* this) {
+    SelectionHudPaintable_register();
     InitUpdatePaintable_init(&this->base);
     SelectionHudPaintable_initFields(this);
         SelectionHudPaintable_update(this);
@@ -108,7 +110,7 @@ void SelectionHudPaintable_init(SelectionHudPaintable* this) {
 }
 
 SelectionHudPaintable* SelectionHudPaintable_new(void) {
-    SelectionHudPaintable* this = calloc(1, sizeof(SelectionHudPaintable));
+    SelectionHudPaintable* this = java_object_alloc(sizeof(SelectionHudPaintable), "SelectionHudPaintable");
     SelectionHudPaintable_init(this);
     return this;
 }

@@ -1,28 +1,5 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/BasePathFindingInfoFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/logic/NullUtil.h"
@@ -34,104 +11,286 @@
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
 #include "org/allbinary/string/CommonSeps.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/logic/communication/log/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/game/layer/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/logic/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/string/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/logic/string/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/string/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/string/GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/GeographicMapCellHistory.h")
+#include "org/allbinary/logic/communication/log/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellHistory.h")
+#include "org/allbinary/game/layer/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/logic/GeographicMapCellHistory.h")
+#include "org/allbinary/logic/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/GeographicMapCellHistory.h")
+#include "org/allbinary/logic/string/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/string/GeographicMapCellHistory.h")
+#include "org/allbinary/string/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/logic/communication/log/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/game/layer/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/logic/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/logic/string/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/string/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/string/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
 
-typedef struct BasePathFindingInfoFactory BasePathFindingInfoFactory;
-struct BasePathFindingInfoFactory {
-    LogUtil* logUtil;
-};
 
 
-BasePathFindingInfoFactory* BasePathFindingInfoFactory_new(void);
-void BasePathFindingInfoFactory_init(BasePathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray);
+
 static void BasePathFindingInfoFactory_addStartPathFindingNode(BasePathFindingInfoFactory* this, PathFindingInfo* pathFindingInfo, GeographicMapCellPosition* startGeographicMapCellPosition);
+
 static void BasePathFindingInfoFactory_addEndPathFindingNode(BasePathFindingInfoFactory* this, PathFindingInfo* pathFindingInfo, GeographicMapCellPosition* endGeographicMapCellPosition);
-PathFindingInfo* BasePathFindingInfoFactory_getInstancePathFindingInfo(BasePathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, int32_t** graphArray);
+
+
+void BasePathFindingInfoFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BasePathFindingInfoFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasePathFindingInfoFactory", nullptr);
+    java_register_method("BasePathFindingInfoFactory", "<new>", (void*) BasePathFindingInfoFactory_new);
+    java_register_method("BasePathFindingInfoFactory", "init", (void*) BasePathFindingInfoFactory_initMethod);
+    java_register_method("BasePathFindingInfoFactory", "addStartPathFindingNode", (void*) BasePathFindingInfoFactory_addStartPathFindingNode);
+    java_register_method("BasePathFindingInfoFactory", "addEndPathFindingNode", (void*) BasePathFindingInfoFactory_addEndPathFindingNode);
+    java_register_method("BasePathFindingInfoFactory", "getInstancePathFindingInfo", (void*) BasePathFindingInfoFactory_getInstancePathFindingInfo);
+}
 
 static void BasePathFindingInfoFactory_initFields(BasePathFindingInfoFactory* this) {
     this->logUtil = LogUtil_getInstance();
 }
 
 void BasePathFindingInfoFactory_init(BasePathFindingInfoFactory* this) {
+    BasePathFindingInfoFactory_register();
     BasePathFindingInfoFactory_initFields(this);
 }
 
 BasePathFindingInfoFactory* BasePathFindingInfoFactory_new(void) {
-    BasePathFindingInfoFactory* this = calloc(1, sizeof(BasePathFindingInfoFactory));
+    BasePathFindingInfoFactory* this = java_object_alloc(sizeof(BasePathFindingInfoFactory), "BasePathFindingInfoFactory");
     BasePathFindingInfoFactory_init(this);
     return this;
 }
 
 
 // throws Exception
-void BasePathFindingInfoFactory_init(BasePathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray) {
+void BasePathFindingInfoFactory_initMethod(BasePathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray) {
         #if 0 /* Java local class: move it to file scope */
-typedef struct RaceTrackGeographicMapCellPositionFactoryInitVisitor RaceTrackGeographicMapCellPositionFactoryInitVisitor;
-struct RaceTrackGeographicMapCellPositionFactoryInitVisitor {
-    GeographicMapCellPositionFactoryInitVisitorInterface GeographicMapCellPositionFactoryInitVisitorInterface_interface;
-    int32_t startLineId;
-    int32_t finishLineId;
-    BasePathFindingInfoFactory* pathFindingInfoFactory;
-};
 
-
-RaceTrackGeographicMapCellPositionFactoryInitVisitor* RaceTrackGeographicMapCellPositionFactoryInitVisitor_new(BasePathFindingInfoFactory* pathFindingInfoFactory);
         
-        void BasePathFindingInfoFactory_init(BasePathFindingInfoFactory* this, BasePathFindingInfoFactory* pathFindingInfoFactory);
-        void BasePathFindingInfoFactory_visit(BasePathFindingInfoFactory* this, AllBinaryTiledLayer* tiledLayer, GeographicMapCellPosition* cellPosition);
+        
+
+void RaceTrackGeographicMapCellPositionFactoryInitVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void RaceTrackGeographicMapCellPositionFactoryInitVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("RaceTrackGeographicMapCellPositionFactoryInitVisitor", nullptr);
+    java_register_method("RaceTrackGeographicMapCellPositionFactoryInitVisitor", "visit", (void*) RaceTrackGeographicMapCellPositionFactoryInitVisitor_visit);
+}
 
 static void RaceTrackGeographicMapCellPositionFactoryInitVisitor_initFields(RaceTrackGeographicMapCellPositionFactoryInitVisitor* this) {
+            
+            
+            
             
             
             
 }
         
 
-        void BasePathFindingInfoFactory_init(BasePathFindingInfoFactory* this, BasePathFindingInfoFactory* pathFindingInfoFactory) {
-            BasePathFindingInfoFactory_initFields(this);
+        void RaceTrackGeographicMapCellPositionFactoryInitVisitor_init(RaceTrackGeographicMapCellPositionFactoryInitVisitor* this, BasePathFindingInfoFactory* pathFindingInfoFactory, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray) {
+    RaceTrackGeographicMapCellPositionFactoryInitVisitor_register();
+            RaceTrackGeographicMapCellPositionFactoryInitVisitor_initFields(this);
                 this->pathFindingInfoFactory = pathFindingInfoFactory;
-                GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = BasicGeographicMap_getGeographicMapCellTypeFactory(this->base.geographicMapInterface);
+                this->geographicMapInterface = geographicMapInterface;
+                this->pathFindingInfo = pathFindingInfo;
+                this->mapArray = mapArray;
+                GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = BasicGeographicMap_getGeographicMapCellTypeFactory(geographicMapInterface);
                 this->startLineId = GeographicMapCellTypeFactory_getStartType(raceTrackGeographicMapCellTypeFactory);
                 this->finishLineId = GeographicMapCellTypeFactory_getEndType(raceTrackGeographicMapCellTypeFactory);
         }
 
-        BasePathFindingInfoFactory* BasePathFindingInfoFactory_new(BasePathFindingInfoFactory* pathFindingInfoFactory) {
-            BasePathFindingInfoFactory* this = calloc(1, sizeof(BasePathFindingInfoFactory));
-            BasePathFindingInfoFactory_init(this, pathFindingInfoFactory);
+        RaceTrackGeographicMapCellPositionFactoryInitVisitor* RaceTrackGeographicMapCellPositionFactoryInitVisitor_new(BasePathFindingInfoFactory* pathFindingInfoFactory, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray) {
+            RaceTrackGeographicMapCellPositionFactoryInitVisitor* this = java_object_alloc(sizeof(RaceTrackGeographicMapCellPositionFactoryInitVisitor), "RaceTrackGeographicMapCellPositionFactoryInitVisitor");
+            RaceTrackGeographicMapCellPositionFactoryInitVisitor_init(this, pathFindingInfoFactory, geographicMapInterface, pathFindingInfo, mapArray);
             return this;
         }
         
 
         // throws Exception
-        void BasePathFindingInfoFactory_visit(BasePathFindingInfoFactory* this, AllBinaryTiledLayer* tiledLayer, GeographicMapCellPosition* cellPosition) {
-                int32_t row = GeographicMapCellPosition_getRow(cellPosition);
-                int32_t column = GeographicMapCellPosition_getColumn(cellPosition);
+        void RaceTrackGeographicMapCellPositionFactoryInitVisitor_visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor* this, AllBinaryTiledLayer* tiledLayer, GeographicMapCellPosition* cellPosition) {
+                int32_t row = CellPosition_getRow(cellPosition);
+                int32_t column = CellPosition_getColumn(cellPosition);
                 JAVA_TRY {
-                    int32_t cellTypeId = this->base.mapArray[row][column];
-                    int32_t geographicCellType = BasicGeographicMap_getCellTypeFromMapCellTypeInt(this->base.geographicMapInterface, cellTypeId);
+                    int32_t cellTypeId = this->mapArray[row][column];
+                    int32_t geographicCellType = BasicGeographicMap_getCellTypeFromMapCellTypeInt(this->geographicMapInterface, cellTypeId);
                     if (geographicCellType == this->startLineId) {
-                        BasePathFindingInfoFactory_addStartPathFindingNode(this->pathFindingInfoFactory, this->base.pathFindingInfo, cellPosition);
+                        BasePathFindingInfoFactory_addStartPathFindingNode(this->pathFindingInfoFactory, this->pathFindingInfo, cellPosition);
                     }
                     if (geographicCellType == this->finishLineId) {
                         if (geographicCellType == this->startLineId) {
-                            BasePathFindingInfoFactory_addEndPathFindingNode(this->pathFindingInfoFactory, this->base.pathFindingInfo, JAVA_CALL(BasicGeographicMap_getGeographicMapCellPositionFactoryInterface(this->base.geographicMapInterface), getInstance, this->base.geographicMapInterface, GeographicMapCellPosition_getColumn(cellPosition), GeographicMapCellPosition_getRow(cellPosition), AllBinaryTiledLayer_getColumns(tiledLayer), AllBinaryTiledLayer_getRows(tiledLayer), AllBinaryTiledLayer_getCellWidth(tiledLayer), AllBinaryTiledLayer_getCellHeight(tiledLayer)));
+                            BasePathFindingInfoFactory_addEndPathFindingNode(this->pathFindingInfoFactory, this->pathFindingInfo, GeographicMapCellPositionFactoryInterface_getInstance(BasicGeographicMap_getGeographicMapCellPositionFactoryInterface(this->geographicMapInterface), this->geographicMapInterface, CellPosition_getColumn(cellPosition), CellPosition_getRow(cellPosition), AllBinaryTiledLayer_getColumns(tiledLayer), AllBinaryTiledLayer_getRows(tiledLayer), AllBinaryTiledLayer_getCellWidth(tiledLayer), AllBinaryTiledLayer_getCellHeight(tiledLayer)));
                         } else {
-                            BasePathFindingInfoFactory_addEndPathFindingNode(this->pathFindingInfoFactory, this->base.pathFindingInfo, cellPosition);
+                            BasePathFindingInfoFactory_addEndPathFindingNode(this->pathFindingInfoFactory, this->pathFindingInfo, cellPosition);
                         }
                     }
-                    GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = BasicGeographicMap_getGeographicMapCellTypeFactory(this->base.geographicMapInterface);
+                    GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = BasicGeographicMap_getGeographicMapCellTypeFactory(this->geographicMapInterface);
                     GeographicMapCellTypeFactory* geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
                     if (GeographicMapCellTypeFactory_isPath(raceTrackGeographicMapCellTypeFactory, GeographicMapCellTypeFactory_get(geographicMapCellTypeFactory, geographicCellType))) {
-                        RaceTrackRoadsGeographicMapCellHistoryFactory_track(RaceTrackRoadsGeographicMapCellHistoryFactory_getInstance(), cellPosition);
+                        GeographicMapCellHistory_track(RaceTrackRoadsGeographicMapCellHistoryFactory_getInstance(), cellPosition);
                     } else {
                     }
                 } JAVA_CATCH(Exception, e) {
                     CommonSeps* commonSeps = CommonSeps_getInstance();
-                    JAVA_CALL(this->pathFindingInfoFactory->logUtil, put, JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), appendint, row), append, commonSeps->BRACKET_CLOSE), append, commonSeps->BRACKET_OPEN), appendint, column), append, "] in ["), appendint, java_array_length(this->base.mapArray)), append, commonSeps->BRACKET_CLOSE), append, commonSeps->BRACKET_OPEN), appendint, java_array_length(this->base.mapArray[0])), append, commonSeps->BRACKET_CLOSE), toString), this, "visit", e);
+                    LogUtil_put(this->pathFindingInfoFactory->logUtil, java_string_of(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), row), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), column), "] in ["), java_array_length(this->mapArray)), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), java_array_length(this->mapArray[0])), commonSeps->BRACKET_CLOSE)), this, "visit", e);
                     java_throw(e);
                 } JAVA_END_TRY;
         }
 #endif
-        JAVA_CALL(BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface), visit, RaceTrackGeographicMapCellPositionFactoryInitVisitor_new(this));
+        BasicGeographicMapCellPositionFactory_visit(BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface), RaceTrackGeographicMapCellPositionFactoryInitVisitor_new(this, geographicMapInterface, pathFindingInfo, mapArray));
 }
 
 

@@ -1,56 +1,46 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/game/layer/GeographicMapCellPositionAreaInterface.h"
 
-typedef struct GeographicMapCellPositionAreaBase GeographicMapCellPositionAreaBase;
-struct GeographicMapCellPositionAreaBase {
-    GeographicMapCellPositionAreaInterface GeographicMapCellPositionAreaInterface_interface;
-};
 
 GeographicMapCellPositionAreaBase* GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE;
 
-GeographicMapCellPositionAreaBase* GeographicMapCellPositionAreaBase_new(void);
-GeographicMapCellPosition* GeographicMapCellPositionAreaBase_getNextSurroundingGeographicMapCellPosition(GeographicMapCellPositionAreaBase* this);
-BasicArrayList* GeographicMapCellPositionAreaBase_getOccupyingGeographicMapCellPositionList(GeographicMapCellPositionAreaBase* this);
-BasicArrayList* GeographicMapCellPositionAreaBase_getSurroundingGeographicMapCellPositionList(GeographicMapCellPositionAreaBase* this);
-void GeographicMapCellPositionAreaBase_update(GeographicMapCellPositionAreaBase* this, BasicGeographicMap* geographicMapInterface);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
 void GeographicMapCellPositionAreaBase_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE = GeographicMapCellPositionAreaBase_new();
 }
 
+void GeographicMapCellPositionAreaBase_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GeographicMapCellPositionAreaBase", nullptr);
+    java_register_method("GeographicMapCellPositionAreaBase", "<new>", (void*) GeographicMapCellPositionAreaBase_new);
+    java_register_method("GeographicMapCellPositionAreaBase", "getNextSurroundingGeographicMapCellPosition", (void*) GeographicMapCellPositionAreaBase_getNextSurroundingGeographicMapCellPosition);
+    java_register_method("GeographicMapCellPositionAreaBase", "getOccupyingGeographicMapCellPositionList", (void*) GeographicMapCellPositionAreaBase_getOccupyingGeographicMapCellPositionList);
+    java_register_method("GeographicMapCellPositionAreaBase", "getSurroundingGeographicMapCellPositionList", (void*) GeographicMapCellPositionAreaBase_getSurroundingGeographicMapCellPositionList);
+    java_register_method("GeographicMapCellPositionAreaBase", "update", (void*) GeographicMapCellPositionAreaBase_update);
+}
+
 void GeographicMapCellPositionAreaBase_init(GeographicMapCellPositionAreaBase* this) {
+    GeographicMapCellPositionAreaBase_register();
 }
 
 GeographicMapCellPositionAreaBase* GeographicMapCellPositionAreaBase_new(void) {
-    GeographicMapCellPositionAreaBase* this = calloc(1, sizeof(GeographicMapCellPositionAreaBase));
+    GeographicMapCellPositionAreaBase* this = java_object_alloc(sizeof(GeographicMapCellPositionAreaBase), "GeographicMapCellPositionAreaBase");
     GeographicMapCellPositionAreaBase_init(this);
     return this;
 }

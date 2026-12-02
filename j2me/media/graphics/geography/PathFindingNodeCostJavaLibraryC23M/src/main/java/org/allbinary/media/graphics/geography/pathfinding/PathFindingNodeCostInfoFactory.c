@@ -1,46 +1,38 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2006 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactory.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
-
-typedef struct PathFindingNodeCostInfoFactory PathFindingNodeCostInfoFactory;
-struct PathFindingNodeCostInfoFactory {
-    PathFindingNodeCostInfoFactoryBase base;
-    PathFindingNodeCostInfo*** pathFindingNodeCostInfoAdjacencyList;
-};
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
 
 
-PathFindingNodeCostInfoFactory* PathFindingNodeCostInfoFactory_new(int32_t max);
 
-void PathFindingNodeCostInfoFactory_init(PathFindingNodeCostInfoFactory* this, int32_t max);
-void PathFindingNodeCostInfoFactory_create(PathFindingNodeCostInfoFactory* this, BasicGeographicMap* geographicMapInterface, GeographicMapCellPosition* goingToGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition, int64_t costFromStart, int64_t costToEnd);
-PathFindingNodeCostInfo* PathFindingNodeCostInfoFactory_getInstance(PathFindingNodeCostInfoFactory* this, GeographicMapCellPosition* goingToGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition, int64_t costFromStart, int64_t costToEnd);
-PathFindingNodeCostInfo* PathFindingNodeCostInfoFactory_getInstance(PathFindingNodeCostInfoFactory* this, GeographicMapCellPosition* goingToFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition);
-int64_t PathFindingNodeCostInfoFactory_getTotalCost(PathFindingNodeCostInfoFactory* this, BasicGeographicMap* geographicMapInterface, GeographicMapCellPosition* comingFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition);
+
+
+
+
+
+void PathFindingNodeCostInfoFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathFindingNodeCostInfoFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFindingNodeCostInfoFactory", "PathFindingNodeCostInfoFactoryBase");
+    java_register_method("PathFindingNodeCostInfoFactory", "create", (void*) PathFindingNodeCostInfoFactory_create);
+    java_register_method("PathFindingNodeCostInfoFactory", "getInstance", (void*) PathFindingNodeCostInfoFactory_getInstance5);
+    java_register_method("PathFindingNodeCostInfoFactory", "getInstance@5", (void*) PathFindingNodeCostInfoFactory_getInstance5);
+    java_register_method("PathFindingNodeCostInfoFactory", "getInstance@3", (void*) PathFindingNodeCostInfoFactory_getInstance3);
+    java_register_method("PathFindingNodeCostInfoFactory", "getTotalCost", (void*) PathFindingNodeCostInfoFactory_getTotalCost);
+}
 
 static void PathFindingNodeCostInfoFactory_initFields(PathFindingNodeCostInfoFactory* this) {
     
@@ -48,13 +40,14 @@ static void PathFindingNodeCostInfoFactory_initFields(PathFindingNodeCostInfoFac
 
 
 void PathFindingNodeCostInfoFactory_init(PathFindingNodeCostInfoFactory* this, int32_t max) {
+    PathFindingNodeCostInfoFactory_register();
     PathFindingNodeCostInfoFactoryBase_init(&this->base);
     PathFindingNodeCostInfoFactory_initFields(this);
         this->pathFindingNodeCostInfoAdjacencyList = ((PathFindingNodeCostInfo***) java_array_new2(sizeof(PathFindingNodeCostInfo*), max, max));
 }
 
 PathFindingNodeCostInfoFactory* PathFindingNodeCostInfoFactory_new(int32_t max) {
-    PathFindingNodeCostInfoFactory* this = calloc(1, sizeof(PathFindingNodeCostInfoFactory));
+    PathFindingNodeCostInfoFactory* this = java_object_alloc(sizeof(PathFindingNodeCostInfoFactory), "PathFindingNodeCostInfoFactory");
     PathFindingNodeCostInfoFactory_init(this, max);
     return this;
 }
@@ -67,12 +60,12 @@ void PathFindingNodeCostInfoFactory_create(PathFindingNodeCostInfoFactory* this,
 
 
 // throws Exception
-PathFindingNodeCostInfo* PathFindingNodeCostInfoFactory_getInstance(PathFindingNodeCostInfoFactory* this, GeographicMapCellPosition* goingToGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition, int64_t costFromStart, int64_t costToEnd) {
+PathFindingNodeCostInfo* PathFindingNodeCostInfoFactory_getInstance5(PathFindingNodeCostInfoFactory* this, GeographicMapCellPosition* goingToGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition, int64_t costFromStart, int64_t costToEnd) {
         PathFindingNodeCostInfo* pathFindingNodeCostInfo = PathFindingNodeCostInfoFactory_getInstance(this, goingToGeographicMapCellPosition, geographicMapCellPosition);
         if (pathFindingNodeCostInfo == nullptr) {
             pathFindingNodeCostInfo = PathFindingNodeCostInfo_new(costFromStart, costToEnd);
             PathFindingNodeCostInfo_setCalculatedTotalCost(pathFindingNodeCostInfo);
-            this->pathFindingNodeCostInfoAdjacencyList[GeographicMapCellPosition_getId(geographicMapCellPosition)][GeographicMapCellPosition_getId(goingToGeographicMapCellPosition)] = pathFindingNodeCostInfo;
+            this->pathFindingNodeCostInfoAdjacencyList[CellPosition_getId(geographicMapCellPosition)][CellPosition_getId(goingToGeographicMapCellPosition)] = pathFindingNodeCostInfo;
         } else {
             PathFindingNodeCostInfo_setCostFromStart(pathFindingNodeCostInfo, costFromStart);
             PathFindingNodeCostInfo_setCostToEnd(pathFindingNodeCostInfo, costToEnd);
@@ -83,8 +76,8 @@ PathFindingNodeCostInfo* PathFindingNodeCostInfoFactory_getInstance(PathFindingN
 
 
 // Java overloaded method: C needs a different name
-PathFindingNodeCostInfo* PathFindingNodeCostInfoFactory_getInstance(PathFindingNodeCostInfoFactory* this, GeographicMapCellPosition* goingToFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition) {
-        return this->pathFindingNodeCostInfoAdjacencyList[GeographicMapCellPosition_getId(geographicMapCellPosition)][GeographicMapCellPosition_getId(goingToFromGeographicMapCellPosition)];
+PathFindingNodeCostInfo* PathFindingNodeCostInfoFactory_getInstance3(PathFindingNodeCostInfoFactory* this, GeographicMapCellPosition* goingToFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition) {
+        return this->pathFindingNodeCostInfoAdjacencyList[CellPosition_getId(geographicMapCellPosition)][CellPosition_getId(goingToFromGeographicMapCellPosition)];
 }
 
 

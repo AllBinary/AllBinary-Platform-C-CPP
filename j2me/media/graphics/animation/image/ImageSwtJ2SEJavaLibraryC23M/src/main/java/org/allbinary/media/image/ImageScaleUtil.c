@@ -1,59 +1,43 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.image
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/media/image/ImageScaleUtil.h"
+#include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
 #include "org/allbinary/image/ImageCache.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#include "org/allbinary/media/image/ImageCopyUtil.h"
 
-typedef struct ImageScaleUtil ImageScaleUtil;
-struct ImageScaleUtil {
-    LogUtil* logUtil;
-    CommonStrings* commonStrings;
-    ImageCopyUtil* imageCopyUtil;
-    GameFeatureFactory* gameFeatureFactory;
-    Features* features;
-    const char* NO_COPY;
-};
 
 static ImageScaleUtil* ImageScaleUtil_instance;
 
-ImageScaleUtil* ImageScaleUtil_new(void);
-ImageScaleUtil* ImageScaleUtil_getInstance(void);
 
-void ImageScaleUtil_init(ImageScaleUtil* this);
-Image* ImageScaleUtil_createImage2(ImageScaleUtil* this, ImageCache* imageCache, Image* originalImage, float scaleNominatorX, float scaleDenominatorX, float scaleNominatorY, float scaleDenominatorY, bool cached);
-Image* ImageScaleUtil_createImage3(ImageScaleUtil* this, ImageCache* imageCache, Image* originalImage, float scaleNominatorX, float scaleDenominatorX, float scaleNominatorY, float scaleDenominatorY, bool cached, bool mutable);
-void ImageScaleUtil_scale2(ImageScaleUtil* this, Image* originalImage, Image** originalImageArray, Image** ximageToShowArray, int32_t unused, float scaleX, float scaleY, float maxScaleX, float maxScaleY);
-void ImageScaleUtil_scale(ImageScaleUtil* this, Image* originalImage, Image** originalImageArray, Image** ximageToShowArray, int32_t unused, float scaleX, float scaleY, float maxScaleX, float maxScaleY, bool mutable);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
 void ImageScaleUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ImageScaleUtil_instance = ImageScaleUtil_new();
+}
+
+void ImageScaleUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ImageScaleUtil", nullptr);
+    java_register_method("ImageScaleUtil", "<new>", (void*) ImageScaleUtil_new);
+    java_register_method("ImageScaleUtil", "createImage2", (void*) ImageScaleUtil_createImage2);
+    java_register_method("ImageScaleUtil", "createImage3", (void*) ImageScaleUtil_createImage3);
+    java_register_method("ImageScaleUtil", "scale2", (void*) ImageScaleUtil_scale2);
+    java_register_method("ImageScaleUtil", "scale", (void*) ImageScaleUtil_scale);
 }
 
 static void ImageScaleUtil_initFields(ImageScaleUtil* this) {
@@ -67,16 +51,17 @@ static void ImageScaleUtil_initFields(ImageScaleUtil* this) {
 
 
 ImageScaleUtil* ImageScaleUtil_getInstance(void) {
-        return ImageScaleUtil_instance;
+        return (ImageScaleUtil_staticInit(), ImageScaleUtil_instance);
 }
 
 
 void ImageScaleUtil_init(ImageScaleUtil* this) {
+    ImageScaleUtil_register();
     ImageScaleUtil_initFields(this);
 }
 
 ImageScaleUtil* ImageScaleUtil_new(void) {
-    ImageScaleUtil* this = calloc(1, sizeof(ImageScaleUtil));
+    ImageScaleUtil* this = java_object_alloc(sizeof(ImageScaleUtil), "ImageScaleUtil");
     ImageScaleUtil_init(this);
     return this;
 }

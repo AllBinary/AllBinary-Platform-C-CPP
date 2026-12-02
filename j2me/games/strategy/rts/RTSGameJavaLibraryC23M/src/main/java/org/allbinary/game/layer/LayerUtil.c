@@ -1,49 +1,42 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/LayerUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/math/PositionStrings.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
 
-typedef struct LayerUtil LayerUtil;
-struct LayerUtil {
-    char unused;
-};
 
 static const char* LayerUtil_HASHTABLE = "Hashtable: ";
 
-LayerUtil* LayerUtil_new(void);
-const char* LayerUtil_toString(ABHashtable* hashtable, int32_t x, int32_t y, int32_t z);
+
+void LayerUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void LayerUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("LayerUtil", nullptr);
+    java_register_method("LayerUtil", "<new>", (void*) LayerUtil_new);
+}
 
 void LayerUtil_init(LayerUtil* this) {
+    LayerUtil_register();
 }
 
 LayerUtil* LayerUtil_new(void) {
-    LayerUtil* this = calloc(1, sizeof(LayerUtil));
+    LayerUtil* this = java_object_alloc(sizeof(LayerUtil), "LayerUtil");
     LayerUtil_init(this);
     return this;
 }
@@ -64,6 +57,6 @@ const char* LayerUtil_toString(ABHashtable* hashtable, int32_t x, int32_t y, int
         StringMaker_append(stringBuffer, commonSeps->SPACE);
         StringMaker_append(stringBuffer, positionStrings->Z_LABEL);
         StringMaker_appendint(stringBuffer, z);
-        return StringMaker_toString(stringBuffer);
+        return java_string_of(stringBuffer);
 }
 

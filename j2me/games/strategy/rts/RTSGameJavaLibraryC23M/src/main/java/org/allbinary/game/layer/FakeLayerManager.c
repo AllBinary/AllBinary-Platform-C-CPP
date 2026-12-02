@@ -1,63 +1,57 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2002 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/FakeLayerManager.h"
 #include "org/allbinary/game/GameInfo.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
-
-typedef struct FakeLayerManager FakeLayerManager;
-struct FakeLayerManager {
-    AllBinaryGameLayerManager base;
-    GeographicMapCompositeInterface GeographicMapCompositeInterface_interface;
-    BasicGeographicMap** geographicMapInterfaceArray;
-    GeographicMapCellType** geographicMapCellTypeArray;
-};
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
 
 
-FakeLayerManager* FakeLayerManager_new(GameInfo* gameInfo);
 
-void FakeLayerManager_init(FakeLayerManager* this, GameInfo* gameInfo);
-BasicGeographicMap** FakeLayerManager_getGeographicMapInterface(FakeLayerManager* this);
-void FakeLayerManager_setGeographicMapInterface(FakeLayerManager* this, BasicGeographicMap** geographicMapInterfaceArray);
-GeographicMapCellType** FakeLayerManager_geographicMapCellTypeArray(FakeLayerManager* this);
+
+
+
+
+void FakeLayerManager_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void FakeLayerManager_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("FakeLayerManager", "AllBinaryGameLayerManager");
+    java_register_method("FakeLayerManager", "getGeographicMapInterface", (void*) FakeLayerManager_getGeographicMapInterface);
+    java_register_method("FakeLayerManager", "setGeographicMapInterface", (void*) FakeLayerManager_setGeographicMapInterface);
+    java_register_method("FakeLayerManager", "geographicMapCellTypeArray", (void*) FakeLayerManager_geographicMapCellTypeArray);
+}
 
 static void FakeLayerManager_initFields(FakeLayerManager* this) {
-    this->geographicMapInterfaceArray = BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY;
-    this->geographicMapCellTypeArray = GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
+    this->geographicMapInterfaceArray = (BasicGeographicMap_staticInit(), BasicGeographicMap_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY);
+    this->cachedGeographicMapCellTypes = (GeographicMapCellType_staticInit(), GeographicMapCellType_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY);
 }
 
 
 void FakeLayerManager_init(FakeLayerManager* this, GameInfo* gameInfo) {
+    FakeLayerManager_register();
         AllBinaryGameLayerManager_init(&this->base, BasicColorFactory_getInstance()->BLACK, BasicColorFactory_getInstance()->WHITE, gameInfo);
         FakeLayerManager_initFields(this);
 }
 
 FakeLayerManager* FakeLayerManager_new(GameInfo* gameInfo) {
-    FakeLayerManager* this = calloc(1, sizeof(FakeLayerManager));
+    FakeLayerManager* this = java_object_alloc(sizeof(FakeLayerManager), "FakeLayerManager");
     FakeLayerManager_init(this, gameInfo);
     return this;
 }
@@ -70,11 +64,11 @@ BasicGeographicMap** FakeLayerManager_getGeographicMapInterface(FakeLayerManager
 
 void FakeLayerManager_setGeographicMapInterface(FakeLayerManager* this, BasicGeographicMap** geographicMapInterfaceArray) {
         this->geographicMapInterfaceArray = geographicMapInterfaceArray;
-        this->geographicMapCellTypeArray = ((GeographicMapCellType**) java_array_new(sizeof(GeographicMapCellType*), java_array_length(this->geographicMapInterfaceArray)));
+        this->cachedGeographicMapCellTypes = ((GeographicMapCellType**) java_array_new(sizeof(GeographicMapCellType*), java_array_length(this->geographicMapInterfaceArray)));
 }
 
 
 GeographicMapCellType** FakeLayerManager_geographicMapCellTypeArray(FakeLayerManager* this) {
-        return this->geographicMapCellTypeArray;
+        return this->cachedGeographicMapCellTypes;
 }
 

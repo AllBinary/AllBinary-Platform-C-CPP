@@ -1,43 +1,33 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
+#include "org/allbinary/game/input/form/PlayersSingletonFactory.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct PlayersSingletonFactory PlayersSingletonFactory;
-struct PlayersSingletonFactory {
-    char unused;
-};
 
 int32_t PlayersSingletonFactory_total = 0;
 
-PlayersSingletonFactory* PlayersSingletonFactory_new(void);
+void PlayersSingletonFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PlayersSingletonFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PlayersSingletonFactory", nullptr);
+    java_register_method("PlayersSingletonFactory", "<new>", (void*) PlayersSingletonFactory_new);
+}
 
 void PlayersSingletonFactory_init(PlayersSingletonFactory* this) {
+    PlayersSingletonFactory_register();
 }
 
 PlayersSingletonFactory* PlayersSingletonFactory_new(void) {
-    PlayersSingletonFactory* this = calloc(1, sizeof(PlayersSingletonFactory));
+    PlayersSingletonFactory* this = java_object_alloc(sizeof(PlayersSingletonFactory), "PlayersSingletonFactory");
     PlayersSingletonFactory_init(this);
     return this;
 }

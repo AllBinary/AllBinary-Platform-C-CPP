@@ -1,33 +1,9 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2006 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.waypoint
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/waypoint/Waypoint.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/game/layer/RTSLayerEvent.h"
-#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
 #include "org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.h"
@@ -48,33 +24,77 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathsCacheFactory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathsCacheFactory.h"
+#endif
+#if __has_include("org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.h")
+#include "org/allbinary/game/media/graphics/geography/map/racetrack/PathFindingInfoFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathGenerator.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathGenerator.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/EventStrings.h")
+#include "org/allbinary/logic/util/event/EventStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
-typedef struct Waypoint Waypoint;
-struct Waypoint {
-    WaypointBase base;
-    BuildingEventListenerInterface BuildingEventListenerInterface_interface;
-    LogUtil* logUtil;
-    BasicArrayListUtil* basicArrayListUtil;
-    PathFindingLayerInterface* ownerLayer;
-    BasicArrayList* endList;
-    BasicArrayList*** paths;
-};
 
 
-Waypoint* Waypoint_new(PathFindingLayerInterface* ownerLayer, Sound* sound);
 
-void Waypoint_init(Waypoint* this, PathFindingLayerInterface* ownerLayer, Sound* sound);
-void Waypoint_setAllBinaryGameLayerManager(Waypoint* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void Waypoint_releaseCachedPaths(Waypoint* this);
-BasicArrayList* Waypoint_getPathsListFromCacheOnly(Waypoint* this, GeographicMapCellPosition* geographicMapCellPosition);
-BasicArrayList* Waypoint_getPathsListRunnable(Waypoint* this, GeographicMapCellPosition* geographicMapCellPosition);
-GeographicMapCellPosition* Waypoint_getEndGeographicMapCellPosition(Waypoint* this, GeographicMapCellPosition* startGeographicMapCellPosition);
+
+
+
+
+
 static BasicArrayList* Waypoint_createPaths(Waypoint* this, GeographicMapCellPosition* startGeographicMapCellPosition);
-void Waypoint_onEvent(Waypoint* this, AllBinaryEventObject* eventObject);
-void Waypoint_onBuildingEvent(Waypoint* this, RTSLayerEvent* event);
+
+
+
 static void Waypoint_clearPaths(Waypoint* this);
-void Waypoint_reset(Waypoint* this);
-void Waypoint_visit(Waypoint* this, PathFindingLayerInterface* unitLayer);
+
+
+
+void Waypoint_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void Waypoint_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("Waypoint", "WaypointBase");
+    java_register_method("Waypoint", "setAllBinaryGameLayerManager", (void*) Waypoint_setAllBinaryGameLayerManager);
+    java_register_method("Waypoint", "releaseCachedPaths", (void*) Waypoint_releaseCachedPaths);
+    java_register_method("Waypoint", "getPathsListFromCacheOnly", (void*) Waypoint_getPathsListFromCacheOnly);
+    java_register_method("Waypoint", "getPathsListRunnable", (void*) Waypoint_getPathsListRunnable);
+    java_register_method("Waypoint", "getEndGeographicMapCellPosition", (void*) Waypoint_getEndGeographicMapCellPosition);
+    java_register_method("Waypoint", "createPaths", (void*) Waypoint_createPaths);
+    java_register_method("Waypoint", "onEvent", (void*) Waypoint_onEvent);
+    java_register_method("Waypoint", "onBuildingEvent", (void*) Waypoint_onBuildingEvent);
+    java_register_method("Waypoint", "clearPaths", (void*) Waypoint_clearPaths);
+    java_register_method("Waypoint", "reset", (void*) Waypoint_reset);
+    java_register_method("Waypoint", "visit", (void*) Waypoint_visit);
+}
 
 static void Waypoint_initFields(Waypoint* this) {
     this->logUtil = LogUtil_getInstance();
@@ -86,13 +106,14 @@ static void Waypoint_initFields(Waypoint* this) {
 
 
 void Waypoint_init(Waypoint* this, PathFindingLayerInterface* ownerLayer, Sound* sound) {
+    Waypoint_register();
         WaypointBase_init(&this->base, sound);
         Waypoint_initFields(this);
         this->ownerLayer = ownerLayer;
 }
 
 Waypoint* Waypoint_new(PathFindingLayerInterface* ownerLayer, Sound* sound) {
-    Waypoint* this = calloc(1, sizeof(Waypoint));
+    Waypoint* this = java_object_alloc(sizeof(Waypoint), "Waypoint");
     Waypoint_init(this, ownerLayer, sound);
     return this;
 }
@@ -127,16 +148,16 @@ void Waypoint_releaseCachedPaths(Waypoint* this) {
 
 // throws Exception
 BasicArrayList* Waypoint_getPathsListFromCacheOnly(Waypoint* this, GeographicMapCellPosition* geographicMapCellPosition) {
-        return this->paths[GeographicMapCellPosition_getColumn(geographicMapCellPosition)][GeographicMapCellPosition_getRow(geographicMapCellPosition)];
+        return this->paths[CellPosition_getColumn(geographicMapCellPosition)][CellPosition_getRow(geographicMapCellPosition)];
 }
 
 
 // throws Exception
 BasicArrayList* Waypoint_getPathsListRunnable(Waypoint* this, GeographicMapCellPosition* geographicMapCellPosition) {
-        BasicArrayList* pathsList = this->paths[GeographicMapCellPosition_getColumn(geographicMapCellPosition)][GeographicMapCellPosition_getRow(geographicMapCellPosition)];
+        BasicArrayList* pathsList = this->paths[CellPosition_getColumn(geographicMapCellPosition)][CellPosition_getRow(geographicMapCellPosition)];
         if (pathsList == BasicArrayListUtil_getImmutableInstance(this->basicArrayListUtil)) {
             pathsList = Waypoint_createPaths(this, geographicMapCellPosition);
-            this->paths[GeographicMapCellPosition_getColumn(geographicMapCellPosition)][GeographicMapCellPosition_getRow(geographicMapCellPosition)] = pathsList;
+            this->paths[CellPosition_getColumn(geographicMapCellPosition)][CellPosition_getRow(geographicMapCellPosition)] = pathsList;
         }
         return pathsList;
 }
@@ -172,15 +193,15 @@ static BasicArrayList* Waypoint_createPaths(Waypoint* this, GeographicMapCellPos
                 java_throw(java_exception_new("Exception", java_concat("Start should not be End: ", java_string_of(BasicArrayList_size(this->endList)))));
             }
         }
-        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->allBinaryGameLayerManagerP);
+        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.allBinaryGameLayerManagerP);
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
         RaceTrackGeographicMap* raceTrackGeographicMap = ((RaceTrackGeographicMap*) geographicMapInterface);
-        GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = RaceTrackGeographicMap_getGeographicMapCellTypeFactory(raceTrackGeographicMap);
+        GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = BasicGeographicMap_getGeographicMapCellTypeFactory(raceTrackGeographicMap);
         CustomMapGenerator* customMapGenerator = ((CustomMapGenerator*) RaceTrackGeographicMap_getCustomMapGenerator(raceTrackGeographicMap));
         CustomMapGenerator_copyMapIntoCustomMap(customMapGenerator);
         int32_t** customMapArray = CustomMapGenerator_getCustomMapArray(customMapGenerator);
-        customMapArray[GeographicMapCellPosition_getRow(startGeographicMapCellPosition)][GeographicMapCellPosition_getColumn(startGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getStartType(raceTrackGeographicMapCellTypeFactory);
-        customMapArray[GeographicMapCellPosition_getRow(endGeographicMapCellPosition)][GeographicMapCellPosition_getColumn(endGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getEndType(raceTrackGeographicMapCellTypeFactory);
+        customMapArray[CellPosition_getRow(startGeographicMapCellPosition)][CellPosition_getColumn(startGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getStartType(raceTrackGeographicMapCellTypeFactory);
+        customMapArray[CellPosition_getRow(endGeographicMapCellPosition)][CellPosition_getColumn(endGeographicMapCellPosition)] = GeographicMapCellTypeFactory_getEndType(raceTrackGeographicMapCellTypeFactory);
         PathFindingInfo* pathFindingInfo = PathFindingInfoFactory_getInstancePathFindingInfo(PathFindingInfoFactory_getInstance(), raceTrackGeographicMap, customMapArray);
         BasicArrayList* list = PathGenerator_getInstanceNoCache(PathGenerator_getInstance(), geographicMapInterface, pathFindingInfo, 2);
         if (BasicArrayList_size(list) < 1) {
@@ -211,7 +232,7 @@ static void Waypoint_clearPaths(Waypoint* this) {
 
 
 void Waypoint_reset(Waypoint* this) {
-        JAVA_CALL(Waypoint_getConnectedWaypointList(this), clear);
+        BasicArrayList_clear(WaypointBase_getConnectedWaypointList((void*) this));
         Waypoint_releaseCachedPaths(this);
 }
 
@@ -221,13 +242,13 @@ void Waypoint_visit(Waypoint* this, PathFindingLayerInterface* unitLayer) {
         if (PathFindingLayerInterface_getGroupInterface(unitLayer)[0] != PathFindingLayerInterface_getGroupInterface(this->ownerLayer)[0]) {
             return;
         }
-        int32_t size = JAVA_CALL(Waypoint_getConnectedWaypointList(this), size);
+        int32_t size = BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this));
         if (size > 0) {
-            UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) PathFindingLayerInterface_getWaypointBehavior(unitLayer));
-            while (JAVA_CALL(Waypoint_getConnectedWaypointList(this), size) > 0) {
-                CollidableDestroyableDamageableLayer* rtsLayer = ((CollidableDestroyableDamageableLayer*) JAVA_CALL(Waypoint_getConnectedWaypointList(this), get, 0));
+            UnitWaypointBehavior* unitWaypointBehavior = ((UnitWaypointBehavior*) WaypointLayerInterface_getWaypointBehavior(unitLayer));
+            while (BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this)) > 0) {
+                CollidableDestroyableDamageableLayer* rtsLayer = ((CollidableDestroyableDamageableLayer*) BasicArrayList_get(WaypointBase_getConnectedWaypointList((void*) this), 0));
                 if (CollidableDestroyableDamageableLayer_isDestroyed(rtsLayer)) {
-                    JAVA_CALL(Waypoint_getConnectedWaypointList(this), remove, rtsLayer);
+                    BasicArrayList_remove(WaypointBase_getConnectedWaypointList((void*) this), rtsLayer);
                 } else {
                     PathFindingLayerInterface_handleCost(unitLayer, this->ownerLayer);
                     UnitWaypointBehavior_insertWaypoint(unitWaypointBehavior, 0, rtsLayer);

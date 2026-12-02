@@ -1,52 +1,37 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.opengles
+#include "org/allbinary/opengles/GLUtil.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "java/nio/Buffer.h"
-// #include "java/nio/ByteBuffer.h"
-// #include "java/nio/ByteOrder.h"
-// #include "java/nio/FloatBuffer.h"
-
-typedef struct GLUtil GLUtil;
-struct GLUtil {
-    int32_t BYTES_PER_FLOAT;
-    FloatBuffer* NULL_FLOAT_BUFFER;
-};
 
 static GLUtil* GLUtil_instance;
 
-GLUtil* GLUtil_new(void);
-GLUtil* GLUtil_getInstance(void);
-FloatBuffer* GLUtil_makeFloatBuffer3(GLUtil* this, float p_a, float p_b, float p_c);
-FloatBuffer* GLUtil_makeFloatBuffer4(GLUtil* this, float p_a, float p_b, float p_c, float p_d);
-FloatBuffer* GLUtil_makeFloatBuffer(GLUtil* this, ByteBuffer* byteBuffer);
-Buffer* GLUtil_position(GLUtil* this, Buffer* buffer, int32_t newPosition);
-void GLUtil_rotateUVs(GLUtil* this, float* uvs, float angleDegrees, float pivotU, float pivotV);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
 void GLUtil_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     GLUtil_instance = GLUtil_new();
+}
+
+void GLUtil_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("GLUtil", nullptr);
+    java_register_method("GLUtil", "<new>", (void*) GLUtil_new);
+    java_register_method("GLUtil", "makeFloatBuffer3", (void*) GLUtil_makeFloatBuffer3);
+    java_register_method("GLUtil", "makeFloatBuffer4", (void*) GLUtil_makeFloatBuffer4);
+    java_register_method("GLUtil", "makeFloatBuffer", (void*) GLUtil_makeFloatBuffer);
+    java_register_method("GLUtil", "position", (void*) GLUtil_position);
+    java_register_method("GLUtil", "rotateUVs", (void*) GLUtil_rotateUVs);
 }
 
 static void GLUtil_initFields(GLUtil* this) {
@@ -55,18 +40,19 @@ static void GLUtil_initFields(GLUtil* this) {
 }
 
 void GLUtil_init(GLUtil* this) {
+    GLUtil_register();
     GLUtil_initFields(this);
 }
 
 GLUtil* GLUtil_new(void) {
-    GLUtil* this = calloc(1, sizeof(GLUtil));
+    GLUtil* this = java_object_alloc(sizeof(GLUtil), "GLUtil");
     GLUtil_init(this);
     return this;
 }
 
 
 GLUtil* GLUtil_getInstance(void) {
-        return GLUtil_instance;
+        return (GLUtil_staticInit(), GLUtil_instance);
 }
 
 
@@ -112,7 +98,7 @@ FloatBuffer* GLUtil_makeFloatBuffer(GLUtil* this, ByteBuffer* byteBuffer) {
 
 
 Buffer* GLUtil_position(GLUtil* this, Buffer* buffer, int32_t newPosition) {
-        return FloatBuffer_position(buffer, newPosition);
+        return Buffer_position(buffer, newPosition);
 }
 
 

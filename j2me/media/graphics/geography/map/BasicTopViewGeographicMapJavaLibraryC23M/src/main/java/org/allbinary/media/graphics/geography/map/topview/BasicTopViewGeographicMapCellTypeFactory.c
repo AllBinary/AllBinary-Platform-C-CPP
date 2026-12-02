@@ -1,59 +1,92 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.topview
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellTypeFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/HashtableUtil.h"
+#include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h"
+#include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapStrings.h"
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/HashtableUtil.h")
+#include "org/allbinary/util/HashtableUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
-typedef struct BasicTopViewGeographicMapCellTypeFactory BasicTopViewGeographicMapCellTypeFactory;
-struct BasicTopViewGeographicMapCellTypeFactory {
-    GeographicMapCellTypeFactory base;
-    BasicTopViewGeographicMapCellType* BLOCK_CELL_TYPE;
-    BasicTopViewGeographicMapCellType* OFF_MAP_CELL_TYPE;
-    BasicTopViewGeographicMapCellType* FLOOR_CELL_TYPE;
-    BasicTopViewGeographicMapCellType* DOOR_CELL_TYPE;
-    BasicTopViewGeographicMapCellType* STAIRS_UP_CELL_TYPE;
-    BasicTopViewGeographicMapCellType* STAIRS_DOWN_CELL_TYPE;
-    BasicTopViewGeographicMapCellType* OTHER_CELL_TYPE;
-    int32_t maxTileId;
-};
 
 
-BasicTopViewGeographicMapCellTypeFactory* BasicTopViewGeographicMapCellTypeFactory_new(ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId);
 
-void BasicTopViewGeographicMapCellTypeFactory_init(BasicTopViewGeographicMapCellTypeFactory* this, ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId);
-int32_t BasicTopViewGeographicMapCellTypeFactory_getStartType(BasicTopViewGeographicMapCellTypeFactory* this);
-int32_t BasicTopViewGeographicMapCellTypeFactory_getEndType(BasicTopViewGeographicMapCellTypeFactory* this);
-int32_t BasicTopViewGeographicMapCellTypeFactory_getEmptyType(BasicTopViewGeographicMapCellTypeFactory* this);
-bool BasicTopViewGeographicMapCellTypeFactory_isPath(BasicTopViewGeographicMapCellTypeFactory* this, GeographicMapCellType* cellType);
-const char* BasicTopViewGeographicMapCellTypeFactory_toString(BasicTopViewGeographicMapCellTypeFactory* this);
+
+
+
+
+
+void BasicTopViewGeographicMapCellTypeFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BasicTopViewGeographicMapCellTypeFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BasicTopViewGeographicMapCellTypeFactory", "GeographicMapCellTypeFactory");
+    java_register_method("BasicTopViewGeographicMapCellTypeFactory", "getStartType", (void*) BasicTopViewGeographicMapCellTypeFactory_getStartType);
+    java_register_method("BasicTopViewGeographicMapCellTypeFactory", "getEndType", (void*) BasicTopViewGeographicMapCellTypeFactory_getEndType);
+    java_register_method("BasicTopViewGeographicMapCellTypeFactory", "getEmptyType", (void*) BasicTopViewGeographicMapCellTypeFactory_getEmptyType);
+    java_register_method("BasicTopViewGeographicMapCellTypeFactory", "isPath", (void*) BasicTopViewGeographicMapCellTypeFactory_isPath);
+    java_register_method("BasicTopViewGeographicMapCellTypeFactory", "toString", (void*) BasicTopViewGeographicMapCellTypeFactory_toString);
+}
 
 static void BasicTopViewGeographicMapCellTypeFactory_initFields(BasicTopViewGeographicMapCellTypeFactory* this) {
     
@@ -68,10 +101,11 @@ static void BasicTopViewGeographicMapCellTypeFactory_initFields(BasicTopViewGeog
 
 
 void BasicTopViewGeographicMapCellTypeFactory_init(BasicTopViewGeographicMapCellTypeFactory* this, ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId) {
+    BasicTopViewGeographicMapCellTypeFactory_register();
     GeographicMapCellTypeFactory_init(&this->base);
     BasicTopViewGeographicMapCellTypeFactory_initFields(this);
         CommonStrings* commonStrings = CommonStrings_getInstance();
-        JAVA_CALL(this->logUtil, putF, commonStrings->START, this, commonStrings->CONSTRUCTOR);
+        LogUtil_putF(this->base.logUtil, commonStrings->START, this, commonStrings->CONSTRUCTOR);
         this->maxTileId = maxTileId;
         BasicTopViewGeographicMapStrings* basicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings_getInstance();
         GeographicMapCellTypeFactory* geographicMapCellTypeFactory = GeographicMapCellTypeFactory_getInstance();
@@ -88,7 +122,7 @@ void BasicTopViewGeographicMapCellTypeFactory_init(BasicTopViewGeographicMapCell
         BasicTopViewGeographicMapCellType* STAIRS_UP_CELL_TYPE = BLOCK_CELL_TYPE;
         BasicTopViewGeographicMapCellType* STAIRS_DOWN_CELL_TYPE = BLOCK_CELL_TYPE;
         BasicTopViewGeographicMapCellType* OTHER_CELL_TYPE = BLOCK_CELL_TYPE;
-        Any** keyArray = HashtableUtil_getKeysAsArray(HashtableUtil_getInstance(), tileTypeToTileIdsMap);
+        void** keyArray = HashtableUtil_getKeysAsArray(HashtableUtil_getInstance(), tileTypeToTileIdsMap);
         int32_t size = java_array_length(keyArray);
         BasicArrayList* idsWithTypeList = nullptr;
         const char* key = nullptr;
@@ -139,7 +173,7 @@ void BasicTopViewGeographicMapCellTypeFactory_init(BasicTopViewGeographicMapCell
 }
 
 BasicTopViewGeographicMapCellTypeFactory* BasicTopViewGeographicMapCellTypeFactory_new(ABHashtable* tileTypeToTileIdsMap, int32_t maxTileId) {
-    BasicTopViewGeographicMapCellTypeFactory* this = calloc(1, sizeof(BasicTopViewGeographicMapCellTypeFactory));
+    BasicTopViewGeographicMapCellTypeFactory* this = java_object_alloc(sizeof(BasicTopViewGeographicMapCellTypeFactory), "BasicTopViewGeographicMapCellTypeFactory");
     BasicTopViewGeographicMapCellTypeFactory_init(this, tileTypeToTileIdsMap, maxTileId);
     return this;
 }
@@ -169,6 +203,6 @@ bool BasicTopViewGeographicMapCellTypeFactory_isPath(BasicTopViewGeographicMapCe
 
 
 const char* BasicTopViewGeographicMapCellTypeFactory_toString(BasicTopViewGeographicMapCellTypeFactory* this) {
-        return JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "key: WALL/BLOCK_CELL_TYPE: "), append, BasicTopViewGeographicMapCellType_toString(this->BLOCK_CELL_TYPE)), append, "key: FLOOR_CELL_TYPE: "), append, BasicTopViewGeographicMapCellType_toString(this->FLOOR_CELL_TYPE)), append, "key: OTHER_CELL_TYPE: "), append, BasicTopViewGeographicMapCellType_toString(this->OTHER_CELL_TYPE)), append, "key: OFF_MAP_CELL_TYPE: "), append, BasicTopViewGeographicMapCellType_toString(this->OFF_MAP_CELL_TYPE)), append, "key: DOOR_CELL_TYPE: "), append, BasicTopViewGeographicMapCellType_toString(this->DOOR_CELL_TYPE)), append, "key: STAIRS_DOWN_CELL_TYPE: "), append, BasicTopViewGeographicMapCellType_toString(this->STAIRS_DOWN_CELL_TYPE)), append, "key: STAIRS_UP_CELL_TYPE: "), append, BasicTopViewGeographicMapCellType_toString(this->STAIRS_UP_CELL_TYPE)), toString);
+        return java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_new(), "key: WALL/BLOCK_CELL_TYPE: "), java_string_of(this->BLOCK_CELL_TYPE)), "key: FLOOR_CELL_TYPE: "), java_string_of(this->FLOOR_CELL_TYPE)), "key: OTHER_CELL_TYPE: "), java_string_of(this->OTHER_CELL_TYPE)), "key: OFF_MAP_CELL_TYPE: "), java_string_of(this->OFF_MAP_CELL_TYPE)), "key: DOOR_CELL_TYPE: "), java_string_of(this->DOOR_CELL_TYPE)), "key: STAIRS_DOWN_CELL_TYPE: "), java_string_of(this->STAIRS_DOWN_CELL_TYPE)), "key: STAIRS_UP_CELL_TYPE: "), java_string_of(this->STAIRS_UP_CELL_TYPE)));
 }
 

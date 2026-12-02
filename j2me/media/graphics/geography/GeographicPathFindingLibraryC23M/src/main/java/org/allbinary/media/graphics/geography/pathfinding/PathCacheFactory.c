@@ -1,54 +1,45 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.pathfinding
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathCacheFactory.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
 
-typedef struct PathCacheFactory PathCacheFactory;
-struct PathCacheFactory {
-    BasicArrayListUtil* basicArrayListUtil;
-    ABHashtable* hashtable;
-};
 
 static PathCacheFactory* PathCacheFactory_pathFactory;
 
-PathCacheFactory* PathCacheFactory_new(void);
 
-void PathCacheFactory_init(PathCacheFactory* this);
-PathCacheFactory* PathCacheFactory_getInstance(void);
-int32_t PathCacheFactory_getSize(PathCacheFactory* this);
-void PathCacheFactory_add(PathCacheFactory* this, int32_t pathId, BasicArrayList* list);
-void PathCacheFactory_remove(PathCacheFactory* this, int32_t pathId);
-void PathCacheFactory_removeAll(PathCacheFactory* this);
-BasicArrayList* PathCacheFactory_getOrCreate(PathCacheFactory* this, int32_t pathIdInteger);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
 void PathCacheFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     PathCacheFactory_pathFactory = PathCacheFactory_new();
+}
+
+void PathCacheFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathCacheFactory", nullptr);
+    java_register_method("PathCacheFactory", "<new>", (void*) PathCacheFactory_new);
+    java_register_method("PathCacheFactory", "getSize", (void*) PathCacheFactory_getSize);
+    java_register_method("PathCacheFactory", "add", (void*) PathCacheFactory_add);
+    java_register_method("PathCacheFactory", "remove", (void*) PathCacheFactory_remove);
+    java_register_method("PathCacheFactory", "removeAll", (void*) PathCacheFactory_removeAll);
+    java_register_method("PathCacheFactory", "getOrCreate", (void*) PathCacheFactory_getOrCreate);
 }
 
 static void PathCacheFactory_initFields(PathCacheFactory* this) {
@@ -58,18 +49,19 @@ static void PathCacheFactory_initFields(PathCacheFactory* this) {
 
 
 void PathCacheFactory_init(PathCacheFactory* this) {
+    PathCacheFactory_register();
     PathCacheFactory_initFields(this);
 }
 
 PathCacheFactory* PathCacheFactory_new(void) {
-    PathCacheFactory* this = calloc(1, sizeof(PathCacheFactory));
+    PathCacheFactory* this = java_object_alloc(sizeof(PathCacheFactory), "PathCacheFactory");
     PathCacheFactory_init(this);
     return this;
 }
 
 
 PathCacheFactory* PathCacheFactory_getInstance(void) {
-        return PathCacheFactory_pathFactory;
+        return (PathCacheFactory_staticInit(), PathCacheFactory_pathFactory);
 }
 
 
@@ -99,7 +91,7 @@ void PathCacheFactory_removeAll(PathCacheFactory* this) {
 
 // throws Exception
 BasicArrayList* PathCacheFactory_getOrCreate(PathCacheFactory* this, int32_t pathIdInteger) {
-        Any* listCanBeNull = ABHashtable_get(this->hashtable, pathIdInteger);
+        void* listCanBeNull = ABHashtable_get(this->hashtable, pathIdInteger);
         if (listCanBeNull == nullptr) {
             listCanBeNull = BasicArrayListUtil_getImmutableInstance(this->basicArrayListUtil);
         }

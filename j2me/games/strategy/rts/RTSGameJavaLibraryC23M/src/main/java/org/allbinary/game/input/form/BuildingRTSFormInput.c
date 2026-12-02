@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2003 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.input.form
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/input/form/BuildingRTSFormInput.h"
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
 #include "org/allbinary/game/layer/DemoLockedWithCostLayerInterfaceFactoryInterface.h"
 #include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
@@ -58,36 +35,145 @@
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
+#include "org/allbinary/game/layer/RTSGameStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockedUtil.h")
+#include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockedFeatureNotificationUtil.h")
+#include "org/allbinary/logic/system/security/licensing/LockedFeatureNotificationUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
 
-typedef struct BuildingRTSFormInput BuildingRTSFormInput;
-struct BuildingRTSFormInput {
-    RTSFormInput base;
-    bool isUnitProducer;
-    GameNotificationEvent* buildOnPathGameNotificationEvent;
-    GameNotificationEvent* spotTakenGameNotificationEvent;
-    GameNotificationEvent* selectBuildSpotGameNotificationEvent;
-    GameNotificationEvent* roadCollisionGameNotificationEvent;
-    GameNotificationEvent* noMoneyGameNotificationEvent;
-    GameNotificationEvent* buildingCollisionGameNotificationEvent;
-    GameNotificationEvent* structureToCloseCollisionGameNotificationEvent;
-    GameNotificationEvent* buildingGameNotificationEvent;
-    GameNotificationEvent* mapEdgeGameNotificationEvent;
-    DropCellPositionHistory* dropCellPositionHistory;
-};
 
 
-BuildingRTSFormInput* BuildingRTSFormInput_new(Group** groupInterface, bool isUnitProducer);
 
-void BuildingRTSFormInput_init(BuildingRTSFormInput* this, Group** groupInterface, bool isUnitProducer);
-void BuildingRTSFormInput_setAllBinaryGameLayerManager(BuildingRTSFormInput* this, AllBinaryGameLayerManager* allBinaryGameLayerManager);
-void BuildingRTSFormInput_processGameSpecific(BuildingRTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t itemIndex);
-bool BuildingRTSFormInput_isPositionBlocked(BuildingRTSFormInput* this);
+
+
+
 static bool BuildingRTSFormInput_isDemoLocked(BuildingRTSFormInput* this, ABCustomItem* item);
-void BuildingRTSFormInput_buildFromMotionInput(BuildingRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t itemIndex);
-bool BuildingRTSFormInput_attemptBuild(BuildingRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface, int32_t itemIndex);
-bool BuildingRTSFormInput_isBuildAttemptValid(BuildingRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, RTSLayer* layerInterface);
-void BuildingRTSFormInput_add(BuildingRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface);
+
+
+
+
+
 static bool BuildingRTSFormInput_isSurroundingCellsOffMap(BuildingRTSFormInput* this, RTSLayer* layerInterface);
+
+void BuildingRTSFormInput_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void BuildingRTSFormInput_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BuildingRTSFormInput", "RTSFormInput");
+    java_register_method("BuildingRTSFormInput", "setAllBinaryGameLayerManager", (void*) BuildingRTSFormInput_setAllBinaryGameLayerManager);
+    java_register_method("BuildingRTSFormInput", "processGameSpecific", (void*) BuildingRTSFormInput_processGameSpecific);
+    java_register_method("BuildingRTSFormInput", "isPositionBlocked", (void*) BuildingRTSFormInput_isPositionBlocked);
+    java_register_method("BuildingRTSFormInput", "isDemoLocked", (void*) BuildingRTSFormInput_isDemoLocked);
+    java_register_method("BuildingRTSFormInput", "buildFromMotionInput", (void*) BuildingRTSFormInput_buildFromMotionInput);
+    java_register_method("BuildingRTSFormInput", "attemptBuild", (void*) BuildingRTSFormInput_attemptBuild);
+    java_register_method("BuildingRTSFormInput", "isBuildAttemptValid", (void*) BuildingRTSFormInput_isBuildAttemptValid);
+    java_register_method("BuildingRTSFormInput", "add", (void*) BuildingRTSFormInput_add);
+    java_register_method("BuildingRTSFormInput", "isSurroundingCellsOffMap", (void*) BuildingRTSFormInput_isSurroundingCellsOffMap);
+}
 
 static void BuildingRTSFormInput_initFields(BuildingRTSFormInput* this) {
     
@@ -105,6 +191,7 @@ static void BuildingRTSFormInput_initFields(BuildingRTSFormInput* this) {
 
 
 void BuildingRTSFormInput_init(BuildingRTSFormInput* this, Group** groupInterface, bool isUnitProducer) {
+    BuildingRTSFormInput_register();
         RTSFormInput_init(&this->base, groupInterface);
         BuildingRTSFormInput_initFields(this);
         this->isUnitProducer = isUnitProducer;
@@ -122,7 +209,7 @@ void BuildingRTSFormInput_init(BuildingRTSFormInput* this, Group** groupInterfac
 }
 
 BuildingRTSFormInput* BuildingRTSFormInput_new(Group** groupInterface, bool isUnitProducer) {
-    BuildingRTSFormInput* this = calloc(1, sizeof(BuildingRTSFormInput));
+    BuildingRTSFormInput* this = java_object_alloc(sizeof(BuildingRTSFormInput), "BuildingRTSFormInput");
     BuildingRTSFormInput_init(this, groupInterface, isUnitProducer);
     return this;
 }
@@ -153,7 +240,7 @@ void BuildingRTSFormInput_processGameSpecific(BuildingRTSFormInput* this, Collid
 
 
 bool BuildingRTSFormInput_isPositionBlocked(BuildingRTSFormInput* this) {
-        return DropCellPositionHistory_isCellPositionWithDrop(this->dropCellPositionHistory, BuildingRTSFormInput_getSelectedGeographicCellPosition(this));
+        return DropCellPositionHistory_isCellPositionWithDrop(this->dropCellPositionHistory, RTSFormInput_getSelectedGeographicCellPosition((void*) this));
 }
 
 
@@ -171,7 +258,7 @@ static bool BuildingRTSFormInput_isDemoLocked(BuildingRTSFormInput* this, ABCust
 // throws Exception
 void BuildingRTSFormInput_buildFromMotionInput(BuildingRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t itemIndex) {
         CommonStrings* commonStrings = CommonStrings_getInstance();
-        JAVA_CALL(this->logUtil, putF, commonStrings->START, this, "buildFromMotionInput");
+        LogUtil_putF(this->base.logUtil, commonStrings->START, this, "buildFromMotionInput");
         if (layerManager == nullptr) {
             java_throw(java_exception_new("RuntimeException", ""));
         }
@@ -182,21 +269,21 @@ void BuildingRTSFormInput_buildFromMotionInput(BuildingRTSFormInput* this, RTSPl
             LockedFeatureNotificationUtil_fireWithColor(LockedFeatureNotificationUtil_getInstance(), BasicGeographicMap_getForegroundBasicColor(geographicMapInterface));
             return;
         }
-        GeographicMapCellPosition* geographicMapCellPosition = BuildingRTSFormInput_getSelectedGeographicCellPosition(this);
-        if (geographicMapCellPosition != SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION) {
+        GeographicMapCellPosition* geographicMapCellPosition = RTSFormInput_getSelectedGeographicCellPosition((void*) this);
+        if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             if (!BuildingRTSFormInput_isPositionBlocked(this)) {
                 GeographicMapCellType* geographicMapCellType = BasicGeographicMap_getCellTypeAt(geographicMapInterface, geographicMapCellPosition);
                 RaceTrackGeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = ((RaceTrackGeographicMapCellTypeFactory*) BasicGeographicMap_getGeographicMapCellTypeFactory(geographicMapInterface));
                 if (!RaceTrackGeographicMapCellTypeFactory_isPath(raceTrackGeographicMapCellTypeFactory, geographicMapCellType)) {
-                    if (this->newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
-                        this->newUnconstructedRTSLayerInterfaceArray[itemIndex] = BuildingRTSFormInput_getInstance(this, layerManager, item, geographicMapCellPosition);
+                    if (this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
+                        this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] = RTSFormInput_getInstance((void*) this, layerManager, item, geographicMapCellPosition);
                     } else {
-                        RTSLayer* rtsLayer = ((RTSLayer*) this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);
+                        RTSLayer* positionedLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
                         GPoint* cellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
-                        RTSLayer_setPosition(rtsLayer, GPoint_getX(cellPoint), GPoint_getY(cellPoint), GPoint_getZ(cellPoint));
-                        JAVA_CALL(rtsLayer->geographicMapCellPositionAreaBase, update, geographicMapInterface);
+                        MultiPlayerGameLayer_setPosition(positionedLayer, GPoint_getX(cellPoint), GPoint_getY(cellPoint), GPoint_getZ(cellPoint));
+                        GeographicMapCellPositionAreaBase_update(positionedLayer->geographicMapCellPositionAreaBase, geographicMapInterface);
                     }
-                    RTSLayer* rtsLayer = ((RTSLayer*) this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);
+                    RTSLayer* rtsLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
                     BuildingRTSFormInput_attemptBuild(this, rtsPlayerLayerInterface, layerManager, rtsLayer, itemIndex);
                 } else {
                     RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
@@ -221,7 +308,7 @@ void BuildingRTSFormInput_buildFromMotionInput(BuildingRTSFormInput* this, RTSPl
 
 // throws Exception
 bool BuildingRTSFormInput_attemptBuild(BuildingRTSFormInput* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface, int32_t itemIndex) {
-        JAVA_CALL(this->logUtil, putF, JAVA_CALL(JAVA_CALL(StringMaker_append(StringMaker_new(), "Layer: "), append, StringUtil_toString(StringUtil_getInstance(), layerInterface)), toString), this, "attemptBuild");
+        LogUtil_putF(this->base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Layer: "), StringUtil_toString(StringUtil_getInstance(), layerInterface))), this, "attemptBuild");
         GeographicMapCellPositionAreaBase* geographicMapCellPositionArea = layerInterface->geographicMapCellPositionAreaBase;
         BasicArrayList* occupyList = GeographicMapCellPositionAreaBase_getOccupyingGeographicMapCellPositionList(geographicMapCellPositionArea);
         if (!BuildingRTSFormInput_isBuildAttemptValid(this, rtsPlayerLayerInterface, layerInterface)) {
@@ -245,15 +332,15 @@ bool BuildingRTSFormInput_attemptBuild(BuildingRTSFormInput* this, RTSPlayerLaye
         Capital* capital = RTSPlayerLayerInterface_getCapital(rtsPlayerLayerInterface);
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Trying to Build: ");
-        StringMaker_append(stringBuffer, RTSLayer_getName(layerInterface));
+        StringMaker_append(stringBuffer, MultiPlayerGameLayer_getName(layerInterface));
         StringMaker_append(stringBuffer, " for: $");
         StringMaker_appendint(stringBuffer, cost);
         StringMaker_append(stringBuffer, " with ");
-        StringMaker_appendint(stringBuffer, ((int32_t) Capital_getTotalMoney(capital)));
-        JAVA_CALL(this->logUtil, putF, StringMaker_toString(stringBuffer), this, "attemptBuild");
+        StringMaker_appendint(stringBuffer, Capital_getTotalMoney(capital));
+        LogUtil_putF(this->base.logUtil, java_string_of(stringBuffer), this, "attemptBuild");
         if (cost <= Capital_getTotalMoney(capital)) {
             RTSLayer_construct(layerInterface, rtsPlayerLayerInterface);
-            this->newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
+            this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
             Capital_removeMoney(capital, cost);
             BuildingRTSFormInput_add(this, rtsPlayerLayerInterface, layerManager, layerInterface);
             return true;
@@ -303,7 +390,7 @@ void BuildingRTSFormInput_add(BuildingRTSFormInput* this, RTSPlayerLayerInterfac
         BasicArrayList* occupyList = GeographicMapCellPositionAreaBase_getOccupyingGeographicMapCellPositionList(geographicMapCellPositionArea);
         DropCellPositionHistory_addAll(this->dropCellPositionHistory, occupyList, layerInterface);
         RTSPlayerGameInput* rtsPlayerGameInput = ((RTSPlayerGameInput*) RTSPlayerLayerInterface_getPlayerGameInput(rtsPlayerLayerInterface));
-        RTSPlayerGameInput_setSelectedRTSLayer(rtsPlayerGameInput, layerInterface, BuildingRTSFormInput_getSelectedGeographicCellPosition(this));
+        RTSPlayerGameInput_setSelectedRTSLayer(rtsPlayerGameInput, layerInterface, RTSFormInput_getSelectedGeographicCellPosition((void*) this));
         AllBinaryLayerManager_append(layerManager, layerInterface);
         RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, BuildingSound_getInstance());
         if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
@@ -325,7 +412,7 @@ static bool BuildingRTSFormInput_isSurroundingCellsOffMap(BuildingRTSFormInput* 
         StringMaker_appendint(stringBuffer, surroundSize);
         StringMaker_append(stringBuffer, " surroundList: ");
         StringMaker_append(stringBuffer, StringUtil_toString(StringUtil_getInstance(), surroundList));
-        JAVA_CALL(this->logUtil, putF, StringMaker_toString(stringBuffer), this, "isSurroundingCellsOffMap");
+        LogUtil_putF(this->base.logUtil, java_string_of(stringBuffer), this, "isSurroundingCellsOffMap");
         bool isSurroundOffMap = false;
         if (occupySize == 1 && surroundSize != 8) {
             isSurroundOffMap = true;

@@ -1,45 +1,37 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2022 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/NoGeographicMapCellPositionFactoryInitVisitor.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
-
-typedef struct NoGeographicMapCellPositionFactoryInitVisitor NoGeographicMapCellPositionFactoryInitVisitor;
-struct NoGeographicMapCellPositionFactoryInitVisitor {
-    GeographicMapCellPositionFactoryInitVisitorInterface GeographicMapCellPositionFactoryInitVisitorInterface_interface;
-};
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 
 
-NoGeographicMapCellPositionFactoryInitVisitor* NoGeographicMapCellPositionFactoryInitVisitor_new(void);
-void NoGeographicMapCellPositionFactoryInitVisitor_visit(NoGeographicMapCellPositionFactoryInitVisitor* this, AllBinaryTiledLayer* tiledLayer, GeographicMapCellPosition* cellPosition);
+
+
+void NoGeographicMapCellPositionFactoryInitVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void NoGeographicMapCellPositionFactoryInitVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("NoGeographicMapCellPositionFactoryInitVisitor", nullptr);
+    java_register_method("NoGeographicMapCellPositionFactoryInitVisitor", "<new>", (void*) NoGeographicMapCellPositionFactoryInitVisitor_new);
+    java_register_method("NoGeographicMapCellPositionFactoryInitVisitor", "visit", (void*) NoGeographicMapCellPositionFactoryInitVisitor_visit);
+}
 
 void NoGeographicMapCellPositionFactoryInitVisitor_init(NoGeographicMapCellPositionFactoryInitVisitor* this) {
+    NoGeographicMapCellPositionFactoryInitVisitor_register();
 }
 
 NoGeographicMapCellPositionFactoryInitVisitor* NoGeographicMapCellPositionFactoryInitVisitor_new(void) {
-    NoGeographicMapCellPositionFactoryInitVisitor* this = calloc(1, sizeof(NoGeographicMapCellPositionFactoryInitVisitor));
+    NoGeographicMapCellPositionFactoryInitVisitor* this = java_object_alloc(sizeof(NoGeographicMapCellPositionFactoryInitVisitor), "NoGeographicMapCellPositionFactoryInitVisitor");
     NoGeographicMapCellPositionFactoryInitVisitor_init(this);
     return this;
 }

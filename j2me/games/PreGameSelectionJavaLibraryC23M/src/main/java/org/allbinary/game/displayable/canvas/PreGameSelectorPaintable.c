@@ -1,49 +1,39 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.displayable.canvas
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-// #include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h"
+#include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/graphics/draw/CanvasDrawLineString.h"
-#include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
-
-typedef struct PreGameSelectorPaintable PreGameSelectorPaintable;
-struct PreGameSelectorPaintable {
-    InitUpdatePaintable base;
-    const char* title;
-    CanvasDrawLineString* canvasDrawLineString;
-    PreGameScrollSelectionForm* preGameScrollSelectionForm;
-};
+#include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
 
 
-PreGameSelectorPaintable* PreGameSelectorPaintable_new(const char* title, PreGameScrollSelectionForm* preGameScrollSelectionForm);
 
-void PreGameSelectorPaintable_init(PreGameSelectorPaintable* this, const char* title, PreGameScrollSelectionForm* preGameScrollSelectionForm);
-void PreGameSelectorPaintable_update(PreGameSelectorPaintable* this);
-void PreGameSelectorPaintable_paint(PreGameSelectorPaintable* this, Graphics* graphics);
-PreGameScrollSelectionForm* PreGameSelectorPaintable_getPreGameSelectionForm(PreGameSelectorPaintable* this);
+
+
+
+
+void PreGameSelectorPaintable_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PreGameSelectorPaintable_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PreGameSelectorPaintable", "InitUpdatePaintable");
+    java_register_method("PreGameSelectorPaintable", "update", (void*) PreGameSelectorPaintable_update);
+    java_register_method("PreGameSelectorPaintable", "paint", (void*) PreGameSelectorPaintable_paint);
+    java_register_method("PreGameSelectorPaintable", "getPreGameSelectionForm", (void*) PreGameSelectorPaintable_getPreGameSelectionForm);
+}
 
 static void PreGameSelectorPaintable_initFields(PreGameSelectorPaintable* this) {
     
@@ -53,6 +43,7 @@ static void PreGameSelectorPaintable_initFields(PreGameSelectorPaintable* this) 
 
 
 void PreGameSelectorPaintable_init(PreGameSelectorPaintable* this, const char* title, PreGameScrollSelectionForm* preGameScrollSelectionForm) {
+    PreGameSelectorPaintable_register();
     InitUpdatePaintable_init(&this->base);
     PreGameSelectorPaintable_initFields(this);
         this->title = title;
@@ -62,7 +53,7 @@ void PreGameSelectorPaintable_init(PreGameSelectorPaintable* this, const char* t
 }
 
 PreGameSelectorPaintable* PreGameSelectorPaintable_new(const char* title, PreGameScrollSelectionForm* preGameScrollSelectionForm) {
-    PreGameSelectorPaintable* this = calloc(1, sizeof(PreGameSelectorPaintable));
+    PreGameSelectorPaintable* this = java_object_alloc(sizeof(PreGameSelectorPaintable), "PreGameSelectorPaintable");
     PreGameSelectorPaintable_init(this, title, preGameScrollSelectionForm);
     return this;
 }
@@ -77,7 +68,7 @@ void PreGameSelectorPaintable_update(PreGameSelectorPaintable* this) {
 void PreGameSelectorPaintable_paint(PreGameSelectorPaintable* this, Graphics* graphics) {
         Graphics_setColor(graphics, JAVA_CALL(BasicColorFactory_getInstance()->WHITE, intValue));
         CanvasDrawLineString_paint(this->canvasDrawLineString, graphics, this->title, 0);
-        JAVA_CALL(PreGameSelectorPaintable_getPreGameSelectionForm(this), paint, graphics);
+        ScrollCurrentSelectionForm_paint(PreGameSelectorPaintable_getPreGameSelectionForm(this), graphics);
 }
 
 

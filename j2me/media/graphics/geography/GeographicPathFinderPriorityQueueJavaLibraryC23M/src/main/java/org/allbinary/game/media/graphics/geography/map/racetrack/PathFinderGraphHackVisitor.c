@@ -1,64 +1,62 @@
-/*
- *
- * AllBinary Open License Version 1
- * Copyright (c) 2011 AllBinary
- * 
- * By agreeing to this license you and any business entity you represent are
- * legally bound to the AllBinary Open License Version 1 legal agreement.
- * 
- * You may obtain the AllBinary Open License Version 1 legal agreement from
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
- * 
- * Created By: Travis Berthelot
- *  
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/media/graphics/geography/map/racetrack/PathFinderGraphHackVisitor.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h"
 
-//1.4.2
-typedef struct PathFinderGraphHackVisitor PathFinderGraphHackVisitor;
-struct PathFinderGraphHackVisitor {
-    BasePathFinderGraphVisitor base;
-};
 
 
-PathFinderGraphHackVisitor* PathFinderGraphHackVisitor_new(BasicGeographicMap* geographicMapInterface, int32_t edgeMinimum, int32_t minPathWeight, int32_t maxPathWeight);
 
-void PathFinderGraphHackVisitor_init(PathFinderGraphHackVisitor* this, BasicGeographicMap* geographicMapInterface, int32_t edgeMinimum, int32_t minPathWeight, int32_t maxPathWeight);
-void PathFinderGraphHackVisitor_visit(PathFinderGraphHackVisitor* this, Any* graph, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList);
-static void PathFinderGraphHackVisitor_fixStart(PathFinderGraphHackVisitor* this, Any* graph, BasicArrayList* startPathFindingNodeList);
-static void PathFinderGraphHackVisitor_fixEnd(PathFinderGraphHackVisitor* this, Any* graph, BasicArrayList* endPathFindingNodeList);
-static void PathFinderGraphHackVisitor_fixOverPassEdges(PathFinderGraphHackVisitor* this, Any* graph);
-void PathFinderGraphHackVisitor_fixPath(PathFinderGraphHackVisitor* this, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList, BasicArrayList* pathList);
+
+static void PathFinderGraphHackVisitor_fixStart(PathFinderGraphHackVisitor* this, void* graph, BasicArrayList* startPathFindingNodeList);
+
+static void PathFinderGraphHackVisitor_fixEnd(PathFinderGraphHackVisitor* this, void* graph, BasicArrayList* endPathFindingNodeList);
+
+static void PathFinderGraphHackVisitor_fixOverPassEdges(PathFinderGraphHackVisitor* this, void* graph);
+
+
 static void PathFinderGraphHackVisitor_removeOverPassEdges(PathFinderGraphHackVisitor* this, BasicArrayList* pathList);
-bool PathFinderGraphHackVisitor_isValid(PathFinderGraphHackVisitor* this, Any* graphPath);
+
+
+void PathFinderGraphHackVisitor_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
+}
+
+void PathFinderGraphHackVisitor_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PathFinderGraphHackVisitor", "BasePathFinderGraphVisitor");
+    java_register_method("PathFinderGraphHackVisitor", "visit", (void*) PathFinderGraphHackVisitor_visit);
+    java_register_method("PathFinderGraphHackVisitor", "fixStart", (void*) PathFinderGraphHackVisitor_fixStart);
+    java_register_method("PathFinderGraphHackVisitor", "fixEnd", (void*) PathFinderGraphHackVisitor_fixEnd);
+    java_register_method("PathFinderGraphHackVisitor", "fixOverPassEdges", (void*) PathFinderGraphHackVisitor_fixOverPassEdges);
+    java_register_method("PathFinderGraphHackVisitor", "fixPath", (void*) PathFinderGraphHackVisitor_fixPath);
+    java_register_method("PathFinderGraphHackVisitor", "removeOverPassEdges", (void*) PathFinderGraphHackVisitor_removeOverPassEdges);
+    java_register_method("PathFinderGraphHackVisitor", "isValid", (void*) PathFinderGraphHackVisitor_isValid);
+}
 
 
 void PathFinderGraphHackVisitor_init(PathFinderGraphHackVisitor* this, BasicGeographicMap* geographicMapInterface, int32_t edgeMinimum, int32_t minPathWeight, int32_t maxPathWeight) {
+    PathFinderGraphHackVisitor_register();
         BasePathFinderGraphVisitor_init(&this->base, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight);
 }
 
 PathFinderGraphHackVisitor* PathFinderGraphHackVisitor_new(BasicGeographicMap* geographicMapInterface, int32_t edgeMinimum, int32_t minPathWeight, int32_t maxPathWeight) {
-    PathFinderGraphHackVisitor* this = calloc(1, sizeof(PathFinderGraphHackVisitor));
+    PathFinderGraphHackVisitor* this = java_object_alloc(sizeof(PathFinderGraphHackVisitor), "PathFinderGraphHackVisitor");
     PathFinderGraphHackVisitor_init(this, geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight);
     return this;
 }
 
 
 // throws Exception
-void PathFinderGraphHackVisitor_visit(PathFinderGraphHackVisitor* this, Any* graph, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList) {
+void PathFinderGraphHackVisitor_visit(PathFinderGraphHackVisitor* this, void* graph, BasicArrayList* startPathFindingNodeList, BasicArrayList* endPathFindingNodeList) {
         PathFinderGraphHackVisitor_fixStart(this, graph, startPathFindingNodeList);
         PathFinderGraphHackVisitor_fixEnd(this, graph, endPathFindingNodeList);
         PathFinderGraphHackVisitor_fixOverPassEdges(this, graph);
@@ -66,17 +64,17 @@ void PathFinderGraphHackVisitor_visit(PathFinderGraphHackVisitor* this, Any* gra
 
 
 // throws Exception
-static void PathFinderGraphHackVisitor_fixStart(PathFinderGraphHackVisitor* this, Any* graph, BasicArrayList* startPathFindingNodeList) {
+static void PathFinderGraphHackVisitor_fixStart(PathFinderGraphHackVisitor* this, void* graph, BasicArrayList* startPathFindingNodeList) {
 }
 
 
 // throws Exception
-static void PathFinderGraphHackVisitor_fixEnd(PathFinderGraphHackVisitor* this, Any* graph, BasicArrayList* endPathFindingNodeList) {
+static void PathFinderGraphHackVisitor_fixEnd(PathFinderGraphHackVisitor* this, void* graph, BasicArrayList* endPathFindingNodeList) {
 }
 
 
 // throws Exception
-static void PathFinderGraphHackVisitor_fixOverPassEdges(PathFinderGraphHackVisitor* this, Any* graph) {
+static void PathFinderGraphHackVisitor_fixOverPassEdges(PathFinderGraphHackVisitor* this, void* graph) {
 }
 
 
@@ -90,7 +88,7 @@ static void PathFinderGraphHackVisitor_removeOverPassEdges(PathFinderGraphHackVi
 }
 
 
-bool PathFinderGraphHackVisitor_isValid(PathFinderGraphHackVisitor* this, Any* graphPath) {
+bool PathFinderGraphHackVisitor_isValid(PathFinderGraphHackVisitor* this, void* graphPath) {
         return false;
 }
 

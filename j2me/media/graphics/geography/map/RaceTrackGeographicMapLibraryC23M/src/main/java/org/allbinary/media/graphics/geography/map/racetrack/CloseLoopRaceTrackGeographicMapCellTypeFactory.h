@@ -1,0 +1,81 @@
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CLOSELOOPRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CLOSELOOPRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+/*
+ *
+ * AllBinary Open License Version 1
+ * Copyright (c) 2011 AllBinary
+ * 
+ * By agreeing to this license you and any business entity you represent are
+ * legally bound to the AllBinary Open License Version 1 legal agreement.
+ * 
+ * You may obtain the AllBinary Open License Version 1 legal agreement from
+ * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+ * 
+ * Created By: Travis Berthelot
+ *  
+ */
+// Generated Code Do Not Modify
+// package org.allbinary.media.graphics.geography.map.racetrack
+
+#include <ctype.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <strings.h>
+#include "allbinary_java.h"
+typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellTypeFactory;
+typedef struct EmptyRaceRaceTrackGeographicMapCellTypeFactory EmptyRaceRaceTrackGeographicMapCellTypeFactory;
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+
+typedef struct CloseLoopRaceTrackGeographicMapCellTypeFactory CloseLoopRaceTrackGeographicMapCellTypeFactory;
+struct CloseLoopRaceTrackGeographicMapCellTypeFactory {
+    RaceTrackGeographicMapCellTypeFactory base;
+};
+
+
+CloseLoopRaceTrackGeographicMapCellTypeFactory* CloseLoopRaceTrackGeographicMapCellTypeFactory_new(void);
+
+CloseLoopRaceTrackGeographicMapCellTypeFactory* CloseLoopRaceTrackGeographicMapCellTypeFactory_getInstance(void);
+
+void CloseLoopRaceTrackGeographicMapCellTypeFactory_init(CloseLoopRaceTrackGeographicMapCellTypeFactory* this);
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_new0 CloseLoopRaceTrackGeographicMapCellTypeFactory_new
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_init0 CloseLoopRaceTrackGeographicMapCellTypeFactory_init
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_getStartType
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_getStartType RaceTrackGeographicMapCellTypeFactory_getStartType
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_getEndType
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_getEndType RaceTrackGeographicMapCellTypeFactory_getEndType
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_getEmptyType
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_getEmptyType RaceTrackGeographicMapCellTypeFactory_getEmptyType
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_isPath
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_isPath RaceTrackGeographicMapCellTypeFactory_isPath
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_get
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_get GeographicMapCellTypeFactory_get
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_getGeographicMapCellTypeArray
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_getGeographicMapCellTypeArray GeographicMapCellTypeFactory_getGeographicMapCellTypeArray
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_getStartType
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_getStartType GeographicMapCellTypeFactory_getStartType
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_getEndType
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_getEndType GeographicMapCellTypeFactory_getEndType
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_getEmptyType
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_getEmptyType GeographicMapCellTypeFactory_getEmptyType
+#endif
+#ifndef CloseLoopRaceTrackGeographicMapCellTypeFactory_isPath
+#define CloseLoopRaceTrackGeographicMapCellTypeFactory_isPath GeographicMapCellTypeFactory_isPath
+#endif
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void CloseLoopRaceTrackGeographicMapCellTypeFactory_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void CloseLoopRaceTrackGeographicMapCellTypeFactory_register(void);
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CLOSELOOPRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H

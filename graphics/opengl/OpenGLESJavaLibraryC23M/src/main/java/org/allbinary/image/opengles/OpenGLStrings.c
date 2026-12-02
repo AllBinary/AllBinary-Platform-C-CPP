@@ -1,29 +1,27 @@
 // Generated Code Do Not Modify
-// package org.allbinary.image.opengles
+#include "org/allbinary/image/opengles/OpenGLStrings.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct OpenGLStrings OpenGLStrings;
-struct OpenGLStrings {
-    const char* GL_ERROR_LABEL;
-    const char* SET;
-};
 
 static OpenGLStrings* OpenGLStrings_instance;
 
-OpenGLStrings* OpenGLStrings_new(void);
-OpenGLStrings* OpenGLStrings_getInstance(void);
 
-// Static fields with runtime initializers: call this once at startup
 void OpenGLStrings_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     OpenGLStrings_instance = OpenGLStrings_new();
+}
+
+void OpenGLStrings_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("OpenGLStrings", nullptr);
+    java_register_method("OpenGLStrings", "<new>", (void*) OpenGLStrings_new);
 }
 
 static void OpenGLStrings_initFields(OpenGLStrings* this) {
@@ -32,17 +30,18 @@ static void OpenGLStrings_initFields(OpenGLStrings* this) {
 }
 
 void OpenGLStrings_init(OpenGLStrings* this) {
+    OpenGLStrings_register();
     OpenGLStrings_initFields(this);
 }
 
 OpenGLStrings* OpenGLStrings_new(void) {
-    OpenGLStrings* this = calloc(1, sizeof(OpenGLStrings));
+    OpenGLStrings* this = java_object_alloc(sizeof(OpenGLStrings), "OpenGLStrings");
     OpenGLStrings_init(this);
     return this;
 }
 
 
 OpenGLStrings* OpenGLStrings_getInstance(void) {
-        return OpenGLStrings_instance;
+        return (OpenGLStrings_staticInit(), OpenGLStrings_instance);
 }
 

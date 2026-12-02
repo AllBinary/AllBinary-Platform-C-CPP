@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.game.layer.building
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
 #include "org/allbinary/game/combat/damage/DamageFloaters.h"
 #include "org/allbinary/game/combat/damage/PtsDamageFloaters.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
@@ -36,25 +13,57 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#include "org/allbinary/game/layer/building/BuildingLayer.h"
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/BasicHudFactory.h")
+#include "org/allbinary/game/graphics/hud/BasicHudFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
 
-typedef struct BuildingPropertiesFactory BuildingPropertiesFactory;
-struct BuildingPropertiesFactory {
-    Paintable* damageFloatersPaintableInterface;
-};
 
 static BuildingPropertiesFactory* BuildingPropertiesFactory_instance;
 
-BuildingPropertiesFactory* BuildingPropertiesFactory_new(void);
-BuildingPropertiesFactory* BuildingPropertiesFactory_getInstance(void);
-int32_t BuildingPropertiesFactory_getEfficiencyPerLevel(BuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
-DamageFloaters* BuildingPropertiesFactory_getDamageFloaters(BuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
-Paintable* BuildingPropertiesFactory_getHealthBar(BuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
-ABHashtable* BuildingPropertiesFactory_getHashtable(BuildingPropertiesFactory* this);
-TrackingEvent* BuildingPropertiesFactory_getTrackingEvent(BuildingPropertiesFactory* this, BuildingLayer* buildingLayer);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
 void BuildingPropertiesFactory_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     BuildingPropertiesFactory_instance = BuildingPropertiesFactory_new();
+}
+
+void BuildingPropertiesFactory_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("BuildingPropertiesFactory", nullptr);
+    java_register_method("BuildingPropertiesFactory", "<new>", (void*) BuildingPropertiesFactory_new);
+    java_register_method("BuildingPropertiesFactory", "getEfficiencyPerLevel", (void*) BuildingPropertiesFactory_getEfficiencyPerLevel);
+    java_register_method("BuildingPropertiesFactory", "getDamageFloaters", (void*) BuildingPropertiesFactory_getDamageFloaters);
+    java_register_method("BuildingPropertiesFactory", "getHealthBar", (void*) BuildingPropertiesFactory_getHealthBar);
+    java_register_method("BuildingPropertiesFactory", "getHashtable", (void*) BuildingPropertiesFactory_getHashtable);
+    java_register_method("BuildingPropertiesFactory", "getTrackingEvent", (void*) BuildingPropertiesFactory_getTrackingEvent);
 }
 
 static void BuildingPropertiesFactory_initFields(BuildingPropertiesFactory* this) {
@@ -62,23 +71,24 @@ static void BuildingPropertiesFactory_initFields(BuildingPropertiesFactory* this
 }
 
 void BuildingPropertiesFactory_init(BuildingPropertiesFactory* this) {
+    BuildingPropertiesFactory_register();
     BuildingPropertiesFactory_initFields(this);
 }
 
 BuildingPropertiesFactory* BuildingPropertiesFactory_new(void) {
-    BuildingPropertiesFactory* this = calloc(1, sizeof(BuildingPropertiesFactory));
+    BuildingPropertiesFactory* this = java_object_alloc(sizeof(BuildingPropertiesFactory), "BuildingPropertiesFactory");
     BuildingPropertiesFactory_init(this);
     return this;
 }
 
 
 BuildingPropertiesFactory* BuildingPropertiesFactory_getInstance(void) {
-        return BuildingPropertiesFactory_instance;
+        return (BuildingPropertiesFactory_staticInit(), BuildingPropertiesFactory_instance);
 }
 
 
 int32_t BuildingPropertiesFactory_getEfficiencyPerLevel(BuildingPropertiesFactory* this, BuildingLayer* buildingLayer) {
-        return 10000 / BuildingLayer_getMaxLevel(buildingLayer) + 10000 % BuildingLayer_getMaxLevel(buildingLayer);
+        return 10000 / RTSLayer_getMaxLevel(buildingLayer) + 10000 % RTSLayer_getMaxLevel(buildingLayer);
 }
 
 
@@ -98,7 +108,7 @@ DamageFloaters* BuildingPropertiesFactory_getDamageFloaters(BuildingPropertiesFa
 Paintable* BuildingPropertiesFactory_getHealthBar(BuildingPropertiesFactory* this, BuildingLayer* buildingLayer) {
         Paintable* healthBar = NullPaintable_getInstance();
         if (Features_isFeature(Features_getInstance(), GameFeatureFactory_getInstance()->HEALTH_BARS)) {
-            healthBar = HealthBar_new(buildingLayer, BuildingLayer_getHealthInterface(buildingLayer), HealthBarTwodAnimation_new(((AllBinaryLayer*) buildingLayer), BasicHudFactory_getInstance()->BOTTOMLEFT), -1);
+            healthBar = HealthBar_new(buildingLayer, RTSLayer_getHealthInterface(buildingLayer), HealthBarTwodAnimation_new(((AllBinaryLayer*) buildingLayer), BasicHudFactory_getInstance()->BOTTOMLEFT), -1);
         }
         return healthBar;
 }

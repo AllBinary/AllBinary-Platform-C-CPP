@@ -1,28 +1,5 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.media.graphics.geography.map.racetrack
-
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/NullRaceTrackGeographicMap.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/layer/Layer.h"
@@ -31,44 +8,73 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
 
-typedef struct NullRaceTrackGeographicMap NullRaceTrackGeographicMap;
-struct NullRaceTrackGeographicMap {
-    RaceTrackGeographicMapInterface RaceTrackGeographicMapInterface_interface;
-};
 
 NullRaceTrackGeographicMap* NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP;
 
-NullRaceTrackGeographicMap* NullRaceTrackGeographicMap_new(void);
-int32_t NullRaceTrackGeographicMap_getId(NullRaceTrackGeographicMap* this);
-const char* NullRaceTrackGeographicMap_getName(NullRaceTrackGeographicMap* this);
-void NullRaceTrackGeographicMap_reset(NullRaceTrackGeographicMap* this);
-AllBinaryTiledLayer* NullRaceTrackGeographicMap_getAllBinaryTiledLayer(NullRaceTrackGeographicMap* this);
-bool NullRaceTrackGeographicMap_getCellPositionsAt(NullRaceTrackGeographicMap* this, Layer* layer, GeographicMapCellPosition*** currentCellPositionArray, GeographicMapCellPosition*** cellPositionArray);
-GeographicMapCellPosition* NullRaceTrackGeographicMap_getCellPositionAtXY(NullRaceTrackGeographicMap* this, int32_t x, int32_t y);
-GeographicMapCellPosition* NullRaceTrackGeographicMap_getCellPositionAtXYNoThrow(NullRaceTrackGeographicMap* this, int32_t x, int32_t y);
-int32_t NullRaceTrackGeographicMap_getCellTypeFromMapCellTypeInt(NullRaceTrackGeographicMap* this, int32_t cellTypeId);
-GeographicMapCellType* NullRaceTrackGeographicMap_getCellTypeAtXY(NullRaceTrackGeographicMap* this, int32_t x, int32_t y);
-GeographicMapCellType* NullRaceTrackGeographicMap_getCellTypeAt(NullRaceTrackGeographicMap* this, GeographicMapCellPosition* geographicMapCellPosition);
-BasicGeographicMapCellPositionFactory* NullRaceTrackGeographicMap_getGeographicMapCellPositionFactory(NullRaceTrackGeographicMap* this);
-GeographicMapCellPositionFactoryInterface* NullRaceTrackGeographicMap_getGeographicMapCellPositionFactoryInterface(NullRaceTrackGeographicMap* this);
-BasicColor* NullRaceTrackGeographicMap_getForegroundBasicColor(NullRaceTrackGeographicMap* this);
-BasicColor* NullRaceTrackGeographicMap_getBackgroundBasicColor(NullRaceTrackGeographicMap* this);
-RaceTrackInfo* NullRaceTrackGeographicMap_getRaceTrackInfo(NullRaceTrackGeographicMap* this);
-void NullRaceTrackGeographicMap_setRaceTrackInfo(NullRaceTrackGeographicMap* this, RaceTrackInfo* aRaceTrackInfo);
-RaceTrackData* NullRaceTrackGeographicMap_getRaceTrackData(NullRaceTrackGeographicMap* this);
-void NullRaceTrackGeographicMap_setRaceTrackData(NullRaceTrackGeographicMap* this, RaceTrackData* raceTrackData);
 
-// Static fields with runtime initializers: call this once at startup
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void NullRaceTrackGeographicMap_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP = NullRaceTrackGeographicMap_new();
 }
 
+void NullRaceTrackGeographicMap_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("NullRaceTrackGeographicMap", nullptr);
+    java_register_method("NullRaceTrackGeographicMap", "<new>", (void*) NullRaceTrackGeographicMap_new);
+    java_register_method("NullRaceTrackGeographicMap", "getId", (void*) NullRaceTrackGeographicMap_getId);
+    java_register_method("NullRaceTrackGeographicMap", "getName", (void*) NullRaceTrackGeographicMap_getName);
+    java_register_method("NullRaceTrackGeographicMap", "reset", (void*) NullRaceTrackGeographicMap_reset);
+    java_register_method("NullRaceTrackGeographicMap", "getAllBinaryTiledLayer", (void*) NullRaceTrackGeographicMap_getAllBinaryTiledLayer);
+    java_register_method("NullRaceTrackGeographicMap", "getCellPositionsAt", (void*) NullRaceTrackGeographicMap_getCellPositionsAt);
+    java_register_method("NullRaceTrackGeographicMap", "getCellPositionAtXY", (void*) NullRaceTrackGeographicMap_getCellPositionAtXY);
+    java_register_method("NullRaceTrackGeographicMap", "getCellPositionAtXYNoThrow", (void*) NullRaceTrackGeographicMap_getCellPositionAtXYNoThrow);
+    java_register_method("NullRaceTrackGeographicMap", "getCellTypeFromMapCellTypeInt", (void*) NullRaceTrackGeographicMap_getCellTypeFromMapCellTypeInt);
+    java_register_method("NullRaceTrackGeographicMap", "getCellTypeAtXY", (void*) NullRaceTrackGeographicMap_getCellTypeAtXY);
+    java_register_method("NullRaceTrackGeographicMap", "getCellTypeAt", (void*) NullRaceTrackGeographicMap_getCellTypeAt);
+    java_register_method("NullRaceTrackGeographicMap", "getGeographicMapCellPositionFactory", (void*) NullRaceTrackGeographicMap_getGeographicMapCellPositionFactory);
+    java_register_method("NullRaceTrackGeographicMap", "getGeographicMapCellPositionFactoryInterface", (void*) NullRaceTrackGeographicMap_getGeographicMapCellPositionFactoryInterface);
+    java_register_method("NullRaceTrackGeographicMap", "getForegroundBasicColor", (void*) NullRaceTrackGeographicMap_getForegroundBasicColor);
+    java_register_method("NullRaceTrackGeographicMap", "getBackgroundBasicColor", (void*) NullRaceTrackGeographicMap_getBackgroundBasicColor);
+    java_register_method("NullRaceTrackGeographicMap", "getRaceTrackInfo", (void*) NullRaceTrackGeographicMap_getRaceTrackInfo);
+    java_register_method("NullRaceTrackGeographicMap", "setRaceTrackInfo", (void*) NullRaceTrackGeographicMap_setRaceTrackInfo);
+    java_register_method("NullRaceTrackGeographicMap", "getRaceTrackData", (void*) NullRaceTrackGeographicMap_getRaceTrackData);
+    java_register_method("NullRaceTrackGeographicMap", "setRaceTrackData", (void*) NullRaceTrackGeographicMap_setRaceTrackData);
+}
+
 void NullRaceTrackGeographicMap_init(NullRaceTrackGeographicMap* this) {
+    NullRaceTrackGeographicMap_register();
 }
 
 NullRaceTrackGeographicMap* NullRaceTrackGeographicMap_new(void) {
-    NullRaceTrackGeographicMap* this = calloc(1, sizeof(NullRaceTrackGeographicMap));
+    NullRaceTrackGeographicMap* this = java_object_alloc(sizeof(NullRaceTrackGeographicMap), "NullRaceTrackGeographicMap");
     NullRaceTrackGeographicMap_init(this);
     return this;
 }

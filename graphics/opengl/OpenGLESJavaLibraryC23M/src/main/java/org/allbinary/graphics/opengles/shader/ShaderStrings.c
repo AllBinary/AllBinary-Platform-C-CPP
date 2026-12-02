@@ -1,45 +1,27 @@
-/*
- * 
- * AllBinary Open License Version 1 
- * Copyright (c) 2025 AllBinary 
- *  
- * By agreeing to this license you and any business entity you represent are 
- * legally bound to the AllBinary Open License Version 1 legal agreement. 
- *  
- * You may obtain the AllBinary Open License Version 1 legal agreement from 
- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
- *  
- * Created By: Travis Berthelot 
- *   
- */
 // Generated Code Do Not Modify
-// package org.allbinary.graphics.opengles.shader
+#include "org/allbinary/graphics/opengles/shader/ShaderStrings.h"
 
-#include <ctype.h>
-#include <math.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <strings.h>
-#include "allbinary_java.h"
-
-typedef struct ShaderStrings ShaderStrings;
-struct ShaderStrings {
-    const char* NO_PROGRAM_HANDLE;
-    const char* UNIFORM_BLOCK_HANDLE;
-    const char* UNIFORM_HANDLE;
-    const char* UNIFORM_ATTRIBUTE_HANDLE;
-};
 
 static ShaderStrings* ShaderStrings_instance;
 
-ShaderStrings* ShaderStrings_new(void);
-ShaderStrings* ShaderStrings_getInstance(void);
 
-// Static fields with runtime initializers: call this once at startup
 void ShaderStrings_staticInit(void) {
+    static bool initialized = false;
+    if (initialized) {
+        return;
+    }
+    initialized = true;
     ShaderStrings_instance = ShaderStrings_new();
+}
+
+void ShaderStrings_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ShaderStrings", nullptr);
+    java_register_method("ShaderStrings", "<new>", (void*) ShaderStrings_new);
 }
 
 static void ShaderStrings_initFields(ShaderStrings* this) {
@@ -50,17 +32,18 @@ static void ShaderStrings_initFields(ShaderStrings* this) {
 }
 
 void ShaderStrings_init(ShaderStrings* this) {
+    ShaderStrings_register();
     ShaderStrings_initFields(this);
 }
 
 ShaderStrings* ShaderStrings_new(void) {
-    ShaderStrings* this = calloc(1, sizeof(ShaderStrings));
+    ShaderStrings* this = java_object_alloc(sizeof(ShaderStrings), "ShaderStrings");
     ShaderStrings_init(this);
     return this;
 }
 
 
 ShaderStrings* ShaderStrings_getInstance(void) {
-        return ShaderStrings_instance;
+        return (ShaderStrings_staticInit(), ShaderStrings_instance);
 }
 
