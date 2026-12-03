@@ -3,8 +3,12 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
 #include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLImageFactory.h")
 #include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESGL11ExtImage.h")
 #include "org/allbinary/image/opengles/OpenGLESGL11ExtImage.h"
+#endif
 
 
 

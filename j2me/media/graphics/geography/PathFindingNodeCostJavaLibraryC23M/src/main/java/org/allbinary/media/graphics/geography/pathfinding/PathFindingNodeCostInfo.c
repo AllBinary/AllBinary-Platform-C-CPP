@@ -2,7 +2,9 @@
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonLabels.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.h"
+#endif
 #if __has_include("org/allbinary/string/CommonLabels.h")
 #include "org/allbinary/string/CommonLabels.h"
 #endif

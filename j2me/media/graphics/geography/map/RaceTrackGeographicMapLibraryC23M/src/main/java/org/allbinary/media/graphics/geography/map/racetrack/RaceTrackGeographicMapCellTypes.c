@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
+#endif
 
 
 static RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes_instance;

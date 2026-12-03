@@ -2,7 +2,9 @@
 #include "org/allbinary/game/media/graphics/geography/map/racetrack/PathFinderGraphHackVisitor.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h")
 #include "org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h"
+#endif
 
 
 

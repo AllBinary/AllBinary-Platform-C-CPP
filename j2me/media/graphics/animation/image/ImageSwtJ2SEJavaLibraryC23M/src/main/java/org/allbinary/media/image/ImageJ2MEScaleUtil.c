@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/image/ImageJ2MEScaleUtil.h"
 #include "javax/microedition/lcdui/Image.h"
+#if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
 #include "org/allbinary/media/image/ImageCopyUtil.h"
+#endif
 
 
 static ImageJ2MEScaleUtil* ImageJ2MEScaleUtil_instance;

@@ -119,6 +119,12 @@ void BuildingInfoHudPaintable_setRtsLayer(BuildingInfoHudPaintable* this, PathFi
 #ifndef BuildingInfoHudPaintable_getX
 #define BuildingInfoHudPaintable_getX SelectionHudPaintable_getX
 #endif
+#ifndef BuildingInfoHudPaintable_update
+#define BuildingInfoHudPaintable_update InitUpdatePaintable_update
+#endif
+#ifndef BuildingInfoHudPaintable_paintThreed
+#define BuildingInfoHudPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void BuildingInfoHudPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

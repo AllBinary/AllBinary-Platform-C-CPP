@@ -7,9 +7,15 @@
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/game/multiplayer/layer/RemoteInfo.h"
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointLayer.h")
 #include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#endif
 
 
 
@@ -50,7 +56,7 @@ VisualWaypointLayer* VisualWaypointLayer_new(RemoteInfo* remoteInfo, PathFinding
 
 SelectionHudPaintable* VisualWaypointLayer_createHudPaintable(VisualWaypointLayer* this) {
         WaypointInfoHudPaintable* rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton_getInstance();
-        SelectionHudPaintable_setBasicColorP(rtsLayerHudPaintable, JAVA_CALL(this->base.base.base.base.allBinaryGameLayerManagerP, getForegroundBasicColor));
+        SelectionHudPaintable_setBasicColorP(rtsLayerHudPaintable, AllBinaryGameLayerManager_getForegroundBasicColor(this->base.base.base.base.base.allBinaryGameLayerManagerP));
         WaypointInfoHudPaintable_setRtsLayer(rtsLayerHudPaintable, this);
         return rtsLayerHudPaintable;
 }

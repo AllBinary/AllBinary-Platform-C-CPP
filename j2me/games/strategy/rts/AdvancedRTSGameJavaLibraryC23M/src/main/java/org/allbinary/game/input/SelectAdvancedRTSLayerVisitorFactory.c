@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/SelectAdvancedRTSLayerVisitorFactory.h"
 #include "org/allbinary/logic/util/visitor/Visitor.h"
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectAdvancedRTSLayerVisitor.h")
 #include "org/allbinary/game/input/SelectAdvancedRTSLayerVisitor.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 
 
 static SelectAdvancedRTSLayerVisitorFactory* SelectAdvancedRTSLayerVisitorFactory_instance;

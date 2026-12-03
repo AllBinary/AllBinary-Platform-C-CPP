@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/form/NullRTSFormInputFactory.h"
 #include "org/allbinary/game/identification/BasicGroupFactory.h"
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
 #if __has_include("org/allbinary/game/identification/BasicGroupFactory.h")
 #include "org/allbinary/game/identification/BasicGroupFactory.h"
 #endif

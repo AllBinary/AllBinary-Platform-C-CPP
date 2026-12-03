@@ -4,7 +4,9 @@
 #include "org/allbinary/direction/Direction.h"
 #include "org/allbinary/direction/DirectionFactory.h"
 #include "org/allbinary/graphics/CellPosition.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

@@ -9,7 +9,9 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/util/BasicArrayListS.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
 #include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

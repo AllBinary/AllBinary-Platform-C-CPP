@@ -45,6 +45,21 @@ void DowngradeSound_init(DowngradeSound* this);
 Sound* DowngradeSound_getInstance(void);
 #define DowngradeSound_new0 DowngradeSound_new
 #define DowngradeSound_init0 DowngradeSound_init
+#ifndef DowngradeSound_getResource
+#define DowngradeSound_getResource Sound_getResource
+#endif
+#ifndef DowngradeSound_getPlayerP
+#define DowngradeSound_getPlayerP Sound_getPlayerP
+#endif
+#ifndef DowngradeSound_setPlayerP
+#define DowngradeSound_setPlayerP Sound_setPlayerP
+#endif
+#ifndef DowngradeSound_getDuration
+#define DowngradeSound_getDuration Sound_getDuration
+#endif
+#ifndef DowngradeSound_run
+#define DowngradeSound_run Sound_run
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void DowngradeSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

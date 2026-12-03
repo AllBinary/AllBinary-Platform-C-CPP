@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/PolygonRasterizer.h"
+#if __has_include("org/allbinary/animation/PathParser.h")
 #include "org/allbinary/animation/PathParser.h"
+#endif
+#if __has_include("org/allbinary/animation/FixedPoint.h")
 #include "org/allbinary/animation/FixedPoint.h"
+#endif
 
 
 static PolygonRasterizer* PolygonRasterizer_instance;

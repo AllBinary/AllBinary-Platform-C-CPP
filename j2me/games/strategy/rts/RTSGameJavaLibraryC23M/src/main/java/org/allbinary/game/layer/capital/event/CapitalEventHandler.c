@@ -2,8 +2,12 @@
 #include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEventListenerInterface.h")
 #include "org/allbinary/game/layer/capital/event/CapitalEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEvent.h")
 #include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
+#endif
 
 
 

@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.h"
+#endif
 
 
 static RaceTrackGeographicMapCellTypeFactory* RaceTrackGeographicMapCellTypeFactory_instanceC;

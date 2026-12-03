@@ -114,7 +114,6 @@ public: NullCanvas();
     /*protected*/ public: void pointerReleased(int32_t x, int32_t y);
 
 
-    public: using Canvas::sizeChanged;
 };
 
             

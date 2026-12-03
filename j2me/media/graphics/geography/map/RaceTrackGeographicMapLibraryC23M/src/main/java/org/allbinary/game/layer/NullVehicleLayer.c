@@ -7,8 +7,12 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/layer/VehicleLayerInterface.h")
 #include "org/allbinary/game/layer/VehicleLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
 #include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
 
 
 NullVehicleLayer* NullVehicleLayer_NULL_VEHICLE_LAYER;

@@ -23,6 +23,9 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
 #include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
 #endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 #if __has_include("org/allbinary/game/layer/geographic/map/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/geographic/map/AllBinaryTiledLayer.h"
 #endif
@@ -40,6 +43,9 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
 #include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #endif
 
 

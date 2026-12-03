@@ -101,7 +101,7 @@ BasicArrayListS::BasicArrayListS(int32_t size) : BasicArrayList(NullUtil::getIns
 
                                     }
                                 
-this->objectArray= std::vector<Object>(size);
+this->objectArray= std::vector<Object*>(size);
     
 }
 

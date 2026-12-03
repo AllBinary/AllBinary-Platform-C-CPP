@@ -3,8 +3,12 @@
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

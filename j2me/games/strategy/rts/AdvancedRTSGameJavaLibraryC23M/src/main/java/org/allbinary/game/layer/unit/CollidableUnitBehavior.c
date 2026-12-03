@@ -17,7 +17,9 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
 #include "org/allbinary/game/layer/unit/UnitLayer.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
@@ -96,14 +98,8 @@
 #if __has_include("org/allbinary/string/RotationAnimation.h")
 #include "org/allbinary/string/RotationAnimation.h"
 #endif
-#if __has_include("java/util/RotationAnimation.h")
-#include "java/util/RotationAnimation.h"
-#elif __has_include("java/io/RotationAnimation.h")
-#include "java/io/RotationAnimation.h"
-#elif __has_include("java/lang/reflect/RotationAnimation.h")
-#include "java/lang/reflect/RotationAnimation.h"
-#elif __has_include("java/net/RotationAnimation.h")
-#include "java/net/RotationAnimation.h"
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
 #endif
 #if __has_include("org/allbinary/game/layer/unit/RotationAnimation.h")
 #include "org/allbinary/game/layer/unit/RotationAnimation.h"
@@ -162,14 +158,11 @@
 #if __has_include("org/allbinary/string/RotationAnimation.h")
 #include "org/allbinary/string/RotationAnimation.h"
 #endif
-#if __has_include("java/util/RotationAnimation.h")
-#include "java/util/RotationAnimation.h"
-#elif __has_include("java/io/RotationAnimation.h")
-#include "java/io/RotationAnimation.h"
-#elif __has_include("java/lang/reflect/RotationAnimation.h")
-#include "java/lang/reflect/RotationAnimation.h"
-#elif __has_include("java/net/RotationAnimation.h")
-#include "java/net/RotationAnimation.h"
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
 #endif
 #if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
 #include "org/allbinary/game/input/event/GameKeyEventFactory.h"
@@ -237,6 +230,9 @@
 #if __has_include("org/allbinary/string/UnitWaypointBehavior.h")
 #include "org/allbinary/string/UnitWaypointBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/layer/unit/UnitWaypointBehavior.h")
+#include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
+#endif
 
 
 typedef struct SimpleSteeringVisitor SimpleSteeringVisitor;
@@ -252,6 +248,9 @@ void SimpleSteeringVisitor_init(SimpleSteeringVisitor* this);
 void* SimpleSteeringVisitor_visit(SimpleSteeringVisitor* this, void* anyType);
 #ifndef SimpleSteeringVisitor_getList
 #define SimpleSteeringVisitor_getList SteeringVisitor_getList
+#endif
+#ifndef SimpleSteeringVisitor_getInstance
+#define SimpleSteeringVisitor_getInstance Visitor_getInstance
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SimpleSteeringVisitor_staticInit(void);
@@ -310,7 +309,7 @@ CollidableUnitBehavior* CollidableUnitBehavior_new(bool collidable) {
 void CollidableUnitBehavior_collideNone(CollidableUnitBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterfaceCompositeInterface) {
         CollidableUnitBehavior_chase(this, ownerLayer, collidableInterfaceCompositeInterface);
         AdvancedRTSGameLayer* rtsLayer = ((AdvancedRTSGameLayer*) collidableInterfaceCompositeInterface);
-        if (MultiPlayerGameLayer_getType(rtsLayer) == UnitLayer_getStaticType()) {
+        if (AllBinaryLayer_getType(rtsLayer) == UnitLayer_getStaticType()) {
             CollidableUnitBehavior_collideUnit(this, ownerLayer, ((UnitLayer*) rtsLayer));
         }
 }
@@ -326,7 +325,7 @@ static bool CollidableUnitBehavior_steer(CollidableUnitBehavior* this, Collidabl
         if (angle < 90 || angle > 270) {
             return true;
         } else if (angle >= 90 || angle <= 270) {
-            JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList(ownerUnitLayer), add, GameKeyEventFactory_getInstanceForKey(GameKeyEventFactory_getInstance(), ownerUnitLayer, (Canvas_staticInit(), Canvas_RIGHT)));
+            BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList(ownerUnitLayer), GameKeyEventFactory_getInstanceForKey(GameKeyEventFactory_getInstance(), ownerUnitLayer, (Canvas_staticInit(), Canvas_RIGHT)));
             return false;
         }
         java_throw(java_exception_new("Exception", "Error"));
@@ -336,7 +335,7 @@ static bool CollidableUnitBehavior_steer(CollidableUnitBehavior* this, Collidabl
 // throws Exception
 static void CollidableUnitBehavior_chase(CollidableUnitBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterfaceCompositeInterface) {
         AdvancedRTSGameLayer* rtsLayer = ((AdvancedRTSGameLayer*) collidableInterfaceCompositeInterface);
-        if (MultiPlayerGameLayer_getType(rtsLayer) == UnitLayer_getStaticType()) {
+        if (AllBinaryLayer_getType(rtsLayer) == UnitLayer_getStaticType()) {
             if (!BasicArrayList_contains(SteeringVisitor_getList(this->simpleSteeringVisitor), collidableInterfaceCompositeInterface)) {
                 BasicArrayList_add(SteeringVisitor_getList(this->simpleSteeringVisitor), collidableInterfaceCompositeInterface);
             }
@@ -353,48 +352,48 @@ static void CollidableUnitBehavior_chase(CollidableUnitBehavior* this, Collidabl
 void CollidableUnitBehavior_collideUnit(CollidableUnitBehavior* this, CollidableCompositeLayer* ownerLayer, UnitLayer* unitLayer) {
         UnitLayer* ownerUnitLayer = ((UnitLayer*) ownerLayer);
         BasicArrayList* partialPositionList = UnitLayer_getPartialpositionlist();
-        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) ownerUnitLayer->base.base.base.allBinaryGameLayerManagerP);
+        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) ownerUnitLayer->base.base.base.base.allBinaryGameLayerManagerP);
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
         BasicGeographicMap* basicGeographicMap = geographicMapInterface;
         DropCellPositionHistory* dropCellPositionHistory = DropCellPositionHistory_getInstance();
         TiledLayerUtil* tiledLayerUtil = TiledLayerUtil_getInstance();
         AllBinaryTiledLayer* tiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(basicGeographicMap);
-        if (CollidableCompositeLayer_getXP(ownerLayer) < MultiPlayerGameLayer_getXP(unitLayer) && CollidableCompositeLayer_getX2(ownerLayer) > MultiPlayerGameLayer_getXP(unitLayer)) {
-            int32_t diff = CollidableCompositeLayer_getWidth(ownerLayer) + 1;
+        if (AllBinaryLayer_getXP(ownerLayer) < AllBinaryLayer_getXP(unitLayer) && AllBinaryLayer_getX2(ownerLayer) > AllBinaryLayer_getXP(unitLayer)) {
+            int32_t diff = AllBinaryLayer_getWidth(ownerLayer) + 1;
             LayerPartialCellPositionsUtil_getAllDXY(this->layerPartialCellPositionsUtil, basicGeographicMap, ownerLayer, -diff, 0, partialPositionList);
             if (!DropCellPositionHistory_anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)) {
-                int32_t x = MultiPlayerGameLayer_getXP(unitLayer) - diff;
-                int32_t y = CollidableCompositeLayer_getYP(ownerLayer);
-                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, CollidableCompositeLayer_getWidth(ownerLayer));
-                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, CollidableCompositeLayer_getHeight(ownerLayer));
-                CollidableCompositeLayer_setPosition(ownerLayer, x, y, CollidableCompositeLayer_getZP(ownerLayer));
+                int32_t x = AllBinaryLayer_getXP(unitLayer) - diff;
+                int32_t y = AllBinaryLayer_getYP(ownerLayer);
+                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinaryLayer_getWidth(ownerLayer));
+                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinaryLayer_getHeight(ownerLayer));
+                AllBinaryLayer_setPosition(ownerLayer, x, y, AllBinaryLayer_getZP(ownerLayer));
             }
             LayerPartialCellPositionsUtil_getAllDXY(this->layerPartialCellPositionsUtil, basicGeographicMap, unitLayer, diff, 0, partialPositionList);
             if (!DropCellPositionHistory_anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)) {
-                int32_t x = MultiPlayerGameLayer_getXP(unitLayer) + diff;
-                int32_t y = MultiPlayerGameLayer_getYP(unitLayer);
-                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, MultiPlayerGameLayer_getWidth(unitLayer));
-                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, MultiPlayerGameLayer_getHeight(unitLayer));
-                MultiPlayerGameLayer_setPosition(unitLayer, x, y, MultiPlayerGameLayer_getZP(unitLayer));
+                int32_t x = AllBinaryLayer_getXP(unitLayer) + diff;
+                int32_t y = AllBinaryLayer_getYP(unitLayer);
+                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinaryLayer_getWidth(unitLayer));
+                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinaryLayer_getHeight(unitLayer));
+                AllBinaryLayer_setPosition(unitLayer, x, y, AllBinaryLayer_getZP(unitLayer));
             }
         }
-        if (CollidableCompositeLayer_getYP(ownerLayer) < MultiPlayerGameLayer_getYP(unitLayer) && CollidableCompositeLayer_getY2(ownerLayer) > MultiPlayerGameLayer_getYP(unitLayer)) {
-            int32_t diff = CollidableCompositeLayer_getHeight(ownerLayer) + 1;
+        if (AllBinaryLayer_getYP(ownerLayer) < AllBinaryLayer_getYP(unitLayer) && AllBinaryLayer_getY2(ownerLayer) > AllBinaryLayer_getYP(unitLayer)) {
+            int32_t diff = AllBinaryLayer_getHeight(ownerLayer) + 1;
             LayerPartialCellPositionsUtil_getAllDXY(this->layerPartialCellPositionsUtil, basicGeographicMap, ownerLayer, 0, -diff, partialPositionList);
             if (!DropCellPositionHistory_anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)) {
-                int32_t x = CollidableCompositeLayer_getXP(ownerLayer);
-                int32_t y = MultiPlayerGameLayer_getYP(unitLayer) - diff;
-                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, CollidableCompositeLayer_getWidth(ownerLayer));
-                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, CollidableCompositeLayer_getHeight(ownerLayer));
-                CollidableCompositeLayer_setPosition(ownerLayer, x, y, CollidableCompositeLayer_getZP(ownerLayer));
+                int32_t x = AllBinaryLayer_getXP(ownerLayer);
+                int32_t y = AllBinaryLayer_getYP(unitLayer) - diff;
+                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinaryLayer_getWidth(ownerLayer));
+                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinaryLayer_getHeight(ownerLayer));
+                AllBinaryLayer_setPosition(ownerLayer, x, y, AllBinaryLayer_getZP(ownerLayer));
             }
             LayerPartialCellPositionsUtil_getAllDXY(this->layerPartialCellPositionsUtil, basicGeographicMap, unitLayer, 0, diff, partialPositionList);
             if (!DropCellPositionHistory_anyCellPositionWithDrop(dropCellPositionHistory, partialPositionList)) {
-                int32_t x = MultiPlayerGameLayer_getXP(unitLayer);
-                int32_t y = MultiPlayerGameLayer_getYP(unitLayer) + diff;
-                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, MultiPlayerGameLayer_getWidth(unitLayer));
-                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, MultiPlayerGameLayer_getHeight(unitLayer));
-                MultiPlayerGameLayer_setPosition(unitLayer, x, y, MultiPlayerGameLayer_getZP(unitLayer));
+                int32_t x = AllBinaryLayer_getXP(unitLayer);
+                int32_t y = AllBinaryLayer_getYP(unitLayer) + diff;
+                x = TiledLayerUtil_keepOnMapX(tiledLayerUtil, tiledLayer, x, AllBinaryLayer_getWidth(unitLayer));
+                y = TiledLayerUtil_keepOnMapY(tiledLayerUtil, tiledLayer, y, AllBinaryLayer_getHeight(unitLayer));
+                AllBinaryLayer_setPosition(unitLayer, x, y, AllBinaryLayer_getZP(unitLayer));
             }
         }
 }

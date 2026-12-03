@@ -50,6 +50,9 @@ void OpenGLESDeviceImageTranslate_init(OpenGLESDeviceImageTranslate* this);
 void OpenGLESDeviceImageTranslate_translate(OpenGLESDeviceImageTranslate* this, GL10* gl, OpenGLESImage* openGLESImage, float x, float y);
 
 void OpenGLESDeviceImageTranslate_translate2(OpenGLESDeviceImageTranslate* this, GL10* gl, OpenGLESImage* openGLESImage);
+#ifndef OpenGLESDeviceImageTranslate_getInstance
+#define OpenGLESDeviceImageTranslate_getInstance OpenGLESImageTranslate_getInstance
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OpenGLESDeviceImageTranslate_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

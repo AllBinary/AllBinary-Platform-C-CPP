@@ -9,8 +9,12 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -50,14 +54,8 @@
 #if __has_include("org/allbinary/logic/PrimitiveLongUtil.h")
 #include "org/allbinary/logic/PrimitiveLongUtil.h"
 #endif
-#if __has_include("java/util/PrimitiveLongUtil.h")
-#include "java/util/PrimitiveLongUtil.h"
-#elif __has_include("java/io/PrimitiveLongUtil.h")
-#include "java/io/PrimitiveLongUtil.h"
-#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
-#include "java/lang/reflect/PrimitiveLongUtil.h"
-#elif __has_include("java/net/PrimitiveLongUtil.h")
-#include "java/net/PrimitiveLongUtil.h"
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
@@ -92,14 +90,8 @@
 #if __has_include("org/allbinary/logic/PrimitiveLongUtil.h")
 #include "org/allbinary/logic/PrimitiveLongUtil.h"
 #endif
-#if __has_include("java/util/PrimitiveLongUtil.h")
-#include "java/util/PrimitiveLongUtil.h"
-#elif __has_include("java/io/PrimitiveLongUtil.h")
-#include "java/io/PrimitiveLongUtil.h"
-#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
-#include "java/lang/reflect/PrimitiveLongUtil.h"
-#elif __has_include("java/net/PrimitiveLongUtil.h")
-#include "java/net/PrimitiveLongUtil.h"
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #endif
 
 
@@ -137,7 +129,7 @@ static void MultiSelectPaintable_initFields(MultiSelectPaintable* this) {
     this->totalCharArray = NullUtil_getInstance()->NULL_CHAR_ARRAY;
     this->rootNamesString = StringUtil_getInstance()->EMPTY_STRING;
     this->TOTAL = "Total Selected: ";
-    this->backgroundColor = JAVA_CALL(BasicColorFactory_getInstance()->GREY, intValue);
+    this->backgroundColor = BasicColor_intValue(BasicColorFactory_getInstance()->GREY);
     this->totalWidth = 0;
     this->textLine2Y = 0;
 }

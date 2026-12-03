@@ -2,11 +2,21 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#endif
 
 
 

@@ -2,7 +2,9 @@
 #include "org/allbinary/input/motion/button/TouchButtonsListBuilder.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#endif
 
 
 

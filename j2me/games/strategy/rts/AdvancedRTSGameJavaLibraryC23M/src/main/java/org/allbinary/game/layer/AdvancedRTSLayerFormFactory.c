@@ -5,8 +5,12 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #include "org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.h"
+#if __has_include("org/allbinary/game/layer/RTSScrollSelectionFormFactory.h")
 #include "org/allbinary/game/layer/RTSScrollSelectionFormFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#endif
 
 
 

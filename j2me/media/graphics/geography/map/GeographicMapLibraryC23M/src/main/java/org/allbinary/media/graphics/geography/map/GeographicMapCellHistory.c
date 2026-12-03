@@ -16,8 +16,12 @@
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
 #if __has_include("javax/microedition/lcdui/Font.h")
 #include "javax/microedition/lcdui/Font.h"
 #endif
@@ -102,7 +106,7 @@ static void GeographicMapCellHistory_initFields(GeographicMapCellHistory* this) 
     this->totalVisited = 0;
     this->halfWidth = 0;
     this->fontHeight = 0;
-    this->RED = JAVA_CALL(BasicColorFactory_getInstance()->RED, intValue);
+    this->RED = BasicColor_intValue(BasicColorFactory_getInstance()->RED);
 }
 
 

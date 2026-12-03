@@ -20,7 +20,9 @@
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/emulator/device/TrueTypeFontUtilBase.h")
 #include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+#endif
 #if __has_include("org/allbinary/data/resource/ResourceUtil.h")
 #include "org/allbinary/data/resource/ResourceUtil.h"
 #endif
@@ -41,6 +43,138 @@
 #endif
 #if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/emulator/device/GPoint.h")
+#include "org/allbinary/emulator/device/GPoint.h"
+#endif
+#if __has_include("javax/microedition/khronos/opengles/GPoint.h")
+#include "javax/microedition/khronos/opengles/GPoint.h"
+#endif
+#if __has_include("javax/microedition/lcdui/GPoint.h")
+#include "javax/microedition/lcdui/GPoint.h"
+#endif
+#if __has_include("javax/microedition/lcdui/GPoint.h")
+#include "javax/microedition/lcdui/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/GPoint.h")
+#include "org/eclipse/swt/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/GPoint.h")
+#include "org/eclipse/swt/graphics/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/GPoint.h")
+#include "org/eclipse/swt/graphics/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/GPoint.h")
+#include "org/eclipse/swt/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/GPoint.h")
+#include "org/allbinary/GPoint.h"
+#endif
+#if __has_include("org/allbinary/data/resource/GPoint.h")
+#include "org/allbinary/data/resource/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/GPoint.h")
+#include "org/allbinary/graphics/color/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/GPoint.h")
+#include "org/allbinary/graphics/color/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/GPoint.h")
+#include "org/allbinary/graphics/displayable/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/GPoint.h")
+#include "org/allbinary/graphics/opengles/GPoint.h"
+#endif
+#if __has_include("org/allbinary/image/GPoint.h")
+#include "org/allbinary/image/GPoint.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/GPoint.h")
+#include "org/allbinary/image/opengles/GPoint.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/GPoint.h")
+#include "org/allbinary/logic/communication/log/GPoint.h"
+#endif
+#if __has_include("org/allbinary/string/GPoint.h")
+#include "org/allbinary/string/GPoint.h"
+#endif
+#if __has_include("org/allbinary/string/GPoint.h")
+#include "org/allbinary/string/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/emulator/device/GPoint.h")
+#include "org/allbinary/emulator/device/GPoint.h"
+#endif
+#if __has_include("javax/microedition/khronos/opengles/GPoint.h")
+#include "javax/microedition/khronos/opengles/GPoint.h"
+#endif
+#if __has_include("javax/microedition/lcdui/GPoint.h")
+#include "javax/microedition/lcdui/GPoint.h"
+#endif
+#if __has_include("javax/microedition/lcdui/GPoint.h")
+#include "javax/microedition/lcdui/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/GPoint.h")
+#include "org/eclipse/swt/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/GPoint.h")
+#include "org/eclipse/swt/graphics/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/GPoint.h")
+#include "org/eclipse/swt/graphics/GPoint.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/GPoint.h")
+#include "org/eclipse/swt/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/GPoint.h")
+#include "org/allbinary/GPoint.h"
+#endif
+#if __has_include("org/allbinary/data/resource/GPoint.h")
+#include "org/allbinary/data/resource/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/GPoint.h")
+#include "org/allbinary/graphics/color/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/GPoint.h")
+#include "org/allbinary/graphics/color/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/GPoint.h")
+#include "org/allbinary/graphics/displayable/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/GPoint.h")
+#include "org/allbinary/graphics/opengles/GPoint.h"
+#endif
+#if __has_include("org/allbinary/image/GPoint.h")
+#include "org/allbinary/image/GPoint.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/GPoint.h")
+#include "org/allbinary/image/opengles/GPoint.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/GPoint.h")
+#include "org/allbinary/logic/communication/log/GPoint.h"
+#endif
+#if __has_include("org/allbinary/string/GPoint.h")
+#include "org/allbinary/string/GPoint.h"
+#endif
+#if __has_include("org/allbinary/string/GPoint.h")
+#include "org/allbinary/string/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
 #endif
 
 
@@ -156,7 +290,7 @@ void TrueTypeFontUtil_saveFontAtlasAsFile(TrueTypeFontUtil* this) {
         }
         imageData->transparentPixel = ImageData_getPixel(imageData, 0, 0);
         imageLoader->data = ((ImageData**) java_array_from(sizeof(ImageData*), sizeof((ImageData*[]){ imageData }) / sizeof(ImageData*), (ImageData*[]){ imageData }));
-        ImageLoader_save(imageLoader, java_concat(CommonSeps_getInstance()->PERIOD, java_string_of(CanvasStrings_getInstance()->FONT_ATLAS)), (SWT_staticInit(), SWT_IMAGE_PNG));
+        ImageLoader_save(imageLoader, java_concat(CommonSeps_getInstance()->PERIOD, CanvasStrings_getInstance()->FONT_ATLAS), (SWT_staticInit(), SWT_IMAGE_PNG));
 }
 
 
@@ -177,8 +311,8 @@ Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filena
         for (int32_t index = 0; index < this->base.size; index++) {
             this->base.characterArray[0] = ((uint16_t (*)(const void*, ...)) java_method_of((this->base.pattern), "charAt"))((this->base.pattern), index);
             this->base._characterWidth[index] = Rectangle_getMaxX(bounds);
-            if (Rectangle_getMaxY(bounds) - JAVA_CALL(Rectangle_getPoint(bounds), getX) > biggestHeight) {
-                biggestHeight = Rectangle_getMaxY(bounds) - JAVA_CALL(Rectangle_getPoint(bounds), getX);
+            if (Rectangle_getMaxY(bounds) - GPoint_getX(Rectangle_getPoint(bounds)) > biggestHeight) {
+                biggestHeight = Rectangle_getMaxY(bounds) - GPoint_getX(Rectangle_getPoint(bounds));
             }
             x = (index % this->base.CELLS_PER_ROW) * cellSize;
             x += (cellSize >> 1);
@@ -220,7 +354,7 @@ int32_t* TrueTypeFontUtil_getFontWidths(TrueTypeFontUtil* this, const char* file
             if (this->base.characterArray[0] == u' ') {
                 this->base._characterWidth[index] = (fontSize / 4);
             } else {
-                int32_t shortPatternIndex = ((int32_t (*)(const void*, ...)) java_method_of((this->base.shortPattern), "indexOf"))((this->base.shortPattern), this->base.characterArray[0]);
+                int32_t shortPatternIndex = java_string_indexOf(this->base.shortPattern, this->base.characterArray[0]);
                 int32_t w = ((int32_t) (this->widthFloatArray[shortPatternIndex] / 75.0f)) + 19;
                 this->base._characterWidth[index] = w;
                 if (this->base.characterArray[0] == u'.' || this->base.characterArray[0] == u'1') {

@@ -53,6 +53,9 @@ int32_t CharacterFrictionProperties_getAIR_FRICTION_NOMINATOR(CharacterFrictionP
 int32_t CharacterFrictionProperties_getCOLLISION_FRICTION_NOMINATOR(CharacterFrictionProperties* this);
 #define CharacterFrictionProperties_new3 CharacterFrictionProperties_new
 #define CharacterFrictionProperties_init3 CharacterFrictionProperties_init
+#ifndef CharacterFrictionProperties_friction
+#define CharacterFrictionProperties_friction FrictionProperties_friction
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void CharacterFrictionProperties_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

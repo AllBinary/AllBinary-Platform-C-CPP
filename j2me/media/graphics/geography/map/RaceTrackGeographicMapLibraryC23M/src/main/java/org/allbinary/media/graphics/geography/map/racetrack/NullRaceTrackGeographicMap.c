@@ -7,9 +7,15 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
 
 
 NullRaceTrackGeographicMap* NullRaceTrackGeographicMap_NULL_RACE_TRACK_GEOGRAPHIC_MAP;

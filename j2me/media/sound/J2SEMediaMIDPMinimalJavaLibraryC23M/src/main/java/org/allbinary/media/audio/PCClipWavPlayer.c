@@ -9,24 +9,176 @@
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/thread/MusicThreadPool.h"
+#if __has_include("org/allbinary/media/audio/BasicPlayer.h")
 #include "org/allbinary/media/audio/BasicPlayer.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullAudioFormat.h")
 #include "org/allbinary/media/audio/NullAudioFormat.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullClip.h")
 #include "org/allbinary/media/audio/NullClip.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullControl.h")
 #include "org/allbinary/media/audio/NullControl.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
-#if __has_include("org/allbinary/thread/MusicThreadPool.h")
-#include "org/allbinary/thread/MusicThreadPool.h"
+#if __has_include("org/allbinary/media/audio/ThreadPool.h")
+#include "org/allbinary/media/audio/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/ThreadPool.h")
+#include "org/allbinary/logic/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/ThreadPool.h")
+#include "org/allbinary/logic/communication/log/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/ThreadPool.h")
+#include "org/allbinary/logic/communication/log/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ThreadPool.h")
+#include "org/allbinary/logic/string/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
-#if __has_include("org/allbinary/thread/MusicThreadPool.h")
-#include "org/allbinary/thread/MusicThreadPool.h"
+#if __has_include("org/allbinary/media/audio/ThreadPool.h")
+#include "org/allbinary/media/audio/ThreadPool.h"
 #endif
-#if __has_include("org/allbinary/thread/MusicThreadPool.h")
-#include "org/allbinary/thread/MusicThreadPool.h"
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/ThreadPool.h")
+#include "org/allbinary/logic/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/ThreadPool.h")
+#include "org/allbinary/logic/communication/log/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/ThreadPool.h")
+#include "org/allbinary/logic/communication/log/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ThreadPool.h")
+#include "org/allbinary/logic/string/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ThreadPool.h")
+#include "org/allbinary/media/audio/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/microedition/media/ThreadPool.h")
+#include "javax/microedition/media/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("javax/sound/sampled/ThreadPool.h")
+#include "javax/sound/sampled/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/ThreadPool.h")
+#include "org/allbinary/logic/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/ThreadPool.h")
+#include "org/allbinary/logic/communication/log/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/ThreadPool.h")
+#include "org/allbinary/logic/communication/log/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ThreadPool.h")
+#include "org/allbinary/logic/string/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
 #endif
 #if __has_include("org/allbinary/media/audio/Type.h")
 #include "org/allbinary/media/audio/Type.h"
@@ -192,7 +344,7 @@ PCClipWavPlayer* PCClipWavPlayer_new(InputStream* inputStream) {
 
 
 void PCClipWavPlayer_close(PCClipWavPlayer* this) {
-        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon1_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon1_initFields(java_anon_new); }));
+        ThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon1_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon1_initFields(java_anon_new); }));
 }
 
 
@@ -212,7 +364,7 @@ const char* PCClipWavPlayer_getContentType(PCClipWavPlayer* this) {
 // throws MediaException
 // synchronized
 void PCClipWavPlayer_start(PCClipWavPlayer* this) {
-        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon2_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon2_initFields(java_anon_new); }));
+        ThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon2_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon2_initFields(java_anon_new); }));
 }
 
 
@@ -237,7 +389,7 @@ static Clip* PCClipWavPlayer_create(PCClipWavPlayer* this, AudioInputStream* aud
 // throws MediaException
 // synchronized
 void PCClipWavPlayer_stop(PCClipWavPlayer* this) {
-        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon3_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon3_initFields(java_anon_new); }));
+        ThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon3_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon3_initFields(java_anon_new); }));
 }
 
 
@@ -285,9 +437,9 @@ int64_t PCClipWavPlayer_getDuration(PCClipWavPlayer* this) {
 
 void PCClipWavPlayer_update(PCClipWavPlayer* this, LineEvent* event) {
         if (java_object_equals(LineEvent_getType(event), JAVA_BOX((LineEvent_staticInit(), LineEvent_Type)->STOP))) {
-            int32_t size = ((int32_t) (intptr_t) JAVA_CALL(this->base.listenersList, size));
+            int32_t size = BasicArrayList_size(this->base.listenersList);
             for (int32_t index = 0; index < size; index++) {
-                PlayerListener* listener = ((PlayerListener*) JAVA_CALL(this->base.listenersList, get, size));
+                PlayerListener* listener = ((PlayerListener*) BasicArrayList_get(this->base.listenersList, size));
                 PlayerListener_playerUpdate(listener, this, (PlayerListener_staticInit(), PlayerListener_END_OF_MEDIA), nullptr);
             }
         }

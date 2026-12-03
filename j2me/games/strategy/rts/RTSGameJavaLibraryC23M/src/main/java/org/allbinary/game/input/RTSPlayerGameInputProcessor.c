@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/RTSPlayerGameInputProcessor.h"
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#endif
 
 
 

@@ -59,6 +59,81 @@ void PositionWidget_paint(PositionWidget* this, Graphics* graphics);
 const char* PositionWidget_toString(int32_t position);
 #define PositionWidget_new4 PositionWidget_new
 #define PositionWidget_init4 PositionWidget_init
+#ifndef PositionWidget_updateMeasurement
+#define PositionWidget_updateMeasurement BasicHud_updateMeasurement
+#endif
+#ifndef PositionWidget_getLocation
+#define PositionWidget_getLocation BasicHud_getLocation
+#endif
+#ifndef PositionWidget_getDirection
+#define PositionWidget_getDirection BasicHud_getDirection
+#endif
+#ifndef PositionWidget_getHudGraphicsPositionWH
+#define PositionWidget_getHudGraphicsPositionWH BasicHud_getHudGraphicsPositionWH
+#endif
+#ifndef PositionWidget_onEvent
+#define PositionWidget_onEvent BasicHud_onEvent
+#endif
+#ifndef PositionWidget_onDisplayChangeEvent
+#define PositionWidget_onDisplayChangeEvent BasicHud_onDisplayChangeEvent
+#endif
+#ifndef PositionWidget_getPoint
+#define PositionWidget_getPoint BasicHud_getPoint
+#endif
+#ifndef PositionWidget_getBufferZone
+#define PositionWidget_getBufferZone BasicHud_getBufferZone
+#endif
+#ifndef PositionWidget_setBufferZone
+#define PositionWidget_setBufferZone BasicHud_setBufferZone
+#endif
+#ifndef PositionWidget_setLocation
+#define PositionWidget_setLocation BasicHud_setLocation
+#endif
+#ifndef PositionWidget_setDirection
+#define PositionWidget_setDirection BasicHud_setDirection
+#endif
+#ifndef PositionWidget_getHudGraphicsPosition
+#define PositionWidget_getHudGraphicsPosition BasicHud_getHudGraphicsPosition
+#endif
+#ifndef PositionWidget_getColor
+#define PositionWidget_getColor BasicHud_getColor
+#endif
+#ifndef PositionWidget_getX
+#define PositionWidget_getX BasicHud_getX
+#endif
+#ifndef PositionWidget_setX
+#define PositionWidget_setX BasicHud_setX
+#endif
+#ifndef PositionWidget_setBasicColorP
+#define PositionWidget_setBasicColorP BasicHud_setBasicColorP
+#endif
+#ifndef PositionWidget_getBasicColorP
+#define PositionWidget_getBasicColorP BasicHud_getBasicColorP
+#endif
+#ifndef PositionWidget_setY
+#define PositionWidget_setY BasicHud_setY
+#endif
+#ifndef PositionWidget_getY
+#define PositionWidget_getY BasicHud_getY
+#endif
+#ifndef PositionWidget_paintSSO
+#define PositionWidget_paintSSO BasicHud_paintSSO
+#endif
+#ifndef PositionWidget_paintSSOO
+#define PositionWidget_paintSSOO BasicHud_paintSSOO
+#endif
+#ifndef PositionWidget_paintDXY
+#define PositionWidget_paintDXY BasicHud_paintDXY
+#endif
+#ifndef PositionWidget_paintDX
+#define PositionWidget_paintDX BasicHud_paintDX
+#endif
+#ifndef PositionWidget_paintOffsetAndLength
+#define PositionWidget_paintOffsetAndLength BasicHud_paintOffsetAndLength
+#endif
+#ifndef PositionWidget_paintString
+#define PositionWidget_paintString BasicHud_paintString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PositionWidget_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

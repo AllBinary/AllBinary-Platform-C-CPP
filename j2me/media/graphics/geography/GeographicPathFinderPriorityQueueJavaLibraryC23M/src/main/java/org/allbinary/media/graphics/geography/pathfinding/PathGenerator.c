@@ -3,10 +3,18 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#endif
 
 
 static PathGenerator* PathGenerator_SINGLETON;

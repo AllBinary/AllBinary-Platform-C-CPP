@@ -107,7 +107,7 @@ void VisibleCellPositionsSingleton_init(VisibleCellPositionsSingleton* this) {
     VisibleCellPositionsSingleton_register();
     VisibleCellPositionsSingleton_initFields(this);
         BasicEventHandler_addListenerInterface(LocalPlayerBuildingEventHandler_getInstance(), this);
-        ScrollMapEventHandler_addListenerInterface(ScrollMapEventHandler_getInstance(), this);
+        BasicEventHandler_addListenerInterface(ScrollMapEventHandler_getInstance(), this);
 }
 
 VisibleCellPositionsSingleton* VisibleCellPositionsSingleton_new(void) {

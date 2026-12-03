@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h"
+#endif
 
 
 

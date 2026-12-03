@@ -2,7 +2,9 @@
 #include "org/allbinary/game/input/RTSLayerFormFactory.h"
 #include "org/allbinary/game/layer/RTSLayer.h"
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#if __has_include("org/allbinary/game/input/RTSLayerFormFactoryInterface.h")
 #include "org/allbinary/game/input/RTSLayerFormFactoryInterface.h"
+#endif
 
 
 

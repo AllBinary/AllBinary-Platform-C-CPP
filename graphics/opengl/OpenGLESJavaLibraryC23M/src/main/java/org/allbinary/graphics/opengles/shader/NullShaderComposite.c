@@ -4,11 +4,21 @@
 #include "org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h"
 #include "org/allbinary/graphics/opengles/OpenGLCapabilities.h"
 #include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderComposite.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
 #include "org/allbinary/graphics/opengles/shader/Shader.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
 #include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h")
 #include "org/allbinary/graphics/opengles/shader/ModelViewProjection.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLCapabilities.h")
 #include "org/allbinary/graphics/opengles/OpenGLCapabilities.h"
 #endif

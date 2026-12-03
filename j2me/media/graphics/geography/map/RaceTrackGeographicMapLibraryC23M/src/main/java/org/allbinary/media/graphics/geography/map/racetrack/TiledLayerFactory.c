@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/racetrack/TiledLayerFactory.h"
 #include "javax/microedition/lcdui/game/TiledLayer.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
 
 
 

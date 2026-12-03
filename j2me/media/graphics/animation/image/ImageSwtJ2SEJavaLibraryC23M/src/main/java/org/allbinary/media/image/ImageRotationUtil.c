@@ -7,8 +7,12 @@
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/eclipse/swt/graphics/GC.h"
 #include "org/microemu/device/swt/SwtMutableImage.h"
+#if __has_include("org/allbinary/media/image/ImageSwtRotationUtil.h")
 #include "org/allbinary/media/image/ImageSwtRotationUtil.h"
+#endif
+#if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #endif

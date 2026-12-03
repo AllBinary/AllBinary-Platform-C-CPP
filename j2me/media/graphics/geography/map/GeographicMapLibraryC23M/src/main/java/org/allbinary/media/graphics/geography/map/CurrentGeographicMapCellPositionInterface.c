@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/CurrentGeographicMapCellPositionInterface.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
 
 
 

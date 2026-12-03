@@ -10,7 +10,9 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h")
 #include "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

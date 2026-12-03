@@ -42,14 +42,30 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AdvancedRTSProperties.h")
 #include "org/allbinary/game/layer/AdvancedRTSProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
 #include "org/allbinary/game/layer/RTSLayerUtil.h"
+#endif
 #if __has_include("org/allbinary/game/identification/GroupFactory.h")
 #include "org/allbinary/game/identification/GroupFactory.h"
 #endif
@@ -212,14 +228,8 @@
 #if __has_include("org/allbinary/view/RotationAnimation.h")
 #include "org/allbinary/view/RotationAnimation.h"
 #endif
-#if __has_include("java/util/RotationAnimation.h")
-#include "java/util/RotationAnimation.h"
-#elif __has_include("java/io/RotationAnimation.h")
-#include "java/io/RotationAnimation.h"
-#elif __has_include("java/lang/reflect/RotationAnimation.h")
-#include "java/lang/reflect/RotationAnimation.h"
-#elif __has_include("java/net/RotationAnimation.h")
-#include "java/net/RotationAnimation.h"
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
 #endif
 #if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
@@ -235,6 +245,30 @@
 #endif
 #if __has_include("org/allbinary/direction/DirectionFactory.h")
 #include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
 #endif
 #if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h")
 #include "org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h"
@@ -316,7 +350,7 @@ void AdvancedRTSGameLayer_init(AdvancedRTSGameLayer* this, RemoteInfo* remoteInf
     AdvancedRTSGameLayer_register();
         RTSLayer_init(&this->base, remoteInfo, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition);
         AdvancedRTSGameLayer_initFields(this);
-        MultiPlayerGameLayer_setVisible((void*) this, false);
+        AllBinaryLayer_setVisible((void*) this, false);
         AdvancedRTSGameLayer_setWaypointBehavior(this, WaypointBehaviorBase_new());
         this->shakeListener = advancedRTSProperties->shakeListener;
         this->vibration = advancedRTSProperties->vibration;
@@ -334,16 +368,16 @@ AdvancedRTSGameLayer* AdvancedRTSGameLayer_new(RemoteInfo* remoteInfo, PathFindi
 // throws Exception
 void AdvancedRTSGameLayer_updateWaypointBehavior(AdvancedRTSGameLayer* this, BasicGeographicMap* geographicMapInterface) {
         RTSLayer_updateWaypointBehavior((&this->base), geographicMapInterface);
-        WaypointBase_setAllBinaryGameLayerManager(WaypointBehaviorBase_getWaypoint(AdvancedRTSGameLayer_getWaypointBehavior(this)), this->base.base.allBinaryGameLayerManagerP);
+        WaypointBase_setAllBinaryGameLayerManager(WaypointBehaviorBase_getWaypoint(AdvancedRTSGameLayer_getWaypointBehavior(this)), this->base.base.base.allBinaryGameLayerManagerP);
 }
 
 
 void AdvancedRTSGameLayer_initVisibility(AdvancedRTSGameLayer* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface) {
         AdvancedRTSPlayerLayerInterface* advancedRTSPlayerLayerInterface = ((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface);
         if (AdvancedRTSPlayerLayerInterface_isLocalPlayer(advancedRTSPlayerLayerInterface) || AdvancedRTSPlayerLayerInterface_getGameType(advancedRTSPlayerLayerInterface) == GameTypeFactory_getInstance()->BOT) {
-            MultiPlayerGameLayer_setVisible((void*) this, true);
+            AllBinaryLayer_setVisible((void*) this, true);
         } else {
-            MultiPlayerGameLayer_setVisible((void*) this, false);
+            AllBinaryLayer_setVisible((void*) this, false);
         }
 }
 
@@ -406,7 +440,7 @@ WaypointRunnableLogHelper* AdvancedRTSGameLayer_getWaypointRunnableLogHelper(Adv
 bool AdvancedRTSGameLayer_shouldAddWaypointFromBuilding(AdvancedRTSGameLayer* this) {
         if (this->parentLayer != (NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER)) {
             AdvancedRTSGameLayer* parentAdvancedRTSGameLayer = ((AdvancedRTSGameLayer*) this->parentLayer);
-            if (MultiPlayerGameLayer_getType(parentAdvancedRTSGameLayer) != 1) {
+            if (AllBinaryLayer_getType(parentAdvancedRTSGameLayer) != 1) {
                 return true;
             }
         }
@@ -415,7 +449,7 @@ bool AdvancedRTSGameLayer_shouldAddWaypointFromBuilding(AdvancedRTSGameLayer* th
 
 
 bool AdvancedRTSGameLayer_isWaypointListEmptyOrOnlyTargets(AdvancedRTSGameLayer* this) {
-        if (MultiPlayerGameLayer_getType((void*) this) != 1) {
+        if (AllBinaryLayer_getType((void*) this) != 1) {
             return true;
         }
         return false;
@@ -427,19 +461,19 @@ bool AdvancedRTSGameLayer_buildingChase(AdvancedRTSGameLayer* this, AllBinaryLay
         GeographicMapCellPosition* geographicMapCellPosition = RTSLayer_getCurrentGeographicMapCellPosition((void*) this);
         Direction* buildingDirection = GeographicMapDirectionUtil_getDirectionFromCellPositionToAdjacentCellPosition(GeographicMapDirectionUtil_getInstance(), geographicMapCellPosition, cellPosition);
         AngleInfo* angleInfo = RotationAnimation_getAngleInfoP(RTSLayer_getRotationAnimationInterface((void*) this));
-        int32_t angle = FrameUtil_adjustAngleToFrameAngle(FrameUtil_getInstance(), AngleInfo_getAngle(angleInfo) + 90);
+        int32_t angle = FrameUtil_adjustAngleToFrameAngle(FrameUtil_getInstance(), ((int32_t) AngleInfo_getAngle(angleInfo)) + 90);
         GameKeyEventFactory* gameKeyEventFactory = GameKeyEventFactory_getInstance();
         if (buildingDirection == DirectionFactory_getInstance()->UP) {
             RTSLayer2LogHelper_buildingAbove(this->base.rtsLayer2LogHelper, this);
             if (angle > 180 && angle < 360) {
                 RTSLayer2LogHelper_buildingChaseLeft(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
                 if (angle <= 190) {
                     return true;
                 }
             } else {
                 RTSLayer2LogHelper_buildingChaseRight(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
                 if (angle >= 170) {
                     return true;
                 }
@@ -448,13 +482,13 @@ bool AdvancedRTSGameLayer_buildingChase(AdvancedRTSGameLayer* this, AllBinaryLay
             RTSLayer2LogHelper_buildingDown(this->base.rtsLayer2LogHelper, this);
             if (angle > 180 && angle < 360) {
                 RTSLayer2LogHelper_buildingChaseLeft(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
                 if (angle > 315) {
                     return true;
                 }
             } else {
                 RTSLayer2LogHelper_buildingChaseRight(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
                 if (angle < 45) {
                     return true;
                 }
@@ -463,13 +497,13 @@ bool AdvancedRTSGameLayer_buildingChase(AdvancedRTSGameLayer* this, AllBinaryLay
             RTSLayer2LogHelper_buildingLeft(this->base.rtsLayer2LogHelper);
             if (angle > 90 && angle < 270) {
                 RTSLayer2LogHelper_buildingChaseDown(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
                 if (angle < 135) {
                     return true;
                 }
             } else {
                 RTSLayer2LogHelper_buildingChaseUp(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
                 if (angle > 45) {
                     return true;
                 }
@@ -478,13 +512,13 @@ bool AdvancedRTSGameLayer_buildingChase(AdvancedRTSGameLayer* this, AllBinaryLay
             RTSLayer2LogHelper_buildingRight(this->base.rtsLayer2LogHelper);
             if (angle > 90 && angle < 270) {
                 RTSLayer2LogHelper_buildingChaseDown(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_RIGHT)));
                 if (angle > 225) {
                     return true;
                 }
             } else {
                 RTSLayer2LogHelper_buildingChaseUp(this->base.rtsLayer2LogHelper, this, angle);
-                JAVA_CALL(MultiPlayerGameLayer_getGameKeyEventList((void*) this), add, GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
+                BasicArrayList_add(AllBinaryGameLayer_getGameKeyEventList((void*) this), GameKeyEventFactory_getInstanceForKey(gameKeyEventFactory, this, (Canvas_staticInit(), Canvas_LEFT)));
                 if (angle < 315 && angle > 180) {
                     return true;
                 }
@@ -498,7 +532,7 @@ bool AdvancedRTSGameLayer_buildingChase(AdvancedRTSGameLayer* this, AllBinaryLay
 
 // throws Exception
 BasicArrayList* AdvancedRTSGameLayer_getSurroundingGeographicMapCellPositionList(AdvancedRTSGameLayer* this) {
-        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.base.allBinaryGameLayerManagerP);
+        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.base.base.allBinaryGameLayerManagerP);
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
         GeographicMapCellPositionAreaBase_update(this->base.geographicMapCellPositionAreaBase, geographicMapInterface);
         return GeographicMapCellPositionAreaBase_getSurroundingGeographicMapCellPositionList(this->base.geographicMapCellPositionAreaBase);
@@ -530,7 +564,7 @@ void AdvancedRTSGameLayer_onDestroyed(AdvancedRTSGameLayer* this, DestroyedEvent
                 WaypointBase_reset(waypoint);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.base.logUtil, put, this->base.base.commonStrings->EXCEPTION, this, "onDestroyed", e);
+            JAVA_CALL(this->base.base.base.base.base.base.base.logUtil, put, this->base.base.base.base.base.commonStrings->EXCEPTION, this, "onDestroyed", e);
         } JAVA_END_TRY;
 }
 

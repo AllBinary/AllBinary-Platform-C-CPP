@@ -45,6 +45,24 @@ UnitGameInputProcessor* UnitGameInputProcessor_new(UnitLayer* unitLayer);
 void UnitGameInputProcessor_init(UnitGameInputProcessor* this, UnitLayer* unitLayer);
 #define UnitGameInputProcessor_new1 UnitGameInputProcessor_new
 #define UnitGameInputProcessor_init1 UnitGameInputProcessor_init
+#ifndef UnitGameInputProcessor_getInstance
+#define UnitGameInputProcessor_getInstance GameInputProcessor_getInstance
+#endif
+#ifndef UnitGameInputProcessor_processEvent
+#define UnitGameInputProcessor_processEvent GameInputProcessor_processEvent
+#endif
+#ifndef UnitGameInputProcessor_processReleasedEvent
+#define UnitGameInputProcessor_processReleasedEvent GameInputProcessor_processReleasedEvent
+#endif
+#ifndef UnitGameInputProcessor_processAnalog
+#define UnitGameInputProcessor_processAnalog GameInputProcessor_processAnalog
+#endif
+#ifndef UnitGameInputProcessor_process
+#define UnitGameInputProcessor_process GameInputProcessor_process
+#endif
+#ifndef UnitGameInputProcessor_processReleased
+#define UnitGameInputProcessor_processReleased GameInputProcessor_processReleased
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void UnitGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -21,7 +21,9 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#if __has_include("org/allbinary/game/input/form/BuildingRTSFormInput.h")
 #include "org/allbinary/game/input/form/BuildingRTSFormInput.h"
+#endif
 #if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif
@@ -100,14 +102,8 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/drop/BasicArrayList.h")
 #include "org/allbinary/media/graphics/geography/map/drop/BasicArrayList.h"
 #endif
-#if __has_include("java/util/BasicArrayList.h")
-#include "java/util/BasicArrayList.h"
-#elif __has_include("java/io/BasicArrayList.h")
-#include "java/io/BasicArrayList.h"
-#elif __has_include("java/lang/reflect/BasicArrayList.h")
-#include "java/lang/reflect/BasicArrayList.h"
-#elif __has_include("java/net/BasicArrayList.h")
-#include "java/net/BasicArrayList.h"
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
 #endif
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
@@ -191,10 +187,10 @@ bool BuildingAdvancedRTSFormInput_isBuildAttemptValid(BuildingAdvancedRTSFormInp
         AdvancedRTSPlayerLayerInterface* advancedRTSPlayerLayerInterface = ((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface);
         AdvancedPlayerOwnedRTSLayers* advancedPlayerOwnedRTSLayers = AdvancedRTSPlayerLayerInterface_getAdvancedPlayerOwnedRTSLayers(advancedRTSPlayerLayerInterface);
         int32_t totalHouses = BasicArrayList_size(AdvancedPlayerOwnedRTSLayers_getHouseList(advancedPlayerOwnedRTSLayers));
-        if (totalHouses < 1 && JAVA_CALL(MultiPlayerGameLayer_getName(layerInterface), indexOf, " House") < 0) {
+        if (totalHouses < 1 && ((int32_t (*)(const void*, ...)) java_method_of((AllBinaryLayer_getName(layerInterface)), "indexOf"))((AllBinaryLayer_getName(layerInterface)), " House") < 0) {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->atLeastOneHouseGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->atLeastOneHouseGameNotificationEvent);
             }
             return false;
         }

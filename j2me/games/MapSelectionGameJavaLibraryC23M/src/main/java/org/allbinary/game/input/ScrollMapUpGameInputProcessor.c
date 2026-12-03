@@ -2,8 +2,12 @@
 #include "org/allbinary/game/input/ScrollMapUpGameInputProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/input/ScrollMapGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h")
 #include "org/allbinary/game/input/ScrollMapPlayerGameInput.h"
+#endif
 
 
 

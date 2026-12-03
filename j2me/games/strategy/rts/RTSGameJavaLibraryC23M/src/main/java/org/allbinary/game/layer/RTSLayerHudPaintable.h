@@ -114,6 +114,15 @@ void RTSLayerHudPaintable_setRtsLayer(RTSLayerHudPaintable* this, RTSLayer* rtsL
 #ifndef RTSLayerHudPaintable_getX
 #define RTSLayerHudPaintable_getX SelectionHudPaintable_getX
 #endif
+#ifndef RTSLayerHudPaintable_update
+#define RTSLayerHudPaintable_update InitUpdatePaintable_update
+#endif
+#ifndef RTSLayerHudPaintable_setBasicColorP
+#define RTSLayerHudPaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef RTSLayerHudPaintable_paintThreed
+#define RTSLayerHudPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RTSLayerHudPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

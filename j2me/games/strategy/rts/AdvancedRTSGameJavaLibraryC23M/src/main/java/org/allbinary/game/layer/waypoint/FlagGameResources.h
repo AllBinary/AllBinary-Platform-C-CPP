@@ -52,6 +52,9 @@ void FlagGameResources_init(FlagGameResources* this);
 void FlagGameResources_append(FlagGameResources* this, const char* ROOT, const char* sizeString);
 #define FlagGameResources_new0 FlagGameResources_new
 #define FlagGameResources_init0 FlagGameResources_init
+#ifndef FlagGameResources_getString
+#define FlagGameResources_getString BasicGameResources_getString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void FlagGameResources_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

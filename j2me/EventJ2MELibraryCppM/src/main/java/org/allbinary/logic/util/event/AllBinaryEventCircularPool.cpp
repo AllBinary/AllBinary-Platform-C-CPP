@@ -75,7 +75,7 @@
 
 
 AllBinaryEventCircularPool::AllBinaryEventCircularPool(int32_t max){
-this->OBJECT_ARRAY= std::vector<Object>(max);
+this->OBJECT_ARRAY= std::vector<Object*>(max);
     
 this->circularIndexUtil= CircularIndexUtil::createInstance(max);
     

@@ -56,6 +56,27 @@ GeologicalResource* GeologicalGeographicMapCellPosition_getGeologicalResource(Ge
 #ifndef GeologicalGeographicMapCellPosition_setMidPoint
 #define GeologicalGeographicMapCellPosition_setMidPoint GeographicMapCellPosition_setMidPoint
 #endif
+#ifndef GeologicalGeographicMapCellPosition_getColumn
+#define GeologicalGeographicMapCellPosition_getColumn CellPosition_getColumn
+#endif
+#ifndef GeologicalGeographicMapCellPosition_getRow
+#define GeologicalGeographicMapCellPosition_getRow CellPosition_getRow
+#endif
+#ifndef GeologicalGeographicMapCellPosition_toString
+#define GeologicalGeographicMapCellPosition_toString CellPosition_toString
+#endif
+#ifndef GeologicalGeographicMapCellPosition_toStringCellPosition
+#define GeologicalGeographicMapCellPosition_toStringCellPosition CellPosition_toStringCellPosition
+#endif
+#ifndef GeologicalGeographicMapCellPosition_toStringColRow
+#define GeologicalGeographicMapCellPosition_toStringColRow CellPosition_toStringColRow
+#endif
+#ifndef GeologicalGeographicMapCellPosition_getId
+#define GeologicalGeographicMapCellPosition_getId CellPosition_getId
+#endif
+#ifndef GeologicalGeographicMapCellPosition_getId
+#define GeologicalGeographicMapCellPosition_getId V_getId
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void GeologicalGeographicMapCellPosition_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -24,8 +24,12 @@
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif
@@ -110,14 +114,8 @@
 #if __has_include("org/allbinary/util/LayerInterfaceFactoryInterface.h")
 #include "org/allbinary/util/LayerInterfaceFactoryInterface.h"
 #endif
-#if __has_include("java/util/LayerInterfaceFactoryInterface.h")
-#include "java/util/LayerInterfaceFactoryInterface.h"
-#elif __has_include("java/io/LayerInterfaceFactoryInterface.h")
-#include "java/io/LayerInterfaceFactoryInterface.h"
-#elif __has_include("java/lang/reflect/LayerInterfaceFactoryInterface.h")
-#include "java/lang/reflect/LayerInterfaceFactoryInterface.h"
-#elif __has_include("java/net/LayerInterfaceFactoryInterface.h")
-#include "java/net/LayerInterfaceFactoryInterface.h"
+#if __has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
 #endif
 
 

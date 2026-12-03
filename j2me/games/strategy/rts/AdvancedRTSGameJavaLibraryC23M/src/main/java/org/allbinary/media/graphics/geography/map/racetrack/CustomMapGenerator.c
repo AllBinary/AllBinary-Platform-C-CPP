@@ -7,8 +7,39 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RaceTrackData.h")
+#include "org/allbinary/game/layer/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/RaceTrackData.h")
+#include "org/allbinary/game/layer/waypoint/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/graphics/RaceTrackData.h")
+#include "org/allbinary/graphics/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/layer/RaceTrackData.h")
+#include "org/allbinary/layer/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
 #endif
@@ -35,27 +66,6 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
-#endif
-#if __has_include("org/allbinary/game/layer/RaceTrackData.h")
-#include "org/allbinary/game/layer/RaceTrackData.h"
-#endif
-#if __has_include("org/allbinary/game/layer/waypoint/RaceTrackData.h")
-#include "org/allbinary/game/layer/waypoint/RaceTrackData.h"
-#endif
-#if __has_include("org/allbinary/graphics/RaceTrackData.h")
-#include "org/allbinary/graphics/RaceTrackData.h"
-#endif
-#if __has_include("org/allbinary/layer/RaceTrackData.h")
-#include "org/allbinary/layer/RaceTrackData.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
-#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/RaceTrackData.h")
-#include "org/allbinary/media/graphics/geography/map/RaceTrackData.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h")
-#include "org/allbinary/media/graphics/geography/map/drop/RaceTrackData.h"
 #endif
 
 
@@ -136,7 +146,7 @@ int32_t CustomMapGenerator_getCustomType(CustomMapGenerator* this, int32_t colum
                 return emptyType;
             }
             AdvancedRTSGameLayer* rtsLayer = ((AdvancedRTSGameLayer*) layer);
-            if (!(MultiPlayerGameLayer_getType(rtsLayer) == WaypointLayer_getStaticType())) {
+            if (!(AllBinaryLayer_getType(rtsLayer) == WaypointLayer_getStaticType())) {
                 return emptyType;
             }
         }

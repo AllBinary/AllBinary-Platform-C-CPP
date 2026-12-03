@@ -5,7 +5,9 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/mapeditor/core/TileLayer.h"
 #include "org/mapeditor/core/TiledMap.h"
+#if __has_include("org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h")
 #include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+#endif
 
 
 

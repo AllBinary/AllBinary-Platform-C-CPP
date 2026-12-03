@@ -112,14 +112,8 @@
 #if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
 #include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
-#if __has_include("java/util/EclipseRectangle.h")
-#include "java/util/EclipseRectangle.h"
-#elif __has_include("java/io/EclipseRectangle.h")
-#include "java/io/EclipseRectangle.h"
-#elif __has_include("java/lang/reflect/EclipseRectangle.h")
-#include "java/lang/reflect/EclipseRectangle.h"
-#elif __has_include("java/net/EclipseRectangle.h")
-#include "java/net/EclipseRectangle.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
 #if __has_include("org/allbinary/media/image/EclipseRectangle.h")
 #include "org/allbinary/media/image/EclipseRectangle.h"
@@ -172,14 +166,8 @@
 #if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
 #include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
-#if __has_include("java/util/EclipseRectangle.h")
-#include "java/util/EclipseRectangle.h"
-#elif __has_include("java/io/EclipseRectangle.h")
-#include "java/io/EclipseRectangle.h"
-#elif __has_include("java/lang/reflect/EclipseRectangle.h")
-#include "java/lang/reflect/EclipseRectangle.h"
-#elif __has_include("java/net/EclipseRectangle.h")
-#include "java/net/EclipseRectangle.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
 #if __has_include("org/allbinary/media/image/EclipseRectangle.h")
 #include "org/allbinary/media/image/EclipseRectangle.h"
@@ -232,14 +220,8 @@
 #if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
 #include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
-#if __has_include("java/util/EclipseRectangle.h")
-#include "java/util/EclipseRectangle.h"
-#elif __has_include("java/io/EclipseRectangle.h")
-#include "java/io/EclipseRectangle.h"
-#elif __has_include("java/lang/reflect/EclipseRectangle.h")
-#include "java/lang/reflect/EclipseRectangle.h"
-#elif __has_include("java/net/EclipseRectangle.h")
-#include "java/net/EclipseRectangle.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
 #if __has_include("org/allbinary/media/image/EclipseRectangle.h")
 #include "org/allbinary/media/image/EclipseRectangle.h"
@@ -292,14 +274,8 @@
 #if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
 #include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
-#if __has_include("java/util/EclipseRectangle.h")
-#include "java/util/EclipseRectangle.h"
-#elif __has_include("java/io/EclipseRectangle.h")
-#include "java/io/EclipseRectangle.h"
-#elif __has_include("java/lang/reflect/EclipseRectangle.h")
-#include "java/lang/reflect/EclipseRectangle.h"
-#elif __has_include("java/net/EclipseRectangle.h")
-#include "java/net/EclipseRectangle.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
 
 // Java anonymous class new PaintListener() { ... }
@@ -381,7 +357,7 @@ ImageUtil* ImageUtil_new(void) {
 
 
 EclipseImage* ImageUtil_create(ImageUtil* this, int32_t width, int32_t height) {
-        EclipseDisplay* display = JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay);
+        EclipseDisplay* display = Widget_getDisplay((BareMain_staticInit(), BareMain_shell));
         return EclipseImage_new3(display, width, height);
 }
 
@@ -466,7 +442,7 @@ EclipseImage* ImageUtil_createBufferedImage6(ImageUtil* this, EclipseImage* buff
             dy = (((float) newHeight) - height) / 2.0f;
             LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendfloat(StringMaker_append(StringMaker_appendfloat(StringMaker_append(StringMaker_new(), "Translate dx: "), dx), " dy: "), dy)), this, this->CREATE_BUFFERED_IMAGE);
         }
-        EclipseImage* newBufferedImage = EclipseImage_new3(JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay), newWidth, newHeight);
+        EclipseImage* newBufferedImage = EclipseImage_new3(Widget_getDisplay((BareMain_staticInit(), BareMain_shell)), newWidth, newHeight);
         GC* gc = GC_new1(newBufferedImage);
         Transform* affineTransform = Transform_new(Resource_getDevice(gc));
         Transform_scale(affineTransform, ratioX, ratioY);

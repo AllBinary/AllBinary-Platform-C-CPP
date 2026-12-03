@@ -55,6 +55,9 @@ BasicArrayList* EndLevelNoBuildingSelectedTouchButtonsBuilder_getList(EndLevelNo
 #ifndef EndLevelNoBuildingSelectedTouchButtonsBuilder_add
 #define EndLevelNoBuildingSelectedTouchButtonsBuilder_add TouchButtonsListBuilder_add
 #endif
+#ifndef EndLevelNoBuildingSelectedTouchButtonsBuilder_toString
+#define EndLevelNoBuildingSelectedTouchButtonsBuilder_toString BaseTouchInput_toString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void EndLevelNoBuildingSelectedTouchButtonsBuilder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

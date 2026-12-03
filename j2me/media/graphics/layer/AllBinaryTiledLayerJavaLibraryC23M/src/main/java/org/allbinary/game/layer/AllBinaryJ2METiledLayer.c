@@ -5,7 +5,9 @@
 #include "javax/microedition/lcdui/game/TiledLayer.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -75,7 +77,7 @@ static void AllBinaryJ2METiledLayer_initFields(AllBinaryJ2METiledLayer* this) {
 
 void AllBinaryJ2METiledLayer_init(AllBinaryJ2METiledLayer* this, int32_t dataId, TiledLayer* tiledLayer, int32_t** mapTwoDArray, int32_t debugColor) {
     AllBinaryJ2METiledLayer_register();
-        AllBinaryTiledLayer_init(&this->base, dataId, Layer_getWidth(tiledLayer), Layer_getHeight(tiledLayer), TiledLayer_getCellWidth(tiledLayer), TiledLayer_getCellHeight(tiledLayer));
+        AllBinaryTiledLayer_init(&this->base, dataId, GameLayer_getWidth(tiledLayer), GameLayer_getHeight(tiledLayer), TiledLayer_getCellWidth(tiledLayer), TiledLayer_getCellHeight(tiledLayer));
         AllBinaryJ2METiledLayer_initFields(this);
         this->tiledLayerP = tiledLayer;
         this->debugColor = debugColor;
@@ -98,8 +100,8 @@ void AllBinaryJ2METiledLayer_paintDebug(AllBinaryJ2METiledLayer* this, Graphics*
         Font* font = Graphics_getFont(graphics);
         Graphics_setFont(graphics, this->font2);
         Graphics_setColor(graphics, this->debugColor);
-        int32_t x = Layer_getX(this->tiledLayerP);
-        int32_t y = Layer_getY(this->tiledLayerP);
+        int32_t x = GameLayer_getX(this->tiledLayerP);
+        int32_t y = GameLayer_getY(this->tiledLayerP);
         int32_t firstColumn = 0;
         int32_t firstRow = 0;
         int32_t totalColumns = TiledLayer_getColumns(this->tiledLayerP);
@@ -130,13 +132,13 @@ void AllBinaryJ2METiledLayer_paintDebug(AllBinaryJ2METiledLayer* this, Graphics*
 
 
 void AllBinaryJ2METiledLayer_moveDXY(AllBinaryJ2METiledLayer* this, int32_t dx, int32_t dy) {
-        Layer_move(this->tiledLayerP, dx, dy);
+        GameLayer_move(this->tiledLayerP, dx, dy);
         AllBinaryTiledLayer_moveDXY((&this->base), -dx, -dy);
 }
 
 
 void AllBinaryJ2METiledLayer_setPosition(AllBinaryJ2METiledLayer* this, int32_t x, int32_t y, int32_t z) {
-        Layer_setPosition(this->tiledLayerP, x, y);
+        GameLayer_setPosition(this->tiledLayerP, x, y);
         Layer_setPosition((void*) (&this->base), -x, -y, z);
 }
 

@@ -12,9 +12,15 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/string/CommonLabels.h"
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/WaypointRTSFormInput.h")
 #include "org/allbinary/game/input/form/WaypointRTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/UnitRTSFormInput.h")
 #include "org/allbinary/game/input/form/UnitRTSFormInput.h"
+#endif
 #if __has_include("org/allbinary/string/CommonLabels.h")
 #include "org/allbinary/string/CommonLabels.h"
 #endif

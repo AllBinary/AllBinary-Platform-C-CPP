@@ -31,15 +31,15 @@ typedef struct NullAudioFormat NullAudioFormat;
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
 #include "java/io/IOException.h"
-// #include "javax/sound/sampled/AudioFormat.h"
-// #include "javax/sound/sampled/AudioInputStream.h"
-// #include "javax/sound/sampled/BooleanControl.h"
-// #include "javax/sound/sampled/Clip.h"
-// #include "javax/sound/sampled/Control.h"
-// #include "javax/sound/sampled/Control/Type.h"
-// #include "javax/sound/sampled/DataLine/Info.h"
-// #include "javax/sound/sampled/LineListener.h"
-// #include "javax/sound/sampled/LineUnavailableException.h"
+#include "javax/sound/sampled/AudioFormat.h"
+#include "javax/sound/sampled/AudioInputStream.h"
+#include "javax/sound/sampled/BooleanControl.h"
+#include "javax/sound/sampled/Clip.h"
+#include "javax/sound/sampled/SampledControl.h"
+#include "javax/sound/sampled/SampledControl/Type.h"
+#include "javax/sound/sampled/DataLine/Info.h"
+#include "javax/sound/sampled/LineListener.h"
+#include "javax/sound/sampled/LineUnavailableException.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullClip NullClip;
@@ -102,11 +102,11 @@ void NullClip_close(NullClip* this);
 
 bool NullClip_isOpen(NullClip* this);
 
-Control** NullClip_getControls(NullClip* this);
+SampledControl** NullClip_getControls(NullClip* this);
 
 bool NullClip_isControlSupported(NullClip* this, Type* control);
 
-Control* NullClip_getControl(NullClip* this, Type* control);
+SampledControl* NullClip_getControl(NullClip* this, Type* control);
 
 void NullClip_addLineListener(NullClip* this, LineListener* listener);
 
@@ -124,15 +124,15 @@ void NullClip_register(void);
 #define ORG_ALLBINARY_MEDIA_AUDIO_NULLCLIP_H_AFTER_STRUCT
 
 #include "java/io/IOException.h"
-// #include "javax/sound/sampled/AudioFormat.h"
-// #include "javax/sound/sampled/AudioInputStream.h"
-// #include "javax/sound/sampled/BooleanControl.h"
-// #include "javax/sound/sampled/Clip.h"
-// #include "javax/sound/sampled/Control.h"
-// #include "javax/sound/sampled/Control/Type.h"
-// #include "javax/sound/sampled/DataLine/Info.h"
-// #include "javax/sound/sampled/LineListener.h"
-// #include "javax/sound/sampled/LineUnavailableException.h"
+#include "javax/sound/sampled/AudioFormat.h"
+#include "javax/sound/sampled/AudioInputStream.h"
+#include "javax/sound/sampled/BooleanControl.h"
+#include "javax/sound/sampled/Clip.h"
+#include "javax/sound/sampled/SampledControl.h"
+#include "javax/sound/sampled/SampledControl/Type.h"
+#include "javax/sound/sampled/DataLine/Info.h"
+#include "javax/sound/sampled/LineListener.h"
+#include "javax/sound/sampled/LineUnavailableException.h"
 
 #if __has_include("org/allbinary/media/audio/NullJ2SEControl.h")
 #include "org/allbinary/media/audio/NullJ2SEControl.h"

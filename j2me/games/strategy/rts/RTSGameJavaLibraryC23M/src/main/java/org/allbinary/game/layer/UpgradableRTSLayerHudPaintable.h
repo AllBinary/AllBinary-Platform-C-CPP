@@ -120,6 +120,12 @@ CollidableDestroyableDamageableLayer* UpgradableRTSLayerHudPaintable_getRtsLayer
 #ifndef UpgradableRTSLayerHudPaintable_getX
 #define UpgradableRTSLayerHudPaintable_getX SelectionHudPaintable_getX
 #endif
+#ifndef UpgradableRTSLayerHudPaintable_setBasicColorP
+#define UpgradableRTSLayerHudPaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef UpgradableRTSLayerHudPaintable_paintThreed
+#define UpgradableRTSLayerHudPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void UpgradableRTSLayerHudPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

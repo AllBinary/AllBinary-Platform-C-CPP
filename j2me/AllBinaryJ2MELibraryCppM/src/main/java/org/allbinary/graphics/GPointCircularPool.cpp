@@ -77,7 +77,7 @@
 GPointCircularPool::GPointCircularPool(int32_t size){
 this->circularIndexUtil= CircularIndexUtil::createInstance(size);
     
-this->OBJECT_ARRAY= std::vector<Object>(size);
+this->OBJECT_ARRAY= std::vector<Object*>(size);
     
 
 

@@ -2,7 +2,9 @@
 #include "org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPositionFactoryInitVisitor.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h"
+#endif
 #if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
 #endif
@@ -14,6 +16,9 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/GeologicalResource.h")
 #include "org/allbinary/media/graphics/geography/map/GeologicalResource.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
 #endif
 
 

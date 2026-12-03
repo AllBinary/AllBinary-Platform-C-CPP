@@ -50,6 +50,12 @@ void PreGameLockableFormPaintableFactory_init(PreGameLockableFormPaintableFactor
 ItemPaintable* PreGameLockableFormPaintableFactory_getInstanceItemPaintable(PreGameLockableFormPaintableFactory* this, PaintableForm* paintableForm);
 #define PreGameLockableFormPaintableFactory_new1 PreGameLockableFormPaintableFactory_new
 #define PreGameLockableFormPaintableFactory_init1 PreGameLockableFormPaintableFactory_init
+#ifndef PreGameLockableFormPaintableFactory_getInstance
+#define PreGameLockableFormPaintableFactory_getInstance ItemPaintableFactory_getInstance
+#endif
+#ifndef PreGameLockableFormPaintableFactory_paint
+#define PreGameLockableFormPaintableFactory_paint ItemPaintable_paint
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PreGameLockableFormPaintableFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

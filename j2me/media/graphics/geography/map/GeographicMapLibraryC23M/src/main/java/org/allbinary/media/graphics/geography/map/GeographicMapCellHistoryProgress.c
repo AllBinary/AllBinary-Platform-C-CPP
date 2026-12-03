@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgress.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

@@ -43,11 +43,11 @@ SelectRTSLayerVisitor* SelectRTSLayerVisitor_new(void);
 void SelectRTSLayerVisitor_init(SelectRTSLayerVisitor* this);
 #define SelectRTSLayerVisitor_new0 SelectRTSLayerVisitor_new
 #define SelectRTSLayerVisitor_init0 SelectRTSLayerVisitor_init
-#ifndef SelectRTSLayerVisitor_getInstance
-#define SelectRTSLayerVisitor_getInstance Visitor_getInstance
-#endif
 #ifndef SelectRTSLayerVisitor_visit
 #define SelectRTSLayerVisitor_visit Visitor_visit
+#endif
+#ifndef SelectRTSLayerVisitor_getInstance
+#define SelectRTSLayerVisitor_getInstance Visitor_getInstance
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SelectRTSLayerVisitor_staticInit(void);

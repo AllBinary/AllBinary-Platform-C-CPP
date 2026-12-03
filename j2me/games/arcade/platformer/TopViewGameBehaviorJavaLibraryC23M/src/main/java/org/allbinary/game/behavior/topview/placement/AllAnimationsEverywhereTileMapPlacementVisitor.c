@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/behavior/topview/placement/AllAnimationsEverywhereTileMapPlacementVisitor.h"
 #include "org/mapeditor/core/TiledMap.h"
+#if __has_include("org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h")
 #include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+#endif
 
 
 

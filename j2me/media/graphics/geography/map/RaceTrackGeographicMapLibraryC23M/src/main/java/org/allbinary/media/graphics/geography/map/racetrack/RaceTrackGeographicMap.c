@@ -5,13 +5,27 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#endif
 
 
 
@@ -67,7 +81,7 @@ bool RaceTrackGeographicMap_isValid(RaceTrackGeographicMap* this, GeographicMapC
         if (CellPosition_getColumn(geographicMapCellPosition) >= java_array_length(customMapArray[0])) {
             StringMaker* stringBuffer = StringMaker_new();
             StringMaker_append(stringBuffer, "Column: ");
-            StringMaker_appendint(stringBuffer, ((int32_t) CellPosition_getColumn(geographicMapCellPosition)));
+            StringMaker_appendint(stringBuffer, CellPosition_getColumn(geographicMapCellPosition));
             StringMaker_append(stringBuffer, " not in: ");
             StringMaker_appendint(stringBuffer, java_array_length(customMapArray[0]));
             LogUtil_putF(this->base.logUtil, java_string_of(stringBuffer), this, this->base.base.base.commonStrings->IS_VALID);
@@ -79,7 +93,7 @@ bool RaceTrackGeographicMap_isValid(RaceTrackGeographicMap* this, GeographicMapC
         } else if (CellPosition_getRow(geographicMapCellPosition) > java_array_length(customMapArray)) {
             StringMaker* stringBuffer = StringMaker_new();
             StringMaker_append(stringBuffer, "Row: ");
-            StringMaker_appendint(stringBuffer, ((int32_t) CellPosition_getRow(geographicMapCellPosition)));
+            StringMaker_appendint(stringBuffer, CellPosition_getRow(geographicMapCellPosition));
             StringMaker_append(stringBuffer, " not in: ");
             StringMaker_appendint(stringBuffer, java_array_length(customMapArray));
             LogUtil_putF(this->base.logUtil, java_string_of(stringBuffer), this, this->base.base.base.commonStrings->IS_VALID);

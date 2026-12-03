@@ -174,6 +174,54 @@ void HumanRTSPlayerGameInput_onScrolledMotionGestureEvent(HumanRTSPlayerGameInpu
 #ifndef HumanRTSPlayerGameInput_getScrollPlayerGameInput
 #define HumanRTSPlayerGameInput_getScrollPlayerGameInput RTSPlayerGameInput_getScrollPlayerGameInput
 #endif
+#ifndef HumanRTSPlayerGameInput_onPressGameKeyEvent
+#define HumanRTSPlayerGameInput_onPressGameKeyEvent PlayerGameInput_onPressGameKeyEvent
+#endif
+#ifndef HumanRTSPlayerGameInput_onDownGameKeyEvent
+#define HumanRTSPlayerGameInput_onDownGameKeyEvent PlayerGameInput_onDownGameKeyEvent
+#endif
+#ifndef HumanRTSPlayerGameInput_onDownKeyEvent
+#define HumanRTSPlayerGameInput_onDownKeyEvent PlayerGameInput_onDownKeyEvent
+#endif
+#ifndef HumanRTSPlayerGameInput_onDownKey
+#define HumanRTSPlayerGameInput_onDownKey PlayerGameInput_onDownKey
+#endif
+#ifndef HumanRTSPlayerGameInput_onUpGameKeyEvent
+#define HumanRTSPlayerGameInput_onUpGameKeyEvent PlayerGameInput_onUpGameKeyEvent
+#endif
+#ifndef HumanRTSPlayerGameInput_onUpKeyEvent
+#define HumanRTSPlayerGameInput_onUpKeyEvent PlayerGameInput_onUpKeyEvent
+#endif
+#ifndef HumanRTSPlayerGameInput_onEvent
+#define HumanRTSPlayerGameInput_onEvent PlayerGameInput_onEvent
+#endif
+#ifndef HumanRTSPlayerGameInput_getPlayerInputId
+#define HumanRTSPlayerGameInput_getPlayerInputId PlayerGameInput_getPlayerInputId
+#endif
+#ifndef HumanRTSPlayerGameInput_add
+#define HumanRTSPlayerGameInput_add GameInput_add
+#endif
+#ifndef HumanRTSPlayerGameInput_addForRemoval
+#define HumanRTSPlayerGameInput_addForRemoval GameInput_addForRemoval
+#endif
+#ifndef HumanRTSPlayerGameInput_isForRemoval
+#define HumanRTSPlayerGameInput_isForRemoval GameInput_isForRemoval
+#endif
+#ifndef HumanRTSPlayerGameInput_clear
+#define HumanRTSPlayerGameInput_clear GameInput_clear
+#endif
+#ifndef HumanRTSPlayerGameInput_removeNonAIInputGameKeyEvents
+#define HumanRTSPlayerGameInput_removeNonAIInputGameKeyEvents GameInput_removeNonAIInputGameKeyEvents
+#endif
+#ifndef HumanRTSPlayerGameInput_update
+#define HumanRTSPlayerGameInput_update GameInput_update
+#endif
+#ifndef HumanRTSPlayerGameInput_getRemovalGameKeyEventList
+#define HumanRTSPlayerGameInput_getRemovalGameKeyEventList GameInput_getRemovalGameKeyEventList
+#endif
+#ifndef HumanRTSPlayerGameInput_getGameKeyEventList
+#define HumanRTSPlayerGameInput_getGameKeyEventList GameInput_getGameKeyEventList
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void HumanRTSPlayerGameInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

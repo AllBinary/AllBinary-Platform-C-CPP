@@ -2,7 +2,9 @@
 #include "org/allbinary/game/rts/technology/event/TechEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/rts/technology/event/TechEventListenerInterface.h")
 #include "org/allbinary/game/rts/technology/event/TechEventListenerInterface.h"
+#endif
 
 
 static TechEventHandler* TechEventHandler_eventHandler;

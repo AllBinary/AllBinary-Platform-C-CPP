@@ -307,6 +307,303 @@ void RTSLayer_setFrame(RTSLayer* this, int32_t index);
 void RTSLayer_setRotationAnimationInterface(RTSLayer* this, RotationAnimation* rotationAnimationInterface);
 #define RTSLayer_new16 RTSLayer_new
 #define RTSLayer_init16 RTSLayer_init
+#ifndef RTSLayer_getMultiplayerBehavior
+#define RTSLayer_getMultiplayerBehavior MultiPlayerGameLayer_getMultiplayerBehavior
+#endif
+#ifndef RTSLayer_setPingInfo
+#define RTSLayer_setPingInfo MultiPlayerGameLayer_setPingInfo
+#endif
+#ifndef RTSLayer_setFiring
+#define RTSLayer_setFiring MultiPlayerGameLayer_setFiring
+#endif
+#ifndef RTSLayer_getFiring
+#define RTSLayer_getFiring MultiPlayerGameLayer_getFiring
+#endif
+#ifndef RTSLayer_getNullInstance
+#define RTSLayer_getNullInstance CollidableDestroyableDamageableLayer_getNullInstance
+#endif
+#ifndef RTSLayer_initPosition
+#define RTSLayer_initPosition CollidableDestroyableDamageableLayer_initPosition
+#endif
+#ifndef RTSLayer_initPositionXYZ
+#define RTSLayer_initPositionXYZ CollidableDestroyableDamageableLayer_initPositionXYZ
+#endif
+#ifndef RTSLayer_getDamage
+#define RTSLayer_getDamage CollidableDestroyableDamageableLayer_getDamage
+#endif
+#ifndef RTSLayer_getGroupInterface
+#define RTSLayer_getGroupInterface CollidableDestroyableDamageableLayer_getGroupInterface
+#endif
+#ifndef RTSLayer_setGroupInterface
+#define RTSLayer_setGroupInterface CollidableDestroyableDamageableLayer_setGroupInterface
+#endif
+#ifndef RTSLayer_isReadyForExplosion
+#define RTSLayer_isReadyForExplosion CollidableDestroyableDamageableLayer_isReadyForExplosion
+#endif
+#ifndef RTSLayer_setReadyForExplosion
+#define RTSLayer_setReadyForExplosion CollidableDestroyableDamageableLayer_setReadyForExplosion
+#endif
+#ifndef RTSLayer_getInitWidth
+#define RTSLayer_getInitWidth CollidableDestroyableDamageableLayer_getInitWidth
+#endif
+#ifndef RTSLayer_getInitHeight
+#define RTSLayer_getInitHeight CollidableDestroyableDamageableLayer_getInitHeight
+#endif
+#ifndef RTSLayer_getInitX
+#define RTSLayer_getInitX CollidableDestroyableDamageableLayer_getInitX
+#endif
+#ifndef RTSLayer_getInitY
+#define RTSLayer_getInitY CollidableDestroyableDamageableLayer_getInitY
+#endif
+#ifndef RTSLayer_up
+#define RTSLayer_up CollidableDestroyableDamageableLayer_up
+#endif
+#ifndef RTSLayer_down
+#define RTSLayer_down CollidableDestroyableDamageableLayer_down
+#endif
+#ifndef RTSLayer_right
+#define RTSLayer_right CollidableDestroyableDamageableLayer_right
+#endif
+#ifndef RTSLayer_left
+#define RTSLayer_left CollidableDestroyableDamageableLayer_left
+#endif
+#ifndef RTSLayer_strafeLeft
+#define RTSLayer_strafeLeft CollidableDestroyableDamageableLayer_strafeLeft
+#endif
+#ifndef RTSLayer_strafeRight
+#define RTSLayer_strafeRight CollidableDestroyableDamageableLayer_strafeRight
+#endif
+#ifndef RTSLayer_fire
+#define RTSLayer_fire CollidableDestroyableDamageableLayer_fire
+#endif
+#ifndef RTSLayer_special1
+#define RTSLayer_special1 CollidableDestroyableDamageableLayer_special1
+#endif
+#ifndef RTSLayer_special2
+#define RTSLayer_special2 CollidableDestroyableDamageableLayer_special2
+#endif
+#ifndef RTSLayer_special3
+#define RTSLayer_special3 CollidableDestroyableDamageableLayer_special3
+#endif
+#ifndef RTSLayer_special4
+#define RTSLayer_special4 CollidableDestroyableDamageableLayer_special4
+#endif
+#ifndef RTSLayer_special5
+#define RTSLayer_special5 CollidableDestroyableDamageableLayer_special5
+#endif
+#ifndef RTSLayer_upAnalog
+#define RTSLayer_upAnalog CollidableDestroyableDamageableLayer_upAnalog
+#endif
+#ifndef RTSLayer_downAnalog
+#define RTSLayer_downAnalog CollidableDestroyableDamageableLayer_downAnalog
+#endif
+#ifndef RTSLayer_rightAnalog
+#define RTSLayer_rightAnalog CollidableDestroyableDamageableLayer_rightAnalog
+#endif
+#ifndef RTSLayer_leftAnalog
+#define RTSLayer_leftAnalog CollidableDestroyableDamageableLayer_leftAnalog
+#endif
+#ifndef RTSLayer_rightTrigger
+#define RTSLayer_rightTrigger CollidableDestroyableDamageableLayer_rightTrigger
+#endif
+#ifndef RTSLayer_leftTrigger
+#define RTSLayer_leftTrigger CollidableDestroyableDamageableLayer_leftTrigger
+#endif
+#ifndef RTSLayer_onDestroyed
+#define RTSLayer_onDestroyed CollidableDestroyableDamageableLayer_onDestroyed
+#endif
+#ifndef RTSLayer_getPickupBehavior
+#define RTSLayer_getPickupBehavior CollidableDestroyableDamageableLayer_getPickupBehavior
+#endif
+#ifndef RTSLayer_setPickupBehavior
+#define RTSLayer_setPickupBehavior CollidableDestroyableDamageableLayer_setPickupBehavior
+#endif
+#ifndef RTSLayer_addPart
+#define RTSLayer_addPart CollidableDestroyableDamageableLayer_addPart
+#endif
+#ifndef RTSLayer_setPartInterfaceArray
+#define RTSLayer_setPartInterfaceArray CollidableDestroyableDamageableLayer_setPartInterfaceArray
+#endif
+#ifndef RTSLayer_getPartInterfaceArray
+#define RTSLayer_getPartInterfaceArray CollidableDestroyableDamageableLayer_getPartInterfaceArray
+#endif
+#ifndef RTSLayer_toStringAppend
+#define RTSLayer_toStringAppend CollidableDestroyableDamageableLayer_toStringAppend
+#endif
+#ifndef RTSLayer_toString
+#define RTSLayer_toString CollidableDestroyableDamageableLayer_toString
+#endif
+#ifndef RTSLayer_getNullInstance
+#define RTSLayer_getNullInstance CollidableCompositeLayer_getNullInstance
+#endif
+#ifndef RTSLayer_getArtificialIntelligenceInterface
+#define RTSLayer_getArtificialIntelligenceInterface CollidableCompositeLayer_getArtificialIntelligenceInterface
+#endif
+#ifndef RTSLayer_getCollidableInferface
+#define RTSLayer_getCollidableInferface CollidableCompositeLayer_getCollidableInferface
+#endif
+#ifndef RTSLayer_setCollidableInferface
+#define RTSLayer_setCollidableInferface CollidableCompositeLayer_setCollidableInferface
+#endif
+#ifndef RTSLayer_implmentsCollidableInterface
+#define RTSLayer_implmentsCollidableInterface CollidableCompositeLayer_implmentsCollidableInterface
+#endif
+#ifndef RTSLayer_toStringAppend
+#define RTSLayer_toStringAppend CollidableCompositeLayer_toStringAppend
+#endif
+#ifndef RTSLayer_toString
+#define RTSLayer_toString CollidableCompositeLayer_toString
+#endif
+#ifndef RTSLayer_createPaintable
+#define RTSLayer_createPaintable AllBinaryGameLayer_createPaintable
+#endif
+#ifndef RTSLayer_set
+#define RTSLayer_set AllBinaryGameLayer_set
+#endif
+#ifndef RTSLayer_move
+#define RTSLayer_move AllBinaryGameLayer_move
+#endif
+#ifndef RTSLayer_getGameKeyEventList
+#define RTSLayer_getGameKeyEventList AllBinaryGameLayer_getGameKeyEventList
+#endif
+#ifndef RTSLayer_onEvent
+#define RTSLayer_onEvent AllBinaryGameLayer_onEvent
+#endif
+#ifndef RTSLayer_onViewPositionChangeEvent
+#define RTSLayer_onViewPositionChangeEvent AllBinaryGameLayer_onViewPositionChangeEvent
+#endif
+#ifndef RTSLayer_onChangeEvent
+#define RTSLayer_onChangeEvent AllBinaryGameLayer_onChangeEvent
+#endif
+#ifndef RTSLayer_paintFirst
+#define RTSLayer_paintFirst AllBinaryGameLayer_paintFirst
+#endif
+#ifndef RTSLayer_paintDebug
+#define RTSLayer_paintDebug AllBinaryGameLayer_paintDebug
+#endif
+#ifndef RTSLayer_setWidth
+#define RTSLayer_setWidth AllBinaryGameLayer_setWidth
+#endif
+#ifndef RTSLayer_setHeight
+#define RTSLayer_setHeight AllBinaryGameLayer_setHeight
+#endif
+#ifndef RTSLayer_setPosition
+#define RTSLayer_setPosition AllBinaryLayer_setPosition
+#endif
+#ifndef RTSLayer_moveDXYZ
+#define RTSLayer_moveDXYZ AllBinaryLayer_moveDXYZ
+#endif
+#ifndef RTSLayer_getXP
+#define RTSLayer_getXP AllBinaryLayer_getXP
+#endif
+#ifndef RTSLayer_getYP
+#define RTSLayer_getYP AllBinaryLayer_getYP
+#endif
+#ifndef RTSLayer_getZP
+#define RTSLayer_getZP AllBinaryLayer_getZP
+#endif
+#ifndef RTSLayer_getWidth
+#define RTSLayer_getWidth AllBinaryLayer_getWidth
+#endif
+#ifndef RTSLayer_getHeight
+#define RTSLayer_getHeight AllBinaryLayer_getHeight
+#endif
+#ifndef RTSLayer_setVisible
+#define RTSLayer_setVisible AllBinaryLayer_setVisible
+#endif
+#ifndef RTSLayer_isVisible
+#define RTSLayer_isVisible AllBinaryLayer_isVisible
+#endif
+#ifndef RTSLayer_onChangeEvent
+#define RTSLayer_onChangeEvent AllBinaryLayer_onChangeEvent
+#endif
+#ifndef RTSLayer_paintThreed
+#define RTSLayer_paintThreed AllBinaryLayer_paintThreed
+#endif
+#ifndef RTSLayer_getX2
+#define RTSLayer_getX2 AllBinaryLayer_getX2
+#endif
+#ifndef RTSLayer_getY2
+#define RTSLayer_getY2 AllBinaryLayer_getY2
+#endif
+#ifndef RTSLayer_getZ2
+#define RTSLayer_getZ2 AllBinaryLayer_getZ2
+#endif
+#ifndef RTSLayer_getName
+#define RTSLayer_getName AllBinaryLayer_getName
+#endif
+#ifndef RTSLayer_setHalfWidth
+#define RTSLayer_setHalfWidth AllBinaryLayer_setHalfWidth
+#endif
+#ifndef RTSLayer_getHalfWidth
+#define RTSLayer_getHalfWidth AllBinaryLayer_getHalfWidth
+#endif
+#ifndef RTSLayer_setHalfHeight
+#define RTSLayer_setHalfHeight AllBinaryLayer_setHalfHeight
+#endif
+#ifndef RTSLayer_getHalfHeight
+#define RTSLayer_getHalfHeight AllBinaryLayer_getHalfHeight
+#endif
+#ifndef RTSLayer_getHalfDepth
+#define RTSLayer_getHalfDepth AllBinaryLayer_getHalfDepth
+#endif
+#ifndef RTSLayer_getViewPosition
+#define RTSLayer_getViewPosition AllBinaryLayer_getViewPosition
+#endif
+#ifndef RTSLayer_setViewPosition
+#define RTSLayer_setViewPosition AllBinaryLayer_setViewPosition
+#endif
+#ifndef RTSLayer_getGroupInterface
+#define RTSLayer_getGroupInterface AllBinaryLayer_getGroupInterface
+#endif
+#ifndef RTSLayer_implmentsArtificialIntelligenceCompositeInterface
+#define RTSLayer_implmentsArtificialIntelligenceCompositeInterface AllBinaryLayer_implmentsArtificialIntelligenceCompositeInterface
+#endif
+#ifndef RTSLayer_implmentsCollidableInterface
+#define RTSLayer_implmentsCollidableInterface AllBinaryLayer_implmentsCollidableInterface
+#endif
+#ifndef RTSLayer_implementsThreedInterface
+#define RTSLayer_implementsThreedInterface AllBinaryLayer_implementsThreedInterface
+#endif
+#ifndef RTSLayer_getType
+#define RTSLayer_getType AllBinaryLayer_getType
+#endif
+#ifndef RTSLayer_getMultiPlayerType
+#define RTSLayer_getMultiPlayerType AllBinaryLayer_getMultiPlayerType
+#endif
+#ifndef RTSLayer_toStringAppend
+#define RTSLayer_toStringAppend AllBinaryLayer_toStringAppend
+#endif
+#ifndef RTSLayer_toString
+#define RTSLayer_toString AllBinaryLayer_toString
+#endif
+#ifndef RTSLayer_setSize
+#define RTSLayer_setSize Layer_setSize
+#endif
+#ifndef RTSLayer_getWidth
+#define RTSLayer_getWidth Layer_getWidth
+#endif
+#ifndef RTSLayer_getHeight
+#define RTSLayer_getHeight Layer_getHeight
+#endif
+#ifndef RTSLayer_getX
+#define RTSLayer_getX Layer_getX
+#endif
+#ifndef RTSLayer_getY
+#define RTSLayer_getY Layer_getY
+#endif
+#ifndef RTSLayer_isVisible
+#define RTSLayer_isVisible Layer_isVisible
+#endif
+#ifndef RTSLayer_move
+#define RTSLayer_move Layer_move
+#endif
+#ifndef RTSLayer_setPosition
+#define RTSLayer_setPosition Layer_setPosition
+#endif
+#ifndef RTSLayer_setVisible
+#define RTSLayer_setVisible Layer_setVisible
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RTSLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

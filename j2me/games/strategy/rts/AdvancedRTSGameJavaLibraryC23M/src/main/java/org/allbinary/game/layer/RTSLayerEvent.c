@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/RTSLayerEvent.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
 
 
 

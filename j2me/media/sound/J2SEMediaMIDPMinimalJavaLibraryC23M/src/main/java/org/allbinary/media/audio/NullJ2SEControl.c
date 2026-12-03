@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/audio/NullJ2SEControl.h"
+#if __has_include("org/allbinary/media/audio/Type.h")
 #include "org/allbinary/media/audio/Type.h"
+#endif
 
 
 
@@ -19,13 +21,13 @@ void NullJ2SEControl_register(void) {
         return;
     }
     registered = true;
-    java_register_class("NullJ2SEControl", "Control");
+    java_register_class("NullJ2SEControl", "SampledControl");
 }
 
 
 void NullJ2SEControl_init(NullJ2SEControl* this, Type* type) {
     NullJ2SEControl_register();
-        Control_init(&this->base, type);
+        SampledControl_init(&this->base, type);
 }
 
 NullJ2SEControl* NullJ2SEControl_new(Type* type) {

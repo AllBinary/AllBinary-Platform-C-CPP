@@ -48,6 +48,21 @@ void ScrollMapDownGameInputProcessor_init(ScrollMapDownGameInputProcessor* this,
 void ScrollMapDownGameInputProcessor_processEvent(ScrollMapDownGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
 #define ScrollMapDownGameInputProcessor_new1 ScrollMapDownGameInputProcessor_new
 #define ScrollMapDownGameInputProcessor_init1 ScrollMapDownGameInputProcessor_init
+#ifndef ScrollMapDownGameInputProcessor_getInstance
+#define ScrollMapDownGameInputProcessor_getInstance GameInputProcessor_getInstance
+#endif
+#ifndef ScrollMapDownGameInputProcessor_processReleasedEvent
+#define ScrollMapDownGameInputProcessor_processReleasedEvent GameInputProcessor_processReleasedEvent
+#endif
+#ifndef ScrollMapDownGameInputProcessor_processAnalog
+#define ScrollMapDownGameInputProcessor_processAnalog GameInputProcessor_processAnalog
+#endif
+#ifndef ScrollMapDownGameInputProcessor_process
+#define ScrollMapDownGameInputProcessor_process GameInputProcessor_process
+#endif
+#ifndef ScrollMapDownGameInputProcessor_processReleased
+#define ScrollMapDownGameInputProcessor_processReleased GameInputProcessor_processReleased
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void ScrollMapDownGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

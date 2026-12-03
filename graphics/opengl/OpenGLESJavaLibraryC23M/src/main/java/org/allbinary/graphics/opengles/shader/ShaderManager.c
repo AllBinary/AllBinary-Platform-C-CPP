@@ -34,7 +34,7 @@ void ShaderManager_register(void) {
 static void ShaderManager_initFields(ShaderManager* this) {
     this->commonStrings = CommonStrings_getInstance();
     this->LOAD_SHADER = "loadShader";
-    this->__VERSION__ = "__VERSION__";
+    this->__VERSION___ = "__VERSION__";
     
     
 }

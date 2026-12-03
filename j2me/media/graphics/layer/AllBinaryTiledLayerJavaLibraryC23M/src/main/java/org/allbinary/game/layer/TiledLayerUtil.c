@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/TiledLayerUtil.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 
 
 static TiledLayerUtil* TiledLayerUtil_instance;

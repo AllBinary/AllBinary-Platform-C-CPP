@@ -156,7 +156,7 @@ void RTSFormInput_processAtPoint(RTSFormInput* this, CollidableDestroyableDamage
             return;
         }
         ScrollSelectionForm* scrollSelectionForm = BuildMenuCompositeInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
-        ABCustomItem* item = ScrollSelectionForm_get(scrollSelectionForm, index);
+        ABCustomItem* item = ABCustomForm_get(scrollSelectionForm, index);
         if (item == nullptr) {
             return;
         }
@@ -182,7 +182,7 @@ bool RTSFormInput_processSticky(RTSFormInput* this, CollidableDestroyableDamagea
             return false;
         }
         ScrollSelectionForm* scrollSelectionForm = BuildMenuCompositeInterface_getCurrentScrollSelectionForm(rtsPlayerLayerInterface);
-        ABCustomItem* item = ScrollSelectionForm_get(scrollSelectionForm, index);
+        ABCustomItem* item = ABCustomForm_get(scrollSelectionForm, index);
         if (item == nullptr) {
             return false;
         }

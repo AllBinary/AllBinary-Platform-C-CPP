@@ -22,8 +22,12 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h")
 #include "org/allbinary/game/layer/unit/UnitWaypointStrings.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
 #include "org/allbinary/game/layer/unit/UnitLayer.h"
+#endif
 #if __has_include("org/allbinary/game/layer/SensorActionFactory.h")
 #include "org/allbinary/game/layer/SensorActionFactory.h"
 #endif
@@ -117,14 +121,8 @@
 #if __has_include("org/allbinary/util/CaptionAnimationHelperBase.h")
 #include "org/allbinary/util/CaptionAnimationHelperBase.h"
 #endif
-#if __has_include("java/util/CaptionAnimationHelperBase.h")
-#include "java/util/CaptionAnimationHelperBase.h"
-#elif __has_include("java/io/CaptionAnimationHelperBase.h")
-#include "java/io/CaptionAnimationHelperBase.h"
-#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
-#include "java/lang/reflect/CaptionAnimationHelperBase.h"
-#elif __has_include("java/net/CaptionAnimationHelperBase.h")
-#include "java/net/CaptionAnimationHelperBase.h"
+#if __has_include("org/allbinary/animation/caption/CaptionAnimationHelperBase.h")
+#include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
 #endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
@@ -403,7 +401,7 @@ void UnitWaypointBehavior_moveAwayFromBuilding(UnitWaypointBehavior* this, Build
 
 bool UnitWaypointBehavior_needToMove(UnitWaypointBehavior* this) {
         WaypointLogHelper_needToMove(this->associatedAdvancedRTSGameLayer->base.base.waypointLogHelperP, this->associatedAdvancedRTSGameLayer, this);
-        if (UnitWaypointBehavior_isTrackingWaypoint(this) || this->sensorAction == SensorActionFactory_getInstance()->EVADE || (this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer_getNullInstance() && UnitWaypointBehavior_getCurrentTargetDistance(this) >= this->longWeaponRange + CollidableDestroyableDamageableLayer_getHalfHeight(this->currentTargetLayerInterfaceP))) {
+        if (UnitWaypointBehavior_isTrackingWaypoint(this) || this->sensorAction == SensorActionFactory_getInstance()->EVADE || (this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer_getNullInstance() && UnitWaypointBehavior_getCurrentTargetDistance(this) >= this->longWeaponRange + AllBinaryLayer_getHalfHeight(this->currentTargetLayerInterfaceP))) {
             TimeDelayHelper_setStartTimeTNT(this->repeatedToLong);
             return true;
         }
@@ -427,7 +425,7 @@ const char* UnitWaypointBehavior_getMovementLogicAsString(UnitWaypointBehavior* 
             StringMaker_append(stringBuffer, " Target Range: ");
             StringMaker_appendint(stringBuffer, UnitWaypointBehavior_getCurrentTargetDistance(this));
             StringMaker_append(stringBuffer, " >= ");
-            StringMaker_appendint(stringBuffer, ((int32_t) (this->longWeaponRange + CollidableDestroyableDamageableLayer_getHalfHeight(this->currentTargetLayerInterfaceP))));
+            StringMaker_appendint(stringBuffer, this->longWeaponRange + AllBinaryLayer_getHalfHeight(this->currentTargetLayerInterfaceP));
         }
         return java_string_of(stringBuffer);
 }

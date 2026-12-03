@@ -82,6 +82,60 @@ void RTSLayerCostAnimation_update(RTSLayerCostAnimation* this);
 void RTSLayerCostAnimation_paintXY(RTSLayerCostAnimation* this, Graphics* graphics, int32_t x, int32_t y);
 #define RTSLayerCostAnimation_new2 RTSLayerCostAnimation_new
 #define RTSLayerCostAnimation_init2 RTSLayerCostAnimation_init
+#ifndef RTSLayerCostAnimation_setAlpha
+#define RTSLayerCostAnimation_setAlpha Animation_setAlpha
+#endif
+#ifndef RTSLayerCostAnimation_nextFrame
+#define RTSLayerCostAnimation_nextFrame Animation_nextFrame
+#endif
+#ifndef RTSLayerCostAnimation_paintThreedXYZ
+#define RTSLayerCostAnimation_paintThreedXYZ Animation_paintThreedXYZ
+#endif
+#ifndef RTSLayerCostAnimation_isThreed
+#define RTSLayerCostAnimation_isThreed Animation_isThreed
+#endif
+#ifndef RTSLayerCostAnimation_getBasicColorP
+#define RTSLayerCostAnimation_getBasicColorP Animation_getBasicColorP
+#endif
+#ifndef RTSLayerCostAnimation_setBasicColorP
+#define RTSLayerCostAnimation_setBasicColorP Animation_setBasicColorP
+#endif
+#ifndef RTSLayerCostAnimation_setBackgroundBasicColorP
+#define RTSLayerCostAnimation_setBackgroundBasicColorP Animation_setBackgroundBasicColorP
+#endif
+#ifndef RTSLayerCostAnimation_getChangeBasicColor
+#define RTSLayerCostAnimation_getChangeBasicColor Animation_getChangeBasicColor
+#endif
+#ifndef RTSLayerCostAnimation_changeBasicColor
+#define RTSLayerCostAnimation_changeBasicColor Animation_changeBasicColor
+#endif
+#ifndef RTSLayerCostAnimation_getChangeColor
+#define RTSLayerCostAnimation_getChangeColor Animation_getChangeColor
+#endif
+#ifndef RTSLayerCostAnimation_getColor
+#define RTSLayerCostAnimation_getColor Animation_getColor
+#endif
+#ifndef RTSLayerCostAnimation_setScale
+#define RTSLayerCostAnimation_setScale Animation_setScale
+#endif
+#ifndef RTSLayerCostAnimation_setMaxScale
+#define RTSLayerCostAnimation_setMaxScale Animation_setMaxScale
+#endif
+#ifndef RTSLayerCostAnimation_set
+#define RTSLayerCostAnimation_set Animation_set
+#endif
+#ifndef RTSLayerCostAnimation_setDx
+#define RTSLayerCostAnimation_setDx Animation_setDx
+#endif
+#ifndef RTSLayerCostAnimation_getDx
+#define RTSLayerCostAnimation_getDx Animation_getDx
+#endif
+#ifndef RTSLayerCostAnimation_setDy
+#define RTSLayerCostAnimation_setDy Animation_setDy
+#endif
+#ifndef RTSLayerCostAnimation_getDy
+#define RTSLayerCostAnimation_getDy Animation_getDy
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RTSLayerCostAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

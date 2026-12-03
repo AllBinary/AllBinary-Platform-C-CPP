@@ -2,16 +2,11 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.h"
 #include "org/allbinary/layer/Layer.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
-#include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
-#endif
-#if __has_include("org/allbinary/layer/AllBinaryTiledLayer.h")
-#include "org/allbinary/layer/AllBinaryTiledLayer.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/AllBinaryTiledLayer.h")
-#include "org/allbinary/logic/communication/log/AllBinaryTiledLayer.h"
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
 #include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
@@ -22,6 +17,9 @@
 #if __has_include("org/allbinary/logic/communication/log/AllBinaryTiledLayer.h")
 #include "org/allbinary/logic/communication/log/AllBinaryTiledLayer.h"
 #endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
 #include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
 #endif
@@ -30,6 +28,21 @@
 #endif
 #if __has_include("org/allbinary/logic/communication/log/AllBinaryTiledLayer.h")
 #include "org/allbinary/logic/communication/log/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
+#include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AllBinaryTiledLayer.h")
+#include "org/allbinary/logic/communication/log/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #endif
 
 
@@ -163,7 +176,7 @@ void BasicGeographicMapUtil_move(BasicGeographicMapUtil* this, BasicGeographicMa
         int32_t size = java_array_length(geographicMapInterfaceArray);
         for (int32_t index = size; --index >= 0; ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            AllBinaryTiledLayer_moveDXY(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), dx, dy);
+            Layer_moveDXY(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), dx, dy);
         }
 }
 
@@ -173,7 +186,7 @@ void BasicGeographicMapUtil_setPosition(BasicGeographicMapUtil* this, BasicGeogr
         int32_t size = java_array_length(geographicMapInterfaceArray);
         for (int32_t index = size; --index >= 0; ) {
             geographicMapInterface = geographicMapInterfaceArray[index];
-            Layer_setPosition(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), x, y, AllBinaryTiledLayer_getZP(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface)));
+            Layer_setPosition(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), x, y, Layer_getZP(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface)));
         }
 }
 

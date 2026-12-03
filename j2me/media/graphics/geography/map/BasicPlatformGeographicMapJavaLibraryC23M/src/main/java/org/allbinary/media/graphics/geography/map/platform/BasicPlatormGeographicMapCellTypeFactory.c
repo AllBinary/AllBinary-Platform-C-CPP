@@ -5,7 +5,9 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/EnumerationUtil.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h"
+#endif
 
 
 

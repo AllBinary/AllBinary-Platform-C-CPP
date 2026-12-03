@@ -70,6 +70,12 @@ const char* UpgradableWideRTSLayerPaintable_getCost(UpgradableWideRTSLayerPainta
 #ifndef UpgradableWideRTSLayerPaintable_getDownGradeCost
 #define UpgradableWideRTSLayerPaintable_getDownGradeCost RTSLayerCompositePaintable_getDownGradeCost
 #endif
+#ifndef UpgradableWideRTSLayerPaintable_setBasicColorP
+#define UpgradableWideRTSLayerPaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef UpgradableWideRTSLayerPaintable_paintThreed
+#define UpgradableWideRTSLayerPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void UpgradableWideRTSLayerPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

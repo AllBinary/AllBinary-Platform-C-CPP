@@ -87,7 +87,7 @@ static void MiniMapLayer_initFields(MiniMapLayer* this) {
 
 void MiniMapLayer_init(MiniMapLayer* this, BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition) {
     MiniMapLayer_register();
-        AllBinaryLayer_init(&this->base, StringUtil_getInstance()->EMPTY_STRING, Rectangle_new(PointFactory_createXY(PointFactory_getInstance(), 0, ViewPositionBase_getY(viewPosition)), Layer_getWidth(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface)), Layer_getHeight(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface))), viewPosition);
+        AllBinaryLayer_init(&this->base, StringUtil_getInstance()->EMPTY_STRING, Rectangle_new(PointFactory_createXY(PointFactory_getInstance(), 0, GPoint_getY(viewPosition)), Layer_getWidth(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface)), Layer_getHeight(BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface))), viewPosition);
         MiniMapLayer_initFields(this);
         this->allBinaryTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
         this->geographicMapCellPositionFactory = BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface);
@@ -108,7 +108,7 @@ MiniMapLayer* MiniMapLayer_new(BasicGeographicMap* geographicMapInterface, ViewP
 
 // throws Exception
 void MiniMapLayer_initMethod(MiniMapLayer* this) {
-        Layer_setPosition(this->allBinaryTiledLayer, this->base.x, this->base.y, this->base.z);
+        Layer_setPosition(this->allBinaryTiledLayer, this->base.base.x, this->base.base.y, this->base.base.z);
 }
 
 
@@ -169,7 +169,7 @@ void MiniMapLayer_paintDots(MiniMapLayer* this, Graphics* graphics) {
             basicColor = ((BasicColor*) BasicArrayList_get(localBasicColorList, index));
             Graphics_setColor(graphics, BasicColor_intValue(basicColor));
             CircleFilledAnimation_setBasicColorP(this->animationInterface, basicColor);
-            CircleFilledAnimation_paintXY(this->animationInterface, graphics, GPoint_getX(point) + this->base.x, GPoint_getY(point) + this->base.y);
+            CircleFilledAnimation_paintXY(this->animationInterface, graphics, GPoint_getX(point) + this->base.base.x, GPoint_getY(point) + this->base.base.y);
         }
 }
 

@@ -10,7 +10,9 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/game/input/form/PrimaryWaypointHelper.h")
 #include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
+#endif
 #if __has_include("org/allbinary/game/input/form/WaypointBehaviorBase.h")
 #include "org/allbinary/game/input/form/WaypointBehaviorBase.h"
 #endif
@@ -43,6 +45,9 @@
 #endif
 #if __has_include("org/allbinary/logic/communication/log/WaypointBehaviorBase.h")
 #include "org/allbinary/logic/communication/log/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
 #endif
 
 

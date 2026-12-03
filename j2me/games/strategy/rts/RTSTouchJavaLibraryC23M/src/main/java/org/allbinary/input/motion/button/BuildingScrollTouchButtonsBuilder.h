@@ -54,6 +54,9 @@ BuildingScrollTouchButtonsBuilder* BuildingScrollTouchButtonsBuilder_new(void);
 void BuildingScrollTouchButtonsBuilder_init(BuildingScrollTouchButtonsBuilder* this);
 
 BasicArrayList* BuildingScrollTouchButtonsBuilder_getList(BuildingScrollTouchButtonsBuilder* this);
+#ifndef BuildingScrollTouchButtonsBuilder_toString
+#define BuildingScrollTouchButtonsBuilder_toString BaseTouchInput_toString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void BuildingScrollTouchButtonsBuilder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

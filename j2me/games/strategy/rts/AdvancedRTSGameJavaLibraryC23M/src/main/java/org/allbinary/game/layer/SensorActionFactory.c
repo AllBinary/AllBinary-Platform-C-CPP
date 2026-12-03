@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/SensorActionFactory.h"
+#if __has_include("org/allbinary/game/layer/SensorAction.h")
 #include "org/allbinary/game/layer/SensorAction.h"
+#endif
 
 
 static SensorActionFactory* SensorActionFactory_instance;

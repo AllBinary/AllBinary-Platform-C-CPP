@@ -74,6 +74,54 @@ GL10* OpenGLImageCache_getGlP(OpenGLImageCache* this);
 void OpenGLImageCache_initMethod(OpenGLImageCache* this, Image* image);
 #define OpenGLImageCache_new0 OpenGLImageCache_new
 #define OpenGLImageCache_init0 OpenGLImageCache_init
+#ifndef OpenGLImageCache_getIndex
+#define OpenGLImageCache_getIndex ImageCache_getIndex
+#endif
+#ifndef OpenGLImageCache_get
+#define OpenGLImageCache_get ImageCache_get
+#endif
+#ifndef OpenGLImageCache_getWithKey
+#define OpenGLImageCache_getWithKey ImageCache_getWithKey
+#endif
+#ifndef OpenGLImageCache_loadImageForAnimation
+#define OpenGLImageCache_loadImageForAnimation ImageCache_loadImageForAnimation
+#endif
+#ifndef OpenGLImageCache_progressEnded
+#define OpenGLImageCache_progressEnded ImageCache_progressEnded
+#endif
+#ifndef OpenGLImageCache_runTask
+#define OpenGLImageCache_runTask ImageCache_runTask
+#endif
+#ifndef OpenGLImageCache_isLazy
+#define OpenGLImageCache_isLazy ImageCache_isLazy
+#endif
+#ifndef OpenGLImageCache_getImage
+#define OpenGLImageCache_getImage ImageCacheBase_getImage
+#endif
+#ifndef OpenGLImageCache_releaseAll
+#define OpenGLImageCache_releaseAll ImageCacheBase_releaseAll
+#endif
+#ifndef OpenGLImageCache_getIndexWH
+#define OpenGLImageCache_getIndexWH ImageCacheBase_getIndexWH
+#endif
+#ifndef OpenGLImageCache_getFromAvailable
+#define OpenGLImageCache_getFromAvailable ImageCacheBase_getFromAvailable
+#endif
+#ifndef OpenGLImageCache_get
+#define OpenGLImageCache_get ImageCacheBase_get
+#endif
+#ifndef OpenGLImageCache_getWithKey
+#define OpenGLImageCache_getWithKey ImageCacheBase_getWithKey
+#endif
+#ifndef OpenGLImageCache_toString
+#define OpenGLImageCache_toString ImageCacheBase_toString
+#endif
+#ifndef OpenGLImageCache_getHashtableP
+#define OpenGLImageCache_getHashtableP ImageCacheBase_getHashtableP
+#endif
+#ifndef OpenGLImageCache_initProgress
+#define OpenGLImageCache_initProgress ImageCacheBase_initProgress
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OpenGLImageCache_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

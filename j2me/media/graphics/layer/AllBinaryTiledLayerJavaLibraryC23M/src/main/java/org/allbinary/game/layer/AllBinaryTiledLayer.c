@@ -81,8 +81,8 @@ void AllBinaryTiledLayer_init(AllBinaryTiledLayer* this, int32_t dataId, int32_t
         Layer_init(&this->base, 0, 0);
         AllBinaryTiledLayer_initFields(this);
         this->dataId = dataId;
-        AllBinaryTiledLayer_setLayerWidth(this, width);
-        AllBinaryTiledLayer_setLayerHeight(this, height);
+        Layer_setLayerWidth((void*) this, width);
+        Layer_setLayerHeight((void*) this, height);
         Layer_setPosition((&this->base), 0, 0, 0);
         this->cellWidth = cellWidth;
         this->cellHeight = cellHeight;
@@ -109,7 +109,7 @@ void AllBinaryTiledLayer_setCells(AllBinaryTiledLayer* this, int32_t** mapTwoDAr
         StringMaker_appendint(stringBuffer, AllBinaryTiledLayer_getRows(this));
         StringMaker_append(stringBuffer, " columns: ");
         StringMaker_appendint(stringBuffer, AllBinaryTiledLayer_getColumns(this));
-        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "setCells");
+        LogUtil_putF(this->base.logUtil, java_string_of(stringBuffer), this, "setCells");
         int32_t rows = AllBinaryTiledLayer_getRows(this);
         int32_t columns = AllBinaryTiledLayer_getColumns(this);
         for (int32_t col = 0; col < columns; col++) {
@@ -158,7 +158,7 @@ int32_t AllBinaryTiledLayer_getY2(AllBinaryTiledLayer* this) {
 
 
 int32_t AllBinaryTiledLayer_getZ2(AllBinaryTiledLayer* this) {
-        return ((int32_t) (this->base.z + AllBinaryTiledLayer_getDepth(this)));
+        return ((int32_t) (this->base.z + Layer_getDepth((void*) this)));
 }
 
 

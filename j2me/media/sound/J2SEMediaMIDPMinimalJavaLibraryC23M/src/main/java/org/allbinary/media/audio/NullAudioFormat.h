@@ -28,7 +28,7 @@
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
-// #include "javax/sound/sampled/AudioFormat.h"
+#include "javax/sound/sampled/AudioFormat.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullAudioFormat NullAudioFormat;
@@ -51,7 +51,7 @@ void NullAudioFormat_register(void);
 #ifndef ORG_ALLBINARY_MEDIA_AUDIO_NULLAUDIOFORMAT_H_AFTER_STRUCT
 #define ORG_ALLBINARY_MEDIA_AUDIO_NULLAUDIOFORMAT_H_AFTER_STRUCT
 
-// #include "javax/sound/sampled/AudioFormat.h"
+#include "javax/sound/sampled/AudioFormat.h"
 
 
 

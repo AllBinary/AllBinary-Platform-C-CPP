@@ -8,8 +8,15 @@
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/view/event/ViewPositionEventHandler.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickupLayer.h")
 #include "org/allbinary/game/layer/pickup/PickupLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/NullAnimationFactory.h")
+#include "org/allbinary/animation/NullAnimationFactory.h"
+#endif
 #if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"
 #endif
@@ -47,7 +54,7 @@ static void RaceTrackPickupLayer_initFields(RaceTrackPickupLayer* this) {
 
 void RaceTrackPickupLayer_init(RaceTrackPickupLayer* this) {
     RaceTrackPickupLayer_register();
-        PickupLayer_init(&this->base, RaceTrackPickupLayer_NAME, (RemoteInfo_staticInit(), RemoteInfo_REMOTE_INFO), 0, (CountedPickedUpLayerInterfaceFactory_staticInit(), CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY), JAVA_CALL(NullAnimationFactory_getFactoryInstance(), getInstance, 0), Rectangle_new(PointFactory_getInstance()->ZERO_ZERO, 0, 0), TileLayerPositionIntoViewPosition_new());
+        PickupLayer_init(&this->base, RaceTrackPickupLayer_NAME, (RemoteInfo_staticInit(), RemoteInfo_REMOTE_INFO), 0, (CountedPickedUpLayerInterfaceFactory_staticInit(), CountedPickedUpLayerInterfaceFactory_NULL_COUNTED_PICKUP_LAYER_FACTORY), NullAnimationFactory_getInstance(NullAnimationFactory_getFactoryInstance(), 0), Rectangle_new(PointFactory_getInstance()->ZERO_ZERO, 0, 0), TileLayerPositionIntoViewPosition_new());
         RaceTrackPickupLayer_initFields(this);
 }
 
@@ -59,7 +66,7 @@ RaceTrackPickupLayer* RaceTrackPickupLayer_new(void) {
 
 
 void RaceTrackPickupLayer_setTiledLayer(RaceTrackPickupLayer* this, AllBinaryTiledLayer* tiledLayer) {
-        TileLayerPositionIntoViewPosition* viewPosition = ((TileLayerPositionIntoViewPosition*) PickupLayer_getViewPosition((void*) this));
+        TileLayerPositionIntoViewPosition* viewPosition = ((TileLayerPositionIntoViewPosition*) AllBinaryLayer_getViewPosition((void*) this));
         TileLayerPositionIntoViewPosition_setTiledLayer(viewPosition, tiledLayer);
         ViewPositionEventHandler_addListener(this->viewPositionEventHandler, ((AllBinaryLayer*) this));
 }

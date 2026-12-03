@@ -18,7 +18,15 @@
 #include "org/microemu/device/swt/PostLoadSwtMutableImageProcessor.h"
 #include "org/microemu/device/swt/SwtImmutableImage.h"
 #include "org/microemu/device/swt/SwtMutableImage.h"
+#if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/ImageData.h")
+#include "org/eclipse/swt/graphics/ImageData.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/ImageData.h")
+#include "org/eclipse/swt/graphics/ImageData.h"
+#endif
 
 #if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
 #include "org/eclipse/swt/graphics/EclipseImage.h"
@@ -138,10 +146,10 @@ Image* ImageCopyUtil_createImage(ImageCopyUtil* this, Image* originalImage) {
         Image* image = nullptr;
         if (Image_isMutable(originalImage2)) {
             SwtMutableImage* originalMutableImage = ((SwtMutableImage*) originalImage2);
-            image = SwtMutableImage_new(SwtDeviceComponent_createImage(JAVA_CALL(originalMutableImage->image, getImageData)));
+            image = SwtMutableImage_new(SwtDeviceComponent_createImage(EclipseImage_getImageData(originalMutableImage->image)));
         } else {
             SwtImmutableImage* originalImmutableImage = ((SwtImmutableImage*) originalImage2);
-            image = SwtMutableImage_new(SwtDeviceComponent_createImage(JAVA_CALL(originalImmutableImage->image, getImageData)));
+            image = SwtMutableImage_new(SwtDeviceComponent_createImage(EclipseImage_getImageData(originalImmutableImage->image)));
         }
         image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
         return image;
@@ -168,25 +176,25 @@ Image* ImageCopyUtil_createImageWH(ImageCopyUtil* this, Image* originalImage, in
         if (Image_isMutable(originalImage2) && mutable) {
             SwtMutableImage* originalMutableImage = ((SwtMutableImage*) originalImage2);
             if (SwtMutableImage_getImage(originalMutableImage) != nullptr) {
-                ImageData* imageData2 = JAVA_CALL(originalMutableImage->image, getImageData);
+                ImageData* imageData2 = EclipseImage_getImageData(originalMutableImage->image);
                 ImageData* imageData = ImageData_scaledTo(imageData2, width, height);
                 image = SwtMutableImage_new(SwtDeviceComponent_createImage(imageData));
             } else {
-                image = SwtMutableImage_new(SwtMutableImage_getName(originalMutableImage), PostLoadSwtMutableImageProcessor_new(originalMutableImage));
+                image = SwtMutableImage_new2(Image_getName(originalMutableImage), PostLoadSwtMutableImageProcessor_new(originalMutableImage));
             }
         } else {
             SwtImmutableImage* originalImmutableImage = ((SwtImmutableImage*) originalImage2);
             if (SwtImmutableImage_getImage(originalImmutableImage) != nullptr) {
-                ImageData* imageData2 = JAVA_CALL(originalImmutableImage->image, getImageData);
+                ImageData* imageData2 = EclipseImage_getImageData(originalImmutableImage->image);
                 if (width > 0 && height > 0) {
                     ImageData* imageData = ImageData_scaledTo(imageData2, width, height);
-                    image = SwtImmutableImage_new(Image_getName(originalImage), SwtDeviceComponent_createImage(imageData));
+                    image = SwtImmutableImage_new2(Image_getName(originalImage), SwtDeviceComponent_createImage(imageData));
                 } else {
                     LogUtil_putF(this->logUtil, this->UNABLE, this, this->commonStrings->CONSTRUCTOR);
-                    image = SwtImmutableImage_new(SwtImmutableImage_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
+                    image = SwtImmutableImage_new2(Image_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
                 }
             } else {
-                image = SwtImmutableImage_new(SwtImmutableImage_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
+                image = SwtImmutableImage_new2(Image_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
             }
         }
         image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
@@ -207,8 +215,8 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
             if (Image_getType(originalImage) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(originalImage);
                 OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;
-                int32_t openGLWidth = ((int32_t (*)(const void*, ...)) java_method_of((openGLESImage->openGLBitmap), "getWidth"))((openGLESImage->openGLBitmap));
-                int32_t openGLHeight = ((int32_t (*)(const void*, ...)) java_method_of((openGLESImage->openGLBitmap), "getHeight"))((openGLESImage->openGLBitmap));
+                int32_t openGLWidth = PlatformBitmapBase_getWidth(openGLESImage->openGLBitmap);
+                int32_t openGLHeight = PlatformBitmapBase_getHeight(openGLESImage->openGLBitmap);
                 openGLESImageProperties->scaleX2 = ((((float) width)) / ((float) openGLWidth));
                 openGLESImageProperties->scaleX = openGLESImageProperties->scaleX2;
                 openGLESImageProperties->scaleY2 = ((((float) height)) / ((float) openGLHeight));
@@ -224,15 +232,15 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                 image = originalImage;
                 OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(SwtOpenGLESImageBridge_addImage(this->openGLUtil, image));
                 OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;
-                openGLESImageProperties->scaleX2 = ((((float) width)) / ((float) OpenGLESImage_getWidth(openGLESImage)));
+                openGLESImageProperties->scaleX2 = ((((float) width)) / ((float) Image_getWidth(openGLESImage)));
                 openGLESImageProperties->scaleX = openGLESImageProperties->scaleX2;
-                openGLESImageProperties->scaleY2 = ((((float) height)) / ((float) OpenGLESImage_getHeight(openGLESImage)));
+                openGLESImageProperties->scaleY2 = ((((float) height)) / ((float) Image_getHeight(openGLESImage)));
                 openGLESImageProperties->scaleY = openGLESImageProperties->scaleY2;
                 if (((bool (*)(const void*, ...)) java_method_of((Image_getName(image)), "startsWith"))((Image_getName(image)), this->INFORMATION)) {
                     openGLESImage->openGLESImageTranslate = OpenGLESDeviceImageTranslate_new();
                     OpenGLESDeviceImageTranslate* openGLESDeviceImageTranslate = ((OpenGLESDeviceImageTranslate*) openGLESImage->openGLESImageTranslate);
-                    openGLESDeviceImageTranslate->translateX = DisplayInfoSingleton_getLastWidth(displayInfoSingleton) / 1.4f / openGLESImageProperties->scaleX;
-                    openGLESDeviceImageTranslate->translateY = DisplayInfoSingleton_getLastHeight(displayInfoSingleton) / 4 / openGLESImageProperties->scaleY;
+                    openGLESDeviceImageTranslate->translateX = ((float) DisplayInfoSingleton_getLastWidth(displayInfoSingleton)) / 1.4f / openGLESImageProperties->scaleX;
+                    openGLESDeviceImageTranslate->translateY = ((float) (DisplayInfoSingleton_getLastHeight(displayInfoSingleton) / 4)) / openGLESImageProperties->scaleY;
                     openGLESImageProperties->scaleX = openGLESImageProperties->scaleX * 0.25f;
                     openGLESImageProperties->scaleY = openGLESImageProperties->scaleY * 0.25f;
                 } else {
@@ -241,7 +249,7 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                     if (((bool (*)(const void*, ...)) java_method_of((Image_getName(image)), "startsWith"))((Image_getName(image)), this->LEADERBOARD)) {
                         openGLESImage->openGLESImageTranslate = OpenGLESDeviceImageTranslate_new();
                         OpenGLESDeviceImageTranslate* openGLESDeviceImageTranslate = ((OpenGLESDeviceImageTranslate*) openGLESImage->openGLESImageTranslate);
-                        openGLESDeviceImageTranslate->translateX = -DisplayInfoSingleton_getLastWidth(displayInfoSingleton) / 40 / openGLESImageProperties->scaleX;
+                        openGLESDeviceImageTranslate->translateX = ((float) (-DisplayInfoSingleton_getLastWidth(displayInfoSingleton) / 40)) / openGLESImageProperties->scaleX;
                     }
                     if (((bool (*)(const void*, ...)) java_method_of((Image_getName(image)), "startsWith"))((Image_getName(image)), this->LEADERBOARD)) {
                     } else {
@@ -255,20 +263,20 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
             if (Image_isMutable(originalImage2) && mutable) {
                 SwtMutableImage* originalMutableImage = ((SwtMutableImage*) originalImage2);
                 if (SwtMutableImage_getImage(originalMutableImage) != nullptr) {
-                    ImageData* imageData2 = JAVA_CALL(originalMutableImage->image, getImageData);
+                    ImageData* imageData2 = EclipseImage_getImageData(originalMutableImage->image);
                     ImageData* imageData = ImageData_scaledTo(imageData2, width, height);
                     image = SwtMutableImage_new(SwtDeviceComponent_createImage(imageData));
                 } else {
-                    image = SwtMutableImage_new(SwtMutableImage_getName(originalMutableImage), PostLoadSwtMutableImageProcessor_new(originalMutableImage));
+                    image = SwtMutableImage_new2(Image_getName(originalMutableImage), PostLoadSwtMutableImageProcessor_new(originalMutableImage));
                 }
             } else {
                 SwtImmutableImage* originalImmutableImage = ((SwtImmutableImage*) originalImage2);
                 if (SwtImmutableImage_getImage(originalImmutableImage) != nullptr) {
-                    ImageData* imageData2 = JAVA_CALL(originalImmutableImage->image, getImageData);
+                    ImageData* imageData2 = EclipseImage_getImageData(originalImmutableImage->image);
                     ImageData* imageData = ImageData_scaledTo(imageData2, width, height);
-                    image = SwtImmutableImage_new(Image_getName(originalImage), SwtDeviceComponent_createImage(imageData));
+                    image = SwtImmutableImage_new2(Image_getName(originalImage), SwtDeviceComponent_createImage(imageData));
                 } else {
-                    image = SwtImmutableImage_new(SwtImmutableImage_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
+                    image = SwtImmutableImage_new2(Image_getName(originalImmutableImage), PostLoadSwtImmutableImageProcessor_new(originalImmutableImage));
                 }
             }
             image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
@@ -311,7 +319,7 @@ Image* ImageCopyUtil_createImageScale(ImageCopyUtil* this, Image* originalImage,
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            JAVA_CALL(EclipseImage_getImageData((((EclipseImage*) SwtMutableImage_getImage(mutableImage2)))), setPixels, 0, 0, Image_getWidth(image), newPixelArray, 0);
+            ImageData_setPixels(EclipseImage_getImageData((((EclipseImage*) SwtMutableImage_getImage(mutableImage2)))), 0, 0, Image_getWidth(image), newPixelArray, 0);
             return image;
         } else {
             SwtImmutableImage* originalImmutableImage = ((SwtImmutableImage*) image);
@@ -330,7 +338,7 @@ Image* ImageCopyUtil_createImageScale(ImageCopyUtil* this, Image* originalImage,
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            JAVA_CALL(EclipseImage_getImageData((((EclipseImage*) SwtImmutableImage_getImage(originalImmutableImage)))), setPixels, 0, 0, Image_getWidth(image), newPixelArray, 0);
+            ImageData_setPixels(EclipseImage_getImageData((((EclipseImage*) SwtImmutableImage_getImage(originalImmutableImage)))), 0, 0, Image_getWidth(image), newPixelArray, 0);
             return image;
         }
 }

@@ -4,10 +4,18 @@
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonsListBuilder.h")
 #include "org/allbinary/input/motion/button/TouchButtonsListBuilder.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchButtonsBuilder.h")
 #include "org/allbinary/input/motion/button/BasicTouchButtonsBuilder.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder.h")
 #include "org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/UpgradeDowngradeTouchButtonsBuilder.h")
 #include "org/allbinary/input/motion/button/UpgradeDowngradeTouchButtonsBuilder.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

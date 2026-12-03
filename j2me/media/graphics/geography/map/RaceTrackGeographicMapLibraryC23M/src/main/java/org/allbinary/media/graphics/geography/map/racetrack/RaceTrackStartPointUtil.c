@@ -34,6 +34,9 @@
 #if __has_include("org/allbinary/media/graphics/geography/pathfinding/AllBinaryTiledLayer.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/AllBinaryTiledLayer.h"
 #endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 
 
 

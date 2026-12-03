@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/unit/UnitGameInputProcessor.h"
+#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
 #include "org/allbinary/game/layer/unit/UnitLayer.h"
+#endif
 
 
 

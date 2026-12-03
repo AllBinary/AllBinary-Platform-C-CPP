@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/view/StaticTileLayerViewPositionFactory.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h")
 #include "org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h"
+#endif
 
 
 

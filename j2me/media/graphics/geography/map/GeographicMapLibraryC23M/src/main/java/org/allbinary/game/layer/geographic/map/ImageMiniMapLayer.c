@@ -7,7 +7,9 @@
 #include "org/allbinary/image/PaintableToImageUtil.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/geographic/map/MiniMapLayer.h")
 #include "org/allbinary/game/layer/geographic/map/MiniMapLayer.h"
+#endif
 
 
 
@@ -61,7 +63,7 @@ void ImageMiniMapLayer_initMethod(ImageMiniMapLayer* this) {
 
 
 void ImageMiniMapLayer_paint(ImageMiniMapLayer* this, Graphics* graphics) {
-        Graphics_drawImage(graphics, this->image, this->base.base.x, this->base.base.y, this->anchor);
+        Graphics_drawImage(graphics, this->image, this->base.base.base.x, this->base.base.base.y, this->anchor);
         MiniMapLayer_paintDots((void*) this, graphics);
 }
 

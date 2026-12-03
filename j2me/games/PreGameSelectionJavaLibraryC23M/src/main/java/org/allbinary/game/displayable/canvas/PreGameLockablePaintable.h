@@ -54,6 +54,12 @@ void PreGameLockablePaintable_paint(PreGameLockablePaintable* this, Graphics* gr
 ScrollCurrentSelectionForm* PreGameLockablePaintable_getPaintableForm(PreGameLockablePaintable* this);
 #define PreGameLockablePaintable_new2 PreGameLockablePaintable_new
 #define PreGameLockablePaintable_init2 PreGameLockablePaintable_init
+#ifndef PreGameLockablePaintable_getLockedIndex
+#define PreGameLockablePaintable_getLockedIndex LockablePaintable_getLockedIndex
+#endif
+#ifndef PreGameLockablePaintable_getAnimation
+#define PreGameLockablePaintable_getAnimation LockablePaintable_getAnimation
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PreGameLockablePaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

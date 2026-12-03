@@ -5,7 +5,9 @@
 #include "org/allbinary/game/layer/RTSLayer.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/graphics/draw/KeyValueDrawCharArray.h"
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h"
+#endif
 #if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
 #endif
@@ -27,35 +29,8 @@
 #if __has_include("org/allbinary/graphics/draw/GeologicalResource.h")
 #include "org/allbinary/graphics/draw/GeologicalResource.h"
 #endif
-#if __has_include("org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h")
-#include "org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h"
-#endif
-#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
-#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
-#endif
-#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
-#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
-#endif
-#if __has_include("org/allbinary/game/layer/PrimitiveLongUtil.h")
-#include "org/allbinary/game/layer/PrimitiveLongUtil.h"
-#endif
-#if __has_include("org/allbinary/game/layer/waypoint/PrimitiveLongUtil.h")
-#include "org/allbinary/game/layer/waypoint/PrimitiveLongUtil.h"
-#endif
-#if __has_include("org/allbinary/util/PrimitiveLongUtil.h")
-#include "org/allbinary/util/PrimitiveLongUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/draw/PrimitiveLongUtil.h")
-#include "org/allbinary/graphics/draw/PrimitiveLongUtil.h"
-#endif
-#if __has_include("java/util/PrimitiveLongUtil.h")
-#include "java/util/PrimitiveLongUtil.h"
-#elif __has_include("java/io/PrimitiveLongUtil.h")
-#include "java/io/PrimitiveLongUtil.h"
-#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
-#include "java/lang/reflect/PrimitiveLongUtil.h"
-#elif __has_include("java/net/PrimitiveLongUtil.h")
-#include "java/net/PrimitiveLongUtil.h"
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
 #endif
 #if __has_include("org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h")
 #include "org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h"
@@ -78,14 +53,32 @@
 #if __has_include("org/allbinary/graphics/draw/PrimitiveLongUtil.h")
 #include "org/allbinary/graphics/draw/PrimitiveLongUtil.h"
 #endif
-#if __has_include("java/util/PrimitiveLongUtil.h")
-#include "java/util/PrimitiveLongUtil.h"
-#elif __has_include("java/io/PrimitiveLongUtil.h")
-#include "java/io/PrimitiveLongUtil.h"
-#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
-#include "java/lang/reflect/PrimitiveLongUtil.h"
-#elif __has_include("java/net/PrimitiveLongUtil.h")
-#include "java/net/PrimitiveLongUtil.h"
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h")
+#include "org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
+#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PrimitiveLongUtil.h")
+#include "javax/microedition/lcdui/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PrimitiveLongUtil.h")
+#include "org/allbinary/game/layer/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/PrimitiveLongUtil.h")
+#include "org/allbinary/game/layer/waypoint/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/util/PrimitiveLongUtil.h")
+#include "org/allbinary/util/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/draw/PrimitiveLongUtil.h")
+#include "org/allbinary/graphics/draw/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #endif
 
 

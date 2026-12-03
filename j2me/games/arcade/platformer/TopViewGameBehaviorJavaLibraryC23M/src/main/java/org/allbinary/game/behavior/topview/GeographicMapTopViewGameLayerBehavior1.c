@@ -10,10 +10,11 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
+#if __has_include("org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h")
 #include "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/TopViewCharacterInterface.h")
 #include "org/allbinary/game/behavior/topview/TopViewCharacterInterface.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
@@ -23,6 +24,45 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/BasicDecimal.h")
+#include "org/allbinary/game/behavior/topview/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicDecimal.h")
+#include "org/allbinary/game/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/acceleration/BasicDecimal.h")
+#include "org/allbinary/game/physics/acceleration/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicDecimal.h")
+#include "org/allbinary/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
+#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 #if __has_include("org/allbinary/game/behavior/topview/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/game/behavior/topview/BasicGeographicMapCellPositionFactory.h"
@@ -57,8 +97,47 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/BasicDecimal.h")
+#include "org/allbinary/game/behavior/topview/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicDecimal.h")
+#include "org/allbinary/game/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/acceleration/BasicDecimal.h")
+#include "org/allbinary/game/physics/acceleration/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicDecimal.h")
+#include "org/allbinary/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
+#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 #if __has_include("org/allbinary/game/behavior/topview/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/game/behavior/topview/BasicGeographicMapCellPositionFactory.h"
@@ -93,8 +172,47 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/BasicDecimal.h")
+#include "org/allbinary/game/behavior/topview/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicDecimal.h")
+#include "org/allbinary/game/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/acceleration/BasicDecimal.h")
+#include "org/allbinary/game/physics/acceleration/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicDecimal.h")
+#include "org/allbinary/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
+#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 
 
@@ -211,7 +329,7 @@ GeographicMapCellPosition* (GeographicMapTopViewGameLayerBehavior1_getGeographic
                 MultiGeographicMapBehavior_getCellTypeAt(this->geographicMapBehavior, geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition);
                 bool hasSolidBlock = GeographicMapTopViewLayerBehavior_hasSolidBlock((void*) this, geographicMapInterfaceArray, geographicMapCellTypeArray);
                 if (hasSolidBlock) {
-                    JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(velocityProperties), setint, 0);
+                    BasicDecimal_setint(BasicVelocityProperties_getVelocityXBasicDecimalP(velocityProperties), 0);
                     this->previousGeographicMapCellPosition = (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                     return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 } else {
@@ -259,7 +377,7 @@ void (GeographicMapTopViewGameLayerBehavior1_left)(GeographicMapTopViewGameLayer
                     TopViewCharacterInterface* topViewCharacterInterface = (((TopViewCharacterInterface*) layer));
                     TopViewCharacterInterface_leftp(topViewCharacterInterface);
                 } else {
-                    JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(velocityProperties), setint, 0);
+                    BasicDecimal_setint(BasicVelocityProperties_getVelocityXBasicDecimalP(velocityProperties), 0);
                 }
             } else {
                 TopViewCharacterInterface* topViewCharacterInterface = (((TopViewCharacterInterface*) layer));
@@ -281,7 +399,7 @@ void (GeographicMapTopViewGameLayerBehavior1_right)(GeographicMapTopViewGameLaye
                     TopViewCharacterInterface* topViewCharacterInterface = (((TopViewCharacterInterface*) layer));
                     TopViewCharacterInterface_rightp(topViewCharacterInterface);
                 } else {
-                    JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(velocityProperties), setint, 0);
+                    BasicDecimal_setint(BasicVelocityProperties_getVelocityXBasicDecimalP(velocityProperties), 0);
                 }
             } else {
                 TopViewCharacterInterface* topViewCharacterInterface = (((TopViewCharacterInterface*) layer));

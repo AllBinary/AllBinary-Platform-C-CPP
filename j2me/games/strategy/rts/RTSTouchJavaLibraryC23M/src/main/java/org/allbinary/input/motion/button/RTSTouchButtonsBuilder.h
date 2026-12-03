@@ -50,6 +50,9 @@ RTSTouchButtonsBuilder* RTSTouchButtonsBuilder_new(void);
 void RTSTouchButtonsBuilder_init(RTSTouchButtonsBuilder* this);
 
 BasicArrayList* RTSTouchButtonsBuilder_getList(RTSTouchButtonsBuilder* this);
+#ifndef RTSTouchButtonsBuilder_toString
+#define RTSTouchButtonsBuilder_toString BaseTouchInput_toString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RTSTouchButtonsBuilder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

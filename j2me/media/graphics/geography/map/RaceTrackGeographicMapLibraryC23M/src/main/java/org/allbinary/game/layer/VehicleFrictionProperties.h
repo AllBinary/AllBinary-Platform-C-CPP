@@ -56,6 +56,9 @@ int32_t VehicleFrictionProperties_getAirFrictionNominator(VehicleFrictionPropert
 int32_t VehicleFrictionProperties_getCrashFrictionNominator(VehicleFrictionProperties* this);
 #define VehicleFrictionProperties_new4 VehicleFrictionProperties_new
 #define VehicleFrictionProperties_init4 VehicleFrictionProperties_init
+#ifndef VehicleFrictionProperties_friction
+#define VehicleFrictionProperties_friction FrictionProperties_friction
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void VehicleFrictionProperties_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

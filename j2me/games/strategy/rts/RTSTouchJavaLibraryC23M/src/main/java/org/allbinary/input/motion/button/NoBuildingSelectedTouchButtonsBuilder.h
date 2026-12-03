@@ -49,6 +49,9 @@ NoBuildingSelectedTouchButtonsBuilder* NoBuildingSelectedTouchButtonsBuilder_new
 void NoBuildingSelectedTouchButtonsBuilder_init(NoBuildingSelectedTouchButtonsBuilder* this);
 
 BasicArrayList* NoBuildingSelectedTouchButtonsBuilder_getList(NoBuildingSelectedTouchButtonsBuilder* this);
+#ifndef NoBuildingSelectedTouchButtonsBuilder_toString
+#define NoBuildingSelectedTouchButtonsBuilder_toString BaseTouchInput_toString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void NoBuildingSelectedTouchButtonsBuilder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

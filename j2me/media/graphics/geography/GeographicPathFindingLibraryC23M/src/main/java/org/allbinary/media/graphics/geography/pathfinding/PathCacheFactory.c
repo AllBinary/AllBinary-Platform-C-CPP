@@ -76,7 +76,7 @@ void PathCacheFactory_add(PathCacheFactory* this, int32_t pathId, BasicArrayList
 
 
 void PathCacheFactory_remove(PathCacheFactory* this, int32_t pathId) {
-        Hashtable_remove(this->hashtable, JAVA_BOX(pathId));
+        Hashtable_remove(this->hashtable, pathId);
 }
 
 
@@ -91,7 +91,7 @@ void PathCacheFactory_removeAll(PathCacheFactory* this) {
 
 // throws Exception
 BasicArrayList* PathCacheFactory_getOrCreate(PathCacheFactory* this, int32_t pathIdInteger) {
-        void* listCanBeNull = Hashtable_get(this->hashtable, JAVA_BOX(pathIdInteger));
+        void* listCanBeNull = Hashtable_get(this->hashtable, pathIdInteger);
         if (listCanBeNull == nullptr) {
             listCanBeNull = BasicArrayListUtil_getImmutableInstance(this->basicArrayListUtil);
         }

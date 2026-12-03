@@ -76,6 +76,48 @@ void CollidableUnitBehavior_collideUnit(CollidableUnitBehavior* this, Collidable
 #ifndef CollidableUnitBehavior_collide
 #define CollidableUnitBehavior_collide CollidableRTSBehavior_collide
 #endif
+#ifndef CollidableUnitBehavior_isCollision
+#define CollidableUnitBehavior_isCollision CollidableDestroyableDamageableBehavior_isCollision
+#endif
+#ifndef CollidableUnitBehavior_collide
+#define CollidableUnitBehavior_collide CollidableDestroyableDamageableBehavior_collide
+#endif
+#ifndef CollidableUnitBehavior_isCollisionInterface
+#define CollidableUnitBehavior_isCollisionInterface CollidableDestroyableDamageableBehavior_isCollisionInterface
+#endif
+#ifndef CollidableUnitBehavior_collideInterface
+#define CollidableUnitBehavior_collideInterface CollidableDestroyableDamageableBehavior_collideInterface
+#endif
+#ifndef CollidableUnitBehavior_update
+#define CollidableUnitBehavior_update CollidableBaseBehavior_update
+#endif
+#ifndef CollidableUnitBehavior_getName
+#define CollidableUnitBehavior_getName CollidableBaseBehavior_getName
+#endif
+#ifndef CollidableUnitBehavior_setCollidable
+#define CollidableUnitBehavior_setCollidable CollidableBaseBehavior_setCollidable
+#endif
+#ifndef CollidableUnitBehavior_isCollidable
+#define CollidableUnitBehavior_isCollidable CollidableBaseBehavior_isCollidable
+#endif
+#ifndef CollidableUnitBehavior_collide
+#define CollidableUnitBehavior_collide CollidableBaseBehavior_collide
+#endif
+#ifndef CollidableUnitBehavior_isCollision
+#define CollidableUnitBehavior_isCollision CollidableBaseBehavior_isCollision
+#endif
+#ifndef CollidableUnitBehavior_isCollisionInterface
+#define CollidableUnitBehavior_isCollisionInterface CollidableBaseBehavior_isCollisionInterface
+#endif
+#ifndef CollidableUnitBehavior_collideInterface
+#define CollidableUnitBehavior_collideInterface CollidableBaseBehavior_collideInterface
+#endif
+#ifndef CollidableUnitBehavior_paint
+#define CollidableUnitBehavior_paint CollidableBaseBehavior_paint
+#endif
+#ifndef CollidableUnitBehavior_getCollisionTypeWith
+#define CollidableUnitBehavior_getCollisionTypeWith CollidableBaseBehavior_getCollisionTypeWith
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void CollidableUnitBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

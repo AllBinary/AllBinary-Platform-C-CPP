@@ -398,6 +398,315 @@ void BuildingLayer_setFrame(BuildingLayer* this, int32_t index);
 #ifndef BuildingLayer_setRotationAnimationInterface
 #define BuildingLayer_setRotationAnimationInterface RTSLayer_setRotationAnimationInterface
 #endif
+#ifndef BuildingLayer_getMultiplayerBehavior
+#define BuildingLayer_getMultiplayerBehavior MultiPlayerGameLayer_getMultiplayerBehavior
+#endif
+#ifndef BuildingLayer_setPingInfo
+#define BuildingLayer_setPingInfo MultiPlayerGameLayer_setPingInfo
+#endif
+#ifndef BuildingLayer_setFiring
+#define BuildingLayer_setFiring MultiPlayerGameLayer_setFiring
+#endif
+#ifndef BuildingLayer_getFiring
+#define BuildingLayer_getFiring MultiPlayerGameLayer_getFiring
+#endif
+#ifndef BuildingLayer_getNullInstance
+#define BuildingLayer_getNullInstance CollidableDestroyableDamageableLayer_getNullInstance
+#endif
+#ifndef BuildingLayer_initPosition
+#define BuildingLayer_initPosition CollidableDestroyableDamageableLayer_initPosition
+#endif
+#ifndef BuildingLayer_initPositionXYZ
+#define BuildingLayer_initPositionXYZ CollidableDestroyableDamageableLayer_initPositionXYZ
+#endif
+#ifndef BuildingLayer_isDestroyed
+#define BuildingLayer_isDestroyed CollidableDestroyableDamageableLayer_isDestroyed
+#endif
+#ifndef BuildingLayer_getGroupInterface
+#define BuildingLayer_getGroupInterface CollidableDestroyableDamageableLayer_getGroupInterface
+#endif
+#ifndef BuildingLayer_setGroupInterface
+#define BuildingLayer_setGroupInterface CollidableDestroyableDamageableLayer_setGroupInterface
+#endif
+#ifndef BuildingLayer_setAllBinaryGameLayerManager
+#define BuildingLayer_setAllBinaryGameLayerManager CollidableDestroyableDamageableLayer_setAllBinaryGameLayerManager
+#endif
+#ifndef BuildingLayer_isReadyForExplosion
+#define BuildingLayer_isReadyForExplosion CollidableDestroyableDamageableLayer_isReadyForExplosion
+#endif
+#ifndef BuildingLayer_setReadyForExplosion
+#define BuildingLayer_setReadyForExplosion CollidableDestroyableDamageableLayer_setReadyForExplosion
+#endif
+#ifndef BuildingLayer_getInitWidth
+#define BuildingLayer_getInitWidth CollidableDestroyableDamageableLayer_getInitWidth
+#endif
+#ifndef BuildingLayer_getInitHeight
+#define BuildingLayer_getInitHeight CollidableDestroyableDamageableLayer_getInitHeight
+#endif
+#ifndef BuildingLayer_getInitX
+#define BuildingLayer_getInitX CollidableDestroyableDamageableLayer_getInitX
+#endif
+#ifndef BuildingLayer_getInitY
+#define BuildingLayer_getInitY CollidableDestroyableDamageableLayer_getInitY
+#endif
+#ifndef BuildingLayer_up
+#define BuildingLayer_up CollidableDestroyableDamageableLayer_up
+#endif
+#ifndef BuildingLayer_down
+#define BuildingLayer_down CollidableDestroyableDamageableLayer_down
+#endif
+#ifndef BuildingLayer_right
+#define BuildingLayer_right CollidableDestroyableDamageableLayer_right
+#endif
+#ifndef BuildingLayer_left
+#define BuildingLayer_left CollidableDestroyableDamageableLayer_left
+#endif
+#ifndef BuildingLayer_strafeLeft
+#define BuildingLayer_strafeLeft CollidableDestroyableDamageableLayer_strafeLeft
+#endif
+#ifndef BuildingLayer_strafeRight
+#define BuildingLayer_strafeRight CollidableDestroyableDamageableLayer_strafeRight
+#endif
+#ifndef BuildingLayer_fire
+#define BuildingLayer_fire CollidableDestroyableDamageableLayer_fire
+#endif
+#ifndef BuildingLayer_special1
+#define BuildingLayer_special1 CollidableDestroyableDamageableLayer_special1
+#endif
+#ifndef BuildingLayer_special2
+#define BuildingLayer_special2 CollidableDestroyableDamageableLayer_special2
+#endif
+#ifndef BuildingLayer_special3
+#define BuildingLayer_special3 CollidableDestroyableDamageableLayer_special3
+#endif
+#ifndef BuildingLayer_special4
+#define BuildingLayer_special4 CollidableDestroyableDamageableLayer_special4
+#endif
+#ifndef BuildingLayer_special5
+#define BuildingLayer_special5 CollidableDestroyableDamageableLayer_special5
+#endif
+#ifndef BuildingLayer_upAnalog
+#define BuildingLayer_upAnalog CollidableDestroyableDamageableLayer_upAnalog
+#endif
+#ifndef BuildingLayer_downAnalog
+#define BuildingLayer_downAnalog CollidableDestroyableDamageableLayer_downAnalog
+#endif
+#ifndef BuildingLayer_rightAnalog
+#define BuildingLayer_rightAnalog CollidableDestroyableDamageableLayer_rightAnalog
+#endif
+#ifndef BuildingLayer_leftAnalog
+#define BuildingLayer_leftAnalog CollidableDestroyableDamageableLayer_leftAnalog
+#endif
+#ifndef BuildingLayer_rightTrigger
+#define BuildingLayer_rightTrigger CollidableDestroyableDamageableLayer_rightTrigger
+#endif
+#ifndef BuildingLayer_leftTrigger
+#define BuildingLayer_leftTrigger CollidableDestroyableDamageableLayer_leftTrigger
+#endif
+#ifndef BuildingLayer_onDestroyed
+#define BuildingLayer_onDestroyed CollidableDestroyableDamageableLayer_onDestroyed
+#endif
+#ifndef BuildingLayer_getPickupBehavior
+#define BuildingLayer_getPickupBehavior CollidableDestroyableDamageableLayer_getPickupBehavior
+#endif
+#ifndef BuildingLayer_setPickupBehavior
+#define BuildingLayer_setPickupBehavior CollidableDestroyableDamageableLayer_setPickupBehavior
+#endif
+#ifndef BuildingLayer_addPart
+#define BuildingLayer_addPart CollidableDestroyableDamageableLayer_addPart
+#endif
+#ifndef BuildingLayer_setPartInterfaceArray
+#define BuildingLayer_setPartInterfaceArray CollidableDestroyableDamageableLayer_setPartInterfaceArray
+#endif
+#ifndef BuildingLayer_getPartInterfaceArray
+#define BuildingLayer_getPartInterfaceArray CollidableDestroyableDamageableLayer_getPartInterfaceArray
+#endif
+#ifndef BuildingLayer_toStringAppend
+#define BuildingLayer_toStringAppend CollidableDestroyableDamageableLayer_toStringAppend
+#endif
+#ifndef BuildingLayer_toString
+#define BuildingLayer_toString CollidableDestroyableDamageableLayer_toString
+#endif
+#ifndef BuildingLayer_getNullInstance
+#define BuildingLayer_getNullInstance CollidableCompositeLayer_getNullInstance
+#endif
+#ifndef BuildingLayer_getArtificialIntelligenceInterface
+#define BuildingLayer_getArtificialIntelligenceInterface CollidableCompositeLayer_getArtificialIntelligenceInterface
+#endif
+#ifndef BuildingLayer_getCollidableInferface
+#define BuildingLayer_getCollidableInferface CollidableCompositeLayer_getCollidableInferface
+#endif
+#ifndef BuildingLayer_setCollidableInferface
+#define BuildingLayer_setCollidableInferface CollidableCompositeLayer_setCollidableInferface
+#endif
+#ifndef BuildingLayer_implmentsCollidableInterface
+#define BuildingLayer_implmentsCollidableInterface CollidableCompositeLayer_implmentsCollidableInterface
+#endif
+#ifndef BuildingLayer_toStringAppend
+#define BuildingLayer_toStringAppend CollidableCompositeLayer_toStringAppend
+#endif
+#ifndef BuildingLayer_toString
+#define BuildingLayer_toString CollidableCompositeLayer_toString
+#endif
+#ifndef BuildingLayer_createPaintable
+#define BuildingLayer_createPaintable AllBinaryGameLayer_createPaintable
+#endif
+#ifndef BuildingLayer_set
+#define BuildingLayer_set AllBinaryGameLayer_set
+#endif
+#ifndef BuildingLayer_move
+#define BuildingLayer_move AllBinaryGameLayer_move
+#endif
+#ifndef BuildingLayer_getGameKeyEventList
+#define BuildingLayer_getGameKeyEventList AllBinaryGameLayer_getGameKeyEventList
+#endif
+#ifndef BuildingLayer_processInput
+#define BuildingLayer_processInput AllBinaryGameLayer_processInput
+#endif
+#ifndef BuildingLayer_processTick
+#define BuildingLayer_processTick AllBinaryGameLayer_processTick
+#endif
+#ifndef BuildingLayer_onEvent
+#define BuildingLayer_onEvent AllBinaryGameLayer_onEvent
+#endif
+#ifndef BuildingLayer_onViewPositionChangeEvent
+#define BuildingLayer_onViewPositionChangeEvent AllBinaryGameLayer_onViewPositionChangeEvent
+#endif
+#ifndef BuildingLayer_onChangeEvent
+#define BuildingLayer_onChangeEvent AllBinaryGameLayer_onChangeEvent
+#endif
+#ifndef BuildingLayer_paintFirst
+#define BuildingLayer_paintFirst AllBinaryGameLayer_paintFirst
+#endif
+#ifndef BuildingLayer_paintDebug
+#define BuildingLayer_paintDebug AllBinaryGameLayer_paintDebug
+#endif
+#ifndef BuildingLayer_setWidth
+#define BuildingLayer_setWidth AllBinaryGameLayer_setWidth
+#endif
+#ifndef BuildingLayer_setHeight
+#define BuildingLayer_setHeight AllBinaryGameLayer_setHeight
+#endif
+#ifndef BuildingLayer_setPosition
+#define BuildingLayer_setPosition AllBinaryLayer_setPosition
+#endif
+#ifndef BuildingLayer_moveDXYZ
+#define BuildingLayer_moveDXYZ AllBinaryLayer_moveDXYZ
+#endif
+#ifndef BuildingLayer_getXP
+#define BuildingLayer_getXP AllBinaryLayer_getXP
+#endif
+#ifndef BuildingLayer_getYP
+#define BuildingLayer_getYP AllBinaryLayer_getYP
+#endif
+#ifndef BuildingLayer_getZP
+#define BuildingLayer_getZP AllBinaryLayer_getZP
+#endif
+#ifndef BuildingLayer_getWidth
+#define BuildingLayer_getWidth AllBinaryLayer_getWidth
+#endif
+#ifndef BuildingLayer_getHeight
+#define BuildingLayer_getHeight AllBinaryLayer_getHeight
+#endif
+#ifndef BuildingLayer_setVisible
+#define BuildingLayer_setVisible AllBinaryLayer_setVisible
+#endif
+#ifndef BuildingLayer_isVisible
+#define BuildingLayer_isVisible AllBinaryLayer_isVisible
+#endif
+#ifndef BuildingLayer_onChangeEvent
+#define BuildingLayer_onChangeEvent AllBinaryLayer_onChangeEvent
+#endif
+#ifndef BuildingLayer_paintThreed
+#define BuildingLayer_paintThreed AllBinaryLayer_paintThreed
+#endif
+#ifndef BuildingLayer_getX2
+#define BuildingLayer_getX2 AllBinaryLayer_getX2
+#endif
+#ifndef BuildingLayer_getY2
+#define BuildingLayer_getY2 AllBinaryLayer_getY2
+#endif
+#ifndef BuildingLayer_getZ2
+#define BuildingLayer_getZ2 AllBinaryLayer_getZ2
+#endif
+#ifndef BuildingLayer_getName
+#define BuildingLayer_getName AllBinaryLayer_getName
+#endif
+#ifndef BuildingLayer_setHalfWidth
+#define BuildingLayer_setHalfWidth AllBinaryLayer_setHalfWidth
+#endif
+#ifndef BuildingLayer_getHalfWidth
+#define BuildingLayer_getHalfWidth AllBinaryLayer_getHalfWidth
+#endif
+#ifndef BuildingLayer_setHalfHeight
+#define BuildingLayer_setHalfHeight AllBinaryLayer_setHalfHeight
+#endif
+#ifndef BuildingLayer_getHalfHeight
+#define BuildingLayer_getHalfHeight AllBinaryLayer_getHalfHeight
+#endif
+#ifndef BuildingLayer_getHalfDepth
+#define BuildingLayer_getHalfDepth AllBinaryLayer_getHalfDepth
+#endif
+#ifndef BuildingLayer_getViewPosition
+#define BuildingLayer_getViewPosition AllBinaryLayer_getViewPosition
+#endif
+#ifndef BuildingLayer_setViewPosition
+#define BuildingLayer_setViewPosition AllBinaryLayer_setViewPosition
+#endif
+#ifndef BuildingLayer_getGroupInterface
+#define BuildingLayer_getGroupInterface AllBinaryLayer_getGroupInterface
+#endif
+#ifndef BuildingLayer_implmentsTickableInterface
+#define BuildingLayer_implmentsTickableInterface AllBinaryLayer_implmentsTickableInterface
+#endif
+#ifndef BuildingLayer_implmentsGameInputInterface
+#define BuildingLayer_implmentsGameInputInterface AllBinaryLayer_implmentsGameInputInterface
+#endif
+#ifndef BuildingLayer_implmentsArtificialIntelligenceCompositeInterface
+#define BuildingLayer_implmentsArtificialIntelligenceCompositeInterface AllBinaryLayer_implmentsArtificialIntelligenceCompositeInterface
+#endif
+#ifndef BuildingLayer_implmentsCollidableInterface
+#define BuildingLayer_implmentsCollidableInterface AllBinaryLayer_implmentsCollidableInterface
+#endif
+#ifndef BuildingLayer_implementsThreedInterface
+#define BuildingLayer_implementsThreedInterface AllBinaryLayer_implementsThreedInterface
+#endif
+#ifndef BuildingLayer_getMultiPlayerType
+#define BuildingLayer_getMultiPlayerType AllBinaryLayer_getMultiPlayerType
+#endif
+#ifndef BuildingLayer_toStringAppend
+#define BuildingLayer_toStringAppend AllBinaryLayer_toStringAppend
+#endif
+#ifndef BuildingLayer_toString
+#define BuildingLayer_toString AllBinaryLayer_toString
+#endif
+#ifndef BuildingLayer_setSize
+#define BuildingLayer_setSize Layer_setSize
+#endif
+#ifndef BuildingLayer_getWidth
+#define BuildingLayer_getWidth Layer_getWidth
+#endif
+#ifndef BuildingLayer_getHeight
+#define BuildingLayer_getHeight Layer_getHeight
+#endif
+#ifndef BuildingLayer_getX
+#define BuildingLayer_getX Layer_getX
+#endif
+#ifndef BuildingLayer_getY
+#define BuildingLayer_getY Layer_getY
+#endif
+#ifndef BuildingLayer_isVisible
+#define BuildingLayer_isVisible Layer_isVisible
+#endif
+#ifndef BuildingLayer_move
+#define BuildingLayer_move Layer_move
+#endif
+#ifndef BuildingLayer_setPosition
+#define BuildingLayer_setPosition Layer_setPosition
+#endif
+#ifndef BuildingLayer_setVisible
+#define BuildingLayer_setVisible Layer_setVisible
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void BuildingLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

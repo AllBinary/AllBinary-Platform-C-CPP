@@ -52,11 +52,23 @@ void TechEventHandler_process(TechEventHandler* this, AllBinaryEventObject* even
 #ifndef TechEventHandler_toString
 #define TechEventHandler_toString BasicEventHandler_toString
 #endif
-#ifndef TechEventHandler_removeListener
-#define TechEventHandler_removeListener BasicEventHandler_removeListener
+#ifndef TechEventHandler_removeAllListeners
+#define TechEventHandler_removeAllListeners BasicEventHandler_removeAllListeners
+#endif
+#ifndef TechEventHandler_addListenerSingleThreaded
+#define TechEventHandler_addListenerSingleThreaded BasicEventHandler_addListenerSingleThreaded
+#endif
+#ifndef TechEventHandler_addListenerInterface
+#define TechEventHandler_addListenerInterface BasicEventHandler_addListenerInterface
 #endif
 #ifndef TechEventHandler_removeListenerSingleThreaded
 #define TechEventHandler_removeListenerSingleThreaded BasicEventHandler_removeListenerSingleThreaded
+#endif
+#ifndef TechEventHandler_removeListener
+#define TechEventHandler_removeListener BasicEventHandler_removeListener
+#endif
+#ifndef TechEventHandler_fireEvent
+#define TechEventHandler_fireEvent BasicEventHandler_fireEvent
 #endif
 #ifndef TechEventHandler_getEventListenerInterfaceListP
 #define TechEventHandler_getEventListenerInterfaceListP BasicEventHandler_getEventListenerInterfaceListP
@@ -64,20 +76,8 @@ void TechEventHandler_process(TechEventHandler* this, AllBinaryEventObject* even
 #ifndef TechEventHandler_addListeners
 #define TechEventHandler_addListeners BasicEventHandler_addListeners
 #endif
-#ifndef TechEventHandler_removeAllListeners
-#define TechEventHandler_removeAllListeners BasicEventHandler_removeAllListeners
-#endif
-#ifndef TechEventHandler_addListenerInterface
-#define TechEventHandler_addListenerInterface BasicEventHandler_addListenerInterface
-#endif
 #ifndef TechEventHandler_removeListeners
 #define TechEventHandler_removeListeners BasicEventHandler_removeListeners
-#endif
-#ifndef TechEventHandler_addListenerSingleThreaded
-#define TechEventHandler_addListenerSingleThreaded BasicEventHandler_addListenerSingleThreaded
-#endif
-#ifndef TechEventHandler_fireEvent
-#define TechEventHandler_fireEvent BasicEventHandler_fireEvent
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void TechEventHandler_staticInit(void);

@@ -2,7 +2,9 @@
 #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#endif
 
 
 GeographicPathFinderBase* GeographicPathFinderBase_NULL_GEOGRAPHIC_PATH_FINDER_BASE;

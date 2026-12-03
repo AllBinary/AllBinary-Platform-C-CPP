@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
 
 
 static RTSLayer2LogHelper* RTSLayer2LogHelper_instance;

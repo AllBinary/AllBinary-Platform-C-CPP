@@ -4,7 +4,9 @@
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/graphics/draw/CanvasDrawLineString.h"
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h")
 #include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -66,7 +68,7 @@ void PreGameSelectorPaintable_update(PreGameSelectorPaintable* this) {
 
 
 void PreGameSelectorPaintable_paint(PreGameSelectorPaintable* this, Graphics* graphics) {
-        Graphics_setColor(graphics, JAVA_CALL(BasicColorFactory_getInstance()->WHITE, intValue));
+        Graphics_setColor(graphics, BasicColor_intValue(BasicColorFactory_getInstance()->WHITE));
         CanvasDrawLineString_paint(this->canvasDrawLineString, graphics, this->title, 0);
         ScrollCurrentSelectionForm_paint(PreGameSelectorPaintable_getPreGameSelectionForm(this), graphics);
 }

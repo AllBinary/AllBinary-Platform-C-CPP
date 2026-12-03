@@ -52,6 +52,36 @@ void CollidableRTSBehavior_collide(CollidableRTSBehavior* this, CollidableCompos
 void CollidableRTSBehavior_collideNone(CollidableRTSBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterface);
 #define CollidableRTSBehavior_new1 CollidableRTSBehavior_new
 #define CollidableRTSBehavior_init1 CollidableRTSBehavior_init
+#ifndef CollidableRTSBehavior_isCollisionInterface
+#define CollidableRTSBehavior_isCollisionInterface CollidableDestroyableDamageableBehavior_isCollisionInterface
+#endif
+#ifndef CollidableRTSBehavior_collideInterface
+#define CollidableRTSBehavior_collideInterface CollidableDestroyableDamageableBehavior_collideInterface
+#endif
+#ifndef CollidableRTSBehavior_update
+#define CollidableRTSBehavior_update CollidableBaseBehavior_update
+#endif
+#ifndef CollidableRTSBehavior_getName
+#define CollidableRTSBehavior_getName CollidableBaseBehavior_getName
+#endif
+#ifndef CollidableRTSBehavior_setCollidable
+#define CollidableRTSBehavior_setCollidable CollidableBaseBehavior_setCollidable
+#endif
+#ifndef CollidableRTSBehavior_isCollidable
+#define CollidableRTSBehavior_isCollidable CollidableBaseBehavior_isCollidable
+#endif
+#ifndef CollidableRTSBehavior_isCollisionInterface
+#define CollidableRTSBehavior_isCollisionInterface CollidableBaseBehavior_isCollisionInterface
+#endif
+#ifndef CollidableRTSBehavior_collideInterface
+#define CollidableRTSBehavior_collideInterface CollidableBaseBehavior_collideInterface
+#endif
+#ifndef CollidableRTSBehavior_paint
+#define CollidableRTSBehavior_paint CollidableBaseBehavior_paint
+#endif
+#ifndef CollidableRTSBehavior_getCollisionTypeWith
+#define CollidableRTSBehavior_getCollisionTypeWith CollidableBaseBehavior_getCollisionTypeWith
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void CollidableRTSBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

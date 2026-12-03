@@ -23,7 +23,9 @@
 #include "org/allbinary/media/graphics/geography/pathfinding/PathGenerator.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
 #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathsCacheFactory.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathsCacheFactory.h"
 #endif
@@ -239,7 +241,7 @@ void Waypoint_reset(Waypoint* this) {
 
 // throws Exception
 void Waypoint_visit(Waypoint* this, PathFindingLayerInterface* unitLayer) {
-        if (PathFindingLayerInterface_getGroupInterface(unitLayer)[0] != PathFindingLayerInterface_getGroupInterface(this->ownerLayer)[0]) {
+        if (GroupInterfaceCompositeInterface_getGroupInterface(unitLayer)[0] != GroupInterfaceCompositeInterface_getGroupInterface(this->ownerLayer)[0]) {
             return;
         }
         int32_t size = BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this));

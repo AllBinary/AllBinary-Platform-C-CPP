@@ -155,23 +155,21 @@
             <optional>true</optional>
         </dependency>
                 
-        <!-- The SWT jar has no C23 sources so the NoSWT org.eclipse.swt.widgets.Display stub is used like Lua and Go (PlannedLanguageSwtPomFixer) -->
+        <!-- C23 session 3: the SWT jar has C23 sources now (the integration org.eclipse.swt.win32.win32.x86_64C23 builds), so
+             the real SWT is used like the C++ pom (TrueTypeFontUtil.c includes org/eclipse/swt/SWT.h); the NoSWT stub is not
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>NoSWTJavaLibraryC23</artifactId>
-            <!-- AllBinary Platform Version Start -->
             <version>1.0.0-SNAPSHOT</version>
-            <!-- AllBinary Platform Version End -->
             <optional>true</optional>
         </dependency>
-<!-- PlannedLanguageSwtPomFixer: the SWT jar has no planned language version
+        -->
         <dependency>
             <groupId>org.eclipse.swt</groupId>
             <artifactId>org.eclipse.swt.win32.win32.x86_64C23</artifactId>
             <version>4.4.2.0</version>
             <optional>true</optional>
         </dependency>
-        -->
 
 <!--
         <dependency>

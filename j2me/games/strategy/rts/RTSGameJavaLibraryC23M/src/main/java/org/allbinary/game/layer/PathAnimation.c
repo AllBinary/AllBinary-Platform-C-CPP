@@ -12,11 +12,21 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/layer/LinePathAnimation.h")
 #include "org/allbinary/game/layer/LinePathAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -111,13 +121,13 @@ void PathAnimation_paintXY(PathAnimation* this, Graphics* graphics, int32_t x, i
                     for (int32_t index = 0; index < size - 1; index++) {
                         if (index == start) {
                             Animation_setBasicColorP((void*) this, this->startColor);
-                            JAVA_CALL(this->base.basicSetColorUtil, setBasicColorP3, graphics, Animation_getBasicColorP((void*) this), Animation_getColor((void*) this));
+                            BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, Animation_getBasicColorP((void*) this), Animation_getColor((void*) this));
                         } else if (GeographicMapCellHistory_isVisited(geographicMapCellHistory, geographicMapCellPosition)) {
                             Animation_setBasicColorP((void*) this, this->endColor);
-                            JAVA_CALL(this->base.basicSetColorUtil, setBasicColorP3, graphics, Animation_getBasicColorP((void*) this), Animation_getColor((void*) this));
+                            BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, Animation_getBasicColorP((void*) this), Animation_getColor((void*) this));
                         } else {
                             Animation_setBasicColorP((void*) this, this->middleColor);
-                            JAVA_CALL(this->base.basicSetColorUtil, setBasicColorP3, graphics, Animation_getBasicColorP((void*) this), Animation_getColor((void*) this));
+                            BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, Animation_getBasicColorP((void*) this), Animation_getColor((void*) this));
                         }
                         geographicMapCellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(list, index));
                         point = GeographicMapCellPosition_getMidPoint(geographicMapCellPosition);

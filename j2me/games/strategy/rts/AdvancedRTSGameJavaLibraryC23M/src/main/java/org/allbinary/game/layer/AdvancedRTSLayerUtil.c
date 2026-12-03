@@ -4,7 +4,9 @@
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
 #include "org/allbinary/game/layer/RTSLayerUtil.h"
+#endif
 #if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif

@@ -27,14 +27,30 @@
 #include "org/allbinary/media/audio/ErrorSound.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerUpgradeGameInputProcessor.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerUpgradeGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorUtil.h")
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif
@@ -217,18 +233,18 @@ void SelectedRTSLayersPlayerGameInput_upgrade(SelectedRTSLayersPlayerGameInput* 
                     RTSLayer_upgrade(rtsLayer);
                     Capital_removeMoney(capital, upgradeCost);
                     if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(this->rtsPlayerLayerInterface)) {
-                        GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->upgradeGameNotificationEvent);
+                        BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->upgradeGameNotificationEvent);
                     }
                 } else {
                     RTSPlayerLayerInterface_add(this->rtsPlayerLayerInterface, ErrorSound_getInstance());
                     if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(this->rtsPlayerLayerInterface)) {
-                        GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
+                        BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
                     }
                 }
             }
         }
         if (anyChanged) {
-            RTSPlayerGameInput* rtsPlayerGameInput = (((RTSPlayerGameInput*) RTSPlayerLayerInterface_getPlayerGameInput(this->rtsPlayerLayerInterface)));
+            RTSPlayerGameInput* rtsPlayerGameInput = (((RTSPlayerGameInput*) PlayerGameInputCompositeInterface_getPlayerGameInput(this->rtsPlayerLayerInterface)));
             RTSPlayerGameInput_updatePaintable(rtsPlayerGameInput);
         }
 }
@@ -247,12 +263,12 @@ void SelectedRTSLayersPlayerGameInput_downgrade(SelectedRTSLayersPlayerGameInput
                 Capital* capital = RTSPlayerLayerInterface_getCapital(this->rtsPlayerLayerInterface);
                 Capital_addMoney(capital, downgradeCost);
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(this->rtsPlayerLayerInterface)) {
-                    GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->downgradeGameNotificationEvent);
+                    BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->downgradeGameNotificationEvent);
                 }
             }
         }
         if (anyChanged) {
-            RTSPlayerGameInput* rtsPlayerGameInput = (((RTSPlayerGameInput*) RTSPlayerLayerInterface_getPlayerGameInput(this->rtsPlayerLayerInterface)));
+            RTSPlayerGameInput* rtsPlayerGameInput = (((RTSPlayerGameInput*) PlayerGameInputCompositeInterface_getPlayerGameInput(this->rtsPlayerLayerInterface)));
             RTSPlayerGameInput_updatePaintable(rtsPlayerGameInput);
         }
 }
@@ -284,12 +300,12 @@ void SelectedRTSLayersPlayerGameInput_processInput(SelectedRTSLayersPlayerGameIn
                 SelectedRTSLayersPlayerGameInput_processInputKey(this, key);
             }
             if (this->isSingleKeyProcessing) {
-                PlayerGameInput_clear((void*) this);
+                GameInput_clear((void*) this);
             } else {
-                PlayerGameInput_update((void*) this);
+                GameInput_update((void*) this);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, this->base.gameInputStrings->PROCESS_INPUT, e);
+            LogUtil_put(this->base.base.logUtil, this->base.base.commonStrings->EXCEPTION, this, this->base.gameInputStrings->PROCESS_INPUT, e);
         } JAVA_END_TRY;
 }
 
@@ -317,9 +333,9 @@ void SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(SelectedRTSLayersPlaye
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Selected Layer: ");
         if (selectedLayer != nullptr) {
-            StringMaker_append(stringBuffer, CollidableDestroyableDamageableLayer_getName(selectedLayer));
+            StringMaker_append(stringBuffer, AllBinaryLayer_getName(selectedLayer));
         }
-        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "setSelectedRTSLayer");
+        LogUtil_putF(this->base.base.logUtil, java_string_of(stringBuffer), this, "setSelectedRTSLayer");
         this->paintSelectedRTSLayersList = BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance());
         Visitor_visit(this->selectRTSLayerVisitorInterface, selectedLayer);
         SelectedRTSLayersPlayerGameInput_deselectAll(this);
@@ -328,7 +344,7 @@ void SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(SelectedRTSLayersPlaye
             BasicArrayList* tempList = SelectedRTSLayersPlayerGameInput_getPreSelectedRTSLayersList(this);
             this->preSelectedRTSLayersList = this->selectedRTSLayersList;
             this->selectedRTSLayersList = tempList;
-            JAVA_CALL(this->base.logUtil, putF, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Preselected: "), java_string_of(this->preSelectedRTSLayersList))), this, "setSelectedRTSLayer");
+            LogUtil_putF(this->base.base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Preselected: "), java_string_of(this->preSelectedRTSLayersList))), this, "setSelectedRTSLayer");
         }
         if (selectedLayer != CollidableDestroyableDamageableLayer_getNullInstance()) {
             BasicArrayList_add(this->selectedRTSLayersList, selectedLayer);
@@ -350,7 +366,7 @@ void SelectedRTSLayersPlayerGameInput_selectAllPreselected(SelectedRTSLayersPlay
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Select all Preselected: ");
         StringMaker_append(stringBuffer, java_string_of(this->preSelectedRTSLayersList));
-        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "selectAllPreselected");
+        LogUtil_putF(this->base.base.logUtil, java_string_of(stringBuffer), this, "selectAllPreselected");
         for (int32_t index = BasicArrayList_size(this->preSelectedRTSLayersList) - 1; index >= 0; index--) {
             RTSLayer* rtsLayer = ((RTSLayer*) BasicArrayList_get(this->preSelectedRTSLayersList, index));
             RTSLayer_select(rtsLayer);
@@ -362,7 +378,7 @@ void SelectedRTSLayersPlayerGameInput_deselectAllPreselected(SelectedRTSLayersPl
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Deselect all Preselected: ");
         StringMaker_append(stringBuffer, java_string_of(this->preSelectedRTSLayersList));
-        JAVA_CALL(this->base.logUtil, putF, java_string_of(stringBuffer), this, "deselectAllPreselected");
+        LogUtil_putF(this->base.base.logUtil, java_string_of(stringBuffer), this, "deselectAllPreselected");
         for (int32_t index = BasicArrayList_size(this->preSelectedRTSLayersList) - 1; index >= 0; index--) {
             RTSLayer* rtsLayer = ((RTSLayer*) BasicArrayList_get(this->preSelectedRTSLayersList, index));
             RTSLayer_deselect(rtsLayer);

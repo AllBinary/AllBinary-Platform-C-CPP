@@ -45,6 +45,21 @@ void UpgradeSound_init(UpgradeSound* this);
 Sound* UpgradeSound_getInstance(void);
 #define UpgradeSound_new0 UpgradeSound_new
 #define UpgradeSound_init0 UpgradeSound_init
+#ifndef UpgradeSound_getResource
+#define UpgradeSound_getResource Sound_getResource
+#endif
+#ifndef UpgradeSound_getPlayerP
+#define UpgradeSound_getPlayerP Sound_getPlayerP
+#endif
+#ifndef UpgradeSound_setPlayerP
+#define UpgradeSound_setPlayerP Sound_setPlayerP
+#endif
+#ifndef UpgradeSound_getDuration
+#define UpgradeSound_getDuration Sound_getDuration
+#endif
+#ifndef UpgradeSound_run
+#define UpgradeSound_run Sound_run
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void UpgradeSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

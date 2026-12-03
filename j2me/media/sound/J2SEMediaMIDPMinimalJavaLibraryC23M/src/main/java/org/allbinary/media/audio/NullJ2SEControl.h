@@ -29,12 +29,12 @@ typedef struct Type Type;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
-// #include "javax/sound/sampled/Control.h"
+#include "javax/sound/sampled/SampledControl.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullJ2SEControl NullJ2SEControl;
 struct NullJ2SEControl {
-    Control base;
+    SampledControl base;
 };
 
 
@@ -54,7 +54,7 @@ void NullJ2SEControl_register(void);
 #ifndef ORG_ALLBINARY_MEDIA_AUDIO_NULLJ2SECONTROL_H_AFTER_STRUCT
 #define ORG_ALLBINARY_MEDIA_AUDIO_NULLJ2SECONTROL_H_AFTER_STRUCT
 
-// #include "javax/sound/sampled/Control.h"
+#include "javax/sound/sampled/SampledControl.h"
 
 
 

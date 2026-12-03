@@ -3,8 +3,12 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#if __has_include("org/allbinary/game/layer/WaypointPathRunnableBase.h")
 #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
 #if __has_include("org/allbinary/game/layer/WaypointRunnableLogHelper.h")
 #include "org/allbinary/game/layer/WaypointRunnableLogHelper.h"
 #endif
@@ -16,6 +20,9 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h")
 #include "org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
 #endif
 #if __has_include("java/util/WaypointRunnableLogHelper.h")
 #include "java/util/WaypointRunnableLogHelper.h"
@@ -38,6 +45,9 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/WaypointBase.h")
 #include "org/allbinary/media/graphics/geography/map/WaypointBase.h"
 #endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#endif
 #if __has_include("org/allbinary/game/layer/WaypointRunnableLogHelper.h")
 #include "org/allbinary/game/layer/WaypointRunnableLogHelper.h"
 #endif
@@ -49,6 +59,9 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h")
 #include "org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
 #endif
 #if __has_include("java/util/WaypointRunnableLogHelper.h")
 #include "java/util/WaypointRunnableLogHelper.h"

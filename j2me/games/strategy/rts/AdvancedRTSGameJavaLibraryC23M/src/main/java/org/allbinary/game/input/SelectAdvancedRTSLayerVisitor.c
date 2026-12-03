@@ -8,7 +8,9 @@
 #include "org/allbinary/game/layer/unit/UnitLayer.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -56,7 +58,7 @@ SelectAdvancedRTSLayerVisitor* SelectAdvancedRTSLayerVisitor_new(SelectedRTSLaye
 
 void* SelectAdvancedRTSLayerVisitor_visit(SelectAdvancedRTSLayerVisitor* this, void* anyType) {
         CollidableDestroyableDamageableLayer* selectedLayer = ((CollidableDestroyableDamageableLayer*) anyType);
-        if (selectedLayer != CollidableDestroyableDamageableLayer_getNullInstance() && CollidableDestroyableDamageableLayer_getType(selectedLayer) == BuildingLayer_getStaticType()) {
+        if (selectedLayer != CollidableDestroyableDamageableLayer_getNullInstance() && AllBinaryLayer_getType(selectedLayer) == BuildingLayer_getStaticType()) {
             AdvancedRTSGameLayer* rtsGameLayer = ((AdvancedRTSGameLayer*) selectedLayer);
             AssignWaypointsUtil* assignWaypointsUtil = AssignWaypointsUtil_getInstance();
             BasicArrayList* list = SelectedRTSLayersPlayerGameInput_getSelectedBasicArrayList(this->selectedRTSLayersPlayerGameInput);
@@ -64,7 +66,7 @@ void* SelectAdvancedRTSLayerVisitor_visit(SelectAdvancedRTSLayerVisitor* this, v
             UnitLayer* unitLayer = nullptr;
             for (int32_t index = BasicArrayList_size(list) - 1; index >= 0; index--) {
                 currentRTSLayer = ((RTSLayer*) BasicArrayList_get(list, index));
-                if (MultiPlayerGameLayer_getType(currentRTSLayer) == UnitLayer_getStaticType()) {
+                if (AllBinaryLayer_getType(currentRTSLayer) == UnitLayer_getStaticType()) {
                     unitLayer = ((UnitLayer*) currentRTSLayer);
                     AdvancedRTSGameLayer_setParentLayer(unitLayer, rtsGameLayer);
                     AssignWaypointsUtil_set(assignWaypointsUtil, unitLayer, rtsGameLayer);

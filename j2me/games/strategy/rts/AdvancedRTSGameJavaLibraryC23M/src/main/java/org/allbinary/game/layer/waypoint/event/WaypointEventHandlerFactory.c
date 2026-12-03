@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/waypoint/event/WaypointEventHandlerFactory.h"
 #include "org/allbinary/game/identification/Group.h"
+#if __has_include("org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h")
 #include "org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h"
+#endif
 
 
 static WaypointEventHandler** WaypointEventHandlerFactory_eventHandlerArray;

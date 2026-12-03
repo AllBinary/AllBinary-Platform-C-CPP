@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/VehicleProperties.h"
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
+#if __has_include("org/allbinary/game/layer/VehicleFrictionProperties.h")
 #include "org/allbinary/game/layer/VehicleFrictionProperties.h"
+#endif
 
 
 

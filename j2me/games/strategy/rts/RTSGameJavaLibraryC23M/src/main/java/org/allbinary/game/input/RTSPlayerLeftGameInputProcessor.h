@@ -48,6 +48,21 @@ void RTSPlayerLeftGameInputProcessor_init(RTSPlayerLeftGameInputProcessor* this,
 void RTSPlayerLeftGameInputProcessor_processEvent(RTSPlayerLeftGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
 #define RTSPlayerLeftGameInputProcessor_new1 RTSPlayerLeftGameInputProcessor_new
 #define RTSPlayerLeftGameInputProcessor_init1 RTSPlayerLeftGameInputProcessor_init
+#ifndef RTSPlayerLeftGameInputProcessor_getInstance
+#define RTSPlayerLeftGameInputProcessor_getInstance GameInputProcessor_getInstance
+#endif
+#ifndef RTSPlayerLeftGameInputProcessor_processReleasedEvent
+#define RTSPlayerLeftGameInputProcessor_processReleasedEvent GameInputProcessor_processReleasedEvent
+#endif
+#ifndef RTSPlayerLeftGameInputProcessor_processAnalog
+#define RTSPlayerLeftGameInputProcessor_processAnalog GameInputProcessor_processAnalog
+#endif
+#ifndef RTSPlayerLeftGameInputProcessor_process
+#define RTSPlayerLeftGameInputProcessor_process GameInputProcessor_process
+#endif
+#ifndef RTSPlayerLeftGameInputProcessor_processReleased
+#define RTSPlayerLeftGameInputProcessor_processReleased GameInputProcessor_processReleased
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RTSPlayerLeftGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

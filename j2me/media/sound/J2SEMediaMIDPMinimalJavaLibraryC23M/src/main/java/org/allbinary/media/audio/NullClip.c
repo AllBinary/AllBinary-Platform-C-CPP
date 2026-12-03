@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/audio/NullClip.h"
+#if __has_include("org/allbinary/media/audio/NullJ2SEControl.h")
 #include "org/allbinary/media/audio/NullJ2SEControl.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullAudioFormat.h")
 #include "org/allbinary/media/audio/NullAudioFormat.h"
+#endif
 
 
 NullJ2SEControl* NullClip_NULL_CONTROL;
@@ -215,8 +219,8 @@ bool NullClip_isOpen(NullClip* this) {
 }
 
 
-Control** NullClip_getControls(NullClip* this) {
-        return ((Control**) java_array_new(sizeof(Control*), 0));
+SampledControl** NullClip_getControls(NullClip* this) {
+        return ((SampledControl**) java_array_new(sizeof(SampledControl*), 0));
 }
 
 
@@ -225,7 +229,7 @@ bool NullClip_isControlSupported(NullClip* this, Type* control) {
 }
 
 
-Control* NullClip_getControl(NullClip* this, Type* control) {
+SampledControl* NullClip_getControl(NullClip* this, Type* control) {
         return (NullClip_staticInit(), NullClip_NULL_CONTROL);
 }
 

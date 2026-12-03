@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/device/OpenGLESGraphicsCompositeFactory.h"
+#if __has_include("org/allbinary/device/OpenGLESGraphicsFactory.h")
 #include "org/allbinary/device/OpenGLESGraphicsFactory.h"
+#endif
 
 
 static OpenGLESGraphicsCompositeFactory* OpenGLESGraphicsCompositeFactory_instance;

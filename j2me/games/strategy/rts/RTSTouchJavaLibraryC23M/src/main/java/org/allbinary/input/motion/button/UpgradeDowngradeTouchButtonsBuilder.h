@@ -55,6 +55,9 @@ UpgradeDowngradeTouchButtonsBuilder* UpgradeDowngradeTouchButtonsBuilder_new(voi
 void UpgradeDowngradeTouchButtonsBuilder_init(UpgradeDowngradeTouchButtonsBuilder* this);
 
 BasicArrayList* UpgradeDowngradeTouchButtonsBuilder_getList(UpgradeDowngradeTouchButtonsBuilder* this);
+#ifndef UpgradeDowngradeTouchButtonsBuilder_toString
+#define UpgradeDowngradeTouchButtonsBuilder_toString BaseTouchInput_toString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void UpgradeDowngradeTouchButtonsBuilder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

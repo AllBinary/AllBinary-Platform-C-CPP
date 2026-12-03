@@ -4,7 +4,9 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
 #include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -69,11 +71,11 @@ WaypointRunnableSelectedLogHelper* WaypointRunnableSelectedLogHelper_getInstance
 
 
 void WaypointRunnableSelectedLogHelper_start(WaypointRunnableSelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), this->commonStrings->START_RUNNABLE)), this, this->commonStrings->RUN);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(pathFindingLayerInterface)), this->commonStrings->START_RUNNABLE)), this, this->commonStrings->RUN);
 }
 
 
 void WaypointRunnableSelectedLogHelper_end(WaypointRunnableSelectedLogHelper* this, PathFindingLayerInterface* pathFindingLayerInterface) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(pathFindingLayerInterface)), this->commonStrings->END_RUNNABLE)), this, this->commonStrings->RUN);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(pathFindingLayerInterface)), this->commonStrings->END_RUNNABLE)), this, this->commonStrings->RUN);
 }
 

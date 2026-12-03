@@ -108,6 +108,15 @@ void GeologicalResourceInfoHudPaintable_paint(GeologicalResourceInfoHudPaintable
 #ifndef GeologicalResourceInfoHudPaintable_getX
 #define GeologicalResourceInfoHudPaintable_getX SelectionHudPaintable_getX
 #endif
+#ifndef GeologicalResourceInfoHudPaintable_update
+#define GeologicalResourceInfoHudPaintable_update InitUpdatePaintable_update
+#endif
+#ifndef GeologicalResourceInfoHudPaintable_setBasicColorP
+#define GeologicalResourceInfoHudPaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef GeologicalResourceInfoHudPaintable_paintThreed
+#define GeologicalResourceInfoHudPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void GeologicalResourceInfoHudPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

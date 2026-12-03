@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorFactory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#endif
 
 
 

@@ -3,7 +3,9 @@
 #include "org/allbinary/graphics/form/ItemPaintable.h"
 #include "org/allbinary/graphics/form/PaintableForm.h"
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h")
 #include "org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h"
+#endif
 
 
 

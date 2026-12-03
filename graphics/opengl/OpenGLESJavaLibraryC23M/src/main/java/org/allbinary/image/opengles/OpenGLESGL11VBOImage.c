@@ -8,7 +8,9 @@
 #include "org/allbinary/opengles/GLUtil.h"
 #include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
 #include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLLogUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLLogUtil.h"
 #endif
@@ -86,7 +88,7 @@ void OpenGLESGL11VBOImage_initVertices(OpenGLESGL11VBOImage* this) {
 void OpenGLESGL11VBOImage_set(OpenGLESGL11VBOImage* this, GL* gl) {
         GL10* gl10 = ((GL10*) gl);
         if (OpenGLESImage_initTexture((&this->base), gl10)) {
-            JAVA_CALL(this->base.textureFactory, load, gl10, (GL10_staticInit(), GL10_GL_TEXTURE_2D), 0, this, 0, true);
+            PlatformTextureBaseFactory_load(this->base.textureFactory, gl10, (GL10_staticInit(), GL10_GL_TEXTURE_2D), 0, this, 0, true);
             GL10_glDisable(gl10, (GL10_staticInit(), GL10_GL_TEXTURE_2D));
             OpenGLLogUtil_logError(OpenGLLogUtil_getInstance(), gl10, this);
         }
@@ -102,12 +104,12 @@ void OpenGLESGL11VBOImage_drawRegion(OpenGLESGL11VBOImage* this, GL10* gl, int32
         this->regionRectangleFloatArray[6] = ((float) x);
         this->regionRectangleFloatArray[9] = this->regionRectangleFloatArray[3];
         this->regionRectangleFloatArray[10] = this->regionRectangleFloatArray[7];
-        this->regionTextureRectangleFloatArray[0] = x_src / OpenGLESImage_getWidth((void*) this);
-        this->regionTextureRectangleFloatArray[1] = (y_src + height) / OpenGLESImage_getHeight((void*) this);
-        this->regionTextureRectangleFloatArray[2] = (x_src + width) / OpenGLESImage_getWidth((void*) this);
+        this->regionTextureRectangleFloatArray[0] = x_src / ((float) Image_getWidth((void*) this));
+        this->regionTextureRectangleFloatArray[1] = (y_src + height) / ((float) Image_getHeight((void*) this));
+        this->regionTextureRectangleFloatArray[2] = (x_src + width) / ((float) Image_getWidth((void*) this));
         this->regionTextureRectangleFloatArray[3] = this->regionTextureRectangleFloatArray[1];
         this->regionTextureRectangleFloatArray[4] = this->regionTextureRectangleFloatArray[0];
-        this->regionTextureRectangleFloatArray[5] = y_src / OpenGLESImage_getHeight((void*) this);
+        this->regionTextureRectangleFloatArray[5] = y_src / ((float) Image_getHeight((void*) this));
         this->regionTextureRectangleFloatArray[6] = this->regionTextureRectangleFloatArray[2];
         this->regionTextureRectangleFloatArray[7] = this->regionTextureRectangleFloatArray[5];
         GLUtil_position(this->glUtil, this->regionRectangleVertexFloatBuffer, 0);
@@ -128,8 +130,8 @@ void OpenGLESGL11VBOImage_drawRegion(OpenGLESGL11VBOImage* this, GL10* gl, int32
 void OpenGLESGL11VBOImage_draw(OpenGLESGL11VBOImage* this, GL10* gl, int32_t x, int32_t y, int32_t z) {
         this->regionRectangleFloatArray[0] = ((float) x);
         this->regionRectangleFloatArray[7] = ((float) (DisplayInfoSingleton_getLastHeight(DisplayInfoSingleton_getInstance()) - y));
-        this->regionRectangleFloatArray[1] = this->regionRectangleFloatArray[7] - OpenGLESImage_getHeight((void*) this);
-        this->regionRectangleFloatArray[3] = ((float) (x + OpenGLESImage_getWidth((void*) this)));
+        this->regionRectangleFloatArray[1] = this->regionRectangleFloatArray[7] - ((float) Image_getHeight((void*) this));
+        this->regionRectangleFloatArray[3] = ((float) (x + Image_getWidth((void*) this)));
         this->regionRectangleFloatArray[4] = this->regionRectangleFloatArray[1];
         this->regionRectangleFloatArray[6] = ((float) x);
         this->regionRectangleFloatArray[9] = this->regionRectangleFloatArray[3];

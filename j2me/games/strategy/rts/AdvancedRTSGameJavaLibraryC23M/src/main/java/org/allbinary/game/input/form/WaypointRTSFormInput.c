@@ -38,8 +38,12 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PrimaryWaypointHelper.h")
 #include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
+#endif
 #if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
 #include "org/allbinary/game/layer/RTSGameStrings.h"
 #endif
@@ -199,14 +203,8 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/ABHashtable.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/ABHashtable.h"
 #endif
-#if __has_include("java/util/ABHashtable.h")
-#include "java/util/ABHashtable.h"
-#elif __has_include("java/io/ABHashtable.h")
-#include "java/io/ABHashtable.h"
-#elif __has_include("java/lang/reflect/ABHashtable.h")
-#include "java/lang/reflect/ABHashtable.h"
-#elif __has_include("java/net/ABHashtable.h")
-#include "java/net/ABHashtable.h"
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
@@ -343,6 +341,9 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/AdvancedPlayerOwnedRTSLayers.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/AdvancedPlayerOwnedRTSLayers.h"
 #endif
+#if __has_include("org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers.h"
+#endif
 #if __has_include("org/allbinary/game/input/form/WaypointBase.h")
 #include "org/allbinary/game/input/form/WaypointBase.h"
 #endif
@@ -459,6 +460,9 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/WaypointBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
 #endif
 #if __has_include("java/util/WaypointBase.h")
 #include "java/util/WaypointBase.h"
@@ -586,6 +590,9 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/WaypointBehaviorBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/WaypointBehaviorBase.h"
 #endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
 #endif
@@ -705,6 +712,9 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/WaypointBehaviorBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
 #endif
 #if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
 #include "org/allbinary/game/layer/RTSLayerUtil.h"
@@ -826,6 +836,9 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/WaypointEventHandler.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/WaypointEventHandler.h"
 #endif
+#if __has_include("org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h"
+#endif
 
 
 
@@ -918,18 +931,18 @@ void WaypointRTSFormInput_processAtPoint(WaypointRTSFormInput* this, CollidableD
                 GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) layerManager);
                 BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
                 AllBinaryTiledLayer* allBinaryTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
-                int32_t x = GPoint_getX(point) + AllBinaryTiledLayer_getXP(allBinaryTiledLayer);
-                int32_t y = GPoint_getY(point) + AllBinaryTiledLayer_getYP(allBinaryTiledLayer);
+                int32_t x = GPoint_getX(point) + Layer_getXP(allBinaryTiledLayer);
+                int32_t y = GPoint_getY(point) + Layer_getYP(allBinaryTiledLayer);
                 GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMap_getCellPositionAtXY(geographicMapInterface, x, y);
                 WaypointRTSFormInput_processCellPosition(this, rtsPlayerLayerInterface, layerManager, geographicMapCellPosition);
             } else {
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                    GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->dragToSpotGameNotificationEvent);
+                    BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->dragToSpotGameNotificationEvent);
                 }
             }
         } else {
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->spotTakenGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->spotTakenGameNotificationEvent);
             }
         }
 }
@@ -943,8 +956,8 @@ static void WaypointRTSFormInput_processCellPosition(WaypointRTSFormInput* this,
         } else {
             GPoint* cellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
             RTSLayer* rtsLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
-            MultiPlayerGameLayer_setPosition(rtsLayer, GPoint_getX(cellPoint), GPoint_getY(cellPoint), MultiPlayerGameLayer_getZP(rtsLayer));
-            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) rtsLayer->base.allBinaryGameLayerManagerP);
+            AllBinaryLayer_setPosition(rtsLayer, GPoint_getX(cellPoint), GPoint_getY(cellPoint), AllBinaryLayer_getZP(rtsLayer));
+            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) rtsLayer->base.base.allBinaryGameLayerManagerP);
             BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
             GeographicMapCellPositionAreaBase_update(rtsLayer->geographicMapCellPositionAreaBase, geographicMapInterface);
         }
@@ -959,7 +972,7 @@ void WaypointRTSFormInput_processStickyGameSpecific(WaypointRTSFormInput* this, 
         RTSFormInput_setSelectedStickyItemIndex((void*) this, index);
         RTSFormInput_setStickyItemSelected((void*) this, true);
         this->stickyAssociatedRtsLayer = ((RTSLayer*) associatedRtsLayer);
-        ABHashtable_put(RTSFormInput_getHashtable((void*) this), (Layer_staticInit(), Layer_ID), associatedRtsLayer);
+        Hashtable_put(RTSFormInput_getHashtable((void*) this), (Layer_staticInit(), Layer_ID), associatedRtsLayer);
 }
 
 
@@ -975,7 +988,7 @@ bool WaypointRTSFormInput_attemptBuild(WaypointRTSFormInput* this, RTSPlayerLaye
         if (DropCellPositionHistory_anyCellPositionWithDrop(DropCellPositionHistory_getInstance(), list) || WaypointCellPositionHistory_anyCellPositionWithDrop(WaypointCellPositionHistory_getInstance(), list)) {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildingCollisionGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildingCollisionGameNotificationEvent);
             }
             return false;
         }
@@ -988,7 +1001,7 @@ bool WaypointRTSFormInput_attemptBuild(WaypointRTSFormInput* this, RTSPlayerLaye
             if (RaceTrackGeographicMapCellTypeFactory_isPath(raceTrackGeographicMapCellTypeFactory, geographicMapCellType)) {
                 RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                    GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->roadCollisionGameNotificationEvent);
+                    BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->roadCollisionGameNotificationEvent);
                 }
                 return false;
             }
@@ -997,7 +1010,7 @@ bool WaypointRTSFormInput_attemptBuild(WaypointRTSFormInput* this, RTSPlayerLaye
         Capital* capital = RTSPlayerLayerInterface_getCapital(rtsPlayerLayerInterface);
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Trying to Build: ");
-        StringMaker_append(stringBuffer, MultiPlayerGameLayer_getName(layerInterface));
+        StringMaker_append(stringBuffer, AllBinaryLayer_getName(layerInterface));
         StringMaker_append(stringBuffer, " for: $");
         StringMaker_appendint(stringBuffer, cost);
         StringMaker_append(stringBuffer, " with ");
@@ -1008,10 +1021,10 @@ bool WaypointRTSFormInput_attemptBuild(WaypointRTSFormInput* this, RTSPlayerLaye
             this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_getNullInstance();
             Capital_removeMoney(capital, cost);
             WaypointCellPositionHistory_addList(WaypointCellPositionHistory_getInstance(), list, layerInterface);
-            GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMap_getCellPositionAtXY(geographicMapInterface, MultiPlayerGameLayer_getXP(layerInterface), MultiPlayerGameLayer_getYP(layerInterface));
+            GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMap_getCellPositionAtXY(geographicMapInterface, AllBinaryLayer_getXP(layerInterface), AllBinaryLayer_getYP(layerInterface));
             WaypointLayer* waypointLayer = ((WaypointLayer*) layerInterface);
             WaypointRTSFormInput_addWayPoint(this, waypointLayer);
-            RTSPlayerGameInput* rtsPlayerGameInput = ((RTSPlayerGameInput*) RTSPlayerLayerInterface_getPlayerGameInput(rtsPlayerLayerInterface));
+            RTSPlayerGameInput* rtsPlayerGameInput = ((RTSPlayerGameInput*) PlayerGameInputCompositeInterface_getPlayerGameInput(rtsPlayerLayerInterface));
             RTSPlayerGameInput_setSelectedRTSLayer(rtsPlayerGameInput, layerInterface, geographicMapCellPosition);
             AdvancedRTSPlayerLayerInterface* advancedRTSPlayerLayerInterface = ((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface);
             AdvancedPlayerOwnedRTSLayers_addWaypoint(AdvancedRTSPlayerLayerInterface_getAdvancedPlayerOwnedRTSLayers(advancedRTSPlayerLayerInterface), layerInterface);
@@ -1019,13 +1032,13 @@ bool WaypointRTSFormInput_attemptBuild(WaypointRTSFormInput* this, RTSPlayerLaye
             AdvancedRTSGameLayer* waypointAvancedRTSGameLayer = ((AdvancedRTSGameLayer*) waypointLayer);
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, WaypointBase_getSound(WaypointBehaviorBase_getWaypoint(AdvancedRTSGameLayer_getWaypointBehavior(waypointAvancedRTSGameLayer))));
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->newWaypointGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->newWaypointGameNotificationEvent);
             }
             return true;
         } else {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
             }
             return false;
         }
@@ -1042,6 +1055,6 @@ static void WaypointRTSFormInput_addWayPoint(WaypointRTSFormInput* this, Waypoin
             PrimaryWaypointHelper_setWaypointLayer(PrimaryWaypointHelper_getInstance(), layerInterface);
         }
         RTSLayerEvent_setRtsLayer(this->WAYPOINT_EVENT, layerInterface);
-        BasicEventHandler_fireEvent(WaypointEventHandlerFactory_getInstance(MultiPlayerGameLayer_getGroupInterface(layerInterface)[0]), this->WAYPOINT_EVENT);
+        BasicEventHandler_fireEvent(WaypointEventHandlerFactory_getInstance(CollidableDestroyableDamageableLayer_getGroupInterface(layerInterface)[0]), this->WAYPOINT_EVENT);
 }
 

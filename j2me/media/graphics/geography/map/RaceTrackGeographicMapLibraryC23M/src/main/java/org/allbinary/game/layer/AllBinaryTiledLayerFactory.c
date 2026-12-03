@@ -6,8 +6,12 @@
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/TiledLayerFactory.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryJ2METiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryJ2METiledLayer.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -54,7 +58,7 @@ AllBinaryTiledLayerFactory* AllBinaryTiledLayerFactory_new(void) {
 AllBinaryTiledLayer* AllBinaryTiledLayerFactory_getInstance(AllBinaryTiledLayerFactory* this, RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData) {
         AllBinaryTiledLayer* allbinaryTiledLayer = nullptr;
         TiledLayer* tiledLayer = TiledLayerFactory_getInstance(TiledLayerFactory_new(), raceTrackData);
-        allbinaryTiledLayer = AllBinaryJ2METiledLayer_new(RaceTrackData_getId(raceTrackData), tiledLayer, RaceTrackData_getMapArray(raceTrackData), JAVA_CALL(BasicColorFactory_getInstance()->RED, intValue));
+        allbinaryTiledLayer = AllBinaryJ2METiledLayer_new(RaceTrackData_getId(raceTrackData), tiledLayer, RaceTrackData_getMapArray(raceTrackData), BasicColor_intValue(BasicColorFactory_getInstance()->RED));
         AllBinaryTiledLayer_setCells(allbinaryTiledLayer, RaceTrackData_getMapArray(raceTrackData));
         return allbinaryTiledLayer;
 }
@@ -64,7 +68,7 @@ AllBinaryTiledLayer* AllBinaryTiledLayerFactory_getInstance(AllBinaryTiledLayerF
 AllBinaryTiledLayer* AllBinaryTiledLayerFactory_getMiniInstance(AllBinaryTiledLayerFactory* this, RaceTrackData* raceTrackData) {
         SmallIntegerSingletonFactory* smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
         TiledLayer* tiledLayer = TiledLayerFactory_getMiniInstance(TiledLayerFactory_new(), raceTrackData);
-        AllBinaryTiledLayer* allbinaryTiledLayer = AllBinaryJ2METiledLayer_new(SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, Integer_intValue(RaceTrackData_getId(raceTrackData)) + 100 + 1), tiledLayer, RaceTrackData_getMapArray(raceTrackData), JAVA_CALL(BasicColorFactory_getInstance()->RED, intValue));
+        AllBinaryTiledLayer* allbinaryTiledLayer = AllBinaryJ2METiledLayer_new(SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, Integer_intValue(RaceTrackData_getId(raceTrackData)) + 100 + 1), tiledLayer, RaceTrackData_getMapArray(raceTrackData), BasicColor_intValue(BasicColorFactory_getInstance()->RED));
         AllBinaryTiledLayer_setCells(allbinaryTiledLayer, RaceTrackData_getMapArray(raceTrackData));
         return allbinaryTiledLayer;
 }

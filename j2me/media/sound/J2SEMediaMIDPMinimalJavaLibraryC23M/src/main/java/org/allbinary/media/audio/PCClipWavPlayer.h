@@ -43,12 +43,12 @@ typedef struct MusicThreadPool MusicThreadPool;
 #define C23_STRUCT_ONLY 1
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/InputStream.h"
-// #include "javax/sound/sampled/AudioInputStream.h"
-// #include "javax/sound/sampled/AudioSystem.h"
-// #include "javax/sound/sampled/Clip.h"
-// #include "javax/sound/sampled/FloatControl.h"
-// #include "javax/sound/sampled/LineEvent.h"
-// #include "javax/sound/sampled/LineListener.h"
+#include "javax/sound/sampled/AudioInputStream.h"
+#include "javax/sound/sampled/AudioSystem.h"
+#include "javax/sound/sampled/Clip.h"
+#include "javax/sound/sampled/FloatControl.h"
+#include "javax/sound/sampled/LineEvent.h"
+#include "javax/sound/sampled/LineListener.h"
 #include "org/allbinary/media/audio/BasicPlayer.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
 
@@ -106,12 +106,6 @@ void PCClipWavPlayer_update(PCClipWavPlayer* this, LineEvent* event);
 #ifndef PCClipWavPlayer_getMediaTime
 #define PCClipWavPlayer_getMediaTime BasicPlayer_getMediaTime
 #endif
-#ifndef PCClipWavPlayer_getTimeBase
-#define PCClipWavPlayer_getTimeBase BasicPlayer_getTimeBase
-#endif
-#ifndef PCClipWavPlayer_setTimeBase
-#define PCClipWavPlayer_setTimeBase BasicPlayer_setTimeBase
-#endif
 #ifndef PCClipWavPlayer_deallocate
 #define PCClipWavPlayer_deallocate BasicPlayer_deallocate
 #endif
@@ -130,11 +124,11 @@ void PCClipWavPlayer_update(PCClipWavPlayer* this, LineEvent* event);
 #ifndef PCClipWavPlayer_setMediaTime
 #define PCClipWavPlayer_setMediaTime BasicPlayer_setMediaTime
 #endif
-#ifndef PCClipWavPlayer_getListenersVector
-#define PCClipWavPlayer_getListenersVector BasicPlayer_getListenersVector
+#ifndef PCClipWavPlayer_getTimeBase
+#define PCClipWavPlayer_getTimeBase BasicPlayer_getTimeBase
 #endif
-#ifndef PCClipWavPlayer_setListenersVector
-#define PCClipWavPlayer_setListenersVector BasicPlayer_setListenersVector
+#ifndef PCClipWavPlayer_setTimeBase
+#define PCClipWavPlayer_setTimeBase BasicPlayer_setTimeBase
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PCClipWavPlayer_staticInit(void);
@@ -149,12 +143,12 @@ void PCClipWavPlayer_register(void);
 
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/InputStream.h"
-// #include "javax/sound/sampled/AudioInputStream.h"
-// #include "javax/sound/sampled/AudioSystem.h"
-// #include "javax/sound/sampled/Clip.h"
-// #include "javax/sound/sampled/FloatControl.h"
-// #include "javax/sound/sampled/LineEvent.h"
-// #include "javax/sound/sampled/LineListener.h"
+#include "javax/sound/sampled/AudioInputStream.h"
+#include "javax/sound/sampled/AudioSystem.h"
+#include "javax/sound/sampled/Clip.h"
+#include "javax/sound/sampled/FloatControl.h"
+#include "javax/sound/sampled/LineEvent.h"
+#include "javax/sound/sampled/LineListener.h"
 #include "org/allbinary/media/audio/BasicPlayer.h"
 
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")

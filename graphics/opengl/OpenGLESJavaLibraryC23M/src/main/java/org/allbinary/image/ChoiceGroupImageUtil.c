@@ -6,7 +6,9 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
+#if __has_include("org/allbinary/image/PreResourceImageUtil.h")
 #include "org/allbinary/image/PreResourceImageUtil.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #endif

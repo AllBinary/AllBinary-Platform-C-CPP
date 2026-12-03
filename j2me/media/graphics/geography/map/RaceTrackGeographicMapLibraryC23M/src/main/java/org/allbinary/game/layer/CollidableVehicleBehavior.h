@@ -63,6 +63,36 @@ void CollidableVehicleBehavior_collideVehicle(CollidableVehicleBehavior* this, C
 
 #define CollidableVehicleBehavior_new1 CollidableVehicleBehavior_new
 #define CollidableVehicleBehavior_init1 CollidableVehicleBehavior_init
+#ifndef CollidableVehicleBehavior_isCollision
+#define CollidableVehicleBehavior_isCollision CollidableDestroyableDamageableBehavior_isCollision
+#endif
+#ifndef CollidableVehicleBehavior_isCollisionInterface
+#define CollidableVehicleBehavior_isCollisionInterface CollidableDestroyableDamageableBehavior_isCollisionInterface
+#endif
+#ifndef CollidableVehicleBehavior_update
+#define CollidableVehicleBehavior_update CollidableBaseBehavior_update
+#endif
+#ifndef CollidableVehicleBehavior_getName
+#define CollidableVehicleBehavior_getName CollidableBaseBehavior_getName
+#endif
+#ifndef CollidableVehicleBehavior_setCollidable
+#define CollidableVehicleBehavior_setCollidable CollidableBaseBehavior_setCollidable
+#endif
+#ifndef CollidableVehicleBehavior_isCollidable
+#define CollidableVehicleBehavior_isCollidable CollidableBaseBehavior_isCollidable
+#endif
+#ifndef CollidableVehicleBehavior_isCollision
+#define CollidableVehicleBehavior_isCollision CollidableBaseBehavior_isCollision
+#endif
+#ifndef CollidableVehicleBehavior_isCollisionInterface
+#define CollidableVehicleBehavior_isCollisionInterface CollidableBaseBehavior_isCollisionInterface
+#endif
+#ifndef CollidableVehicleBehavior_paint
+#define CollidableVehicleBehavior_paint CollidableBaseBehavior_paint
+#endif
+#ifndef CollidableVehicleBehavior_getCollisionTypeWith
+#define CollidableVehicleBehavior_getCollisionTypeWith CollidableBaseBehavior_getCollisionTypeWith
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void CollidableVehicleBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -53,6 +53,27 @@ GPoint* GeographicMapCellPosition_getMidPoint(GeographicMapCellPosition* this);
 void GeographicMapCellPosition_setMidPoint(GeographicMapCellPosition* this, GPoint* midPoint);
 #define GeographicMapCellPosition_new6 GeographicMapCellPosition_new
 #define GeographicMapCellPosition_init6 GeographicMapCellPosition_init
+#ifndef GeographicMapCellPosition_getColumn
+#define GeographicMapCellPosition_getColumn CellPosition_getColumn
+#endif
+#ifndef GeographicMapCellPosition_getRow
+#define GeographicMapCellPosition_getRow CellPosition_getRow
+#endif
+#ifndef GeographicMapCellPosition_toString
+#define GeographicMapCellPosition_toString CellPosition_toString
+#endif
+#ifndef GeographicMapCellPosition_toStringCellPosition
+#define GeographicMapCellPosition_toStringCellPosition CellPosition_toStringCellPosition
+#endif
+#ifndef GeographicMapCellPosition_toStringColRow
+#define GeographicMapCellPosition_toStringColRow CellPosition_toStringColRow
+#endif
+#ifndef GeographicMapCellPosition_getId
+#define GeographicMapCellPosition_getId CellPosition_getId
+#endif
+#ifndef GeographicMapCellPosition_getId
+#define GeographicMapCellPosition_getId V_getId
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void GeographicMapCellPosition_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

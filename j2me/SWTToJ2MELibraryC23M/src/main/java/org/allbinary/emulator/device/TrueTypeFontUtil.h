@@ -78,6 +78,15 @@ Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filena
 int32_t* TrueTypeFontUtil_getFontWidths(TrueTypeFontUtil* this, const char* filename, int32_t fontSize);
 #define TrueTypeFontUtil_new0 TrueTypeFontUtil_new
 #define TrueTypeFontUtil_init0 TrueTypeFontUtil_init
+#ifndef TrueTypeFontUtil_getAsTextureSize
+#define TrueTypeFontUtil_getAsTextureSize TrueTypeFontUtilBase_getAsTextureSize
+#endif
+#ifndef TrueTypeFontUtil_getCellSize
+#define TrueTypeFontUtil_getCellSize TrueTypeFontUtilBase_getCellSize
+#endif
+#ifndef TrueTypeFontUtil_getYOffset
+#define TrueTypeFontUtil_getYOffset TrueTypeFontUtilBase_getYOffset
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void TrueTypeFontUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

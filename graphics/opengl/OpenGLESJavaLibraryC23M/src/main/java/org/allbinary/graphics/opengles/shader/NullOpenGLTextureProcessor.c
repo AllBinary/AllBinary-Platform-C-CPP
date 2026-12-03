@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/shader/NullOpenGLTextureProcessor.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
 #include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#endif
 
 
 static OpenGLObject3dProcessor* NullOpenGLTextureProcessor_instance;

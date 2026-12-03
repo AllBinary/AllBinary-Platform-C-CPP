@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "javax/microedition/lcdui/Screen.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
 
 
 

@@ -69,6 +69,60 @@ void OpenGLESGL11VBOImage_drawRegion(OpenGLESGL11VBOImage* this, GL10* gl, int32
 void OpenGLESGL11VBOImage_draw(OpenGLESGL11VBOImage* this, GL10* gl, int32_t x, int32_t y, int32_t z);
 #define OpenGLESGL11VBOImage_new3 OpenGLESGL11VBOImage_new
 #define OpenGLESGL11VBOImage_init3 OpenGLESGL11VBOImage_init
+#ifndef OpenGLESGL11VBOImage_initTexture
+#define OpenGLESGL11VBOImage_initTexture OpenGLESImage_initTexture
+#endif
+#ifndef OpenGLESGL11VBOImage_getType
+#define OpenGLESGL11VBOImage_getType OpenGLESImage_getType
+#endif
+#ifndef OpenGLESGL11VBOImage_createImageWH
+#define OpenGLESGL11VBOImage_createImageWH Image_createImageWH
+#endif
+#ifndef OpenGLESGL11VBOImage_createImage
+#define OpenGLESGL11VBOImage_createImage Image_createImage
+#endif
+#ifndef OpenGLESGL11VBOImage_createImageFromImage
+#define OpenGLESGL11VBOImage_createImageFromImage Image_createImageFromImage
+#endif
+#ifndef OpenGLESGL11VBOImage_createImageFromByteArray
+#define OpenGLESGL11VBOImage_createImageFromByteArray Image_createImageFromByteArray
+#endif
+#ifndef OpenGLESGL11VBOImage_getGraphics
+#define OpenGLESGL11VBOImage_getGraphics Image_getGraphics
+#endif
+#ifndef OpenGLESGL11VBOImage_getHeight
+#define OpenGLESGL11VBOImage_getHeight Image_getHeight
+#endif
+#ifndef OpenGLESGL11VBOImage_getWidth
+#define OpenGLESGL11VBOImage_getWidth Image_getWidth
+#endif
+#ifndef OpenGLESGL11VBOImage_isMutable
+#define OpenGLESGL11VBOImage_isMutable Image_isMutable
+#endif
+#ifndef OpenGLESGL11VBOImage_getType
+#define OpenGLESGL11VBOImage_getType Image_getType
+#endif
+#ifndef OpenGLESGL11VBOImage_getImage
+#define OpenGLESGL11VBOImage_getImage Image_getImage
+#endif
+#ifndef OpenGLESGL11VBOImage_getName
+#define OpenGLESGL11VBOImage_getName Image_getName
+#endif
+#ifndef OpenGLESGL11VBOImage_setName
+#define OpenGLESGL11VBOImage_setName Image_setName
+#endif
+#ifndef OpenGLESGL11VBOImage_getRGB
+#define OpenGLESGL11VBOImage_getRGB Image_getRGB
+#endif
+#ifndef OpenGLESGL11VBOImage_createImageFromInputStream
+#define OpenGLESGL11VBOImage_createImageFromInputStream Image_createImageFromInputStream
+#endif
+#ifndef OpenGLESGL11VBOImage_createImage
+#define OpenGLESGL11VBOImage_createImage Image_createImage
+#endif
+#ifndef OpenGLESGL11VBOImage_createRGBImage
+#define OpenGLESGL11VBOImage_createRGBImage Image_createRGBImage
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OpenGLESGL11VBOImage_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/audio/AttackSound.h"
+#if __has_include("org/allbinary/media/audio/CompositeSound.h")
 #include "org/allbinary/media/audio/CompositeSound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#endif
 
 
 static Sound* AttackSound_soundInterface;

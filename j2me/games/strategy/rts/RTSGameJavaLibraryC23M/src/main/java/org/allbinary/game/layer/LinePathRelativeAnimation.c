@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/GPoint.h"
 #include "org/allbinary/layer/Layer.h"
+#if __has_include("org/allbinary/game/layer/LinePathAnimation.h")
 #include "org/allbinary/game/layer/LinePathAnimation.h"
+#endif
 
 
 static LinePathRelativeAnimation* LinePathRelativeAnimation_instanceC;

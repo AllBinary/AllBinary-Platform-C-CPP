@@ -59,6 +59,75 @@ void ProgressMidlet_preInit(ProgressMidlet* this);
 void ProgressMidlet_exitProgress(ProgressMidlet* this, bool isProgress);
 #define ProgressMidlet_new1 ProgressMidlet_new
 #define ProgressMidlet_init1 ProgressMidlet_init
+#ifndef ProgressMidlet_getNullInstance
+#define ProgressMidlet_getNullInstance AllBinaryMidlet_getNullInstance
+#endif
+#ifndef ProgressMidlet_setDisplay
+#define ProgressMidlet_setDisplay AllBinaryMidlet_setDisplay
+#endif
+#ifndef ProgressMidlet_getDisplay
+#define ProgressMidlet_getDisplay AllBinaryMidlet_getDisplay
+#endif
+#ifndef ProgressMidlet_getCurrentDisplayable
+#define ProgressMidlet_getCurrentDisplayable AllBinaryMidlet_getCurrentDisplayable
+#endif
+#ifndef ProgressMidlet_setDestroyed
+#define ProgressMidlet_setDestroyed AllBinaryMidlet_setDestroyed
+#endif
+#ifndef ProgressMidlet_isDestroyed
+#define ProgressMidlet_isDestroyed AllBinaryMidlet_isDestroyed
+#endif
+#ifndef ProgressMidlet_startApp
+#define ProgressMidlet_startApp AllBinaryMidlet_startApp
+#endif
+#ifndef ProgressMidlet_pauseApp
+#define ProgressMidlet_pauseApp AllBinaryMidlet_pauseApp
+#endif
+#ifndef ProgressMidlet_destroyAppInRunnable
+#define ProgressMidlet_destroyAppInRunnable AllBinaryMidlet_destroyAppInRunnable
+#endif
+#ifndef ProgressMidlet_destroyApp
+#define ProgressMidlet_destroyApp AllBinaryMidlet_destroyApp
+#endif
+#ifndef ProgressMidlet_setStartStateHashtable
+#define ProgressMidlet_setStartStateHashtable AllBinaryMidlet_setStartStateHashtable
+#endif
+#ifndef ProgressMidlet_getStartStateHashtable
+#define ProgressMidlet_getStartStateHashtable AllBinaryMidlet_getStartStateHashtable
+#endif
+#ifndef ProgressMidlet_getCurrentStateHashtable
+#define ProgressMidlet_getCurrentStateHashtable AllBinaryMidlet_getCurrentStateHashtable
+#endif
+#ifndef ProgressMidlet_commandAction
+#define ProgressMidlet_commandAction AllBinaryMidlet_commandAction
+#endif
+#ifndef ProgressMidlet_startApp
+#define ProgressMidlet_startApp MIDlet_startApp
+#endif
+#ifndef ProgressMidlet_pauseApp
+#define ProgressMidlet_pauseApp MIDlet_pauseApp
+#endif
+#ifndef ProgressMidlet_destroyApp
+#define ProgressMidlet_destroyApp MIDlet_destroyApp
+#endif
+#ifndef ProgressMidlet_checkPermission
+#define ProgressMidlet_checkPermission MIDlet_checkPermission
+#endif
+#ifndef ProgressMidlet_getAppProperty
+#define ProgressMidlet_getAppProperty MIDlet_getAppProperty
+#endif
+#ifndef ProgressMidlet_notifyDestroyed
+#define ProgressMidlet_notifyDestroyed MIDlet_notifyDestroyed
+#endif
+#ifndef ProgressMidlet_notifyPaused
+#define ProgressMidlet_notifyPaused MIDlet_notifyPaused
+#endif
+#ifndef ProgressMidlet_platformRequest
+#define ProgressMidlet_platformRequest MIDlet_platformRequest
+#endif
+#ifndef ProgressMidlet_resumeRequest
+#define ProgressMidlet_resumeRequest MIDlet_resumeRequest
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void ProgressMidlet_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

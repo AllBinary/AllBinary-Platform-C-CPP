@@ -17,12 +17,77 @@
 #include "org/allbinary/thread/ABRunnable.h"
 #include "org/allbinary/thread/ThreadObjectUtil.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/game/input/GameInputProcessorInterface.h")
 #include "org/allbinary/game/input/GameInputProcessorInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInputCompositeInterface.h")
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorComposite.h")
 #include "org/allbinary/game/input/GameInputProcessorComposite.h"
-#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
-#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerQueue.h")
+#include "org/allbinary/game/input/PlayerQueue.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PlayerQueue.h")
+#include "javax/microedition/lcdui/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/PlayerQueue.h")
+#include "org/allbinary/logic/system/security/licensing/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/PlayerQueue.h")
+#include "org/allbinary/logic/system/security/licensing/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/canvas/PlayerQueue.h")
+#include "org/allbinary/canvas/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PlayerQueue.h")
+#include "org/allbinary/game/displayable/canvas/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PlayerQueue.h")
+#include "org/allbinary/game/displayable/canvas/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PlayerQueue.h")
+#include "org/allbinary/game/input/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PlayerQueue.h")
+#include "org/allbinary/game/input/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/layer/PlayerQueue.h")
+#include "org/allbinary/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/PlayerQueue.h")
+#include "org/allbinary/logic/communication/log/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/string/PlayerQueue.h")
+#include "org/allbinary/string/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/thread/PlayerQueue.h")
+#include "org/allbinary/thread/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/thread/PlayerQueue.h")
+#include "org/allbinary/thread/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/time/PlayerQueue.h")
+#include "org/allbinary/time/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/game/input/PreGameScrollSelectionForm.h")
 #include "org/allbinary/game/input/PreGameScrollSelectionForm.h"
@@ -80,6 +145,138 @@
 #endif
 #if __has_include("org/allbinary/time/PreGameScrollSelectionForm.h")
 #include "org/allbinary/time/PreGameScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h")
+#include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInfo.h")
+#include "org/allbinary/game/input/GameInfo.h"
+#endif
+#if __has_include("javax/microedition/lcdui/GameInfo.h")
+#include "javax/microedition/lcdui/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/util/GameInfo.h")
+#include "org/allbinary/util/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/GameInfo.h")
+#include "org/allbinary/logic/system/security/licensing/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/GameInfo.h")
+#include "org/allbinary/logic/system/security/licensing/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/canvas/GameInfo.h")
+#include "org/allbinary/canvas/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameInfo.h")
+#include "org/allbinary/game/displayable/canvas/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameInfo.h")
+#include "org/allbinary/game/displayable/canvas/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameInfo.h")
+#include "org/allbinary/game/input/event/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameInfo.h")
+#include "org/allbinary/game/input/event/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/layer/GameInfo.h")
+#include "org/allbinary/layer/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/GameInfo.h")
+#include "org/allbinary/logic/communication/log/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/string/GameInfo.h")
+#include "org/allbinary/string/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/media/audio/GameInfo.h")
+#include "org/allbinary/media/audio/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/media/audio/GameInfo.h")
+#include "org/allbinary/media/audio/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GameInfo.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/thread/GameInfo.h")
+#include "org/allbinary/thread/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/thread/GameInfo.h")
+#include "org/allbinary/thread/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/time/GameInfo.h")
+#include "org/allbinary/time/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
+#if __has_include("java/util/GameInfo.h")
+#include "java/util/GameInfo.h"
+#elif __has_include("java/io/GameInfo.h")
+#include "java/io/GameInfo.h"
+#elif __has_include("java/lang/reflect/GameInfo.h")
+#include "java/lang/reflect/GameInfo.h"
+#elif __has_include("java/net/GameInfo.h")
+#include "java/net/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/input/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/input/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("javax/microedition/lcdui/AllBinaryGameLayerManager.h")
+#include "javax/microedition/lcdui/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/util/AllBinaryGameLayerManager.h")
+#include "org/allbinary/util/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AllBinaryGameLayerManager.h")
+#include "org/allbinary/logic/system/security/licensing/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AllBinaryGameLayerManager.h")
+#include "org/allbinary/logic/system/security/licensing/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/canvas/AllBinaryGameLayerManager.h")
+#include "org/allbinary/canvas/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/input/event/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/input/event/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/layer/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AllBinaryGameLayerManager.h")
+#include "org/allbinary/logic/communication/log/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/string/AllBinaryGameLayerManager.h")
+#include "org/allbinary/string/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/media/audio/AllBinaryGameLayerManager.h")
+#include "org/allbinary/media/audio/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/media/audio/AllBinaryGameLayerManager.h")
+#include "org/allbinary/media/audio/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/AllBinaryGameLayerManager.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/thread/AllBinaryGameLayerManager.h")
+#include "org/allbinary/thread/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/thread/AllBinaryGameLayerManager.h")
+#include "org/allbinary/thread/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/time/AllBinaryGameLayerManager.h")
+#include "org/allbinary/time/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #endif
 #if __has_include("org/allbinary/game/input/event/GameKeyEventHandler.h")
 #include "org/allbinary/game/input/event/GameKeyEventHandler.h"
@@ -141,6 +338,9 @@
 #if __has_include("org/allbinary/time/PreGameScrollSelectionForm.h")
 #include "org/allbinary/time/PreGameScrollSelectionForm.h"
 #endif
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h")
+#include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
+#endif
 #if __has_include("org/allbinary/logic/system/security/licensing/LockedUtil.h")
 #include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
 #endif
@@ -150,8 +350,65 @@
 #if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
 #include "org/allbinary/thread/ThreadObjectUtil.h"
 #endif
-#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
-#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#if __has_include("org/allbinary/game/input/PlayerQueue.h")
+#include "org/allbinary/game/input/PlayerQueue.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PlayerQueue.h")
+#include "javax/microedition/lcdui/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/PlayerQueue.h")
+#include "org/allbinary/logic/system/security/licensing/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/PlayerQueue.h")
+#include "org/allbinary/logic/system/security/licensing/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/canvas/PlayerQueue.h")
+#include "org/allbinary/canvas/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PlayerQueue.h")
+#include "org/allbinary/game/displayable/canvas/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PlayerQueue.h")
+#include "org/allbinary/game/displayable/canvas/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PlayerQueue.h")
+#include "org/allbinary/game/input/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PlayerQueue.h")
+#include "org/allbinary/game/input/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/layer/PlayerQueue.h")
+#include "org/allbinary/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/PlayerQueue.h")
+#include "org/allbinary/logic/communication/log/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/string/PlayerQueue.h")
+#include "org/allbinary/string/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/thread/PlayerQueue.h")
+#include "org/allbinary/thread/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/thread/PlayerQueue.h")
+#include "org/allbinary/thread/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/time/PlayerQueue.h")
+#include "org/allbinary/time/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/game/input/PreGameScrollSelectionForm.h")
 #include "org/allbinary/game/input/PreGameScrollSelectionForm.h"
@@ -209,6 +466,9 @@
 #endif
 #if __has_include("org/allbinary/time/PreGameScrollSelectionForm.h")
 #include "org/allbinary/time/PreGameScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h")
+#include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
 #endif
 
 
@@ -275,7 +535,7 @@ MapSelectionGameInputProcessor* MapSelectionGameInputProcessor_new(AllBinaryGame
 
 // throws Exception
 void MapSelectionGameInputProcessor_process(MapSelectionGameInputProcessor* this) {
-        PlayerGameInput_update(MapSelectionGameInputProcessor_getPlayerGameInput(this));
+        GameInput_update(MapSelectionGameInputProcessor_getPlayerGameInput(this));
 }
 
 
@@ -287,12 +547,12 @@ void MapSelectionGameInputProcessor_onInput(MapSelectionGameInputProcessor* this
             int32_t key = GameKeyEventUtil_getKey(anyType);
             if (key == (Canvas_staticInit(), Canvas_LEFT) || key == (Canvas_staticInit(), Canvas_RIGHT) || key == (Canvas_staticInit(), Canvas_UP) || key == (Canvas_staticInit(), Canvas_DOWN)) {
                 if (TimeDelayHelper_isTimeTNT(this->inputTimeHelper)) {
-                    SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), SelectSound_getInstance());
-                    ScrollCurrentSelectionForm_processInputKey(PreGameSelectorPaintable_getPreGameSelectionForm(this->preGameSelectorPaintable), key);
+                    PlayerQueue_add(SecondaryPlayerQueueFactory_getInstance(), SelectSound_getInstance());
+                    ScrollSelectionForm_processInputKey(PreGameSelectorPaintable_getPreGameSelectionForm(this->preGameSelectorPaintable), key);
                     break;
                 }
             } else if (key == (Canvas_staticInit(), Canvas_KEY_NUM0)) {
-                int32_t selectedIndex = ScrollCurrentSelectionForm_getSelectedIndex(PreGameSelectorPaintable_getPreGameSelectionForm(this->preGameSelectorPaintable));
+                int32_t selectedIndex = ABCustomForm_getSelectedIndex(PreGameSelectorPaintable_getPreGameSelectionForm(this->preGameSelectorPaintable));
                 if (selectedIndex < this->lockedIndex || !LockedUtil_isLocked(LockedUtil_getInstance())) {
                     if (!ABRunnable_isRunning(this->abRunnable)) {
                         ABRunnable_setRunning(this->abRunnable, true);
@@ -318,7 +578,7 @@ void MapSelectionGameInputProcessor_initInputProcessors(MapSelectionGameInputPro
 
 
 const char* MapSelectionGameInputProcessor_getName(MapSelectionGameInputProcessor* this) {
-        return Processor_toString((void*) this);
+        return java_string_of((void*) this);
 }
 
 
@@ -371,10 +631,10 @@ static void MapSelectionRunnable_initFields(MapSelectionRunnable* this) {
     void MapSelectionRunnable_run(MapSelectionRunnable* this) {
             JAVA_TRY {
                 ABRunnable_setRunning((void*) this, true);
-                SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), SelectSound_getInstance());
-                int32_t track = ScrollCurrentSelectionForm_getSelectedIndex(PreGameSelectorPaintable_getPreGameSelectionForm(this->inputProcessor->preGameSelectorPaintable)) + 1;
+                PlayerQueue_add(SecondaryPlayerQueueFactory_getInstance(), SelectSound_getInstance());
+                int32_t track = ABCustomForm_getSelectedIndex(PreGameSelectorPaintable_getPreGameSelectionForm(this->inputProcessor->preGameSelectorPaintable)) + 1;
                 int32_t wave = MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface_getFirstWaveWithTrack(this->inputProcessor->raceTrackGeographicMapInterfaceFactoryInterface, track);
-                JAVA_CALL(JAVA_CALL(AllBinaryGameCanvas_getLayerManager(this->inputProcessor->gameCanvas), getGameInfo), setCurrentLevel, wave);
+                GameInfo_setCurrentLevel(AllBinaryGameLayerManager_getGameInfo(AllBinaryGameCanvas_getLayerManager(this->inputProcessor->gameCanvas)), wave);
                 AllBinaryGameCanvas_buildGameInit(this->inputProcessor->gameCanvas, false);
                 GameKeyEventHandler_removeListener(GameKeyEventHandler_getInstance(), MapSelectionGameInputProcessor_getPlayerGameInput(this->inputProcessor));
                 ABRunnable_setRunning((void*) this, false);

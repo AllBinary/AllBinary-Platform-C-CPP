@@ -7,12 +7,24 @@
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/graphics/CellPositionFactory.h"
+#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
 #include "org/allbinary/input/motion/button/CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

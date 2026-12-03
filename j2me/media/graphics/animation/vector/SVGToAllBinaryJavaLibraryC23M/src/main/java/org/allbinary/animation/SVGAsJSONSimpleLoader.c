@@ -10,8 +10,12 @@
 #include "org/json/me/JSONArray.h"
 #include "org/json/me/JSONException.h"
 #include "org/json/me/JSONObject.h"
+#if __has_include("org/allbinary/animation/ShapeTypeFactory.h")
 #include "org/allbinary/animation/ShapeTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/ShapeType.h")
 #include "org/allbinary/animation/ShapeType.h"
+#endif
 #if __has_include("org/allbinary/math/PositionStrings.h")
 #include "org/allbinary/math/PositionStrings.h"
 #endif
@@ -130,7 +134,7 @@ int32_t** SVGAsJSONSimpleLoader_load(SVGAsJSONSimpleLoader* this, const char* sv
             return this->EMPTY_POINTS;
         }
         JAVA_TRY {
-            JSONObject* root = JSONObject_new(svgAsJson);
+            JSONObject* root = JSONObject_new1(svgAsJson);
             void* svgValue = JSONObject_opt(root, this->KEY_SVG);
             JSONObject* svg = (svgValue == nullptr ? root : SVGAsJSONSimpleLoader_asObject(this, svgValue, this->KEY_SVG));
             BasicArrayList* pointVector = BasicArrayListD_new();

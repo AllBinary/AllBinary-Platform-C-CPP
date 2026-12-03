@@ -42,6 +42,15 @@ OpenGLVUtil* OpenGLVUtil_new(void);
 void OpenGLVUtil_init(OpenGLVUtil* this);
 
 OpenGLVUtil* OpenGLVUtil_getInstance(void);
+#ifndef OpenGLVUtil_glTexEnvix
+#define OpenGLVUtil_glTexEnvix OpenGLVUtilBase_glTexEnvix
+#endif
+#ifndef OpenGLVUtil_glTexParameterix
+#define OpenGLVUtil_glTexParameterix OpenGLVUtilBase_glTexParameterix
+#endif
+#ifndef OpenGLVUtil_glGenerateMipmap
+#define OpenGLVUtil_glGenerateMipmap OpenGLVUtilBase_glGenerateMipmap
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OpenGLVUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

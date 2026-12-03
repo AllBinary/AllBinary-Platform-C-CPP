@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/rts/technology/ReloadTechnology.h"
+#if __has_include("org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h")
 #include "org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h"
+#endif
 
 
 

@@ -68,6 +68,60 @@ void OpenGLESGL10Image_drawRegion(OpenGLESGL10Image* this, GL10* gl, int32_t vie
 void OpenGLESGL10Image_draw(OpenGLESGL10Image* this, GL10* gl, int32_t x, int32_t y, int32_t z);
 #define OpenGLESGL10Image_new3 OpenGLESGL10Image_new
 #define OpenGLESGL10Image_init3 OpenGLESGL10Image_init
+#ifndef OpenGLESGL10Image_initTexture
+#define OpenGLESGL10Image_initTexture OpenGLESImage_initTexture
+#endif
+#ifndef OpenGLESGL10Image_getType
+#define OpenGLESGL10Image_getType OpenGLESImage_getType
+#endif
+#ifndef OpenGLESGL10Image_createImageWH
+#define OpenGLESGL10Image_createImageWH Image_createImageWH
+#endif
+#ifndef OpenGLESGL10Image_createImage
+#define OpenGLESGL10Image_createImage Image_createImage
+#endif
+#ifndef OpenGLESGL10Image_createImageFromImage
+#define OpenGLESGL10Image_createImageFromImage Image_createImageFromImage
+#endif
+#ifndef OpenGLESGL10Image_createImageFromByteArray
+#define OpenGLESGL10Image_createImageFromByteArray Image_createImageFromByteArray
+#endif
+#ifndef OpenGLESGL10Image_getGraphics
+#define OpenGLESGL10Image_getGraphics Image_getGraphics
+#endif
+#ifndef OpenGLESGL10Image_getHeight
+#define OpenGLESGL10Image_getHeight Image_getHeight
+#endif
+#ifndef OpenGLESGL10Image_getWidth
+#define OpenGLESGL10Image_getWidth Image_getWidth
+#endif
+#ifndef OpenGLESGL10Image_isMutable
+#define OpenGLESGL10Image_isMutable Image_isMutable
+#endif
+#ifndef OpenGLESGL10Image_getType
+#define OpenGLESGL10Image_getType Image_getType
+#endif
+#ifndef OpenGLESGL10Image_getImage
+#define OpenGLESGL10Image_getImage Image_getImage
+#endif
+#ifndef OpenGLESGL10Image_getName
+#define OpenGLESGL10Image_getName Image_getName
+#endif
+#ifndef OpenGLESGL10Image_setName
+#define OpenGLESGL10Image_setName Image_setName
+#endif
+#ifndef OpenGLESGL10Image_getRGB
+#define OpenGLESGL10Image_getRGB Image_getRGB
+#endif
+#ifndef OpenGLESGL10Image_createImageFromInputStream
+#define OpenGLESGL10Image_createImageFromInputStream Image_createImageFromInputStream
+#endif
+#ifndef OpenGLESGL10Image_createImage
+#define OpenGLESGL10Image_createImage Image_createImage
+#endif
+#ifndef OpenGLESGL10Image_createRGBImage
+#define OpenGLESGL10Image_createRGBImage Image_createRGBImage
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OpenGLESGL10Image_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -89,6 +89,12 @@ const char* MapSelectionGameInputProcessor_getName(MapSelectionGameInputProcesso
 PlayerGameInput* MapSelectionGameInputProcessor_getPlayerGameInput(MapSelectionGameInputProcessor* this);
 #define MapSelectionGameInputProcessor_new4 MapSelectionGameInputProcessor_new
 #define MapSelectionGameInputProcessor_init4 MapSelectionGameInputProcessor_init
+#ifndef MapSelectionGameInputProcessor_getInstance
+#define MapSelectionGameInputProcessor_getInstance Processor_getInstance
+#endif
+#ifndef MapSelectionGameInputProcessor_processt
+#define MapSelectionGameInputProcessor_processt Processor_processt
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void MapSelectionGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
@@ -116,6 +122,18 @@ void MapSelectionRunnable_init(MapSelectionRunnable* this, MapSelectionGameInput
 void MapSelectionRunnable_run(MapSelectionRunnable* this);
 #define MapSelectionRunnable_new1 MapSelectionRunnable_new
 #define MapSelectionRunnable_init1 MapSelectionRunnable_init
+#ifndef MapSelectionRunnable_setThread
+#define MapSelectionRunnable_setThread ABRunnable_setThread
+#endif
+#ifndef MapSelectionRunnable_isRunning
+#define MapSelectionRunnable_isRunning ABRunnable_isRunning
+#endif
+#ifndef MapSelectionRunnable_setRunning
+#define MapSelectionRunnable_setRunning ABRunnable_setRunning
+#endif
+#ifndef MapSelectionRunnable_getType
+#define MapSelectionRunnable_getType ABRunnable_getType
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void MapSelectionRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

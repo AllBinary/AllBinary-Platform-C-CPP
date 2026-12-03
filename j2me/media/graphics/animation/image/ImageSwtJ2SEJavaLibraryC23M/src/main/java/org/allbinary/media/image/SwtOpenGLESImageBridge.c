@@ -59,7 +59,7 @@ OpenGLESImage* SwtOpenGLESImageBridge_getOpenGLESImage(Image* image) {
 
 
 Image* SwtOpenGLESImageBridge_getBitmapImage(OpenGLESImage* image) {
-        return JAVA_CALL(image->openGLBitmap, getImage);
+        return PlatformBitmapBase_getImage(image->openGLBitmap);
 }
 
 

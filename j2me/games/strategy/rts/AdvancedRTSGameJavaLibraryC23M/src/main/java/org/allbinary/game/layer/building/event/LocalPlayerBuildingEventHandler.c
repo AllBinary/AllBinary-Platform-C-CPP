@@ -3,7 +3,9 @@
 #include "org/allbinary/game/layer/RTSLayerEvent.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h")
 #include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
+#endif
 
 
 static LocalPlayerBuildingEventHandler* LocalPlayerBuildingEventHandler_eventHandler;

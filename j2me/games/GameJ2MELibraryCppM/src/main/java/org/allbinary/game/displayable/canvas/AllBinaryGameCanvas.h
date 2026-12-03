@@ -930,7 +930,6 @@ public: AllBinaryGameCanvas(CommandListener* commandListener, AllBinaryGameLayer
     public: using RunnableCanvas::setThread;
     public: void setThread(Thread* thread) override { return RunnableCanvas::setThread(thread); } //inherited interface method
 
-    public: using RunnableCanvas::draw;
 };
 
             

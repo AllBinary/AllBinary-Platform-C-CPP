@@ -6,7 +6,9 @@
 #include "org/allbinary/image/ImageCache.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
 #include "org/allbinary/media/image/ImageCopyUtil.h"
+#endif
 
 
 static ImageScaleUtil* ImageScaleUtil_instance;

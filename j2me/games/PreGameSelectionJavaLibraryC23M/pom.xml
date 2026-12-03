@@ -162,6 +162,47 @@
         </dependency>
         -->
 
+        <!-- C23 session 3, like the C++ pom: headers of optional dependencies of the dependencies (not transitive) -->
+        <!-- GameMidlet.h (GameJ2MELibrary) includes ProgressMidlet.h, a platform class (J2MEForJ2MEJavaLibrary) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>J2MEForJ2MEJavaLibraryC23</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+
+        <!-- InGameOptionsForm.h (GameConfigurationForm) includes CommandForm.h, an optional dependency there -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>FormJMEJavaLibraryC23</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+
+        <!-- GL.h: optional dependencies are not transitive, so AnimationLibraryC23 does not bring it -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>OpenGLNoneJavaLibraryC23</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+
+        <!-- BasicMenuInputProcessor.h includes BaseMotionGestureEventListener.h, an optional dependency there -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>MotionGestureBaseJavaLibraryC23</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+            <optional>true</optional>
+        </dependency>
+
     </dependencies>
 
     <!-- Planned language build: PlannedLanguagePomBuildUpdater -->

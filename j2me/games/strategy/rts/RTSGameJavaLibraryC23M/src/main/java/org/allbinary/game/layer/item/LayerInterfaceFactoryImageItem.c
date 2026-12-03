@@ -60,7 +60,7 @@ LayerInterfaceFactoryInterface* LayerInterfaceFactoryImageItem_getLayerInterface
 
 
 void LayerInterfaceFactoryImageItem_paintXY(LayerInterfaceFactoryImageItem* this, Graphics* graphics, int32_t x, int32_t y) {
-        ABCustomImageItem_paintXY((&this->base), graphics, x, y);
+        ABCustomItem_paintXY((void*) (&this->base), graphics, x, y);
         for (int32_t index = java_array_length(this->animationArray); --index >= 0; ) {
             Animation_paintXY(this->animationArray[index], graphics, x, y);
         }

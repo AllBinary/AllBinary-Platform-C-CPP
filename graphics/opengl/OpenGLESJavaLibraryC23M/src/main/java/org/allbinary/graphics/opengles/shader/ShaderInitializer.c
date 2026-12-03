@@ -2,7 +2,9 @@
 #include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
 #include "javax/microedition/khronos/opengles/GL10.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
 #include "org/allbinary/graphics/opengles/shader/Shader.h"
+#endif
 
 
 static ShaderInitializer* ShaderInitializer_instance;

@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/capital/event/CapitalEventHandlerFactory.h"
 #include "org/allbinary/game/identification/Group.h"
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEventHandler.h")
 #include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
+#endif
 
 
 static CapitalEventHandler** CapitalEventHandlerFactory_capitalEventHandlerArray;

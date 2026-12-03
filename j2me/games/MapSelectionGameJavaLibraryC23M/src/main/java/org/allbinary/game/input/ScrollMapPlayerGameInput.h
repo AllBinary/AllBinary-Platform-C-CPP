@@ -103,6 +103,54 @@ bool ScrollMapPlayerGameInput_keepOnMapMaxX(ScrollMapPlayerGameInput* this, int3
 bool ScrollMapPlayerGameInput_keepOnMapMinX(ScrollMapPlayerGameInput* this, int32_t newX);
 #define ScrollMapPlayerGameInput_new3 ScrollMapPlayerGameInput_new
 #define ScrollMapPlayerGameInput_init3 ScrollMapPlayerGameInput_init
+#ifndef ScrollMapPlayerGameInput_onPressGameKeyEvent
+#define ScrollMapPlayerGameInput_onPressGameKeyEvent PlayerGameInput_onPressGameKeyEvent
+#endif
+#ifndef ScrollMapPlayerGameInput_onDownGameKeyEvent
+#define ScrollMapPlayerGameInput_onDownGameKeyEvent PlayerGameInput_onDownGameKeyEvent
+#endif
+#ifndef ScrollMapPlayerGameInput_onDownKeyEvent
+#define ScrollMapPlayerGameInput_onDownKeyEvent PlayerGameInput_onDownKeyEvent
+#endif
+#ifndef ScrollMapPlayerGameInput_onDownKey
+#define ScrollMapPlayerGameInput_onDownKey PlayerGameInput_onDownKey
+#endif
+#ifndef ScrollMapPlayerGameInput_onUpGameKeyEvent
+#define ScrollMapPlayerGameInput_onUpGameKeyEvent PlayerGameInput_onUpGameKeyEvent
+#endif
+#ifndef ScrollMapPlayerGameInput_onUpKeyEvent
+#define ScrollMapPlayerGameInput_onUpKeyEvent PlayerGameInput_onUpKeyEvent
+#endif
+#ifndef ScrollMapPlayerGameInput_onEvent
+#define ScrollMapPlayerGameInput_onEvent PlayerGameInput_onEvent
+#endif
+#ifndef ScrollMapPlayerGameInput_getPlayerInputId
+#define ScrollMapPlayerGameInput_getPlayerInputId PlayerGameInput_getPlayerInputId
+#endif
+#ifndef ScrollMapPlayerGameInput_add
+#define ScrollMapPlayerGameInput_add GameInput_add
+#endif
+#ifndef ScrollMapPlayerGameInput_addForRemoval
+#define ScrollMapPlayerGameInput_addForRemoval GameInput_addForRemoval
+#endif
+#ifndef ScrollMapPlayerGameInput_isForRemoval
+#define ScrollMapPlayerGameInput_isForRemoval GameInput_isForRemoval
+#endif
+#ifndef ScrollMapPlayerGameInput_clear
+#define ScrollMapPlayerGameInput_clear GameInput_clear
+#endif
+#ifndef ScrollMapPlayerGameInput_removeNonAIInputGameKeyEvents
+#define ScrollMapPlayerGameInput_removeNonAIInputGameKeyEvents GameInput_removeNonAIInputGameKeyEvents
+#endif
+#ifndef ScrollMapPlayerGameInput_update
+#define ScrollMapPlayerGameInput_update GameInput_update
+#endif
+#ifndef ScrollMapPlayerGameInput_getRemovalGameKeyEventList
+#define ScrollMapPlayerGameInput_getRemovalGameKeyEventList GameInput_getRemovalGameKeyEventList
+#endif
+#ifndef ScrollMapPlayerGameInput_getGameKeyEventList
+#define ScrollMapPlayerGameInput_getGameKeyEventList GameInput_getGameKeyEventList
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void ScrollMapPlayerGameInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

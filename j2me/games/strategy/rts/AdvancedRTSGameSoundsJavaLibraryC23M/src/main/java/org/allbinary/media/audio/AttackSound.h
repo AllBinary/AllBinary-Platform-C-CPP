@@ -45,6 +45,21 @@ void AttackSound_init(AttackSound* this);
 Sound* AttackSound_getInstance(void);
 #define AttackSound_new0 AttackSound_new
 #define AttackSound_init0 AttackSound_init
+#ifndef AttackSound_getResource
+#define AttackSound_getResource Sound_getResource
+#endif
+#ifndef AttackSound_getPlayerP
+#define AttackSound_getPlayerP Sound_getPlayerP
+#endif
+#ifndef AttackSound_setPlayerP
+#define AttackSound_setPlayerP Sound_setPlayerP
+#endif
+#ifndef AttackSound_getDuration
+#define AttackSound_getDuration Sound_getDuration
+#endif
+#ifndef AttackSound_run
+#define AttackSound_run Sound_run
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void AttackSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

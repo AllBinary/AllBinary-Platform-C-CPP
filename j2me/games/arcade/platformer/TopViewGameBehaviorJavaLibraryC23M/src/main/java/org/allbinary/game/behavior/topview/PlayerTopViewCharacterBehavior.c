@@ -10,7 +10,9 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapUtil.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#if __has_include("org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h")
 #include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+#endif
 #if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
 #endif
@@ -70,7 +72,7 @@ PlayerTopViewCharacterBehavior* PlayerTopViewCharacterBehavior_new(void) {
 
 // throws Exception
 void PlayerTopViewCharacterBehavior_terrainEvent(PlayerTopViewCharacterBehavior* this, AllBinaryLayer* layer, Direction* direction, int32_t x, int32_t y, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellPosition* geographicMapCellPosition) {
-        TrackingEventHandler_fireEvent(TrackingEventHandler_getInstance(), TrackingEventCircularStaticPool_getNextInstance(TrackingEventCircularStaticPool_getInstance(), layer));
+        BasicEventHandler_fireEvent(TrackingEventHandler_getInstance(), TrackingEventCircularStaticPool_getNextInstance(TrackingEventCircularStaticPool_getInstance(), layer));
 }
 
 

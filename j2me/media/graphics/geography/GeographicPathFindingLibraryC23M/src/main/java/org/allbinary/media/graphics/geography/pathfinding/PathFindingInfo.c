@@ -2,10 +2,18 @@
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingInfoInterface.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfoInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

@@ -65,6 +65,12 @@ void FullScreenPaintable_updateMeasurement(FullScreenPaintable* this, Graphics* 
 void FullScreenPaintable_paint(FullScreenPaintable* this, Graphics* graphics);
 #define FullScreenPaintable_new0 FullScreenPaintable_new
 #define FullScreenPaintable_init0 FullScreenPaintable_init
+#ifndef FullScreenPaintable_setBasicColorP
+#define FullScreenPaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef FullScreenPaintable_paintThreed
+#define FullScreenPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void FullScreenPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

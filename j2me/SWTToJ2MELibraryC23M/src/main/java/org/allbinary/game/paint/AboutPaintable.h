@@ -73,6 +73,12 @@ Paintable** AboutPaintable_getPaintableArrayInstance(AboutPaintable* this);
 void AboutPaintable_paint(AboutPaintable* this, Graphics* graphics);
 #define AboutPaintable_new2 AboutPaintable_new
 #define AboutPaintable_init2 AboutPaintable_init
+#ifndef AboutPaintable_setBasicColorP
+#define AboutPaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef AboutPaintable_paintThreed
+#define AboutPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void AboutPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -78,14 +78,8 @@
 #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
-#if __has_include("java/util/GameTickTimeDelayHelper.h")
-#include "java/util/GameTickTimeDelayHelper.h"
-#elif __has_include("java/io/GameTickTimeDelayHelper.h")
-#include "java/io/GameTickTimeDelayHelper.h"
-#elif __has_include("java/lang/reflect/GameTickTimeDelayHelper.h")
-#include "java/lang/reflect/GameTickTimeDelayHelper.h"
-#elif __has_include("java/net/GameTickTimeDelayHelper.h")
-#include "java/net/GameTickTimeDelayHelper.h"
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"

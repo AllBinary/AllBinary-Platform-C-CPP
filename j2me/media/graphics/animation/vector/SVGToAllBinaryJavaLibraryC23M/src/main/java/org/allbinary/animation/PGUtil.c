@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/PGUtil.h"
+#if __has_include("org/allbinary/animation/FixedPoint.h")
 #include "org/allbinary/animation/FixedPoint.h"
+#endif
 
 
 static PGUtil* PGUtil_instance;

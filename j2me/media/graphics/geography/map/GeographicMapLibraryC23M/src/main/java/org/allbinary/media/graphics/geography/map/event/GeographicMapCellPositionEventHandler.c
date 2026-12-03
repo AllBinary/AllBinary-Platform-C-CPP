@@ -6,8 +6,12 @@
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
 #include "org/allbinary/logic/util/event/EventStrings.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h")
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.h")
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

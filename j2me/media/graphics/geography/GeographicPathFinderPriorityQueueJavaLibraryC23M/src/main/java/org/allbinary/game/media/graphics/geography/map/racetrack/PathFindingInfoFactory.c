@@ -42,6 +42,9 @@
 #if __has_include("org/allbinary/util/GeographicMapCellHistory.h")
 #include "org/allbinary/util/GeographicMapCellHistory.h"
 #endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
 
 
 static PathFindingInfoFactory* PathFindingInfoFactory_instance;

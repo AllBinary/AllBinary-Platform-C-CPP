@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
 
 
 

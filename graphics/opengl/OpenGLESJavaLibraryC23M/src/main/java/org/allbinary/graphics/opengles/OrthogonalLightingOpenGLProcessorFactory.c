@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/OrthogonalLightingOpenGLProcessorFactory.h"
+#if __has_include("org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h")
 #include "org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
 #include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#endif
 
 
 static OrthogonalLightingOpenGLProcessorFactory* OrthogonalLightingOpenGLProcessorFactory_instance;

@@ -7,10 +7,18 @@
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/input/motion/button/CommonButtons.h"
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerCompositePaintable.h")
 #include "org/allbinary/game/layer/RTSLayerCompositePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/UpgradableWideRTSLayerPaintable.h")
 #include "org/allbinary/game/layer/UpgradableWideRTSLayerPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#endif
 #if __has_include("org/allbinary/logic/java/character/CharArrayFactory.h")
 #include "org/allbinary/logic/java/character/CharArrayFactory.h"
 #endif
@@ -38,14 +46,8 @@
 #if __has_include("org/allbinary/input/motion/button/PrimitiveLongUtil.h")
 #include "org/allbinary/input/motion/button/PrimitiveLongUtil.h"
 #endif
-#if __has_include("java/util/PrimitiveLongUtil.h")
-#include "java/util/PrimitiveLongUtil.h"
-#elif __has_include("java/io/PrimitiveLongUtil.h")
-#include "java/io/PrimitiveLongUtil.h"
-#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
-#include "java/lang/reflect/PrimitiveLongUtil.h"
-#elif __has_include("java/net/PrimitiveLongUtil.h")
-#include "java/net/PrimitiveLongUtil.h"
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #endif
 #if __has_include("org/allbinary/game/layer/PrimitiveLongUtil.h")
 #include "org/allbinary/game/layer/PrimitiveLongUtil.h"
@@ -71,14 +73,8 @@
 #if __has_include("org/allbinary/input/motion/button/PrimitiveLongUtil.h")
 #include "org/allbinary/input/motion/button/PrimitiveLongUtil.h"
 #endif
-#if __has_include("java/util/PrimitiveLongUtil.h")
-#include "java/util/PrimitiveLongUtil.h"
-#elif __has_include("java/io/PrimitiveLongUtil.h")
-#include "java/io/PrimitiveLongUtil.h"
-#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
-#include "java/lang/reflect/PrimitiveLongUtil.h"
-#elif __has_include("java/net/PrimitiveLongUtil.h")
-#include "java/net/PrimitiveLongUtil.h"
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #endif
 #if __has_include("org/allbinary/game/layer/Animation.h")
 #include "org/allbinary/game/layer/Animation.h"
@@ -104,14 +100,8 @@
 #if __has_include("org/allbinary/input/motion/button/Animation.h")
 #include "org/allbinary/input/motion/button/Animation.h"
 #endif
-#if __has_include("java/util/Animation.h")
-#include "java/util/Animation.h"
-#elif __has_include("java/io/Animation.h")
-#include "java/io/Animation.h"
-#elif __has_include("java/lang/reflect/Animation.h")
-#include "java/lang/reflect/Animation.h"
-#elif __has_include("java/net/Animation.h")
-#include "java/net/Animation.h"
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
 #endif
 
 
@@ -213,7 +203,7 @@ void UpgradableRTSLayerHudPaintable_updateSelectionInfo(UpgradableRTSLayerHudPai
         RTSLayer* rtsLayer = ((RTSLayer*) UpgradableRTSLayerHudPaintable_getRtsLayer(this));
         RTSLayerCompositePaintable_update(this->rtsLayerCompositePaintableLateInit, rtsLayer);
         SelectionHudPaintable_setAnimationInterface((void*) this, RTSLayer_getVerticleBuildAnimationInterface(rtsLayer));
-        SelectionHudPaintable_setName((void*) this, MultiPlayerGameLayer_getName(rtsLayer));
+        SelectionHudPaintable_setName((void*) this, AllBinaryLayer_getName(rtsLayer));
 }
 
 

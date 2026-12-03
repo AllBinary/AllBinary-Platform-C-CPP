@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/shader/LoadedShaderManager.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderManager.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderManager.h"
+#endif
 
 
 static ShaderManager* LoadedShaderManager_instance;

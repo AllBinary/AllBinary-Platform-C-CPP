@@ -20,8 +20,12 @@
 #include "org/allbinary/thread/SynchObject.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLCapabilities.h")
 #include "org/allbinary/graphics/opengles/OpenGLCapabilities.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLLogUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLLogUtil.h"
+#endif
 #if __has_include("org/allbinary/string/CommonLabels.h")
 #include "org/allbinary/string/CommonLabels.h"
 #endif

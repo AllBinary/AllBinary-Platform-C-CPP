@@ -4,8 +4,12 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/string/CommonLabels.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#endif
 #if __has_include("org/allbinary/string/CommonLabels.h")
 #include "org/allbinary/string/CommonLabels.h"
 #endif

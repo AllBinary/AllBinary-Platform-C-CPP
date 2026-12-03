@@ -8,10 +8,18 @@
 #include "org/allbinary/opengles/GLUtil.h"
 #include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
 #include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageDraw.h")
 #include "org/allbinary/image/opengles/OpenGLESImageDraw.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h")
 #include "org/allbinary/image/opengles/OpenGLESImageProperties.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageProcessor.h")
 #include "org/allbinary/image/opengles/OpenGLESImageProcessor.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLLogUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLLogUtil.h"
 #endif
@@ -86,7 +94,7 @@ void OpenGLESGL10Image_initVertices(OpenGLESGL10Image* this) {
 void OpenGLESGL10Image_set(OpenGLESGL10Image* this, GL* gl) {
         GL10* gl10 = ((GL10*) gl);
         if (OpenGLESImage_initTexture((&this->base), gl10)) {
-            JAVA_CALL(this->base.textureFactory, load, gl10, (GL10_staticInit(), GL10_GL_TEXTURE_2D), 0, this, 0, true);
+            PlatformTextureBaseFactory_load(this->base.textureFactory, gl10, (GL10_staticInit(), GL10_GL_TEXTURE_2D), 0, this, 0, true);
             GL10_glDisable(gl10, (GL10_staticInit(), GL10_GL_TEXTURE_2D));
             this->openGLESImageDraw = this->realOpenGLESImageDraw;
             OpenGLLogUtil_logError(OpenGLLogUtil_getInstance(), gl10, this);
@@ -124,8 +132,8 @@ static void OpenGLESGL10Image_Anon1_drawRegion(void* java_self, GL10* gl, int32_
     (void) java_anon;
     OpenGLESGL10Image* this = java_anon->outer_this;
     (void) this;
-            int32_t imageWidth = OpenGLESImage_getWidth((void*) this);
-            int32_t imageHeight = OpenGLESImage_getHeight((void*) this);
+            int32_t imageWidth = Image_getWidth((void*) this);
+            int32_t imageHeight = Image_getHeight((void*) this);
             java_anon->regionRectangleFloatArray[7] = ((float) viewHeight);
             java_anon->regionRectangleFloatArray[1] = java_anon->regionRectangleFloatArray[7] - height;
             java_anon->regionRectangleFloatArray[3] = width;
@@ -145,10 +153,10 @@ static void OpenGLESGL10Image_Anon1_drawRegion(void* java_self, GL10* gl, int32_
             JAVA_CALL(java_anon->glUtil, rotateUVs, java_anon->regionTextureRectangleFloatArray, ((float) (-java_anon->openGLESImageProperties->angle)), u_center, v_center);
             GL10_glPushMatrix(gl);
             OpenGLESImageProcessor* imageProcessor = this->base.imageProcessor;
-            JAVA_CALL(this->base.openGLESImageTranslate, translate, gl, this, ((float) x), ((float) (-y)));
+            OpenGLESImageTranslate_translate(this->base.openGLESImageTranslate, gl, this, ((float) x), ((float) (-y)));
             OpenGLESImageProcessor_scale(imageProcessor, gl, java_anon->openGLESImageProperties->scaleX, java_anon->openGLESImageProperties->scaleY);
             OpenGLESImageProcessor_colorMask(imageProcessor, gl, java_anon->openGLESImageProperties->redf, java_anon->openGLESImageProperties->greenf, java_anon->openGLESImageProperties->bluef, java_anon->openGLESImageProperties->alphaf);
-            JAVA_CALL(this->base.openGLESImageTranslate, translate2, gl, this);
+            OpenGLESImageTranslate_translate2(this->base.openGLESImageTranslate, gl, this);
             JAVA_CALL(java_anon->regionRectangleVertexFloatBuffer, put, java_anon->regionRectangleFloatArray);
             JAVA_CALL(java_anon->glUtil, position, java_anon->regionRectangleVertexFloatBuffer, 0);
             GL10_glVertexPointer(gl, 3, (GL10_staticInit(), GL10_GL_FLOAT), 0, java_anon->regionRectangleVertexFloatBuffer);
@@ -171,9 +179,9 @@ static void OpenGLESGL10Image_Anon1_draw(void* java_self, GL10* gl, int32_t x, i
     (void) java_anon;
     OpenGLESGL10Image* this = java_anon->outer_this;
     (void) this;
-            int32_t width = OpenGLESImage_getWidth((void*) this);
-            int32_t height = OpenGLESImage_getHeight((void*) this);
-            java_anon->regionRectangleFloatArray[7] = ((float) JAVA_CALL(java_anon->displayInfoSingleton, getLastHeight));
+            int32_t width = Image_getWidth((void*) this);
+            int32_t height = Image_getHeight((void*) this);
+            java_anon->regionRectangleFloatArray[7] = ((float) ((int32_t (*)(const void*, ...)) java_method_of((java_anon->displayInfoSingleton), "getLastHeight"))((java_anon->displayInfoSingleton)));
             java_anon->regionRectangleFloatArray[1] = java_anon->regionRectangleFloatArray[7] - height;
             java_anon->regionRectangleFloatArray[3] = ((float) width);
             java_anon->regionRectangleFloatArray[4] = java_anon->regionRectangleFloatArray[1];
@@ -188,11 +196,11 @@ static void OpenGLESGL10Image_Anon1_draw(void* java_self, GL10* gl, int32_t x, i
             java_anon->regionTextureRectangleFloatArray[6] = 1.0f;
             java_anon->regionTextureRectangleFloatArray[7] = 0.0f;
             GL10_glPushMatrix(gl);
-            JAVA_CALL(this->base.openGLESImageTranslate, translate, gl, this, ((float) x), ((float) (-y)));
+            OpenGLESImageTranslate_translate(this->base.openGLESImageTranslate, gl, this, ((float) x), ((float) (-y)));
             OpenGLESImageProcessor* imageProcessor = this->base.imageProcessor;
             OpenGLESImageProcessor_scale(imageProcessor, gl, java_anon->openGLESImageProperties->scaleX, java_anon->openGLESImageProperties->scaleY);
             OpenGLESImageProcessor_colorMask(imageProcessor, gl, java_anon->openGLESImageProperties->redf, java_anon->openGLESImageProperties->greenf, java_anon->openGLESImageProperties->bluef, java_anon->openGLESImageProperties->alphaf);
-            JAVA_CALL(this->base.openGLESImageTranslate, translate2, gl, this);
+            OpenGLESImageTranslate_translate2(this->base.openGLESImageTranslate, gl, this);
             JAVA_CALL(java_anon->regionRectangleVertexFloatBuffer, put, java_anon->regionRectangleFloatArray);
             JAVA_CALL(java_anon->glUtil, position, java_anon->regionRectangleVertexFloatBuffer, 0);
             GL10_glVertexPointer(gl, 3, (GL10_staticInit(), GL10_GL_FLOAT), 0, java_anon->regionRectangleVertexFloatBuffer);

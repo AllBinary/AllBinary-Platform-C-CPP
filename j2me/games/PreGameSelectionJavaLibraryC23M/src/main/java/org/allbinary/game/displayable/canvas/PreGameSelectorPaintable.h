@@ -57,6 +57,12 @@ void PreGameSelectorPaintable_paint(PreGameSelectorPaintable* this, Graphics* gr
 PreGameScrollSelectionForm* PreGameSelectorPaintable_getPreGameSelectionForm(PreGameSelectorPaintable* this);
 #define PreGameSelectorPaintable_new2 PreGameSelectorPaintable_new
 #define PreGameSelectorPaintable_init2 PreGameSelectorPaintable_init
+#ifndef PreGameSelectorPaintable_setBasicColorP
+#define PreGameSelectorPaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef PreGameSelectorPaintable_paintThreed
+#define PreGameSelectorPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PreGameSelectorPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

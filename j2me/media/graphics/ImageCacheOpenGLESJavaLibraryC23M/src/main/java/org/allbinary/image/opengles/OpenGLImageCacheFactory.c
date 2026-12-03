@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/image/opengles/OpenGLImageCacheFactory.h"
 #include "org/allbinary/image/ImageCache.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLImageCache.h")
 #include "org/allbinary/image/opengles/OpenGLImageCache.h"
+#endif
 
 
 static ImageCache* OpenGLImageCacheFactory_IMAGE_CACHE;

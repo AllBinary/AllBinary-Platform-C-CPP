@@ -14,9 +14,63 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/FakeLayerManager.h")
 #include "org/allbinary/game/layer/FakeLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicDecimal.h")
+#include "org/allbinary/game/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/identification/BasicDecimal.h")
+#include "org/allbinary/game/identification/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/util/BasicDecimal.h")
+#include "org/allbinary/util/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
+#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/direction/BasicDecimal.h")
+#include "org/allbinary/direction/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/BasicDecimal.h")
+#include "org/allbinary/game/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/combat/weapon/BasicDecimal.h")
+#include "org/allbinary/game/combat/weapon/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/identification/BasicDecimal.h")
+#include "org/allbinary/game/identification/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/part/BasicDecimal.h")
+#include "org/allbinary/game/part/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/BasicDecimal.h")
+#include "org/allbinary/game/part/weapon/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/BasicDecimal.h")
+#include "org/allbinary/logic/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/string/BasicDecimal.h")
+#include "org/allbinary/logic/string/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicDecimal.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/util/BasicDecimal.h")
+#include "org/allbinary/util/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -117,14 +171,14 @@ static WeaponProperties* RTSLayerUtil_createWeaponProperties(RTSLayerUtil* this,
         } else if (lastLevel < currentLevel) {
             reloadTime = reloadTime - 50LL;
         }
-        WeaponProperties* newWeaponProperties = WeaponProperties_new(reloadTime, WeaponProperties_getTargetingTime(weaponProperties), JAVA_CALL(WeaponProperties_getSpeed(weaponProperties), getUnscaled), WeaponProperties_getDamage(weaponProperties) / lastLevel * currentLevel, WeaponProperties_getDissipation(weaponProperties));
+        WeaponProperties* newWeaponProperties = WeaponProperties_new(reloadTime, WeaponProperties_getTargetingTime(weaponProperties), BasicDecimal_getUnscaled(WeaponProperties_getSpeed(weaponProperties)), SimpleWeaponProperties_getDamage(weaponProperties) / lastLevel * currentLevel, SimpleWeaponProperties_getDissipation(weaponProperties));
         return newWeaponProperties;
 }
 
 
 void RTSLayerUtil_downgrade(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         RTSLayer_setLevel(rtsLayer, RTSLayer_getLevel(rtsLayer) - 1);
-        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = CollidableDestroyableDamageableLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         for (int32_t index = size; --index >= 0; ) {
@@ -137,7 +191,7 @@ void RTSLayerUtil_downgrade(RTSLayerUtil* this, RTSLayer* rtsLayer) {
 
 void RTSLayerUtil_upgrade(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         RTSLayer_setLevel(rtsLayer, RTSLayer_getLevel(rtsLayer) + 1);
-        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = CollidableDestroyableDamageableLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         for (int32_t index = size; --index >= 0; ) {
@@ -154,7 +208,7 @@ int64_t RTSLayerUtil_getCostExponential(RTSLayerUtil* this, int64_t cost) {
 
 
 static int32_t RTSLayerUtil_getWeaponPropertiesCost(RTSLayerUtil* this, WeaponProperties* weaponProperties) {
-        int64_t cost = (WeaponProperties_getDamage(weaponProperties) + WeaponProperties_getRange(weaponProperties) + ((this->MAX_RELOAD_TIME / WeaponProperties_getReloadTime(weaponProperties)) >> 1));
+        int64_t cost = (((int64_t) (SimpleWeaponProperties_getDamage(weaponProperties) + SimpleWeaponProperties_getRange(weaponProperties))) + ((this->MAX_RELOAD_TIME / WeaponProperties_getReloadTime(weaponProperties)) >> 1));
         cost = RTSLayerUtil_getCostExponential(this, cost);
         return ((int32_t) cost);
 }
@@ -162,7 +216,7 @@ static int32_t RTSLayerUtil_getWeaponPropertiesCost(RTSLayerUtil* this, WeaponPr
 
 int32_t RTSLayerUtil_getCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         int32_t total = 0;
-        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = CollidableDestroyableDamageableLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         WeaponProperties* weaponProperties = nullptr;
@@ -176,7 +230,7 @@ int32_t RTSLayerUtil_getCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
 
 
 int32_t RTSLayerUtil_getDowngradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
-        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = CollidableDestroyableDamageableLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         int32_t downgradeCost = 0;
         BasicWeaponPart* partInterface = nullptr;
@@ -198,7 +252,7 @@ int32_t RTSLayerUtil_getDowngradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
 
 int32_t RTSLayerUtil_getUpgradeCost(RTSLayerUtil* this, RTSLayer* rtsLayer) {
         int32_t upgradeCost = 0;
-        PartInterface** partInterfaceArray = MultiPlayerGameLayer_getPartInterfaceArray(rtsLayer);
+        PartInterface** partInterfaceArray = CollidableDestroyableDamageableLayer_getPartInterfaceArray(rtsLayer);
         int32_t size = java_array_length(partInterfaceArray);
         BasicWeaponPart* partInterface = nullptr;
         WeaponProperties* weaponProperties = nullptr;

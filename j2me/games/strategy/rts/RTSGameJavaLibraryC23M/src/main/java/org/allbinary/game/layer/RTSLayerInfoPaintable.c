@@ -2,7 +2,9 @@
 #include "org/allbinary/game/layer/RTSLayerInfoPaintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/paint/NullInitUpdatePaintable.h"
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#endif
 
 
 
@@ -57,7 +59,7 @@ void RTSLayerInfoPaintable_update(RTSLayerInfoPaintable* this) {
 
 
 void RTSLayerInfoPaintable_paint(RTSLayerInfoPaintable* this, Graphics* graphics) {
-        InitUpdatePaintable_paint(this->initUpdatePaintable, graphics);
+        Paintable_paint(this->initUpdatePaintable, graphics);
 }
 
 

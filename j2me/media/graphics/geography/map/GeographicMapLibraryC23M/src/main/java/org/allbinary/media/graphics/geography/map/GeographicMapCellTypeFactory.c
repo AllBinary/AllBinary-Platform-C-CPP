@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#endif
 
 
 static GeographicMapCellTypeFactory* GeographicMapCellTypeFactory_instance;

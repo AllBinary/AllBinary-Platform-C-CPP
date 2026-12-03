@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/device/OpenGLESGraphicsFactory.h"
+#if __has_include("org/allbinary/device/OpenGLESGraphics.h")
 #include "org/allbinary/device/OpenGLESGraphics.h"
+#endif
 
 
 

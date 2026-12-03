@@ -71,6 +71,30 @@ void TileLayerItem_paintUnselected(TileLayerItem* this, Graphics* graphics, int3
 const char* TileLayerItem_getLabel(TileLayerItem* this);
 #define TileLayerItem_new6 TileLayerItem_new
 #define TileLayerItem_init6 TileLayerItem_init
+#ifndef TileLayerItem_getNullInstance
+#define TileLayerItem_getNullInstance ABCustomItem_getNullInstance
+#endif
+#ifndef TileLayerItem_isFocusable
+#define TileLayerItem_isFocusable ABCustomItem_isFocusable
+#endif
+#ifndef TileLayerItem_setLabel
+#define TileLayerItem_setLabel ABCustomItem_setLabel
+#endif
+#ifndef TileLayerItem_getHeight
+#define TileLayerItem_getHeight ABCustomItem_getHeight
+#endif
+#ifndef TileLayerItem_setHeight
+#define TileLayerItem_setHeight ABCustomItem_setHeight
+#endif
+#ifndef TileLayerItem_getValue
+#define TileLayerItem_getValue ABCustomItem_getValue
+#endif
+#ifndef TileLayerItem_setValue
+#define TileLayerItem_setValue ABCustomItem_setValue
+#endif
+#ifndef TileLayerItem_preMeasurement
+#define TileLayerItem_preMeasurement ABCustomItem_preMeasurement
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void TileLayerItem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

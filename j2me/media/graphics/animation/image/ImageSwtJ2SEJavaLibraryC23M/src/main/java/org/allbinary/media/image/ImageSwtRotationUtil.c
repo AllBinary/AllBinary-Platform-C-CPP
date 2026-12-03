@@ -8,42 +8,8 @@
 #include "org/eclipse/swt/graphics/GC.h"
 #include "org/eclipse/swt/graphics/ImageData.h"
 #include "org/eclipse/swt/graphics/EclipseImage.h"
+#if __has_include("org/allbinary/media/image/ImageUtil.h")
 #include "org/allbinary/media/image/ImageUtil.h"
-#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
-#include "org/allbinary/media/image/EclipseRectangle.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
-#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
-#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
-#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
-#endif
-#if __has_include("org/allbinary/string/EclipseRectangle.h")
-#include "org/allbinary/string/EclipseRectangle.h"
-#endif
-#if __has_include("org/eclipse/swt/EclipseRectangle.h")
-#include "org/eclipse/swt/EclipseRectangle.h"
-#endif
-#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
-#include "org/eclipse/swt/graphics/EclipseRectangle.h"
-#endif
-#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
-#include "org/eclipse/swt/graphics/EclipseRectangle.h"
-#endif
-#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
-#include "org/eclipse/swt/graphics/EclipseRectangle.h"
-#endif
-#if __has_include("java/util/EclipseRectangle.h")
-#include "java/util/EclipseRectangle.h"
-#elif __has_include("java/io/EclipseRectangle.h")
-#include "java/io/EclipseRectangle.h"
-#elif __has_include("java/lang/reflect/EclipseRectangle.h")
-#include "java/lang/reflect/EclipseRectangle.h"
-#elif __has_include("java/net/EclipseRectangle.h")
-#include "java/net/EclipseRectangle.h"
 #endif
 #if __has_include("org/allbinary/media/image/EclipseRectangle.h")
 #include "org/allbinary/media/image/EclipseRectangle.h"
@@ -72,14 +38,38 @@
 #if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
 #include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
-#if __has_include("java/util/EclipseRectangle.h")
-#include "java/util/EclipseRectangle.h"
-#elif __has_include("java/io/EclipseRectangle.h")
-#include "java/io/EclipseRectangle.h"
-#elif __has_include("java/lang/reflect/EclipseRectangle.h")
-#include "java/lang/reflect/EclipseRectangle.h"
-#elif __has_include("java/net/EclipseRectangle.h")
-#include "java/net/EclipseRectangle.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
+#include "org/allbinary/media/image/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
+#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
+#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
+#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/EclipseRectangle.h")
+#include "org/eclipse/swt/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
 #endif
 
 

@@ -2,7 +2,54 @@
 #include "org/allbinary/game/behavior/topview/TopViewGameLayerBehavior.h"
 #include "org/allbinary/game/physics/acceleration/BasicAccelerationProperties.h"
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
+#if __has_include("org/allbinary/game/behavior/topview/InitialJumpBehavior.h")
 #include "org/allbinary/game/behavior/topview/InitialJumpBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/BasicDecimal.h")
+#include "org/allbinary/game/behavior/topview/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/layer/behavior/BasicDecimal.h")
+#include "org/allbinary/game/layer/behavior/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/acceleration/BasicDecimal.h")
+#include "org/allbinary/game/physics/acceleration/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/BasicDecimal.h")
+#include "org/allbinary/game/behavior/topview/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/layer/behavior/BasicDecimal.h")
+#include "org/allbinary/game/layer/behavior/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/acceleration/BasicDecimal.h")
+#include "org/allbinary/game/physics/acceleration/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/BasicDecimal.h")
+#include "org/allbinary/game/behavior/topview/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/layer/behavior/BasicDecimal.h")
+#include "org/allbinary/game/layer/behavior/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/acceleration/BasicDecimal.h")
+#include "org/allbinary/game/physics/acceleration/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 
 
 
@@ -66,7 +113,7 @@ void TopViewGameLayerBehavior_gravity(TopViewGameLayerBehavior* this) {
 
 
 void TopViewGameLayerBehavior_land(TopViewGameLayerBehavior* this, VelocityProperties* velocityProperties) {
-        JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(velocityProperties), setint, 0);
+        BasicDecimal_setint(BasicVelocityProperties_getVelocityYBasicDecimalP(velocityProperties), 0);
         TopViewGameLayerBehavior_landReset(this);
 }
 
@@ -83,7 +130,7 @@ void TopViewGameLayerBehavior_up(TopViewGameLayerBehavior* this, VelocityPropert
         if (!this->isJumpOver) {
             if (this->gravityActionIndex < this->maxGravityActionIndex) {
                 int32_t acceleration2 = -BasicAccelerationProperties_getForward(acceleration) * accelerationMultiplier;
-                JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(velocityProperties), addint, acceleration2);
+                BasicDecimal_addint(BasicVelocityProperties_getVelocityYBasicDecimalP(velocityProperties), acceleration2);
                 VelocityProperties_limitXYToForwardAndReverseMaxVelocity(velocityProperties);
                 this->gravityActionIndex++;
             } else {
@@ -98,7 +145,7 @@ void TopViewGameLayerBehavior_up(TopViewGameLayerBehavior* this, VelocityPropert
 
 
 void TopViewGameLayerBehavior_inputFrames(TopViewGameLayerBehavior* this, VelocityProperties* velocityProperties) {
-        if (this->gravityActionIndex > 0 && JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(velocityProperties), getUnscaled) > 0) {
+        if (this->gravityActionIndex > 0 && BasicDecimal_getUnscaled(BasicVelocityProperties_getVelocityYBasicDecimalP(velocityProperties)) > 0LL) {
             this->isJumpOver = true;
         }
 }

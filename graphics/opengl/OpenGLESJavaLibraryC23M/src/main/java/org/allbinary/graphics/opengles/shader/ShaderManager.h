@@ -37,7 +37,7 @@ typedef struct ShaderManager ShaderManager;
 struct ShaderManager {
     CommonStrings* commonStrings;
     const char* LOAD_SHADER;
-    const char* __VERSION__;
+    const char* __VERSION___;
     int32_t GL_VERTEX_SHADER;
     int32_t GL_FRAGMENT_SHADER;
 };

@@ -2,8 +2,12 @@
 #include "org/allbinary/game/input/RTSPlayerLeftGameInputProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#endif
 
 
 

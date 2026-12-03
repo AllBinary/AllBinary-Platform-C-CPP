@@ -28,9 +28,15 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/AssignWaypointsUtil.h")
 #include "org/allbinary/game/input/form/AssignWaypointsUtil.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayersSingletonFactory.h")
 #include "org/allbinary/game/input/form/PlayersSingletonFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif
@@ -133,14 +139,8 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
 #include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
 #endif
-#if __has_include("java/util/ABHashtable.h")
-#include "java/util/ABHashtable.h"
-#elif __has_include("java/io/ABHashtable.h")
-#include "java/io/ABHashtable.h"
-#elif __has_include("java/lang/reflect/ABHashtable.h")
-#include "java/lang/reflect/ABHashtable.h"
-#elif __has_include("java/net/ABHashtable.h")
-#include "java/net/ABHashtable.h"
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/game/input/form/ABHashtable.h")
 #include "org/allbinary/game/input/form/ABHashtable.h"
@@ -229,14 +229,8 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
 #include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
 #endif
-#if __has_include("java/util/ABHashtable.h")
-#include "java/util/ABHashtable.h"
-#elif __has_include("java/io/ABHashtable.h")
-#include "java/io/ABHashtable.h"
-#elif __has_include("java/lang/reflect/ABHashtable.h")
-#include "java/lang/reflect/ABHashtable.h"
-#elif __has_include("java/net/ABHashtable.h")
-#include "java/net/ABHashtable.h"
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/game/input/form/ABHashtable.h")
 #include "org/allbinary/game/input/form/ABHashtable.h"
@@ -325,14 +319,8 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
 #include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
 #endif
-#if __has_include("java/util/ABHashtable.h")
-#include "java/util/ABHashtable.h"
-#elif __has_include("java/io/ABHashtable.h")
-#include "java/io/ABHashtable.h"
-#elif __has_include("java/lang/reflect/ABHashtable.h")
-#include "java/lang/reflect/ABHashtable.h"
-#elif __has_include("java/net/ABHashtable.h")
-#include "java/net/ABHashtable.h"
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
@@ -384,7 +372,7 @@ void UnitRTSFormInput_init(UnitRTSFormInput* this, Group** groupInterface) {
         BasicColorFactory* basicColorFactory = BasicColorFactory_getInstance();
         this->noMoneyGameNotificationEvent = GameNotificationEvent_new(this, RTSGameStrings_getInstance()->NO_MONEY, SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 2), basicColorFactory->WHITE, BooleanFactory_getInstance()->FALSE);
         this->newUnitGameNotificationEvent = GameNotificationEvent_new(this, RTSGameStrings_getInstance()->NEW_UNIT, SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 2), basicColorFactory->WHITE, BooleanFactory_getInstance()->FALSE);
-        ABHashtable_put(RTSFormInput_getHashtable((void*) this), (WorkWaypoint_staticInit(), WorkWaypoint_ID), SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 50));
+        Hashtable_put(RTSFormInput_getHashtable((void*) this), (WorkWaypoint_staticInit(), WorkWaypoint_ID), SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, 50));
 }
 
 UnitRTSFormInput* UnitRTSFormInput_new(Group** groupInterface) {
@@ -410,21 +398,21 @@ void UnitRTSFormInput_processGameSpecific(UnitRTSFormInput* this, CollidableDest
         RTSLayer* associatedRtsLayer2 = ((RTSLayer*) associatedRtsLayer);
         GeographicMapCellPositionAreaBase* geographicMapCellPositionArea = associatedRtsLayer2->geographicMapCellPositionAreaBase;
         GeographicMapCellPosition* geographicMapCellPosition = GeographicMapCellPositionAreaBase_getNextSurroundingGeographicMapCellPosition(geographicMapCellPositionArea);
-        ABHashtable_put(RTSFormInput_getHashtable((void*) this), (Layer_staticInit(), Layer_ID), associatedRtsLayer);
-        ABHashtable_put(RTSFormInput_getHashtable((void*) this), (UnitRTSFormInput_staticInit(), UnitRTSFormInput_DECAL_ID), AdvancedRTSPlayerLayerInterface_getDecalBasicColor((((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface))));
+        Hashtable_put(RTSFormInput_getHashtable((void*) this), (Layer_staticInit(), Layer_ID), associatedRtsLayer);
+        Hashtable_put(RTSFormInput_getHashtable((void*) this), (UnitRTSFormInput_staticInit(), UnitRTSFormInput_DECAL_ID), AdvancedRTSPlayerLayerInterface_getDecalBasicColor((((AdvancedRTSPlayerLayerInterface*) rtsPlayerLayerInterface))));
         if (this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] == CollidableDestroyableDamageableLayer_getNullInstance()) {
             this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex] = RTSFormInput_getInstance((void*) this, layerManager, item, geographicMapCellPosition);
         } else {
             GPoint* selectedCellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
             RTSLayer* positionedLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
-            MultiPlayerGameLayer_setPosition(positionedLayer, GPoint_getX(selectedCellPoint), GPoint_getY(selectedCellPoint), MultiPlayerGameLayer_getZP(positionedLayer));
-            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) positionedLayer->base.allBinaryGameLayerManagerP);
+            AllBinaryLayer_setPosition(positionedLayer, GPoint_getX(selectedCellPoint), GPoint_getY(selectedCellPoint), AllBinaryLayer_getZP(positionedLayer));
+            GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) positionedLayer->base.base.allBinaryGameLayerManagerP);
             BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
             GeographicMapCellPositionAreaBase_update(positionedLayer->geographicMapCellPositionAreaBase, geographicMapInterface);
         }
         GPoint* cellPoint = GeographicMapCellPosition_getMidPoint(geographicMapCellPosition);
         RTSLayer* rtsLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
-        MultiPlayerGameLayer_setPosition(rtsLayer, GPoint_getX(cellPoint) - MultiPlayerGameLayer_getHalfWidth(rtsLayer), GPoint_getY(cellPoint) - MultiPlayerGameLayer_getHalfHeight(rtsLayer), MultiPlayerGameLayer_getZP(rtsLayer));
+        AllBinaryLayer_setPosition(rtsLayer, GPoint_getX(cellPoint) - AllBinaryLayer_getHalfWidth(rtsLayer), GPoint_getY(cellPoint) - AllBinaryLayer_getHalfHeight(rtsLayer), AllBinaryLayer_getZP(rtsLayer));
         UnitRTSFormInput_attemptBuild(this, associatedRtsLayer2, rtsPlayerLayerInterface, layerManager, ((RTSLayer*) rtsLayer), itemIndex);
 }
 
@@ -435,7 +423,7 @@ static void UnitRTSFormInput_attemptBuild(UnitRTSFormInput* this, RTSLayer* asso
         Capital* capital = RTSPlayerLayerInterface_getCapital(rtsPlayerLayerInterface);
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Trying to Build: ");
-        StringMaker_append(stringBuffer, MultiPlayerGameLayer_getName(layerInterface));
+        StringMaker_append(stringBuffer, AllBinaryLayer_getName(layerInterface));
         StringMaker_append(stringBuffer, " for: $");
         StringMaker_appendint(stringBuffer, cost);
         StringMaker_append(stringBuffer, " with ");
@@ -452,12 +440,12 @@ static void UnitRTSFormInput_attemptBuild(UnitRTSFormInput* this, RTSLayer* asso
             AdvancedPlayerOwnedRTSLayers* advancedPlayerOwnedRTSLayers = AdvancedRTSPlayerLayerInterface_getAdvancedPlayerOwnedRTSLayers(advancedRTSPlayerLayerInterface);
             AdvancedPlayerOwnedRTSLayers_addUnit(advancedPlayerOwnedRTSLayers, layerInterface);
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->newUnitGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->newUnitGameNotificationEvent);
             }
         } else {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
             }
         }
 }

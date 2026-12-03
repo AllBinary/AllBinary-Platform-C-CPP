@@ -498,6 +498,306 @@ BasicArrayList* UnitLayer_getPartialpositionlist(void);
 #ifndef UnitLayer_setRotationAnimationInterface
 #define UnitLayer_setRotationAnimationInterface RTSLayer_setRotationAnimationInterface
 #endif
+#ifndef UnitLayer_getMultiplayerBehavior
+#define UnitLayer_getMultiplayerBehavior MultiPlayerGameLayer_getMultiplayerBehavior
+#endif
+#ifndef UnitLayer_setPingInfo
+#define UnitLayer_setPingInfo MultiPlayerGameLayer_setPingInfo
+#endif
+#ifndef UnitLayer_setFiring
+#define UnitLayer_setFiring MultiPlayerGameLayer_setFiring
+#endif
+#ifndef UnitLayer_getFiring
+#define UnitLayer_getFiring MultiPlayerGameLayer_getFiring
+#endif
+#ifndef UnitLayer_getNullInstance
+#define UnitLayer_getNullInstance CollidableDestroyableDamageableLayer_getNullInstance
+#endif
+#ifndef UnitLayer_initPosition
+#define UnitLayer_initPosition CollidableDestroyableDamageableLayer_initPosition
+#endif
+#ifndef UnitLayer_initPositionXYZ
+#define UnitLayer_initPositionXYZ CollidableDestroyableDamageableLayer_initPositionXYZ
+#endif
+#ifndef UnitLayer_isDestroyed
+#define UnitLayer_isDestroyed CollidableDestroyableDamageableLayer_isDestroyed
+#endif
+#ifndef UnitLayer_getGroupInterface
+#define UnitLayer_getGroupInterface CollidableDestroyableDamageableLayer_getGroupInterface
+#endif
+#ifndef UnitLayer_setGroupInterface
+#define UnitLayer_setGroupInterface CollidableDestroyableDamageableLayer_setGroupInterface
+#endif
+#ifndef UnitLayer_isReadyForExplosion
+#define UnitLayer_isReadyForExplosion CollidableDestroyableDamageableLayer_isReadyForExplosion
+#endif
+#ifndef UnitLayer_setReadyForExplosion
+#define UnitLayer_setReadyForExplosion CollidableDestroyableDamageableLayer_setReadyForExplosion
+#endif
+#ifndef UnitLayer_getInitWidth
+#define UnitLayer_getInitWidth CollidableDestroyableDamageableLayer_getInitWidth
+#endif
+#ifndef UnitLayer_getInitHeight
+#define UnitLayer_getInitHeight CollidableDestroyableDamageableLayer_getInitHeight
+#endif
+#ifndef UnitLayer_getInitX
+#define UnitLayer_getInitX CollidableDestroyableDamageableLayer_getInitX
+#endif
+#ifndef UnitLayer_getInitY
+#define UnitLayer_getInitY CollidableDestroyableDamageableLayer_getInitY
+#endif
+#ifndef UnitLayer_strafeLeft
+#define UnitLayer_strafeLeft CollidableDestroyableDamageableLayer_strafeLeft
+#endif
+#ifndef UnitLayer_strafeRight
+#define UnitLayer_strafeRight CollidableDestroyableDamageableLayer_strafeRight
+#endif
+#ifndef UnitLayer_special1
+#define UnitLayer_special1 CollidableDestroyableDamageableLayer_special1
+#endif
+#ifndef UnitLayer_special2
+#define UnitLayer_special2 CollidableDestroyableDamageableLayer_special2
+#endif
+#ifndef UnitLayer_special3
+#define UnitLayer_special3 CollidableDestroyableDamageableLayer_special3
+#endif
+#ifndef UnitLayer_special4
+#define UnitLayer_special4 CollidableDestroyableDamageableLayer_special4
+#endif
+#ifndef UnitLayer_special5
+#define UnitLayer_special5 CollidableDestroyableDamageableLayer_special5
+#endif
+#ifndef UnitLayer_upAnalog
+#define UnitLayer_upAnalog CollidableDestroyableDamageableLayer_upAnalog
+#endif
+#ifndef UnitLayer_downAnalog
+#define UnitLayer_downAnalog CollidableDestroyableDamageableLayer_downAnalog
+#endif
+#ifndef UnitLayer_rightAnalog
+#define UnitLayer_rightAnalog CollidableDestroyableDamageableLayer_rightAnalog
+#endif
+#ifndef UnitLayer_leftAnalog
+#define UnitLayer_leftAnalog CollidableDestroyableDamageableLayer_leftAnalog
+#endif
+#ifndef UnitLayer_rightTrigger
+#define UnitLayer_rightTrigger CollidableDestroyableDamageableLayer_rightTrigger
+#endif
+#ifndef UnitLayer_leftTrigger
+#define UnitLayer_leftTrigger CollidableDestroyableDamageableLayer_leftTrigger
+#endif
+#ifndef UnitLayer_onDestroyed
+#define UnitLayer_onDestroyed CollidableDestroyableDamageableLayer_onDestroyed
+#endif
+#ifndef UnitLayer_getPickupBehavior
+#define UnitLayer_getPickupBehavior CollidableDestroyableDamageableLayer_getPickupBehavior
+#endif
+#ifndef UnitLayer_setPickupBehavior
+#define UnitLayer_setPickupBehavior CollidableDestroyableDamageableLayer_setPickupBehavior
+#endif
+#ifndef UnitLayer_addPart
+#define UnitLayer_addPart CollidableDestroyableDamageableLayer_addPart
+#endif
+#ifndef UnitLayer_setPartInterfaceArray
+#define UnitLayer_setPartInterfaceArray CollidableDestroyableDamageableLayer_setPartInterfaceArray
+#endif
+#ifndef UnitLayer_getPartInterfaceArray
+#define UnitLayer_getPartInterfaceArray CollidableDestroyableDamageableLayer_getPartInterfaceArray
+#endif
+#ifndef UnitLayer_toStringAppend
+#define UnitLayer_toStringAppend CollidableDestroyableDamageableLayer_toStringAppend
+#endif
+#ifndef UnitLayer_toString
+#define UnitLayer_toString CollidableDestroyableDamageableLayer_toString
+#endif
+#ifndef UnitLayer_getNullInstance
+#define UnitLayer_getNullInstance CollidableCompositeLayer_getNullInstance
+#endif
+#ifndef UnitLayer_getArtificialIntelligenceInterface
+#define UnitLayer_getArtificialIntelligenceInterface CollidableCompositeLayer_getArtificialIntelligenceInterface
+#endif
+#ifndef UnitLayer_getCollidableInferface
+#define UnitLayer_getCollidableInferface CollidableCompositeLayer_getCollidableInferface
+#endif
+#ifndef UnitLayer_setCollidableInferface
+#define UnitLayer_setCollidableInferface CollidableCompositeLayer_setCollidableInferface
+#endif
+#ifndef UnitLayer_implmentsCollidableInterface
+#define UnitLayer_implmentsCollidableInterface CollidableCompositeLayer_implmentsCollidableInterface
+#endif
+#ifndef UnitLayer_toStringAppend
+#define UnitLayer_toStringAppend CollidableCompositeLayer_toStringAppend
+#endif
+#ifndef UnitLayer_toString
+#define UnitLayer_toString CollidableCompositeLayer_toString
+#endif
+#ifndef UnitLayer_createPaintable
+#define UnitLayer_createPaintable AllBinaryGameLayer_createPaintable
+#endif
+#ifndef UnitLayer_set
+#define UnitLayer_set AllBinaryGameLayer_set
+#endif
+#ifndef UnitLayer_getGameKeyEventList
+#define UnitLayer_getGameKeyEventList AllBinaryGameLayer_getGameKeyEventList
+#endif
+#ifndef UnitLayer_processTick
+#define UnitLayer_processTick AllBinaryGameLayer_processTick
+#endif
+#ifndef UnitLayer_onEvent
+#define UnitLayer_onEvent AllBinaryGameLayer_onEvent
+#endif
+#ifndef UnitLayer_onViewPositionChangeEvent
+#define UnitLayer_onViewPositionChangeEvent AllBinaryGameLayer_onViewPositionChangeEvent
+#endif
+#ifndef UnitLayer_onChangeEvent
+#define UnitLayer_onChangeEvent AllBinaryGameLayer_onChangeEvent
+#endif
+#ifndef UnitLayer_paintFirst
+#define UnitLayer_paintFirst AllBinaryGameLayer_paintFirst
+#endif
+#ifndef UnitLayer_paintDebug
+#define UnitLayer_paintDebug AllBinaryGameLayer_paintDebug
+#endif
+#ifndef UnitLayer_setWidth
+#define UnitLayer_setWidth AllBinaryGameLayer_setWidth
+#endif
+#ifndef UnitLayer_setHeight
+#define UnitLayer_setHeight AllBinaryGameLayer_setHeight
+#endif
+#ifndef UnitLayer_setPosition
+#define UnitLayer_setPosition AllBinaryLayer_setPosition
+#endif
+#ifndef UnitLayer_moveDXYZ
+#define UnitLayer_moveDXYZ AllBinaryLayer_moveDXYZ
+#endif
+#ifndef UnitLayer_getXP
+#define UnitLayer_getXP AllBinaryLayer_getXP
+#endif
+#ifndef UnitLayer_getYP
+#define UnitLayer_getYP AllBinaryLayer_getYP
+#endif
+#ifndef UnitLayer_getZP
+#define UnitLayer_getZP AllBinaryLayer_getZP
+#endif
+#ifndef UnitLayer_getWidth
+#define UnitLayer_getWidth AllBinaryLayer_getWidth
+#endif
+#ifndef UnitLayer_getHeight
+#define UnitLayer_getHeight AllBinaryLayer_getHeight
+#endif
+#ifndef UnitLayer_setVisible
+#define UnitLayer_setVisible AllBinaryLayer_setVisible
+#endif
+#ifndef UnitLayer_isVisible
+#define UnitLayer_isVisible AllBinaryLayer_isVisible
+#endif
+#ifndef UnitLayer_onChangeEvent
+#define UnitLayer_onChangeEvent AllBinaryLayer_onChangeEvent
+#endif
+#ifndef UnitLayer_paintThreed
+#define UnitLayer_paintThreed AllBinaryLayer_paintThreed
+#endif
+#ifndef UnitLayer_getX2
+#define UnitLayer_getX2 AllBinaryLayer_getX2
+#endif
+#ifndef UnitLayer_getY2
+#define UnitLayer_getY2 AllBinaryLayer_getY2
+#endif
+#ifndef UnitLayer_getZ2
+#define UnitLayer_getZ2 AllBinaryLayer_getZ2
+#endif
+#ifndef UnitLayer_getName
+#define UnitLayer_getName AllBinaryLayer_getName
+#endif
+#ifndef UnitLayer_setHalfWidth
+#define UnitLayer_setHalfWidth AllBinaryLayer_setHalfWidth
+#endif
+#ifndef UnitLayer_getHalfWidth
+#define UnitLayer_getHalfWidth AllBinaryLayer_getHalfWidth
+#endif
+#ifndef UnitLayer_setHalfHeight
+#define UnitLayer_setHalfHeight AllBinaryLayer_setHalfHeight
+#endif
+#ifndef UnitLayer_getHalfHeight
+#define UnitLayer_getHalfHeight AllBinaryLayer_getHalfHeight
+#endif
+#ifndef UnitLayer_getHalfDepth
+#define UnitLayer_getHalfDepth AllBinaryLayer_getHalfDepth
+#endif
+#ifndef UnitLayer_getViewPosition
+#define UnitLayer_getViewPosition AllBinaryLayer_getViewPosition
+#endif
+#ifndef UnitLayer_setViewPosition
+#define UnitLayer_setViewPosition AllBinaryLayer_setViewPosition
+#endif
+#ifndef UnitLayer_getGroupInterface
+#define UnitLayer_getGroupInterface AllBinaryLayer_getGroupInterface
+#endif
+#ifndef UnitLayer_implmentsTickableInterface
+#define UnitLayer_implmentsTickableInterface AllBinaryLayer_implmentsTickableInterface
+#endif
+#ifndef UnitLayer_implmentsGameInputInterface
+#define UnitLayer_implmentsGameInputInterface AllBinaryLayer_implmentsGameInputInterface
+#endif
+#ifndef UnitLayer_implmentsArtificialIntelligenceCompositeInterface
+#define UnitLayer_implmentsArtificialIntelligenceCompositeInterface AllBinaryLayer_implmentsArtificialIntelligenceCompositeInterface
+#endif
+#ifndef UnitLayer_implmentsCollidableInterface
+#define UnitLayer_implmentsCollidableInterface AllBinaryLayer_implmentsCollidableInterface
+#endif
+#ifndef UnitLayer_implementsThreedInterface
+#define UnitLayer_implementsThreedInterface AllBinaryLayer_implementsThreedInterface
+#endif
+#ifndef UnitLayer_getMultiPlayerType
+#define UnitLayer_getMultiPlayerType AllBinaryLayer_getMultiPlayerType
+#endif
+#ifndef UnitLayer_toStringAppend
+#define UnitLayer_toStringAppend AllBinaryLayer_toStringAppend
+#endif
+#ifndef UnitLayer_toString
+#define UnitLayer_toString AllBinaryLayer_toString
+#endif
+#ifndef UnitLayer_setPosition
+#define UnitLayer_setPosition Layer_setPosition
+#endif
+#ifndef UnitLayer_moveDXY
+#define UnitLayer_moveDXY Layer_moveDXY
+#endif
+#ifndef UnitLayer_moveDXYZ
+#define UnitLayer_moveDXYZ Layer_moveDXYZ
+#endif
+#ifndef UnitLayer_getXP
+#define UnitLayer_getXP Layer_getXP
+#endif
+#ifndef UnitLayer_getYP
+#define UnitLayer_getYP Layer_getYP
+#endif
+#ifndef UnitLayer_getZP
+#define UnitLayer_getZP Layer_getZP
+#endif
+#ifndef UnitLayer_getWidth
+#define UnitLayer_getWidth Layer_getWidth
+#endif
+#ifndef UnitLayer_getHeight
+#define UnitLayer_getHeight Layer_getHeight
+#endif
+#ifndef UnitLayer_getDepth
+#define UnitLayer_getDepth Layer_getDepth
+#endif
+#ifndef UnitLayer_setVisible
+#define UnitLayer_setVisible Layer_setVisible
+#endif
+#ifndef UnitLayer_isVisible
+#define UnitLayer_isVisible Layer_isVisible
+#endif
+#ifndef UnitLayer_setLayerWidth
+#define UnitLayer_setLayerWidth Layer_setLayerWidth
+#endif
+#ifndef UnitLayer_setLayerHeight
+#define UnitLayer_setLayerHeight Layer_setLayerHeight
+#endif
+#ifndef UnitLayer_toStringAppend
+#define UnitLayer_toStringAppend Layer_toStringAppend
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void UnitLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

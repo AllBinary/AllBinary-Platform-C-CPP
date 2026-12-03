@@ -8,7 +8,9 @@
 #include "org/allbinary/media/AllBinaryNoVibration.h"
 #include "org/allbinary/media/AllBinaryVibration.h"
 #include "org/allbinary/media/AllBinaryVibrationME.h"
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
 #endif
@@ -49,7 +51,7 @@ AdvancedRTSProperties* AdvancedRTSProperties_createPropertiesSimulated(void) {
 
 
 AdvancedRTSProperties* AdvancedRTSProperties_createProperties(void) {
-        return AdvancedRTSProperties_new(ShakeAnimationListenerFactory_getInstance(), AllBinaryVibration_getInstance(), JAVA_CALL(JAVA_CALL(GameConfigurationCentral_getInstance()->VIBRATION, getValue), intValue) * 100, WaypointBehaviorBase_new());
+        return AdvancedRTSProperties_new(ShakeAnimationListenerFactory_getInstance(), AllBinaryVibration_getInstance(), Integer_intValue(GameConfiguration_getValue(GameConfigurationCentral_getInstance()->VIBRATION)) * 100, WaypointBehaviorBase_new());
 }
 
 

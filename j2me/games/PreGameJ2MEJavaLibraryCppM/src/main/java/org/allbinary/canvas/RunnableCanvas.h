@@ -188,8 +188,6 @@ public: RunnableCanvas(CommandListener* commandListener, BasicArrayList* childNa
     public: int32_t getType();
 
 
-    public: using MyCanvas::showNotify;
-    public: using MyCanvas::waitOnNotify;
 };
 
             

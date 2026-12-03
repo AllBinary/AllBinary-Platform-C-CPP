@@ -11,7 +11,9 @@
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellPositionFactoryInterface.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellPositionFactoryInterface.h"
 #endif
@@ -48,6 +50,9 @@
 #if __has_include("org/allbinary/string/GeographicMapCellPositionFactoryInterface.h")
 #include "org/allbinary/string/GeographicMapCellPositionFactoryInterface.h"
 #endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/GeographicMapCellHistory.h"
 #endif
@@ -83,6 +88,9 @@
 #endif
 #if __has_include("org/allbinary/string/GeographicMapCellHistory.h")
 #include "org/allbinary/string/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
@@ -152,6 +160,9 @@
 #endif
 #if __has_include("org/allbinary/string/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/string/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
@@ -330,8 +341,8 @@ static void RaceTrackGeographicMapCellPositionFactoryInitVisitor_initFields(Race
                     }
                 } JAVA_CATCH(Exception, e) {
                     CommonSeps* commonSeps = CommonSeps_getInstance();
-                    LogUtil_put(this->pathFindingInfoFactory->logUtil, java_string_of(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), row), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), column), "] in ["), java_array_length(this->mapArray)), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), java_array_length(this->mapArray[0])), commonSeps->BRACKET_CLOSE)), this, "visit", BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_e);
-                    java_throw(BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_e);
+                    LogUtil_put(this->pathFindingInfoFactory->logUtil, java_string_of(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), row), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), column), "] in ["), java_array_length(this->mapArray)), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), java_array_length(this->mapArray[0])), commonSeps->BRACKET_CLOSE)), this, "visit", e);
+                    java_throw(e);
                 } JAVA_END_TRY;
         }
 

@@ -9,7 +9,9 @@
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#if __has_include("org/allbinary/game/layer/RTSInterface.h")
 #include "org/allbinary/game/layer/RTSInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/java/character/CharArrayFactory.h")
 #include "org/allbinary/logic/java/character/CharArrayFactory.h"
 #endif
@@ -109,7 +111,7 @@ void TechnologyRTSInterfaceImageItem_update(TechnologyRTSInterfaceImageItem* thi
 
 void TechnologyRTSInterfaceImageItem_paintXY(TechnologyRTSInterfaceImageItem* this, Graphics* graphics, int32_t x, int32_t y) {
         MyFontProcessor_process(this->myFontProcessor, graphics);
-        ABCustomImageItem_paintXY((&this->base), graphics, x, y);
+        ABCustomItem_paintXY((void*) (&this->base), graphics, x, y);
         int32_t xa = x + 2;
         Graphics_drawString(graphics, this->COST, xa, y + this->adjustedCostLabelY, 0);
         Graphics_drawString(graphics, this->DOLLAR, xa, y + this->adjustedCostY, 0);

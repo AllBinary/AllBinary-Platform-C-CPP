@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorFactoryBase.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h"
+#endif
 
 
 

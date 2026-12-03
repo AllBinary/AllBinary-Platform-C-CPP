@@ -7,8 +7,12 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/HashtableUtil.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapStrings.h")
 #include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapStrings.h"
+#endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif

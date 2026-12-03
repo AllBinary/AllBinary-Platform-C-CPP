@@ -79,6 +79,48 @@ void TechnologyRTSInterfaceImageItem_update(TechnologyRTSInterfaceImageItem* thi
 void TechnologyRTSInterfaceImageItem_paintXY(TechnologyRTSInterfaceImageItem* this, Graphics* graphics, int32_t x, int32_t y);
 #define TechnologyRTSInterfaceImageItem_new6 TechnologyRTSInterfaceImageItem_new
 #define TechnologyRTSInterfaceImageItem_init6 TechnologyRTSInterfaceImageItem_init
+#ifndef TechnologyRTSInterfaceImageItem_getImage
+#define TechnologyRTSInterfaceImageItem_getImage ABCustomImageItem_getImage
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_getNullInstance
+#define TechnologyRTSInterfaceImageItem_getNullInstance ABCustomItem_getNullInstance
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_setOwner
+#define TechnologyRTSInterfaceImageItem_setOwner ABCustomItem_setOwner
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_paintUnselected
+#define TechnologyRTSInterfaceImageItem_paintUnselected ABCustomItem_paintUnselected
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_isFocusable
+#define TechnologyRTSInterfaceImageItem_isFocusable ABCustomItem_isFocusable
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_getLabel
+#define TechnologyRTSInterfaceImageItem_getLabel ABCustomItem_getLabel
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_setLabel
+#define TechnologyRTSInterfaceImageItem_setLabel ABCustomItem_setLabel
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_getHeight
+#define TechnologyRTSInterfaceImageItem_getHeight ABCustomItem_getHeight
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_setHeight
+#define TechnologyRTSInterfaceImageItem_setHeight ABCustomItem_setHeight
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_getValue
+#define TechnologyRTSInterfaceImageItem_getValue ABCustomItem_getValue
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_setValue
+#define TechnologyRTSInterfaceImageItem_setValue ABCustomItem_setValue
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_getMinimumWidth
+#define TechnologyRTSInterfaceImageItem_getMinimumWidth ABCustomItem_getMinimumWidth
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_getMinimumHeight
+#define TechnologyRTSInterfaceImageItem_getMinimumHeight ABCustomItem_getMinimumHeight
+#endif
+#ifndef TechnologyRTSInterfaceImageItem_preMeasurement
+#define TechnologyRTSInterfaceImageItem_preMeasurement ABCustomItem_preMeasurement
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void TechnologyRTSInterfaceImageItem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

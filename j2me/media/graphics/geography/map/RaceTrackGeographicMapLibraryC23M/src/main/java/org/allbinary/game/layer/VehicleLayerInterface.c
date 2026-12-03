@@ -5,7 +5,9 @@
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
+#if __has_include("org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h")
 #include "org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h"
+#endif
 
 
 

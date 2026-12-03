@@ -177,8 +177,6 @@ public: MyCanvas(std::string name, BasicArrayList* childNameList);
     public: void nextSong(Sound* nextSongSound, int32_t leftVolume, int32_t rightVolume);
 
 
-    public: using Canvas::draw;
-    public: using Canvas::sizeChanged;
 };
 
             

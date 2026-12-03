@@ -41,17 +41,39 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/RTSInterface.h")
 #include "org/allbinary/game/layer/RTSInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h")
 #include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
 #include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionArea.h")
 #include "org/allbinary/game/layer/GeographicMapCellPositionArea.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
 #include "org/allbinary/game/layer/RTSLayerUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#endif
 #if __has_include("org/allbinary/game/identification/GroupFactory.h")
 #include "org/allbinary/game/identification/GroupFactory.h"
 #endif
@@ -67,14 +89,158 @@
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif
+#if __has_include("org/allbinary/animation/NullAnimationFactory.h")
+#include "org/allbinary/animation/NullAnimationFactory.h"
+#endif
 #if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
 #include "org/allbinary/view/event/ViewPositionEventHandler.h"
+#endif
+#if __has_include("org/allbinary/animation/NullAnimationFactory.h")
+#include "org/allbinary/animation/NullAnimationFactory.h"
 #endif
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
-#if __has_include("org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h")
-#include "org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h"
+#if __has_include("org/allbinary/game/layer/BasicLayerProcessor.h")
+#include "org/allbinary/game/layer/BasicLayerProcessor.h"
+#endif
+#if __has_include("javax/microedition/lcdui/BasicLayerProcessor.h")
+#include "javax/microedition/lcdui/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/BasicLayerProcessor.h")
+#include "org/allbinary/game/input/form/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/BasicLayerProcessor.h")
+#include "org/allbinary/game/multiplayer/layer/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicLayerProcessor.h")
+#include "org/allbinary/animation/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicLayerProcessor.h")
+#include "org/allbinary/animation/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicLayerProcessor.h")
+#include "org/allbinary/animation/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicLayerProcessor.h")
+#include "org/allbinary/animation/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicLayerProcessor.h")
+#include "org/allbinary/animation/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicLayerProcessor.h")
+#include "org/allbinary/animation/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicLayerProcessor.h")
+#include "org/allbinary/animation/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/BasicLayerProcessor.h")
+#include "org/allbinary/animation/caption/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/BasicLayerProcessor.h")
+#include "org/allbinary/game/combat/destroy/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/health/BasicLayerProcessor.h")
+#include "org/allbinary/game/health/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/identification/BasicLayerProcessor.h")
+#include "org/allbinary/game/identification/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/identification/BasicLayerProcessor.h")
+#include "org/allbinary/game/identification/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/BasicLayerProcessor.h")
+#include "org/allbinary/game/input/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/BasicLayerProcessor.h")
+#include "org/allbinary/game/input/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/BasicLayerProcessor.h")
+#include "org/allbinary/game/input/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/BasicLayerProcessor.h")
+#include "org/allbinary/game/input/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/BasicLayerProcessor.h")
+#include "org/allbinary/game/input/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/BasicLayerProcessor.h")
+#include "org/allbinary/game/input/form/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/BasicLayerProcessor.h")
+#include "org/allbinary/game/layer/waypoint/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/BasicLayerProcessor.h")
+#include "org/allbinary/game/layer/waypoint/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/BasicLayerProcessor.h")
+#include "org/allbinary/game/layer/waypoint/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/tick/BasicLayerProcessor.h")
+#include "org/allbinary/game/tick/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/BasicLayerProcessor.h")
+#include "org/allbinary/game/tracking/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/view/BasicLayerProcessor.h")
+#include "org/allbinary/game/view/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/BasicLayerProcessor.h")
+#include "org/allbinary/graphics/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/BasicLayerProcessor.h")
+#include "org/allbinary/graphics/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/BasicLayerProcessor.h")
+#include "org/allbinary/graphics/form/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
+#include "org/allbinary/layer/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
+#include "org/allbinary/layer/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h")
+#include "org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/time/BasicLayerProcessor.h")
+#include "org/allbinary/time/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/view/event/BasicLayerProcessor.h")
+#include "org/allbinary/view/event/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/BasicLayerProcessor.h")
+#include "org/allbinary/game/multiplayer/layer/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/logic/BasicLayerProcessor.h")
+#include "org/allbinary/logic/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/logic/string/BasicLayerProcessor.h")
+#include "org/allbinary/logic/string/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/math/BasicLayerProcessor.h")
+#include "org/allbinary/math/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h")
+#include "org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h")
+#include "org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h")
+#include "org/allbinary/media/graphics/geography/map/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/util/BasicLayerProcessor.h")
+#include "org/allbinary/util/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/util/BasicLayerProcessor.h")
+#include "org/allbinary/util/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/view/BasicLayerProcessor.h")
+#include "org/allbinary/view/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
+#include "org/allbinary/layer/BasicLayerProcessor.h"
 #endif
 #if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
 #include "org/allbinary/view/event/ViewPositionEventHandler.h"
@@ -321,7 +487,7 @@ void RTSLayer_init(RTSLayer* this, RemoteInfo* remoteInfo, Group** groupInterfac
         this->rootName = rootName;
         this->healthInterface = healthInterface;
         this->rtsFormInput = rtsFormInput;
-        MultiPlayerGameLayer_setPosition((void*) this, x, y, this->base.z);
+        AllBinaryLayer_setPosition((void*) this, x, y, this->base.base.base.base.base.base.z);
         this->verticleBuildAnimationInterface = ((IndexedAnimation*) AnimationInterfaceFactoryInterface_getInstance(verticleBuildAnimationInterfaceFactoryInterface, 0));
         this->buildAnimationInterface = AnimationInterfaceFactoryInterface_getInstance(buildAnimationInterfaceFactoryInterface, 0);
         this->baseAnimationInterface = AnimationInterfaceFactoryInterface_getInstance(baseAnimationInterfaceFactoryInterface, 0);
@@ -329,7 +495,7 @@ void RTSLayer_init(RTSLayer* this, RemoteInfo* remoteInfo, Group** groupInterfac
         this->indexedButShouldBeRotationAnimationInterface = ((IndexedAnimation*) AnimationInterfaceFactoryInterface_getInstance(animationInterfaceFactoryInterface, 0));
         this->initAnimationInterface = this->indexedButShouldBeRotationAnimationInterface;
         this->destroyAnimationInterface = ((IndexedAnimation*) ProceduralAnimationInterfaceFactoryInterface_getInstanceAnimation(proceduralAnimationInterfaceFactoryInterface, this->indexedButShouldBeRotationAnimationInterface));
-        Animation* animation = JAVA_CALL(NullAnimationFactory_getFactoryInstance(), getInstance, 0);
+        Animation* animation = NullAnimationFactory_getInstance(NullAnimationFactory_getFactoryInstance(), 0);
         this->rangeAnimation = animation;
         this->initRangeAnimation = animation;
         this->sensorRangeAnimation = animation;
@@ -347,11 +513,11 @@ RTSLayer* RTSLayer_new(RemoteInfo* remoteInfo, Group** groupInterface, const cha
 
 // throws Exception
 void RTSLayer_setAllBinaryGameLayerManager(RTSLayer* this, AllBinaryGameLayerManager* allBinaryGameLayerManager) {
-        MultiPlayerGameLayer_setAllBinaryGameLayerManager((&this->base), allBinaryGameLayerManager);
-        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.allBinaryGameLayerManagerP);
+        CollidableDestroyableDamageableLayer_setAllBinaryGameLayerManager((void*) (&this->base), allBinaryGameLayerManager);
+        GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) this->base.base.allBinaryGameLayerManagerP);
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
         AllBinaryTiledLayer* tiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
-        TileLayerPositionIntoViewPosition* viewPosition2 = ((TileLayerPositionIntoViewPosition*) MultiPlayerGameLayer_getViewPosition((void*) this));
+        TileLayerPositionIntoViewPosition* viewPosition2 = ((TileLayerPositionIntoViewPosition*) AllBinaryLayer_getViewPosition((void*) this));
         TileLayerPositionIntoViewPosition_setTiledLayer(viewPosition2, tiledLayer);
         RTSLayer_updateWaypointBehavior(this, geographicMapInterface);
 }
@@ -379,7 +545,7 @@ void RTSLayer_select(RTSLayer* this) {
 
 
 void RTSLayer_deselect(RTSLayer* this) {
-        Animation* animation = JAVA_CALL(NullAnimationFactory_getFactoryInstance(), getInstance, 0);
+        Animation* animation = NullAnimationFactory_getInstance(NullAnimationFactory_getFactoryInstance(), 0);
         this->rangeAnimation = animation;
         this->sensorRangeAnimation = animation;
         RTSLayer_setSelected(this, false);
@@ -425,7 +591,7 @@ void RTSLayer_processTick(RTSLayer* this, AllBinaryLayerManager* allBinaryLayerM
                 RTSLayer_build(this);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, "processTick", e);
+            JAVA_CALL(this->base.base.base.base.base.base.logUtil, put, this->base.base.base.base.commonStrings->EXCEPTION, this, "processTick", e);
         } JAVA_END_TRY;
 }
 
@@ -449,10 +615,10 @@ void RTSLayer_onMovementFound(RTSLayer* this, TrackingEvent* trackingEvent) {
 
 
 void RTSLayer_paint(RTSLayer* this, Graphics* graphics) {
-        MultiPlayerGameLayer_paintFirst((&this->base), graphics);
-        ViewPositionBase* viewPosition = MultiPlayerGameLayer_getViewPosition((void*) this);
-        int32_t viewX = ViewPositionBase_getX(viewPosition);
-        int32_t viewY = ViewPositionBase_getY(viewPosition);
+        AllBinaryGameLayer_paintFirst((void*) (&this->base), graphics);
+        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition((void*) this);
+        int32_t viewX = GPoint_getX(viewPosition);
+        int32_t viewY = GPoint_getY(viewPosition);
         Animation_paintXY(RTSLayer_getAnimationInterface(this), graphics, viewX, viewY);
 }
 
@@ -490,7 +656,7 @@ bool RTSLayer_isCompleted(RTSLayer* this) {
 static void RTSLayer_build(RTSLayer* this) {
         if (TimeDelayHelper_isTimeTNT(this->buildFrameTimeHelper)) {
             this->animationInterface = this->buildAnimationInterface;
-            IndexedAnimation_nextFrame(this->verticleBuildAnimationInterface);
+            Animation_nextFrame(this->verticleBuildAnimationInterface);
             this->hackVerticleBuild++;
         }
         this->percentCompleteP = 100 * this->hackVerticleBuild / this->BUILD_VALUE;
@@ -614,7 +780,7 @@ bool RTSLayer_isDestroyed(RTSLayer* this) {
 void RTSLayer_setDestroyed(RTSLayer* this, bool destroyed) {
         this->destroyed = destroyed;
         if (RTSLayer_isDestroyed(this)) {
-            DestroyedLayerProcessor_add(DestroyedLayerProcessor_getInstance(), this);
+            BasicLayerProcessor_add(DestroyedLayerProcessor_getInstance(), this);
             ViewPositionEventHandler_removeListener(ViewPositionEventHandler_getInstance(), this);
         }
 }

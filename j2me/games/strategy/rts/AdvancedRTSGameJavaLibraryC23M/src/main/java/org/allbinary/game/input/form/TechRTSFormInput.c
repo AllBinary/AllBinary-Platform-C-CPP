@@ -23,7 +23,9 @@
 #include "org/allbinary/media/audio/ErrorSound.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
 #if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
 #include "org/allbinary/game/layer/RTSGameStrings.h"
 #endif
@@ -131,7 +133,7 @@ void TechRTSFormInput_processGameSpecific(TechRTSFormInput* this, CollidableDest
             } else {
                 RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                    GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
+                    BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
                 }
             }
         }

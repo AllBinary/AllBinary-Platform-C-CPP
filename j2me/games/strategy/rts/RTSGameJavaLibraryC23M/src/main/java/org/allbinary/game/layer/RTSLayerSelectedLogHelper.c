@@ -11,8 +11,12 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/layer/RTSLayerLogHelper.h")
 #include "org/allbinary/game/layer/RTSLayerLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
 #if __has_include("org/allbinary/string/CommonLabels.h")
 #include "org/allbinary/string/CommonLabels.h"
 #endif
@@ -21,6 +25,45 @@
 #endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AngleIncrementInfo.h")
+#include "org/allbinary/game/layer/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AngleIncrementInfo.h")
+#include "org/allbinary/logic/communication/log/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/string/AngleIncrementInfo.h")
+#include "org/allbinary/string/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/string/AngleIncrementInfo.h")
+#include "org/allbinary/string/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/logic/string/AngleIncrementInfo.h")
+#include "org/allbinary/logic/string/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/logic/string/AngleIncrementInfo.h")
+#include "org/allbinary/logic/string/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/AngleIncrementInfo.h")
+#include "org/allbinary/media/graphics/geography/map/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/AngleIncrementInfo.h")
+#include "org/allbinary/media/graphics/geography/map/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/util/AngleIncrementInfo.h")
+#include "org/allbinary/util/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
@@ -213,7 +256,7 @@ RTSLayerSelectedLogHelper* RTSLayerSelectedLogHelper_getInstance(void) {
 
 void RTSLayerSelectedLogHelper_setClosestGeographicMapCellHistory(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, BasicArrayList* pathsList) {
         StringMaker* stringBuffer = StringMaker_new();
-        StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer));
+        StringMaker_append(stringBuffer, NamedInterface_getName(associatedAdvancedRTSGameLayer));
         StringMaker_append(stringBuffer, this->commonSeps->SPACE);
         StringMaker_append(stringBuffer, CommonLabels_getInstance()->START);
         StringMaker_appendint(stringBuffer, BasicArrayList_size(pathsList));
@@ -225,7 +268,7 @@ void RTSLayerSelectedLogHelper_setClosestGeographicMapCellHistory(RTSLayerSelect
 
 void RTSLayerSelectedLogHelper_trackTo(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition, int32_t dx, int32_t dy, const char* reason) {
         StringMaker* stringBuffer = StringMaker_new();
-        StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer));
+        StringMaker_append(stringBuffer, NamedInterface_getName(associatedAdvancedRTSGameLayer));
         StringMaker_append(stringBuffer, this->commonSeps->SPACE);
         StringMaker_append(stringBuffer, StringUtil_toString(StringUtil_getInstance(), nextUnvisitedPathGeographicMapCellPosition));
         StringMaker_append(stringBuffer, this->positionStrings->DX_LABEL);
@@ -241,7 +284,7 @@ void RTSLayerSelectedLogHelper_trackTo(RTSLayerSelectedLogHelper* this, PathFind
 
 void RTSLayerSelectedLogHelper_turnTo(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, int32_t dx, int32_t dy, AngleInfo* angleInfo, int32_t angle, NamedAngle* movementAngle, bool evading, int32_t targetAngle) {
         StringMaker* stringBuffer = StringMaker_new();
-        StringMaker_append(stringBuffer, PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer));
+        StringMaker_append(stringBuffer, NamedInterface_getName(associatedAdvancedRTSGameLayer));
         StringMaker_append(stringBuffer, " steering - ");
         StringMaker_append(stringBuffer, this->positionStrings->DX_LABEL);
         StringMaker_appendint(stringBuffer, dx);
@@ -253,9 +296,9 @@ void RTSLayerSelectedLogHelper_turnTo(RTSLayerSelectedLogHelper* this, PathFindi
         StringMaker_append(stringBuffer, " movementAngle: ");
         StringMaker_append(stringBuffer, movementAngle->name);
         StringMaker_append(stringBuffer, this->commonSeps->FORWARD_SLASH);
-        StringMaker_appendshort(stringBuffer, ((int16_t) NamedAngle_getValue(movementAngle)));
+        StringMaker_appendshort(stringBuffer, Angle_getValue(movementAngle));
         if (angleInfo != nullptr) {
-            int16_t angleIncrement = ((int16_t) (intptr_t) JAVA_CALL(AngleInfo_getAngleIncrementInfo(angleInfo), getAngleIncrement));
+            int16_t angleIncrement = AngleIncrementInfo_getAngleIncrement(AngleInfo_getAngleIncrementInfo(angleInfo));
             StringMaker_append(stringBuffer, " angleIncrement: ");
             StringMaker_appendshort(stringBuffer, angleIncrement);
         }
@@ -266,67 +309,67 @@ void RTSLayerSelectedLogHelper_turnTo(RTSLayerSelectedLogHelper* this, PathFindi
 
 
 void RTSLayerSelectedLogHelper_doneMoving(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - done moving 0,0")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - done moving 0,0")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_closeEnough(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - close enough")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - close enough")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_movingLeft(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingLeft")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingLeft")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_movingRight(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingRight")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingRight")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_movingUp(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingUp")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingUp")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_movingDown(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingDown")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - allow movingDown")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_currentMoveEnded(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - correct angle, but movement not needed for current deltas so reseting movement angle")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - correct angle, but movement not needed for current deltas so reseting movement angle")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_evade(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - evade")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - evade")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_rotateLeft(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - rotating left")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - rotating left")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_rotateRight(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - rotating right")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - rotating right")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_handle(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, NamedAngle* movementAngle) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendshort(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - movementAngle: "), movementAngle->name), this->commonSeps->FORWARD_SLASH), ((int16_t) NamedAngle_getValue(movementAngle)))), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendshort(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - movementAngle: "), movementAngle->name), this->commonSeps->FORWARD_SLASH), Angle_getValue(movementAngle))), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_noRotation(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer) {
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), " steering - Do not rotate")), this, this->TRACKTO_TURNTO);
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), " steering - Do not rotate")), this, this->TRACKTO_TURNTO);
 }
 
 
 void RTSLayerSelectedLogHelper_notOnPath(RTSLayerSelectedLogHelper* this, PathFindingLayerInterface* associatedAdvancedRTSGameLayer, GeographicMapCellHistory* geographicMapCellHistory, GeographicMapCellPosition* currentGeographicMapCellPosition, BasicArrayList* pathList) {
         StringUtil* stringUtil = StringUtil_getInstance();
-        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), PathFindingLayerInterface_getName(associatedAdvancedRTSGameLayer)), CommonSeps_getInstance()->SPACE), GeographicMapCellHistory_getTotalVisited(geographicMapCellHistory)), CommonSeps_getInstance()->SPACE), StringUtil_toString(stringUtil, currentGeographicMapCellPosition)), " - trying to move but not on path: "), StringUtil_toString(stringUtil, pathList))), this, "turnTo");
+        LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), NamedInterface_getName(associatedAdvancedRTSGameLayer)), CommonSeps_getInstance()->SPACE), GeographicMapCellHistory_getTotalVisited(geographicMapCellHistory)), CommonSeps_getInstance()->SPACE), StringUtil_toString(stringUtil, currentGeographicMapCellPosition)), " - trying to move but not on path: "), StringUtil_toString(stringUtil, pathList))), this, "turnTo");
 }
 

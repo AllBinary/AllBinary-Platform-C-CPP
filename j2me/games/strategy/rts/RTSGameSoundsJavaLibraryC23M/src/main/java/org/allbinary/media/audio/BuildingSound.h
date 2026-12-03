@@ -45,6 +45,21 @@ void BuildingSound_init(BuildingSound* this);
 Sound* BuildingSound_getInstance(void);
 #define BuildingSound_new0 BuildingSound_new
 #define BuildingSound_init0 BuildingSound_init
+#ifndef BuildingSound_getResource
+#define BuildingSound_getResource Sound_getResource
+#endif
+#ifndef BuildingSound_getPlayerP
+#define BuildingSound_getPlayerP Sound_getPlayerP
+#endif
+#ifndef BuildingSound_setPlayerP
+#define BuildingSound_setPlayerP Sound_setPlayerP
+#endif
+#ifndef BuildingSound_getDuration
+#define BuildingSound_getDuration Sound_getDuration
+#endif
+#ifndef BuildingSound_run
+#define BuildingSound_run Sound_run
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void BuildingSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h"
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
+#endif
 
 
 

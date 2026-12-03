@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.h"
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#endif
 
 
 static WaypointInfoHudPaintable* WaypointInfoHudPaintableSingleton_instance;

@@ -56,6 +56,24 @@ void CollidableWaypointBehavior_collideInterface(CollidableWaypointBehavior* thi
 #ifndef CollidableWaypointBehavior_collideNone
 #define CollidableWaypointBehavior_collideNone CollidableRTSBehavior_collideNone
 #endif
+#ifndef CollidableWaypointBehavior_update
+#define CollidableWaypointBehavior_update CollidableBaseBehavior_update
+#endif
+#ifndef CollidableWaypointBehavior_getName
+#define CollidableWaypointBehavior_getName CollidableBaseBehavior_getName
+#endif
+#ifndef CollidableWaypointBehavior_setCollidable
+#define CollidableWaypointBehavior_setCollidable CollidableBaseBehavior_setCollidable
+#endif
+#ifndef CollidableWaypointBehavior_isCollidable
+#define CollidableWaypointBehavior_isCollidable CollidableBaseBehavior_isCollidable
+#endif
+#ifndef CollidableWaypointBehavior_paint
+#define CollidableWaypointBehavior_paint CollidableBaseBehavior_paint
+#endif
+#ifndef CollidableWaypointBehavior_getCollisionTypeWith
+#define CollidableWaypointBehavior_getCollisionTypeWith CollidableBaseBehavior_getCollisionTypeWith
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void CollidableWaypointBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

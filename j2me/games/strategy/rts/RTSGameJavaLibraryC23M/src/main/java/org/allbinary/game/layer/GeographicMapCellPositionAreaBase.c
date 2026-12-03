@@ -3,7 +3,9 @@
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaInterface.h")
 #include "org/allbinary/game/layer/GeographicMapCellPositionAreaInterface.h"
+#endif
 
 
 GeographicMapCellPositionAreaBase* GeographicMapCellPositionAreaBase_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE;

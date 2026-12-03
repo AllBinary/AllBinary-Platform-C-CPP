@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/state/RaceGameStateFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/allbinary/game/state/GameStateFactory.h")
 #include "org/allbinary/game/state/GameStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/state/GameState.h")
 #include "org/allbinary/game/state/GameState.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

@@ -2,7 +2,9 @@
 #include "org/platform/opengl/OpenGLTextureFactory.h"
 #include "javax/microedition/khronos/opengles/GL10.h"
 #include "javax/microedition/lcdui/Image.h"
+#if __has_include("org/platform/opengl/OpenGLGLUUtils.h")
 #include "org/platform/opengl/OpenGLGLUUtils.h"
+#endif
 
 
 static OpenGLTextureFactory* OpenGLTextureFactory_instance;

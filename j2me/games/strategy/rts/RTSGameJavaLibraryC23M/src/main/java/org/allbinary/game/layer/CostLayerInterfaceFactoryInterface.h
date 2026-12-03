@@ -43,6 +43,7 @@ void CostLayerInterfaceFactoryInterface_staticInit(void);
 static inline int32_t CostLayerInterfaceFactoryInterface_getCost(void* this) {
     return ((__typeof__(((CostLayerInterfaceFactoryInterface*) nullptr)->getCost)) java_method_of(this, "getCost"))(this);
 }
+#define CostLayerInterfaceFactoryInterface_getNextInstance LayerInterfaceFactoryInterface_getNextInstance
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_COSTLAYERINTERFACEFACTORYINTERFACE_H

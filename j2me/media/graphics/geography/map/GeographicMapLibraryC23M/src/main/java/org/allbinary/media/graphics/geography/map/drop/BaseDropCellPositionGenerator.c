@@ -4,7 +4,9 @@
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h")
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h"
+#endif
 
 
 

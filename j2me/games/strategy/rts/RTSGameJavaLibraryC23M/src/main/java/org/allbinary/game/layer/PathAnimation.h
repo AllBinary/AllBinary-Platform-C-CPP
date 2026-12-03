@@ -73,6 +73,57 @@ void PathAnimation_nextFrame(PathAnimation* this);
 void PathAnimation_paintXY(PathAnimation* this, Graphics* graphics, int32_t x, int32_t y);
 #define PathAnimation_new2 PathAnimation_new
 #define PathAnimation_init2 PathAnimation_init
+#ifndef PathAnimation_setAlpha
+#define PathAnimation_setAlpha Animation_setAlpha
+#endif
+#ifndef PathAnimation_paintThreedXYZ
+#define PathAnimation_paintThreedXYZ Animation_paintThreedXYZ
+#endif
+#ifndef PathAnimation_isThreed
+#define PathAnimation_isThreed Animation_isThreed
+#endif
+#ifndef PathAnimation_getBasicColorP
+#define PathAnimation_getBasicColorP Animation_getBasicColorP
+#endif
+#ifndef PathAnimation_setBasicColorP
+#define PathAnimation_setBasicColorP Animation_setBasicColorP
+#endif
+#ifndef PathAnimation_setBackgroundBasicColorP
+#define PathAnimation_setBackgroundBasicColorP Animation_setBackgroundBasicColorP
+#endif
+#ifndef PathAnimation_getChangeBasicColor
+#define PathAnimation_getChangeBasicColor Animation_getChangeBasicColor
+#endif
+#ifndef PathAnimation_changeBasicColor
+#define PathAnimation_changeBasicColor Animation_changeBasicColor
+#endif
+#ifndef PathAnimation_getChangeColor
+#define PathAnimation_getChangeColor Animation_getChangeColor
+#endif
+#ifndef PathAnimation_getColor
+#define PathAnimation_getColor Animation_getColor
+#endif
+#ifndef PathAnimation_setScale
+#define PathAnimation_setScale Animation_setScale
+#endif
+#ifndef PathAnimation_setMaxScale
+#define PathAnimation_setMaxScale Animation_setMaxScale
+#endif
+#ifndef PathAnimation_set
+#define PathAnimation_set Animation_set
+#endif
+#ifndef PathAnimation_setDx
+#define PathAnimation_setDx Animation_setDx
+#endif
+#ifndef PathAnimation_getDx
+#define PathAnimation_getDx Animation_getDx
+#endif
+#ifndef PathAnimation_setDy
+#define PathAnimation_setDy Animation_setDy
+#endif
+#ifndef PathAnimation_getDy
+#define PathAnimation_getDy Animation_getDy
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PathAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

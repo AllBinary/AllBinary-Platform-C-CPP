@@ -45,6 +45,24 @@ ScrollMapGameInputProcessor* ScrollMapGameInputProcessor_new(ScrollMapPlayerGame
 void ScrollMapGameInputProcessor_init(ScrollMapGameInputProcessor* this, ScrollMapPlayerGameInput* scrollMapPlayerGameInput);
 #define ScrollMapGameInputProcessor_new1 ScrollMapGameInputProcessor_new
 #define ScrollMapGameInputProcessor_init1 ScrollMapGameInputProcessor_init
+#ifndef ScrollMapGameInputProcessor_getInstance
+#define ScrollMapGameInputProcessor_getInstance GameInputProcessor_getInstance
+#endif
+#ifndef ScrollMapGameInputProcessor_processEvent
+#define ScrollMapGameInputProcessor_processEvent GameInputProcessor_processEvent
+#endif
+#ifndef ScrollMapGameInputProcessor_processReleasedEvent
+#define ScrollMapGameInputProcessor_processReleasedEvent GameInputProcessor_processReleasedEvent
+#endif
+#ifndef ScrollMapGameInputProcessor_processAnalog
+#define ScrollMapGameInputProcessor_processAnalog GameInputProcessor_processAnalog
+#endif
+#ifndef ScrollMapGameInputProcessor_process
+#define ScrollMapGameInputProcessor_process GameInputProcessor_process
+#endif
+#ifndef ScrollMapGameInputProcessor_processReleased
+#define ScrollMapGameInputProcessor_processReleased GameInputProcessor_processReleased
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void ScrollMapGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

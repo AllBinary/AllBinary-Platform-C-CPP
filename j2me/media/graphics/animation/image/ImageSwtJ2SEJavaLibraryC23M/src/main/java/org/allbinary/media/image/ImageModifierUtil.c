@@ -12,13 +12,20 @@
 #include "org/eclipse/swt/graphics/ImageData.h"
 #include "org/microemu/device/swt/SwtImmutableImage.h"
 #include "org/microemu/device/swt/SwtMutableImage.h"
+#if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
 #include "org/allbinary/media/image/ImageCopyUtil.h"
+#endif
+#if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/ImageData.h")
+#include "org/eclipse/swt/graphics/ImageData.h"
 #endif
 
 #if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
@@ -150,9 +157,9 @@ void ImageModifierUtil_setColor(ImageModifierUtil* this, Image* unusedOriginalIm
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
             newBufferedImage = ((EclipseImage*) SwtImmutableImage_getImage(swtImage));
         }
-        int16_t r = ((int16_t) basicColor->red);
-        int16_t g = ((int16_t) basicColor->green);
-        int16_t b = ((int16_t) basicColor->blue);
+        int16_t r = basicColor->red;
+        int16_t g = basicColor->green;
+        int16_t b = basicColor->blue;
         int32_t width = Image_getWidth(image);
         int32_t height = Image_getHeight(image);
         ImageData* imageData = EclipseImage_getImageData(newBufferedImage);
@@ -245,7 +252,7 @@ void ImageModifierUtil_setAlphaSWT(ImageModifierUtil* this, Image* image, int32_
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
             newBufferedImage = ((EclipseImage*) SwtImmutableImage_getImage(swtImage));
         }
-        EclipseImage_getImageData(newBufferedImage)->alpha = ((int32_t) alpha);
+        EclipseImage_getImageData(newBufferedImage)->alpha = alpha;
 }
 
 

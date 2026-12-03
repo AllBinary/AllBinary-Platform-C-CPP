@@ -34,7 +34,9 @@
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
 #if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
 #include "org/allbinary/game/layer/RTSGameStrings.h"
 #endif
@@ -280,7 +282,7 @@ void BuildingRTSFormInput_buildFromMotionInput(BuildingRTSFormInput* this, RTSPl
                     } else {
                         RTSLayer* positionedLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
                         GPoint* cellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
-                        MultiPlayerGameLayer_setPosition(positionedLayer, GPoint_getX(cellPoint), GPoint_getY(cellPoint), GPoint_getZ(cellPoint));
+                        AllBinaryLayer_setPosition(positionedLayer, GPoint_getX(cellPoint), GPoint_getY(cellPoint), GPoint_getZ(cellPoint));
                         GeographicMapCellPositionAreaBase_update(positionedLayer->geographicMapCellPositionAreaBase, geographicMapInterface);
                     }
                     RTSLayer* rtsLayer = ((RTSLayer*) this->base.newUnconstructedRTSLayerInterfaceArray[itemIndex]);
@@ -288,19 +290,19 @@ void BuildingRTSFormInput_buildFromMotionInput(BuildingRTSFormInput* this, RTSPl
                 } else {
                     RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
                     if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                        GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildOnPathGameNotificationEvent);
+                        BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildOnPathGameNotificationEvent);
                     }
                 }
             } else {
                 RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                    GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->spotTakenGameNotificationEvent);
+                    BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->spotTakenGameNotificationEvent);
                 }
             }
         } else {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->selectBuildSpotGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->selectBuildSpotGameNotificationEvent);
             }
         }
 }
@@ -323,7 +325,7 @@ bool BuildingRTSFormInput_attemptBuild(BuildingRTSFormInput* this, RTSPlayerLaye
             if (RaceTrackGeographicMapCellTypeFactory_isPath(raceTrackGeographicMapCellTypeFactory, geographicMapCellType)) {
                 RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                    GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->roadCollisionGameNotificationEvent);
+                    BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->roadCollisionGameNotificationEvent);
                 }
                 return false;
             }
@@ -332,7 +334,7 @@ bool BuildingRTSFormInput_attemptBuild(BuildingRTSFormInput* this, RTSPlayerLaye
         Capital* capital = RTSPlayerLayerInterface_getCapital(rtsPlayerLayerInterface);
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, "Trying to Build: ");
-        StringMaker_append(stringBuffer, MultiPlayerGameLayer_getName(layerInterface));
+        StringMaker_append(stringBuffer, AllBinaryLayer_getName(layerInterface));
         StringMaker_append(stringBuffer, " for: $");
         StringMaker_appendint(stringBuffer, cost);
         StringMaker_append(stringBuffer, " with ");
@@ -347,7 +349,7 @@ bool BuildingRTSFormInput_attemptBuild(BuildingRTSFormInput* this, RTSPlayerLaye
         } else {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->noMoneyGameNotificationEvent);
             }
             return false;
         }
@@ -361,21 +363,21 @@ bool BuildingRTSFormInput_isBuildAttemptValid(BuildingRTSFormInput* this, RTSPla
         if (DropCellPositionHistory_anyCellPositionWithDrop(this->dropCellPositionHistory, occupyList)) {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildingCollisionGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildingCollisionGameNotificationEvent);
             }
             return false;
         }
         if (this->isUnitProducer && DropCellPositionHistory_anyCellPositionWithDrop(this->dropCellPositionHistory, GeographicMapCellPositionAreaBase_getSurroundingGeographicMapCellPositionList(geographicMapCellPositionArea))) {
             RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
             if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->structureToCloseCollisionGameNotificationEvent);
+                BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->structureToCloseCollisionGameNotificationEvent);
             }
             return false;
         } else {
             if (BuildingRTSFormInput_isSurroundingCellsOffMap(this, layerInterface)) {
                 RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, ErrorSound_getInstance());
                 if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-                    GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->mapEdgeGameNotificationEvent);
+                    BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->mapEdgeGameNotificationEvent);
                 }
                 return false;
             }
@@ -389,12 +391,12 @@ void BuildingRTSFormInput_add(BuildingRTSFormInput* this, RTSPlayerLayerInterfac
         GeographicMapCellPositionAreaBase* geographicMapCellPositionArea = layerInterface->geographicMapCellPositionAreaBase;
         BasicArrayList* occupyList = GeographicMapCellPositionAreaBase_getOccupyingGeographicMapCellPositionList(geographicMapCellPositionArea);
         DropCellPositionHistory_addAll(this->dropCellPositionHistory, occupyList, layerInterface);
-        RTSPlayerGameInput* rtsPlayerGameInput = ((RTSPlayerGameInput*) RTSPlayerLayerInterface_getPlayerGameInput(rtsPlayerLayerInterface));
+        RTSPlayerGameInput* rtsPlayerGameInput = ((RTSPlayerGameInput*) PlayerGameInputCompositeInterface_getPlayerGameInput(rtsPlayerLayerInterface));
         RTSPlayerGameInput_setSelectedRTSLayer(rtsPlayerGameInput, layerInterface, RTSFormInput_getSelectedGeographicCellPosition((void*) this));
         AllBinaryLayerManager_append(layerManager, layerInterface);
         RTSPlayerLayerInterface_add(rtsPlayerLayerInterface, BuildingSound_getInstance());
         if (!RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface(rtsPlayerLayerInterface)) {
-            GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildingGameNotificationEvent);
+            BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->buildingGameNotificationEvent);
         }
 }
 

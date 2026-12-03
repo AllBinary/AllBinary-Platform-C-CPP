@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/ShapeTypeFactory.h"
+#if __has_include("org/allbinary/animation/ShapeType.h")
 #include "org/allbinary/animation/ShapeType.h"
+#endif
 
 
 static ShapeTypeFactory* ShapeTypeFactory_instance;

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintableSingleton.h"
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
+#endif
 
 
 static GeologicalResourceInfoHudPaintable* GeologicalResourceInfoHudPaintableSingleton_instance;

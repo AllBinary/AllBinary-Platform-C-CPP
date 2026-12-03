@@ -9,8 +9,12 @@
 #include "org/allbinary/media/audio/WorkSound.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#if __has_include("org/allbinary/game/layer/waypoint/Waypoint.h")
 #include "org/allbinary/game/layer/waypoint/Waypoint.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#endif
 #if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif
@@ -46,6 +50,9 @@
 #endif
 #if __has_include("org/allbinary/logic/math/GeographicMapCellPositionAreaBase.h")
 #include "org/allbinary/logic/math/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
 #endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
@@ -98,7 +105,7 @@ WorkWaypoint* WorkWaypoint_new(PathFindingLayerInterface* ownerLayer) {
 
 // throws Exception
 void WorkWaypoint_visit(WorkWaypoint* this, UnitLayer* unitLayer) {
-        if (MultiPlayerGameLayer_getGroupInterface(unitLayer)[0] != PathFindingLayerInterface_getGroupInterface(this->base.ownerLayer)[0]) {
+        if (CollidableDestroyableDamageableLayer_getGroupInterface(unitLayer)[0] != GroupInterfaceCompositeInterface_getGroupInterface(this->base.ownerLayer)[0]) {
             return;
         }
         int32_t size = BasicArrayList_size(WaypointBase_getConnectedWaypointList((void*) this));

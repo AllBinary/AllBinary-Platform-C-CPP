@@ -16,73 +16,20 @@
 #include "org/allbinary/game/configuration/feature/MainFeatureFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/io/NullCloseable.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeature.h"
-#if __has_include("org/allbinary/logic/NullUtil.h")
-#include "org/allbinary/logic/NullUtil.h"
 #endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
-#if __has_include("org/allbinary/graphics/opengles/AbFile.h")
-#include "org/allbinary/graphics/opengles/AbFile.h"
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
 #endif
-#if __has_include("org/allbinary/AbFile.h")
-#include "org/allbinary/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/io/AbFile.h")
-#include "org/allbinary/logic/io/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/io/AbFile.h")
-#include "org/allbinary/logic/io/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/io/AbFile.h")
-#include "org/allbinary/logic/io/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/io/file/AbFile.h")
-#include "org/allbinary/logic/io/file/AbFile.h"
-#endif
-#if __has_include("org/allbinary/string/AbFile.h")
-#include "org/allbinary/string/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/string/AbFile.h")
-#include "org/allbinary/logic/string/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/string/AbFile.h")
-#include "org/allbinary/logic/string/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/AbFile.h")
-#include "org/allbinary/logic/communication/log/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/AbFile.h")
-#include "org/allbinary/logic/communication/log/AbFile.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/event/AbFile.h")
-#include "org/allbinary/game/configuration/event/AbFile.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/AbFile.h")
-#include "org/allbinary/game/configuration/feature/AbFile.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/AbFile.h")
-#include "org/allbinary/game/configuration/feature/AbFile.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/AbFile.h")
-#include "org/allbinary/game/configuration/feature/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/AbFile.h")
-#include "org/allbinary/logic/AbFile.h"
-#endif
-#if __has_include("org/allbinary/logic/io/AbFile.h")
-#include "org/allbinary/logic/io/AbFile.h"
-#endif
-#if __has_include("java/util/AbFile.h")
-#include "java/util/AbFile.h"
-#elif __has_include("java/io/AbFile.h")
-#include "java/io/AbFile.h"
-#elif __has_include("java/lang/reflect/AbFile.h")
-#include "java/lang/reflect/AbFile.h"
-#elif __has_include("java/net/AbFile.h")
-#include "java/net/AbFile.h"
+#if __has_include("org/allbinary/logic/io/file/FileFactory.h")
+#include "org/allbinary/logic/io/file/FileFactory.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
@@ -180,7 +127,7 @@ void OpenGLConfiguration_init(OpenGLConfiguration* this) {
     OpenGLConfiguration_register();
     OpenGLConfiguration_initFields(this);
         JAVA_TRY {
-            if (AbFile_isFile(FileFactory_getInstance(), this->FILE)) {
+            if (FileFactory_isFile(FileFactory_getInstance(), this->FILE)) {
                 OpenGLConfiguration_read(this);
             } else {
                 OpenGLConfiguration_write(this);
@@ -212,37 +159,37 @@ static void OpenGLConfiguration_read(OpenGLConfiguration* this) {
             java_throw(java_exception_new("Exception", "Invalid OpenGL Setting"));
         }
         const char* version = DataInputStream_readUTF(dataInputStream);
-        if (TsUtil_compareTo(this->tsUtil, version, JAVA_CALL(openGLFeatureFactory->OPENGL_AUTO_SELECT, getName)) == 0) {
+        if (TsUtil_compareTo(this->tsUtil, version, Feature_getName(openGLFeatureFactory->OPENGL_AUTO_SELECT)) == 0) {
             OpenGLConfiguration_setVersionSelector(this, openGLFeatureFactory->OPENGL_AUTO_SELECT);
-        } else if (TsUtil_compareTo(this->tsUtil, version, JAVA_CALL(openGLFeatureFactory->OPENGL_MINIMUM, getName)) == 0) {
+        } else if (TsUtil_compareTo(this->tsUtil, version, Feature_getName(openGLFeatureFactory->OPENGL_MINIMUM)) == 0) {
             OpenGLConfiguration_setVersionSelector(this, openGLFeatureFactory->OPENGL_MINIMUM);
         } else {
             java_throw(java_exception_new("Exception", java_concat("OpenGLConfiguration: Error reading version selector: ", version)));
         }
         const char* type = DataInputStream_readUTF(dataInputStream);
-        if (TsUtil_compareTo(this->tsUtil, type, JAVA_CALL(openGLFeatureFactory->OPENGL_AS_GAME_THREAD, getName)) == 0) {
+        if (TsUtil_compareTo(this->tsUtil, type, Feature_getName(openGLFeatureFactory->OPENGL_AS_GAME_THREAD)) == 0) {
             OpenGLConfiguration_setType(this, openGLFeatureFactory->OPENGL_AS_GAME_THREAD);
-        } else if (TsUtil_compareTo(this->tsUtil, type, JAVA_CALL(openGLFeatureFactory->OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS, getName)) == 0) {
+        } else if (TsUtil_compareTo(this->tsUtil, type, Feature_getName(openGLFeatureFactory->OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) == 0) {
             OpenGLConfiguration_setType(this, openGLFeatureFactory->OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS);
         } else {
             java_throw(java_exception_new("Exception", "OpenGLConfiguration: Error reading image color"));
         }
         const char* imageColor = DataInputStream_readUTF(dataInputStream);
-        if (TsUtil_compareTo(this->tsUtil, imageColor, JAVA_CALL(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444, getName)) == 0) {
+        if (TsUtil_compareTo(this->tsUtil, imageColor, Feature_getName(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444)) == 0) {
             OpenGLConfiguration_setImageColor(this, openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444);
-        } else if (TsUtil_compareTo(this->tsUtil, imageColor, JAVA_CALL(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444, getName)) == 0) {
+        } else if (TsUtil_compareTo(this->tsUtil, imageColor, Feature_getName(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444)) == 0) {
             OpenGLConfiguration_setImageColor(this, openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444);
-        } else if (TsUtil_compareTo(this->tsUtil, imageColor, JAVA_CALL(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444, getName)) == 0) {
+        } else if (TsUtil_compareTo(this->tsUtil, imageColor, Feature_getName(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444)) == 0) {
             OpenGLConfiguration_setImageColor(this, openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444);
         } else {
             java_throw(java_exception_new("Exception", java_concat("OpenGLConfiguration: Error reading image color: ", imageColor)));
         }
         const char* color = DataInputStream_readUTF(dataInputStream);
-        if (TsUtil_compareTo(this->tsUtil, color, JAVA_CALL(openGLFeatureFactory->OPENGL_COLOR_DEPTH_4444, getName)) == 0) {
+        if (TsUtil_compareTo(this->tsUtil, color, Feature_getName(openGLFeatureFactory->OPENGL_COLOR_DEPTH_4444)) == 0) {
             OpenGLConfiguration_setColor(this, openGLFeatureFactory->OPENGL_COLOR_DEPTH_4444);
-        } else if (TsUtil_compareTo(this->tsUtil, color, JAVA_CALL(openGLFeatureFactory->OPENGL_COLOR_DEPTH_565, getName)) == 0) {
+        } else if (TsUtil_compareTo(this->tsUtil, color, Feature_getName(openGLFeatureFactory->OPENGL_COLOR_DEPTH_565)) == 0) {
             OpenGLConfiguration_setColor(this, openGLFeatureFactory->OPENGL_COLOR_DEPTH_565);
-        } else if (TsUtil_compareTo(this->tsUtil, color, JAVA_CALL(openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888, getName)) == 0) {
+        } else if (TsUtil_compareTo(this->tsUtil, color, Feature_getName(openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888)) == 0) {
             OpenGLConfiguration_setColor(this, openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888);
         } else {
             java_throw(java_exception_new("Exception", java_concat("OpenGLConfiguration: Error reading color: ", color)));
@@ -265,10 +212,10 @@ void OpenGLConfiguration_write(OpenGLConfiguration* this) {
             } else {
                 DataOutputStream_writeInt(dataOutputStream, 0);
             }
-            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getVersionSelector(this)));
-            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getType(this)));
-            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getImageColor(this)));
-            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getColor(this)));
+            DataOutputStream_writeUTF(dataOutputStream, Feature_getName(OpenGLConfiguration_getVersionSelector(this)));
+            DataOutputStream_writeUTF(dataOutputStream, Feature_getName(OpenGLConfiguration_getType(this)));
+            DataOutputStream_writeUTF(dataOutputStream, Feature_getName(OpenGLConfiguration_getImageColor(this)));
+            DataOutputStream_writeUTF(dataOutputStream, Feature_getName(OpenGLConfiguration_getColor(this)));
             DataOutputStream_flush(dataOutputStream);
         } JAVA_CATCH(Exception, e) {
             java_throw(e);

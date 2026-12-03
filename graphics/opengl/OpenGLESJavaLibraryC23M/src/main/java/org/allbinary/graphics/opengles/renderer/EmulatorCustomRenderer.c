@@ -6,7 +6,9 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
+#if __has_include("org/allbinary/graphics/opengles/renderer/RendererStrings.h")
 #include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
+#endif
 
 
 

@@ -14,9 +14,15 @@
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
 #include "org/allbinary/game/multiplayer/layer/RemoteInfo.h"
 #include "org/allbinary/media/audio/AttackSound.h"
+#if __has_include("org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.h")
 #include "org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Waypoint.h")
 #include "org/allbinary/game/layer/waypoint/Waypoint.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h")
 #include "org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h"
+#endif
 #if __has_include("org/allbinary/game/layer/waypoint/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/waypoint/WaypointBehaviorBase.h"
 #endif
@@ -65,6 +71,9 @@
 #if __has_include("org/allbinary/media/audio/WaypointBehaviorBase.h")
 #include "org/allbinary/media/audio/WaypointBehaviorBase.h"
 #endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
 
 
 
@@ -107,7 +116,7 @@ void WaypointLayer_register(void) {
 void WaypointLayer_init(WaypointLayer* this, RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, Group** groupInterface, const char* rootName, const char* name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y) {
     WaypointLayer_register();
         AdvancedRTSGameLayer_init(&this->base, remoteInfo, parentLayer, AdvancedRTSProperties_createProperties(), groupInterface, rootName, name, Health_new(1000), NullRTSFormInputFactory_getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition_new());
-        MultiPlayerGameLayer_setCollidableInferface((void*) this, CollidableWaypointBehavior_new(true));
+        CollidableCompositeLayer_setCollidableInferface((void*) this, CollidableWaypointBehavior_new(true));
         WaypointBehaviorBase_setWaypoint(AdvancedRTSGameLayer_getWaypointBehavior((void*) this), Waypoint_new(this, AttackSound_getInstance()));
         RTSLayer_setAnimationInterface((void*) this, this->base.base.indexedButShouldBeRotationAnimationInterface);
 }
@@ -126,7 +135,7 @@ void WaypointLayer_construct(WaypointLayer* this, RTSPlayerLayerInterface* rtsPl
 
 
 void WaypointLayer_paint(WaypointLayer* this, Graphics* graphics) {
-        if (MultiPlayerGameLayer_isVisible((void*) this)) {
+        if (AllBinaryLayer_isVisible((void*) this)) {
             RTSLayer_paint((void*) (&this->base), graphics);
         }
 }
@@ -134,9 +143,9 @@ void WaypointLayer_paint(WaypointLayer* this, Graphics* graphics) {
 
 void WaypointLayer_processTick(WaypointLayer* this, AllBinaryLayerManager* allBinaryLayerManager) {
         JAVA_TRY {
-            IndexedAnimation_nextFrame(this->base.base.indexedButShouldBeRotationAnimationInterface);
+            Animation_nextFrame(this->base.base.indexedButShouldBeRotationAnimationInterface);
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.base.base.logUtil, put, this->base.base.base.commonStrings->EXCEPTION, this, "processTick", e);
+            JAVA_CALL(this->base.base.base.base.base.base.base.base.logUtil, put, this->base.base.base.base.base.base.commonStrings->EXCEPTION, this, "processTick", e);
         } JAVA_END_TRY;
 }
 

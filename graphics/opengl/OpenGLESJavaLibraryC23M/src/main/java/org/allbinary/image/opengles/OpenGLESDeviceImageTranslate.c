@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/image/opengles/OpenGLESDeviceImageTranslate.h"
 #include "javax/microedition/khronos/opengles/GL10.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageTranslate.h")
 #include "org/allbinary/image/opengles/OpenGLESImageTranslate.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#endif
 
 
 
@@ -49,11 +53,11 @@ OpenGLESDeviceImageTranslate* OpenGLESDeviceImageTranslate_new(void) {
 
 
 void OpenGLESDeviceImageTranslate_translate(OpenGLESDeviceImageTranslate* this, GL10* gl, OpenGLESImage* openGLESImage, float x, float y) {
-        JAVA_CALL(openGLESImage->imageProcessor, translate, gl, this->translateX + (openGLESImage->openGLESImageProperties->scaleX * x), this->translateY + (openGLESImage->openGLESImageProperties->scaleY * y));
+        OpenGLESImageProcessor_translate(openGLESImage->imageProcessor, gl, this->translateX + (openGLESImage->openGLESImageProperties->scaleX * x), this->translateY + (openGLESImage->openGLESImageProperties->scaleY * y));
 }
 
 
 void OpenGLESDeviceImageTranslate_translate2(OpenGLESDeviceImageTranslate* this, GL10* gl, OpenGLESImage* openGLESImage) {
-        JAVA_CALL(openGLESImage->imageProcessor, translate, gl, this->translateX2, this->translateY2);
+        OpenGLESImageProcessor_translate(openGLESImage->imageProcessor, gl, this->translateX2, this->translateY2);
 }
 

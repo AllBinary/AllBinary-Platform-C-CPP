@@ -44,9 +44,15 @@
 #include "org/allbinary/game/multiplayer/layer/RemoteInfo.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/animation/RotationAnimation.h"
+#if __has_include("org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory.h")
 #include "org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/BuildingPropertiesFactory.h")
 #include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/BuildingInfoHudPaintable.h")
 #include "org/allbinary/game/layer/building/BuildingInfoHudPaintable.h"
+#endif
 #if __has_include("org/allbinary/game/identification/GroupFactory.h")
 #include "org/allbinary/game/identification/GroupFactory.h"
 #endif
@@ -200,6 +206,9 @@
 #if __has_include("org/allbinary/animation/WaypointBehaviorBase.h")
 #include "org/allbinary/animation/WaypointBehaviorBase.h"
 #endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
 #if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
 #endif
@@ -209,8 +218,152 @@
 #if __has_include("org/allbinary/game/health/Health.h")
 #include "org/allbinary/game/health/Health.h"
 #endif
-#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
-#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#if __has_include("org/allbinary/game/layer/building/PlayerQueue.h")
+#include "org/allbinary/game/layer/building/PlayerQueue.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PlayerQueue.h")
+#include "javax/microedition/lcdui/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/ag/weapon/media/audio/PlayerQueue.h")
+#include "org/allbinary/ag/weapon/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/identification/PlayerQueue.h")
+#include "org/allbinary/game/identification/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/PlayerQueue.h")
+#include "org/allbinary/game/layer/waypoint/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/view/PlayerQueue.h")
+#include "org/allbinary/game/view/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/PlayerQueue.h")
+#include "org/allbinary/graphics/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PlayerQueue.h")
+#include "org/allbinary/logic/string/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/direction/PlayerQueue.h")
+#include "org/allbinary/direction/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/direction/PlayerQueue.h")
+#include "org/allbinary/direction/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/PlayerQueue.h")
+#include "org/allbinary/game/combat/damage/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/health/PlayerQueue.h")
+#include "org/allbinary/game/health/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/identification/PlayerQueue.h")
+#include "org/allbinary/game/identification/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/PlayerQueue.h")
+#include "org/allbinary/game/tracking/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/PlayerQueue.h")
+#include "org/allbinary/game/tracking/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/PlayerQueue.h")
+#include "org/allbinary/game/tracking/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/PlayerQueue.h")
+#include "org/allbinary/graphics/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/PlayerQueue.h")
+#include "org/allbinary/graphics/paint/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/layer/PlayerQueue.h")
+#include "org/allbinary/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/drop/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/time/PlayerQueue.h")
+#include "org/allbinary/time/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/PlayerQueue.h")
+#include "org/allbinary/game/multiplayer/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/game/health/Health.h")
 #include "org/allbinary/game/health/Health.h"
@@ -266,8 +419,152 @@
 #if __has_include("org/allbinary/game/health/Health.h")
 #include "org/allbinary/game/health/Health.h"
 #endif
-#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
-#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#if __has_include("org/allbinary/game/layer/building/PlayerQueue.h")
+#include "org/allbinary/game/layer/building/PlayerQueue.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PlayerQueue.h")
+#include "javax/microedition/lcdui/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/ag/weapon/media/audio/PlayerQueue.h")
+#include "org/allbinary/ag/weapon/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/identification/PlayerQueue.h")
+#include "org/allbinary/game/identification/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/PlayerQueue.h")
+#include "org/allbinary/game/layer/waypoint/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/view/PlayerQueue.h")
+#include "org/allbinary/game/view/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/PlayerQueue.h")
+#include "org/allbinary/graphics/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PlayerQueue.h")
+#include "org/allbinary/logic/string/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/direction/PlayerQueue.h")
+#include "org/allbinary/direction/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/direction/PlayerQueue.h")
+#include "org/allbinary/direction/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/PlayerQueue.h")
+#include "org/allbinary/game/combat/damage/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/health/PlayerQueue.h")
+#include "org/allbinary/game/health/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/identification/PlayerQueue.h")
+#include "org/allbinary/game/identification/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/PlayerQueue.h")
+#include "org/allbinary/game/tracking/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/PlayerQueue.h")
+#include "org/allbinary/game/tracking/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/PlayerQueue.h")
+#include "org/allbinary/game/tracking/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/PlayerQueue.h")
+#include "org/allbinary/graphics/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/PlayerQueue.h")
+#include "org/allbinary/graphics/paint/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/layer/PlayerQueue.h")
+#include "org/allbinary/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/drop/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/time/PlayerQueue.h")
+#include "org/allbinary/time/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/PlayerQueue.h")
+#include "org/allbinary/game/multiplayer/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/animation/PlayerQueue.h")
+#include "org/allbinary/animation/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 
 
@@ -384,7 +681,7 @@ void BuildingLayer_init(BuildingLayer* this, RemoteInfo* remoteInfo, BuildingPro
     BuildingLayer_register();
         AdvancedRTSGameLayer_init(&this->base, remoteInfo, (NullPathFindingLayer_staticInit(), NullPathFindingLayer_NULL_PATH_FINDING_LAYER), advancedRTSProperties, groupInterface, rootName, name, healthInterface, rtsFormInput, animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, TileLayerPositionIntoViewPosition_new());
         BuildingLayer_initFields(this);
-        MultiPlayerGameLayer_setCollidableInferface((void*) this, CollidableRTSBehavior_new(true));
+        CollidableCompositeLayer_setCollidableInferface((void*) this, CollidableRTSBehavior_new(true));
         WaypointBehaviorBase_setWaypoint(AdvancedRTSGameLayer_getWaypointBehavior((void*) this), Waypoint_new(this, SelectSound_getInstance()));
         this->damageFloaters = BuildingPropertiesFactory_getDamageFloaters(buildingPropertiesFactory, this);
         this->damageFloatersPaintableInterface = buildingPropertiesFactory->damageFloatersPaintableInterface;
@@ -421,18 +718,18 @@ void BuildingLayer_initVisibility(BuildingLayer* this, RTSPlayerLayerInterface* 
 // throws Exception
 void BuildingLayer_construct(BuildingLayer* this, RTSPlayerLayerInterface* rtsPlayerLayerInterface) {
         AdvancedRTSGameLayer_construct((&this->base), rtsPlayerLayerInterface);
-        TrackingEventHandler_addListenerInterface(TrackingEventHandler_getInstance(), this);
+        BasicEventHandler_addListenerInterface(TrackingEventHandler_getInstance(), this);
 }
 
 
 void BuildingLayer_onMovement(BuildingLayer* this, TrackingEvent* trackingEvent) {
         JAVA_TRY {
             AdvancedRTSGameLayer* layerInterface = ((AdvancedRTSGameLayer*) TrackingEvent_getLayerInterface(trackingEvent));
-            if (MultiPlayerGameLayer_getGroupInterface(layerInterface)[0] != MultiPlayerGameLayer_getGroupInterface((void*) this)[0]) {
+            if (CollidableDestroyableDamageableLayer_getGroupInterface(layerInterface)[0] != CollidableDestroyableDamageableLayer_getGroupInterface((void*) this)[0]) {
                 RTSLayer_onMovementFound(layerInterface, this->trackingEvent);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.base.base.logUtil, put, this->base.base.base.commonStrings->EXCEPTION, this, "onMovement", e);
+            JAVA_CALL(this->base.base.base.base.base.base.base.base.logUtil, put, this->base.base.base.base.base.base.commonStrings->EXCEPTION, this, "onMovement", e);
         } JAVA_END_TRY;
 }
 
@@ -443,7 +740,7 @@ void BuildingLayer_processBuiltTick(BuildingLayer* this, AllBinaryLayerManager* 
             RTSLayer_setAnimationInterface((void*) this, this->base.base.destroyAnimationInterface);
         }
         if (!Health_isAlive(RTSLayer_getHealthInterface((void*) this))) {
-            if (MultiPlayerGameLayer_isReadyForExplosion((void*) this)) {
+            if (CollidableDestroyableDamageableLayer_isReadyForExplosion((void*) this)) {
                 int32_t currentFrame = IndexedAnimation_getFrame(this->base.base.destroyAnimationInterface);
                 int32_t size = IndexedAnimation_getSize(this->base.base.destroyAnimationInterface) - 1;
                 if (currentFrame == size && !TimeDelayHelper_isTimeTNT(this->timeDelayHelper)) {
@@ -451,20 +748,20 @@ void BuildingLayer_processBuiltTick(BuildingLayer* this, AllBinaryLayerManager* 
                         BuildingLayer_setDestroyed(this, true);
                     }
                 } else {
-                    IndexedAnimation_nextFrame(this->base.base.destroyAnimationInterface);
+                    Animation_nextFrame(this->base.base.destroyAnimationInterface);
                 }
             } else {
                 RTSLayer_setAnimationInterface((void*) this, this->base.base.destroyAnimationInterface);
-                SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), ExplosionBasicSound_getInstance());
+                PlayerQueue_add(SecondaryPlayerQueueFactory_getInstance(), ExplosionBasicSound_getInstance());
                 ShakeAnimationListener_onSmallShakeEvent(this->base.shakeListener);
                 AllBinaryVibrationME_vibrate(this->base.vibration, this->base.duration, 0, 0);
                 TimeDelayHelper_setStartTimeTNT(this->timeDelayHelper);
-                MultiPlayerGameLayer_setReadyForExplosion((void*) this, true);
+                CollidableDestroyableDamageableLayer_setReadyForExplosion((void*) this, true);
             }
         } else {
             RTSLayer_processBuiltTick((void*) (&this->base), allBinaryLayerManager);
         }
-        IndexedAnimation_nextFrame(this->base.base.indexedButShouldBeRotationAnimationInterface);
+        Animation_nextFrame(this->base.base.indexedButShouldBeRotationAnimationInterface);
 }
 
 
@@ -481,7 +778,7 @@ int32_t BuildingLayer_getCost(BuildingLayer* this) {
 
 int32_t BuildingLayer_getDowngradeCost(BuildingLayer* this) {
         int64_t downgradeCost = RTSLayerUtil_getCostExponential(RTSLayerUtil_getInstance(), ((int64_t) ((RTSLayer_getLevel((void*) this) - 1) * BuildingLayer_getBuildingLevelCost(this))));
-        JAVA_CALL(this->base.base.base.logUtil, putF, java_concat("Cost: ", java_string_of(downgradeCost)), this, "getDowngradeCost");
+        JAVA_CALL(this->base.base.base.base.base.base.base.base.logUtil, putF, java_concat("Cost: ", java_string_of(downgradeCost)), this, "getDowngradeCost");
         return ((int32_t) downgradeCost) * 9 / 10;
 }
 
@@ -581,7 +878,7 @@ bool BuildingLayer_shouldHandleStartSameAsEnd(BuildingLayer* this) {
 
 
 void BuildingLayer_paint(BuildingLayer* this, Graphics* graphics) {
-        if (MultiPlayerGameLayer_isVisible((void*) this)) {
+        if (AllBinaryLayer_isVisible((void*) this)) {
             RTSLayer_paint((void*) (&this->base), graphics);
             Paintable_paint(this->damageFloatersPaintableInterface, graphics);
             Paintable_paint(this->healthBar, graphics);
@@ -627,14 +924,14 @@ void BuildingLayer_setDestroyed(BuildingLayer* this, bool destroyed) {
         AdvancedRTSGameLayer_setDestroyed((&this->base), destroyed);
         if (RTSLayer_isDestroyed((void*) this)) {
             DropCellPositionHistory_removeAll(DropCellPositionHistory_getInstance(), this);
-            TrackingEventHandler_removeListener(TrackingEventHandler_getInstance(), this);
+            BasicEventHandler_removeListener(TrackingEventHandler_getInstance(), this);
             if (this->local) {
                 BuildingLayer_removeVisibility(this);
             }
             if (!Health_isAlive(RTSLayer_getHealthInterface((void*) this))) {
                 int32_t damage = Health_getMaxHealth(RTSLayer_getHealthInterface((void*) this));
                 if (damage > 10) {
-                    SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), ExplosionBasicSound_getInstance());
+                    PlayerQueue_add(SecondaryPlayerQueueFactory_getInstance(), ExplosionBasicSound_getInstance());
                     if (damage < 100) {
                         ShakeAnimationListener_onSmallShakeEvent(this->base.shakeListener);
                         AllBinaryVibrationME_vibrate(this->base.vibration, this->base.duration, 0, 0);
@@ -653,7 +950,7 @@ void BuildingLayer_setDestroyed(BuildingLayer* this, bool destroyed) {
 
 SelectionHudPaintable* BuildingLayer_createHudPaintable(BuildingLayer* this) {
         BuildingInfoHudPaintable* buildingInfoHudPaintable = BuildingInfoHudPaintable_getInstance();
-        BuildingInfoHudPaintable_setBasicColorP(buildingInfoHudPaintable, JAVA_CALL(this->base.base.base.allBinaryGameLayerManagerP, getForegroundBasicColor));
+        BuildingInfoHudPaintable_setBasicColorP(buildingInfoHudPaintable, AllBinaryGameLayerManager_getForegroundBasicColor(this->base.base.base.base.allBinaryGameLayerManagerP));
         BuildingInfoHudPaintable_setRtsLayer(buildingInfoHudPaintable, this);
         return buildingInfoHudPaintable;
 }

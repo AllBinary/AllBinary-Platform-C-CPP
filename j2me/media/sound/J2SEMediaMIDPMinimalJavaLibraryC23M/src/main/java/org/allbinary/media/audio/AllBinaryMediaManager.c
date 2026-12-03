@@ -12,12 +12,59 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/media/audio/Sounds.h")
 #include "org/allbinary/media/audio/Sounds.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
 #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PCClipWavPlayer.h")
 #include "org/allbinary/media/audio/PCClipWavPlayer.h"
-#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.h")
-#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ProgressCanvas.h")
+#include "org/allbinary/media/audio/ProgressCanvas.h"
+#endif
+#if __has_include("javax/microedition/media/ProgressCanvas.h")
+#include "javax/microedition/media/ProgressCanvas.h"
+#endif
+#if __has_include("javax/microedition/media/ProgressCanvas.h")
+#include "javax/microedition/media/ProgressCanvas.h"
+#endif
+#if __has_include("javax/microedition/media/ProgressCanvas.h")
+#include "javax/microedition/media/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/ProgressCanvas.h")
+#include "org/allbinary/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/audio/ProgressCanvas.h")
+#include "org/allbinary/audio/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/data/resource/ProgressCanvas.h")
+#include "org/allbinary/data/resource/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/ProgressCanvas.h")
+#include "org/allbinary/game/configuration/feature/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/ProgressCanvas.h")
+#include "org/allbinary/game/configuration/feature/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/logic/ProgressCanvas.h")
+#include "org/allbinary/logic/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/ProgressCanvas.h")
+#include "org/allbinary/logic/communication/log/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/string/ProgressCanvas.h")
+#include "org/allbinary/string/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
 #endif
 #if __has_include("org/allbinary/TsUtil.h")
 #include "org/allbinary/TsUtil.h"
@@ -101,7 +148,7 @@ void AllBinaryMediaManager_initMethod(SoundsFactoryInterface* soundsFactoryInter
         LogUtil* logUtil = LogUtil_getInstance();
         CommonStrings* commonString = CommonStrings_getInstance();
         LogUtil_putF(logUtil, commonString->START, AllBinaryMediaManager_THIS, commonString->INIT);
-        ProgressCanvasFactory_addNormalPortion(ProgressCanvasFactory_getInstance(), 50, "Media Manager");
+        ProgressCanvas_addNormalPortion(ProgressCanvasFactory_getInstance(), 50, "Media Manager");
         Sounds_initMethod(Sounds_new(soundsFactoryInterface));
 }
 

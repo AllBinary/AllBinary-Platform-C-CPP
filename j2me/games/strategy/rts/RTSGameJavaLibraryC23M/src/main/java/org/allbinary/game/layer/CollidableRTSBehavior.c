@@ -2,7 +2,39 @@
 #include "org/allbinary/game/layer/CollidableRTSBehavior.h"
 #include "org/allbinary/game/collision/CollisionType.h"
 #include "org/allbinary/game/collision/CollisionTypeFactory.h"
+#if __has_include("org/allbinary/game/layer/CollidableCompositeLayer.h")
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CollidableBaseBehavior.h")
+#include "org/allbinary/game/layer/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableBaseBehavior.h")
+#include "org/allbinary/game/layer/special/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CollidableBaseBehavior.h")
+#include "org/allbinary/game/layer/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableBaseBehavior.h")
+#include "org/allbinary/game/layer/special/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
 
 
 
@@ -45,12 +77,12 @@ CollidableRTSBehavior* CollidableRTSBehavior_new(bool collidable) {
 
 bool CollidableRTSBehavior_isCollision(CollidableRTSBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterfaceCompositeInterface) {
         CollisionTypeFactory* collisionTypeFactory = CollisionTypeFactory_getInstance();
-        CollisionType* collisionType = JAVA_CALL(CollidableCompositeLayer_getCollidableInferface(collidableInterfaceCompositeInterface), getCollisionTypeWith, ownerLayer);
+        CollisionType* collisionType = CollidableBaseBehavior_getCollisionTypeWith(CollidableCompositeLayer_getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer);
         if (collisionType == collisionTypeFactory->PICKUP) {
         } else if (collisionType == collisionTypeFactory->COLLISION) {
             return CollidableDestroyableDamageableBehavior_isCollision((&this->base), ownerLayer, collidableInterfaceCompositeInterface);
         } else {
-            if (CollidableCompositeLayer_getX2(collidableInterfaceCompositeInterface) <= CollidableCompositeLayer_getXP(ownerLayer) || CollidableCompositeLayer_getY2(collidableInterfaceCompositeInterface) <= CollidableCompositeLayer_getYP(ownerLayer) || CollidableCompositeLayer_getYP(collidableInterfaceCompositeInterface) >= CollidableCompositeLayer_getY2(ownerLayer) || CollidableCompositeLayer_getXP(collidableInterfaceCompositeInterface) >= CollidableCompositeLayer_getX2(ownerLayer)) {
+            if (AllBinaryLayer_getX2(collidableInterfaceCompositeInterface) <= AllBinaryLayer_getXP(ownerLayer) || AllBinaryLayer_getY2(collidableInterfaceCompositeInterface) <= AllBinaryLayer_getYP(ownerLayer) || AllBinaryLayer_getYP(collidableInterfaceCompositeInterface) >= AllBinaryLayer_getY2(ownerLayer) || AllBinaryLayer_getXP(collidableInterfaceCompositeInterface) >= AllBinaryLayer_getX2(ownerLayer)) {
                 return false;
             } else {
                 return true;
@@ -63,7 +95,7 @@ bool CollidableRTSBehavior_isCollision(CollidableRTSBehavior* this, CollidableCo
 // throws Exception
 void CollidableRTSBehavior_collide(CollidableRTSBehavior* this, CollidableCompositeLayer* ownerLayer, CollidableCompositeLayer* collidableInterfaceCompositeInterface) {
         CollisionTypeFactory* collisionTypeFactory = CollisionTypeFactory_getInstance();
-        CollisionType* collisionType = JAVA_CALL(CollidableCompositeLayer_getCollidableInferface(collidableInterfaceCompositeInterface), getCollisionTypeWith, ownerLayer);
+        CollisionType* collisionType = CollidableBaseBehavior_getCollisionTypeWith(CollidableCompositeLayer_getCollidableInferface(collidableInterfaceCompositeInterface), ownerLayer);
         if (collisionType == collisionTypeFactory->PICKUP) {
         } else if (collisionType == collisionTypeFactory->COLLISION) {
             CollidableDestroyableDamageableBehavior_collide((&this->base), ownerLayer, collidableInterfaceCompositeInterface);

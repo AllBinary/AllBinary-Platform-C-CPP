@@ -48,6 +48,12 @@ void MidletExitProcessor_init(MidletExitProcessor* this, MIDlet* midlet);
 void MidletExitProcessor_process(MidletExitProcessor* this);
 #define MidletExitProcessor_new1 MidletExitProcessor_new
 #define MidletExitProcessor_init1 MidletExitProcessor_init
+#ifndef MidletExitProcessor_getInstance
+#define MidletExitProcessor_getInstance Processor_getInstance
+#endif
+#ifndef MidletExitProcessor_processt
+#define MidletExitProcessor_processt Processor_processt
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void MidletExitProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

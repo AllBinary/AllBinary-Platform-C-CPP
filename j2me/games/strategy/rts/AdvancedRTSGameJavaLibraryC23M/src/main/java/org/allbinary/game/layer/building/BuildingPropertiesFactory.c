@@ -13,7 +13,9 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/layer/building/BuildingLayer.h")
 #include "org/allbinary/game/layer/building/BuildingLayer.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif

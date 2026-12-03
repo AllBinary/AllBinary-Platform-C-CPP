@@ -4,7 +4,9 @@
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/game/configuration/feature/MainFeatureFactory.h"
 #include "javax/microedition/lcdui/CommandListener.h"
+#if __has_include("org/allbinary/canvas/RunnableCanvas.h")
 #include "org/allbinary/canvas/RunnableCanvas.h"
+#endif
 
 
 static FullScreenUtil* FullScreenUtil_instance;

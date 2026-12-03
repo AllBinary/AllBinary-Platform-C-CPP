@@ -45,6 +45,21 @@ void WorkSound_init(WorkSound* this);
 Sound* WorkSound_getInstance(void);
 #define WorkSound_new0 WorkSound_new
 #define WorkSound_init0 WorkSound_init
+#ifndef WorkSound_getResource
+#define WorkSound_getResource Sound_getResource
+#endif
+#ifndef WorkSound_getPlayerP
+#define WorkSound_getPlayerP Sound_getPlayerP
+#endif
+#ifndef WorkSound_setPlayerP
+#define WorkSound_setPlayerP Sound_setPlayerP
+#endif
+#ifndef WorkSound_getDuration
+#define WorkSound_getDuration Sound_getDuration
+#endif
+#ifndef WorkSound_run
+#define WorkSound_run Sound_run
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void WorkSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

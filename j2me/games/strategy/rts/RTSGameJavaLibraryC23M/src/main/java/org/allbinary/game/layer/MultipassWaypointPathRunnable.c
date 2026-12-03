@@ -9,8 +9,12 @@
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/layer/WaypointPathRunnableBase.h")
 #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -46,6 +50,9 @@
 #endif
 #if __has_include("org/allbinary/util/WaypointRunnableLogHelper.h")
 #include "org/allbinary/util/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
 #endif
 #if __has_include("java/util/WaypointRunnableLogHelper.h")
 #include "java/util/WaypointRunnableLogHelper.h"
@@ -86,35 +93,8 @@
 #if __has_include("org/allbinary/util/WaypointBase.h")
 #include "org/allbinary/util/WaypointBase.h"
 #endif
-#if __has_include("org/allbinary/game/layer/WaypointBase.h")
-#include "org/allbinary/game/layer/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/logic/WaypointBase.h")
-#include "org/allbinary/logic/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/thread/WaypointBase.h")
-#include "org/allbinary/thread/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/WaypointBase.h")
-#include "org/allbinary/logic/communication/log/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/string/WaypointBase.h")
-#include "org/allbinary/string/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/WaypointBase.h")
-#include "org/allbinary/media/graphics/geography/map/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h")
-#include "org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h")
-#include "org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/util/WaypointBase.h")
-#include "org/allbinary/util/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/util/WaypointBase.h")
-#include "org/allbinary/util/WaypointBase.h"
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
 #endif
 #if __has_include("org/allbinary/game/layer/WaypointBase.h")
 #include "org/allbinary/game/layer/WaypointBase.h"
@@ -145,6 +125,42 @@
 #endif
 #if __has_include("org/allbinary/util/WaypointBase.h")
 #include "org/allbinary/util/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBase.h")
+#include "org/allbinary/game/layer/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/logic/WaypointBase.h")
+#include "org/allbinary/logic/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/thread/WaypointBase.h")
+#include "org/allbinary/thread/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/WaypointBase.h")
+#include "org/allbinary/logic/communication/log/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointBase.h")
+#include "org/allbinary/string/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointBase.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointBase.h")
+#include "org/allbinary/util/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointBase.h")
+#include "org/allbinary/util/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
 #endif
 #if __has_include("org/allbinary/game/layer/WaypointRunnableLogHelper.h")
 #include "org/allbinary/game/layer/WaypointRunnableLogHelper.h"
@@ -175,6 +191,9 @@
 #endif
 #if __has_include("org/allbinary/util/WaypointRunnableLogHelper.h")
 #include "org/allbinary/util/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
 #endif
 #if __has_include("java/util/WaypointRunnableLogHelper.h")
 #include "java/util/WaypointRunnableLogHelper.h"

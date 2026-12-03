@@ -73,6 +73,78 @@ void VelocityWidget_reduce(VelocityWidget* this, int32_t value);
 void VelocityWidget_paint(VelocityWidget* this, Graphics* graphics);
 #define VelocityWidget_new4 VelocityWidget_new
 #define VelocityWidget_init4 VelocityWidget_init
+#ifndef VelocityWidget_getLocation
+#define VelocityWidget_getLocation BasicHud_getLocation
+#endif
+#ifndef VelocityWidget_getDirection
+#define VelocityWidget_getDirection BasicHud_getDirection
+#endif
+#ifndef VelocityWidget_getHudGraphicsPositionWH
+#define VelocityWidget_getHudGraphicsPositionWH BasicHud_getHudGraphicsPositionWH
+#endif
+#ifndef VelocityWidget_onEvent
+#define VelocityWidget_onEvent BasicHud_onEvent
+#endif
+#ifndef VelocityWidget_onDisplayChangeEvent
+#define VelocityWidget_onDisplayChangeEvent BasicHud_onDisplayChangeEvent
+#endif
+#ifndef VelocityWidget_getPoint
+#define VelocityWidget_getPoint BasicHud_getPoint
+#endif
+#ifndef VelocityWidget_getBufferZone
+#define VelocityWidget_getBufferZone BasicHud_getBufferZone
+#endif
+#ifndef VelocityWidget_setBufferZone
+#define VelocityWidget_setBufferZone BasicHud_setBufferZone
+#endif
+#ifndef VelocityWidget_setLocation
+#define VelocityWidget_setLocation BasicHud_setLocation
+#endif
+#ifndef VelocityWidget_setDirection
+#define VelocityWidget_setDirection BasicHud_setDirection
+#endif
+#ifndef VelocityWidget_getHudGraphicsPosition
+#define VelocityWidget_getHudGraphicsPosition BasicHud_getHudGraphicsPosition
+#endif
+#ifndef VelocityWidget_getColor
+#define VelocityWidget_getColor BasicHud_getColor
+#endif
+#ifndef VelocityWidget_getX
+#define VelocityWidget_getX BasicHud_getX
+#endif
+#ifndef VelocityWidget_setX
+#define VelocityWidget_setX BasicHud_setX
+#endif
+#ifndef VelocityWidget_setBasicColorP
+#define VelocityWidget_setBasicColorP BasicHud_setBasicColorP
+#endif
+#ifndef VelocityWidget_getBasicColorP
+#define VelocityWidget_getBasicColorP BasicHud_getBasicColorP
+#endif
+#ifndef VelocityWidget_setY
+#define VelocityWidget_setY BasicHud_setY
+#endif
+#ifndef VelocityWidget_getY
+#define VelocityWidget_getY BasicHud_getY
+#endif
+#ifndef VelocityWidget_paintSSO
+#define VelocityWidget_paintSSO BasicHud_paintSSO
+#endif
+#ifndef VelocityWidget_paintSSOO
+#define VelocityWidget_paintSSOO BasicHud_paintSSOO
+#endif
+#ifndef VelocityWidget_paintDXY
+#define VelocityWidget_paintDXY BasicHud_paintDXY
+#endif
+#ifndef VelocityWidget_paintDX
+#define VelocityWidget_paintDX BasicHud_paintDX
+#endif
+#ifndef VelocityWidget_paintOffsetAndLength
+#define VelocityWidget_paintOffsetAndLength BasicHud_paintOffsetAndLength
+#endif
+#ifndef VelocityWidget_paintString
+#define VelocityWidget_paintString BasicHud_paintString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void VelocityWidget_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

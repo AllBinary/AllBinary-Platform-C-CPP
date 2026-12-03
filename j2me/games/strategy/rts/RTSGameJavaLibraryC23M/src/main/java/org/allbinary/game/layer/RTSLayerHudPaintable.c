@@ -6,8 +6,12 @@
 #include "org/allbinary/AndroidUtil.h"
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -16,6 +20,33 @@
 #endif
 #if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WeaponProperties.h")
+#include "org/allbinary/game/layer/WeaponProperties.h"
+#endif
+#if __has_include("javax/microedition/lcdui/WeaponProperties.h")
+#include "javax/microedition/lcdui/WeaponProperties.h"
+#endif
+#if __has_include("javax/microedition/lcdui/WeaponProperties.h")
+#include "javax/microedition/lcdui/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/string/WeaponProperties.h")
+#include "org/allbinary/logic/string/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/WeaponProperties.h")
+#include "org/allbinary/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WeaponProperties.h")
+#include "org/allbinary/game/layer/special/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/WeaponProperties.h")
+#include "org/allbinary/game/part/weapon/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/WeaponProperties.h")
+#include "org/allbinary/graphics/font/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
+#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
 #endif
 
 
@@ -94,9 +125,9 @@ void RTSLayerHudPaintable_updateMeasurement(RTSLayerHudPaintable* this, Graphics
 
 
 void RTSLayerHudPaintable_updateSelectionInfo(RTSLayerHudPaintable* this) {
-        SelectionHudPaintable_setName((void*) this, CollidableDestroyableDamageableLayer_getName(RTSLayerHudPaintable_getRtsLayer(this)));
+        SelectionHudPaintable_setName((void*) this, AllBinaryLayer_getName(RTSLayerHudPaintable_getRtsLayer(this)));
         BasicWeaponPart* partInterface = ((BasicWeaponPart*) CollidableDestroyableDamageableLayer_getPartInterfaceArray(RTSLayerHudPaintable_getRtsLayer(this))[0]);
-        this->weaponProperties = JAVA_CALL(BasicWeaponPart_getWeaponProperties(partInterface), toStringArray);
+        this->weaponProperties = WeaponProperties_toStringArray(BasicWeaponPart_getWeaponProperties(partInterface));
         this->base.myFontProcessor = this->base.updateMyFontProcessor;
 }
 

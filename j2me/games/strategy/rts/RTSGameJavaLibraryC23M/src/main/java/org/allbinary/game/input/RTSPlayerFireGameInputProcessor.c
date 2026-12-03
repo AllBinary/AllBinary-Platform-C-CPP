@@ -2,8 +2,12 @@
 #include "org/allbinary/game/input/RTSPlayerFireGameInputProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#endif
 
 
 
@@ -42,6 +46,6 @@ RTSPlayerFireGameInputProcessor* RTSPlayerFireGameInputProcessor_new(RTSPlayerGa
 
 // throws Exception
 void RTSPlayerFireGameInputProcessor_processEvent(RTSPlayerFireGameInputProcessor* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-        PlayerGameInput_addForRemoval(this->base.rtsPlayerGameInput, gameKeyEvent);
+        GameInput_addForRemoval(this->base.rtsPlayerGameInput, gameKeyEvent);
 }
 

@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLConfiguration.h")
 #include "org/allbinary/graphics/opengles/OpenGLConfiguration.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
 
 
 static OpenGLFeatureUtil* OpenGLFeatureUtil_instance;

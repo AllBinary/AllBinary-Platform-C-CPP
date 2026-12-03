@@ -15,11 +15,21 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -222,7 +232,7 @@ BasicArrayList* PathFinder_findPath(PathFinder* this, GeographicMapCellPosition*
                     }
                 }
             }
-        } while (!AbstractCollection_isEmpty(this->openPriorityQueue));
+        } while (!PriorityQueue_isEmpty(this->openPriorityQueue));
         java_throw(java_exception_new("RuntimeException", ""));
 }
 
@@ -293,7 +303,7 @@ BasicArrayList* PathFinder_findPathEnd(PathFinder* this, GeographicMapCellPositi
             if (total > 10) {
                 return BasicArrayListUtil_getImmutableInstance(this->basicArrayListUtil);
             }
-        } while (!AbstractCollection_isEmpty(this->openPriorityQueue));
+        } while (!PriorityQueue_isEmpty(this->openPriorityQueue));
         java_throw(java_exception_new("RuntimeException", ""));
 }
 

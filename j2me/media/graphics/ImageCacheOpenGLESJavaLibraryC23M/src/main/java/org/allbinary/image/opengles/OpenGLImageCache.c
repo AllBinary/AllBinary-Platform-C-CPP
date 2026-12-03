@@ -10,7 +10,9 @@
 #include "org/allbinary/image/ImageCacheFactory.h"
 #include "org/allbinary/image/PreResourceImageUtil.h"
 #include "org/allbinary/thread/SynchObject.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#endif
 
 
 
@@ -145,7 +147,7 @@ void OpenGLImageCache_initMethod(OpenGLImageCache* this, Image* image) {
             java_monitor_exit(this->lock);
             AllBinaryRendererBase3_add(this->renderer, image);
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->INIT, e);
+            LogUtil_put(this->base.base.logUtil, this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->INIT, e);
         } JAVA_END_TRY;
 }
 

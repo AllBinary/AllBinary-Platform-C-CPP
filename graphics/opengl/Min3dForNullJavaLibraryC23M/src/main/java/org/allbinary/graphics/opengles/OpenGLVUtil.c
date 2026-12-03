@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/OpenGLVUtil.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLVUtilBase.h")
 #include "org/allbinary/graphics/opengles/OpenGLVUtilBase.h"
+#endif
 
 
 static OpenGLVUtil* OpenGLVUtil_instance;

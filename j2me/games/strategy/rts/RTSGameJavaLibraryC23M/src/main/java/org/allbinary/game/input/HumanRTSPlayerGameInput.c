@@ -44,9 +44,15 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/LayerPositionFinderInterface.h")
 #include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/game/layer/RTSGameStrings.h")
 #include "org/allbinary/game/layer/RTSGameStrings.h"
 #endif
@@ -212,6 +218,9 @@
 #if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 #if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
 #include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
 #endif
@@ -346,6 +355,9 @@
 #endif
 #if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 #endif
 #if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
@@ -500,6 +512,9 @@
 #if __has_include("org/allbinary/view/PlayerOwnedRTSLayers.h")
 #include "org/allbinary/view/PlayerOwnedRTSLayers.h"
 #endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
 #if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
 #endif
@@ -650,6 +665,9 @@
 #if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 #if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
 #include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
 #endif
@@ -784,6 +802,9 @@
 #endif
 #if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 #endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
@@ -968,6 +989,9 @@
 #if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 #if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
 #include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
 #endif
@@ -1102,6 +1126,9 @@
 #endif
 #if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 #endif
 #if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
@@ -1262,6 +1289,9 @@
 #if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 #if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
 #endif
@@ -1409,6 +1439,9 @@
 #if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 #if __has_include("javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h")
 #include "javax/microedition/lcdui/SelectedRTSLayersPlayerGameInput.h"
 #endif
@@ -1544,6 +1577,9 @@
 #if __has_include("org/allbinary/view/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/view/SelectedRTSLayersPlayerGameInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
 #if __has_include("org/allbinary/game/layer/RTSLayerInfoPaintable.h")
 #include "org/allbinary/game/layer/RTSLayerInfoPaintable.h"
 #endif
@@ -1651,7 +1687,7 @@ void HumanRTSPlayerGameInput_init(HumanRTSPlayerGameInput* this, AllBinaryGameCa
         this->touchButtonsBuilderFactory = touchButtonsBuilderFactory;
         BasicColorFactory* basicColorFactory = BasicColorFactory_getInstance();
         this->notYoursGameNotificationEvent = GameNotificationEvent_new(this, RTSGameStrings_getInstance()->NOT_YOURS, SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 2), basicColorFactory->PINK, BooleanFactory_getInstance()->FALSE);
-        BasicMotionGesturesHandler_addListenerInterface(BasicMotionGesturesHandler_getInstance(), this);
+        BasicEventHandler_addListenerInterface(BasicMotionGesturesHandler_getInstance(), this);
 }
 
 HumanRTSPlayerGameInput* HumanRTSPlayerGameInput_new(AllBinaryGameCanvas* gameCanvas, BasicArrayList* inputList, int32_t playerInputId, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, LayerPositionFinderInterface* layerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory* touchButtonsBuilderFactory) {
@@ -1724,22 +1760,22 @@ static void HumanRTSPlayerGameInput_makeSelection(HumanRTSPlayerGameInput* this)
         StringMaker_appendint(stringBuffer, rectX2);
         StringMaker_append(stringBuffer, this->SPACE);
         StringMaker_appendint(stringBuffer, rectY2);
-        JAVA_CALL(this->base.base.logUtil, putF, java_string_of(stringBuffer), this, this->METHOD);
+        LogUtil_putF(this->base.base.base.logUtil, java_string_of(stringBuffer), this, this->METHOD);
         RTSLayer* rtsLayer = nullptr;
         for (int32_t index = BasicArrayList_size(rtsLayerList) - 1; index >= 0; index--) {
             rtsLayer = ((RTSLayer*) BasicArrayList_get(rtsLayerList, index));
             StringMaker_delete(stringBuffer, 0, StringMaker_length(stringBuffer));
-            ViewPositionBase* viewPosition = MultiPlayerGameLayer_getViewPosition(rtsLayer);
+            ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition(rtsLayer);
             StringMaker_append(stringBuffer, this->POSSIBLE);
-            StringMaker_append(stringBuffer, MultiPlayerGameLayer_getName(rtsLayer));
+            StringMaker_append(stringBuffer, AllBinaryLayer_getName(rtsLayer));
             StringMaker_append(stringBuffer, this->SPACE);
             StringMaker_append(stringBuffer, this->AT);
-            StringMaker_appendint(stringBuffer, (ViewPositionBase_getX(viewPosition) + MultiPlayerGameLayer_getHalfWidth(rtsLayer)));
+            StringMaker_appendint(stringBuffer, (GPoint_getX(viewPosition) + AllBinaryLayer_getHalfWidth(rtsLayer)));
             StringMaker_append(stringBuffer, this->SPACE);
-            StringMaker_appendint(stringBuffer, (ViewPositionBase_getY(viewPosition) + MultiPlayerGameLayer_getHalfHeight(rtsLayer)));
-            JAVA_CALL(this->base.base.logUtil, putF, java_string_of(stringBuffer), this, this->METHOD);
-            if (RectangleCollisionUtil_isInside(this->rectangleCollisionUtil, rectX1, rectY1, rectX2, rectY2, ViewPositionBase_getX(viewPosition) + MultiPlayerGameLayer_getHalfWidth(rtsLayer), ViewPositionBase_getY(viewPosition) + MultiPlayerGameLayer_getHalfHeight(rtsLayer))) {
-                JAVA_CALL(this->base.base.logUtil, putF, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->ADDING), MultiPlayerGameLayer_getName(rtsLayer))), this, this->METHOD);
+            StringMaker_appendint(stringBuffer, (GPoint_getY(viewPosition) + AllBinaryLayer_getHalfHeight(rtsLayer)));
+            LogUtil_putF(this->base.base.base.logUtil, java_string_of(stringBuffer), this, this->METHOD);
+            if (RectangleCollisionUtil_isInside(this->rectangleCollisionUtil, rectX1, rectY1, rectX2, rectY2, GPoint_getX(viewPosition) + AllBinaryLayer_getHalfWidth(rtsLayer), GPoint_getY(viewPosition) + AllBinaryLayer_getHalfHeight(rtsLayer))) {
+                LogUtil_putF(this->base.base.base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->ADDING), AllBinaryLayer_getName(rtsLayer))), this, this->METHOD);
                 RTSLayer_select(rtsLayer);
                 SelectedRTSLayersPlayerGameInput_addSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), rtsLayer);
             }
@@ -1794,7 +1830,7 @@ void HumanRTSPlayerGameInput_processMotionInput(HumanRTSPlayerGameInput* this, A
 
 void HumanRTSPlayerGameInput_setSelectedRtsFormInput(HumanRTSPlayerGameInput* this, RTSFormInput* selectedRtsFormInput) {
         LogUtil* logUtil = LogUtil_getInstance();
-        JAVA_CALL(this->base.base.logUtil, putF, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), CommonLabels_getInstance()->START), StringUtil_toString(StringUtil_getInstance(), selectedRtsFormInput))), this, "setSelectedRtsFormInput");
+        LogUtil_putF(this->base.base.base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), CommonLabels_getInstance()->START), StringUtil_toString(StringUtil_getInstance(), selectedRtsFormInput))), this, "setSelectedRtsFormInput");
         RTSPlayerGameInput_setSelectedRtsFormInput((&this->base), selectedRtsFormInput);
         HumanRTSPlayerGameInput_setSelectedRtsLayer(this, CollidableDestroyableDamageableLayer_getNullInstance());
 }
@@ -1802,7 +1838,7 @@ void HumanRTSPlayerGameInput_setSelectedRtsFormInput(HumanRTSPlayerGameInput* th
 
 static void HumanRTSPlayerGameInput_updateFormForLayer(HumanRTSPlayerGameInput* this, RTSLayer* rtsLayer) {
         ScrollSelectionForm* scrollSelectionForm = RTSLayer_getScrollSelectionForm(rtsLayer);
-        if (scrollSelectionForm != ScrollSelectionForm_getNullScrollSelectionForm() && RTSPlayerLayerInterface_getGroupInterface(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this))[0] == MultiPlayerGameLayer_getGroupInterface(rtsLayer)[0]) {
+        if (scrollSelectionForm != ScrollSelectionForm_getNullScrollSelectionForm() && GroupInterfaceCompositeInterface_getGroupInterface(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this))[0] == CollidableDestroyableDamageableLayer_getGroupInterface(rtsLayer)[0]) {
             HumanRTSPlayerGameInput_updateForm(this, scrollSelectionForm, RTSLayer_getRTSFormInput(rtsLayer));
             SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), CollidableDestroyableDamageableLayer_getNullInstance());
             HumanRTSPlayerGameInput_setSelectedRtsLayer(this, rtsLayer);
@@ -1822,9 +1858,9 @@ static void HumanRTSPlayerGameInput_updateForm(HumanRTSPlayerGameInput* this, Sc
 
 // throws Exception
 void HumanRTSPlayerGameInput_setSelectedRTSLayer(HumanRTSPlayerGameInput* this, CollidableDestroyableDamageableLayer* rtSLayer, GeographicMapCellPosition* geographicMapCellPosition) {
-        if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance() && RTSPlayerLayerInterface_getGroupInterface(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this))[0] != CollidableDestroyableDamageableLayer_getGroupInterface(rtSLayer)[0]) {
+        if (rtSLayer != CollidableDestroyableDamageableLayer_getNullInstance() && GroupInterfaceCompositeInterface_getGroupInterface(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this))[0] != CollidableDestroyableDamageableLayer_getGroupInterface(rtSLayer)[0]) {
             RTSPlayerLayerInterface_add(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), ErrorSound_getInstance());
-            GameNotificationEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->notYoursGameNotificationEvent);
+            BasicEventHandler_fireEvent(GameNotificationEventHandler_getInstance(), this->notYoursGameNotificationEvent);
             return;
         }
         AllBinaryGameCanvas* gameCanvas = RTSPlayerGameInput_getGameCanvas((void*) this);
@@ -1847,7 +1883,7 @@ void HumanRTSPlayerGameInput_setSelectedRTSLayer(HumanRTSPlayerGameInput* this, 
                 AllBinaryGameCanvas_updateCurrentTouchInputFactory(gameCanvas, endLevelTouchButtonsBuilder);
             }
         } else {
-            JAVA_CALL(this->base.base.logUtil, putF, "Set Player Default Form", this, "setSelectedRTSLayer");
+            LogUtil_putF(this->base.base.base.logUtil, "Set Player Default Form", this, "setSelectedRTSLayer");
             BuildMenuCompositeInterface_setCurrentScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this), BuildMenuCompositeInterface_getBuildingScrollSelectionForm(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)));
             HumanRTSPlayerGameInput_setSelectedRtsFormInput(this, RTSPlayerLayerInterface_getRTSFormInput(RTSPlayerGameInput_getRtsPlayerLayerInterface((void*) this)));
             SelectedRTSLayersPlayerGameInput_setSelectedRTSLayer(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput((void*) this), CollidableDestroyableDamageableLayer_getNullInstance());
@@ -1887,7 +1923,7 @@ void HumanRTSPlayerGameInput_updatePaintable(HumanRTSPlayerGameInput* this) {
 void HumanRTSPlayerGameInput_paint(HumanRTSPlayerGameInput* this, Graphics* graphics) {
         RTSPlayerGameInput_paint((&this->base), graphics);
         if (this->startPoint != PointFactory_getInstance()->ZERO_ZERO && this->endPoint != PointFactory_getInstance()->ZERO_ZERO) {
-            Graphics_setColor(graphics, JAVA_CALL(BasicColorFactory_getInstance()->RED, intValue));
+            Graphics_setColor(graphics, BasicColor_intValue(BasicColorFactory_getInstance()->RED));
             int32_t rectX1 = GPoint_getX(this->startPoint);
             int32_t rectY1 = GPoint_getY(this->startPoint);
             int32_t rectX2 = GPoint_getX(this->endPoint);

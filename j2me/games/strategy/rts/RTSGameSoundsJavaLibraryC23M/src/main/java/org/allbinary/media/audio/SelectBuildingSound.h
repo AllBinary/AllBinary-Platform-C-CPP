@@ -45,6 +45,21 @@ void SelectBuildingSound_init(SelectBuildingSound* this);
 Sound* SelectBuildingSound_getInstance(void);
 #define SelectBuildingSound_new0 SelectBuildingSound_new
 #define SelectBuildingSound_init0 SelectBuildingSound_init
+#ifndef SelectBuildingSound_getResource
+#define SelectBuildingSound_getResource Sound_getResource
+#endif
+#ifndef SelectBuildingSound_getPlayerP
+#define SelectBuildingSound_getPlayerP Sound_getPlayerP
+#endif
+#ifndef SelectBuildingSound_setPlayerP
+#define SelectBuildingSound_setPlayerP Sound_setPlayerP
+#endif
+#ifndef SelectBuildingSound_getDuration
+#define SelectBuildingSound_getDuration Sound_getDuration
+#endif
+#ifndef SelectBuildingSound_run
+#define SelectBuildingSound_run Sound_run
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SelectBuildingSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

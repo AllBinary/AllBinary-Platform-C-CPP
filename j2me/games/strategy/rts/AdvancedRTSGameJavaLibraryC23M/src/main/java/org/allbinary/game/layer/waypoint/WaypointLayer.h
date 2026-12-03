@@ -348,6 +348,312 @@ bool WaypointLayer_isSelfUpgradeable(WaypointLayer* this);
 #ifndef WaypointLayer_setRotationAnimationInterface
 #define WaypointLayer_setRotationAnimationInterface RTSLayer_setRotationAnimationInterface
 #endif
+#ifndef WaypointLayer_getMultiplayerBehavior
+#define WaypointLayer_getMultiplayerBehavior MultiPlayerGameLayer_getMultiplayerBehavior
+#endif
+#ifndef WaypointLayer_setPingInfo
+#define WaypointLayer_setPingInfo MultiPlayerGameLayer_setPingInfo
+#endif
+#ifndef WaypointLayer_setFiring
+#define WaypointLayer_setFiring MultiPlayerGameLayer_setFiring
+#endif
+#ifndef WaypointLayer_getFiring
+#define WaypointLayer_getFiring MultiPlayerGameLayer_getFiring
+#endif
+#ifndef WaypointLayer_getNullInstance
+#define WaypointLayer_getNullInstance CollidableDestroyableDamageableLayer_getNullInstance
+#endif
+#ifndef WaypointLayer_initPosition
+#define WaypointLayer_initPosition CollidableDestroyableDamageableLayer_initPosition
+#endif
+#ifndef WaypointLayer_initPositionXYZ
+#define WaypointLayer_initPositionXYZ CollidableDestroyableDamageableLayer_initPositionXYZ
+#endif
+#ifndef WaypointLayer_isDestroyed
+#define WaypointLayer_isDestroyed CollidableDestroyableDamageableLayer_isDestroyed
+#endif
+#ifndef WaypointLayer_getGroupInterface
+#define WaypointLayer_getGroupInterface CollidableDestroyableDamageableLayer_getGroupInterface
+#endif
+#ifndef WaypointLayer_setGroupInterface
+#define WaypointLayer_setGroupInterface CollidableDestroyableDamageableLayer_setGroupInterface
+#endif
+#ifndef WaypointLayer_setAllBinaryGameLayerManager
+#define WaypointLayer_setAllBinaryGameLayerManager CollidableDestroyableDamageableLayer_setAllBinaryGameLayerManager
+#endif
+#ifndef WaypointLayer_isReadyForExplosion
+#define WaypointLayer_isReadyForExplosion CollidableDestroyableDamageableLayer_isReadyForExplosion
+#endif
+#ifndef WaypointLayer_setReadyForExplosion
+#define WaypointLayer_setReadyForExplosion CollidableDestroyableDamageableLayer_setReadyForExplosion
+#endif
+#ifndef WaypointLayer_getInitWidth
+#define WaypointLayer_getInitWidth CollidableDestroyableDamageableLayer_getInitWidth
+#endif
+#ifndef WaypointLayer_getInitHeight
+#define WaypointLayer_getInitHeight CollidableDestroyableDamageableLayer_getInitHeight
+#endif
+#ifndef WaypointLayer_getInitX
+#define WaypointLayer_getInitX CollidableDestroyableDamageableLayer_getInitX
+#endif
+#ifndef WaypointLayer_getInitY
+#define WaypointLayer_getInitY CollidableDestroyableDamageableLayer_getInitY
+#endif
+#ifndef WaypointLayer_up
+#define WaypointLayer_up CollidableDestroyableDamageableLayer_up
+#endif
+#ifndef WaypointLayer_down
+#define WaypointLayer_down CollidableDestroyableDamageableLayer_down
+#endif
+#ifndef WaypointLayer_right
+#define WaypointLayer_right CollidableDestroyableDamageableLayer_right
+#endif
+#ifndef WaypointLayer_left
+#define WaypointLayer_left CollidableDestroyableDamageableLayer_left
+#endif
+#ifndef WaypointLayer_strafeLeft
+#define WaypointLayer_strafeLeft CollidableDestroyableDamageableLayer_strafeLeft
+#endif
+#ifndef WaypointLayer_strafeRight
+#define WaypointLayer_strafeRight CollidableDestroyableDamageableLayer_strafeRight
+#endif
+#ifndef WaypointLayer_fire
+#define WaypointLayer_fire CollidableDestroyableDamageableLayer_fire
+#endif
+#ifndef WaypointLayer_special1
+#define WaypointLayer_special1 CollidableDestroyableDamageableLayer_special1
+#endif
+#ifndef WaypointLayer_special2
+#define WaypointLayer_special2 CollidableDestroyableDamageableLayer_special2
+#endif
+#ifndef WaypointLayer_special3
+#define WaypointLayer_special3 CollidableDestroyableDamageableLayer_special3
+#endif
+#ifndef WaypointLayer_special4
+#define WaypointLayer_special4 CollidableDestroyableDamageableLayer_special4
+#endif
+#ifndef WaypointLayer_special5
+#define WaypointLayer_special5 CollidableDestroyableDamageableLayer_special5
+#endif
+#ifndef WaypointLayer_upAnalog
+#define WaypointLayer_upAnalog CollidableDestroyableDamageableLayer_upAnalog
+#endif
+#ifndef WaypointLayer_downAnalog
+#define WaypointLayer_downAnalog CollidableDestroyableDamageableLayer_downAnalog
+#endif
+#ifndef WaypointLayer_rightAnalog
+#define WaypointLayer_rightAnalog CollidableDestroyableDamageableLayer_rightAnalog
+#endif
+#ifndef WaypointLayer_leftAnalog
+#define WaypointLayer_leftAnalog CollidableDestroyableDamageableLayer_leftAnalog
+#endif
+#ifndef WaypointLayer_rightTrigger
+#define WaypointLayer_rightTrigger CollidableDestroyableDamageableLayer_rightTrigger
+#endif
+#ifndef WaypointLayer_leftTrigger
+#define WaypointLayer_leftTrigger CollidableDestroyableDamageableLayer_leftTrigger
+#endif
+#ifndef WaypointLayer_onDestroyed
+#define WaypointLayer_onDestroyed CollidableDestroyableDamageableLayer_onDestroyed
+#endif
+#ifndef WaypointLayer_getPickupBehavior
+#define WaypointLayer_getPickupBehavior CollidableDestroyableDamageableLayer_getPickupBehavior
+#endif
+#ifndef WaypointLayer_setPickupBehavior
+#define WaypointLayer_setPickupBehavior CollidableDestroyableDamageableLayer_setPickupBehavior
+#endif
+#ifndef WaypointLayer_addPart
+#define WaypointLayer_addPart CollidableDestroyableDamageableLayer_addPart
+#endif
+#ifndef WaypointLayer_setPartInterfaceArray
+#define WaypointLayer_setPartInterfaceArray CollidableDestroyableDamageableLayer_setPartInterfaceArray
+#endif
+#ifndef WaypointLayer_getPartInterfaceArray
+#define WaypointLayer_getPartInterfaceArray CollidableDestroyableDamageableLayer_getPartInterfaceArray
+#endif
+#ifndef WaypointLayer_toStringAppend
+#define WaypointLayer_toStringAppend CollidableDestroyableDamageableLayer_toStringAppend
+#endif
+#ifndef WaypointLayer_toString
+#define WaypointLayer_toString CollidableDestroyableDamageableLayer_toString
+#endif
+#ifndef WaypointLayer_getNullInstance
+#define WaypointLayer_getNullInstance CollidableCompositeLayer_getNullInstance
+#endif
+#ifndef WaypointLayer_getArtificialIntelligenceInterface
+#define WaypointLayer_getArtificialIntelligenceInterface CollidableCompositeLayer_getArtificialIntelligenceInterface
+#endif
+#ifndef WaypointLayer_getCollidableInferface
+#define WaypointLayer_getCollidableInferface CollidableCompositeLayer_getCollidableInferface
+#endif
+#ifndef WaypointLayer_setCollidableInferface
+#define WaypointLayer_setCollidableInferface CollidableCompositeLayer_setCollidableInferface
+#endif
+#ifndef WaypointLayer_implmentsCollidableInterface
+#define WaypointLayer_implmentsCollidableInterface CollidableCompositeLayer_implmentsCollidableInterface
+#endif
+#ifndef WaypointLayer_toStringAppend
+#define WaypointLayer_toStringAppend CollidableCompositeLayer_toStringAppend
+#endif
+#ifndef WaypointLayer_toString
+#define WaypointLayer_toString CollidableCompositeLayer_toString
+#endif
+#ifndef WaypointLayer_createPaintable
+#define WaypointLayer_createPaintable AllBinaryGameLayer_createPaintable
+#endif
+#ifndef WaypointLayer_set
+#define WaypointLayer_set AllBinaryGameLayer_set
+#endif
+#ifndef WaypointLayer_move
+#define WaypointLayer_move AllBinaryGameLayer_move
+#endif
+#ifndef WaypointLayer_getGameKeyEventList
+#define WaypointLayer_getGameKeyEventList AllBinaryGameLayer_getGameKeyEventList
+#endif
+#ifndef WaypointLayer_processInput
+#define WaypointLayer_processInput AllBinaryGameLayer_processInput
+#endif
+#ifndef WaypointLayer_onEvent
+#define WaypointLayer_onEvent AllBinaryGameLayer_onEvent
+#endif
+#ifndef WaypointLayer_onViewPositionChangeEvent
+#define WaypointLayer_onViewPositionChangeEvent AllBinaryGameLayer_onViewPositionChangeEvent
+#endif
+#ifndef WaypointLayer_onChangeEvent
+#define WaypointLayer_onChangeEvent AllBinaryGameLayer_onChangeEvent
+#endif
+#ifndef WaypointLayer_paintFirst
+#define WaypointLayer_paintFirst AllBinaryGameLayer_paintFirst
+#endif
+#ifndef WaypointLayer_paintDebug
+#define WaypointLayer_paintDebug AllBinaryGameLayer_paintDebug
+#endif
+#ifndef WaypointLayer_setWidth
+#define WaypointLayer_setWidth AllBinaryGameLayer_setWidth
+#endif
+#ifndef WaypointLayer_setHeight
+#define WaypointLayer_setHeight AllBinaryGameLayer_setHeight
+#endif
+#ifndef WaypointLayer_setPosition
+#define WaypointLayer_setPosition AllBinaryLayer_setPosition
+#endif
+#ifndef WaypointLayer_moveDXYZ
+#define WaypointLayer_moveDXYZ AllBinaryLayer_moveDXYZ
+#endif
+#ifndef WaypointLayer_getXP
+#define WaypointLayer_getXP AllBinaryLayer_getXP
+#endif
+#ifndef WaypointLayer_getYP
+#define WaypointLayer_getYP AllBinaryLayer_getYP
+#endif
+#ifndef WaypointLayer_getZP
+#define WaypointLayer_getZP AllBinaryLayer_getZP
+#endif
+#ifndef WaypointLayer_getWidth
+#define WaypointLayer_getWidth AllBinaryLayer_getWidth
+#endif
+#ifndef WaypointLayer_getHeight
+#define WaypointLayer_getHeight AllBinaryLayer_getHeight
+#endif
+#ifndef WaypointLayer_setVisible
+#define WaypointLayer_setVisible AllBinaryLayer_setVisible
+#endif
+#ifndef WaypointLayer_isVisible
+#define WaypointLayer_isVisible AllBinaryLayer_isVisible
+#endif
+#ifndef WaypointLayer_onChangeEvent
+#define WaypointLayer_onChangeEvent AllBinaryLayer_onChangeEvent
+#endif
+#ifndef WaypointLayer_paintThreed
+#define WaypointLayer_paintThreed AllBinaryLayer_paintThreed
+#endif
+#ifndef WaypointLayer_getX2
+#define WaypointLayer_getX2 AllBinaryLayer_getX2
+#endif
+#ifndef WaypointLayer_getY2
+#define WaypointLayer_getY2 AllBinaryLayer_getY2
+#endif
+#ifndef WaypointLayer_getZ2
+#define WaypointLayer_getZ2 AllBinaryLayer_getZ2
+#endif
+#ifndef WaypointLayer_getName
+#define WaypointLayer_getName AllBinaryLayer_getName
+#endif
+#ifndef WaypointLayer_setHalfWidth
+#define WaypointLayer_setHalfWidth AllBinaryLayer_setHalfWidth
+#endif
+#ifndef WaypointLayer_getHalfWidth
+#define WaypointLayer_getHalfWidth AllBinaryLayer_getHalfWidth
+#endif
+#ifndef WaypointLayer_setHalfHeight
+#define WaypointLayer_setHalfHeight AllBinaryLayer_setHalfHeight
+#endif
+#ifndef WaypointLayer_getHalfHeight
+#define WaypointLayer_getHalfHeight AllBinaryLayer_getHalfHeight
+#endif
+#ifndef WaypointLayer_getHalfDepth
+#define WaypointLayer_getHalfDepth AllBinaryLayer_getHalfDepth
+#endif
+#ifndef WaypointLayer_getViewPosition
+#define WaypointLayer_getViewPosition AllBinaryLayer_getViewPosition
+#endif
+#ifndef WaypointLayer_setViewPosition
+#define WaypointLayer_setViewPosition AllBinaryLayer_setViewPosition
+#endif
+#ifndef WaypointLayer_getGroupInterface
+#define WaypointLayer_getGroupInterface AllBinaryLayer_getGroupInterface
+#endif
+#ifndef WaypointLayer_implmentsTickableInterface
+#define WaypointLayer_implmentsTickableInterface AllBinaryLayer_implmentsTickableInterface
+#endif
+#ifndef WaypointLayer_implmentsGameInputInterface
+#define WaypointLayer_implmentsGameInputInterface AllBinaryLayer_implmentsGameInputInterface
+#endif
+#ifndef WaypointLayer_implmentsArtificialIntelligenceCompositeInterface
+#define WaypointLayer_implmentsArtificialIntelligenceCompositeInterface AllBinaryLayer_implmentsArtificialIntelligenceCompositeInterface
+#endif
+#ifndef WaypointLayer_implmentsCollidableInterface
+#define WaypointLayer_implmentsCollidableInterface AllBinaryLayer_implmentsCollidableInterface
+#endif
+#ifndef WaypointLayer_implementsThreedInterface
+#define WaypointLayer_implementsThreedInterface AllBinaryLayer_implementsThreedInterface
+#endif
+#ifndef WaypointLayer_getMultiPlayerType
+#define WaypointLayer_getMultiPlayerType AllBinaryLayer_getMultiPlayerType
+#endif
+#ifndef WaypointLayer_toStringAppend
+#define WaypointLayer_toStringAppend AllBinaryLayer_toStringAppend
+#endif
+#ifndef WaypointLayer_toString
+#define WaypointLayer_toString AllBinaryLayer_toString
+#endif
+#ifndef WaypointLayer_setSize
+#define WaypointLayer_setSize Layer_setSize
+#endif
+#ifndef WaypointLayer_getWidth
+#define WaypointLayer_getWidth Layer_getWidth
+#endif
+#ifndef WaypointLayer_getHeight
+#define WaypointLayer_getHeight Layer_getHeight
+#endif
+#ifndef WaypointLayer_getX
+#define WaypointLayer_getX Layer_getX
+#endif
+#ifndef WaypointLayer_getY
+#define WaypointLayer_getY Layer_getY
+#endif
+#ifndef WaypointLayer_isVisible
+#define WaypointLayer_isVisible Layer_isVisible
+#endif
+#ifndef WaypointLayer_move
+#define WaypointLayer_move Layer_move
+#endif
+#ifndef WaypointLayer_setPosition
+#define WaypointLayer_setPosition Layer_setPosition
+#endif
+#ifndef WaypointLayer_setVisible
+#define WaypointLayer_setVisible Layer_setVisible
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void WaypointLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

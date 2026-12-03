@@ -16,8 +16,12 @@
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif
@@ -262,7 +266,7 @@ void OpenGLCapabilities_initCapabilities(OpenGLCapabilities* this, GL10* gl) {
 
 
 static bool OpenGLCapabilities_isExtension(OpenGLCapabilities* this, OpenGLFeature* gameFeature) {
-        int32_t index = java_string_indexOf(this->glExtensions, OpenGLFeature_getName(gameFeature));
+        int32_t index = java_string_indexOf(this->glExtensions, Feature_getName(gameFeature));
         if (index >= 0) {
             return true;
         } else {

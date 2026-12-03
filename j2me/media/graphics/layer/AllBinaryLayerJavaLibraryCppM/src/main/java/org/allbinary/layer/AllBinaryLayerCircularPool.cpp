@@ -85,7 +85,7 @@ AllBinaryLayerCircularPool::AllBinaryLayerCircularPool(){
     auto AllBinaryLayerCircularPool::initAllBinaryLayerCircularPool(AllBinaryLayerFactoryInterface* allbinaryLayerFactoryInterface, int32_t total) -> void{
 this->circularIndexUtil= CircularIndexUtil::createInstance(total);
     
-this->OBJECT_ARRAY= std::vector<Object>(total);
+this->OBJECT_ARRAY= std::vector<Object*>(total);
     
 
 

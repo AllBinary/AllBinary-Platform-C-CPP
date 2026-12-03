@@ -10,9 +10,15 @@
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/media/audio/Sound.h"
+#if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
 #include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
 
 
 NullRTSLayer* NullRTSLayer_NULL_RTS_LAYER;

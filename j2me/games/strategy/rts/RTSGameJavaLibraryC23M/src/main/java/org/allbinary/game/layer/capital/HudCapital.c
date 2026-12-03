@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/capital/HudCapital.h"
 #include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
+#if __has_include("org/allbinary/game/layer/capital/Capital.h")
 #include "org/allbinary/game/layer/capital/Capital.h"
+#endif
 
 
 

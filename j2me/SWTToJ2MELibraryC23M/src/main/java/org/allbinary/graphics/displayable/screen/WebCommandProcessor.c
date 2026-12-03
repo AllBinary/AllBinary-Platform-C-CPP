@@ -7,7 +7,9 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h")
 #include "org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h"
+#endif
 
 
 static WebCommandProcessor* WebCommandProcessor_instance;

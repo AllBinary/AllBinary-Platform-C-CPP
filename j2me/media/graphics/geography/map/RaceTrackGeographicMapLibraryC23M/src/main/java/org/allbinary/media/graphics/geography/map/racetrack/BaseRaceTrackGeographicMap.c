@@ -10,56 +10,14 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/string/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/string/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/logic/communication/log/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/game/layer/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/game/layer/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/logic/string/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/logic/string/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/graphics/color/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringMaker.h")
-#include "org/allbinary/logic/string/StringMaker.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringMaker.h")
-#include "org/allbinary/logic/string/StringMaker.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringMaker.h")
-#include "org/allbinary/logic/string/StringMaker.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringMaker.h")
-#include "org/allbinary/logic/string/StringMaker.h"
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
@@ -97,6 +55,21 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
 #endif
@@ -126,6 +99,48 @@
 #endif
 #if __has_include("org/allbinary/graphics/color/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/graphics/color/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/string/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/string/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/logic/communication/log/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/game/layer/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/string/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/logic/string/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/graphics/color/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"

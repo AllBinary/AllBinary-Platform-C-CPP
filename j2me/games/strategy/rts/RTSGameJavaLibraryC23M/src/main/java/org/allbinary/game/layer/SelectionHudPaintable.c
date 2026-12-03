@@ -22,6 +22,9 @@
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
+#if __has_include("org/allbinary/animation/NullAnimationFactory.h")
+#include "org/allbinary/animation/NullAnimationFactory.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -96,8 +99,8 @@ static void SelectionHudPaintable_initFields(SelectionHudPaintable* this) {
     this->width = 0;
     this->height = 0;
     this->name = StringUtil_getInstance()->EMPTY_STRING;
-    this->animationInterface = JAVA_CALL(NullAnimationFactory_getFactoryInstance(), getInstance, 0);
-    this->backgroundColor = JAVA_CALL(BasicColorFactory_getInstance()->GREY, intValue);
+    this->animationInterface = NullAnimationFactory_getInstance(NullAnimationFactory_getFactoryInstance(), 0);
+    this->backgroundColor = BasicColor_intValue(BasicColorFactory_getInstance()->GREY);
 }
 
 

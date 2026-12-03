@@ -65,6 +65,12 @@ void RTSLayerCompositePaintable_setDownGradeCost(RTSLayerCompositePaintable* thi
 const char* RTSLayerCompositePaintable_getDownGradeCost(RTSLayerCompositePaintable* this);
 #define RTSLayerCompositePaintable_new1 RTSLayerCompositePaintable_new
 #define RTSLayerCompositePaintable_init1 RTSLayerCompositePaintable_init
+#ifndef RTSLayerCompositePaintable_setBasicColorP
+#define RTSLayerCompositePaintable_setBasicColorP Paintable_setBasicColorP
+#endif
+#ifndef RTSLayerCompositePaintable_paintThreed
+#define RTSLayerCompositePaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RTSLayerCompositePaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

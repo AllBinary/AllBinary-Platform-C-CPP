@@ -103,8 +103,23 @@ bool AllBinaryTiledLayer_isOnTileLayer(AllBinaryTiledLayer* this, int32_t column
 int32_t AllBinaryTiledLayer_getAnimatedTile(AllBinaryTiledLayer* this, int32_t animationTileIndex);
 #define AllBinaryTiledLayer_new5 AllBinaryTiledLayer_new
 #define AllBinaryTiledLayer_init5 AllBinaryTiledLayer_init
-#ifndef AllBinaryTiledLayer_setSize
-#define AllBinaryTiledLayer_setSize Layer_setSize
+#ifndef AllBinaryTiledLayer_setPosition
+#define AllBinaryTiledLayer_setPosition Layer_setPosition
+#endif
+#ifndef AllBinaryTiledLayer_moveDXY
+#define AllBinaryTiledLayer_moveDXY Layer_moveDXY
+#endif
+#ifndef AllBinaryTiledLayer_moveDXYZ
+#define AllBinaryTiledLayer_moveDXYZ Layer_moveDXYZ
+#endif
+#ifndef AllBinaryTiledLayer_getXP
+#define AllBinaryTiledLayer_getXP Layer_getXP
+#endif
+#ifndef AllBinaryTiledLayer_getYP
+#define AllBinaryTiledLayer_getYP Layer_getYP
+#endif
+#ifndef AllBinaryTiledLayer_getZP
+#define AllBinaryTiledLayer_getZP Layer_getZP
 #endif
 #ifndef AllBinaryTiledLayer_getWidth
 #define AllBinaryTiledLayer_getWidth Layer_getWidth
@@ -112,23 +127,23 @@ int32_t AllBinaryTiledLayer_getAnimatedTile(AllBinaryTiledLayer* this, int32_t a
 #ifndef AllBinaryTiledLayer_getHeight
 #define AllBinaryTiledLayer_getHeight Layer_getHeight
 #endif
-#ifndef AllBinaryTiledLayer_getX
-#define AllBinaryTiledLayer_getX Layer_getX
+#ifndef AllBinaryTiledLayer_getDepth
+#define AllBinaryTiledLayer_getDepth Layer_getDepth
 #endif
-#ifndef AllBinaryTiledLayer_getY
-#define AllBinaryTiledLayer_getY Layer_getY
+#ifndef AllBinaryTiledLayer_setVisible
+#define AllBinaryTiledLayer_setVisible Layer_setVisible
 #endif
 #ifndef AllBinaryTiledLayer_isVisible
 #define AllBinaryTiledLayer_isVisible Layer_isVisible
 #endif
-#ifndef AllBinaryTiledLayer_move
-#define AllBinaryTiledLayer_move Layer_move
+#ifndef AllBinaryTiledLayer_setLayerWidth
+#define AllBinaryTiledLayer_setLayerWidth Layer_setLayerWidth
 #endif
-#ifndef AllBinaryTiledLayer_setPosition
-#define AllBinaryTiledLayer_setPosition Layer_setPosition
+#ifndef AllBinaryTiledLayer_setLayerHeight
+#define AllBinaryTiledLayer_setLayerHeight Layer_setLayerHeight
 #endif
-#ifndef AllBinaryTiledLayer_setVisible
-#define AllBinaryTiledLayer_setVisible Layer_setVisible
+#ifndef AllBinaryTiledLayer_toStringAppend
+#define AllBinaryTiledLayer_toStringAppend Layer_toStringAppend
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void AllBinaryTiledLayer_staticInit(void);

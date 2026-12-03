@@ -28,6 +28,18 @@ OpenGLImageUtil* OpenGLImageUtil_new(void);
 void OpenGLImageUtil_init(OpenGLImageUtil* this);
 
 OpenGLImageUtil* OpenGLImageUtil_getInstance(void);
+#ifndef OpenGLImageUtil_paint
+#define OpenGLImageUtil_paint OpenGLImageUtilBase_paint
+#endif
+#ifndef OpenGLImageUtil_paint
+#define OpenGLImageUtil_paint OpenGLImageUtilBase_paint
+#endif
+#ifndef OpenGLImageUtil_createImage
+#define OpenGLImageUtil_createImage OpenGLImageUtilBase_createImage
+#endif
+#ifndef OpenGLImageUtil_createImageFromInputStream
+#define OpenGLImageUtil_createImageFromInputStream OpenGLImageUtilBase_createImageFromInputStream
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OpenGLImageUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

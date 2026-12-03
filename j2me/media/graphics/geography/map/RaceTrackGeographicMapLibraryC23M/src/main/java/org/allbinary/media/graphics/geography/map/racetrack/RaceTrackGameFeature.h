@@ -45,14 +45,17 @@ RaceTrackGameFeature* RaceTrackGameFeature_new(const char* name);
 void RaceTrackGameFeature_init(RaceTrackGameFeature* this, const char* name);
 #define RaceTrackGameFeature_new1 RaceTrackGameFeature_new
 #define RaceTrackGameFeature_init1 RaceTrackGameFeature_init
-#ifndef RaceTrackGameFeature_getName
-#define RaceTrackGameFeature_getName Feature_getName
+#ifndef RaceTrackGameFeature_getInstance
+#define RaceTrackGameFeature_getInstance Feature_getInstance
+#endif
+#ifndef RaceTrackGameFeature_add
+#define RaceTrackGameFeature_add Feature_add
 #endif
 #ifndef RaceTrackGameFeature_toString
 #define RaceTrackGameFeature_toString Feature_toString
 #endif
-#ifndef RaceTrackGameFeature_getInstance
-#define RaceTrackGameFeature_getInstance Feature_getInstance
+#ifndef RaceTrackGameFeature_getName
+#define RaceTrackGameFeature_getName Feature_getName
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RaceTrackGameFeature_staticInit(void);

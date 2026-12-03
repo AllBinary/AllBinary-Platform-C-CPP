@@ -3,9 +3,15 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
 #include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayer.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif

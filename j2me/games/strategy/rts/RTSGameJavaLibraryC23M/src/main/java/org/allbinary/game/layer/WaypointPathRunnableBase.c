@@ -2,8 +2,12 @@
 #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/math/LayerDistanceUtil.h"
+#if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
 
 
 

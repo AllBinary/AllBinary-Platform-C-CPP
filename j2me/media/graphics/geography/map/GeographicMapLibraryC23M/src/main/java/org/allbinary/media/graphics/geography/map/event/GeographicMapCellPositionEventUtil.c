@@ -2,8 +2,12 @@
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventUtil.h"
 #include "org/allbinary/graphics/CellPositionFactory.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h")
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h")
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h"
+#endif
 #if __has_include("org/allbinary/graphics/CellPositionFactory.h")
 #include "org/allbinary/graphics/CellPositionFactory.h"
 #endif

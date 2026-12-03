@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
 
 
 

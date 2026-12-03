@@ -33,14 +33,8 @@
 #if __has_include("org/allbinary/graphics/draw/Animation.h")
 #include "org/allbinary/graphics/draw/Animation.h"
 #endif
-#if __has_include("java/util/Animation.h")
-#include "java/util/Animation.h"
-#elif __has_include("java/io/Animation.h")
-#include "java/io/Animation.h"
-#elif __has_include("java/lang/reflect/Animation.h")
-#include "java/lang/reflect/Animation.h"
-#elif __has_include("java/net/Animation.h")
-#include "java/net/Animation.h"
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
 #endif
 
 
@@ -104,9 +98,9 @@ void WaypointInfoHudPaintable_updateMeasurement(WaypointInfoHudPaintable* this, 
 
 void WaypointInfoHudPaintable_updateSelectionInfo(WaypointInfoHudPaintable* this) {
         RTSLayer* rtsLayer = ((RTSLayer*) this->rtsLayerP);
-        SelectionHudPaintable_setName((void*) this, MultiPlayerGameLayer_getName(rtsLayer));
+        SelectionHudPaintable_setName((void*) this, AllBinaryLayer_getName(rtsLayer));
         SelectionHudPaintable_setAnimationInterface((void*) this, RTSLayer_getVerticleBuildAnimationInterface(rtsLayer));
-        KeyValueDrawString_update(this->keyvalueDrawString, PathFindingLayerInterface_getName(RTSLayer_getParentLayer(rtsLayer)));
+        KeyValueDrawString_update(this->keyvalueDrawString, NamedInterface_getName(RTSLayer_getParentLayer(rtsLayer)));
 }
 
 

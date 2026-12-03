@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/pickup/RaceTrackPickupLayerFactory.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/layer/pickup/RaceTrackPickupLayer.h")
 #include "org/allbinary/game/layer/pickup/RaceTrackPickupLayer.h"
+#endif
 
 
 

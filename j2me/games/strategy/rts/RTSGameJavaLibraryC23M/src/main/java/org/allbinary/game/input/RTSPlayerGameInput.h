@@ -137,6 +137,54 @@ bool RTSPlayerGameInput_isIsSingleKeyProcessing(RTSPlayerGameInput* this);
 ScrollMapPlayerGameInput* RTSPlayerGameInput_getScrollPlayerGameInput(RTSPlayerGameInput* this);
 #define RTSPlayerGameInput_new7 RTSPlayerGameInput_new
 #define RTSPlayerGameInput_init7 RTSPlayerGameInput_init
+#ifndef RTSPlayerGameInput_onPressGameKeyEvent
+#define RTSPlayerGameInput_onPressGameKeyEvent PlayerGameInput_onPressGameKeyEvent
+#endif
+#ifndef RTSPlayerGameInput_onDownGameKeyEvent
+#define RTSPlayerGameInput_onDownGameKeyEvent PlayerGameInput_onDownGameKeyEvent
+#endif
+#ifndef RTSPlayerGameInput_onDownKeyEvent
+#define RTSPlayerGameInput_onDownKeyEvent PlayerGameInput_onDownKeyEvent
+#endif
+#ifndef RTSPlayerGameInput_onDownKey
+#define RTSPlayerGameInput_onDownKey PlayerGameInput_onDownKey
+#endif
+#ifndef RTSPlayerGameInput_onUpGameKeyEvent
+#define RTSPlayerGameInput_onUpGameKeyEvent PlayerGameInput_onUpGameKeyEvent
+#endif
+#ifndef RTSPlayerGameInput_onUpKeyEvent
+#define RTSPlayerGameInput_onUpKeyEvent PlayerGameInput_onUpKeyEvent
+#endif
+#ifndef RTSPlayerGameInput_onEvent
+#define RTSPlayerGameInput_onEvent PlayerGameInput_onEvent
+#endif
+#ifndef RTSPlayerGameInput_getPlayerInputId
+#define RTSPlayerGameInput_getPlayerInputId PlayerGameInput_getPlayerInputId
+#endif
+#ifndef RTSPlayerGameInput_add
+#define RTSPlayerGameInput_add GameInput_add
+#endif
+#ifndef RTSPlayerGameInput_addForRemoval
+#define RTSPlayerGameInput_addForRemoval GameInput_addForRemoval
+#endif
+#ifndef RTSPlayerGameInput_isForRemoval
+#define RTSPlayerGameInput_isForRemoval GameInput_isForRemoval
+#endif
+#ifndef RTSPlayerGameInput_clear
+#define RTSPlayerGameInput_clear GameInput_clear
+#endif
+#ifndef RTSPlayerGameInput_removeNonAIInputGameKeyEvents
+#define RTSPlayerGameInput_removeNonAIInputGameKeyEvents GameInput_removeNonAIInputGameKeyEvents
+#endif
+#ifndef RTSPlayerGameInput_update
+#define RTSPlayerGameInput_update GameInput_update
+#endif
+#ifndef RTSPlayerGameInput_getRemovalGameKeyEventList
+#define RTSPlayerGameInput_getRemovalGameKeyEventList GameInput_getRemovalGameKeyEventList
+#endif
+#ifndef RTSPlayerGameInput_getGameKeyEventList
+#define RTSPlayerGameInput_getGameKeyEventList GameInput_getGameKeyEventList
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RTSPlayerGameInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

@@ -45,11 +45,11 @@ SteeringVisitor* SteeringVisitor_new(void);
 void SteeringVisitor_init(SteeringVisitor* this);
 
 BasicArrayList* SteeringVisitor_getList(SteeringVisitor* this);
-#ifndef SteeringVisitor_getInstance
-#define SteeringVisitor_getInstance Visitor_getInstance
-#endif
 #ifndef SteeringVisitor_visit
 #define SteeringVisitor_visit Visitor_visit
+#endif
+#ifndef SteeringVisitor_getInstance
+#define SteeringVisitor_getInstance Visitor_getInstance
 #endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SteeringVisitor_staticInit(void);

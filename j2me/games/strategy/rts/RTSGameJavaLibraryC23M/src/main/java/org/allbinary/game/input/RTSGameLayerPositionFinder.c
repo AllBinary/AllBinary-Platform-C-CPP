@@ -3,7 +3,9 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#if __has_include("org/allbinary/game/input/LayerPositionFinderInterface.h")
 #include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #endif

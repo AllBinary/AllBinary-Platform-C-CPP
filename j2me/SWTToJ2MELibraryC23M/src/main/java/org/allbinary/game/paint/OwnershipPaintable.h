@@ -75,6 +75,9 @@ BasicColor* OwnershipPaintable_getBasicColorP(OwnershipPaintable* this);
 void OwnershipPaintable_paint(OwnershipPaintable* this, Graphics* graphics);
 #define OwnershipPaintable_new0 OwnershipPaintable_new
 #define OwnershipPaintable_init0 OwnershipPaintable_init
+#ifndef OwnershipPaintable_paintThreed
+#define OwnershipPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OwnershipPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

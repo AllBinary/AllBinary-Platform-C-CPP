@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/graphics/geography/map/drop/NullDropCellPositionGenerator.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h")
 #include "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h"
+#endif
 
 
 static NullDropCellPositionGenerator* NullDropCellPositionGenerator_instance;

@@ -32,17 +32,39 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
 #include "org/allbinary/string/CommonLabels.h"
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h")
 #include "org/allbinary/game/input/ScrollMapPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/LayerPositionFinderInterface.h")
 #include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerLeftGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerRightGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerFireGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerFireGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorUtil.h")
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif
@@ -157,14 +179,8 @@
 #if __has_include("org/allbinary/string/ScrollSelectionForm.h")
 #include "org/allbinary/string/ScrollSelectionForm.h"
 #endif
-#if __has_include("java/util/ScrollSelectionForm.h")
-#include "java/util/ScrollSelectionForm.h"
-#elif __has_include("java/io/ScrollSelectionForm.h")
-#include "java/io/ScrollSelectionForm.h"
-#elif __has_include("java/lang/reflect/ScrollSelectionForm.h")
-#include "java/lang/reflect/ScrollSelectionForm.h"
-#elif __has_include("java/net/ScrollSelectionForm.h")
-#include "java/net/ScrollSelectionForm.h"
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #endif
 #if __has_include("org/allbinary/game/input/ScrollSelectionForm.h")
 #include "org/allbinary/game/input/ScrollSelectionForm.h"
@@ -265,14 +281,8 @@
 #if __has_include("org/allbinary/string/ScrollSelectionForm.h")
 #include "org/allbinary/string/ScrollSelectionForm.h"
 #endif
-#if __has_include("java/util/ScrollSelectionForm.h")
-#include "java/util/ScrollSelectionForm.h"
-#elif __has_include("java/io/ScrollSelectionForm.h")
-#include "java/io/ScrollSelectionForm.h"
-#elif __has_include("java/lang/reflect/ScrollSelectionForm.h")
-#include "java/lang/reflect/ScrollSelectionForm.h"
-#elif __has_include("java/net/ScrollSelectionForm.h")
-#include "java/net/ScrollSelectionForm.h"
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
@@ -289,8 +299,107 @@
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
-#if __has_include("org/allbinary/media/audio/SecondaryPlayerQueueFactory.h")
-#include "org/allbinary/media/audio/SecondaryPlayerQueueFactory.h"
+#if __has_include("org/allbinary/game/input/PlayerQueue.h")
+#include "org/allbinary/game/input/PlayerQueue.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PlayerQueue.h")
+#include "javax/microedition/lcdui/PlayerQueue.h"
+#endif
+#if __has_include("javax/microedition/lcdui/PlayerQueue.h")
+#include "javax/microedition/lcdui/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/util/PlayerQueue.h")
+#include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/PlayerQueue.h")
+#include "org/allbinary/game/configuration/feature/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/PlayerQueue.h")
+#include "org/allbinary/game/configuration/feature/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PlayerQueue.h")
+#include "org/allbinary/game/displayable/canvas/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PlayerQueue.h")
+#include "org/allbinary/game/input/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayerQueue.h")
+#include "org/allbinary/game/input/form/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerQueue.h")
+#include "org/allbinary/game/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/PlayerQueue.h")
+#include "org/allbinary/game/layer/special/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/PlayerQueue.h")
+#include "org/allbinary/graphics/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/PlayerQueue.h")
+#include "org/allbinary/graphics/color/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/event/PlayerQueue.h")
+#include "org/allbinary/graphics/displayable/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/PlayerQueue.h")
+#include "org/allbinary/input/motion/gesture/observer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/layer/PlayerQueue.h")
+#include "org/allbinary/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/layer/PlayerQueue.h")
+#include "org/allbinary/layer/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PlayerQueue.h")
+#include "org/allbinary/logic/string/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/string/PlayerQueue.h")
+#include "org/allbinary/logic/string/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/PlayerQueue.h")
+#include "org/allbinary/media/graphics/geography/map/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/string/PlayerQueue.h")
+#include "org/allbinary/string/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
@@ -421,10 +530,10 @@ void RTSPlayerGameInput_setAllBinaryGameLayerManager(RTSPlayerGameInput* this, A
 
 void RTSPlayerGameInput_onDisplayChangeEvent(RTSPlayerGameInput* this, DisplayChangeEvent* displayChangeEvent) {
         JAVA_TRY {
-            JAVA_CALL(this->base.logUtil, putF, this->base.commonStrings->START, this, "onDisplayChangeEvent");
+            LogUtil_putF(this->base.base.logUtil, this->base.base.commonStrings->START, this, "onDisplayChangeEvent");
             RTSLayerInfoPaintable_update(RTSPlayerGameInput_getRTSLayerInfoPaintable(this));
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, "onDisplayChangeEvent", e);
+            LogUtil_put(this->base.base.logUtil, this->base.base.commonStrings->EXCEPTION, this, "onDisplayChangeEvent", e);
         } JAVA_END_TRY;
 }
 
@@ -473,12 +582,12 @@ void RTSPlayerGameInput_processInput(RTSPlayerGameInput* this, AllBinaryLayerMan
                 GameInputProcessor_processEvent(this->removeInputProcessorArray[key], layerManager, gameKeyEvent);
             }
             if (RTSPlayerGameInput_isIsSingleKeyProcessing(this)) {
-                PlayerGameInput_clear((void*) this);
+                GameInput_clear((void*) this);
             } else {
-                PlayerGameInput_update((void*) this);
+                GameInput_update((void*) this);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, this->base.gameInputStrings->PROCESS_INPUT, e);
+            LogUtil_put(this->base.base.logUtil, this->base.base.commonStrings->EXCEPTION, this, this->base.gameInputStrings->PROCESS_INPUT, e);
         } JAVA_END_TRY;
 }
 
@@ -498,7 +607,7 @@ void RTSPlayerGameInput_select(RTSPlayerGameInput* this, MotionGestureEvent* mot
         int32_t y = GPoint_getY(point) + AllBinaryTiledLayer_getYP(allBinaryTiledLayer);
         GeographicMapCellPosition* geographicMapCellPosition = BasicGeographicMap_getCellPositionAtXYNoThrow(geographicMapInterface, x, y);
         if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
-            SecondaryPlayerQueueFactory_add(SecondaryPlayerQueueFactory_getInstance(), SelectSound_getInstance());
+            PlayerQueue_add(SecondaryPlayerQueueFactory_getInstance(), SelectSound_getInstance());
             AllBinaryLayer* layer = LayerPositionFinderInterface_getLayerInterface(this->layerPositionFinderInterface, geographicMapCellPosition);
             if (layer == (AllBinaryLayer_staticInit(), AllBinaryLayer_NULL_ALLBINARY_LAYER)) {
                 layer = CollidableDestroyableDamageableLayer_getNullInstance();
@@ -509,7 +618,7 @@ void RTSPlayerGameInput_select(RTSPlayerGameInput* this, MotionGestureEvent* mot
             RTSPlayerGameInput_setSelectedRTSLayer(this, foundRTSLayer, geographicMapCellPosition);
         } else {
             CommonLabels* commonLabels = CommonLabels_getInstance();
-            JAVA_CALL(this->base.logUtil, putF, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), "Off Of Map -"), commonLabels->WIDTH_LABEL), Layer_getWidth(allBinaryTiledLayer)), commonLabels->HEIGHT_LABEL), Layer_getHeight(allBinaryTiledLayer))), this, "select");
+            LogUtil_putF(this->base.base.logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), "Off Of Map -"), commonLabels->WIDTH_LABEL), Layer_getWidth(allBinaryTiledLayer)), commonLabels->HEIGHT_LABEL), Layer_getHeight(allBinaryTiledLayer))), this, "select");
         }
 }
 
@@ -525,16 +634,16 @@ void RTSPlayerGameInput_paint(RTSPlayerGameInput* this, Graphics* graphics) {
         GeographicMapCompositeInterface* geographicMapCompositeInterface = ((GeographicMapCompositeInterface*) AllBinaryGameCanvas_getLayerManager(this->gameCanvas));
         BasicGeographicMap* geographicMapInterface = GeographicMapCompositeInterface_getGeographicMapInterface(geographicMapCompositeInterface)[0];
         AllBinaryTiledLayer* allBinaryTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface);
-        Graphics_setColor(graphics, JAVA_CALL(BasicColorFactory_getInstance()->GREEN, intValue));
+        Graphics_setColor(graphics, BasicColor_intValue(BasicColorFactory_getInstance()->GREEN));
         BasicArrayList* list = SelectedRTSLayersPlayerGameInput_getPaintSelectedRTSLayersList(RTSPlayerGameInput_getSelectedBuildingPlayerGameInput(this));
         int32_t width = 0;
         int32_t height = 0;
         if (BasicArrayList_size(list) > 0) {
             for (int32_t index = BasicArrayList_size(list) - 1; index >= 0; index--) {
                 RTSLayer* rtsLayer = ((RTSLayer*) BasicArrayList_get(list, index));
-                width = MultiPlayerGameLayer_getWidth(rtsLayer);
-                height = MultiPlayerGameLayer_getHeight(rtsLayer);
-                Graphics_drawRect(graphics, MultiPlayerGameLayer_getXP(rtsLayer) - AllBinaryTiledLayer_getXP(allBinaryTiledLayer), MultiPlayerGameLayer_getYP(rtsLayer) - AllBinaryTiledLayer_getYP(allBinaryTiledLayer), width, height);
+                width = AllBinaryLayer_getWidth(rtsLayer);
+                height = AllBinaryLayer_getHeight(rtsLayer);
+                Graphics_drawRect(graphics, AllBinaryLayer_getXP(rtsLayer) - AllBinaryTiledLayer_getXP(allBinaryTiledLayer), AllBinaryLayer_getYP(rtsLayer) - AllBinaryTiledLayer_getYP(allBinaryTiledLayer), width, height);
             }
         } else if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             GPoint* point = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
@@ -560,7 +669,7 @@ RTSFormInput* RTSPlayerGameInput_getSelectedRtsFormInput(RTSPlayerGameInput* thi
 
 
 void RTSPlayerGameInput_setSelectedRtsFormInput(RTSPlayerGameInput* this, RTSFormInput* selectedRtsFormInput) {
-        JAVA_CALL(this->base.logUtil, putF, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "RTSFormInput: "), StringUtil_toString(StringUtil_getInstance(), selectedRtsFormInput))), this, "setSelectedRtsFormInput");
+        LogUtil_putF(this->base.base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "RTSFormInput: "), StringUtil_toString(StringUtil_getInstance(), selectedRtsFormInput))), this, "setSelectedRtsFormInput");
         this->selectedRtsFormInput = selectedRtsFormInput;
 }
 

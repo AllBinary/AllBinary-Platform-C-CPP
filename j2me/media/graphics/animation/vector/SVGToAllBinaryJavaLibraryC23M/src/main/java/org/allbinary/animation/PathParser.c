@@ -2,8 +2,12 @@
 #include "org/allbinary/animation/PathParser.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/animation/FixedPoint.h")
 #include "org/allbinary/animation/FixedPoint.h"
+#endif
+#if __has_include("org/allbinary/animation/PGUtil.h")
 #include "org/allbinary/animation/PGUtil.h"
+#endif
 
 
 

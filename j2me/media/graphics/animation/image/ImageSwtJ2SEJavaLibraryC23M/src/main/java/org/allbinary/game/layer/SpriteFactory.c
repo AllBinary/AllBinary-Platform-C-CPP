@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "javax/microedition/lcdui/game/Sprite.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/game/layer/SpriteFactoryInterface.h")
 #include "org/allbinary/game/layer/SpriteFactoryInterface.h"
+#endif
 
 
 static SpriteFactory* SpriteFactory_instance;

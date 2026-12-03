@@ -14,7 +14,9 @@
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
+#if __has_include("org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h")
 #include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif
@@ -62,6 +64,9 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h")
 #include "org/allbinary/media/graphics/geography/map/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"

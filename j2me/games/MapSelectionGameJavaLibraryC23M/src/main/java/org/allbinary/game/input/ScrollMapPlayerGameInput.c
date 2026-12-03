@@ -14,14 +14,30 @@
 #include "org/allbinary/layer/event/ScrollMapEventHandler.h"
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapUpGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapUpGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapDownGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapDownGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapRightGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapLeftGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorUtil.h")
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif
@@ -153,7 +169,7 @@ static void ScrollMapPlayerGameInput_move(ScrollMapPlayerGameInput* this, int32_
         AllBinaryTiledLayer* terrainTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(this->geographicMapInterface);
         AllBinaryTiledLayer_moveDXY(terrainTiledLayer, -dx, -dy);
         ScrollMapEvent_setDxDy(this->scrollMapEvent, -dx, -dy);
-        ScrollMapEventHandler_fireEvent(ScrollMapEventHandler_getInstance(), this->scrollMapEvent);
+        BasicEventHandler_fireEvent(ScrollMapEventHandler_getInstance(), this->scrollMapEvent);
 }
 
 
@@ -183,13 +199,13 @@ void ScrollMapPlayerGameInput_scrollY(ScrollMapPlayerGameInput* this, int32_t an
         AllBinaryTiledLayer* terrainTiledLayer = BasicGeographicMap_getAllBinaryTiledLayer(this->geographicMapInterface);
         DisplayInfoSingleton* displayInfo = DisplayInfoSingleton_getInstance();
         if (anchor == (Graphics_staticInit(), Graphics_TOP)) {
-            JAVA_CALL(this->base.logUtil, putF, "Top", this, "scrollY");
+            LogUtil_putF(this->base.base.logUtil, "Top", this, "scrollY");
         } else if (anchor == (Graphics_staticInit(), Graphics_BOTTOM)) {
-            JAVA_CALL(this->base.logUtil, putF, "Bottom", this, "scrollY");
+            LogUtil_putF(this->base.base.logUtil, "Bottom", this, "scrollY");
             int32_t diffY = (Layer_getHeight(terrainTiledLayer) - DisplayInfoSingleton_getLastHeight(displayInfo));
             ScrollMapPlayerGameInput_move(this, 0, diffY);
         } else if (anchor == (Graphics_staticInit(), Graphics_VCENTER)) {
-            JAVA_CALL(this->base.logUtil, putF, "Center", this, "scrollY");
+            LogUtil_putF(this->base.base.logUtil, "Center", this, "scrollY");
             int32_t diffY = (Layer_getHeight(terrainTiledLayer) - DisplayInfoSingleton_getLastHeight(displayInfo)) / 2;
             ScrollMapPlayerGameInput_move(this, 0, diffY);
         } else {
@@ -260,12 +276,12 @@ void ScrollMapPlayerGameInput_processInput(ScrollMapPlayerGameInput* this, AllBi
                 ScrollMapPlayerGameInput_processInputKey(this, key);
             }
             if (this->isSingleKeyProcessing) {
-                PlayerGameInput_clear((void*) this);
+                GameInput_clear((void*) this);
             } else {
-                PlayerGameInput_update((void*) this);
+                GameInput_update((void*) this);
             }
         } JAVA_CATCH(Exception, e) {
-            JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, this->base.gameInputStrings->PROCESS_INPUT, e);
+            LogUtil_put(this->base.base.logUtil, this->base.base.commonStrings->EXCEPTION, this, this->base.gameInputStrings->PROCESS_INPUT, e);
         } JAVA_END_TRY;
 }
 

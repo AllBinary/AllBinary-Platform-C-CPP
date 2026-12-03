@@ -91,6 +91,12 @@ const char* PreGameSelectionGameInputProcessor_getName(PreGameSelectionGameInput
 PlayerGameInput* PreGameSelectionGameInputProcessor_getPlayerGameInput(PreGameSelectionGameInputProcessor* this);
 #define PreGameSelectionGameInputProcessor_new4 PreGameSelectionGameInputProcessor_new
 #define PreGameSelectionGameInputProcessor_init4 PreGameSelectionGameInputProcessor_init
+#ifndef PreGameSelectionGameInputProcessor_getInstance
+#define PreGameSelectionGameInputProcessor_getInstance Processor_getInstance
+#endif
+#ifndef PreGameSelectionGameInputProcessor_processt
+#define PreGameSelectionGameInputProcessor_processt Processor_processt
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PreGameSelectionGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
@@ -118,6 +124,18 @@ void PreGameSelectionRunnable_init(PreGameSelectionRunnable* this, PreGameSelect
 void PreGameSelectionRunnable_run(PreGameSelectionRunnable* this);
 #define PreGameSelectionRunnable_new1 PreGameSelectionRunnable_new
 #define PreGameSelectionRunnable_init1 PreGameSelectionRunnable_init
+#ifndef PreGameSelectionRunnable_setThread
+#define PreGameSelectionRunnable_setThread ABRunnable_setThread
+#endif
+#ifndef PreGameSelectionRunnable_isRunning
+#define PreGameSelectionRunnable_isRunning ABRunnable_isRunning
+#endif
+#ifndef PreGameSelectionRunnable_setRunning
+#define PreGameSelectionRunnable_setRunning ABRunnable_setRunning
+#endif
+#ifndef PreGameSelectionRunnable_getType
+#define PreGameSelectionRunnable_getType ABRunnable_getType
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void PreGameSelectionRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)

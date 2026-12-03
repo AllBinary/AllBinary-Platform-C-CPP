@@ -5,8 +5,12 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderUpdater.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderStrings.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderStrings.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

@@ -109,6 +109,9 @@ int32_t SelectionHudPaintable_getX(SelectionHudPaintable* this);
 void SelectionHudPaintable_paint(SelectionHudPaintable* this, Graphics* graphics);
 #define SelectionHudPaintable_new0 SelectionHudPaintable_new
 #define SelectionHudPaintable_init0 SelectionHudPaintable_init
+#ifndef SelectionHudPaintable_paintThreed
+#define SelectionHudPaintable_paintThreed Paintable_paintThreed
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SelectionHudPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
