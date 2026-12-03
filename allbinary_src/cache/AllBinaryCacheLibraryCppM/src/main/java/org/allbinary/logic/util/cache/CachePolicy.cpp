@@ -74,7 +74,6 @@ this->setMaxSize(maxSize);
                         
                         
                         return this->maxTime;
-    
 }
 
 
@@ -92,7 +91,6 @@ this->maxTime= maxTime;
                         
                         
                         return this->maxSize;
-    
 }
 
 
@@ -110,7 +108,6 @@ this->maxSize= maxSize;
                         
                         
                         return this->name;
-    
 }
 
 

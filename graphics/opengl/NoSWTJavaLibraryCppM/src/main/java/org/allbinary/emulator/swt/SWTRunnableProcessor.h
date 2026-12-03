@@ -32,7 +32,7 @@
             #include "java/lang/String.h"
 
         
-class Display;
+class EclipseDisplay;
 
 
 
@@ -68,7 +68,8 @@ class SWTRunnableProcessor: public SWTProcessor {
             
     public: SWTRunnableProcessor();
         
-    public: void process(Display* display);
+    public: void process(EclipseDisplay* display);
+
 
 };
 
@@ -80,8 +81,8 @@ class SWTRunnableProcessor: public SWTProcessor {
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_EMULATOR_SWT_SWTRUNNABLEPROCESSOR_H_COMPLETE)
         #define ORG_ALLBINARY_EMULATOR_SWT_SWTRUNNABLEPROCESSOR_H_COMPLETE
-        #if __has_include(<org/eclipse/swt/widgets/Display.h>)
-#include <org/eclipse/swt/widgets/Display.h>
+        #if __has_include(<org/eclipse/swt/widgets/EclipseDisplay.h>)
+#include <org/eclipse/swt/widgets/EclipseDisplay.h>
 #endif
 #if __has_include("org/allbinary/emulator/swt/SWTProcessor.h")
 #include "org/allbinary/emulator/swt/SWTProcessor.h"

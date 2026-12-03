@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+        #if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
+#include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#elif __has_include("BaseTouchInput.h")
+#include "BaseTouchInput.h"
+#endif
 
 
 BasicTouchButtonsBuilder::BasicTouchButtonsBuilder() : logUtil(LogUtil::getInstance()) {
@@ -85,7 +89,6 @@ BasicTouchButtonsBuilder* BasicTouchButtonsBuilder::SINGLETON = BasicTouchButton
                         
                         
                         return BasicTouchButtonsBuilder::SINGLETON;
-    
 }
 
 
@@ -104,7 +107,6 @@ BasicTouchButtonsBuilder* BasicTouchButtonsBuilder::SINGLETON = BasicTouchButton
                         
                         
                         return list;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -118,7 +120,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->GE
                         
                         
                         return BasicArrayListUtil::getInstance()->getImmutableInstance();;
-    
 }
 
 }

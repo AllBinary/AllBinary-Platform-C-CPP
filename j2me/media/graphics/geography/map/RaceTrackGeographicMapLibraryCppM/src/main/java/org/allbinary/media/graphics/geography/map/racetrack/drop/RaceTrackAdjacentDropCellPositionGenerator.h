@@ -81,7 +81,11 @@ template<typename T1, typename T2> class ABHashtable;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.h") && __has_include("RaceTrackAdjacentDropLayerFactory.h")
+#include "RaceTrackAdjacentDropLayerFactory.h"
+#else
 class RaceTrackAdjacentDropLayerFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -117,6 +121,7 @@ private: RaceTrackAdjacentDropCellPositionGenerator();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void drop(AllBinaryLayerManager* allBinaryLayerManager, int32_t index);
+
 
 };
 

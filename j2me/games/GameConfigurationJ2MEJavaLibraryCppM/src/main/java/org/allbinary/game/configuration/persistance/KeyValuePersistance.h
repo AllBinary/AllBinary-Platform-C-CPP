@@ -72,9 +72,21 @@ class HashtableUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
+#if !__has_include("org/allbinary/game/configuration/persistance/NullRecordStore.h") && __has_include("NullRecordStore.h")
+#include "NullRecordStore.h"
+#else
 class NullRecordStore;
+#endif
+#if !__has_include("org/allbinary/game/configuration/persistance/NullRecordFilter.h") && __has_include("NullRecordFilter.h")
+#include "NullRecordFilter.h"
+#else
 class NullRecordFilter;
+#endif
+#if !__has_include("org/allbinary/game/configuration/persistance/NullRecordComparator.h") && __has_include("NullRecordComparator.h")
+#include "NullRecordComparator.h"
+#else
 class NullRecordComparator;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -99,6 +111,7 @@ class KeyValuePersistance: public BasicPersitance {
     public: void save(AbeClientInformationInterface* abeClientInformation, ABHashtable<Object*, Object*>* hashtable);
 
     public: ABHashtable<Object*, Object*>* get(int32_t index);
+
 
 };
 

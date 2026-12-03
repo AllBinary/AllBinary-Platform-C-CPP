@@ -92,7 +92,6 @@ this->imageArray= imageArray;
                         
                         
                         return this->imageArray;
-    
 }
 
 
@@ -104,7 +103,6 @@ this->imageArray= imageArray;
                         
                         
                         return AngleInfo::getInstance(this->angleIncrement);;
-    
 }
 
 
@@ -122,7 +120,6 @@ this->totalAngle= totalAngle;
                         
                         
                         return this->totalAngle;
-    
 }
 
 
@@ -140,7 +137,6 @@ this->dx= dx;
                         
                         
                         return this->dx;
-    
 }
 
 
@@ -158,7 +154,6 @@ this->dy= dy;
                         
                         
                         return this->dy;
-    
 }
 
 

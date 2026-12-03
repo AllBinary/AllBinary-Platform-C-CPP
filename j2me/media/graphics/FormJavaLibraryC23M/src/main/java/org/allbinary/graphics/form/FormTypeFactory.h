@@ -28,9 +28,6 @@
 typedef struct FormType FormType;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/graphics/form/FormType.h")
-#include "org/allbinary/graphics/form/FormType.h"
-#endif
 
 typedef struct FormTypeFactory FormTypeFactory;
 struct FormTypeFactory {
@@ -52,6 +49,10 @@ FormType* FormTypeFactory_getFormType(FormTypeFactory* this);
 void FormTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void FormTypeFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/form/FormType.h")
+#include "org/allbinary/graphics/form/FormType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_FORMTYPEFACTORY_H

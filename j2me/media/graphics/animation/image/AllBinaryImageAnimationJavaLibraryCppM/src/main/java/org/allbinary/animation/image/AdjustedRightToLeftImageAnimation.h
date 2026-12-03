@@ -75,6 +75,7 @@ public: AdjustedRightToLeftImageAnimation(Image* image, int32_t dx, int32_t dy, 
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

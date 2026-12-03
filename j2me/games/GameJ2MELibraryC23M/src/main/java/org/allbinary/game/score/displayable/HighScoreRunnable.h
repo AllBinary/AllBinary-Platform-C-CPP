@@ -33,9 +33,6 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
 typedef struct ARunnable ARunnable;
 #include "org/allbinary/thread/ARunnable.h"
-#if __has_include("org/allbinary/game/score/displayable/HighScoresCanvas.h")
-#include "org/allbinary/game/score/displayable/HighScoresCanvas.h"
-#endif
 
 typedef struct HighScoreRunnable HighScoreRunnable;
 struct HighScoreRunnable {
@@ -55,6 +52,10 @@ void HighScoreRunnable_run(HighScoreRunnable* this);
 void HighScoreRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoreRunnable_register(void);
+
+#if __has_include("org/allbinary/game/score/displayable/HighScoresCanvas.h")
+#include "org/allbinary/game/score/displayable/HighScoresCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCORERUNNABLE_H

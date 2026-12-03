@@ -70,6 +70,7 @@ public: IndexedAnimationBehavior(int32_t loopTotal, int64_t frameDelayTime);
 
     public: void reset();
 
+
 };
 
             

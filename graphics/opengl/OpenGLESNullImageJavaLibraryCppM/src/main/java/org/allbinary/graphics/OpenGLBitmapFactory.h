@@ -18,8 +18,6 @@
             #include "java/lang/String.h"
 
         
-            #include "java/lang/Object.h"
-        
 #include <java/io/IOException.h>
 #include <java/io/InputStream.h>
 class Image;
@@ -44,15 +42,22 @@ class PlatformBitmapBase;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //class Config;
+        #if !__has_include("org/allbinary/graphics/OpenGLBitmapConfig.h") && __has_include("OpenGLBitmapConfig.h")
+#include "OpenGLBitmapConfig.h"
+#else
+class OpenGLBitmapConfig;
+#endif
+#if !__has_include("org/allbinary/graphics/OpenGLBitmap.h") && __has_include("OpenGLBitmap.h")
+#include "OpenGLBitmap.h"
+#else
 class OpenGLBitmap;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class OpenGLBitmapFactory: public PlatformBitmapBaseFactory {
-public: class Config;
 
     private: static OpenGLBitmapFactory* instance_owner();
     private: static OpenGLBitmapFactory* instance;
@@ -63,34 +68,16 @@ public: class Config;
             
     public: OpenGLBitmapFactory();
         
-//inner= member=true isStatic=
-public: class Config
-            : public virtual Object
-         {
+    public: OpenGLBitmapConfig* ARGB_8888;
 
-    public: OpenGLBitmapFactory* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    public: Object* bitmapConfig;
-
-public: Config(Object* bitmapConfig);
-public: Config(const std::string& bitmapConfig) : Config(JavaString::box(bitmapConfig)) { }
-public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> Config(BoxValue bitmapConfig) : Config(JavaBoxes::toObject(bitmapConfig)) { }
-public: template<typename BoxElement> Config(const std::vector<BoxElement>& bitmapConfig) : Config(JavaBoxes::toObject(bitmapConfig)) { }
-
-};
-
-            
-    public: Config* ARGB_8888;
-
-    public: OpenGLBitmap* createBitmap(int32_t width, int32_t height, OpenGLBitmapFactory::Config* config);
+    public: OpenGLBitmap* createBitmap(int32_t width, int32_t height, OpenGLBitmapConfig* config);
 
                 //@Throws(IOException.constructor)
             
     public: OpenGLBitmap* decodeStream(InputStream* inputStream);
 
     public: PlatformBitmapBase* createBitmap(Image* image);
+
 
 };
 
@@ -119,6 +106,9 @@ public: template<typename BoxElement> Config(const std::vector<BoxElement>& bitm
 #endif
 #if __has_include(<org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h>)
 #include <org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h>
+#endif
+#if __has_include("org/allbinary/graphics/OpenGLBitmapConfig.h")
+#include "org/allbinary/graphics/OpenGLBitmapConfig.h"
 #endif
 #if __has_include("org/allbinary/graphics/OpenGLBitmap.h")
 #include "org/allbinary/graphics/OpenGLBitmap.h"

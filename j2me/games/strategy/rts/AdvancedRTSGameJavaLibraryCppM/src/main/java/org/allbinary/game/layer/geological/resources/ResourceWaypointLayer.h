@@ -62,8 +62,16 @@ class RemoteInfo;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeologicalResourceInfoHudPaintableSingleton;
+        #if !__has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintableSingleton.h") && __has_include("GeologicalResourceInfoHudPaintableSingleton.h")
+#include "GeologicalResourceInfoHudPaintableSingleton.h"
+#else
+class GeologicalResourceInfoHudPaintableSingleton;
+#endif
+#if !__has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h") && __has_include("GeologicalResourceInfoHudPaintable.h")
+#include "GeologicalResourceInfoHudPaintable.h"
+#else
 class GeologicalResourceInfoHudPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -76,6 +84,7 @@ public: ResourceWaypointLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface*
     public: SelectionHudPaintable* createHudPaintable();
 
     public: SelectionHudPaintable* getHudPaintable();
+
 
 };
 

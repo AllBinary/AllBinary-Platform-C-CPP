@@ -33,9 +33,6 @@ typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 typedef struct ClientInformationFactory ClientInformationFactory;
 typedef struct PrimaryThreadPool PrimaryThreadPool;
 typedef struct ThreadPool ThreadPool;
-#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
-#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
-#endif
 #include "java/lang/Runnable.h"
 #include "org/allbinary/midlet/AllBinaryMidlet.h"
 
@@ -129,6 +126,10 @@ void ProgressMidlet_exitProgress(ProgressMidlet* this, bool isProgress);
 void ProgressMidlet_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ProgressMidlet_register(void);
+
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MIDLET_PROGRESSMIDLET_H

@@ -36,6 +36,7 @@ void ImageCopyUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageCopyUtil", nullptr);
+    java_register_method("ImageCopyUtil", "<new>", (void*) ImageCopyUtil_new);
     java_register_method("ImageCopyUtil", "createImageForRotation", (void*) ImageCopyUtil_createImageForRotation);
     java_register_method("ImageCopyUtil", "createImage", (void*) ImageCopyUtil_createImage);
     java_register_method("ImageCopyUtil", "createImageScale", (void*) ImageCopyUtil_createImageScale);

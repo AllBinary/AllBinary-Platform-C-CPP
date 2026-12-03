@@ -73,6 +73,7 @@ public: template<typename BoxElement> CapitalEvent(const std::vector<BoxElement>
 
     public: void setValue(int32_t value);
 
+
 };
 
             

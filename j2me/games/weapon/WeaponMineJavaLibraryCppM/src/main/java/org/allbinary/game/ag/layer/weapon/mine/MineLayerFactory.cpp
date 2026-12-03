@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/weapon/mine/MineLayer.h"
+        #if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayer.h")
+#include "org/allbinary/game/ag/layer/weapon/mine/MineLayer.h"
+#elif __has_include("MineLayer.h")
+#include "MineLayer.h"
+#endif
 
 
 MineLayerFactory::MineLayerFactory(ViewPositionFactoryInterface* viewPositionFactoryInterface){
@@ -84,7 +88,6 @@ this->viewPositionFactoryInterface= viewPositionFactoryInterface;
                         
                         
                         return new MineLayer(this->viewPositionFactoryInterface->getInstance());
-    
 }
 
 

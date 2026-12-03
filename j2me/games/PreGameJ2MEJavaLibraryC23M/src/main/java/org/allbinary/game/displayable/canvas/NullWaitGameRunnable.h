@@ -50,4 +50,5 @@ void NullWaitGameRunnable_staticInit(void);
 void NullWaitGameRunnable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLWAITGAMERUNNABLE_H

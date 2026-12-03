@@ -35,4 +35,5 @@ struct PickupableInterface {
 void PickupableInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPABLEINTERFACE_H

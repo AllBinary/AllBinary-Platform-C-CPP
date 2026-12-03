@@ -26,6 +26,7 @@ void LicenseUtil_register(void) {
     }
     registered = true;
     java_register_class("LicenseUtil", nullptr);
+    java_register_method("LicenseUtil", "<new>", (void*) LicenseUtil_new);
     java_register_method("LicenseUtil", "init", (void*) LicenseUtil_initMethod);
     java_register_method("LicenseUtil", "isRunning", (void*) LicenseUtil_isRunning);
     java_register_method("LicenseUtil", "setRunning", (void*) LicenseUtil_setRunning);

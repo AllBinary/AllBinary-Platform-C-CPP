@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct DemoGameMidletState DemoGameMidletState;
-#if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
-#include "org/allbinary/game/midlet/DemoGameMidletState.h"
-#endif
 
 typedef struct DemoGameMidletStateFactory DemoGameMidletStateFactory;
 struct DemoGameMidletStateFactory {
@@ -50,6 +47,10 @@ DemoGameMidletStateFactory* DemoGameMidletStateFactory_getInstance(void);
 void DemoGameMidletStateFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DemoGameMidletStateFactory_register(void);
+
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
+#include "org/allbinary/game/midlet/DemoGameMidletState.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETSTATEFACTORY_H

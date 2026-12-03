@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationInterface.h"
+        #if __has_include("org/allbinary/animation/AnimationInterface.h")
+#include "org/allbinary/animation/AnimationInterface.h"
+#elif __has_include("AnimationInterface.h")
+#include "AnimationInterface.h"
+#endif
 
 
 Animation::Animation() : basicSetColorUtil(BasicColorSetUtil::getInstance()), basicColor(BasicColorFactory::getInstance()->WHITE), changeBasicColorP(BasicColorFactory::getInstance()->NULL_COLOR){
@@ -111,7 +115,6 @@ this->basicSetColorUtil->setBasicColorP3(graphics, this->getBasicColorP(), this-
                         
                         
                         return false;
-    
 }
 
 
@@ -123,7 +126,6 @@ this->basicSetColorUtil->setBasicColorP3(graphics, this->getBasicColorP(), this-
                         
                         
                         return this->basicColor;
-    
 }
 
 
@@ -147,7 +149,6 @@ this->colorP= this->basicColor->intValue();
                         
                         
                         return this->changeBasicColorP;
-    
 }
 
 
@@ -167,7 +168,6 @@ this->changeColorP= this->changeBasicColorP->intValue();
                         
                         
                         return this->changeColorP;
-    
 }
 
 
@@ -179,7 +179,6 @@ this->changeColorP= this->changeBasicColorP->intValue();
                         
                         
                         return this->colorP;
-    
 }
 
 
@@ -209,7 +208,6 @@ this->changeColorP= this->changeBasicColorP->intValue();
                         
                         
                         return 0;
-    
 }
 
 
@@ -225,7 +223,6 @@ this->changeColorP= this->changeBasicColorP->intValue();
                         
                         
                         return 0;
-    
 }
 
 

@@ -44,6 +44,9 @@
 #include <javax/microedition/lcdui/TextField.h>
 
       
+#include <org/allbinary/MIDPUtil.h>
+
+      
 #include <org/allbinary/game/commands/GameCommandsFactory.h>
 
       
@@ -54,9 +57,6 @@
 
       
 #include <org/allbinary/logic/ABSystemWrapper.h>
-
-      
-#include <org/allbinary/logic/MEUtil.h>
 
       
 
@@ -92,7 +92,6 @@ SaveGameForm::FORM= new SaveGameForm(commandListener, title, backgrounBasicColor
                         
                         
                         return SaveGameForm::FORM;
-    
 }
 
 
@@ -104,11 +103,10 @@ SaveGameForm::FORM= new SaveGameForm(commandListener, title, backgrounBasicColor
                         
                         
                         return SaveGameForm::FORM;
-    
 }
 
 
-SaveGameForm::SaveGameForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MEUtil::getInstance()){
+SaveGameForm::SaveGameForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MIDPUtil::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     

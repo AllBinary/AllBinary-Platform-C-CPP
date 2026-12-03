@@ -54,9 +54,21 @@ class MotionGestureConfigurationFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ResolveCompleteMotionGestureListener;
+        #if !__has_include("org/allbinary/input/motion/gesture/observer/ResolveCompleteMotionGestureListener.h") && __has_include("ResolveCompleteMotionGestureListener.h")
+#include "ResolveCompleteMotionGestureListener.h"
+#else
+class ResolveCompleteMotionGestureListener;
+#endif
+#if !__has_include("org/allbinary/input/motion/gesture/observer/NullCompleteMotionGestureReceiver.h") && __has_include("NullCompleteMotionGestureReceiver.h")
+#include "NullCompleteMotionGestureReceiver.h"
+#else
 class NullCompleteMotionGestureReceiver;
+#endif
+#if !__has_include("org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h") && __has_include("CompleteMotionGestureListenerInterface.h")
+#include "CompleteMotionGestureListenerInterface.h"
+#else
 class CompleteMotionGestureListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

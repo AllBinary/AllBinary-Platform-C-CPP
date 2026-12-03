@@ -23,6 +23,7 @@ void GameTickTimeDelayHelperFactory_register(void) {
     }
     registered = true;
     java_register_class("GameTickTimeDelayHelperFactory", nullptr);
+    java_register_method("GameTickTimeDelayHelperFactory", "<new>", (void*) GameTickTimeDelayHelperFactory_new);
 }
 
 

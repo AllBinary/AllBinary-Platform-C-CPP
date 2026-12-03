@@ -76,20 +76,12 @@ typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
 typedef struct GeographicMapDirectionUtil GeographicMapDirectionUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/animation/transition/shake/ShakeAnimationListener.h")
-#include "org/allbinary/animation/transition/shake/ShakeAnimationListener.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
-#if __has_include("org/allbinary/game/tick/TickableInterface.h")
-#include "org/allbinary/game/tick/TickableInterface.h"
-#endif
-#if __has_include("org/allbinary/media/AllBinaryVibrationME.h")
-#include "org/allbinary/media/AllBinaryVibrationME.h"
-#endif
 #include "org/allbinary/game/layer/RTSLayer.h"
-#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
-#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AdvancedRTSGameLayer AdvancedRTSGameLayer;
 struct AdvancedRTSGameLayer {
@@ -350,6 +342,28 @@ void AdvancedRTSGameLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AdvancedRTSGameLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSGAMELAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSGAMELAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSGAMELAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
+#include "org/allbinary/game/layer/RTSLayer.h"
+
+#if __has_include("org/allbinary/animation/transition/shake/ShakeAnimationListener.h")
+#include "org/allbinary/animation/transition/shake/ShakeAnimationListener.h"
+#endif
+#if __has_include("org/allbinary/game/tick/TickableInterface.h")
+#include "org/allbinary/game/tick/TickableInterface.h"
+#endif
+#if __has_include("org/allbinary/media/AllBinaryVibrationME.h")
+#include "org/allbinary/media/AllBinaryVibrationME.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+
 #if __has_include("org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h")
 #include "org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h"
 #endif
@@ -363,4 +377,5 @@ void AdvancedRTSGameLayer_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSGAMELAYER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSGAMELAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

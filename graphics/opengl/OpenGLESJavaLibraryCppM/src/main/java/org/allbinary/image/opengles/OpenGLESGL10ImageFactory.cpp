@@ -61,8 +61,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLImageFactory.h")
+#include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+#elif __has_include("OpenGLImageFactory.h")
+#include "OpenGLImageFactory.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESGL10Image.h")
 #include "org/allbinary/image/opengles/OpenGLESGL10Image.h"
+#elif __has_include("OpenGLESGL10Image.h")
+#include "OpenGLESGL10Image.h"
+#endif
 
 
 OpenGLESGL10ImageFactory::OpenGLESGL10ImageFactory() {
@@ -76,7 +84,6 @@ OpenGLESGL10ImageFactory::OpenGLESGL10ImageFactory() {
                         
                         
                         return new OpenGLESGL10Image(image, bitmapFactory, textureFactory);
-    
 }
 
 

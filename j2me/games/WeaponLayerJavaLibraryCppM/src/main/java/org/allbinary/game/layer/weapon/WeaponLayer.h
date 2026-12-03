@@ -73,7 +73,11 @@ class ViewPositionBase;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CollidableWeaponBehavior;
+        #if !__has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h") && __has_include("CollidableWeaponBehavior.h")
+#include "CollidableWeaponBehavior.h"
+#else
+class CollidableWeaponBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -174,6 +178,9 @@ class WeaponLayer: public MultiPlayerGameLayer, public virtual TickableInterface
                 //@Throws(Exception.constructor)
             
     public: void set(GL* gl);
+
+    public: using MultiPlayerGameLayer::getName;
+    public: std::string getName() override { return MultiPlayerGameLayer::getName(); } //inherited interface method
 
 };
 

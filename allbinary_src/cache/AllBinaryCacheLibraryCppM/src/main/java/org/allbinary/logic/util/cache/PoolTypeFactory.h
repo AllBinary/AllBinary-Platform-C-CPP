@@ -38,8 +38,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PoolType;
+        #if !__has_include("org/allbinary/logic/util/cache/PoolType.h") && __has_include("PoolType.h")
+#include "PoolType.h"
+#else
+class PoolType;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheTypeFactory.h") && __has_include("CacheTypeFactory.h")
+#include "CacheTypeFactory.h"
+#else
 class CacheTypeFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

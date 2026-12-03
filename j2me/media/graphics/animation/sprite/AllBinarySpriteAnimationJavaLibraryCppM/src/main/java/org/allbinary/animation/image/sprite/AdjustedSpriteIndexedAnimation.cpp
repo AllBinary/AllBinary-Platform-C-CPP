@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
+#include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#elif __has_include("SpriteIndexedAnimation.h")
+#include "SpriteIndexedAnimation.h"
+#endif
 
 
 AdjustedSpriteIndexedAnimation::AdjustedSpriteIndexedAnimation(Sprite* sprite, Image* image, std::vector<BasicColor*> basicColorArray, int32_t dx, int32_t dy, AnimationBehavior* animationBehavior) : SpriteIndexedAnimation(sprite, image, basicColorArray, animationBehavior){

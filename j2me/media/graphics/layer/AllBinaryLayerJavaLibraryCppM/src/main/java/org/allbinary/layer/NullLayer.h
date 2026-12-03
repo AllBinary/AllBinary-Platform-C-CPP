@@ -68,6 +68,7 @@ private: NullLayer();
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

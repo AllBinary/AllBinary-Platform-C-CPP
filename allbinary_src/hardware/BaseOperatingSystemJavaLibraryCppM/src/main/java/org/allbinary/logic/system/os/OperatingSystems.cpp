@@ -70,7 +70,6 @@ OperatingSystems::OperatingSystems() : ANDROID(this->LINUX){
                         
                         
                         return this->unknownSpecificOSAllowed;
-    
 }
 
 
@@ -88,7 +87,6 @@ this->unknownSpecificOSAllowed= aUnknownSpecificOSAllowed;
                         
                         
                         return OperatingSystems::instance;
-    
 }
 
 

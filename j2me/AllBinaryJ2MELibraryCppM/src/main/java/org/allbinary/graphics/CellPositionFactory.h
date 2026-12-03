@@ -59,7 +59,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CellPosition;
+        #if !__has_include("org/allbinary/graphics/CellPosition.h") && __has_include("CellPosition.h")
+#include "CellPosition.h"
+#else
+class CellPosition;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

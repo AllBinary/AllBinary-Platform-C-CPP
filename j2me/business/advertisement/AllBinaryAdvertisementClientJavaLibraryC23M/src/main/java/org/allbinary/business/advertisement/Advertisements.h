@@ -30,12 +30,6 @@ typedef struct MyRandomFactory MyRandomFactory;
 typedef struct LockedUtil LockedUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
-#include "org/allbinary/game/rand/MyRandomFactory.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct Advertisements Advertisements;
 struct Advertisements {
@@ -69,6 +63,13 @@ void Advertisements_stopAll(Advertisements* this);
 void Advertisements_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Advertisements_register(void);
+
+#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
+#include "org/allbinary/game/rand/MyRandomFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_ADVERTISEMENTS_H

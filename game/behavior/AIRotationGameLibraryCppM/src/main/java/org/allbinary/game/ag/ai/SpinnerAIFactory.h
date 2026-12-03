@@ -60,7 +60,11 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SpinnerAI;
+        #if !__has_include("org/allbinary/game/ag/ai/SpinnerAI.h") && __has_include("SpinnerAI.h")
+#include "SpinnerAI.h"
+#else
+class SpinnerAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

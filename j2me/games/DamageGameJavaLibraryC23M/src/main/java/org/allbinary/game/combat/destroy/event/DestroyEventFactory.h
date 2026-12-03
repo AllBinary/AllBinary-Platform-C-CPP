@@ -29,9 +29,6 @@ typedef struct DestroyedEvent DestroyedEvent;
 typedef struct AllBinaryGameCanvas AllBinaryGameCanvas;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct AllBinaryEventObjectFactoryInterface AllBinaryEventObjectFactoryInterface;
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 #include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
 
 typedef struct DestroyEventFactory DestroyEventFactory;
@@ -52,6 +49,10 @@ AllBinaryEventObject* DestroyEventFactory_getInstance(DestroyEventFactory* this)
 void DestroyEventFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DestroyEventFactory_register(void);
+
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 #if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"

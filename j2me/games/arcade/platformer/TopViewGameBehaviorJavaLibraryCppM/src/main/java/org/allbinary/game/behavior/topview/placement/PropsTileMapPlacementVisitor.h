@@ -77,6 +77,7 @@ class PropsTileMapPlacementVisitor: public TileMapPlacementVisitor {
 
     public: void visit2(std::vector<std::vector<int32_t>> mapArray, std::vector<std::vector<int32_t>> mapData, int32_t index, int32_t index2);
 
+
 };
 
             

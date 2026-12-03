@@ -103,10 +103,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
+        #if __has_include("org/allbinary/game/configuration/persistance/BasicPersitance.h")
+#include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
+#elif __has_include("BasicPersitance.h")
+#include "BasicPersitance.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordStore.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordStore.h"
+#elif __has_include("NullRecordStore.h")
+#include "NullRecordStore.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordFilter.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordFilter.h"
+#elif __has_include("NullRecordFilter.h")
+#include "NullRecordFilter.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordComparator.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordComparator.h"
+#elif __has_include("NullRecordComparator.h")
+#include "NullRecordComparator.h"
+#endif
 
 
 KeyValuePersistance::KeyValuePersistance(std::string recordId) : BasicPersitance(recordId), tsUtil(TsUtil::getInstance()){
@@ -210,7 +226,7 @@ hashtable= new ABHashtable<std::string, std::string>();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -306,7 +322,7 @@ recordStore= RecordStore::openRecordStore(this->getRecordId(abeClientInformation
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -314,7 +330,7 @@ outputStream->writeUTF(JavaBoxes::unbox<std::string>(objectArray[index]));
     
 outputStream->writeUTF(commonSeps->EQUALS);
     
-anyType= objectArray[index];
+anyType= JavaBoxes::toObject(objectArray[index]);
     
 value= JavaBoxes::unbox<std::string>(hashtable->get(anyType));
     
@@ -357,7 +373,6 @@ recordStore->addRecord(savedGameBytes, 0, savedGameBytes.size());
                         
                         
                         return hashtable;
-    
 }
 
 

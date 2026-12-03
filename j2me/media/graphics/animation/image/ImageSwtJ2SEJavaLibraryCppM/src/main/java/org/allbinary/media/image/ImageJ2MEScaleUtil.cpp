@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/image/ImageCopyUtil.h"
+        #if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
+#include "org/allbinary/media/image/ImageCopyUtil.h"
+#elif __has_include("ImageCopyUtil.h")
+#include "ImageCopyUtil.h"
+#endif
 
 auto ImageJ2MEScaleUtil::instance_owner() -> ImageJ2MEScaleUtil* { static std::unique_ptr<ImageJ2MEScaleUtil> value(new ImageJ2MEScaleUtil()); return value.get(); }
 ImageJ2MEScaleUtil* ImageJ2MEScaleUtil::instance = ImageJ2MEScaleUtil::instance_owner();
@@ -74,7 +78,6 @@ ImageJ2MEScaleUtil* ImageJ2MEScaleUtil::instance = ImageJ2MEScaleUtil::instance_
                         
                         
                         return ImageJ2MEScaleUtil::instance;
-    
 }
 
 
@@ -91,7 +94,7 @@ ImageJ2MEScaleUtil::ImageJ2MEScaleUtil(){
 
 
 
-
+        
                         for (
     int32_t index = images.size();--index >= 0; )
         {
@@ -106,7 +109,6 @@ scaledImages[index]= this->scale(images[index], width, height);
                         
                         
                         return scaledImages;
-    
 }
 
 
@@ -123,7 +125,6 @@ scaledImages[index]= this->scale(images[index], width, height);
                         
                         
                         return scaledImage;
-    
 }
 
 

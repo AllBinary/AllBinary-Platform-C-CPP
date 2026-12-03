@@ -133,92 +133,14 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
 #include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
 #endif
-#if __has_include("org/allbinary/game/input/form/ABHashtable.h")
-#include "org/allbinary/game/input/form/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/graphics/form/item/ABHashtable.h")
-#include "org/allbinary/graphics/form/item/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/logic/string/ABHashtable.h")
-#include "org/allbinary/logic/string/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/capital/ABHashtable.h")
-#include "org/allbinary/game/layer/capital/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/unit/ABHashtable.h")
-#include "org/allbinary/game/layer/unit/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/waypoint/ABHashtable.h")
-#include "org/allbinary/game/layer/waypoint/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/media/audio/ABHashtable.h")
-#include "org/allbinary/media/audio/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/logic/java/bool/ABHashtable.h")
-#include "org/allbinary/logic/java/bool/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/identification/ABHashtable.h")
-#include "org/allbinary/game/identification/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/ABHashtable.h")
-#include "org/allbinary/game/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
-#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
-#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/ABHashtable.h")
-#include "org/allbinary/game/layer/special/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/graphics/ABHashtable.h")
-#include "org/allbinary/graphics/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/ABHashtable.h")
-#include "org/allbinary/graphics/color/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/layer/ABHashtable.h")
-#include "org/allbinary/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/layer/ABHashtable.h")
-#include "org/allbinary/layer/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/logic/math/ABHashtable.h")
-#include "org/allbinary/logic/math/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/media/audio/ABHashtable.h")
-#include "org/allbinary/media/audio/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
-#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
-#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
-#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#if __has_include("java/util/ABHashtable.h")
+#include "java/util/ABHashtable.h"
+#elif __has_include("java/io/ABHashtable.h")
+#include "java/io/ABHashtable.h"
+#elif __has_include("java/lang/reflect/ABHashtable.h")
+#include "java/lang/reflect/ABHashtable.h"
+#elif __has_include("java/net/ABHashtable.h")
+#include "java/net/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/game/input/form/ABHashtable.h")
 #include "org/allbinary/game/input/form/ABHashtable.h"
@@ -306,6 +228,111 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
 #include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("java/util/ABHashtable.h")
+#include "java/util/ABHashtable.h"
+#elif __has_include("java/io/ABHashtable.h")
+#include "java/io/ABHashtable.h"
+#elif __has_include("java/lang/reflect/ABHashtable.h")
+#include "java/lang/reflect/ABHashtable.h"
+#elif __has_include("java/net/ABHashtable.h")
+#include "java/net/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/ABHashtable.h")
+#include "org/allbinary/game/input/form/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABHashtable.h")
+#include "org/allbinary/graphics/form/item/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ABHashtable.h")
+#include "org/allbinary/logic/string/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/ABHashtable.h")
+#include "org/allbinary/game/layer/capital/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/ABHashtable.h")
+#include "org/allbinary/game/layer/unit/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/ABHashtable.h")
+#include "org/allbinary/game/layer/waypoint/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/ABHashtable.h")
+#include "org/allbinary/logic/java/bool/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/identification/ABHashtable.h")
+#include "org/allbinary/game/identification/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/ABHashtable.h")
+#include "org/allbinary/game/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/ABHashtable.h")
+#include "org/allbinary/game/layer/hud/event/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/ABHashtable.h")
+#include "org/allbinary/game/layer/special/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/ABHashtable.h")
+#include "org/allbinary/graphics/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/ABHashtable.h")
+#include "org/allbinary/graphics/color/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/layer/ABHashtable.h")
+#include "org/allbinary/layer/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/logic/math/ABHashtable.h")
+#include "org/allbinary/logic/math/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ABHashtable.h")
+#include "org/allbinary/media/audio/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/ABHashtable.h")
+#include "org/allbinary/media/graphics/geography/map/ABHashtable.h"
+#endif
+#if __has_include("java/util/ABHashtable.h")
+#include "java/util/ABHashtable.h"
+#elif __has_include("java/io/ABHashtable.h")
+#include "java/io/ABHashtable.h"
+#elif __has_include("java/lang/reflect/ABHashtable.h")
+#include "java/lang/reflect/ABHashtable.h"
+#elif __has_include("java/net/ABHashtable.h")
+#include "java/net/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"

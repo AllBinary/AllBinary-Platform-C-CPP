@@ -50,6 +50,7 @@ static inline void ResourceRelativeRelationshipFactoryInterface_addResourceRelat
 #define ResourceRelativeRelationshipFactoryInterface_isFeature GameFeatureControlledInterface_isFeature
 #define ResourceRelativeRelationshipFactoryInterface_isLoadingLevel GameFeatureControlledInterface_isLoadingLevel
 
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif

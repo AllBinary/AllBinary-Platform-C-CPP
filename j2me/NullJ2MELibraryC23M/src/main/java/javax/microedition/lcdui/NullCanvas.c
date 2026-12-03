@@ -45,6 +45,7 @@ void NullCanvas_register(void) {
     }
     registered = true;
     java_register_class("NullCanvas", "Canvas");
+    java_register_method("NullCanvas", "<new>", (void*) NullCanvas_new);
     java_register_method("NullCanvas", "setFullScreenMode", (void*) NullCanvas_setFullScreenMode);
     java_register_method("NullCanvas", "sizeChanged", (void*) NullCanvas_sizeChanged);
     java_register_method("NullCanvas", "getCommandStack", (void*) NullCanvas_getCommandStack);

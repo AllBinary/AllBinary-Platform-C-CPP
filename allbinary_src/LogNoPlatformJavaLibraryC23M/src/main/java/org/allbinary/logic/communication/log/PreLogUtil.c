@@ -26,6 +26,7 @@ void PreLogUtil_register(void) {
     }
     registered = true;
     java_register_class("PreLogUtil", nullptr);
+    java_register_method("PreLogUtil", "<new>", (void*) PreLogUtil_new);
 }
 
 

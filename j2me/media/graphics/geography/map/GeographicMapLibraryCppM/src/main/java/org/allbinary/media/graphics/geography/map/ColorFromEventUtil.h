@@ -55,8 +55,16 @@ class BasicColorFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCompositeInterface;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h") && __has_include("GeographicMapCompositeInterface.h")
+#include "GeographicMapCompositeInterface.h"
+#else
+class GeographicMapCompositeInterface;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h") && __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#else
 class BasicGeographicMap;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -78,8 +78,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/GameKeyEvent.h"
+        #if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#elif __has_include("GameKeyEvent.h")
+#include "GameKeyEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PressGameKeyEventListenerInterface.h")
 #include "org/allbinary/game/input/event/PressGameKeyEventListenerInterface.h"
+#elif __has_include("PressGameKeyEventListenerInterface.h")
+#include "PressGameKeyEventListenerInterface.h"
+#endif
 
 auto PressGameKeyEventHandler::instance_owner() -> PressGameKeyEventHandler* { static std::unique_ptr<PressGameKeyEventHandler> value(new PressGameKeyEventHandler()); return value.get(); }
 PressGameKeyEventHandler* PressGameKeyEventHandler::instance = PressGameKeyEventHandler::instance_owner();
@@ -92,7 +100,6 @@ PressGameKeyEventHandler* PressGameKeyEventHandler::instance = PressGameKeyEvent
                         
                         
                         return PressGameKeyEventHandler::instance;
-    
 }
 
 
@@ -135,7 +142,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

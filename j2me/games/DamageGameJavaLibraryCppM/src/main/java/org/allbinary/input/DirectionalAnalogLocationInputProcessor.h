@@ -96,6 +96,7 @@ public: DirectionalAnalogLocationInputProcessor(std::vector<GameInputProcessor*>
 
     public: int32_t getSourceId();
 
+
 };
 
             

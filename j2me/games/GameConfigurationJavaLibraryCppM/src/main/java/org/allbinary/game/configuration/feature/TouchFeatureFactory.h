@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchFeature;
+        #if !__has_include("org/allbinary/game/configuration/feature/TouchFeature.h") && __has_include("TouchFeature.h")
+#include "TouchFeature.h"
+#else
+class TouchFeature;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

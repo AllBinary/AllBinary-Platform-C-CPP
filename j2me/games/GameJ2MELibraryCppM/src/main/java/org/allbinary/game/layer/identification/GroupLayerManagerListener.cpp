@@ -113,7 +113,6 @@ GroupLayerManagerListener* GroupLayerManagerListener::SINGLETON = GroupLayerMana
                         
                         
                         return GroupLayerManagerListener::SINGLETON;
-    
 }
 
 
@@ -133,7 +132,7 @@ LayerManagerEventHandler::getInstance()->addListener(this);
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -157,7 +156,6 @@ groupList->clear();
                         
                         
                         return this->getGroupSize(groupInterfaceArray[0]);;
-    
 }
 
 
@@ -172,7 +170,6 @@ groupList->clear();
                         
                         
                         return this->getGroupSizeById(id);;
-    
 }
 
 
@@ -187,7 +184,6 @@ groupList->clear();
                         
                         
                         return this->getListById(id);;
-    
 }
 
 
@@ -202,7 +198,6 @@ groupList->clear();
                         
                         
                         return groupList;
-    
 }
 
 
@@ -220,7 +215,6 @@ groupList->clear();
                         
                         
                         return size;
-    
 }
 
 
@@ -234,7 +228,7 @@ groupList->clear();
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -258,7 +252,6 @@ groupList->clear();
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -274,7 +267,6 @@ groupList->clear();
                         
                         
                         return true;
-    
 }
 
 
@@ -294,7 +286,7 @@ groupList->clear();
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -306,7 +298,7 @@ groupInterfaceArray= JavaBoxes::unbox<std::vector<Group*>>(excludeGroupList->obj
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {
@@ -325,7 +317,6 @@ groupId= static_cast<int32_t>(groupInterface->getGroupId());
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -340,7 +331,6 @@ groupId= static_cast<int32_t>(groupInterface->getGroupId());
                         
                         
                         return false;
-    
 }
 
 
@@ -351,7 +341,7 @@ groupId= static_cast<int32_t>(groupInterface->getGroupId());
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -373,7 +363,6 @@ groupId= static_cast<int32_t>(groupInterface->getGroupId());
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -389,7 +378,6 @@ groupId= static_cast<int32_t>(groupInterface->getGroupId());
                         
                         
                         return true;
-    
 }
 
 
@@ -431,7 +419,7 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -489,7 +477,7 @@ groupList= dynamic_cast<BasicArrayList*>(this->list->objectArray[id]);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -523,7 +511,7 @@ groupList->remove(layerInterface);
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {

@@ -113,7 +113,7 @@ void CompositeRTSFormInput_processAtPoint(CompositeRTSFormInput* this, Collidabl
 // throws Exception
 void CompositeRTSFormInput_processGameSpecific(CompositeRTSFormInput* this, CollidableDestroyableDamageableLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, ABCustomItem* item, int32_t index) {
         CommonStrings* commonStrings = CommonStrings_getInstance();
-        LogUtil_putF(this->base.logUtil, java_concat(java_concat(java_string_of(CommonLabels_getInstance()->INDEX_LABEL + index), " > "), java_string_of(this->itemIndex[0])), this, commonStrings->PROCESS);
+        LogUtil_putF(this->base.logUtil, java_concat(java_concat(java_concat(CommonLabels_getInstance()->INDEX_LABEL, java_string_of(index)), " > "), java_string_of(this->itemIndex[0])), this, commonStrings->PROCESS);
         if (CompositeRTSFormInput_isStickyItemSelected(this) && associatedRtsLayer == CollidableDestroyableDamageableLayer_getNullInstance()) {
             if (CompositeRTSFormInput_getSelectedStickyItemIndex(this) <= this->itemIndex[0]) {
                 RTSFormInput_processGameSpecific(this->rtsFormInputArray[0], associatedRtsLayer, rtsPlayerLayerInterface, layerManager, item, index);

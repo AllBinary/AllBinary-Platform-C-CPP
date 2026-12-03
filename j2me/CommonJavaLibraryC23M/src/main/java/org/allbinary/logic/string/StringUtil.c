@@ -26,6 +26,7 @@ void StringUtil_register(void) {
     }
     registered = true;
     java_register_class("StringUtil", nullptr);
+    java_register_method("StringUtil", "<new>", (void*) StringUtil_new);
     java_register_method("StringUtil", "getNonNull", (void*) StringUtil_getNonNull);
     java_register_method("StringUtil", "getArrayInstance", (void*) StringUtil_getArrayInstance);
     java_register_method("StringUtil", "count", (void*) StringUtil_count);

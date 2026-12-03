@@ -57,7 +57,11 @@ class UpdateMyFontProcessor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DrawStringUtil;
+        #if !__has_include("org/allbinary/graphics/draw/DrawStringUtil.h") && __has_include("DrawStringUtil.h")
+#include "DrawStringUtil.h"
+#else
+class DrawStringUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

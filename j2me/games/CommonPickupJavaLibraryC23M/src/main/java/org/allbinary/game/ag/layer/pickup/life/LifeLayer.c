@@ -33,6 +33,7 @@ void LifeLayer_register(void) {
     }
     registered = true;
     java_register_class("LifeLayer", "AllBinaryLayer");
+    java_register_method("LifeLayer", "<new>", (void*) LifeLayer_new);
     java_register_method("LifeLayer", "paint", (void*) LifeLayer_paint);
     java_register_method("LifeLayer", "visit", (void*) LifeLayer_visit);
 }

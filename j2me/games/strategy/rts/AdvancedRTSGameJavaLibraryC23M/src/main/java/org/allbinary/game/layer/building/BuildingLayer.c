@@ -559,13 +559,13 @@ static void BuildingLayer_generateMoveOutOfBuildAreaPaths(BuildingLayer* this) {
                     BasicArrayList_add(pathsList, list);
                 }
             }
-            ABHashtable_put(this->pathsHashtable, occupyGeographicMapCellPosition, pathsList);
+            Hashtable_put(this->pathsHashtable, occupyGeographicMapCellPosition, pathsList);
         }
 }
 
 
 BasicArrayList* BuildingLayer_getMoveOutOfBuildAreaPath(BuildingLayer* this, GeographicMapCellPosition* geographicMapCellPosition) {
-        BasicArrayList* pathsList = ((BasicArrayList*) ABHashtable_get(this->pathsHashtable, geographicMapCellPosition));
+        BasicArrayList* pathsList = ((BasicArrayList*) Hashtable_get(this->pathsHashtable, geographicMapCellPosition));
         return pathsList;
 }
 

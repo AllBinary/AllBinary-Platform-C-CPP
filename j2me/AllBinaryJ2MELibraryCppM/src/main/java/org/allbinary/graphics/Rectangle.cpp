@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/GPoint.h"
+        #if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#elif __has_include("GPoint.h")
+#include "GPoint.h"
+#endif
 
 
 Rectangle::Rectangle(GPoint* point, int32_t width, int32_t height){
@@ -84,7 +88,6 @@ this->height= height;
                         
                         
                         return this->point;
-    
 }
 
 
@@ -102,7 +105,6 @@ this->point= point;
                         
                         
                         return this->point->getX() +this->width;
-    
 }
 
 
@@ -114,7 +116,6 @@ this->point= point;
                         
                         
                         return this->point->getY() +this->height;
-    
 }
 
 
@@ -126,7 +127,6 @@ this->point= point;
                         
                         
                         return this->width;
-    
 }
 
 
@@ -144,7 +144,6 @@ this->width= width;
                         
                         
                         return this->height;
-    
 }
 
 
@@ -187,7 +186,6 @@ stringBuffer->appendint(this->getMaxY());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

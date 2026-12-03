@@ -26,6 +26,7 @@ void EnumerationUtil_register(void) {
     }
     registered = true;
     java_register_class("EnumerationUtil", nullptr);
+    java_register_method("EnumerationUtil", "<new>", (void*) EnumerationUtil_new);
     java_register_method("EnumerationUtil", "hasMoreElements", (void*) EnumerationUtil_hasMoreElements);
     java_register_method("EnumerationUtil", "nextElement", (void*) EnumerationUtil_nextElement);
     java_register_method("EnumerationUtil", "getAsArray", (void*) EnumerationUtil_getAsArray);
@@ -53,7 +54,7 @@ bool EnumerationUtil_hasMoreElements(EnumerationUtil* this, Enumeration* enumera
 
 
 void* EnumerationUtil_nextElement(EnumerationUtil* this, Enumeration* enumeration) {
-        return Enumeration_nextElement(enumeration);
+        return JAVA_BOX(Enumeration_nextElement(enumeration));
 }
 
 

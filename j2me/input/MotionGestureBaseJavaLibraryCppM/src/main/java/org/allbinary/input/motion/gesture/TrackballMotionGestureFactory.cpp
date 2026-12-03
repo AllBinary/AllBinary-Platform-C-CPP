@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+        #if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#elif __has_include("MotionGestureInput.h")
+#include "MotionGestureInput.h"
+#endif
 
 Object* TrackballMotionGestureFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -81,7 +85,6 @@ Object* TrackballMotionGestureFactory::instance = NullUtil::getInstance()->NULL_
                         
                         
                         return dynamic_cast<TrackballMotionGestureFactory*>(TrackballMotionGestureFactory::instance);
-    
 }
 
 

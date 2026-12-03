@@ -148,7 +148,7 @@ HighScores* RecordStoreHighScores_getInstance(AbeClientInformationInterface* abe
 
 
 static const char* RecordStoreHighScores_getRecordId(RecordStoreHighScores* this, AbeClientInformationInterface* abeClientInformation) {
-        return PlatformRecordIdUtil_getRecordId(this->platformRecordIdUtil, abeClientInformation, java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_new(), CommonSeps_getInstance()->UNDERSCORE), HighScores_getName(this)), this->RECORD_ID)));
+        return PlatformRecordIdUtil_getRecordId(this->platformRecordIdUtil, abeClientInformation, java_string_of(StringMaker_append(StringMaker_append(StringMaker_append(StringMaker_new(), CommonSeps_getInstance()->UNDERSCORE), HighScores_getName((void*) this)), this->RECORD_ID)));
 }
 
 
@@ -233,7 +233,7 @@ static void RecordStoreHighScores_load(RecordStoreHighScores* this) {
         RecordStore* recordStore = (NullRecordStore_staticInit(), NullRecordStore_NULL_RECORD_STORE);
         JAVA_TRY {
             recordStore = RecordStore_openRecordStore(RecordStoreHighScores_getRecordId(this, this->abeClientInformation), true);
-            HighScores_setList(this, BasicArrayListD_new());
+            HighScores_setList((void*) this, BasicArrayListD_new());
             RecordEnumeration* recordEnum = RecordStore_enumerateRecords(recordStore, (NullRecordFilter_staticInit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_staticInit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             int8_t* recordAsBytes = nullptr;
             ByteArrayInputStream* byteArrayInputStream = nullptr;
@@ -248,7 +248,7 @@ static void RecordStoreHighScores_load(RecordStoreHighScores* this) {
                         const char* name = DataInputStream_readUTF(inputStream);
                         int64_t score = DataInputStream_readLong(inputStream);
                         HighScore* newHighScore = HighScore_new(id, name, (GameInfo_staticInit(), GameInfo_NONE), score);
-                        BasicArrayList* list = HighScores_getList(this);
+                        BasicArrayList* list = HighScores_getList((void*) this);
                         int32_t size = BasicArrayList_size(list);
                         int32_t lastIndex = size;
                         for (int32_t index = 0; index < size; index++) {
@@ -287,7 +287,7 @@ static void RecordStoreHighScores_load(RecordStoreHighScores* this) {
 
 
 static bool RecordStoreHighScores_isTooManyHighScores(RecordStoreHighScores* this) {
-        if (HighScores_getList(this) != nullptr && BasicArrayList_size(HighScores_getList(this)) < this->MAXHIGHSCORES) {
+        if (HighScores_getList((void*) this) != nullptr && BasicArrayList_size(HighScores_getList((void*) this)) < this->MAXHIGHSCORES) {
             return false;
         } else {
             LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_new(), "HighScores RecordStore Max Reached: "), this->MAXHIGHSCORES)), this, "isTooManyHighScores");
@@ -304,7 +304,7 @@ bool RecordStoreHighScores_isBestScore(RecordStoreHighScores* this, HighScore* n
                 LogUtil_putF(this->logUtil, "Slot Available for a High Score", this, "isBestScore");
                 return true;
             } else {
-                BasicArrayList* list = HighScores_getList(this);
+                BasicArrayList* list = HighScores_getList((void*) this);
                 int32_t size = BasicArrayList_size(list);
                 for (int32_t index = 0; index < size; index++) {
                     HighScore* highScore = ((HighScore*) list->objectArray[index]);
@@ -326,7 +326,7 @@ bool RecordStoreHighScores_isBestScore(RecordStoreHighScores* this, HighScore* n
 const char* RecordStoreHighScores_toString(RecordStoreHighScores* this) {
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, HighScores_toString((&this->base)));
-        BasicArrayList* list = HighScores_getList(this);
+        BasicArrayList* list = HighScores_getList((void*) this);
         int32_t size = BasicArrayList_size(list);
         for (int32_t index = 0; index < size; index++) {
             HighScore* highScore = ((HighScore*) list->objectArray[index]);

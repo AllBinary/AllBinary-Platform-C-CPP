@@ -55,7 +55,11 @@ class SmallIntegerSingletonFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Aggression;
+        #if !__has_include("org/allbinary/game/layer/Aggression.h") && __has_include("Aggression.h")
+#include "Aggression.h"
+#else
+class Aggression;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

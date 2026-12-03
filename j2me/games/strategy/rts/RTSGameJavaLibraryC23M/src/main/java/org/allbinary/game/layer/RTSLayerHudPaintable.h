@@ -34,11 +34,12 @@ typedef struct AndroidUtil AndroidUtil;
 typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
 typedef struct BasicWeaponPart BasicWeaponPart;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
-#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
-#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSLayerHudPaintable RTSLayerHudPaintable;
 struct RTSLayerHudPaintable {
@@ -120,3 +121,17 @@ void RTSLayerHudPaintable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYERHUDPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_RTSLAYERHUDPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_RTSLAYERHUDPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYERHUDPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

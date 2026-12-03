@@ -31,12 +31,6 @@ typedef struct Input Input;
 typedef struct InputFactory InputFactory;
 typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
-#include "org/allbinary/game/input/event/GameKeyEvent.h"
-#endif
 
 typedef struct GameKeyEventFactory GameKeyEventFactory;
 struct GameKeyEventFactory {
@@ -65,6 +59,13 @@ GameKeyEvent* GameKeyEventFactory_getInstanceForInput(GameKeyEventFactory* this,
 void GameKeyEventFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyEventFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_GAMEKEYEVENTFACTORY_H

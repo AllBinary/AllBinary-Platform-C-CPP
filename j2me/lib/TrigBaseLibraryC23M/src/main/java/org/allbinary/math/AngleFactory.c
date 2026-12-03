@@ -55,6 +55,7 @@ void AngleFactory_register(void) {
     }
     registered = true;
     java_register_class("AngleFactory", nullptr);
+    java_register_method("AngleFactory", "<new>", (void*) AngleFactory_new);
     java_register_method("AngleFactory", "getAt", (void*) AngleFactory_getAt);
     java_register_method("AngleFactory", "getClosestDirection", (void*) AngleFactory_getClosestDirection);
     java_register_method("AngleFactory", "getGeneralDirection", (void*) AngleFactory_getGeneralDirection);

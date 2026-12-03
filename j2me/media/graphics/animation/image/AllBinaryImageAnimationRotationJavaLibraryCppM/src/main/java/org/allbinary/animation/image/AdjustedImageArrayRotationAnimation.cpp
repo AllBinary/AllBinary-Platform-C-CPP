@@ -70,8 +70,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayRotationAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimation.h")
+#include "org/allbinary/animation/image/ImageArrayRotationAnimation.h"
+#elif __has_include("ImageArrayRotationAnimation.h")
+#include "ImageArrayRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#elif __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#endif
 //TWB - Adjustments should be done in the resource creation and not at the animation level
 
                 //@Throws(Exception.constructor)
@@ -87,7 +95,6 @@
                         
                         
                         return new AdjustedImageArrayRotationAnimation(imageRotationAnimationInfo->getImageArray(), imageRotationAnimationInfo->getAngleInfoP(), imageRotationAnimationInfo->getTotalAngle(), imageRotationAnimationInfo->getDx(), imageRotationAnimationInfo->getDy(), animationBehavior);
-    
 }
 
 
@@ -101,7 +108,6 @@
                         
                         
                         return new AdjustedImageArrayRotationAnimation(imageArray, angleInfo, totalAngle,  -(imageArray[0]->getWidth()>>2),  -(imageArray[0]->getHeight()>>2), animationBehavior);
-    
 }
 
 
@@ -147,7 +153,6 @@ this->dx= dx;
                         
                         
                         return this->dx;
-    
 }
 
 
@@ -165,7 +170,6 @@ this->dy= dy;
                         
                         
                         return this->dy;
-    
 }
 
 

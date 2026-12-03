@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/GPoint.h"
+        #if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#elif __has_include("GPoint.h")
+#include "GPoint.h"
+#endif
 
 auto CustomGPoint::NULL_CUSTOM_POINT_owner() -> CustomGPoint* { static std::unique_ptr<CustomGPoint> value(new CustomGPoint(0, 0, 0)); return value.get(); }
 CustomGPoint* CustomGPoint::NULL_CUSTOM_POINT = CustomGPoint::NULL_CUSTOM_POINT_owner();
@@ -65,7 +69,6 @@ CustomGPoint* CustomGPoint::NULL_CUSTOM_POINT = CustomGPoint::NULL_CUSTOM_POINT_
                         
                         
                         return new CustomGPoint(point->getX(), point->getY(), point->getZ());
-    
 }
 
 
@@ -77,7 +80,6 @@ CustomGPoint* CustomGPoint::NULL_CUSTOM_POINT = CustomGPoint::NULL_CUSTOM_POINT_
                         
                         
                         return new CustomGPoint(x, y, 3);
-    
 }
 
 
@@ -105,7 +107,6 @@ this->cx= x;
                         
                         
                         return this->cx;
-    
 }
 
 
@@ -123,7 +124,6 @@ this->cy= y;
                         
                         
                         return this->cy;
-    
 }
 
 
@@ -141,7 +141,6 @@ this->cz= z;
                         
                         
                         return this->cz;
-    
 }
 
 

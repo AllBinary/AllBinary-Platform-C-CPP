@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+        #if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#elif __has_include("CollidableBaseBehavior.h")
+#include "CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h")
 #include "org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h"
+#elif __has_include("CollidableInterfaceCompositeInterface.h")
+#include "CollidableInterfaceCompositeInterface.h"
+#endif
 
 
 CollidableNeverCollideBehavior::CollidableNeverCollideBehavior(bool isCollidable) : CollidableBaseBehavior(isCollidable){
@@ -79,7 +87,6 @@ CollidableNeverCollideBehavior::CollidableNeverCollideBehavior(bool isCollidable
                         
                         
                         return false;
-    
 }
 
 
@@ -101,7 +108,6 @@ CollidableNeverCollideBehavior::CollidableNeverCollideBehavior(bool isCollidable
                         
                         
                         return false;
-    
 }
 
 

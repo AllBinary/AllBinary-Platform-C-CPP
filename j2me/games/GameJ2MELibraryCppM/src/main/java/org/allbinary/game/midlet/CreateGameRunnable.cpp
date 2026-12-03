@@ -76,10 +76,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/DemoGameMidlet.h"
+        #if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
+#include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#elif __has_include("DemoGameMidlet.h")
+#include "DemoGameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#elif __has_include("DemoGameMidletEvent.h")
+#include "DemoGameMidletEvent.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletStateFactory.h")
 #include "org/allbinary/game/midlet/DemoGameMidletStateFactory.h"
+#elif __has_include("DemoGameMidletStateFactory.h")
+#include "DemoGameMidletStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEventHandler.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEventHandler.h"
+#elif __has_include("DemoGameMidletEventHandler.h")
+#include "DemoGameMidletEventHandler.h"
+#endif
 
 
 CreateGameRunnable::CreateGameRunnable(DemoGameMidlet* demoGameMidlet, ABHashtable<Object*, Object*>* hashtable) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){

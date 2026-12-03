@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GameState GameState;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/game/state/GameState.h")
-#include "org/allbinary/game/state/GameState.h"
-#endif
 
 typedef struct GameStateFactory GameStateFactory;
 struct GameStateFactory {
@@ -54,6 +51,10 @@ GameState* GameStateFactory_createGameState(GameStateFactory* this, const char* 
 void GameStateFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameStateFactory_register(void);
+
+#if __has_include("org/allbinary/game/state/GameState.h")
+#include "org/allbinary/game/state/GameState.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_STATE_GAMESTATEFACTORY_H

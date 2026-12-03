@@ -26,6 +26,7 @@ void TerrainEventFactory_register(void) {
     }
     registered = true;
     java_register_class("TerrainEventFactory", nullptr);
+    java_register_method("TerrainEventFactory", "<new>", (void*) TerrainEventFactory_new);
     java_register_method("TerrainEventFactory", "getInstance", (void*) TerrainEventFactory_getInstance);
 }
 

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
+#elif __has_include("RaceTrackGeographicMapCellType.h")
+#include "RaceTrackGeographicMapCellType.h"
+#endif
 
 auto RaceTrackGeographicMapCellTypes::instance_owner() -> RaceTrackGeographicMapCellTypes* { static std::unique_ptr<RaceTrackGeographicMapCellTypes> value(new RaceTrackGeographicMapCellTypes()); return value.get(); }
 RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes::instance = RaceTrackGeographicMapCellTypes::instance_owner();
@@ -67,7 +71,6 @@ RaceTrackGeographicMapCellTypes* RaceTrackGeographicMapCellTypes::instance = Rac
                         
                         
                         return RaceTrackGeographicMapCellTypes::instance;
-    
 }
 
 

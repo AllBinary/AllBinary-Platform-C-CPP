@@ -80,4 +80,5 @@ void GameKeyEvent_staticInit(void);
 void GameKeyEvent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_GAMEKEYEVENT_H

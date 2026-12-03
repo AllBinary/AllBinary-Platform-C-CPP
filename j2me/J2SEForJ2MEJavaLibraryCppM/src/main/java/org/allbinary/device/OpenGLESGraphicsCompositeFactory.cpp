@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/device/OpenGLESGraphicsFactory.h"
+        #if __has_include("org/allbinary/device/OpenGLESGraphicsFactory.h")
+#include "org/allbinary/device/OpenGLESGraphicsFactory.h"
+#elif __has_include("OpenGLESGraphicsFactory.h")
+#include "OpenGLESGraphicsFactory.h"
+#endif
 
 
 OpenGLESGraphicsCompositeFactory::OpenGLESGraphicsCompositeFactory() : openGLESGraphicsFactory(new OpenGLESGraphicsFactory()) {
@@ -70,7 +74,6 @@ OpenGLESGraphicsCompositeFactory* OpenGLESGraphicsCompositeFactory::instance = O
                         
                         
                         return OpenGLESGraphicsCompositeFactory::instance;
-    
 }
 
 
@@ -88,7 +91,6 @@ this->openGLESGraphicsFactory= openGLESGraphicsFactory;
                         
                         
                         return this->openGLESGraphicsFactory;
-    
 }
 
 

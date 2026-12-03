@@ -29,13 +29,11 @@ typedef struct Image Image;
 typedef struct NullImage NullImage;
 typedef struct CellPosition CellPosition;
 typedef struct NullUtil NullUtil;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-#if __has_include("org/allbinary/graphics/CellPosition.h")
-#include "org/allbinary/graphics/CellPosition.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackData RaceTrackData;
 struct RaceTrackData {
@@ -101,8 +99,24 @@ void RaceTrackData_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RaceTrackData_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKDATA_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKDATA_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKDATA_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/graphics/CellPosition.h")
+#include "org/allbinary/graphics/CellPosition.h"
+#endif
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKDATA_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKDATA_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

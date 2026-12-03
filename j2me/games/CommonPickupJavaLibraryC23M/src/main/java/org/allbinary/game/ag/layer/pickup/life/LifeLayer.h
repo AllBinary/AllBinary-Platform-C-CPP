@@ -211,4 +211,5 @@ void LifeLayer_staticInit(void);
 void LifeLayer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYER_H

@@ -30,9 +30,6 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 #include "java/io/InputStream.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/Integer.h"
 
 //J2ME
@@ -60,6 +57,10 @@ void ResourceUtil_addResource(ResourceUtil* this, const char* resource, int32_t 
 void ResourceUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ResourceUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_DATA_RESOURCE_RESOURCEUTIL_H

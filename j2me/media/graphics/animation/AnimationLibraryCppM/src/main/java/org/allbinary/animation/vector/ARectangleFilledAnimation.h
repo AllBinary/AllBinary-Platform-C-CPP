@@ -56,6 +56,7 @@ public: ARectangleFilledAnimation();
 
     public: void paintXY(Graphics* graphics, int32_t unusedX, int32_t unusedY);
 
+
 };
 
             

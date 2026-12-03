@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/ThrustAIVisitor.h"
+        #if __has_include("org/allbinary/game/ag/ai/ThrustAIVisitor.h")
+#include "org/allbinary/game/ag/ai/ThrustAIVisitor.h"
+#elif __has_include("ThrustAIVisitor.h")
+#include "ThrustAIVisitor.h"
+#endif
 
 
 ThrustAIVisitorFactory::ThrustAIVisitorFactory() {
@@ -70,7 +74,6 @@ ThrustAIVisitor* ThrustAIVisitorFactory::instance = ThrustAIVisitorFactory::inst
                         
                         
                         return ThrustAIVisitorFactory::instance;
-    
 }
 
 

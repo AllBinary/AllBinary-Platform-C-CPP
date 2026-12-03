@@ -86,7 +86,6 @@ this->crud= crud;
                         
                         
                         return this->layerInterface;
-    
 }
 
 
@@ -117,7 +116,6 @@ stringBuffer->append(this->crud);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

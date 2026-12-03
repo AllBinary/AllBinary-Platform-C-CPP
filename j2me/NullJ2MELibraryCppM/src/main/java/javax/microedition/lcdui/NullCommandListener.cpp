@@ -40,9 +40,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "javax/microedition/lcdui/CommandListener.h"
+        #if __has_include("javax/microedition/lcdui/CommandListener.h")
+#include "javax/microedition/lcdui/CommandListener.h"
+#elif __has_include("CommandListener.h")
+#include "CommandListener.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"
+#elif __has_include("Command.h")
+#include "Command.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Displayable.h")
 #include "javax/microedition/lcdui/Displayable.h"
+#elif __has_include("Displayable.h")
+#include "Displayable.h"
+#endif
 
 
 NullCommandListener::NullCommandListener() {

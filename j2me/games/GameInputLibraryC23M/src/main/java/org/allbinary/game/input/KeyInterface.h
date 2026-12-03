@@ -54,4 +54,5 @@ static inline void KeyInterface_keyReleasedByDevice(void* this, int32_t keyCode,
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_KEYINTERFACE_H

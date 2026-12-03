@@ -187,4 +187,5 @@ void NullDisplayable_staticInit(void);
 void NullDisplayable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H

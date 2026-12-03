@@ -69,4 +69,5 @@ void GPoint_staticInit(void);
 void GPoint_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_GPOINT_H

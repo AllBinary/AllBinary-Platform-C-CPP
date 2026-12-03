@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct FrictionProperties FrictionProperties;
 typedef struct FrictionData FrictionData;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/physics/FrictionProperties.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VehicleFrictionProperties VehicleFrictionProperties;
 struct VehicleFrictionProperties {
@@ -59,3 +63,13 @@ void VehicleFrictionProperties_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_VEHICLEFRICTIONPROPERTIES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_VEHICLEFRICTIONPROPERTIES_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_VEHICLEFRICTIONPROPERTIES_H_AFTER_STRUCT
+
+#include "org/allbinary/game/physics/FrictionProperties.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_VEHICLEFRICTIONPROPERTIES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

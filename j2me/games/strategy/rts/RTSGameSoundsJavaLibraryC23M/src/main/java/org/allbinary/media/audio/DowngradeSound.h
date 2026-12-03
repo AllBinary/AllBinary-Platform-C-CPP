@@ -26,10 +26,11 @@
 #include "allbinary_java.h"
 typedef struct CompositeSound CompositeSound;
 typedef struct Sound Sound;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/audio/CompositeSound.h"
-#if __has_include("org/allbinary/media/audio/Sound.h")
-#include "org/allbinary/media/audio/Sound.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DowngradeSound DowngradeSound;
 struct DowngradeSound {
@@ -49,8 +50,21 @@ void DowngradeSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DowngradeSound_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_DOWNGRADESOUND_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_DOWNGRADESOUND_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_DOWNGRADESOUND_H_AFTER_STRUCT
+
+#include "org/allbinary/media/audio/CompositeSound.h"
+
 #if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_AUDIO_DOWNGRADESOUND_H
+#if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#endif
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_DOWNGRADESOUND_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

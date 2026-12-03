@@ -74,6 +74,7 @@ public: PointsLayer(int32_t points);
 
     public: void visit(ScoreableInterface* scoreableInterface);
 
+
 };
 
             

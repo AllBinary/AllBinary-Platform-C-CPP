@@ -42,27 +42,6 @@ typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct EnumerationUtil EnumerationUtil;
 #include "java/util/Enumeration.h"
-#if __has_include("org/allbinary/game/input/InputPersistance.h")
-#include "org/allbinary/game/input/InputPersistance.h"
-#endif
-#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h")
-#include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
-#endif
-#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h")
-#include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/EnumerationUtil.h")
-#include "org/allbinary/util/EnumerationUtil.h"
-#endif
-#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
-#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
-#endif
 
 //GameInputPersistanceLibrary
 typedef struct PersistentInputMapping PersistentInputMapping;
@@ -112,6 +91,28 @@ bool PersistentInputMapping_isSystemInput(PersistentInputMapping* this, Input* i
 void PersistentInputMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PersistentInputMapping_register(void);
+
+#if __has_include("org/allbinary/game/input/InputPersistance.h")
+#include "org/allbinary/game/input/InputPersistance.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h")
+#include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h")
+#include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/EnumerationUtil.h")
+#include "org/allbinary/util/EnumerationUtil.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_PERSISTENTINPUTMAPPING_H

@@ -128,8 +128,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/unit/UnitWaypointStrings.h"
+        #if __has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h")
+#include "org/allbinary/game/layer/unit/UnitWaypointStrings.h"
+#elif __has_include("UnitWaypointStrings.h")
+#include "UnitWaypointStrings.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
 #include "org/allbinary/game/layer/unit/UnitLayer.h"
+#elif __has_include("UnitLayer.h")
+#include "UnitLayer.h"
+#endif
 
 
 UnitWaypointBehavior::UnitWaypointBehavior(UnitLayer* associatedAdvancedRTSGameLayer, CollidableDestroyableDamageableLayer* fakeWaypoint) : commonSeps(CommonSeps::getInstance()), unitWaypointStrings(UnitWaypointStrings::getInstance()), sensorAction(SensorActionFactory::getInstance()->ATTACK), lastPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), currentPathGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), waypointPathsListP(BasicArrayListUtil::getInstance()->getImmutableInstance()), currentTargetDistance(Integer.MAX_VALUE), currentTargetLayerInterfaceP(CollidableDestroyableDamageableLayer::getNullInstance()), repeatedToLong(new TimeDelayHelper(22000)){
@@ -243,7 +251,6 @@ this->associatedAdvancedRTSGameLayer->waypointLogHelperP->addWaypointFromBuildin
                         
                         
                         return false;
-    
 }
 
 
@@ -279,7 +286,6 @@ this->associatedAdvancedRTSGameLayer->waypointLogHelperP->insertWaypointList(thi
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -290,7 +296,6 @@ this->associatedAdvancedRTSGameLayer->waypointLogHelperP->insertWaypointList(thi
                         
                         
                         return false;
-    
 }
 
 
@@ -386,7 +391,6 @@ this->getCompleteTimeDelayHelper()->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                         }
                             
@@ -397,7 +401,6 @@ this->getCompleteTimeDelayHelper()->setStartTimeTNT();
                         
                         
                         return false;
-    
 }
 
 
@@ -458,7 +461,6 @@ this->associatedAdvancedRTSGameLayer->waypointLogHelperP->needToMove(this->assoc
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -481,7 +483,6 @@ ForcedLogUtil::log(message, this->associatedAdvancedRTSGameLayer);
                         
                         
                         return false;
-    
 }
 
 
@@ -523,7 +524,6 @@ stringBuffer->appendint(this->longWeaponRange +this->currentTargetLayerInterface
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -535,7 +535,6 @@ stringBuffer->appendint(this->longWeaponRange +this->currentTargetLayerInterface
                         
                         
                         return this->movingFromStopped;
-    
 }
 
 
@@ -559,7 +558,6 @@ this->waypointPathsListP= waypointPathsList;
                         
                         
                         return this->waypointPathsListP;
-    
 }
 
 
@@ -571,7 +569,6 @@ this->waypointPathsListP= waypointPathsList;
                         
                         
                         return this->moving;
-    
 }
 
 
@@ -589,7 +586,6 @@ this->moving= moving;
                         
                         
                         return this->trackingWaypoint;
-    
 }
 
 
@@ -601,7 +597,6 @@ this->moving= moving;
                         
                         
                         return this->possibleTargetList;
-    
 }
 
 
@@ -619,7 +614,6 @@ this->lastPathGeographicMapCellPosition= lastPathGeographicMapCellPosition;
                         
                         
                         return this->lastPathGeographicMapCellPosition;
-    
 }
 
 
@@ -637,7 +631,6 @@ this->currentPathGeographicMapCellPosition= currentPathGeographicMapCellPosition
                         
                         
                         return this->currentPathGeographicMapCellPosition;
-    
 }
 
 
@@ -655,7 +648,6 @@ this->sensorAction= sensorAction;
                         
                         
                         return this->sensorAction;
-    
 }
 
 
@@ -673,7 +665,6 @@ this->currentTargetLayerInterfaceP= currentTargetLayerInterface;
                         
                         
                         return this->currentTargetLayerInterfaceP;
-    
 }
 
 
@@ -691,7 +682,6 @@ this->currentTargetDistance= currentTargetDistance;
                         
                         
                         return this->currentTargetDistance;
-    
 }
 
 
@@ -703,7 +693,6 @@ this->currentTargetDistance= currentTargetDistance;
                         
                         
                         return this->completeTimeDelayHelper;
-    
 }
 
 
@@ -715,7 +704,6 @@ this->currentTargetDistance= currentTargetDistance;
                         
                         
                         return this->currentGeographicMapCellHistoryP;
-    
 }
 
 

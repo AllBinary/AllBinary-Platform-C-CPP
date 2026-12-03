@@ -63,7 +63,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AboutCommandProcessor;
+        #if !__has_include("org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h") && __has_include("AboutCommandProcessor.h")
+#include "AboutCommandProcessor.h"
+#else
+class AboutCommandProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -21,6 +21,7 @@ void ABKeyEventWrapper_register(void) {
     }
     registered = true;
     java_register_class("ABKeyEventWrapper", nullptr);
+    java_register_method("ABKeyEventWrapper", "<new>", (void*) ABKeyEventWrapper_new);
 }
 
 static void ABKeyEventWrapper_initFields(ABKeyEventWrapper* this) {

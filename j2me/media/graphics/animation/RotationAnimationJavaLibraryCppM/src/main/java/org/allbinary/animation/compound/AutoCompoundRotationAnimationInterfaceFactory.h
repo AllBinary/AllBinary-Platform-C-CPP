@@ -57,7 +57,11 @@ class RotationAnimation;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#if !__has_include("org/allbinary/animation/compound/AutoCompoundRotationAnimation.h") && __has_include("AutoCompoundRotationAnimation.h")
+#include "AutoCompoundRotationAnimation.h"
+#else
 class AutoCompoundRotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,6 +74,7 @@ public: AutoCompoundRotationAnimationInterfaceFactory(std::vector<AnimationInter
     /*protected*/ public: std::vector<Animation*> createArray(int32_t size);
 
     /*protected*/ public: Animation* createAnimation(std::vector<Animation*> animationInterfaceArray);
+
 
 };
 

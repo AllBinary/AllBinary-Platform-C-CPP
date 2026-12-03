@@ -55,6 +55,7 @@ static inline ABHashtable* LayerPlacementInterface_getInstance(void* this) {
     return ((__typeof__(((LayerPlacementInterface*) nullptr)->getInstance)) java_method_of(this, "getInstance"))(this);
 }
 
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif

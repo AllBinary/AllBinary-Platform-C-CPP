@@ -102,6 +102,7 @@ private: PathFindingInfoFactory();
             
     private: void buildPathFindingNodes(BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, std::vector<std::vector<int32_t>> mapArray);
 
+
 };
 
             

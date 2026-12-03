@@ -64,6 +64,7 @@ void GameFeatureFormUtil_register(void) {
     }
     registered = true;
     java_register_class("GameFeatureFormUtil", nullptr);
+    java_register_method("GameFeatureFormUtil", "<new>", (void*) GameFeatureFormUtil_new);
     java_register_method("GameFeatureFormUtil", "getChoiceGroup", (void*) GameFeatureFormUtil_getChoiceGroup);
     java_register_method("GameFeatureFormUtil", "addChoiceGroup", (void*) GameFeatureFormUtil_addChoiceGroup);
     java_register_method("GameFeatureFormUtil", "setDefault", (void*) GameFeatureFormUtil_setDefault);

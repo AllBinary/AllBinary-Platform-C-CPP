@@ -20,6 +20,7 @@ void NullThread_register(void) {
     }
     registered = true;
     java_register_class("NullThread", nullptr);
+    java_register_method("NullThread", "<new>", (void*) NullThread_new);
 }
 
 void NullThread_init(NullThread* this) {

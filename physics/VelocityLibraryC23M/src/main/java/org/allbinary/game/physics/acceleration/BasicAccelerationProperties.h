@@ -52,4 +52,5 @@ void BasicAccelerationProperties_staticInit(void);
 void BasicAccelerationProperties_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PHYSICS_ACCELERATION_BASICACCELERATIONPROPERTIES_H

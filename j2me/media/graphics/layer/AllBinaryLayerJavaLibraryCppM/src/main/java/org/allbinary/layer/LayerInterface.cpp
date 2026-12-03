@@ -58,8 +58,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/NamedInterface.h"
+        #if __has_include("org/allbinary/layer/NamedInterface.h")
+#include "org/allbinary/layer/NamedInterface.h"
+#elif __has_include("NamedInterface.h")
+#include "NamedInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/PositionInterface.h")
 #include "org/allbinary/layer/PositionInterface.h"
+#elif __has_include("PositionInterface.h")
+#include "PositionInterface.h"
+#endif
 
 //Interface - declared in the header
 

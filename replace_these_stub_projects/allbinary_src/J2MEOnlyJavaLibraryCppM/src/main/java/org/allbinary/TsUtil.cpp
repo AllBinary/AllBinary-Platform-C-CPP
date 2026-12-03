@@ -96,7 +96,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return TsUtil::instance;
-    
 }
 
 
@@ -108,7 +107,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return anyType->hashCode();;
-    
 }
 
 
@@ -152,12 +150,11 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return data.size() < 1
-                        ?       
+                        ?
                                 NullUtil::getInstance()->NULL_BYTE_ARRAY
                                 :
 
                             data;;
-    
 }
 
 
@@ -169,7 +166,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return a.compare(b);;
-    
 }
 
 
@@ -181,7 +177,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return JavaString::equalsIgnoreCase(a, b);;
-    
 }
 
 
@@ -193,7 +188,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return JavaObjects::equals(anyType, object2);;
-    
 }
 
 
@@ -205,7 +199,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return static_cast<int32_t>(value);
-    
 }
 
 
@@ -217,7 +210,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return value;
-    
 }
 
 
@@ -229,7 +221,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return JavaString::getBytes(string);;
-    
 }
 
 
@@ -247,7 +238,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -259,7 +249,6 @@ recordStore->getRecord(recordId, data, 0);
                         
                         
                         return false;
-    
 
                         }
                             

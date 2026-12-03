@@ -83,7 +83,6 @@ stringBuffer->appendlong(Runtime::getRuntime()->totalMemory());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

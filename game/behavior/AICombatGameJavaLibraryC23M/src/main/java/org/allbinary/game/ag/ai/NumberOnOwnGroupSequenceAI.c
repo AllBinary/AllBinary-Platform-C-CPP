@@ -52,12 +52,12 @@ NumberOnOwnGroupSequenceAI* NumberOnOwnGroupSequenceAI_new(int32_t* numberOnSame
 
 // throws Exception
 void NumberOnOwnGroupSequenceAI_processAI(NumberOnOwnGroupSequenceAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        AllBinaryLayer* layerInterface = BasicAI_getOwnerLayerInterface(this);
-        int32_t index = SequenceAI_getIndex(this);
+        AllBinaryLayer* layerInterface = BasicAI_getOwnerLayerInterface((void*) this);
+        int32_t index = SequenceAI_getIndex((void*) this);
         if (java_array_length(this->numberOnSameTeam) > index) {
             int32_t size = GroupLayerManagerListener_getGroupSizeFromInterface(GroupLayerManagerListener_getInstance(), layerInterface);
             if (Integer_intValue(this->numberOnSameTeam[index]) > size) {
-                SequenceAI_next(this);
+                SequenceAI_next((void*) this);
             }
         }
         SequenceAI_processAI((&this->base), allBinaryLayerManager);

@@ -21,6 +21,7 @@ void ScreenEmptyListener_register(void) {
     }
     registered = true;
     java_register_class("ScreenEmptyListener", nullptr);
+    java_register_method("ScreenEmptyListener", "<new>", (void*) ScreenEmptyListener_new);
     java_register_method("ScreenEmptyListener", "onFullScreen", (void*) ScreenEmptyListener_onFullScreen);
     java_register_method("ScreenEmptyListener", "onFullScreenDisplay", (void*) ScreenEmptyListener_onFullScreenDisplay);
 }

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+        #if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
 
 
 RTSLayer2LogHelper::RTSLayer2LogHelper() {
@@ -70,7 +74,6 @@ RTSLayer2LogHelper* RTSLayer2LogHelper::instance = RTSLayer2LogHelper::instance_
                         
                         
                         return RTSLayer2LogHelper::instance;
-    
 }
 
 

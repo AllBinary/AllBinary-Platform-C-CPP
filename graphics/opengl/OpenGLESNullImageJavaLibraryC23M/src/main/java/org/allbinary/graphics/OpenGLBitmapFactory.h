@@ -20,9 +20,6 @@ typedef struct PlatformBitmapBaseFactory PlatformBitmapBaseFactory;
 #include "java/io/IOException.h"
 #include "java/io/InputStream.h"
 #include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
-#if __has_include("org/allbinary/graphics/OpenGLBitmapConfig.h")
-#include "org/allbinary/graphics/OpenGLBitmapConfig.h"
-#endif
 
 typedef struct OpenGLBitmapFactory OpenGLBitmapFactory;
 struct OpenGLBitmapFactory {
@@ -46,6 +43,10 @@ PlatformBitmapBase* OpenGLBitmapFactory_createBitmap2(OpenGLBitmapFactory* this,
 void OpenGLBitmapFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLBitmapFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/OpenGLBitmapConfig.h")
+#include "org/allbinary/graphics/OpenGLBitmapConfig.h"
+#endif
 
 #if __has_include("org/allbinary/platform/graphics/PlatformBitmapBase.h")
 #include "org/allbinary/platform/graphics/PlatformBitmapBase.h"

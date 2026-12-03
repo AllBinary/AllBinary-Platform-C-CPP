@@ -67,6 +67,7 @@ public: RaceTrackGeographicMapCellType(std::string name, int32_t type, int32_t t
 
     public: int32_t getTravelCost();
 
+
 };
 
             

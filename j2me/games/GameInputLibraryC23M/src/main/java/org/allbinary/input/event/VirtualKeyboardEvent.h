@@ -51,4 +51,5 @@ void VirtualKeyboardEvent_staticInit(void);
 void VirtualKeyboardEvent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_EVENT_VIRTUALKEYBOARDEVENT_H

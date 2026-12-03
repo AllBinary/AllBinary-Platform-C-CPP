@@ -96,6 +96,7 @@ public: SimpleTextPaintable(std::string text, BasicColor* basicColor);
 
     public: std::string getText();
 
+
 };
 
             

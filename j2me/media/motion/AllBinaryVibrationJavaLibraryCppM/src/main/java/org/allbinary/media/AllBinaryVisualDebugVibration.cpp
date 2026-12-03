@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/AllBinaryVibrationME.h"
+        #if __has_include("org/allbinary/media/AllBinaryVibrationME.h")
+#include "org/allbinary/media/AllBinaryVibrationME.h"
+#elif __has_include("AllBinaryVibrationME.h")
+#include "AllBinaryVibrationME.h"
+#endif
 
 
 AllBinaryVisualDebugVibration::AllBinaryVisualDebugVibration() : displayInfoSingleton(DisplayInfoSingleton::getInstance()), timeDelayHelper(new TimeDelayHelper(Integer.MAX_VALUE)), myFontProcessor(new UpdateMyFontProcessor(this)), anchor(Anchor::TOP_LEFT) {

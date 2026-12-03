@@ -52,7 +52,11 @@ class Rectangle;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/bounds/LayerBounds.h"
+#if !__has_include("org/allbinary/bounds/BoundsVisitorInterface.h") && __has_include("BoundsVisitorInterface.h")
+#include "BoundsVisitorInterface.h"
+#else
 class BoundsVisitorInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -63,6 +67,7 @@ class RectangleLayerBounds: public LayerBounds {
 public: RectangleLayerBounds(Rectangle* rectangle);
 
     public: void visit(BoundsVisitorInterface* boundsVisitorInterface);
+
 
 };
 

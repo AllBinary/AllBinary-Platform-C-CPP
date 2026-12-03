@@ -30,9 +30,6 @@ typedef struct NoGyroSensor NoGyroSensor;
 typedef struct Features Features;
 typedef struct SensorFeatureFactory SensorFeatureFactory;
 typedef struct Orientation Orientation;
-#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
-#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
-#endif
 
 typedef struct OrientationToGameKeyEvent OrientationToGameKeyEvent;
 struct OrientationToGameKeyEvent {
@@ -57,6 +54,10 @@ void OrientationToGameKeyEvent_process(OrientationToGameKeyEvent* this);
 void OrientationToGameKeyEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OrientationToGameKeyEvent_register(void);
+
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_GYRO_ORIENTATIONTOGAMEKEYEVENT_H

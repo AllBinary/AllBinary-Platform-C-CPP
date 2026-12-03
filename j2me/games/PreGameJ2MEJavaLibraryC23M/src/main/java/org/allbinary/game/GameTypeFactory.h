@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GameType GameType;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/game/GameType.h")
-#include "org/allbinary/game/GameType.h"
-#endif
 
 typedef struct GameTypeFactory GameTypeFactory;
 struct GameTypeFactory {
@@ -49,6 +46,10 @@ GameTypeFactory* GameTypeFactory_getInstance(void);
 void GameTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameTypeFactory_register(void);
+
+#if __has_include("org/allbinary/game/GameType.h")
+#include "org/allbinary/game/GameType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_GAMETYPEFACTORY_H

@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class VehicleProperties;
+        #if !__has_include("org/allbinary/game/layer/VehicleProperties.h") && __has_include("VehicleProperties.h")
+#include "VehicleProperties.h"
+#else
+class VehicleProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

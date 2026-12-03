@@ -74,8 +74,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BaseScalable;
+        #if !__has_include("org/allbinary/graphics/displayable/BaseScalable.h") && __has_include("BaseScalable.h")
+#include "BaseScalable.h"
+#else
+class BaseScalable;
+#endif
+#if !__has_include("org/allbinary/graphics/displayable/ScalableListener.h") && __has_include("ScalableListener.h")
+#include "ScalableListener.h"
+#else
 class ScalableListener;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

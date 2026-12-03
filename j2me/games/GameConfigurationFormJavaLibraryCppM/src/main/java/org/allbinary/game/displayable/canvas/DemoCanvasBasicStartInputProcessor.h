@@ -74,6 +74,7 @@ public: DemoCanvasBasicStartInputProcessor(BasicArrayList* gameKeyEventList, Run
             
     public: int32_t processInputList();
 
+
 };
 
             

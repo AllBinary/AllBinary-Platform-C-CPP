@@ -59,4 +59,5 @@ void StatePaintable_staticInit(void);
 void StatePaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_STATEPAINTABLE_H

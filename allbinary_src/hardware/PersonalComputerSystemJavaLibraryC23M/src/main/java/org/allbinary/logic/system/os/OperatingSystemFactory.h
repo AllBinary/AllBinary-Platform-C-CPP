@@ -40,16 +40,7 @@ typedef struct LinuxOperatingSystemFactory LinuxOperatingSystemFactory;
 typedef struct SolarisOperatingSystemFactory SolarisOperatingSystemFactory;
 typedef struct WindowsOperatingSystemFactory WindowsOperatingSystemFactory;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/System.h"
-#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
-#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
-#endif
 
 typedef struct OperatingSystemFactory OperatingSystemFactory;
 struct OperatingSystemFactory {
@@ -73,6 +64,16 @@ GenericOperatingSystem* OperatingSystemFactory_getOperatingSystemInstance(Operat
 void OperatingSystemFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OperatingSystemFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_OS_OPERATINGSYSTEMFACTORY_H

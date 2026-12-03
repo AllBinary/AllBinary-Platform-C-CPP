@@ -83,7 +83,6 @@ stringBuffer->appendint(this->rtsLayerList->size());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

@@ -42,7 +42,7 @@ static void UnitWaypointStrings_initFields(UnitWaypointStrings* this) {
     this->ALL_VISITED = "All Visited";
     this->ALREADY_THERE_SHORT = "Again?";
     this->ALREADY_THERE = "Already There";
-    this->NEXT_PATH_NODE = java_concat(java_string_of(CommonLabels_getInstance()->NEXT), " Path Node");
+    this->NEXT_PATH_NODE = java_concat(CommonLabels_getInstance()->NEXT, " Path Node");
     this->_ALL_VISITED_SHORT_ = " Arrived";
     this->_ALREADY_THERE_SHORT_ = " Again?";
     this->VISITED_MOST_OF_THE_PATH = " visited most of the path";

@@ -60,6 +60,7 @@ class SensorFeature: public Feature {
 
 public: SensorFeature(std::string name);
 
+
 };
 
             

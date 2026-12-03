@@ -46,4 +46,5 @@ void RendererStrings_staticInit(void);
 void RendererStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_RENDERER_RENDERERSTRINGS_H

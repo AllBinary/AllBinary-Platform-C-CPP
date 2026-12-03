@@ -42,11 +42,11 @@ class Choice;
 class ChoiceGroup;
 class CommandListener;
 class NullImage;
+class MIDPUtil;
 class GameCommandsFactory;
 class GameDifficultyFactory;
 class BasicColor;
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
-class MEUtil;
 class StringMaker;
 class StringUtil;
 class BasicArrayList;
@@ -75,7 +75,7 @@ class BasicArrayList;
         
 class GameDifficultyOptions: public CommandForm {
 
-    private: MEUtil* meUtil;
+    private: MIDPUtil* meUtil;
 
     private: BasicArrayList* list;
 
@@ -105,6 +105,7 @@ public: GameDifficultyOptions(CommandListener* commandListener, std::string titl
 
     public: int32_t getSelectedText();
 
+
 };
 
             
@@ -127,6 +128,9 @@ public: GameDifficultyOptions(CommandListener* commandListener, std::string titl
 #if __has_include(<javax/microedition/lcdui/NullImage.h>)
 #include <javax/microedition/lcdui/NullImage.h>
 #endif
+#if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
+#endif
 #if __has_include(<org/allbinary/game/commands/GameCommandsFactory.h>)
 #include <org/allbinary/game/commands/GameCommandsFactory.h>
 #endif
@@ -138,9 +142,6 @@ public: GameDifficultyOptions(CommandListener* commandListener, std::string titl
 #endif
 #if __has_include(<org/allbinary/graphics/displayable/screen/CommandForm.h>)
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
-#endif
-#if __has_include(<org/allbinary/logic/MEUtil.h>)
-#include <org/allbinary/logic/MEUtil.h>
 #endif
 #if __has_include(<org/allbinary/logic/string/StringMaker.h>)
 #include <org/allbinary/logic/string/StringMaker.h>

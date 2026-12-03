@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RaceTrackGeographicMapCellType;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h") && __has_include("RaceTrackGeographicMapCellType.h")
+#include "RaceTrackGeographicMapCellType.h"
+#else
+class RaceTrackGeographicMapCellType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

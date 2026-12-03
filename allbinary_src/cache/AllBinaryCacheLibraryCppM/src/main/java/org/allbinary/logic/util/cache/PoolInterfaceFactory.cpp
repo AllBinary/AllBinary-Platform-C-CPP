@@ -56,10 +56,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/PoolInterface.h"
+        #if __has_include("org/allbinary/logic/util/cache/PoolInterface.h")
+#include "org/allbinary/logic/util/cache/PoolInterface.h"
+#elif __has_include("PoolInterface.h")
+#include "PoolInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#elif __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/PoolType.h")
 #include "org/allbinary/logic/util/cache/PoolType.h"
+#elif __has_include("PoolType.h")
+#include "PoolType.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CachePolicy.h")
 #include "org/allbinary/logic/util/cache/CachePolicy.h"
+#elif __has_include("CachePolicy.h")
+#include "CachePolicy.h"
+#endif
 
 
 PoolInterfaceFactory::PoolInterfaceFactory(){

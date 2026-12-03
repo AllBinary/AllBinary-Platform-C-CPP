@@ -30,9 +30,6 @@ typedef struct InitUpdatePaintable InitUpdatePaintable;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct OverlayPaintable OverlayPaintable;
 struct OverlayPaintable {
@@ -60,6 +57,10 @@ void OverlayPaintable_paint(OverlayPaintable* this, Graphics* graphics);
 void OverlayPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OverlayPaintable_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_OVERLAYPAINTABLE_H

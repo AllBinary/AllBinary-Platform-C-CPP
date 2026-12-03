@@ -170,8 +170,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/RTSFormInput.h"
+        #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#elif __has_include("RTSFormInput.h")
+#include "RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PrimaryWaypointHelper.h")
 #include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
+#elif __has_include("PrimaryWaypointHelper.h")
+#include "PrimaryWaypointHelper.h"
+#endif
 
 
 WaypointRTSFormInput::WaypointRTSFormInput(std::vector<Group*> groupInterface, bool isPrimaryWaypointCreator) : RTSFormInput(groupInterface), WAYPOINT_EVENT(new RTSLayerEvent(NullRTSLayer::NULL_RTS_LAYER)), stickyAssociatedRtsLayer(NullPathFindingLayer::NULL_PATH_FINDING_LAYER){
@@ -376,7 +384,6 @@ this->logUtil->putF(JavaString::valueOf("Layer: ") +JavaString::valueOf(layerInt
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -408,7 +415,6 @@ this->logUtil->putF(JavaString::valueOf("Layer: ") +JavaString::valueOf(layerInt
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -427,7 +433,7 @@ this->logUtil->putF(JavaString::valueOf("Layer: ") +JavaString::valueOf(layerInt
 
 
 
-
+        
                         for (
     int32_t index = list->size();--index >= 0; )
         {
@@ -455,7 +461,6 @@ geographicMapCellType= geographicMapInterface->getCellTypeAt(dynamic_cast<Geogra
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -537,7 +542,6 @@ rtsPlayerLayerInterface->add(waypointAvancedRTSGameLayer->getWaypointBehavior()-
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -560,7 +564,6 @@ rtsPlayerLayerInterface->add(waypointAvancedRTSGameLayer->getWaypointBehavior()-
                         
                         
                         return false;
-    
 
                         }
                             

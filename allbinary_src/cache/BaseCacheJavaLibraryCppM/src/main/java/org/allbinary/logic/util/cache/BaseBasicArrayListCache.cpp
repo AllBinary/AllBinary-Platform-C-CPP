@@ -92,7 +92,6 @@ stringBuffer->appendint(this->list->size());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

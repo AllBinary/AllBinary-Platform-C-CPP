@@ -103,8 +103,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/Layer.h"
+        #if __has_include("org/allbinary/layer/Layer.h")
+#include "org/allbinary/layer/Layer.h"
+#elif __has_include("Layer.h")
+#include "Layer.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterface.h")
 #include "org/allbinary/layer/LayerInterface.h"
+#elif __has_include("LayerInterface.h")
+#include "LayerInterface.h"
+#endif
 
 auto AllBinaryLayer::NULL_ALLBINARY_LAYER_owner() -> AllBinaryLayer* { static std::unique_ptr<AllBinaryLayer> value(new AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, RectangleFactory::SINGLETON, ViewPositionBase::NULL_VIEW_POSITION)); return value.get(); }
 AllBinaryLayer* AllBinaryLayer::NULL_ALLBINARY_LAYER = AllBinaryLayer::NULL_ALLBINARY_LAYER_owner();
@@ -119,21 +127,8 @@ AllBinaryLayer::AllBinaryLayer(std::string name, Rectangle* rectangle, ViewPosit
 
     std::string localName;;
     
-
-                        if(false)
-                        
-                                    {
-                                    localName= this->getClass()->getName();
+localName= JavaString::valueOf((new StringMaker())->append(name)->append(CommonSeps::getInstance()->COLON)->append(Integer.toHexString(TsUtil::getInstance()->hashCode(this))));
     
-
-                                    }
-                                
-                        else {
-                            localName= JavaString::valueOf((new StringMaker())->append(name)->append(CommonSeps::getInstance()->COLON)->append(Integer.toHexString(TsUtil::getInstance()->hashCode(this))));
-    
-
-                        }
-                            
 this->name= localName;
     
 
@@ -172,7 +167,6 @@ Layer::moveDXYZ(dx, dy, dz);
                         
                         
                         return Layer::getXP();;
-    
 }
 
 
@@ -184,7 +178,6 @@ Layer::moveDXYZ(dx, dy, dz);
                         
                         
                         return Layer::getYP();;
-    
 }
 
 
@@ -196,7 +189,6 @@ Layer::moveDXYZ(dx, dy, dz);
                         
                         
                         return Layer::getZP();;
-    
 }
 
 
@@ -208,7 +200,6 @@ Layer::moveDXYZ(dx, dy, dz);
                         
                         
                         return Layer::getWidth();;
-    
 }
 
 
@@ -220,7 +211,6 @@ Layer::moveDXYZ(dx, dy, dz);
                         
                         
                         return Layer::getHeight();;
-    
 }
 
 
@@ -238,7 +228,6 @@ Layer::setVisible(visible);
                         
                         
                         return Layer::isVisible();;
-    
 }
 
 
@@ -266,7 +255,6 @@ Layer::paint(graphics);
                         
                         
                         return this->getXP() +this->getWidth();
-    
 }
 
 
@@ -278,7 +266,6 @@ Layer::paint(graphics);
                         
                         
                         return this->getYP() +this->getHeight();
-    
 }
 
 
@@ -290,7 +277,6 @@ Layer::paint(graphics);
                         
                         
                         return static_cast<int32_t>((this->getZP() +this->getDepth()));
-    
 }
 
 
@@ -302,7 +288,6 @@ Layer::paint(graphics);
                         
                         
                         return this->name;
-    
 }
 
 
@@ -320,7 +305,6 @@ this->halfWidth= halfWidth;
                         
                         
                         return this->halfWidth;
-    
 }
 
 
@@ -338,7 +322,6 @@ this->halfHeight= halfHeight;
                         
                         
                         return this->halfHeight;
-    
 }
 
 
@@ -350,7 +333,6 @@ this->halfHeight= halfHeight;
                         
                         
                         return static_cast<int32_t>(this->getDepth()) /2;
-    
 }
 
 
@@ -362,7 +344,6 @@ this->halfHeight= halfHeight;
                         
                         
                         return this->viewPosition;
-    
 }
 
 
@@ -380,7 +361,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return BasicGroupFactory::getInstance()->NONE_ARRAY;
-    
 }
 
 
@@ -392,7 +372,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return false;
-    
 }
 
 
@@ -404,7 +383,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return false;
-    
 }
 
 
@@ -416,7 +394,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return false;
-    
 }
 
 
@@ -428,7 +405,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return false;
-    
 }
 
 
@@ -440,7 +416,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return OpenGLFeatureUtil::getInstance()->isAnyThreed();;
-    
 }
 
 
@@ -452,7 +427,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return  -1;
-    
 }
 
 
@@ -464,7 +438,6 @@ this->viewPosition= viewPosition;
                         
                         
                         return  -1;
-    
 }
 
 
@@ -532,7 +505,6 @@ this->toStringAppend(stringBuffer);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

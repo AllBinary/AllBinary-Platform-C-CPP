@@ -78,7 +78,6 @@ this->totalFrames= totalFrames;
                         
                         
                         return this->width;
-    
 }
 
 
@@ -96,7 +95,6 @@ this->width= width;
                         
                         
                         return this->height;
-    
 }
 
 
@@ -114,7 +112,6 @@ this->height= height;
                         
                         
                         return this->points;
-    
 }
 
 
@@ -132,7 +129,6 @@ this->points= points;
                         
                         
                         return this->totalFrames;
-    
 }
 
 

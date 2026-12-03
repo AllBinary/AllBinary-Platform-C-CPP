@@ -61,8 +61,16 @@ class EventStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AdConfiguration;
+        #if !__has_include("org/allbinary/business/advertisement/AdConfiguration.h") && __has_include("AdConfiguration.h")
+#include "AdConfiguration.h"
+#else
+class AdConfiguration;
+#endif
+#if !__has_include("org/allbinary/business/advertisement/Advertisements.h") && __has_include("Advertisements.h")
+#include "Advertisements.h"
+#else
 class Advertisements;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -39,4 +39,5 @@ static inline int32_t IdentifierInterface_getId(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_IDENTIFIERINTERFACE_H

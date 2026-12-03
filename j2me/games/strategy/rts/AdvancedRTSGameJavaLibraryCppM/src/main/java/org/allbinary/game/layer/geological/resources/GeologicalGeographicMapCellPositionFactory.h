@@ -61,8 +61,16 @@ class GeographicMapCellPosition;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeologicalGeographicMapCellPosition;
+        #if !__has_include("org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h") && __has_include("GeologicalGeographicMapCellPosition.h")
+#include "GeologicalGeographicMapCellPosition.h"
+#else
+class GeologicalGeographicMapCellPosition;
+#endif
+#if !__has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h") && __has_include("GeologicalResource.h")
+#include "GeologicalResource.h"
+#else
 class GeologicalResource;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

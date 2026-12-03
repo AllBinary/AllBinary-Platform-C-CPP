@@ -47,15 +47,6 @@ typedef struct OperatingSystemFactory OperatingSystemFactory;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 typedef struct InApplicationPurchaseFactory InApplicationPurchaseFactory;
 #include "org/allbinary/graphics/form/item/CustomTextBox.h"
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
-#if __has_include("org/allbinary/input/event/VirtualKeyboardEventHandler.h")
-#include "org/allbinary/input/event/VirtualKeyboardEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/score/displayable/HighScoreUtil.h")
-#include "org/allbinary/game/score/displayable/HighScoreUtil.h"
-#endif
 
 typedef struct HighScoreTextBox HighScoreTextBox;
 struct HighScoreTextBox {
@@ -397,6 +388,16 @@ void HighScoreTextBox_submit(HighScoreTextBox* this);
 void HighScoreTextBox_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoreTextBox_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/input/event/VirtualKeyboardEventHandler.h")
+#include "org/allbinary/input/event/VirtualKeyboardEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/score/displayable/HighScoreUtil.h")
+#include "org/allbinary/game/score/displayable/HighScoreUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCORETEXTBOX_H

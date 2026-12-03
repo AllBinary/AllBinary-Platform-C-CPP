@@ -157,6 +157,15 @@
 #if __has_include("org/allbinary/string/ScrollSelectionForm.h")
 #include "org/allbinary/string/ScrollSelectionForm.h"
 #endif
+#if __has_include("java/util/ScrollSelectionForm.h")
+#include "java/util/ScrollSelectionForm.h"
+#elif __has_include("java/io/ScrollSelectionForm.h")
+#include "java/io/ScrollSelectionForm.h"
+#elif __has_include("java/lang/reflect/ScrollSelectionForm.h")
+#include "java/lang/reflect/ScrollSelectionForm.h"
+#elif __has_include("java/net/ScrollSelectionForm.h")
+#include "java/net/ScrollSelectionForm.h"
+#endif
 #if __has_include("org/allbinary/game/input/ScrollSelectionForm.h")
 #include "org/allbinary/game/input/ScrollSelectionForm.h"
 #endif
@@ -255,6 +264,15 @@
 #endif
 #if __has_include("org/allbinary/string/ScrollSelectionForm.h")
 #include "org/allbinary/string/ScrollSelectionForm.h"
+#endif
+#if __has_include("java/util/ScrollSelectionForm.h")
+#include "java/util/ScrollSelectionForm.h"
+#elif __has_include("java/io/ScrollSelectionForm.h")
+#include "java/io/ScrollSelectionForm.h"
+#elif __has_include("java/lang/reflect/ScrollSelectionForm.h")
+#include "java/lang/reflect/ScrollSelectionForm.h"
+#elif __has_include("java/net/ScrollSelectionForm.h")
+#include "java/net/ScrollSelectionForm.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"

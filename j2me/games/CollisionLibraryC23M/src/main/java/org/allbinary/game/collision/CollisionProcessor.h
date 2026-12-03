@@ -29,4 +29,5 @@ void CollisionProcessor_staticInit(void);
 void CollisionProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLISIONPROCESSOR_H

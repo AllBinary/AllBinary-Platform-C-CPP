@@ -34,12 +34,6 @@ typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
 typedef struct Paintable Paintable;
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
 
@@ -85,6 +79,13 @@ void AboutPaintable_paint(AboutPaintable* this, Graphics* graphics);
 void AboutPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AboutPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PAINT_ABOUTPAINTABLE_H

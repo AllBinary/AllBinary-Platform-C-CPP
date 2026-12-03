@@ -54,8 +54,16 @@ class StringMaker;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class UpgradableRTSLayerHudPaintable;
+        #if !__has_include("org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h") && __has_include("UpgradableRTSLayerHudPaintable.h")
+#include "UpgradableRTSLayerHudPaintable.h"
+#else
+class UpgradableRTSLayerHudPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSLayer.h") && __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#else
 class RTSLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -86,6 +94,7 @@ public: RTSLayerCompositePaintable(UpgradableRTSLayerHudPaintable* upgradableRTS
     /*protected*/ public: void setDownGradeCost(std::string downGradeCost);
 
     /*protected*/ public: std::string getDownGradeCost();
+
 
 };
 

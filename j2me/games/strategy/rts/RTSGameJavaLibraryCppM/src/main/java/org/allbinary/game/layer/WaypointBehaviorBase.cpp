@@ -85,7 +85,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+        #if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
 
 
 WaypointBehaviorBase::WaypointBehaviorBase() : waypoint(WaypointBase::NULL_WAYPOINT_BASE), steeringVisitorList(new BasicArrayListD()){
@@ -102,7 +106,6 @@ this->ownedWaypointList= new BasicArrayListS(1);
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 
@@ -114,7 +117,6 @@ this->ownedWaypointList= new BasicArrayListS(1);
                         
                         
                         return false;
-    
 }
 
 
@@ -132,7 +134,6 @@ this->ownedWaypointList= new BasicArrayListS(1);
                         
                         
                         return this->ownedWaypointList;
-    
 }
 
 
@@ -144,7 +145,6 @@ this->ownedWaypointList= new BasicArrayListS(1);
                         
                         
                         return this->waypoint;
-    
 }
 
 
@@ -162,7 +162,6 @@ this->waypoint= waypoint;
                         
                         
                         return this->steeringVisitorList;
-    
 }
 
 
@@ -246,7 +245,6 @@ this->waypoint= waypoint;
                         
                         
                         return this->waypointOverridesAttacking;
-    
 }
 
 

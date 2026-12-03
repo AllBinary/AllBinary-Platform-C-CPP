@@ -43,4 +43,5 @@ void ABCharacter_staticInit(void);
 void ABCharacter_register(void);
 
 
+
 #endif // ORG_ALLBINARY_UTIL_ABCHARACTER_H

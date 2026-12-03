@@ -45,4 +45,5 @@ void AllBinaryNoVibration_staticInit(void);
 void AllBinaryNoVibration_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MEDIA_ALLBINARYNOVIBRATION_H

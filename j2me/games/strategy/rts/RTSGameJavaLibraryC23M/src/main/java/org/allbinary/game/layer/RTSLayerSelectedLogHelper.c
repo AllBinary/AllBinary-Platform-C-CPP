@@ -255,7 +255,7 @@ void RTSLayerSelectedLogHelper_turnTo(RTSLayerSelectedLogHelper* this, PathFindi
         StringMaker_append(stringBuffer, this->commonSeps->FORWARD_SLASH);
         StringMaker_appendshort(stringBuffer, ((int16_t) NamedAngle_getValue(movementAngle)));
         if (angleInfo != nullptr) {
-            int16_t angleIncrement = JAVA_CALL(AngleInfo_getAngleIncrementInfo(angleInfo), getAngleIncrement);
+            int16_t angleIncrement = ((int16_t) (intptr_t) JAVA_CALL(AngleInfo_getAngleIncrementInfo(angleInfo), getAngleIncrement));
             StringMaker_append(stringBuffer, " angleIncrement: ");
             StringMaker_appendshort(stringBuffer, angleIncrement);
         }

@@ -69,12 +69,12 @@ void XmlRpcClient_setBasicAuthentication(XmlRpcClient* this, const char* user, c
 
 // throws XmlRpcException, IOException
 void* XmlRpcClient_execute(XmlRpcClient* this, const char* method, BasicArrayList* params) {
-        return NullUtil_getInstance()->NULL_OBJECT;
+        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
 }
 
 
 // throws XmlRpcException, IOException
 void* XmlRpcClient_executeWithCrypt(XmlRpcClient* this, const char* method, BasicArrayList* params, CryptInterface* cryptInterface) {
-        return NullUtil_getInstance()->NULL_OBJECT;
+        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
 }
 

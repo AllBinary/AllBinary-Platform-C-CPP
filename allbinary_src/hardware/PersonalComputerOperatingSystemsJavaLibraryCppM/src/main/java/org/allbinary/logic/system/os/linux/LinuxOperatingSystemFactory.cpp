@@ -80,7 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/os/linux/LinuxOS.h"
+        #if __has_include("org/allbinary/logic/system/os/linux/LinuxOS.h")
+#include "org/allbinary/logic/system/os/linux/LinuxOS.h"
+#elif __has_include("LinuxOS.h")
+#include "LinuxOS.h"
+#endif
 
 auto LinuxOperatingSystemFactory::instance_owner() -> LinuxOperatingSystemFactory* { static std::unique_ptr<LinuxOperatingSystemFactory> value(new LinuxOperatingSystemFactory()); return value.get(); }
 LinuxOperatingSystemFactory* LinuxOperatingSystemFactory::instance = LinuxOperatingSystemFactory::instance_owner();
@@ -93,7 +97,6 @@ LinuxOperatingSystemFactory* LinuxOperatingSystemFactory::instance = LinuxOperat
                         
                         
                         return LinuxOperatingSystemFactory::instance;
-    
 }
 
 
@@ -151,7 +154,6 @@ LinuxOperatingSystemFactory::LinuxOperatingSystemFactory() : logUtil(LogUtil::ge
                         
                         
                         return operatingSystemInterface;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -175,7 +177,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return NoOperatingSystem::NO_OPERATING_SYSTEM;
-    
 }
 
 }

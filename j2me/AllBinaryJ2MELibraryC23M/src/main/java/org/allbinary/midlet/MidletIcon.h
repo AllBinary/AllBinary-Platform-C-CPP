@@ -41,4 +41,5 @@ void MidletIcon_staticInit(void);
 void MidletIcon_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MIDLET_MIDLETICON_H

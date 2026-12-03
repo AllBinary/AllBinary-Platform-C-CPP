@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct NoThirdPartyStore NoThirdPartyStore;
 typedef struct ThirdPartyStore ThirdPartyStore;
-#if __has_include("org/allbinary/thirdparty/store/NoThirdPartyStore.h")
-#include "org/allbinary/thirdparty/store/NoThirdPartyStore.h"
-#endif
 
 typedef struct ThirdPartyStoreFactory ThirdPartyStoreFactory;
 struct ThirdPartyStoreFactory {
@@ -48,6 +45,10 @@ void ThirdPartyStoreFactory_init(ThirdPartyStoreFactory* this);
 void ThirdPartyStoreFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ThirdPartyStoreFactory_register(void);
+
+#if __has_include("org/allbinary/thirdparty/store/NoThirdPartyStore.h")
+#include "org/allbinary/thirdparty/store/NoThirdPartyStore.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_THIRDPARTY_STORE_THIRDPARTYSTOREFACTORY_H

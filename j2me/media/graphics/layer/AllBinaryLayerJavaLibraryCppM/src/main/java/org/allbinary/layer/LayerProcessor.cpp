@@ -59,10 +59,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/LayerProcessorInterface.h"
+        #if __has_include("org/allbinary/layer/LayerProcessorInterface.h")
+#include "org/allbinary/layer/LayerProcessorInterface.h"
+#elif __has_include("LayerProcessorInterface.h")
+#include "LayerProcessorInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManager.h")
 #include "org/allbinary/layer/LayerManager.h"
+#elif __has_include("LayerManager.h")
+#include "LayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayerManager.h")
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#elif __has_include("AllBinaryLayerManager.h")
+#include "AllBinaryLayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
 
 
 LayerProcessor::LayerProcessor(LayerManager* layerManager) : commonStrings(CommonStrings::getInstance()){
@@ -101,7 +117,6 @@ this->layerManager= layerManager;
                         
                         
                         return this->layerManager;
-    
 }
 
 
@@ -117,7 +132,7 @@ this->layerManager= layerManager;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

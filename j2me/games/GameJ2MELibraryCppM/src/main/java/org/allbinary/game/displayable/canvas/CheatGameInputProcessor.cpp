@@ -86,7 +86,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
 
 SpecialGameInputInterface* CheatGameInputProcessor::inputProcessor = SpecialGameInputFactory::NO_SPECIAL_GAME_INPUT;
 
@@ -118,7 +122,7 @@ this->gameCanvas= gameCanvas;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

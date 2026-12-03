@@ -67,7 +67,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/java/bool/BooleanFactory.h"
+        #if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
+#include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#elif __has_include("BooleanFactory.h")
+#include "BooleanFactory.h"
+#endif
 
 auto BooleanUtil::instance_owner() -> BooleanUtil* { static std::unique_ptr<BooleanUtil> value(new BooleanUtil()); return value.get(); }
 BooleanUtil* BooleanUtil::instance = BooleanUtil::instance_owner();
@@ -80,7 +84,6 @@ BooleanUtil* BooleanUtil::instance = BooleanUtil::instance_owner();
                         
                         
                         return BooleanUtil::instance;
-    
 }
 
 
@@ -98,7 +101,7 @@ BooleanUtil::BooleanUtil() : tsUtil(TsUtil::getInstance()){
     BooleanFactory* booleanFactory = BooleanFactory::getInstance();;
     
 
-                        if(stringValidationUtil->isEmpty(booleanString))
+                        if(JavaString::isEmpty(stringValidationUtil, booleanString))
                         
                                     {
                                     
@@ -108,7 +111,6 @@ BooleanUtil::BooleanUtil() : tsUtil(TsUtil::getInstance()){
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -126,7 +128,6 @@ BooleanUtil::BooleanUtil() : tsUtil(TsUtil::getInstance()){
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -141,7 +142,6 @@ BooleanUtil::BooleanUtil() : tsUtil(TsUtil::getInstance()){
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -177,7 +177,6 @@ BooleanUtil::BooleanUtil() : tsUtil(TsUtil::getInstance()){
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -188,7 +187,6 @@ BooleanUtil::BooleanUtil() : tsUtil(TsUtil::getInstance()){
                         
                         
                         return false;
-    
 }
 
 
@@ -202,7 +200,7 @@ BooleanUtil::BooleanUtil() : tsUtil(TsUtil::getInstance()){
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -217,7 +215,6 @@ stringMaker->appendboolean(booleanArray[index]);
                         
                         
                         return JavaString::valueOf(stringMaker);;
-    
 }
 
 

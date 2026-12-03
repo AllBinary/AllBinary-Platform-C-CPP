@@ -20,6 +20,7 @@ void NoCrypt_register(void) {
     }
     registered = true;
     java_register_class("NoCrypt", nullptr);
+    java_register_method("NoCrypt", "<new>", (void*) NoCrypt_new);
     java_register_method("NoCrypt", "encrypt", (void*) NoCrypt_encrypt);
     java_register_method("NoCrypt", "decrypt", (void*) NoCrypt_decrypt);
 }

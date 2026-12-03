@@ -84,6 +84,7 @@ void LaptopGameInputMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LaptopGameInputMapping_register(void);
 
+
 #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif

@@ -28,6 +28,7 @@ void StoreRoleFactory_register(void) {
     }
     registered = true;
     java_register_class("StoreRoleFactory", nullptr);
+    java_register_method("StoreRoleFactory", "<new>", (void*) StoreRoleFactory_new);
     java_register_method("StoreRoleFactory", "getRoles", (void*) StoreRoleFactory_getRoles);
     java_register_method("StoreRoleFactory", "getSubscriberRoles", (void*) StoreRoleFactory_getSubscriberRoles);
     java_register_method("StoreRoleFactory", "getWholesaleRoles", (void*) StoreRoleFactory_getWholesaleRoles);

@@ -88,7 +88,6 @@ this->list->clear();
                         
                         
                         return RaceTrackAdjacentDropLayerFactory::DROP_LAYER_FACTORY;
-    
 }
 
 
@@ -100,7 +99,6 @@ this->list->clear();
                         
                         
                         return this->list->size();;
-    
 }
 
 
@@ -112,7 +110,6 @@ this->list->clear();
                         
                         
                         return dynamic_cast<LayerInterfaceFactoryInterface*>(this->basicArrayListUtil->getRandom(this->list));
-    
 }
 
 

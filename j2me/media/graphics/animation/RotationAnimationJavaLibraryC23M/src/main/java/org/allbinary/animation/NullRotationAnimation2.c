@@ -29,6 +29,7 @@ void NullRotationAnimation2_register(void) {
     }
     registered = true;
     java_register_class("NullRotationAnimation2", "NullRotationAnimation");
+    java_register_method("NullRotationAnimation2", "<new>", (void*) NullRotationAnimation2_new);
     java_register_method("NullRotationAnimation2", "paintXY", (void*) NullRotationAnimation2_paintXY);
 }
 

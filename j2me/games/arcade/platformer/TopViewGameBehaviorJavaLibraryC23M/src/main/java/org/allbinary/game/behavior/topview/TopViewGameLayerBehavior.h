@@ -29,7 +29,11 @@ typedef struct InitialJumpBehavior InitialJumpBehavior;
 typedef struct GameLayerBehavior GameLayerBehavior;
 typedef struct BasicAccelerationProperties BasicAccelerationProperties;
 typedef struct VelocityProperties VelocityProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/behavior/GameLayerBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TopViewGameLayerBehavior TopViewGameLayerBehavior;
 struct TopViewGameLayerBehavior {
@@ -64,3 +68,13 @@ void TopViewGameLayerBehavior_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_TOPVIEWGAMELAYERBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_TOPVIEWGAMELAYERBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_TOPVIEWGAMELAYERBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/behavior/GameLayerBehavior.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_TOPVIEWGAMELAYERBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

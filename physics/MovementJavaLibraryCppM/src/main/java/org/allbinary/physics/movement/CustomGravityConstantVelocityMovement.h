@@ -74,6 +74,7 @@ public: CustomGravityConstantVelocityMovement(BasicDecimal* speedBasicDecimal, i
             
     public: void process(AllBinaryGameLayer* layer);
 
+
 };
 
             

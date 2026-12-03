@@ -33,9 +33,6 @@ typedef struct Rectangle Rectangle;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct StringUtil StringUtil;
 typedef struct ViewPosition ViewPosition;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/layer/AllBinaryLayer.h"
 
 typedef struct IconLayer IconLayer;
@@ -211,6 +208,10 @@ Animation* IconLayer_getAnimationInterface(IconLayer* this);
 void IconLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void IconLayer_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

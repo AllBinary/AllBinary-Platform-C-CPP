@@ -22,6 +22,7 @@ void GameInfoData_register(void) {
     }
     registered = true;
     java_register_class("GameInfoData", nullptr);
+    java_register_method("GameInfoData", "<new>", (void*) GameInfoData_new);
 }
 
 static void GameInfoData_initFields(GameInfoData* this) {

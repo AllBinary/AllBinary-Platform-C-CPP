@@ -63,7 +63,11 @@ class ViewPositionEventHandler;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class MineWeaponResources;
+        #if !__has_include("org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h") && __has_include("MineWeaponResources.h")
+#include "MineWeaponResources.h"
+#else
+class MineWeaponResources;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -84,6 +88,7 @@ public: MineLayer(ViewPositionBase* viewPosition);
     public: int32_t getDamage(int32_t damageType);
 
     public: void setDestroyed(bool destroyed);
+
 
 };
 

@@ -67,7 +67,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+        #if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#elif __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#endif
 
 
 TileLayerItem::TileLayerItem(std::string label, AllBinaryTiledLayer* tiledLayer, int32_t layout, std::string altText, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : ABCustomItem(label, backgroundBasicColor, foregroundBasicColor){
@@ -94,7 +98,6 @@ this->tiledLayer= tiledLayer;
                         
                         
                         return this->tiledLayer->getWidth();;
-    
 }
 
 
@@ -106,7 +109,6 @@ this->tiledLayer= tiledLayer;
                         
                         
                         return this->tiledLayer->getHeight();;
-    
 }
 
 
@@ -118,7 +120,6 @@ this->tiledLayer= tiledLayer;
                         
                         
                         return this->tiledLayer->getHeight();;
-    
 }
 
 
@@ -130,7 +131,6 @@ this->tiledLayer= tiledLayer;
                         
                         
                         return this->tiledLayer->getWidth();;
-    
 }
 
 
@@ -142,7 +142,6 @@ this->tiledLayer= tiledLayer;
                         
                         
                         return this->tiledLayer->getHeight();;
-    
 }
 
 
@@ -154,7 +153,6 @@ this->tiledLayer= tiledLayer;
                         
                         
                         return this->tiledLayer->getWidth();;
-    
 }
 
 
@@ -178,7 +176,6 @@ this->tiledLayer->paint(graphics);
                         
                         
                         return ABCustomItem::getLabel();;
-    
 }
 
 

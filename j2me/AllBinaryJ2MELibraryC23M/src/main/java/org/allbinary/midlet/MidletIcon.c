@@ -19,6 +19,7 @@ void MidletIcon_register(void) {
     }
     registered = true;
     java_register_class("MidletIcon", nullptr);
+    java_register_method("MidletIcon", "<new>", (void*) MidletIcon_new);
 }
 
 void MidletIcon_init(MidletIcon* this) {

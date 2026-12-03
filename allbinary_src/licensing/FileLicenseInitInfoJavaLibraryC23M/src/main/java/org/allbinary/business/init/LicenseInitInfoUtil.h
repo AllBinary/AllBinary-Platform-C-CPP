@@ -40,12 +40,6 @@ typedef struct StringUtil StringUtil;
 typedef struct DatabaseEncoder DatabaseEncoder;
 typedef struct WeakCrypt WeakCrypt;
 typedef struct CommonLabels CommonLabels;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringUtil.h")
-#include "org/allbinary/logic/string/StringUtil.h"
-#endif
 
 typedef struct LicenseInitInfoUtil LicenseInitInfoUtil;
 struct LicenseInitInfoUtil {
@@ -76,6 +70,13 @@ const char* LicenseInitInfoUtil_getFilePath(LicenseInitInfoUtil* this);
 void LicenseInitInfoUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LicenseInitInfoUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_BUSINESS_INIT_LICENSEINITINFOUTIL_H

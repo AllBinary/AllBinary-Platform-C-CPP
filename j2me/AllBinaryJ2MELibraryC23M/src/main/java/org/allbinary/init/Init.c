@@ -21,6 +21,7 @@ void Init_register(void) {
     }
     registered = true;
     java_register_class("Init", nullptr);
+    java_register_method("Init", "<new>", (void*) Init_new);
     java_register_method("Init", "init", (void*) Init_initMethod);
 }
 

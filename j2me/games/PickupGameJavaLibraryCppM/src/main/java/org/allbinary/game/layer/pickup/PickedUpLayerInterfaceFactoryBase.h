@@ -57,7 +57,11 @@ class AllBinaryLayer;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h") && __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#else
 class PickedUpLayerType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

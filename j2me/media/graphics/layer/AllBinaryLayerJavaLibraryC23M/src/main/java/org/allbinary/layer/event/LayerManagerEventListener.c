@@ -24,6 +24,7 @@ void LayerManagerEventListener_register(void) {
     }
     registered = true;
     java_register_class("LayerManagerEventListener", nullptr);
+    java_register_method("LayerManagerEventListener", "<new>", (void*) LayerManagerEventListener_new);
     java_register_method("LayerManagerEventListener", "onEvent", (void*) LayerManagerEventListener_onEvent);
     java_register_method("LayerManagerEventListener", "onCreateLayerManagerEvent", (void*) LayerManagerEventListener_onCreateLayerManagerEvent);
     java_register_method("LayerManagerEventListener", "onDeleteLayerManagerEvent", (void*) LayerManagerEventListener_onDeleteLayerManagerEvent);

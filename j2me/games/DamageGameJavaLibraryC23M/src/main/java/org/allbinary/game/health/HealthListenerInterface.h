@@ -39,4 +39,5 @@ static inline void HealthListenerInterface_onHealthChange(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHLISTENERINTERFACE_H

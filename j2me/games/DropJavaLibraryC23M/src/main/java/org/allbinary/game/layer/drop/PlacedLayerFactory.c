@@ -30,6 +30,7 @@ void PlacedLayerFactory_register(void) {
     }
     registered = true;
     java_register_class("PlacedLayerFactory", nullptr);
+    java_register_method("PlacedLayerFactory", "<new>", (void*) PlacedLayerFactory_new);
     java_register_method("PlacedLayerFactory", "clear", (void*) PlacedLayerFactory_clear);
     java_register_method("PlacedLayerFactory", "getSize", (void*) PlacedLayerFactory_getSize);
     java_register_method("PlacedLayerFactory", "getRandomInstance", (void*) PlacedLayerFactory_getRandomInstance);

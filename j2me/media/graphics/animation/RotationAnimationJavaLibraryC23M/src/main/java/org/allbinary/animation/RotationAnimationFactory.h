@@ -65,4 +65,5 @@ void RotationAnimationFactory_staticInit(void);
 void RotationAnimationFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONFACTORY_H

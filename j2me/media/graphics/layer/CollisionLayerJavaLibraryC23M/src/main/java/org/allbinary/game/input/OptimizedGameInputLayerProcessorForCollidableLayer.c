@@ -25,6 +25,7 @@ void OptimizedGameInputLayerProcessorForCollidableLayer_register(void) {
     }
     registered = true;
     java_register_class("OptimizedGameInputLayerProcessorForCollidableLayer", "LayerProcessor");
+    java_register_method("OptimizedGameInputLayerProcessorForCollidableLayer", "<new>", (void*) OptimizedGameInputLayerProcessorForCollidableLayer_new);
     java_register_method("OptimizedGameInputLayerProcessorForCollidableLayer", "processAt", (void*) OptimizedGameInputLayerProcessorForCollidableLayer_processAt);
     java_register_method("OptimizedGameInputLayerProcessorForCollidableLayer", "isProcessorLayer", (void*) OptimizedGameInputLayerProcessorForCollidableLayer_isProcessorLayer);
 }

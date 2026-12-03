@@ -21,6 +21,7 @@ void NullAI_register(void) {
     }
     registered = true;
     java_register_class("NullAI", "ArtificialIntelligence");
+    java_register_method("NullAI", "<new>", (void*) NullAI_new);
     java_register_method("NullAI", "processAI", (void*) NullAI_processAI);
 }
 

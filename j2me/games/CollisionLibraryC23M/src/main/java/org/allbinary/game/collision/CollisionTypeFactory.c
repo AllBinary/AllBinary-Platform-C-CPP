@@ -22,6 +22,7 @@ void CollisionTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("CollisionTypeFactory", nullptr);
+    java_register_method("CollisionTypeFactory", "<new>", (void*) CollisionTypeFactory_new);
 }
 
 static void CollisionTypeFactory_initFields(CollisionTypeFactory* this) {

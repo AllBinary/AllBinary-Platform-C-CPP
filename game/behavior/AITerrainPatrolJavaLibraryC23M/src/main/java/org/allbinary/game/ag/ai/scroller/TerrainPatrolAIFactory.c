@@ -29,6 +29,7 @@ void TerrainPatrolAIFactory_register(void) {
     }
     registered = true;
     java_register_class("TerrainPatrolAIFactory", nullptr);
+    java_register_method("TerrainPatrolAIFactory", "<new>", (void*) TerrainPatrolAIFactory_new);
     java_register_method("TerrainPatrolAIFactory", "getInstance", (void*) TerrainPatrolAIFactory_getInstance);
 }
 

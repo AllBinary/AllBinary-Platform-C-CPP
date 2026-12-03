@@ -39,6 +39,7 @@ void VectorRotationGenerator_register(void) {
     }
     registered = true;
     java_register_class("VectorRotationGenerator", nullptr);
+    java_register_method("VectorRotationGenerator", "<new>", (void*) VectorRotationGenerator_new);
     java_register_method("VectorRotationGenerator", "getInstance@2", (void*) VectorRotationGenerator_getInstance2);
     java_register_method("VectorRotationGenerator", "getInstanceFrames", (void*) VectorRotationGenerator_getInstanceFrames);
     java_register_method("VectorRotationGenerator", "getListAtAngle", (void*) VectorRotationGenerator_getListAtAngle);

@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/LocationPaintableInterface.h"
+        #if __has_include("org/allbinary/graphics/paint/LocationPaintableInterface.h")
+#include "org/allbinary/graphics/paint/LocationPaintableInterface.h"
+#elif __has_include("LocationPaintableInterface.h")
+#include "LocationPaintableInterface.h"
+#endif
 
 
 LocationPaintable::LocationPaintable() {
@@ -73,7 +77,6 @@ LocationPaintable* LocationPaintable::instance = LocationPaintable::instance_own
                         
                         
                         return LocationPaintable::instance;
-    
 }
 
 

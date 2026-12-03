@@ -69,7 +69,6 @@ PersistanceStrings* PersistanceStrings::instance = PersistanceStrings::instance_
                         
                         
                         return PersistanceStrings::instance;
-    
 }
 
 

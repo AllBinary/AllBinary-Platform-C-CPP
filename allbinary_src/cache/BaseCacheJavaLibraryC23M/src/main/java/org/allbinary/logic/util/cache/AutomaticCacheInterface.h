@@ -45,4 +45,5 @@ static inline CacheableInterface* AutomaticCacheInterface_get(void* this, void* 
 #define AutomaticCacheInterface_clear CacheInterface_clear
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_AUTOMATICCACHEINTERFACE_H

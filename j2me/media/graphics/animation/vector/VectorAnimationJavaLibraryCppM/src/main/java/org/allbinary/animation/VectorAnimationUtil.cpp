@@ -74,7 +74,6 @@ VectorAnimationUtil* VectorAnimationUtil::instance = VectorAnimationUtil::instan
                         
                         
                         return VectorAnimationUtil::instance;
-    
 }
 
 
@@ -98,7 +97,7 @@ VectorAnimationUtil::VectorAnimationUtil(){
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -109,7 +108,7 @@ framePoints= this->toFrameArrayFromPointBasicArrayList(nextBasicArrayList);
 
 
 
-
+        
                         for (
     int32_t pointIndex = 0;pointIndex < framePoints.size(); pointIndex++)
         {
@@ -128,7 +127,6 @@ points[index][pointIndex][1]= framePoints[pointIndex][1];
                         
                         
                         return points;
-    
 }
 
 
@@ -148,7 +146,7 @@ points[index][pointIndex][1]= framePoints[pointIndex][1];
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -161,7 +159,7 @@ points[index]= std::vector<std::vector<int32_t>>(framePoints.size(), std::vector
 
 
 
-
+        
                         for (
     int32_t pointIndex = 0;pointIndex < framePoints.size(); pointIndex++)
         {
@@ -180,7 +178,6 @@ points[index][pointIndex][1]= framePoints[pointIndex][1];
                         
                         
                         return points;
-    
 }
 
 
@@ -194,7 +191,7 @@ points[index][pointIndex][1]= framePoints[pointIndex][1];
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -214,7 +211,6 @@ points[index][1]= nextPoint->getY();
                         
                         
                         return points;
-    
 }
 
 

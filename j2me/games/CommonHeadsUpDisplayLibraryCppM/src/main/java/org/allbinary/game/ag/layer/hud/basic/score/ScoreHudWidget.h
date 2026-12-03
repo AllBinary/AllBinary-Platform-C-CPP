@@ -72,6 +72,7 @@ public: ScoreHudWidget(int32_t maxscore, int32_t location, int32_t direction, in
 
     public: void updateMeasurement(Graphics* graphics);
 
+
 };
 
             

@@ -29,9 +29,6 @@ typedef struct PaintableForm PaintableForm;
 typedef struct Graphics Graphics;
 typedef struct Paintable Paintable;
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/graphics/form/PaintableForm.h")
-#include "org/allbinary/graphics/form/PaintableForm.h"
-#endif
 
 typedef struct FormPaintable FormPaintable;
 struct FormPaintable {
@@ -59,6 +56,10 @@ PaintableForm* FormPaintable_getForm(FormPaintable* this);
 void FormPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void FormPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/form/PaintableForm.h")
+#include "org/allbinary/graphics/form/PaintableForm.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_FORMPAINTABLE_H

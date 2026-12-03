@@ -30,9 +30,6 @@ typedef struct MultipleScrollSelectionHorizontalForm MultipleScrollSelectionHori
 typedef struct Graphics Graphics;
 typedef struct ABCustomItem ABCustomItem;
 #include "org/allbinary/graphics/form/ItemIndexPaintable.h"
-#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.h")
-#include "org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.h"
-#endif
 
 typedef struct MultipleScrollSelectionFormHorizontalPaintable MultipleScrollSelectionFormHorizontalPaintable;
 struct MultipleScrollSelectionFormHorizontalPaintable {
@@ -55,6 +52,10 @@ int32_t MultipleScrollSelectionFormHorizontalPaintable_paint(MultipleScrollSelec
 void MultipleScrollSelectionFormHorizontalPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MultipleScrollSelectionFormHorizontalPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.h")
+#include "org/allbinary/graphics/form/MultipleScrollSelectionHorizontalForm.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_MULTIPLESCROLLSELECTIONFORMHORIZONTALPAINTABLE_H

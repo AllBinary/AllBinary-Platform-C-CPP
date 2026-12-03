@@ -77,7 +77,6 @@ BaseTouchInput::BaseTouchInput() : commonStrings(CommonStrings::getInstance()), 
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 }
 
 
@@ -89,7 +88,6 @@ BaseTouchInput::BaseTouchInput() : commonStrings(CommonStrings::getInstance()), 
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 

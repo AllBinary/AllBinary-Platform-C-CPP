@@ -34,9 +34,6 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct ErrorSound ErrorSound;
 typedef struct PrimaryPlayerQueueFactory PrimaryPlayerQueueFactory;
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
 
 typedef struct LockedFeatureNotificationUtil LockedFeatureNotificationUtil;
 struct LockedFeatureNotificationUtil {
@@ -56,6 +53,10 @@ void LockedFeatureNotificationUtil_fireWithColor(LockedFeatureNotificationUtil* 
 void LockedFeatureNotificationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LockedFeatureNotificationUtil_register(void);
+
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_LOCKEDFEATURENOTIFICATIONUTIL_H

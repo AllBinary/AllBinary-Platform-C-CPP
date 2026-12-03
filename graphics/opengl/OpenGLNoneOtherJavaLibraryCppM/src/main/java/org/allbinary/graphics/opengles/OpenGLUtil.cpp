@@ -60,7 +60,6 @@ OpenGLUtil* OpenGLUtil::instance = OpenGLUtil::instance_owner();
                         
                         
                         return OpenGLUtil::instance;
-    
 }
 
 
@@ -72,7 +71,6 @@ OpenGLUtil* OpenGLUtil::instance = OpenGLUtil::instance_owner();
                         
                         
                         return image;
-    
 }
 
 

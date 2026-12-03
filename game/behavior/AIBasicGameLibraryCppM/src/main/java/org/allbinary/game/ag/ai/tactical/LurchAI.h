@@ -81,6 +81,7 @@ public: LurchAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameInput);
 
     private: void drop();
 
+
 };
 
             

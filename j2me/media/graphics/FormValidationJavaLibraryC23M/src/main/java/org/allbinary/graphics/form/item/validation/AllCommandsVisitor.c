@@ -24,6 +24,7 @@ void AllCommandsVisitor_register(void) {
     }
     registered = true;
     java_register_class("AllCommandsVisitor", "Visitor");
+    java_register_method("AllCommandsVisitor", "<new>", (void*) AllCommandsVisitor_new);
     java_register_method("AllCommandsVisitor", "visit", (void*) AllCommandsVisitor_visit);
 }
 

@@ -68,8 +68,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchScreenTypesFactory.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchScreenTypesFactory.h")
+#include "org/allbinary/input/motion/button/TouchScreenTypesFactory.h"
+#elif __has_include("TouchScreenTypesFactory.h")
+#include "TouchScreenTypesFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchScreenType.h")
 #include "org/allbinary/input/motion/button/TouchScreenType.h"
+#elif __has_include("TouchScreenType.h")
+#include "TouchScreenType.h"
+#endif
 
 auto TouchScreenFactory::SINGLETON_owner() -> TouchScreenFactory* { static std::unique_ptr<TouchScreenFactory> value(new TouchScreenFactory()); return value.get(); }
 TouchScreenFactory* TouchScreenFactory::SINGLETON = TouchScreenFactory::SINGLETON_owner();
@@ -103,7 +111,6 @@ this->logUtil->put(commonStrings->EXCEPTION, TouchScreenFactory::SINGLETON, comm
                         
                         
                         return TouchScreenFactory::SINGLETON;
-    
 }
 
 
@@ -121,7 +128,6 @@ this->multiTouch= multiTouch;
                         
                         
                         return this->multiTouch;
-    
 }
 
 
@@ -139,7 +145,6 @@ this->touch= touch;
                         
                         
                         return this->touch;
-    
 }
 
 
@@ -157,7 +162,6 @@ this->multiTouchDistinct= multiTouchDistinct;
                         
                         
                         return this->multiTouchDistinct;
-    
 }
 
 
@@ -175,7 +179,6 @@ this->touchScreenType= touchScreenType;
                         
                         
                         return this->touchScreenType;
-    
 }
 
 
@@ -206,7 +209,6 @@ stringBuffer->append(StringUtil::getInstance()->toString(this->getTouchScreenTyp
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

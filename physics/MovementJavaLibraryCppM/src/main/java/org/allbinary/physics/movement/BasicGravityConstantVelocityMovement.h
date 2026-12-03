@@ -72,6 +72,7 @@ public: BasicGravityConstantVelocityMovement(BasicDecimal* speedBasicDecimal);
             
     public: void process(AllBinaryGameLayer* layer);
 
+
 };
 
             

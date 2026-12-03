@@ -49,4 +49,5 @@ void AutomaticCacheInterfaceFactory_staticInit(void);
 void AutomaticCacheInterfaceFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_AUTOMATICCACHEINTERFACEFACTORY_H

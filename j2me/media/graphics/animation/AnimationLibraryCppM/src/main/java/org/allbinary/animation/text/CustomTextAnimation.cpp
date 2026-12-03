@@ -69,9 +69,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/text/TextAnimation.h"
+        #if __has_include("org/allbinary/animation/text/TextAnimation.h")
+#include "org/allbinary/animation/text/TextAnimation.h"
+#elif __has_include("TextAnimation.h")
+#include "TextAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextInterface.h")
 #include "org/allbinary/animation/text/TextInterface.h"
+#elif __has_include("TextInterface.h")
+#include "TextInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
 #include "org/allbinary/animation/text/TextChangeListener.h"
+#elif __has_include("TextChangeListener.h")
+#include "TextChangeListener.h"
+#endif
 
 
 CustomTextAnimation::CustomTextAnimation(std::string text, int32_t fontSize, AnimationBehavior* animationBehavior) : TextAnimation(text, animationBehavior), fontDebugFactory(FontDebugFactory::getInstance()), lastText(StringUtil::getInstance()->INIT_STRING){
@@ -154,7 +166,6 @@ TextAnimation::setText(text);
                         
                         
                         return this->lastText;
-    
 }
 
 
@@ -177,7 +188,6 @@ this->hasChanged= false;
                         
                         
                         return this->textWidth;
-    
 }
 
 
@@ -189,7 +199,6 @@ this->hasChanged= false;
                         
                         
                         return this->font->getHeight();;
-    
 }
 
 

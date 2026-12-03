@@ -48,7 +48,7 @@ SimpleGravityVelocityMovement* SimpleGravityVelocityMovement_new(BasicDecimal* s
 
 // throws Exception
 void SimpleGravityVelocityMovement_process(SimpleGravityVelocityMovement* this, AllBinaryGameLayer* layer) {
-        GravityUtil_process(this->gravityUtil, BasicConstantVelocityMovement_getVelocityProperties(this), this->gravityUtil->GAME_GRAVITY_VELOCITY);
+        GravityUtil_process(this->gravityUtil, BasicConstantVelocityMovement_getVelocityProperties((void*) this), this->gravityUtil->GAME_GRAVITY_VELOCITY);
         BasicConstantVelocityMovement_process((&this->base), layer);
 }
 

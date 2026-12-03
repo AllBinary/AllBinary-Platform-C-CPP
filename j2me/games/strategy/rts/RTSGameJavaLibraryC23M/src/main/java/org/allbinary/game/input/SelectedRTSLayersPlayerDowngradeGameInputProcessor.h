@@ -29,7 +29,11 @@ typedef struct SelectedRTSLayersPlayerGameInputProcessor SelectedRTSLayersPlayer
 typedef struct SelectedRTSLayersPlayerGameInput SelectedRTSLayersPlayerGameInput;
 typedef struct GameKeyEvent GameKeyEvent;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SelectedRTSLayersPlayerDowngradeGameInputProcessor SelectedRTSLayersPlayerDowngradeGameInputProcessor;
 struct SelectedRTSLayersPlayerDowngradeGameInputProcessor {
@@ -51,3 +55,13 @@ void SelectedRTSLayersPlayerDowngradeGameInputProcessor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERDOWNGRADEGAMEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERDOWNGRADEGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERDOWNGRADEGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERDOWNGRADEGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

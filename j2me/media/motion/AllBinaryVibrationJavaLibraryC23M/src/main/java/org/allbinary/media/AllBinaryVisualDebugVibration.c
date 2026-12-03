@@ -29,6 +29,7 @@ void AllBinaryVisualDebugVibration_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryVisualDebugVibration", "AllBinaryVibrationME");
+    java_register_method("AllBinaryVisualDebugVibration", "<new>", (void*) AllBinaryVisualDebugVibration_new);
     java_register_method("AllBinaryVisualDebugVibration", "updateMeasurement", (void*) AllBinaryVisualDebugVibration_updateMeasurement);
     java_register_method("AllBinaryVisualDebugVibration", "vibrate", (void*) AllBinaryVisualDebugVibration_vibrate);
     java_register_method("AllBinaryVisualDebugVibration", "paint", (void*) AllBinaryVisualDebugVibration_paint);

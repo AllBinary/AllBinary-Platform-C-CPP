@@ -68,8 +68,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PCKeyFactory.h"
+        #if __has_include("org/allbinary/game/input/PCKeyFactory.h")
+#include "org/allbinary/game/input/PCKeyFactory.h"
+#elif __has_include("PCKeyFactory.h")
+#include "PCKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
+#elif __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#endif
 
 
 PlatformFormInputMappingFactory::PlatformFormInputMappingFactory() : logUtil(LogUtil::getInstance()), inputToGameKeyMapping(InputToGameKeyMapping::getNullInstance()) {
@@ -93,7 +101,6 @@ PlatformFormInputMappingFactory::PlatformFormInputMappingFactory() : logUtil(Log
                         
                         
                         return dynamic_cast<PlatformFormInputMappingFactory*>(PlatformFormInputMappingFactory::instance);
-    
 }
 
 
@@ -146,7 +153,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return this->inputToGameKeyMapping;
-    
 }
 
 

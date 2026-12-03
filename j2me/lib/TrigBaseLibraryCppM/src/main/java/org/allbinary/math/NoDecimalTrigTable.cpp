@@ -87,9 +87,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/AngleFactory.h"
+        #if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#elif __has_include("AngleFactory.h")
+#include "AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/math/PositionStrings.h")
 #include "org/allbinary/math/PositionStrings.h"
+#elif __has_include("PositionStrings.h")
+#include "PositionStrings.h"
+#endif
+#if __has_include("org/allbinary/math/Angle.h")
 #include "org/allbinary/math/Angle.h"
+#elif __has_include("Angle.h")
+#include "Angle.h"
+#endif
 
 auto NoDecimalTrigTable::instance_owner() -> NoDecimalTrigTable* { static std::unique_ptr<NoDecimalTrigTable> value(new NoDecimalTrigTable()); return value.get(); }
 NoDecimalTrigTable* NoDecimalTrigTable::instance = NoDecimalTrigTable::instance_owner();
@@ -102,7 +114,6 @@ NoDecimalTrigTable* NoDecimalTrigTable::instance = NoDecimalTrigTable::instance_
                         
                         
                         return NoDecimalTrigTable::instance;
-    
 }
 
 
@@ -2292,7 +2303,6 @@ this->noDecimalTan[0]=  -174;
                         
                         
                         return this->noDecimalSin[angle];
-    
 }
 
 
@@ -2304,7 +2314,6 @@ this->noDecimalTan[0]=  -174;
                         
                         
                         return this->noDecimalCos[angle];
-    
 }
 
 
@@ -2316,7 +2325,6 @@ this->noDecimalTan[0]=  -174;
                         
                         
                         return this->noDecimalTan[angle];
-    
 }
 
 
@@ -2360,7 +2368,7 @@ ratio= this->SCALE *dxl /dy;
                                     
 
 
-
+        
                         for (
     int32_t index = 180;index > 90; index--)
         {
@@ -2379,7 +2387,6 @@ ratio= this->SCALE *dxl /dy;
                         
                         
                         return (index);
-    
 
                                     }
                                 
@@ -2394,7 +2401,6 @@ ratio= this->SCALE *dxl /dy;
                         
                         
                         return (index);
-    
 
                                     }
                                 
@@ -2413,7 +2419,7 @@ ratio= this->SCALE *dxl /dy;
                                     
 
 
-
+        
                         for (
     int32_t index = 270;index > 180; index--)
         {
@@ -2428,7 +2434,6 @@ ratio= this->SCALE *dxl /dy;
                         
                         
                         return (index);
-    
 
                                     }
                                 
@@ -2444,7 +2449,7 @@ ratio= this->SCALE *dxl /dy;
                                     
 
 
-
+        
                         for (
     int32_t index = (this->noDecimalTan.size() -1);index > 270; index--)
         {
@@ -2463,7 +2468,6 @@ ratio= this->SCALE *dxl /dy;
                         
                         
                         return (index);
-    
 
                                     }
                                 
@@ -2478,7 +2482,6 @@ ratio= this->SCALE *dxl /dy;
                         
                         
                         return (index);
-    
 
                                     }
                                 
@@ -2497,7 +2500,7 @@ ratio= this->SCALE *dxl /dy;
                                     
 
 
-
+        
                         for (
     int32_t index = 90;index > 0; index--)
         {
@@ -2512,7 +2515,6 @@ ratio= this->SCALE *dxl /dy;
                         
                         
                         return (index);
-    
 
                                     }
                                 
@@ -2608,14 +2610,14 @@ dy[3]= (screenY2 -targetY2);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < dx.size(); index++)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < dy.size(); index2++)
         {
@@ -2640,7 +2642,6 @@ angleOfTarget= this->antiTan(dx[0], dy[0]);
                         
                         
                         return angleOfTarget;
-    
 }
 
 

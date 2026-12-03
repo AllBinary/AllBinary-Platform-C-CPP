@@ -21,6 +21,60 @@
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #endif
 
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
 
 static ImageModifierUtil* ImageModifierUtil_instance;
 
@@ -91,7 +145,7 @@ void ImageModifierUtil_setColor(ImageModifierUtil* this, Image* unusedOriginalIm
         Image* newBufferedImage = nullptr;
         if (Image_isMutable(image)) {
             SwtMutableImage* swtImage = ((SwtMutableImage*) image);
-            newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
+            newBufferedImage = ((Image*) SwtMutableImage_getImage(swtImage));
         } else {
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
             newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
@@ -138,7 +192,7 @@ void ImageModifierUtil_changeColor(ImageModifierUtil* this, Image* unusedOrigina
         Image* newBufferedImage = nullptr;
         if (Image_isMutable(image)) {
             SwtMutableImage* swtImage = ((SwtMutableImage*) image);
-            newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
+            newBufferedImage = ((Image*) SwtMutableImage_getImage(swtImage));
         } else {
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
             newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
@@ -186,7 +240,7 @@ void ImageModifierUtil_setAlphaSWT(ImageModifierUtil* this, Image* image, int32_
         Image* newBufferedImage = nullptr;
         if (Image_isMutable(image)) {
             SwtMutableImage* swtImage = ((SwtMutableImage*) image);
-            newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
+            newBufferedImage = ((Image*) SwtMutableImage_getImage(swtImage));
         } else {
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
             newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));

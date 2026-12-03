@@ -53,9 +53,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PickupLayer;
+        #if !__has_include("org/allbinary/game/layer/pickup/PickupLayer.h") && __has_include("PickupLayer.h")
+#include "PickupLayer.h"
+#else
+class PickupLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h") && __has_include("PickedUpLayerInterface.h")
+#include "PickedUpLayerInterface.h"
+#else
 class PickedUpLayerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h") && __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#else
 class PickedUpLayerInterfaceFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +86,8 @@ private: PickupLayerCircularStaticPool();
             
     public: PickedUpLayerInterface* getInstanceXYZ(PickedUpLayerInterfaceFactoryInterface* pickedUpLayerInterfaceFactoryInterface, int32_t x, int32_t y, int32_t z);
 
+
+    public: using AllBinaryLayerCircularPool::getInstance;
 };
 
             

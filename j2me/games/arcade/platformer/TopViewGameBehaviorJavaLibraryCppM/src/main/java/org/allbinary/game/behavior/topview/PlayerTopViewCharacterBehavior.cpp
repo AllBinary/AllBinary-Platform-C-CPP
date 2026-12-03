@@ -86,7 +86,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+        #if __has_include("org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h")
+#include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+#elif __has_include("TopViewCharacterBehavior.h")
+#include "TopViewCharacterBehavior.h"
+#endif
 
 
 PlayerTopViewCharacterBehavior::PlayerTopViewCharacterBehavior() : logUtil(LogUtil::getInstance()) {
@@ -121,7 +125,6 @@ basicGeographicMapUtil->setPosition(geographicMapInterfaceArray, x, y);
                         
                         
                         return (terrainTiledLayer->getXP() +DisplayInfoSingleton::getInstance()->getLastWidth() < terrainTiledLayer->getWidth() || x < 0) && (terrainTiledLayer->getXP() > 0 || x > 0);
-    
 }
 
 

@@ -21,6 +21,7 @@ void GameInfoCopyFactory_register(void) {
     }
     registered = true;
     java_register_class("GameInfoCopyFactory", nullptr);
+    java_register_method("GameInfoCopyFactory", "<new>", (void*) GameInfoCopyFactory_new);
 }
 
 void GameInfoCopyFactory_init(GameInfoCopyFactory* this) {

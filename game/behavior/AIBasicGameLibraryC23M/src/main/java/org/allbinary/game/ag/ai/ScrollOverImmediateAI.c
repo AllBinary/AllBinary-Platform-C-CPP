@@ -42,7 +42,7 @@ ScrollOverImmediateAI* ScrollOverImmediateAI_new(AllBinaryLayer* ownerLayerInter
 
 // throws Exception
 void ScrollOverImmediateAI_processAI(ScrollOverImmediateAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t x = AllBinaryLayer_getXP(ownerLayerInterface);
         int32_t y = AllBinaryLayer_getYP(ownerLayerInterface);
         int32_t x2 = AllBinaryLayer_getX2(ownerLayerInterface);

@@ -78,7 +78,6 @@ CommonLabels* CommonLabels::instance = CommonLabels::instance_owner();
                         
                         
                         return CommonLabels::instance;
-    
 }
 
 

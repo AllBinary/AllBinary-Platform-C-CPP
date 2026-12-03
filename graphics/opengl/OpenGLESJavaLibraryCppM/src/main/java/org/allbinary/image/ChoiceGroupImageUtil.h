@@ -60,7 +60,11 @@ class Features;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PreResourceImageUtil;
+        #if !__has_include("org/allbinary/image/PreResourceImageUtil.h") && __has_include("PreResourceImageUtil.h")
+#include "PreResourceImageUtil.h"
+#else
+class PreResourceImageUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

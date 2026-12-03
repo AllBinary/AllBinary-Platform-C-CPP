@@ -43,4 +43,5 @@ static inline void InputMappingEventListenerInterface_onInputMappingEvent(void* 
 #define InputMappingEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_EVENT_INPUTMAPPINGEVENTLISTENERINTERFACE_H

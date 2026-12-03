@@ -75,7 +75,6 @@ RectangleCollisionUtil* RectangleCollisionUtil::instance = RectangleCollisionUti
                         
                         
                         return RectangleCollisionUtil::instance;
-    
 }
 
 
@@ -95,7 +94,6 @@ RectangleCollisionUtil::RectangleCollisionUtil(){
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -107,7 +105,6 @@ RectangleCollisionUtil::RectangleCollisionUtil(){
                         
                         
                         return true;
-    
 
                         }
                             
@@ -126,7 +123,6 @@ RectangleCollisionUtil::RectangleCollisionUtil(){
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -138,7 +134,6 @@ RectangleCollisionUtil::RectangleCollisionUtil(){
                         
                         
                         return true;
-    
 
                         }
                             

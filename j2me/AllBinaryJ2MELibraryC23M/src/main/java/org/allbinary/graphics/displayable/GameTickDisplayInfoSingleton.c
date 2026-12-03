@@ -27,6 +27,7 @@ void GameTickDisplayInfoSingleton_register(void) {
     }
     registered = true;
     java_register_class("GameTickDisplayInfoSingleton", nullptr);
+    java_register_method("GameTickDisplayInfoSingleton", "<new>", (void*) GameTickDisplayInfoSingleton_new);
     java_register_method("GameTickDisplayInfoSingleton", "update", (void*) GameTickDisplayInfoSingleton_update);
     java_register_method("GameTickDisplayInfoSingleton", "getLastWidth", (void*) GameTickDisplayInfoSingleton_getLastWidth);
     java_register_method("GameTickDisplayInfoSingleton", "getLastHeight", (void*) GameTickDisplayInfoSingleton_getLastHeight);

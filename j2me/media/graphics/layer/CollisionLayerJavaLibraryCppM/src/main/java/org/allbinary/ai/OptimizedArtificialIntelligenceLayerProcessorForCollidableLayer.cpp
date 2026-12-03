@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/ai/OptimizedArtificialIntelligenceLayerManager.h"
+        #if __has_include("org/allbinary/ai/OptimizedArtificialIntelligenceLayerManager.h")
+#include "org/allbinary/ai/OptimizedArtificialIntelligenceLayerManager.h"
+#elif __has_include("OptimizedArtificialIntelligenceLayerManager.h")
+#include "OptimizedArtificialIntelligenceLayerManager.h"
+#endif
 
 
 OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer::OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer() : LayerProcessor(new OptimizedArtificialIntelligenceLayerManager()){
@@ -104,7 +108,6 @@ artificialIntelligenceCompositeInterface->getArtificialIntelligenceInterface()->
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -116,7 +119,6 @@ artificialIntelligenceCompositeInterface->getArtificialIntelligenceInterface()->
                         
                         
                         return false;
-    
 
                         }
                             

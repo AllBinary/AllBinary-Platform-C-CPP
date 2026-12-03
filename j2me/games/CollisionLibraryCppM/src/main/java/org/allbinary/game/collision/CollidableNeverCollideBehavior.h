@@ -54,7 +54,11 @@ class CollidableCompositeLayer;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#if !__has_include("org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h") && __has_include("CollidableInterfaceCompositeInterface.h")
+#include "CollidableInterfaceCompositeInterface.h"
+#else
 class CollidableInterfaceCompositeInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +77,7 @@ public: CollidableNeverCollideBehavior(bool isCollidable);
     public: void collideInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface);
 
     public: bool isCollisionInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface);
+
 
 };
 

@@ -57,8 +57,16 @@ class AllBinaryLayerManager;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CollidableInterfaceLayerManager;
+        #if !__has_include("org/allbinary/game/collision/layer/CollidableInterfaceLayerManager.h") && __has_include("CollidableInterfaceLayerManager.h")
+#include "CollidableInterfaceLayerManager.h"
+#else
+class CollidableInterfaceLayerManager;
+#endif
+#if !__has_include("org/allbinary/game/collision/layer/AllBinaryCollisionManager.h") && __has_include("AllBinaryCollisionManager.h")
+#include "AllBinaryCollisionManager.h"
+#else
 class AllBinaryCollisionManager;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +81,7 @@ public: CollidableInterfaceLayerProcessor();
     public: void processAt(AllBinaryLayerManager* allBinaryLayerManager, AllBinaryLayer* layerInterface, int32_t index);
 
     public: bool isProcessorLayer(AllBinaryLayer* layerInterface);
+
 
 };
 

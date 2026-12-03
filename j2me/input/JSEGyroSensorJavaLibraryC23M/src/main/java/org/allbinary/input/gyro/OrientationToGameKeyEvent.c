@@ -35,6 +35,7 @@ void OrientationToGameKeyEvent_register(void) {
     }
     registered = true;
     java_register_class("OrientationToGameKeyEvent", nullptr);
+    java_register_method("OrientationToGameKeyEvent", "<new>", (void*) OrientationToGameKeyEvent_new);
     java_register_method("OrientationToGameKeyEvent", "setAllBinaryGyroSensor", (void*) OrientationToGameKeyEvent_setAllBinaryGyroSensor);
     java_register_method("OrientationToGameKeyEvent", "getAllBinaryGyroSensor", (void*) OrientationToGameKeyEvent_getAllBinaryGyroSensor);
     java_register_method("OrientationToGameKeyEvent", "process", (void*) OrientationToGameKeyEvent_process);

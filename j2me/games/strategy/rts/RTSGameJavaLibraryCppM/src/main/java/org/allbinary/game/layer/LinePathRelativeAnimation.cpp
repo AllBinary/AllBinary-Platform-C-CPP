@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/LinePathAnimation.h"
+        #if __has_include("org/allbinary/game/layer/LinePathAnimation.h")
+#include "org/allbinary/game/layer/LinePathAnimation.h"
+#elif __has_include("LinePathAnimation.h")
+#include "LinePathAnimation.h"
+#endif
 
 
 LinePathRelativeAnimation::LinePathRelativeAnimation() {
@@ -77,7 +81,6 @@ LinePathRelativeAnimation* LinePathRelativeAnimation::instanceC = LinePathRelati
                         
                         
                         return LinePathRelativeAnimation::instanceC;
-    
 }
 
 

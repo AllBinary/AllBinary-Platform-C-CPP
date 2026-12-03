@@ -63,8 +63,16 @@ class BasicArrayListS;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class VectorExplosionType;
+        #if !__has_include("org/allbinary/animation/VectorExplosionType.h") && __has_include("VectorExplosionType.h")
+#include "VectorExplosionType.h"
+#else
+class VectorExplosionType;
+#endif
+#if !__has_include("org/allbinary/animation/VectorAnimationUtil.h") && __has_include("VectorAnimationUtil.h")
+#include "VectorAnimationUtil.h"
+#else
 class VectorAnimationUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

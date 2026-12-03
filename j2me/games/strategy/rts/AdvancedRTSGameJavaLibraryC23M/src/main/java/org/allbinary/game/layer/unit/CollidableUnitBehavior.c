@@ -96,6 +96,15 @@
 #if __has_include("org/allbinary/string/RotationAnimation.h")
 #include "org/allbinary/string/RotationAnimation.h"
 #endif
+#if __has_include("java/util/RotationAnimation.h")
+#include "java/util/RotationAnimation.h"
+#elif __has_include("java/io/RotationAnimation.h")
+#include "java/io/RotationAnimation.h"
+#elif __has_include("java/lang/reflect/RotationAnimation.h")
+#include "java/lang/reflect/RotationAnimation.h"
+#elif __has_include("java/net/RotationAnimation.h")
+#include "java/net/RotationAnimation.h"
+#endif
 #if __has_include("org/allbinary/game/layer/unit/RotationAnimation.h")
 #include "org/allbinary/game/layer/unit/RotationAnimation.h"
 #endif
@@ -152,6 +161,15 @@
 #endif
 #if __has_include("org/allbinary/string/RotationAnimation.h")
 #include "org/allbinary/string/RotationAnimation.h"
+#endif
+#if __has_include("java/util/RotationAnimation.h")
+#include "java/util/RotationAnimation.h"
+#elif __has_include("java/io/RotationAnimation.h")
+#include "java/io/RotationAnimation.h"
+#elif __has_include("java/lang/reflect/RotationAnimation.h")
+#include "java/lang/reflect/RotationAnimation.h"
+#elif __has_include("java/net/RotationAnimation.h")
+#include "java/net/RotationAnimation.h"
 #endif
 #if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
 #include "org/allbinary/game/input/event/GameKeyEventFactory.h"
@@ -224,6 +242,7 @@
 typedef struct SimpleSteeringVisitor SimpleSteeringVisitor;
 struct SimpleSteeringVisitor {
     SteeringVisitor base;
+    void* outer_this;
 };
 
 
@@ -270,7 +289,7 @@ void CollidableUnitBehavior_register(void) {
 
 static void CollidableUnitBehavior_initFields(CollidableUnitBehavior* this) {
     this->layerPartialCellPositionsUtil = LayerPartialCellPositionsUtil_getInstance();
-    this->simpleSteeringVisitor = SimpleSteeringVisitor_new();
+    this->simpleSteeringVisitor = JAVA_WITH_OUTER(this, SimpleSteeringVisitor_new);
 }
 
 
@@ -404,6 +423,7 @@ void SimpleSteeringVisitor_register(void) {
 
 void SimpleSteeringVisitor_init(SimpleSteeringVisitor* this) {
     SimpleSteeringVisitor_register();
+    this->outer_this = java_outer_take();
     SteeringVisitor_init(&this->base);
 }
 
@@ -420,18 +440,18 @@ SimpleSteeringVisitor* SimpleSteeringVisitor_new(void) {
                 CollidableCompositeLayer* ownerLayer = ((CollidableCompositeLayer*) anyType);
                 if (BasicArrayList_size(SteeringVisitor_getList((void*) this)) > 0) {
                     CollidableCompositeLayer* allbinaryLayer = ((CollidableCompositeLayer*) BasicArrayList_get(SteeringVisitor_getList((void*) this), 0));
-                    bool clear = Visitor_steer((void*) this, ownerLayer, allbinaryLayer);
+                    bool clear = CollidableUnitBehavior_steer(((CollidableUnitBehavior*) this->outer_this), ownerLayer, allbinaryLayer);
                     if (clear) {
                         BasicArrayList_clear(SteeringVisitor_getList((void*) this));
-                        return NullUtil_getInstance()->NULL_OBJECT;
+                        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
                     }
-                    return BooleanFactory_getInstance()->TRUE;
+                    return JAVA_BOX(BooleanFactory_getInstance()->TRUE);
                 }
-                return NullUtil_getInstance()->NULL_OBJECT;
+                return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
             } JAVA_CATCH(Exception, e) {
                 CommonStrings* commonStrings = CommonStrings_getInstance();
                 LogUtil_put(logUtil, commonStrings->EXCEPTION, this, "visit", e);
-                return NullUtil_getInstance()->NULL_OBJECT;
+                return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
             } JAVA_END_TRY;
     }
 

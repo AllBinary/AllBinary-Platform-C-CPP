@@ -71,13 +71,41 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
+#elif __has_include("BaseRaceTrackGeographicMap.h")
+#include "BaseRaceTrackGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#elif __has_include("CustomMapGeneratorBase.h")
+#include "CustomMapGeneratorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory.h"
+#elif __has_include("BasicGeographicMapFactory.h")
+#include "BasicGeographicMapFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#elif __has_include("RaceTrackInfo.h")
+#include "RaceTrackInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#elif __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h"
+#elif __has_include("AllBinaryTiledLayerFactoryInterface.h")
+#include "AllBinaryTiledLayerFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#elif __has_include("CustomMapGeneratorBaseFactory.h")
+#include "CustomMapGeneratorBaseFactory.h"
+#endif
 
 
 RaceTrackGeographicMap::RaceTrackGeographicMap(RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData, AllBinaryTiledLayerFactoryInterface* tiledLayerFactoryInterface, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory, CustomMapGeneratorBaseFactory* customMapGeneratorBaseFactory) : BaseRaceTrackGeographicMap(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface->getInstance(raceTrackInfo, raceTrackData), (new BasicGeographicMapFactory())->getInstance(raceTrackInfo, raceTrackData, tiledLayerFactoryInterface, geographicMapCellPositionFactoryInterface, geographicMapCellTypeFactory), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory){
@@ -100,7 +128,6 @@ this->customMapGenerator= customMapGeneratorBaseFactory->create(this);
                         
                         
                         return this->customMapGenerator;
-    
 }
 
 
@@ -138,7 +165,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->commonStrings
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -150,7 +176,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->commonStrings
                         
                         
                         return false;
-    
 
                         }
                             
@@ -185,7 +210,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->commonStrings
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -197,7 +221,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->commonStrings
                         
                         
                         return false;
-    
 
                         }
                             
@@ -211,7 +234,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->commonStrings
                         
                         
                         return true;
-    
 }
 
 

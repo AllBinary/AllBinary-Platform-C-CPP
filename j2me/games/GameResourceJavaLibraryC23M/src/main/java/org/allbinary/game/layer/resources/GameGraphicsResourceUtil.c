@@ -51,6 +51,7 @@ void GameGraphicsResourceUtil_register(void) {
     }
     registered = true;
     java_register_class("GameGraphicsResourceUtil", nullptr);
+    java_register_method("GameGraphicsResourceUtil", "<new>", (void*) GameGraphicsResourceUtil_new);
     java_register_method("GameGraphicsResourceUtil", "getString", (void*) GameGraphicsResourceUtil_getString);
     java_register_method("GameGraphicsResourceUtil", "getStringForFeature", (void*) GameGraphicsResourceUtil_getStringForFeature);
     java_register_method("GameGraphicsResourceUtil", "getName", (void*) GameGraphicsResourceUtil_getName);

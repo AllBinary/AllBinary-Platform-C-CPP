@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct InputFeature InputFeature;
 typedef struct Features Features;
-#if __has_include("org/allbinary/game/configuration/feature/InputFeature.h")
-#include "org/allbinary/game/configuration/feature/InputFeature.h"
-#endif
 
 typedef struct InputFeatureFactory InputFeatureFactory;
 struct InputFeatureFactory {
@@ -54,6 +51,10 @@ bool InputFeatureFactory_isSingleKeyProcessing(InputFeatureFactory* this);
 void InputFeatureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputFeatureFactory_register(void);
+
+#if __has_include("org/allbinary/game/configuration/feature/InputFeature.h")
+#include "org/allbinary/game/configuration/feature/InputFeature.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_INPUTFEATUREFACTORY_H

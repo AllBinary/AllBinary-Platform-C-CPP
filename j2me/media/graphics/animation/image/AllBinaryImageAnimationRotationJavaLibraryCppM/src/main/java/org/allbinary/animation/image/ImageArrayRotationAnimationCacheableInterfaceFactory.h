@@ -57,7 +57,11 @@ class CacheableInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageArrayRotationAnimationCacheable;
+        #if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h") && __has_include("ImageArrayRotationAnimationCacheable.h")
+#include "ImageArrayRotationAnimationCacheable.h"
+#else
+class ImageArrayRotationAnimationCacheable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

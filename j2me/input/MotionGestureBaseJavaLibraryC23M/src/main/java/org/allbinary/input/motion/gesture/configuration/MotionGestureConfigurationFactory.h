@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct MotionGestureConfiguration MotionGestureConfiguration;
-#if __has_include("org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h")
-#include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h"
-#endif
 
 typedef struct MotionGestureConfigurationFactory MotionGestureConfigurationFactory;
 struct MotionGestureConfigurationFactory {
@@ -47,6 +44,10 @@ MotionGestureConfiguration* MotionGestureConfigurationFactory_getInstance(void);
 void MotionGestureConfigurationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionGestureConfigurationFactory_register(void);
+
+#if __has_include("org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h")
+#include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_CONFIGURATION_MOTIONGESTURECONFIGURATIONFACTORY_H

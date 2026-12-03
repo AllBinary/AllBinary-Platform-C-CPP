@@ -45,4 +45,5 @@ void TouchButtonsBuilderFactory_staticInit(void);
 void TouchButtonsBuilderFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONSBUILDERFACTORY_H

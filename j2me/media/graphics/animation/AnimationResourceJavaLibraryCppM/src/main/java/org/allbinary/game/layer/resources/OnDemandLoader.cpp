@@ -88,8 +88,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/resources/OnDemandResourcesFactory.h"
+        #if __has_include("org/allbinary/game/layer/resources/OnDemandResourcesFactory.h")
+#include "org/allbinary/game/layer/resources/OnDemandResourcesFactory.h"
+#elif __has_include("OnDemandResourcesFactory.h")
+#include "OnDemandResourcesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/resources/OnDemandResources.h")
 #include "org/allbinary/game/layer/resources/OnDemandResources.h"
+#elif __has_include("OnDemandResources.h")
+#include "OnDemandResources.h"
+#endif
 
 
 OnDemandLoader::OnDemandLoader(OnDemandResourcesFactory* onDemandResourcesFactory, GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory* gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, BaseResourceAnimationInterfaceFactoryInterfaceFactory* resourceAnimationInterfaceFactoryInterfaceFactory){
@@ -123,7 +131,6 @@ this->resourceAnimationInterfaceFactoryInterfaceFactory= resourceAnimationInterf
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -162,14 +169,14 @@ this->initLevel(layerPlacementInterfaceBasicArrayListFactoryInterface, imageCach
 
 
 
-
+        
                         for (
     int32_t onDemandIndex = this->onDemandResourcesFactory->size();--onDemandIndex >= 0; )
         {
 onDemandResources= this->onDemandResourcesFactory->remove(onDemandIndex);
     
 
-                        if(onDemandResources != OnDemandResources::NULL_ON_DEMAND_RESOURCES)
+                        if((dynamic_cast<const void*>(onDemandResources) != dynamic_cast<const void*>(OnDemandResources::NULL_ON_DEMAND_RESOURCES)))
                         
                                     {
                                     index= onDemandResources->initAt(imageCache, this->resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);
@@ -205,14 +212,14 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append(commonStrings->S
 
 
 
-
+        
                         for (
     int32_t onDemandIndex = onDemandArray.size();--onDemandIndex >= 0; )
         {
 onDemandResources= this->onDemandResourcesFactory->remove(onDemandArray[onDemandIndex]);
     
 
-                        if(onDemandResources != OnDemandResources::NULL_ON_DEMAND_RESOURCES)
+                        if((dynamic_cast<const void*>(onDemandResources) != dynamic_cast<const void*>(OnDemandResources::NULL_ON_DEMAND_RESOURCES)))
                         
                                     {
                                     index= onDemandResources->initAt(imageCache, this->resourceAnimationInterfaceFactoryInterfaceFactory, portion, loadingString, index);

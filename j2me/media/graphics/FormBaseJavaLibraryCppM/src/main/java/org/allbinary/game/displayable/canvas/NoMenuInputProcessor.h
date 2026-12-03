@@ -77,6 +77,7 @@ private: NoMenuInputProcessor();
 
     public: void onMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
 
+
 };
 
             

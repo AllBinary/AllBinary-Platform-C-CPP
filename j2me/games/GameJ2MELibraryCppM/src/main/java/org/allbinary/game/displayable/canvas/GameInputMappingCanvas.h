@@ -76,7 +76,11 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/GameInputMappingInstructionsCanvas.h") && __has_include("GameInputMappingInstructionsCanvas.h")
+#include "GameInputMappingInstructionsCanvas.h"
+#else
 class GameInputMappingInstructionsCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -153,6 +157,7 @@ public: GameInputMappingCanvas(AbeClientInformationInterface* abeClientInformati
     public: void update();
 
     public: void paint(Graphics* graphics);
+
 
 };
 

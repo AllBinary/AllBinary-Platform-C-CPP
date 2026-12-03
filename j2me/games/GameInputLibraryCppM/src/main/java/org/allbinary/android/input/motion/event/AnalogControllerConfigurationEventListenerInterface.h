@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AnalogControllerConfigurationEvent;
+        #if !__has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h") && __has_include("AnalogControllerConfigurationEvent.h")
+#include "AnalogControllerConfigurationEvent.h"
+#else
+class AnalogControllerConfigurationEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

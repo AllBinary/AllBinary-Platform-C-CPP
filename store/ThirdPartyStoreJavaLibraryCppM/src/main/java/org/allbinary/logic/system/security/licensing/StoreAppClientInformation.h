@@ -67,6 +67,7 @@ public: StoreAppClientInformation(std::string name, std::string version, std::st
 
     public: std::vector<int64_t> getLongArrayIdentifier();
 
+
 };
 
             

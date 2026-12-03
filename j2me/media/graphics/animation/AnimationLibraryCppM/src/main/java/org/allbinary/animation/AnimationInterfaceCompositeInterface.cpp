@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/Animation.h"
+        #if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 //Interface - declared in the header
 

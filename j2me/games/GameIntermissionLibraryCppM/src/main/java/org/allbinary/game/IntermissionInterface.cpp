@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/IntermissionEnableListenerInterface.h"
+        #if __has_include("org/allbinary/game/IntermissionEnableListenerInterface.h")
+#include "org/allbinary/game/IntermissionEnableListenerInterface.h"
+#elif __has_include("IntermissionEnableListenerInterface.h")
+#include "IntermissionEnableListenerInterface.h"
+#endif
 
 //Interface - declared in the header
 

@@ -24,6 +24,7 @@ void OnlyTouchButtonRecognizer_register(void) {
     }
     registered = true;
     java_register_class("OnlyTouchButtonRecognizer", "MotionRecognizer");
+    java_register_method("OnlyTouchButtonRecognizer", "<new>", (void*) OnlyTouchButtonRecognizer_new);
     java_register_method("OnlyTouchButtonRecognizer", "processStartMotionEvent", (void*) OnlyTouchButtonRecognizer_processStartMotionEvent);
     java_register_method("OnlyTouchButtonRecognizer", "processEndMotionEvent", (void*) OnlyTouchButtonRecognizer_processEndMotionEvent);
     java_register_method("OnlyTouchButtonRecognizer", "processDraggedMotionEvent", (void*) OnlyTouchButtonRecognizer_processDraggedMotionEvent);

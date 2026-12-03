@@ -30,9 +30,6 @@ typedef struct CharArrayFactory CharArrayFactory;
 typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 
 typedef struct KeyValueDrawCharArray KeyValueDrawCharArray;
@@ -62,6 +59,10 @@ void KeyValueDrawCharArray_update(KeyValueDrawCharArray* this, uint16_t* value, 
 void KeyValueDrawCharArray_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void KeyValueDrawCharArray_register(void);
+
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DRAW_KEYVALUEDRAWCHARARRAY_H

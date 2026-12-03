@@ -53,7 +53,11 @@ class ImageCache;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLImageCache;
+        #if !__has_include("org/allbinary/image/opengles/OpenGLImageCache.h") && __has_include("OpenGLImageCache.h")
+#include "OpenGLImageCache.h"
+#else
+class OpenGLImageCache;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

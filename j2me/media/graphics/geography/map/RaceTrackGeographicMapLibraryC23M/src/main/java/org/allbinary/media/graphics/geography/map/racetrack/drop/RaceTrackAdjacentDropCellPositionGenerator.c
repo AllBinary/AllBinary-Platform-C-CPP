@@ -110,6 +110,15 @@
 #if __has_include("org/allbinary/util/LayerInterfaceFactoryInterface.h")
 #include "org/allbinary/util/LayerInterfaceFactoryInterface.h"
 #endif
+#if __has_include("java/util/LayerInterfaceFactoryInterface.h")
+#include "java/util/LayerInterfaceFactoryInterface.h"
+#elif __has_include("java/io/LayerInterfaceFactoryInterface.h")
+#include "java/io/LayerInterfaceFactoryInterface.h"
+#elif __has_include("java/lang/reflect/LayerInterfaceFactoryInterface.h")
+#include "java/lang/reflect/LayerInterfaceFactoryInterface.h"
+#elif __has_include("java/net/LayerInterfaceFactoryInterface.h")
+#include "java/net/LayerInterfaceFactoryInterface.h"
+#endif
 
 
 static RaceTrackAdjacentDropCellPositionGenerator* RaceTrackAdjacentDropCellPositionGenerator_SINGLETON;
@@ -195,7 +204,7 @@ static GeographicMapCellPosition* RaceTrackAdjacentDropCellPositionGenerator_get
 
 // throws Exception
 void RaceTrackAdjacentDropCellPositionGenerator_update(RaceTrackAdjacentDropCellPositionGenerator* this, AllBinaryGameLayerManager* allBinaryGameLayerManager, BasicGeographicMap* geographicMapInterface) {
-        ABHashtable_put(this->hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), allBinaryGameLayerManager);
+        Hashtable_put(this->hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), allBinaryGameLayerManager);
         RaceTrackDropCellPositionGenerator_update((&this->base), allBinaryGameLayerManager, geographicMapInterface);
 }
 
@@ -210,12 +219,12 @@ void RaceTrackAdjacentDropCellPositionGenerator_drop(RaceTrackAdjacentDropCellPo
         DropCellPositionHistory* dropCellPositionHistory = DropCellPositionHistory_getInstance();
         if (!DropCellPositionHistory_isCellPositionWithDrop(dropCellPositionHistory, geographicMapCellPosition)) {
             Direction* direction = GeographicMapDirectionUtil_getDirectionFromCellPositionToAdjacentCellPosition(this->geographicMapDirectionUtil, randomGeographicMapCellPosition, geographicMapCellPosition);
-            void* objectCanBeNull = ABHashtable_get(this->hashtable, this->groupCommonFactory->ID);
+            void* objectCanBeNull = Hashtable_get(this->hashtable, this->groupCommonFactory->ID);
             if (objectCanBeNull != nullptr) {
             } else {
-                ABHashtable_put(this->hashtable, this->groupCommonFactory->ID, BasicGroupFactory_getInstance()->NONE_ARRAY);
+                Hashtable_put(this->hashtable, this->groupCommonFactory->ID, BasicGroupFactory_getInstance()->NONE_ARRAY);
             }
-            ABHashtable_put(this->hashtable, DirectionFactory_getInstance()->NAME, direction);
+            Hashtable_put(this->hashtable, DirectionFactory_getInstance()->NAME, direction);
             GPoint* point = GeographicMapCellPosition_getPoint(randomGeographicMapCellPosition);
             int32_t x = GPoint_getX(point);
             int32_t y = GPoint_getY(point);

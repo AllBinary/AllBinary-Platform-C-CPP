@@ -93,7 +93,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h"
+#elif __has_include("RaceTrackRoadsGeographicMapCellHistoryFactory.h")
+#include "RaceTrackRoadsGeographicMapCellHistoryFactory.h"
+#endif
 
 
 BasePathFindingInfoFactory::BasePathFindingInfoFactory() : logUtil(LogUtil::getInstance()) {
@@ -108,20 +112,26 @@ class RaceTrackGeographicMapCellPositionFactoryInitVisitor
             : public virtual Object
         , public virtual GeographicMapCellPositionFactoryInitVisitorInterface {
 
-    private: BasicGeographicMap* geographicMapInterface;
-
-    private: PathFindingInfo* pathFindingInfo;
-
-    private: std::vector<std::vector<int32_t>> mapArray;
-
     private: int32_t startLineId;
 
     private: int32_t finishLineId;
 
     private: BasePathFindingInfoFactory* pathFindingInfoFactory;
 
-public: RaceTrackGeographicMapCellPositionFactoryInitVisitor(BasePathFindingInfoFactory* pathFindingInfoFactory, BasicGeographicMap* captured_geographicMapInterface, PathFindingInfo* captured_pathFindingInfo, ) : geographicMapInterface(captured_geographicMapInterface), pathFindingInfo(captured_pathFindingInfo), {
+    private: BasicGeographicMap* geographicMapInterface;
+
+    private: PathFindingInfo* pathFindingInfo;
+
+    private: std::vector<std::vector<int32_t>> mapArray;
+
+public: RaceTrackGeographicMapCellPositionFactoryInitVisitor(BasePathFindingInfoFactory* pathFindingInfoFactory, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, std::vector<std::vector<int32_t>> mapArray){
 this->pathFindingInfoFactory= pathFindingInfoFactory;
+    
+this->geographicMapInterface= geographicMapInterface;
+    
+this->pathFindingInfo= pathFindingInfo;
+    
+this->mapArray= mapArray;
     
 
     GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = geographicMapInterface->getGeographicMapCellTypeFactory();;
@@ -145,16 +155,16 @@ this->finishLineId= raceTrackGeographicMapCellTypeFactory->getEndType();
 
         try {
             
-    int32_t cellTypeId = mapArray[row][column];;
+    int32_t cellTypeId = this->mapArray[row][column];;
     
 
-    int32_t geographicCellType = geographicMapInterface->getCellTypeFromMapCellTypeInt(cellTypeId);;
+    int32_t geographicCellType = this->geographicMapInterface->getCellTypeFromMapCellTypeInt(cellTypeId);;
     
 
                         if(geographicCellType == this->startLineId)
                         
                                     {
-                                    this->pathFindingInfoFactory->addStartPathFindingNode(pathFindingInfo, cellPosition);
+                                    this->pathFindingInfoFactory->addStartPathFindingNode(this->pathFindingInfo, cellPosition);
     
 
                                     }
@@ -167,13 +177,13 @@ this->finishLineId= raceTrackGeographicMapCellTypeFactory->getEndType();
                         if(geographicCellType == this->startLineId)
                         
                                     {
-                                    this->pathFindingInfoFactory->addEndPathFindingNode(pathFindingInfo, geographicMapInterface->getGeographicMapCellPositionFactoryInterface()->getInstance(geographicMapInterface, cellPosition->getColumn(), cellPosition->getRow(), tiledLayer->getColumns(), tiledLayer->getRows(), tiledLayer->getCellWidth(), tiledLayer->getCellHeight()));
+                                    this->pathFindingInfoFactory->addEndPathFindingNode(this->pathFindingInfo, this->geographicMapInterface->getGeographicMapCellPositionFactoryInterface()->getInstance(this->geographicMapInterface, cellPosition->getColumn(), cellPosition->getRow(), tiledLayer->getColumns(), tiledLayer->getRows(), tiledLayer->getCellWidth(), tiledLayer->getCellHeight()));
     
 
                                     }
                                 
                         else {
-                            this->pathFindingInfoFactory->addEndPathFindingNode(pathFindingInfo, cellPosition);
+                            this->pathFindingInfoFactory->addEndPathFindingNode(this->pathFindingInfo, cellPosition);
     
 
                         }
@@ -182,7 +192,7 @@ this->finishLineId= raceTrackGeographicMapCellTypeFactory->getEndType();
                                     }
                                 
 
-    GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = geographicMapInterface->getGeographicMapCellTypeFactory();;
+    GeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = this->geographicMapInterface->getGeographicMapCellTypeFactory();;
     
 
     GeographicMapCellTypeFactory* geographicMapCellTypeFactory = GeographicMapCellTypeFactory::getInstance();;
@@ -207,7 +217,7 @@ this->finishLineId= raceTrackGeographicMapCellTypeFactory->getEndType();
 
     CommonSeps* commonSeps = CommonSeps::getInstance();;
     
-this->pathFindingInfoFactory->logUtil->put(JavaString::valueOf((new StringMaker())->append(commonSeps->BRACKET_OPEN)->appendint(row)->append(commonSeps->BRACKET_CLOSE)->append(commonSeps->BRACKET_OPEN)->appendint(column)->append("] in [")->appendint(mapArray.size())->append(commonSeps->BRACKET_CLOSE)->append(commonSeps->BRACKET_OPEN)->appendint(mapArray[0].size())->append(commonSeps->BRACKET_CLOSE)), this, "visit", &e);
+this->pathFindingInfoFactory->logUtil->put(JavaString::valueOf((new StringMaker())->append(commonSeps->BRACKET_OPEN)->appendint(row)->append(commonSeps->BRACKET_CLOSE)->append(commonSeps->BRACKET_OPEN)->appendint(column)->append("] in [")->appendint(this->mapArray.size())->append(commonSeps->BRACKET_CLOSE)->append(commonSeps->BRACKET_OPEN)->appendint(this->mapArray[0].size())->append(commonSeps->BRACKET_CLOSE)), this, "visit", &e);
     
 
 

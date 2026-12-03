@@ -75,8 +75,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+        #if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#elif __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
 
 auto RTSLayerHudPaintable::instance_owner() -> RTSLayerHudPaintable* { static std::unique_ptr<RTSLayerHudPaintable> value(new RTSLayerHudPaintable()); return value.get(); }
 RTSLayerHudPaintable* RTSLayerHudPaintable::instance = RTSLayerHudPaintable::instance_owner();
@@ -89,7 +97,6 @@ RTSLayerHudPaintable* RTSLayerHudPaintable::instance = RTSLayerHudPaintable::ins
                         
                         
                         return RTSLayerHudPaintable::instance;
-    
 }
 
 
@@ -147,7 +154,7 @@ SelectionHudPaintable::paint(graphics);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -172,7 +179,6 @@ this->rtsLayer= rtsLayer;
                         
                         
                         return this->rtsLayer;
-    
 }
 
 

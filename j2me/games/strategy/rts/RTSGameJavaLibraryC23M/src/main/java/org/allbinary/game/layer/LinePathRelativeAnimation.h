@@ -29,7 +29,11 @@ typedef struct LinePathAnimation LinePathAnimation;
 typedef struct Graphics Graphics;
 typedef struct GPoint GPoint;
 typedef struct Layer Layer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/LinePathAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LinePathRelativeAnimation LinePathRelativeAnimation;
 struct LinePathRelativeAnimation {
@@ -50,3 +54,13 @@ void LinePathRelativeAnimation_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_LINEPATHRELATIVEANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_LINEPATHRELATIVEANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_LINEPATHRELATIVEANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/LinePathAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_LINEPATHRELATIVEANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

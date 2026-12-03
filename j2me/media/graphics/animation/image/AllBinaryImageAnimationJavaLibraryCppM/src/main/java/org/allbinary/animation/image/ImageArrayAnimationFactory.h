@@ -63,8 +63,16 @@ class ScaleProperties;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageArrayAnimation;
+        #if !__has_include("org/allbinary/animation/image/ImageArrayAnimation.h") && __has_include("ImageArrayAnimation.h")
+#include "ImageArrayAnimation.h"
+#else
+class ImageArrayAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/image/AdjustedImageArrayAnimation.h") && __has_include("AdjustedImageArrayAnimation.h")
+#include "AdjustedImageArrayAnimation.h"
+#else
 class AdjustedImageArrayAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

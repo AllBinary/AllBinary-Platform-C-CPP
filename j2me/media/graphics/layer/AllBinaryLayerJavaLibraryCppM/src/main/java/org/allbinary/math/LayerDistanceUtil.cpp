@@ -78,7 +78,6 @@ LayerDistanceUtil* LayerDistanceUtil::instance = LayerDistanceUtil::instance_own
                         
                         
                         return LayerDistanceUtil::instance;
-    
 }
 
 
@@ -96,7 +95,6 @@ LayerDistanceUtil* LayerDistanceUtil::instance = LayerDistanceUtil::instance_own
                         
                         
                         return static_cast<int32_t>(this->mathUtil->sqrt((dx *dx) +(dy *dy)));
-    
 }
 
 
@@ -117,7 +115,6 @@ LayerDistanceUtil* LayerDistanceUtil::instance = LayerDistanceUtil::instance_own
                         
                         
                         return static_cast<int32_t>(this->mathUtil->sqrt((dx *dx) +(dy *dy) +(dz *dz)));
-    
 }
 
 
@@ -135,7 +132,6 @@ LayerDistanceUtil* LayerDistanceUtil::instance = LayerDistanceUtil::instance_own
                         
                         
                         return static_cast<int32_t>(this->mathUtil->sqrt((dx *dx) +(dy *dy)));
-    
 }
 
 

@@ -28,7 +28,11 @@
 typedef struct BasePathFinderGraphVisitor BasePathFinderGraphVisitor;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicGeographicMap BasicGeographicMap;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //1.4.2
 typedef struct PathFinderGraphHackVisitor PathFinderGraphHackVisitor;
@@ -65,3 +69,13 @@ void PathFinderGraphHackVisitor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_PATHFINDERGRAPHHACKVISITOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_PATHFINDERGRAPHHACKVISITOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_PATHFINDERGRAPHHACKVISITOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_PATHFINDERGRAPHHACKVISITOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

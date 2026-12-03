@@ -55,6 +55,7 @@ void GameFeatureUtil_register(void) {
     }
     registered = true;
     java_register_class("GameFeatureUtil", nullptr);
+    java_register_method("GameFeatureUtil", "<new>", (void*) GameFeatureUtil_new);
     java_register_method("GameFeatureUtil", "setDefault", (void*) GameFeatureUtil_setDefault);
     java_register_method("GameFeatureUtil", "updateMultiple", (void*) GameFeatureUtil_updateMultiple);
     java_register_method("GameFeatureUtil", "updateExclusiveForChoiceGroup", (void*) GameFeatureUtil_updateExclusiveForChoiceGroup);

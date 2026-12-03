@@ -29,12 +29,6 @@ typedef struct CellPosition CellPosition;
 typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/CellPosition.h")
-#include "org/allbinary/graphics/CellPosition.h"
-#endif
 
 typedef struct CellPositionFactory CellPositionFactory;
 struct CellPositionFactory {
@@ -67,6 +61,13 @@ int32_t CellPositionFactory_getRows(CellPositionFactory* this);
 void CellPositionFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CellPositionFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/CellPosition.h")
+#include "org/allbinary/graphics/CellPosition.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_CELLPOSITIONFACTORY_H

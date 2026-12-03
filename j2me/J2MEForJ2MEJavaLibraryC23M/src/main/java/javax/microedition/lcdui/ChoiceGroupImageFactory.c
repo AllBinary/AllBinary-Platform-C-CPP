@@ -25,6 +25,7 @@ void ChoiceGroupImageFactory_register(void) {
     }
     registered = true;
     java_register_class("ChoiceGroupImageFactory", nullptr);
+    java_register_method("ChoiceGroupImageFactory", "<new>", (void*) ChoiceGroupImageFactory_new);
     java_register_method("ChoiceGroupImageFactory", "getImageArray", (void*) ChoiceGroupImageFactory_getImageArray);
     java_register_method("ChoiceGroupImageFactory", "init", (void*) ChoiceGroupImageFactory_initMethod);
 }

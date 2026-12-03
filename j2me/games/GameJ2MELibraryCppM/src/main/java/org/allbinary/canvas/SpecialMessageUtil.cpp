@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/canvas/GameStatisticsFactory.h"
+        #if __has_include("org/allbinary/canvas/GameStatisticsFactory.h")
+#include "org/allbinary/canvas/GameStatisticsFactory.h"
+#elif __has_include("GameStatisticsFactory.h")
+#include "GameStatisticsFactory.h"
+#endif
 
 
 SpecialMessageUtil::SpecialMessageUtil() {
@@ -85,7 +89,6 @@ SpecialMessageUtil* SpecialMessageUtil::SINGLETON = SpecialMessageUtil::SINGLETO
                         
                         
                         return SpecialMessageUtil::SINGLETON;
-    
 }
 
 
@@ -125,7 +128,6 @@ stringBuffer->append(" Option: ");
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h"
+        #if __has_include("org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h")
+#include "org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h"
+#elif __has_include("AllBinarySpriteRotationAnimation.h")
+#include "AllBinarySpriteRotationAnimation.h"
+#endif
 
 
 AllBinaryAdjustedSpriteRotationAnimation::AllBinaryAdjustedSpriteRotationAnimation(Sprite* sprite, Image* image, int32_t dx, int32_t dy, AnimationBehavior* animationBehavior) : AllBinarySpriteRotationAnimation(sprite, image, animationBehavior){

@@ -38,22 +38,7 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct CommonStrings CommonStrings;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
-#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
-#endif
 #include "org/allbinary/game/part/PartInterface.h"
-#if __has_include("org/allbinary/game/score/ScoreableInterface.h")
-#include "org/allbinary/game/score/ScoreableInterface.h"
-#endif
-#if __has_include("org/allbinary/graphics/RelativeRelationship.h")
-#include "org/allbinary/graphics/RelativeRelationship.h"
-#endif
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 #include "org/allbinary/game/part/weapon/SalvoInterface.h"
 
 typedef struct BasicWeaponPart BasicWeaponPart;
@@ -102,6 +87,22 @@ void BasicWeaponPart_setWeaponProperties(BasicWeaponPart* this, WeaponProperties
 void BasicWeaponPart_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicWeaponPart_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
+#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/game/score/ScoreableInterface.h")
+#include "org/allbinary/game/score/ScoreableInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/RelativeRelationship.h")
+#include "org/allbinary/graphics/RelativeRelationship.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

@@ -55,7 +55,11 @@ class TiledLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RaceTrackData;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h") && __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#else
+class RaceTrackData;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

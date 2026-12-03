@@ -93,14 +93,18 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/ImageFactory.h"
+        #if __has_include("org/allbinary/image/ImageFactory.h")
+#include "org/allbinary/image/ImageFactory.h"
+#elif __has_include("ImageFactory.h")
+#include "ImageFactory.h"
+#endif
 
 
 ImageCacheBase::ImageCacheBase() : logUtil(LogUtil::getInstance()), imageFactory(ImageFactory::getInstance()), hashtable(StdUtil::getInstance()->createHashtable()), widths(std::vector<int32_t>(this->SIZE)), heights(std::vector<int32_t>(this->SIZE)), listOfList(std::vector<BasicArrayList*>(this->SIZE)), availableListOfList(std::vector<BasicArrayList*>(this->SIZE)){
 
 
 
-
+        
                         for (
     int32_t index = this->listOfList.size() -1;index >= 0; index--)
         {
@@ -111,7 +115,7 @@ this->listOfList[index]= new BasicArrayListD();
 
 
 
-
+        
                         for (
     int32_t index = this->availableListOfList.size() -1;index >= 0; index--)
         {
@@ -139,7 +143,6 @@ this->availableListOfList[index]= new BasicArrayListD();
                         
                         
                         return NullImage::NULL_IMAGE;
-    
 
                                     }
                                 
@@ -150,7 +153,6 @@ this->availableListOfList[index]= new BasicArrayListD();
                         
                         
                         return dynamic_cast<Image*>(imageCanBeNull);
-    
 }
 
 
@@ -158,7 +160,7 @@ this->availableListOfList[index]= new BasicArrayListD();
 
 
 
-
+        
                         for (
     int32_t index = this->listOfList.size() -1;index >= 0; index--)
         {
@@ -183,7 +185,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -200,7 +202,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
                         
                         
                         return foundIndex;
-    
 
                                     }
                                 
@@ -213,7 +214,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
                         
                         
                         return foundIndex;
-    
 }
 
 
@@ -236,7 +236,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
                         
                         
                         return dynamic_cast<Image*>(list->removeAt(list->size() -1));
-    
 
                                     }
                                 
@@ -250,7 +249,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
                         
                         
                         return NullImage::NULL_IMAGE;
-    
 }
 
 
@@ -286,7 +284,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
                         
                         
                         return this->imageFactory->createImage(caller, width, height);;
-    
 }
 
 
@@ -300,7 +297,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
                         
                         
                         return this->imageFactory->createImageFromInputStream(key, inputStream);;
-    
 }
 
 
@@ -311,7 +307,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("ImageCache:
 
 
 
-
+        
                         for (
     int32_t index = this->nextIndex -1;index >= 0; index--)
         {
@@ -354,7 +350,6 @@ stringBuffer->appendint(totalAvailable);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -366,7 +361,6 @@ stringBuffer->appendint(totalAvailable);
                         
                         
                         return this->hashtable;
-    
 }
 
 

@@ -52,4 +52,5 @@ void AllBinaryCollisionManager_staticInit(void);
 void AllBinaryCollisionManager_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_LAYER_ALLBINARYCOLLISIONMANAGER_H

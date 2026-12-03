@@ -41,4 +41,5 @@ static inline AllBinaryLayer* LayerInterfaceFactoryInterface_getNextInstance(voi
 }
 
 
+
 #endif // ORG_ALLBINARY_LAYER_LAYERINTERFACEFACTORYINTERFACE_H

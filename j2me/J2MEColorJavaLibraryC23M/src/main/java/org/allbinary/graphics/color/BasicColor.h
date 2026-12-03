@@ -74,4 +74,5 @@ void BasicColor_staticInit(void);
 void BasicColor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLOR_H

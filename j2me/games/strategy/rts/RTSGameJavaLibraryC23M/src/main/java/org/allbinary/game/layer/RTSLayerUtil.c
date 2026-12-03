@@ -231,9 +231,9 @@ ABHashtable* RTSLayerUtil_createFakeRTSLayerHashtable(RTSLayerUtil* this, BaseRa
         ABHashtable* hashtable = StdUtil_createHashtable(StdUtil_getInstance());
         FakeLayerManager* layerManager = FakeLayerManager_new((GameInfo_staticInit(), GameInfo_NONE));
         FakeLayerManager_setGeographicMapInterface(layerManager, ((BasicGeographicMap**) java_array_from(sizeof(BasicGeographicMap*), sizeof((BasicGeographicMap*[]){ baseRaceTrackGeographicMap }) / sizeof(BasicGeographicMap*), (BasicGeographicMap*[]){ baseRaceTrackGeographicMap })));
-        ABHashtable_put(hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), layerManager);
-        ABHashtable_put(hashtable, DirectionFactory_getInstance()->NAME, DirectionFactory_getInstance()->LEFT);
-        ABHashtable_put(hashtable, this->groupCommonFactory->ID, BasicGroupFactory_getInstance()->NONE_ARRAY);
+        Hashtable_put(hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), layerManager);
+        Hashtable_put(hashtable, DirectionFactory_getInstance()->NAME, DirectionFactory_getInstance()->LEFT);
+        Hashtable_put(hashtable, this->groupCommonFactory->ID, BasicGroupFactory_getInstance()->NONE_ARRAY);
         return hashtable;
 }
 

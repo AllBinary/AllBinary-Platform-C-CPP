@@ -80,7 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/os/windows/WindowsOS.h"
+        #if __has_include("org/allbinary/logic/system/os/windows/WindowsOS.h")
+#include "org/allbinary/logic/system/os/windows/WindowsOS.h"
+#elif __has_include("WindowsOS.h")
+#include "WindowsOS.h"
+#endif
 
 auto WindowsOperatingSystemFactory::instance_owner() -> WindowsOperatingSystemFactory* { static std::unique_ptr<WindowsOperatingSystemFactory> value(new WindowsOperatingSystemFactory()); return value.get(); }
 WindowsOperatingSystemFactory* WindowsOperatingSystemFactory::instance = WindowsOperatingSystemFactory::instance_owner();
@@ -93,7 +97,6 @@ WindowsOperatingSystemFactory* WindowsOperatingSystemFactory::instance = Windows
                         
                         
                         return WindowsOperatingSystemFactory::instance;
-    
 }
 
 
@@ -196,7 +199,6 @@ WindowsOperatingSystemFactory::WindowsOperatingSystemFactory() : logUtil(LogUtil
                         
                         
                         return operatingSystemInterface;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -220,7 +222,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return NoOperatingSystem::NO_OPERATING_SYSTEM;
-    
 }
 
 }

@@ -27,10 +27,11 @@
 #include "allbinary_java.h"
 typedef struct GameInputProcessor GameInputProcessor;
 typedef struct SelectedRTSLayersPlayerGameInput SelectedRTSLayersPlayerGameInput;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/GameInputProcessor.h"
-#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
-#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SelectedRTSLayersPlayerGameInputProcessor SelectedRTSLayersPlayerGameInputProcessor;
 struct SelectedRTSLayersPlayerGameInputProcessor {
@@ -51,3 +52,16 @@ void SelectedRTSLayersPlayerGameInputProcessor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/GameInputProcessor.h"
+
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

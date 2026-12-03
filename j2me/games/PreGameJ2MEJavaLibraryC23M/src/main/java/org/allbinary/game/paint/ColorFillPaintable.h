@@ -29,9 +29,6 @@ typedef struct ColorFillBasePaintable ColorFillBasePaintable;
 typedef struct Graphics Graphics;
 typedef struct BasicColor BasicColor;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
 #include "org/allbinary/game/paint/ColorFillBasePaintable.h"
 
 typedef struct ColorFillPaintable ColorFillPaintable;
@@ -70,6 +67,10 @@ void ColorFillPaintable_paint(ColorFillPaintable* this, Graphics* graphics);
 void ColorFillPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ColorFillPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PAINT_COLORFILLPAINTABLE_H

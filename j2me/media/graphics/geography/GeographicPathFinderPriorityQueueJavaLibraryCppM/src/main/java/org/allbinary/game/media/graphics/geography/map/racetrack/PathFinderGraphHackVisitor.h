@@ -107,6 +107,7 @@ public: PathFinderGraphHackVisitor(BasicGeographicMap* geographicMapInterface, i
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> bool isValid(BoxValue graphPath) { return isValid(JavaBoxes::toObject(graphPath)); }
     public: template<typename BoxElement> bool isValid(const std::vector<BoxElement>& graphPath) { return isValid(JavaBoxes::toObject(graphPath)); }
 
+
 };
 
             

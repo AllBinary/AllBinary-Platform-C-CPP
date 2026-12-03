@@ -29,10 +29,11 @@ typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
 typedef struct Layer Layer;
 typedef struct NullLayer NullLayer;
 typedef struct ViewPosition ViewPosition;
-#if __has_include("org/allbinary/layer/Layer.h")
-#include "org/allbinary/layer/Layer.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/view/ViewPosition.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TileLayerPositionIntoViewPosition TileLayerPositionIntoViewPosition;
 struct TileLayerPositionIntoViewPosition {
@@ -61,3 +62,16 @@ void TileLayerPositionIntoViewPosition_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITION_H_AFTER_STRUCT
+
+#include "org/allbinary/view/ViewPosition.h"
+
+#if __has_include("org/allbinary/layer/Layer.h")
+#include "org/allbinary/layer/Layer.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

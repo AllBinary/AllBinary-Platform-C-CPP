@@ -56,9 +56,21 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CollisionProcessor;
+        #if !__has_include("org/allbinary/game/collision/CollisionProcessor.h") && __has_include("CollisionProcessor.h")
+#include "CollisionProcessor.h"
+#else
+class CollisionProcessor;
+#endif
+#if !__has_include("org/allbinary/game/collision/Collision2DProcessor.h") && __has_include("Collision2DProcessor.h")
+#include "Collision2DProcessor.h"
+#else
 class Collision2DProcessor;
+#endif
+#if !__has_include("org/allbinary/game/collision/CollisionThreedProcessor.h") && __has_include("CollisionThreedProcessor.h")
+#include "CollisionThreedProcessor.h"
+#else
 class CollisionThreedProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -78,7 +78,6 @@ OpenGLImageSpecificFactory* OpenGLImageSpecificFactory::instance = OpenGLImageSp
                         
                         
                         return OpenGLImageSpecificFactory::instance;
-    
 }
 
 

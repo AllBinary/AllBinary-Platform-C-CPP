@@ -72,7 +72,6 @@ DistanceUtil* DistanceUtil::instance = DistanceUtil::instance_owner();
                         
                         
                         return DistanceUtil::instance;
-    
 }
 
 
@@ -90,7 +89,6 @@ DistanceUtil* DistanceUtil::instance = DistanceUtil::instance_owner();
                         
                         
                         return static_cast<int32_t>(this->mathUtil->sqrt((dx *dx) +(dy *dy)));
-    
 }
 
 

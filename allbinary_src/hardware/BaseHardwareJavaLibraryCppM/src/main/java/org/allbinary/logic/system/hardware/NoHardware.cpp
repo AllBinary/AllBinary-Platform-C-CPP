@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+        #if __has_include("org/allbinary/logic/system/hardware/HardwareInterface.h")
+#include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#elif __has_include("HardwareInterface.h")
+#include "HardwareInterface.h"
+#endif
 
 
 NoHardware::NoHardware() {
@@ -81,7 +85,6 @@ NoHardware::NoHardware() {
                         
                         
                         return NoHardware::instance;
-    
 }
 
 
@@ -93,7 +96,6 @@ NoHardware::NoHardware() {
                         
                         
                         return NoHardwareComponent::getInstance();;
-    
 }
 
 
@@ -105,7 +107,6 @@ NoHardware::NoHardware() {
                         
                         
                         return "No Hardware";
-    
 }
 
 
@@ -117,7 +118,6 @@ NoHardware::NoHardware() {
                         
                         
                         return true;
-    
 }
 
 
@@ -129,7 +129,6 @@ NoHardware::NoHardware() {
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 

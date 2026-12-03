@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/DemoPaintableInterface.h")
+#include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+#elif __has_include("DemoPaintableInterface.h")
+#include "DemoPaintableInterface.h"
+#endif
 
 
 NullDemoPaintable::NullDemoPaintable() {

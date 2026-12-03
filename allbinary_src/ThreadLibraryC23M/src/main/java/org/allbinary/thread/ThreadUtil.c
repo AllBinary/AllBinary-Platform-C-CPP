@@ -24,6 +24,7 @@ void ThreadUtil_register(void) {
     }
     registered = true;
     java_register_class("ThreadUtil", nullptr);
+    java_register_method("ThreadUtil", "<new>", (void*) ThreadUtil_new);
     java_register_method("ThreadUtil", "isRunning", (void*) ThreadUtil_isRunning);
     java_register_method("ThreadUtil", "join", (void*) ThreadUtil_join);
 }

@@ -49,4 +49,5 @@ void BufferedIOUtil_staticInit(void);
 void BufferedIOUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_IO_BUFFEREDIOUTIL_H

@@ -41,7 +41,7 @@
 #include <org/allbinary/thread/NullRunnable.h>
 
       
-#include <org/eclipse/swt/widgets/Display.h>
+#include <org/eclipse/swt/widgets/EclipseDisplay.h>
 
       
 
@@ -74,7 +74,6 @@ SWTProcessor* SWTProcessor::instance = SWTProcessor::instance_owner();
                         
                         
                         return SWTProcessor::instance;
-    
 }
 
 
@@ -82,7 +81,7 @@ SWTProcessor::SWTProcessor() : runnable(NullRunnable::getInstance()){
 }
 
 
-    auto SWTProcessor::process(Display* display) -> void{
+    auto SWTProcessor::process(EclipseDisplay* display) -> void{
 display->sleep();
     
 }

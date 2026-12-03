@@ -104,7 +104,6 @@ this->setImageArray(imageArray);
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -134,7 +133,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->circularIndexUtil->getIndex();;
-    
 }
 
 
@@ -146,7 +144,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->totalFrames;
-    
 }
 
 
@@ -162,7 +159,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -174,7 +170,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->imageArray[index];
-    
 }
 
 
@@ -186,7 +181,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->imageArray;
-    
 }
 
 

@@ -24,6 +24,7 @@ void UpDownVectorAIFactory_register(void) {
     }
     registered = true;
     java_register_class("UpDownVectorAIFactory", nullptr);
+    java_register_method("UpDownVectorAIFactory", "<new>", (void*) UpDownVectorAIFactory_new);
     java_register_method("UpDownVectorAIFactory", "getInstance", (void*) UpDownVectorAIFactory_getInstance);
 }
 

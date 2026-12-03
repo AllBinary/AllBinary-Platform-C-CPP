@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/J2MEGameKey.h"
+        #if __has_include("org/allbinary/game/input/J2MEGameKey.h")
+#include "org/allbinary/game/input/J2MEGameKey.h"
+#elif __has_include("J2MEGameKey.h")
+#include "J2MEGameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/J2MEKeyFactory.h")
 #include "org/allbinary/game/input/J2MEKeyFactory.h"
+#elif __has_include("J2MEKeyFactory.h")
+#include "J2MEKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 
 
 PlatformKeyFactory::PlatformKeyFactory() {
@@ -83,7 +95,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return dynamic_cast<PlatformKeyFactory*>(PlatformKeyFactory::instance);
-    
 }
 
 
@@ -95,7 +106,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEGameKey::getString(keyCode);;
-    
 }
 
 
@@ -107,7 +117,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isSubmission(input);;
-    
 }
 
 
@@ -119,7 +128,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isDelete(input);;
-    
 }
 
 
@@ -131,7 +139,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isBackSpace(input);;
-    
 }
 
 
@@ -143,7 +150,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isLeft(input);;
-    
 }
 
 
@@ -155,7 +161,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isRight(input);;
-    
 }
 
 
@@ -167,7 +172,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isUp(input);;
-    
 }
 
 
@@ -179,7 +183,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isDown(input);;
-    
 }
 
 
@@ -191,7 +194,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return J2MEKeyFactory::getInstance()->isEnter(input);;
-    
 }
 
 

@@ -98,14 +98,46 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PlayerGameInput.h"
+        #if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#elif __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapUpGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapUpGameInputProcessor.h"
+#elif __has_include("ScrollMapUpGameInputProcessor.h")
+#include "ScrollMapUpGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapDownGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapDownGameInputProcessor.h"
+#elif __has_include("ScrollMapDownGameInputProcessor.h")
+#include "ScrollMapDownGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapRightGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapRightGameInputProcessor.h"
+#elif __has_include("ScrollMapRightGameInputProcessor.h")
+#include "ScrollMapRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapLeftGameInputProcessor.h")
 #include "org/allbinary/game/input/ScrollMapLeftGameInputProcessor.h"
+#elif __has_include("ScrollMapLeftGameInputProcessor.h")
+#include "ScrollMapLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorUtil.h")
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#elif __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#endif
 
 
 ScrollMapPlayerGameInput::ScrollMapPlayerGameInput(BasicGeographicMap* geographicMapInterface, BasicArrayList* list, int32_t playerInputId) : PlayerGameInput(list, new BasicArrayListD(), playerInputId), inputProcessorArray(std::vector<GameInputProcessor*>(InputFactory::getInstance()->MAX)), isSingleKeyProcessing(Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_REPEAT_PRESS) || Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_PRESS)), scrollMapEvent(new ScrollMapEvent(this)){
@@ -350,7 +382,7 @@ this->inputProcessorArray[key]->processEvent(AllBinaryGameLayerManager::getNullI
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -407,7 +439,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return terrainTiledLayer->getHeight() -displayInfo->getLastHeight();
-    
 
                                     }
                                 
@@ -419,7 +450,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return displayInfo->getLastHeight() -terrainTiledLayer->getHeight() +terrainTiledLayer->getCellHeight();
-    
 
                         }
                             
@@ -444,7 +474,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return terrainTiledLayer->getWidth() -displayInfo->getLastWidth();
-    
 
                                     }
                                 
@@ -456,7 +485,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return displayInfo->getLastWidth() -terrainTiledLayer->getWidth() +terrainTiledLayer->getCellWidth();
-    
 
                         }
                             
@@ -478,7 +506,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -490,7 +517,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return true;
-    
 
                         }
                             
@@ -512,7 +538,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -524,7 +549,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return true;
-    
 
                         }
                             
@@ -546,7 +570,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -558,7 +581,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return true;
-    
 
                         }
                             
@@ -580,7 +602,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -592,7 +613,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return true;
-    
 
                         }
                             

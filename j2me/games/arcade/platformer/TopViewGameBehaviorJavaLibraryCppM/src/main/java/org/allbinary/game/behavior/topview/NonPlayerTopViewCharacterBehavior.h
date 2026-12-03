@@ -90,6 +90,8 @@ class NonPlayerTopViewCharacterBehavior: public TopViewCharacterBehavior {
 
     public: void terrainMove(AllBinaryLayer* layer, std::vector<BasicGeographicMap*> geographicMapInterfaceArray, int32_t x, int32_t y);
 
+
+    public: using TopViewCharacterBehavior::terrainEvent;
 };
 
             

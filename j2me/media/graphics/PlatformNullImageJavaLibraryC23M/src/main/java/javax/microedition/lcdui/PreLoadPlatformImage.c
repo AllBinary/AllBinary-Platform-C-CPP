@@ -22,6 +22,7 @@ void PreLoadPlatformImage_register(void) {
     }
     registered = true;
     java_register_class("PreLoadPlatformImage", "PlatformImage");
+    java_register_method("PreLoadPlatformImage", "<new>", (void*) PreLoadPlatformImage_new);
 }
 
 void PreLoadPlatformImage_init(PreLoadPlatformImage* this) {

@@ -25,6 +25,7 @@ void NullTickable_register(void) {
     }
     registered = true;
     java_register_class("NullTickable", nullptr);
+    java_register_method("NullTickable", "<new>", (void*) NullTickable_new);
     java_register_method("NullTickable", "processTick", (void*) NullTickable_processTick);
     java_register_method("NullTickable", "getName", (void*) NullTickable_getName);
 }

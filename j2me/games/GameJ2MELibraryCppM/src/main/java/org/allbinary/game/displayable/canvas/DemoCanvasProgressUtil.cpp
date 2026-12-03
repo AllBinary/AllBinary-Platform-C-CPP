@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/DemoCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/DemoCanvas.h")
+#include "org/allbinary/game/displayable/canvas/DemoCanvas.h"
+#elif __has_include("DemoCanvas.h")
+#include "DemoCanvas.h"
+#endif
 
 
 DemoCanvasProgressUtil::DemoCanvasProgressUtil() {

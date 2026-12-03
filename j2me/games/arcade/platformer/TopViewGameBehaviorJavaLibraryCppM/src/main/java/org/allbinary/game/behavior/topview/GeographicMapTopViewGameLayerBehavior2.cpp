@@ -83,8 +83,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h"
+        #if __has_include("org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h")
+#include "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h"
+#elif __has_include("GeographicMapTopViewLayerBehavior.h")
+#include "GeographicMapTopViewLayerBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/behavior/topview/TopViewCharacterInterface.h")
 #include "org/allbinary/game/behavior/topview/TopViewCharacterInterface.h"
+#elif __has_include("TopViewCharacterInterface.h")
+#include "TopViewCharacterInterface.h"
+#endif
 
 
 GeographicMapTopViewGameLayerBehavior2::GeographicMapTopViewGameLayerBehavior2(int32_t maxGravityActionIndex, bool autoStepBlocks, int32_t offsetY) : GeographicMapTopViewLayerBehavior(maxGravityActionIndex), gravityUtil(GravityUtil::getInstance()), geographicMapBehavior(new MultiGeographicMapBehavior()), previousGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION){
@@ -105,7 +113,7 @@ this->offsetY= offsetY;
             
     auto GeographicMapTopViewGameLayerBehavior2::gravity(VelocityProperties* velocityProperties, std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition) -> void{
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     this->geographicMapBehavior->getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition);
@@ -152,7 +160,6 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         
                         
                         return geographicMapInterfaceArray[0]->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);;
-    
 }
 
 
@@ -172,7 +179,6 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         
                         
                         return geographicMapInterfaceArray[0]->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);;
-    
 }
 
 
@@ -192,7 +198,6 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         
                         
                         return geographicMapInterfaceArray[0]->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);;
-    
 }
 
 
@@ -212,7 +217,6 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         
                         
                         return geographicMapInterfaceArray[0]->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);;
-    
 }
 
 
@@ -232,7 +236,6 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         
                         
                         return geographicMapInterfaceArray[0]->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);;
-    
 }
 
 
@@ -252,7 +255,6 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         
                         
                         return geographicMapInterfaceArray[0]->getCellPositionAtXYNoThrow(xCellPosition, yCellPosition);;
-    
 }
 
 
@@ -268,7 +270,7 @@ this->GeographicMapTopViewLayerBehavior::gravity();
 geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topLeftGeographicMapCellPosition, velocityProperties, layer);
     
 
-                        if(geographicMapCellPosition == SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -278,7 +280,6 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                                     }
                                 
@@ -288,7 +289,7 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
 geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, topRightGeographicMapCellPosition, velocityProperties, layer);
     
 
-                        if(geographicMapCellPosition == SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -298,7 +299,6 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                                     }
                                 
@@ -308,7 +308,7 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
 geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomLeftGeographicMapCellPosition, velocityProperties, layer);
     
 
-                        if(geographicMapCellPosition == SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -318,7 +318,6 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                                     }
                                 
@@ -328,7 +327,7 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
 geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOffMap(geographicMapInterfaceArray, geographicMapCellTypeArray, bottomRightGeographicMapCellPosition, velocityProperties, layer);
     
 
-                        if(geographicMapCellPosition == SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -345,7 +344,6 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
                         
                         
                         return geographicMapCellPosition;
-    
 }
 
 
@@ -353,7 +351,7 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
             
     auto GeographicMapTopViewGameLayerBehavior2::getGeographicMapCellPositionIfNotSolidBlockOrOffMap(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer) -> GeographicMapCellPosition*{
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -387,7 +385,6 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                                     }
                                 
@@ -401,7 +398,6 @@ geographicMapCellPosition= this->getGeographicMapCellPositionIfNotSolidBlockOrOf
                         
                         
                         return possibleStepGeographicMapCellPosition;
-    
 
                         }
                             
@@ -424,7 +420,6 @@ this->previousGeographicMapCellPosition= SimpleGeographicMapCellPositionFactory:
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 }
 
 
@@ -432,7 +427,7 @@ this->previousGeographicMapCellPosition= SimpleGeographicMapCellPositionFactory:
             
     auto GeographicMapTopViewGameLayerBehavior2::moveAndLand(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) -> void{
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -459,7 +454,7 @@ topViewCharacterInterface->terrainMove(geographicMapInterfaceArray, geographicMa
 this->moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y);
     
 
-                        if(geographicMapCellPosition == SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) == dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -469,7 +464,6 @@ this->moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geogr
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -481,7 +475,6 @@ this->moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geogr
                         
                         
                         return true;
-    
 
                         }
                             
@@ -495,7 +488,7 @@ this->moveAndLand(geographicMapInterfaceArray, geographicMapCellTypeArray, geogr
     GeographicMapCellPosition* geographicMapCellPosition = this->getLeftPosition(geographicMapInterfaceArray, layer);;
     
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -553,7 +546,7 @@ topViewCharacterInterface->leftp();
     GeographicMapCellPosition* geographicMapCellPosition = this->getRightPosition(geographicMapInterfaceArray, layer);;
     
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     

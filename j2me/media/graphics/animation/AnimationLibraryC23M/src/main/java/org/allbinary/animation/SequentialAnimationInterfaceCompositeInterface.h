@@ -37,4 +37,5 @@ struct SequentialAnimationInterfaceCompositeInterface {
 void SequentialAnimationInterfaceCompositeInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_SEQUENTIALANIMATIONINTERFACECOMPOSITEINTERFACE_H

@@ -29,9 +29,6 @@ typedef struct DirectionFactory DirectionFactory;
 typedef struct Direction Direction;
 typedef struct Angle Angle;
 typedef struct AngleFactory AngleFactory;
-#if __has_include("org/allbinary/math/Angle.h")
-#include "org/allbinary/math/Angle.h"
-#endif
 
 typedef struct DirectionUtil DirectionUtil;
 struct DirectionUtil {
@@ -55,6 +52,10 @@ Angle* DirectionUtil_getFrameAngle(DirectionUtil* this, Direction* direction);
 void DirectionUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DirectionUtil_register(void);
+
+#if __has_include("org/allbinary/math/Angle.h")
+#include "org/allbinary/math/Angle.h"
+#endif
 
 #if __has_include("org/allbinary/math/Angle.h")
 #include "org/allbinary/math/Angle.h"

@@ -30,9 +30,6 @@ typedef struct InputFactory InputFactory;
 typedef struct Canvas Canvas;
 typedef struct NullUtil NullUtil;
 typedef struct CommonPhoneStrings CommonPhoneStrings;
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
 
 typedef struct GameKeyFactory GameKeyFactory;
 struct GameKeyFactory {
@@ -71,6 +68,10 @@ GameKeyFactory* GameKeyFactory_getInstance(void);
 void GameKeyFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyFactory_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_GAMEKEYFACTORY_H

@@ -63,6 +63,7 @@ public: BoundsChangeEvent(Rectangle* rectangle);
 
     public: Rectangle* getRectangle();
 
+
 };
 
             

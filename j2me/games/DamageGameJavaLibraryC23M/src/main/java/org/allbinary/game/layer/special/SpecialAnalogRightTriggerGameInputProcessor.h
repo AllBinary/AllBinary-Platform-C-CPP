@@ -65,4 +65,5 @@ void SpecialAnalogRightTriggerGameInputProcessor_staticInit(void);
 void SpecialAnalogRightTriggerGameInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGRIGHTTRIGGERGAMEINPUTPROCESSOR_H

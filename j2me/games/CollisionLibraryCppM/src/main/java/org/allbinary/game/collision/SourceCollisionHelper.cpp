@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollisionHelper.h"
+        #if __has_include("org/allbinary/game/collision/CollisionHelper.h")
+#include "org/allbinary/game/collision/CollisionHelper.h"
+#elif __has_include("CollisionHelper.h")
+#include "CollisionHelper.h"
+#endif
 
 
 SourceCollisionHelper::SourceCollisionHelper(AllBinaryLayer* layerInterface) : CollisionHelper(layerInterface){
@@ -83,7 +87,6 @@ SourceCollisionHelper::SourceCollisionHelper(AllBinaryLayer* layerInterface) : C
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -94,7 +97,6 @@ SourceCollisionHelper::SourceCollisionHelper(AllBinaryLayer* layerInterface) : C
                         
                         
                         return false;
-    
 }
 
 

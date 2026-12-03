@@ -75,24 +75,13 @@ typedef struct BasicArrayListS BasicArrayListS;
 typedef struct RemoteInfo RemoteInfo;
 typedef struct ABHashtable ABHashtable;
 typedef struct RotationAnimation RotationAnimation;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
 #include "org/allbinary/animation/RotationAnimationInterfaceCompositeInterface.h"
-#if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
-#include "org/allbinary/game/combat/damage/DamageFloaters.h"
-#endif
-#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
-#include "org/allbinary/game/tracking/TrackingEvent.h"
-#endif
 #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BuildingLayer BuildingLayer;
 struct BuildingLayer {
@@ -414,6 +403,32 @@ void BuildingLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BuildingLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_BUILDING_BUILDINGLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_BUILDING_BUILDINGLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_BUILDING_BUILDINGLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
+#include "org/allbinary/animation/RotationAnimationInterfaceCompositeInterface.h"
+#include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+
+#if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
+#include "org/allbinary/game/combat/damage/DamageFloaters.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
+#include "org/allbinary/game/tracking/TrackingEvent.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+
 #if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
 #endif
@@ -424,4 +439,5 @@ void BuildingLayer_register(void);
 #include "org/allbinary/animation/RotationAnimation.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_BUILDING_BUILDINGLAYER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_BUILDING_BUILDINGLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

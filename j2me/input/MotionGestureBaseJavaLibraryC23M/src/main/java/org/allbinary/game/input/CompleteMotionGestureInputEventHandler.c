@@ -38,6 +38,7 @@ void CompleteMotionGestureInputEventHandler_register(void) {
     }
     registered = true;
     java_register_class("CompleteMotionGestureInputEventHandler", "BasicEventHandler");
+    java_register_method("CompleteMotionGestureInputEventHandler", "<new>", (void*) CompleteMotionGestureInputEventHandler_new);
     java_register_method("CompleteMotionGestureInputEventHandler", "addListener", (void*) CompleteMotionGestureInputEventHandler_addListener);
     java_register_method("CompleteMotionGestureInputEventHandler", "removeAllListeners", (void*) CompleteMotionGestureInputEventHandler_removeAllListeners);
     java_register_method("CompleteMotionGestureInputEventHandler", "removeListener", (void*) CompleteMotionGestureInputEventHandler_removeListener);

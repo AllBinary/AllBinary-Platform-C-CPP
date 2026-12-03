@@ -43,8 +43,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h")
+#include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+#elif __has_include("CompleteMotionGestureInputEventListenerInterface.h")
+#include "CompleteMotionGestureInputEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#elif __has_include("CompleteMotionGestureInputEvent.h")
+#include "CompleteMotionGestureInputEvent.h"
+#endif
 
 
 CompleteMotionGestureInputEventListener::CompleteMotionGestureInputEventListener() {

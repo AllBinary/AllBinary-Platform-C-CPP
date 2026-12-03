@@ -52,8 +52,16 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/ABCustomForm.h"
+#if !__has_include("org/allbinary/graphics/form/FormTypeFactory.h") && __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#else
 class FormTypeFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormType.h") && __has_include("FormType.h")
+#include "FormType.h"
+#else
 class FormType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -82,6 +90,7 @@ public: PaintableForm(std::string title, std::vector<ABCustomItem*> items, Basic
     public: void init(Rectangle* rectangle, FormType* formType);
 
     public: int32_t getWidth();
+
 
 };
 

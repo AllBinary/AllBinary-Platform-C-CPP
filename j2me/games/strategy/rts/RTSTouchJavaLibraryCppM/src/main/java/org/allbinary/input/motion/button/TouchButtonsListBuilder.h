@@ -70,6 +70,7 @@ class TouchButtonsListBuilder: public BaseTouchInput {
 
     public: void add(BaseTouchInput* baseTouchInput);
 
+
 };
 
             

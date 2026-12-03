@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PCGameKey.h"
+        #if __has_include("org/allbinary/game/input/PCGameKey.h")
+#include "org/allbinary/game/input/PCGameKey.h"
+#elif __has_include("PCGameKey.h")
+#include "PCGameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/PCKeyFactory.h")
 #include "org/allbinary/game/input/PCKeyFactory.h"
+#elif __has_include("PCKeyFactory.h")
+#include "PCKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 
 
 PlatformKeyFactory::PlatformKeyFactory() {
@@ -83,7 +95,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return dynamic_cast<PlatformKeyFactory*>(PlatformKeyFactory::instance);
-    
 }
 
 
@@ -95,7 +106,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCGameKey::getString(keyCode);;
-    
 }
 
 
@@ -107,7 +117,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isSubmission(input);;
-    
 }
 
 
@@ -119,7 +128,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isDelete(input);;
-    
 }
 
 
@@ -131,7 +139,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isBackSpace(input);;
-    
 }
 
 
@@ -143,7 +150,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isUp(input);;
-    
 }
 
 
@@ -155,7 +161,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isDown(input);;
-    
 }
 
 
@@ -167,7 +172,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isEnter(input);;
-    
 }
 
 
@@ -179,7 +183,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isLeft(input);;
-    
 }
 
 
@@ -191,7 +194,6 @@ PlatformKeyFactory::PlatformKeyFactory() {
                         
                         
                         return PCKeyFactory::getInstance()->isRight(input);;
-    
 }
 
 

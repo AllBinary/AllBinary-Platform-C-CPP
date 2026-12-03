@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/DownKeyEventHandlerBase.h"
+        #if __has_include("org/allbinary/game/input/event/DownKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/DownKeyEventHandlerBase.h"
+#elif __has_include("DownKeyEventHandlerBase.h")
+#include "DownKeyEventHandlerBase.h"
+#endif
 
 auto DownKeyEventHandler::instance_owner() -> DownKeyEventHandler* { static std::unique_ptr<DownKeyEventHandler> value(new DownKeyEventHandler()); return value.get(); }
 DownKeyEventHandler* DownKeyEventHandler::instance = DownKeyEventHandler::instance_owner();
@@ -77,7 +81,6 @@ std::vector<DownKeyEventHandlerBase*> DownKeyEventHandler::instanceArray =
                         
                         
                         return DownKeyEventHandler::instance;
-    
 }
 
 
@@ -92,7 +95,6 @@ std::vector<DownKeyEventHandlerBase*> DownKeyEventHandler::instanceArray =
                         
                         
                         return DownKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -104,7 +106,6 @@ std::vector<DownKeyEventHandlerBase*> DownKeyEventHandler::instanceArray =
                         
                         
                         return DownKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -118,7 +119,7 @@ DownKeyEventHandlerBase::removeAllListeners();
 
 
 
-
+        
                         for (
     int32_t index = DownKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -135,7 +136,7 @@ DownKeyEventHandlerBase::removeListenerSingleThreaded(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = DownKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -153,7 +154,7 @@ DownKeyEventHandlerBase::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = DownKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {

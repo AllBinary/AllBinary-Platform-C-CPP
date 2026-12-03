@@ -62,7 +62,11 @@ class DropCellPositionHistory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h") && __has_include("RaceTrackGeographicMap.h")
+#include "RaceTrackGeographicMap.h"
+#else
 class RaceTrackGeographicMap;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -89,6 +93,7 @@ public: CustomMapGenerator(RaceTrackGeographicMap* raceTrackGeographicMap);
     public: int32_t getCustomType(int32_t column, int32_t row, int32_t currentType);
 
     public: std::vector<std::vector<int32_t>> getCustomMapArray();
+
 
 };
 

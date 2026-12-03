@@ -20,6 +20,7 @@ void AbFileNativeUtil_register(void) {
     }
     registered = true;
     java_register_class("AbFileNativeUtil", nullptr);
+    java_register_method("AbFileNativeUtil", "<new>", (void*) AbFileNativeUtil_new);
 }
 
 void AbFileNativeUtil_init(AbFileNativeUtil* this) {

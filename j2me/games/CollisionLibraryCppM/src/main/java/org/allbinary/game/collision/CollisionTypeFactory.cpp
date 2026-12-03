@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollisionType.h"
+        #if __has_include("org/allbinary/game/collision/CollisionType.h")
+#include "org/allbinary/game/collision/CollisionType.h"
+#elif __has_include("CollisionType.h")
+#include "CollisionType.h"
+#endif
 
 
 CollisionTypeFactory::CollisionTypeFactory() : NONE(new CollisionType("None")), DAMAGE(new CollisionType("Damage")), PICKUP(new CollisionType("Pickup")), COLLISION(new CollisionType("Collision")) {
@@ -70,7 +74,6 @@ CollisionTypeFactory* CollisionTypeFactory::SINGLETON = CollisionTypeFactory::SI
                         
                         
                         return CollisionTypeFactory::SINGLETON;
-    
 }
 
 

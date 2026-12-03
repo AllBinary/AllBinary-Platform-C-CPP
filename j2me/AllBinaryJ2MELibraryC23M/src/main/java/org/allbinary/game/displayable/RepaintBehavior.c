@@ -32,6 +32,7 @@ void RepaintBehavior_register(void) {
     }
     registered = true;
     java_register_class("RepaintBehavior", nullptr);
+    java_register_method("RepaintBehavior", "<new>", (void*) RepaintBehavior_new);
     java_register_method("RepaintBehavior", "repaint", (void*) RepaintBehavior_repaint);
     java_register_method("RepaintBehavior", "onChangeRepaint", (void*) RepaintBehavior_onChangeRepaint);
 }

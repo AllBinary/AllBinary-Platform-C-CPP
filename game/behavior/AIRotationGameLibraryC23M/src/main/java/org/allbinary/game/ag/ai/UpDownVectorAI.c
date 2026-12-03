@@ -45,7 +45,7 @@ void UpDownVectorAI_init(UpDownVectorAI* this, AllBinaryLayer* ownerLayerInterfa
     UpDownVectorAI_register();
         BasicAI_init(&this->base, ownerLayerInterface, gameInput);
         UpDownVectorAI_initFields(this);
-        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         this->velocityInterface = VelocityInterfaceCompositeInterface_getVelocityProperties(velocityInterfaceCompositeInterface);
         BasicDecimal_setint(BasicVelocityProperties_getVelocityYBasicDecimalP(this->velocityInterface), 0);
 }
@@ -59,7 +59,7 @@ UpDownVectorAI* UpDownVectorAI_new(AllBinaryLayer* ownerLayerInterface, GameInpu
 
 // throws Exception
 void UpDownVectorAI_processAI(UpDownVectorAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        int32_t y = AllBinaryLayer_getHeight(BasicAI_getOwnerLayerInterface(this)) * 270;
+        int32_t y = AllBinaryLayer_getHeight(BasicAI_getOwnerLayerInterface((void*) this)) * 270;
         if (this->index < 5) {
             BasicDecimal* basicDecimal = BasicVelocityProperties_getVelocityYBasicDecimalP(this->velocityInterface);
             BasicDecimal_setint(basicDecimal, 0);

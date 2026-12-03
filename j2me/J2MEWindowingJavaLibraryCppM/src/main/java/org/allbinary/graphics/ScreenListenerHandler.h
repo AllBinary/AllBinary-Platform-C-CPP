@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScreenEmptyListener;
+        #if !__has_include("org/allbinary/graphics/ScreenEmptyListener.h") && __has_include("ScreenEmptyListener.h")
+#include "ScreenEmptyListener.h"
+#else
+class ScreenEmptyListener;
+#endif
+#if !__has_include("org/allbinary/graphics/ScreenListenerInterface.h") && __has_include("ScreenListenerInterface.h")
+#include "ScreenListenerInterface.h"
+#else
 class ScreenListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

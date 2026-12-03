@@ -23,6 +23,7 @@ void TouchButtonStrafeRightResource_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonStrafeRightResource", "TouchButtonResource");
+    java_register_method("TouchButtonStrafeRightResource", "<new>", (void*) TouchButtonStrafeRightResource_new);
 }
 
 

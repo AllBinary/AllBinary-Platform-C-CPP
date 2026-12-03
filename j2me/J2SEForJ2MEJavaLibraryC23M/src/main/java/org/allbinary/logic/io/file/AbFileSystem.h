@@ -32,12 +32,6 @@ typedef struct CommonStrings CommonStrings;
 #include "java/io/File.h"
 #include "java/io/FileInputStream.h"
 #include "java/io/InputStream.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/System.h"
 
 //J2SEForJ2ME
@@ -71,6 +65,13 @@ void AbFileSystem_main(const char** args);
 void AbFileSystem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbFileSystem_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILESYSTEM_H

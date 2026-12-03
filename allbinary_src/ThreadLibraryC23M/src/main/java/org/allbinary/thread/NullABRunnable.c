@@ -23,6 +23,7 @@ void NullABRunnable_register(void) {
     }
     registered = true;
     java_register_class("NullABRunnable", "ABRunnable");
+    java_register_method("NullABRunnable", "<new>", (void*) NullABRunnable_new);
     java_register_method("NullABRunnable", "isRunning", (void*) NullABRunnable_isRunning);
 }
 

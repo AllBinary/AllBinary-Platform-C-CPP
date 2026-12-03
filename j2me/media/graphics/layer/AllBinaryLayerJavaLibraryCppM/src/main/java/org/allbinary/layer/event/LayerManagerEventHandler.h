@@ -58,9 +58,21 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LayerManagerEventListener;
+        #if !__has_include("org/allbinary/layer/event/LayerManagerEventListener.h") && __has_include("LayerManagerEventListener.h")
+#include "LayerManagerEventListener.h"
+#else
+class LayerManagerEventListener;
+#endif
+#if !__has_include("org/allbinary/layer/event/LayerManagerEvent.h") && __has_include("LayerManagerEvent.h")
+#include "LayerManagerEvent.h"
+#else
 class LayerManagerEvent;
+#endif
+#if !__has_include("org/allbinary/layer/event/LayerManagerEventListenerInterface.h") && __has_include("LayerManagerEventListenerInterface.h")
+#include "LayerManagerEventListenerInterface.h"
+#else
 class LayerManagerEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -99,6 +111,7 @@ private: LayerManagerEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

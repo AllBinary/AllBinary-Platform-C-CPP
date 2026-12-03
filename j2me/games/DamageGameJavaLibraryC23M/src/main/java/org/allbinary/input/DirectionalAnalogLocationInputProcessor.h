@@ -37,19 +37,7 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/android/input/motion/AnalogLocationInputProcessor.h"
-#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
-#include "org/allbinary/game/input/GameInputProcessor.h"
-#endif
 #include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
-#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
-#include "org/allbinary/game/input/GameKeyFactory.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
-#include "org/allbinary/game/input/event/GameKeyEvent.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct DirectionalAnalogLocationInputProcessor DirectionalAnalogLocationInputProcessor;
 struct DirectionalAnalogLocationInputProcessor {
@@ -80,6 +68,19 @@ int32_t DirectionalAnalogLocationInputProcessor_getSourceId(DirectionalAnalogLoc
 void DirectionalAnalogLocationInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DirectionalAnalogLocationInputProcessor_register(void);
+
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
+#include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
+#include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_DIRECTIONALANALOGLOCATIONINPUTPROCESSOR_H

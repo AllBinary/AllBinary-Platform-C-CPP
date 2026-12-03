@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Component Component;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/system/hardware/components/Component.h")
-#include "org/allbinary/logic/system/hardware/components/Component.h"
-#endif
 
 typedef struct ComponentFactory ComponentFactory;
 struct ComponentFactory {
@@ -57,6 +54,10 @@ ComponentFactory* ComponentFactory_getInstance(void);
 void ComponentFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ComponentFactory_register(void);
+
+#if __has_include("org/allbinary/logic/system/hardware/components/Component.h")
+#include "org/allbinary/logic/system/hardware/components/Component.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_COMPONENTFACTORY_H

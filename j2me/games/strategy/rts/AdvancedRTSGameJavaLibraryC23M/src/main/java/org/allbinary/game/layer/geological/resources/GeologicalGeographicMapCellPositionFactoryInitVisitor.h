@@ -29,7 +29,11 @@ typedef struct GeologicalGeographicMapCellPosition GeologicalGeographicMapCellPo
 typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCellPositionFactoryInitVisitorInterface GeographicMapCellPositionFactoryInitVisitorInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeologicalGeographicMapCellPositionFactoryInitVisitor GeologicalGeographicMapCellPositionFactoryInitVisitor;
 struct GeologicalGeographicMapCellPositionFactoryInitVisitor {
@@ -48,3 +52,13 @@ void GeologicalGeographicMapCellPositionFactoryInitVisitor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITOR_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

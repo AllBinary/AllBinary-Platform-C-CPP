@@ -81,7 +81,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+        #if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#elif __has_include("SelectedRTSLayersPlayerGameInput.h")
+#include "SelectedRTSLayersPlayerGameInput.h"
+#endif
 
 
 SelectAdvancedRTSLayerVisitor::SelectAdvancedRTSLayerVisitor(SelectedRTSLayersPlayerGameInput* selectedRTSLayersPlayerGameInput){
@@ -116,7 +120,7 @@ this->selectedRTSLayersPlayerGameInput= selectedRTSLayersPlayerGameInput;
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -147,7 +151,6 @@ assignWaypointsUtil->set(unitLayer, rtsGameLayer);
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 

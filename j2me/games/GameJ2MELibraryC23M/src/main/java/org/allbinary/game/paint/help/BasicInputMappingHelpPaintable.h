@@ -37,12 +37,6 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
-#if __has_include("org/allbinary/game/input/mapping/GameInputMapping.h")
-#include "org/allbinary/game/input/mapping/GameInputMapping.h"
-#endif
 #include "org/allbinary/game/paint/help/HelpPaintable.h"
 
 typedef struct BasicInputMappingHelpPaintable BasicInputMappingHelpPaintable;
@@ -83,6 +77,13 @@ void BasicInputMappingHelpPaintable_update(BasicInputMappingHelpPaintable* this,
 void BasicInputMappingHelpPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicInputMappingHelpPaintable_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/GameInputMapping.h")
+#include "org/allbinary/game/input/mapping/GameInputMapping.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PAINT_HELP_BASICINPUTMAPPINGHELPPAINTABLE_H

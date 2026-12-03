@@ -104,8 +104,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/canvas/Processor.h"
+        #if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#elif __has_include("Processor.h")
+#include "Processor.h"
+#endif
+#if __has_include("org/allbinary/canvas/RunnableCanvasRefreshHelper.h")
 #include "org/allbinary/canvas/RunnableCanvasRefreshHelper.h"
+#elif __has_include("RunnableCanvasRefreshHelper.h")
+#include "RunnableCanvasRefreshHelper.h"
+#endif
 
 
 RunnableCanvas::RunnableCanvas(CommandListener* commandListener, BasicArrayList* childNameList, bool hasParam) : MyCanvas(CommonStrings::getInstance()->UNKNOWN, childNameList), nullUtil(NullUtil::getInstance()), stdUtil(StdUtil::getInstance()), systemWrapper(ABSystemWrapper::getInstance()), tsUtil(TsUtil::getInstance()), thread(NullThread::NULL_THREAD), currentThread(NullThread::NULL_THREAD), loopTimeHelper(new TimeDelayHelper(NullWaitGameRunnable::getInstance()->WAIT)), runnableCanvasRefreshHelper(Processor::getInstance()), commonLabels(CommonLabels::getInstance()), threadObjectUtil(ThreadObjectUtil::getInstance()){
@@ -162,7 +170,6 @@ this->logUtil->putF(this->commonStrings->NOT_IMPLEMENTED, this, "initCommands");
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -174,7 +181,6 @@ this->logUtil->putF(this->commonStrings->NOT_IMPLEMENTED, this, "initCommands");
                         
                         
                         return false;
-    
 
                         }
                             
@@ -228,7 +234,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->IS_RUN
                         
                         
                         return this->running;
-    
 
                                     }
                                 
@@ -271,7 +276,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->IS_RUNNING);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -286,7 +290,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->IS_RUNNING);
                         
                         
                         return this->loopTimeHelper;
-    
 }
 
 
@@ -308,7 +311,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("setWait - d
                         
                         
                         return this->loopTimeHelper->delay;
-    
 }
 
 
@@ -406,7 +408,6 @@ Thread::sleep(this->pauseWait);
                         
                         
                         return false;
-    
 }
 
 
@@ -461,7 +462,6 @@ this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->END_PAUSE)->ap
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -505,7 +505,6 @@ this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->END_PAUSE)->ap
                         
                         
                         return false;
-    
 }
 
 
@@ -529,7 +528,6 @@ this->setCurrentThread();
                         
                         
                         return  -1;
-    
 }
 
 

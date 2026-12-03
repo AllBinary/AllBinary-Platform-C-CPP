@@ -57,7 +57,11 @@ class GeographicMapCellPosition;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h") && __has_include("PathFindingNodeCostInfo.h")
+#include "PathFindingNodeCostInfo.h"
+#else
 class PathFindingNodeCostInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -80,6 +84,7 @@ public: PathFindingNodeCostInfoFactory(int32_t max);
     public: PathFindingNodeCostInfo* getInstance(GeographicMapCellPosition* goingToFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition);
 
     public: int64_t getTotalCost(BasicGeographicMap* geographicMapInterface, GeographicMapCellPosition* comingFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition);
+
 
 };
 

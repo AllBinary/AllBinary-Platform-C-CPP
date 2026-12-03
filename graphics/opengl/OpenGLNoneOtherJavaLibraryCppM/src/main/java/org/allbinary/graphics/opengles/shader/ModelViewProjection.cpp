@@ -74,7 +74,6 @@ ModelViewProjection* ModelViewProjection::instance = ModelViewProjection::instan
                         
                         
                         return ModelViewProjection::instance;
-    
 }
 
 
@@ -86,7 +85,6 @@ ModelViewProjection* ModelViewProjection::instance = ModelViewProjection::instan
                         
                         
                         return NullUtil::getInstance()->NULL_FLOAT_ARRAY;
-    
 }
 
 

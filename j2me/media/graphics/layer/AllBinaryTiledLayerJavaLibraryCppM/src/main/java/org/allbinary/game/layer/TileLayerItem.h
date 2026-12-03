@@ -55,7 +55,11 @@ class BasicColor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryTiledLayer;
+        #if !__has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h") && __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#else
+class AllBinaryTiledLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -86,6 +90,7 @@ public: TileLayerItem(std::string label, AllBinaryTiledLayer* tiledLayer, int32_
     public: void paintUnselected(Graphics* graphics, int32_t x, int32_t y);
 
     public: std::string getLabel();
+
 
 };
 

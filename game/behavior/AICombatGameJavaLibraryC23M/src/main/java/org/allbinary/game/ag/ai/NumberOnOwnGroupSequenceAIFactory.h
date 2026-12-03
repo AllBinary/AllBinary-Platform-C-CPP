@@ -36,9 +36,6 @@ typedef struct CommonStrings CommonStrings;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct NumberOnOwnGroupSequenceAIFactory NumberOnOwnGroupSequenceAIFactory;
@@ -55,6 +52,10 @@ ArtificialIntelligenceInterface* NumberOnOwnGroupSequenceAIFactory_getInstance(N
 void NumberOnOwnGroupSequenceAIFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NumberOnOwnGroupSequenceAIFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"

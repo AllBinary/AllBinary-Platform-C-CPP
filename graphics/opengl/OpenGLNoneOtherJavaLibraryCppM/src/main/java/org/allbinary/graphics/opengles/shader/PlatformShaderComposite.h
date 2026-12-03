@@ -55,10 +55,26 @@ class OpenGLProcessor;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+#if !__has_include("org/allbinary/graphics/opengles/shader/Shader.h") && __has_include("Shader.h")
+#include "Shader.h"
+#else
 class Shader;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h") && __has_include("CompositeShaderUpdater.h")
+#include "CompositeShaderUpdater.h"
+#else
 class CompositeShaderUpdater;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h") && __has_include("ShaderInitializer.h")
+#include "ShaderInitializer.h"
+#else
 class ShaderInitializer;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h") && __has_include("ModelViewProjection.h")
+#include "ModelViewProjection.h"
+#else
 class ModelViewProjection;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +83,7 @@ class ModelViewProjection;
 class PlatformShaderComposite: public ShaderComposite {
 
 public: PlatformShaderComposite(std::string requiresOpenGLVersion, std::vector<Shader*> shaderArray, CompositeShaderUpdater* compositeShaderUpdater, ShaderInitializer* shaderInitializer, ModelViewProjection* modelViewProjection, OpenGLProcessor* colorOpenGLProcessor, OpenGLProcessor* vertexOpenGLProcessor);
+
 
 };
 

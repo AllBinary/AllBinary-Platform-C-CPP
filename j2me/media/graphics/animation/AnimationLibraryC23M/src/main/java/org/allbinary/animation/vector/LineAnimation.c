@@ -84,7 +84,7 @@ void LineAnimation_setPosition(LineAnimation* this, int32_t x, int32_t y, int32_
 
 void LineAnimation_paintXY(LineAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
         int32_t** currentLine = this->line;
-        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, LineAnimation_getBasicColorP(this), Animation_getColor(this));
+        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, LineAnimation_getBasicColorP(this), Animation_getColor((void*) this));
         Graphics_drawLine(graphics, currentLine[0][0], currentLine[0][1], currentLine[1][0], currentLine[1][1]);
 }
 

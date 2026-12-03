@@ -21,4 +21,5 @@ struct ABCustomItemStateListener {
 void ABCustomItemStateListener_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABCUSTOMITEMSTATELISTENER_H

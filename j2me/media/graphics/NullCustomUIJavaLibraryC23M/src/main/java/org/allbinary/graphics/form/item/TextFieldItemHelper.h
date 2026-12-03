@@ -26,4 +26,5 @@ void TextFieldItemHelper_staticInit(void);
 void TextFieldItemHelper_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_TEXTFIELDITEMHELPER_H

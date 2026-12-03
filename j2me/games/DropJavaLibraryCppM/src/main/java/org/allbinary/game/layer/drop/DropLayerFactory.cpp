@@ -88,7 +88,6 @@ this->list->clear();
                         
                         
                         return DropLayerFactory::DROP_LAYER_FACTORY;
-    
 }
 
 
@@ -100,7 +99,6 @@ this->list->clear();
                         
                         
                         return this->list->size();;
-    
 }
 
 
@@ -112,7 +110,6 @@ this->list->clear();
                         
                         
                         return dynamic_cast<PickedUpLayerInterfaceFactoryInterface*>(this->basicArrayListUtil->getRandom(this->list));
-    
 }
 
 
@@ -130,7 +127,6 @@ this->list->add(layerInterfaceFactoryInterface);
                         
                         
                         return this->list;
-    
 }
 
 

@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/SpecialDemoGameMidlet.h"
+        #if __has_include("org/allbinary/game/midlet/SpecialDemoGameMidlet.h")
+#include "org/allbinary/game/midlet/SpecialDemoGameMidlet.h"
+#elif __has_include("SpecialDemoGameMidlet.h")
+#include "SpecialDemoGameMidlet.h"
+#endif
 
 
 LicenseCheckRunnableFactory::LicenseCheckRunnableFactory() {
@@ -74,7 +78,6 @@ LicenseCheckRunnableFactory::LicenseCheckRunnableFactory() {
                         
                         
                         return NullABRunnable::getInstance();;
-    
 }
 
 

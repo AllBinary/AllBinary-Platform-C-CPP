@@ -72,7 +72,6 @@ ColorChangeEventHandler::ColorChangeEventHandler(){
                         
                         
                         return ColorChangeEventHandler::eventHandler;
-    
 }
 
 

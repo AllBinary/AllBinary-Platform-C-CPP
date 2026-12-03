@@ -28,6 +28,7 @@ void NoGameNotificationHudSingleton_register(void) {
     }
     registered = true;
     java_register_class("NoGameNotificationHudSingleton", nullptr);
+    java_register_method("NoGameNotificationHudSingleton", "<new>", (void*) NoGameNotificationHudSingleton_new);
     java_register_method("NoGameNotificationHudSingleton", "getGameNotificationHud", (void*) NoGameNotificationHudSingleton_getGameNotificationHud);
 }
 

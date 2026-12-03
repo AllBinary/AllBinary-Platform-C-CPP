@@ -27,6 +27,7 @@ void NullAIFactory_register(void) {
     }
     registered = true;
     java_register_class("NullAIFactory", nullptr);
+    java_register_method("NullAIFactory", "<new>", (void*) NullAIFactory_new);
     java_register_method("NullAIFactory", "getInstance", (void*) NullAIFactory_getInstance4);
     java_register_method("NullAIFactory", "getInstance@4", (void*) NullAIFactory_getInstance4);
 }

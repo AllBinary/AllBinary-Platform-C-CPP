@@ -22,6 +22,7 @@ void PlayerTypesFactory_register(void) {
     }
     registered = true;
     java_register_class("PlayerTypesFactory", nullptr);
+    java_register_method("PlayerTypesFactory", "<new>", (void*) PlayerTypesFactory_new);
 }
 
 static void PlayerTypesFactory_initFields(PlayerTypesFactory* this) {

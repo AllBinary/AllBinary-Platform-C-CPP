@@ -98,7 +98,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/ImageCacheBase.h"
+        #if __has_include("org/allbinary/image/ImageCacheBase.h")
+#include "org/allbinary/image/ImageCacheBase.h"
+#elif __has_include("ImageCacheBase.h")
+#include "ImageCacheBase.h"
+#endif
 
 auto ImageCache::NULL_IMAGE_CACHE_owner() -> ImageCache* { static std::unique_ptr<ImageCache> value(new ImageCache()); return value.get(); }
 ImageCache* ImageCache::NULL_IMAGE_CACHE = ImageCache::NULL_IMAGE_CACHE_owner();
@@ -124,7 +128,7 @@ ImageCache::ImageCache() : commonStrings(CommonStrings::getInstance()), tsUtil(T
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -139,7 +143,6 @@ ImageCache::ImageCache() : commonStrings(CommonStrings::getInstance()), tsUtil(T
                         
                         
                         return index;
-    
 
                                     }
                                 
@@ -165,7 +168,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("unable to f
     Image* image = this->getFromAvailable(foundIndex, width, height);;
     
 
-                        if(image == NullImage::NULL_IMAGE)
+                        if((dynamic_cast<const void*>(image) == dynamic_cast<const void*>(NullImage::NULL_IMAGE)))
                         
                                     {
                                     this->volume += width *height;
@@ -220,7 +223,6 @@ this->listOfList[foundIndex]->add(image);
                         
                         
                         return image;
-    
 }
 
 
@@ -231,7 +233,7 @@ this->listOfList[foundIndex]->add(image);
     Image* image = this->getImage(key);;
     
 
-                        if(image == NullImage::NULL_IMAGE)
+                        if((dynamic_cast<const void*>(image) == dynamic_cast<const void*>(NullImage::NULL_IMAGE)))
                         
                                     {
                                     
@@ -303,7 +305,6 @@ this->hashtable->put(key, image);
                         
                         
                         return image;
-    
 }
 
 
@@ -329,7 +330,6 @@ this->hashtable->put(key, image);
                         
                         
                         return false;
-    
 }
 
 

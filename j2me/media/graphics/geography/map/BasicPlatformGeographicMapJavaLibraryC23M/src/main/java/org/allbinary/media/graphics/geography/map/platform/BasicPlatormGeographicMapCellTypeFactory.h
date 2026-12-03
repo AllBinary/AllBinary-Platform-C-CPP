@@ -32,14 +32,12 @@ typedef struct GeographicMapCellTypeFactory GeographicMapCellTypeFactory;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct EnumerationUtil EnumerationUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Enumeration.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
-#if __has_include("org/allbinary/util/EnumerationUtil.h")
-#include "org/allbinary/util/EnumerationUtil.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h")
-#include "org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicPlatormGeographicMapCellTypeFactory BasicPlatormGeographicMapCellTypeFactory;
 struct BasicPlatormGeographicMapCellTypeFactory {
@@ -81,3 +79,20 @@ void BasicPlatormGeographicMapCellTypeFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_PLATFORM_BASICPLATORMGEOGRAPHICMAPCELLTYPEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_PLATFORM_BASICPLATORMGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_PLATFORM_BASICPLATORMGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+
+#include "java/util/Enumeration.h"
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+
+#if __has_include("org/allbinary/util/EnumerationUtil.h")
+#include "org/allbinary/util/EnumerationUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_PLATFORM_BASICPLATORMGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

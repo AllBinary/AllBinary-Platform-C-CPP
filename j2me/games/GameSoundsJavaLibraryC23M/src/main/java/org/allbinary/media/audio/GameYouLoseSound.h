@@ -28,9 +28,6 @@
 typedef struct CompositeSound CompositeSound;
 typedef struct Sound Sound;
 #include "org/allbinary/media/audio/CompositeSound.h"
-#if __has_include("org/allbinary/media/audio/Sound.h")
-#include "org/allbinary/media/audio/Sound.h"
-#endif
 
 //Use 8hz16bitmono for most J2ME
 typedef struct GameYouLoseSound GameYouLoseSound;
@@ -65,6 +62,10 @@ Sound* GameYouLoseSound_getInstance(void);
 void GameYouLoseSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameYouLoseSound_register(void);
+
+#if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_GAMEYOULOSESOUND_H

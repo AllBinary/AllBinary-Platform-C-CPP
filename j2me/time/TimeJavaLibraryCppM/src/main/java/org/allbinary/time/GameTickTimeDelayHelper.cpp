@@ -78,7 +78,6 @@ this->startTime= System.currentTimeMillis();
                         
                         
                         return this->startTime;
-    
 }
 
 
@@ -109,7 +108,6 @@ this->startTime= System.currentTimeMillis();
                         
                         
                         return this->startTime -this->lastStartTime;
-    
 }
 
 

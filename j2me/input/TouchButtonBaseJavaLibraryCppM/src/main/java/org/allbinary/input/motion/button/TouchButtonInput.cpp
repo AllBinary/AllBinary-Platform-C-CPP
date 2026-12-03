@@ -128,7 +128,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->UPDATE, &e);
                         
                         
                         return this->TOUCH_BUTTON_SOURCE_ID;
-    
 }
 
 
@@ -140,7 +139,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->UPDATE, &e);
                         
                         
                         return this->gameKeyEvent;
-    
 }
 
 

@@ -81,7 +81,6 @@ GameFeatureChoiceGroups::GameFeatureChoiceGroups() : hashtable(StdUtil::getInsta
                         
                         
                         return GameFeatureChoiceGroups::gameFeatureChoiceGroupsExclusive;
-    
 }
 
 
@@ -93,7 +92,6 @@ GameFeatureChoiceGroups::GameFeatureChoiceGroups() : hashtable(StdUtil::getInsta
                         
                         
                         return GameFeatureChoiceGroups::gameFeatureChoiceGroupsMultiple;
-    
 }
 
 
@@ -105,7 +103,6 @@ GameFeatureChoiceGroups::GameFeatureChoiceGroups() : hashtable(StdUtil::getInsta
                         
                         
                         return this->hashtable;
-    
 }
 
 

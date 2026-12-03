@@ -47,4 +47,5 @@ void VectorUtil_staticInit(void);
 void VectorUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_VECTORUTIL_H

@@ -29,10 +29,11 @@ typedef struct RTSLayer2LogHelper RTSLayer2LogHelper;
 typedef struct PathFindingLayerInterface PathFindingLayerInterface;
 typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSLayer2SelectedLogHelper RTSLayer2SelectedLogHelper;
 struct RTSLayer2SelectedLogHelper {
@@ -74,3 +75,16 @@ void RTSLayer2SelectedLogHelper_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYER2SELECTEDLOGHELPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_RTSLAYER2SELECTEDLOGHELPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_RTSLAYER2SELECTEDLOGHELPER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYER2SELECTEDLOGHELPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

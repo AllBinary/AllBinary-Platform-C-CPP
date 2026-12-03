@@ -35,22 +35,7 @@ typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct LogUtil LogUtil;
 typedef struct ScaleProperties ScaleProperties;
-#if __has_include("javax/microedition/lcdui/Font.h")
-#include "javax/microedition/lcdui/Font.h"
-#endif
-#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
-#include "org/allbinary/animation/AnimationBehaviorFactory.h"
-#endif
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/media/ScaleProperties.h")
-#include "org/allbinary/media/ScaleProperties.h"
-#endif
 
 typedef struct CustomTextAnimationFactory CustomTextAnimationFactory;
 struct CustomTextAnimationFactory {
@@ -86,6 +71,22 @@ int32_t CustomTextAnimationFactory_getHeight(CustomTextAnimationFactory* this);
 void CustomTextAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomTextAnimationFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
+#include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/media/ScaleProperties.h")
+#include "org/allbinary/media/ScaleProperties.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

@@ -34,9 +34,6 @@ typedef struct NullUtil NullUtil;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
 // #include "javax/microedition/lcdui/NullImage.h"
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/animation/VectorAnimationInterface.h"
 
@@ -148,6 +145,10 @@ BasicColor* VectorAnimation_getBasicColorP(VectorAnimation* this);
 void VectorAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VectorAnimation_register(void);
+
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"

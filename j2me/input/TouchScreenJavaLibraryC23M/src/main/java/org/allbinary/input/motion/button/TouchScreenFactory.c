@@ -40,6 +40,7 @@ void TouchScreenFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchScreenFactory", nullptr);
+    java_register_method("TouchScreenFactory", "<new>", (void*) TouchScreenFactory_new);
     java_register_method("TouchScreenFactory", "setMultiTouch", (void*) TouchScreenFactory_setMultiTouch);
     java_register_method("TouchScreenFactory", "isMultiTouch", (void*) TouchScreenFactory_isMultiTouch);
     java_register_method("TouchScreenFactory", "setTouch", (void*) TouchScreenFactory_setTouch);

@@ -89,6 +89,7 @@ public: AnimationDamageFloaters(AllBinaryLayer* layerInterface, std::vector<Inde
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

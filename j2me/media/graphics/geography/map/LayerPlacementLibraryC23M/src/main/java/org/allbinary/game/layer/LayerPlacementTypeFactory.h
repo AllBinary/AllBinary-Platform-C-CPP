@@ -28,9 +28,6 @@
 typedef struct LayerPlacementType LayerPlacementType;
 typedef struct DirectionFactory DirectionFactory;
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
-#include "org/allbinary/game/layer/LayerPlacementType.h"
-#endif
 
 typedef struct LayerPlacementTypeFactory LayerPlacementTypeFactory;
 struct LayerPlacementTypeFactory {
@@ -50,6 +47,10 @@ LayerPlacementTypeFactory* LayerPlacementTypeFactory_getInstance(void);
 void LayerPlacementTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerPlacementTypeFactory_register(void);
+
+#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
+#include "org/allbinary/game/layer/LayerPlacementType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACEMENTTYPEFACTORY_H

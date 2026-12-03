@@ -327,7 +327,6 @@ ownerLayerInterface->setPosition(ownerLayerInterface->getXP(), y, ownerLayerInte
                         
                         
                         return ArtificialIntelligence::AI_ID;
-    
 }
 
 

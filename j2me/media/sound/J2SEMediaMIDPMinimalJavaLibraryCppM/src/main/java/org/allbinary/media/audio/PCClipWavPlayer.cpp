@@ -113,10 +113,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/BasicPlayer.h"
+        #if __has_include("org/allbinary/media/audio/BasicPlayer.h")
+#include "org/allbinary/media/audio/BasicPlayer.h"
+#elif __has_include("BasicPlayer.h")
+#include "BasicPlayer.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullAudioFormat.h")
 #include "org/allbinary/media/audio/NullAudioFormat.h"
+#elif __has_include("NullAudioFormat.h")
+#include "NullAudioFormat.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullClip.h")
 #include "org/allbinary/media/audio/NullClip.h"
+#elif __has_include("NullClip.h")
+#include "NullClip.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullControl.h")
 #include "org/allbinary/media/audio/NullControl.h"
+#elif __has_include("NullControl.h")
+#include "NullControl.h"
+#endif
 
 
 PCClipWavPlayer::PCClipWavPlayer(InputStream* inputStream) : logUtil(LogUtil::getInstance()){
@@ -181,7 +197,7 @@ MusicThreadPool::getInstance()->runTask([&]() {
                 //: 
 } catch(Exception& e) 
             {
-PreLogUtil::putOE(outer->commonStrings.EXCEPTION, this, outer->commonStrings.PROCESS, &e);
+PreLogUtil::putOE(outer->commonStrings->EXCEPTION, this, outer->commonStrings->PROCESS, &e);
     
 }
 
@@ -214,7 +230,6 @@ this->clip->close();
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -239,7 +254,7 @@ MusicThreadPool::getInstance()->runTask([&]() {
                 //: 
 } catch(Exception& e) 
             {
-PreLogUtil::putOE(outer->commonStrings.EXCEPTION, this, outer->commonStrings.PROCESS, &e);
+PreLogUtil::putOE(outer->commonStrings->EXCEPTION, this, outer->commonStrings->PROCESS, &e);
     
 }
 
@@ -283,7 +298,6 @@ clip->open(audioInputStream);
                         
                         
                         return clip;
-    
 }
 
 
@@ -308,7 +322,7 @@ MusicThreadPool::getInstance()->runTask([&]() {
                 //: 
 } catch(Exception& e) 
             {
-PreLogUtil::putOE(outer->commonStrings.EXCEPTION, this, outer->commonStrings.PROCESS, &e);
+PreLogUtil::putOE(outer->commonStrings->EXCEPTION, this, outer->commonStrings->PROCESS, &e);
     
 }
 
@@ -339,7 +353,6 @@ BasicPlayer::stop();
                         
                         
                         return new NullControl();
-    
 }
 
 
@@ -351,7 +364,6 @@ BasicPlayer::stop();
                         
                         
                         return {};
-    
 }
 
 
@@ -372,7 +384,6 @@ this->setVolumeF((leftVolume) /100.0);
                         
                         
                         return Math::pow(10, masterGainFloatControl->getValue() /20);
-    
 }
 
 
@@ -405,7 +416,6 @@ masterGainFloatControl->setValue(20 *Math::log10(volume));
                         
                         
                         return this->clip->getMicrosecondLength() /1000;
-    
 }
 
 
@@ -420,7 +430,7 @@ masterGainFloatControl->setValue(20 *Math::log10(volume));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

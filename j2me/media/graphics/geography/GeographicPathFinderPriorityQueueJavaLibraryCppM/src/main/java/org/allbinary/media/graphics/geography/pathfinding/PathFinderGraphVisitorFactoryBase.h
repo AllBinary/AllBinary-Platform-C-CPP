@@ -55,7 +55,11 @@ class BasicGeographicMap;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PathFinderGraphVisitorBase;
+        #if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h") && __has_include("PathFinderGraphVisitorBase.h")
+#include "PathFinderGraphVisitorBase.h"
+#else
+class PathFinderGraphVisitorBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

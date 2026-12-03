@@ -24,6 +24,7 @@ void SelectSound_register(void) {
     }
     registered = true;
     java_register_class("SelectSound", "CompositeSound");
+    java_register_method("SelectSound", "<new>", (void*) SelectSound_new);
 }
 
 

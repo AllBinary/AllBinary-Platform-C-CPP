@@ -28,14 +28,8 @@
 typedef struct BasicColor BasicColor;
 typedef struct CircularIndexUtil CircularIndexUtil;
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 
 typedef struct BasicColorArrayIndexer BasicColorArrayIndexer;
 struct BasicColorArrayIndexer {
@@ -59,6 +53,13 @@ BasicColor** BasicColorArrayIndexer_getBasicColorArray(BasicColorArrayIndexer* t
 void BasicColorArrayIndexer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicColorArrayIndexer_register(void);
+
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLORARRAYINDEXER_H

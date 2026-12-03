@@ -105,7 +105,7 @@ DatabaseEncoder::DatabaseEncoder(){
 
 
 
-
+        
                         for (
     int32_t index = 0;index < array.size(); index++)
         {
@@ -129,7 +129,6 @@ stringBuffer->append(JavaString::valueOf((static_cast<int8_t>(array[index]))));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -146,7 +145,6 @@ PreLogUtil::putOE(commonStrings->EXCEPTION, "DatabaseEncoder", "decode", &e);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 }
@@ -173,7 +171,7 @@ PreLogUtil::putOE(commonStrings->EXCEPTION, "DatabaseEncoder", "decode", &e);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -190,7 +188,6 @@ decode[index]= Byte::parseByte(byteOfData);
                         
                         
                         return decode;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -207,7 +204,6 @@ PreLogUtil::putSE(commonStrings->EXCEPTION, "DatabaseEncoder", "decode", &e);
                         
                         
                         return NullUtil::getInstance()->NULL_BYTE_ARRAY;
-    
 }
 
 }

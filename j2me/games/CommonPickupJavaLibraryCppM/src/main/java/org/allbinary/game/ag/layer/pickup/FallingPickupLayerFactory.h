@@ -57,7 +57,11 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class FallingPickupLayer;
+        #if !__has_include("org/allbinary/game/ag/layer/pickup/FallingPickupLayer.h") && __has_include("FallingPickupLayer.h")
+#include "FallingPickupLayer.h"
+#else
+class FallingPickupLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

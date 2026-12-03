@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/special/SpecialGameInput.h"
+        #if __has_include("org/allbinary/game/layer/special/SpecialGameInput.h")
+#include "org/allbinary/game/layer/special/SpecialGameInput.h"
+#elif __has_include("SpecialGameInput.h")
+#include "SpecialGameInput.h"
+#endif
 
 
 SpecialGameInputFactory::SpecialGameInputFactory() {

@@ -42,6 +42,7 @@ void DatabaseEncoder_register(void) {
     }
     registered = true;
     java_register_class("DatabaseEncoder", nullptr);
+    java_register_method("DatabaseEncoder", "<new>", (void*) DatabaseEncoder_new);
 }
 
 

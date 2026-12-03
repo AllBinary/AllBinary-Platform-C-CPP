@@ -78,7 +78,7 @@ this->paintableArray= paintableArray;
 
 
 
-
+        
                         for (
     int32_t index = this->paintableArray.size();--index >= 0; )
         {
@@ -96,7 +96,7 @@ this->paintableArray[index]->paint(graphics);
 
 
 
-
+        
                         for (
     int32_t index = this->paintableArray.size();--index >= 0; )
         {

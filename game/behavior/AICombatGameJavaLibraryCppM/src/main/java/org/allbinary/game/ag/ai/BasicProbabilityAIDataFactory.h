@@ -60,7 +60,11 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class InputProbability;
+        #if !__has_include("org/allbinary/game/ag/ai/InputProbability.h") && __has_include("InputProbability.h")
+#include "InputProbability.h"
+#else
+class InputProbability;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

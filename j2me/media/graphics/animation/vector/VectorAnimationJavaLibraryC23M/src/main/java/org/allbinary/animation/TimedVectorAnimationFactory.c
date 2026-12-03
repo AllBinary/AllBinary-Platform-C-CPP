@@ -24,6 +24,7 @@ void TimedVectorAnimationFactory_register(void) {
     }
     registered = true;
     java_register_class("TimedVectorAnimationFactory", nullptr);
+    java_register_method("TimedVectorAnimationFactory", "<new>", (void*) TimedVectorAnimationFactory_new);
     java_register_method("TimedVectorAnimationFactory", "getInstance", (void*) TimedVectorAnimationFactory_getInstance);
 }
 

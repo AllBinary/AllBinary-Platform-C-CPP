@@ -60,6 +60,7 @@ class GameFeature: public Feature {
 
 public: GameFeature(std::string name);
 
+
 };
 
             

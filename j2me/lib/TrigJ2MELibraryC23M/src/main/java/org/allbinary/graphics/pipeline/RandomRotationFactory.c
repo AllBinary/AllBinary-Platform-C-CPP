@@ -27,6 +27,7 @@ void RandomRotationFactory_register(void) {
     }
     registered = true;
     java_register_class("RandomRotationFactory", nullptr);
+    java_register_method("RandomRotationFactory", "<new>", (void*) RandomRotationFactory_new);
     java_register_method("RandomRotationFactory", "getInstanceList", (void*) RandomRotationFactory_getInstanceList);
     java_register_method("RandomRotationFactory", "getNextRandomAngle", (void*) RandomRotationFactory_getNextRandomAngle);
 }

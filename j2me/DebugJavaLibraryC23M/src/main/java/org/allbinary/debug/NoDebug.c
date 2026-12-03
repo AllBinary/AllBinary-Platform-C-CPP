@@ -27,6 +27,7 @@ void NoDebug_register(void) {
     }
     registered = true;
     java_register_class("NoDebug", nullptr);
+    java_register_method("NoDebug", "<new>", (void*) NoDebug_new);
     java_register_method("NoDebug", "start", (void*) NoDebug_start);
     java_register_method("NoDebug", "stop", (void*) NoDebug_stop);
     java_register_method("NoDebug", "getMaxTime", (void*) NoDebug_getMaxTime);

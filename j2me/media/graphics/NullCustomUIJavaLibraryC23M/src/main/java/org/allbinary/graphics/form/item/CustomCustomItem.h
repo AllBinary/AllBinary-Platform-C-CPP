@@ -17,9 +17,6 @@ typedef struct BasicColor BasicColor;
 typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
 
@@ -85,6 +82,10 @@ void CustomCustomItem_updateMeasurement(CustomCustomItem* this, Graphics* graphi
 void CustomCustomItem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomCustomItem_register(void);
+
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_CUSTOMCUSTOMITEM_H

@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BaseTouchInput BaseTouchInput;
-#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
-#include "org/allbinary/input/motion/button/BaseTouchInput.h"
-#endif
 
 typedef struct NoButtonsTouchInputFactory NoButtonsTouchInputFactory;
 struct NoButtonsTouchInputFactory {
@@ -44,6 +41,10 @@ BaseTouchInput* NoButtonsTouchInputFactory_getInstance(void);
 void NoButtonsTouchInputFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoButtonsTouchInputFactory_register(void);
+
+#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
+#include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_NOBUTTONSTOUCHINPUTFACTORY_H

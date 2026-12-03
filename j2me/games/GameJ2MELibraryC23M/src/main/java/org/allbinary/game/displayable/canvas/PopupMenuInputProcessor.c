@@ -78,7 +78,7 @@ void PopupMenuInputProcessor_initMethod(PopupMenuInputProcessor* this, Rectangle
 // throws Exception
 int32_t PopupMenuInputProcessor_processInput(PopupMenuInputProcessor* this, int32_t key) {
         if (key == (Canvas_staticInit(), Canvas_KEY_STAR)) {
-            AllBinaryGameCanvas* gameCanvas = ((AllBinaryGameCanvas*) BasicMenuInputProcessor_getCanvas(this));
+            AllBinaryGameCanvas* gameCanvas = ((AllBinaryGameCanvas*) BasicMenuInputProcessor_getCanvas((void*) this));
             AllBinaryGameCanvas_toggleMenu(gameCanvas);
             return 1;
         }
@@ -90,7 +90,7 @@ int32_t PopupMenuInputProcessor_processInput(PopupMenuInputProcessor* this, int3
 int32_t PopupMenuInputProcessor_processInputList(PopupMenuInputProcessor* this) {
         JAVA_TRY {
             int32_t motionInputsIndex = PopupMenuInputProcessor_processMotionInputs(this);
-            BasicArrayList* list = GameInput_getGameKeyEventList(this);
+            BasicArrayList* list = GameInput_getGameKeyEventList((void*) this);
             int32_t size = BasicArrayList_size(list);
             int32_t key = 0;
             GameKeyEvent* gameKeyEvent = nullptr;
@@ -103,7 +103,7 @@ int32_t PopupMenuInputProcessor_processInputList(PopupMenuInputProcessor* this) 
                     }
                 }
             }
-            GameInput_clear(this);
+            GameInput_clear((void*) this);
             if (size > 0 || motionInputsIndex >= 0) {
                 return 1;
             } else {
@@ -141,7 +141,7 @@ void PopupMenuInputProcessor_processMotionInput(PopupMenuInputProcessor* this, M
             GPoint* rectPoint = Rectangle_getPoint(this->rectangle);
             if (RectangleCollisionUtil_isInside(this->rectangleCollisionUtil, GPoint_getX(rectPoint), GPoint_getY(rectPoint), Rectangle_getMaxX(this->rectangle) + 20, Rectangle_getMaxY(this->rectangle), GPoint_getX(point), GPoint_getY(point))) {
                 if (TimeDelayHelper_isTimeTNT(this->clickTimeHelper)) {
-                    AllBinaryGameCanvas* gameCanvas = ((AllBinaryGameCanvas*) BasicMenuInputProcessor_getCanvas(this));
+                    AllBinaryGameCanvas* gameCanvas = ((AllBinaryGameCanvas*) BasicMenuInputProcessor_getCanvas((void*) this));
                     AllBinaryGameCanvas_toggleMenu(gameCanvas);
                 }
             }

@@ -67,7 +67,7 @@ CacheableInterface* BasicArrayListPool_remove(BasicArrayListPool* this, void* ke
 void BasicArrayListPool_addAll(BasicArrayListPool* this, BasicArrayList* usedList) {
         for (int32_t index = BasicArrayList_size(usedList); --index >= 0; ) {
             CacheableInterface* anyType = ((CacheableInterface*) usedList->objectArray[index]);
-            AbstractArrayListPool_add(this, anyType);
+            AbstractArrayListPool_add((void*) this, anyType);
         }
         BasicArrayList_clear(usedList);
 }
@@ -79,7 +79,7 @@ void BasicArrayListPool_releaseUsedBackToPool(BasicArrayListPool* this, BasicArr
             BasicArrayListCacheable* list = ((BasicArrayListCacheable*) usedList->objectArray[index]);
             if (BasicArrayList_size(list) == 0) {
                 BasicArrayList_removeAt(usedList, index);
-                AbstractArrayListPool_add(this, list);
+                AbstractArrayListPool_add((void*) this, list);
             }
         }
 }

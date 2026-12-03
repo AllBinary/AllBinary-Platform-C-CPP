@@ -25,6 +25,7 @@ void OpenGLUtil_register(void) {
     }
     registered = true;
     java_register_class("OpenGLUtil", nullptr);
+    java_register_method("OpenGLUtil", "<new>", (void*) OpenGLUtil_new);
     java_register_method("OpenGLUtil", "addImage", (void*) OpenGLUtil_addImage);
     java_register_method("OpenGLUtil", "clear", (void*) OpenGLUtil_clear);
     java_register_method("OpenGLUtil", "addRunnable", (void*) OpenGLUtil_addRunnable);

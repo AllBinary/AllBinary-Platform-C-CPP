@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/apache/xmlrpc/XmlRpcHandler.h"
+        #if __has_include("org/apache/xmlrpc/XmlRpcHandler.h")
+#include "org/apache/xmlrpc/XmlRpcHandler.h"
+#elif __has_include("XmlRpcHandler.h")
+#include "XmlRpcHandler.h"
+#endif
 
 
 NullXmlRpcHandler::NullXmlRpcHandler() {
@@ -83,7 +87,6 @@ NullXmlRpcHandler* NullXmlRpcHandler::NULL_XML_RPC_HANDLER = NullXmlRpcHandler::
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 

@@ -29,6 +29,7 @@ void DestroyableBaseBehavior_register(void) {
     }
     registered = true;
     java_register_class("DestroyableBaseBehavior", nullptr);
+    java_register_method("DestroyableBaseBehavior", "<new>", (void*) DestroyableBaseBehavior_new);
     java_register_method("DestroyableBaseBehavior", "getName", (void*) DestroyableBaseBehavior_getName);
     java_register_method("DestroyableBaseBehavior", "isDestroyed", (void*) DestroyableBaseBehavior_isDestroyed);
     java_register_method("DestroyableBaseBehavior", "setDestroyed", (void*) DestroyableBaseBehavior_setDestroyed);

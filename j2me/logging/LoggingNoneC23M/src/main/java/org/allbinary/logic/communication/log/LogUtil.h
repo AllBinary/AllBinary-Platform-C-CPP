@@ -55,4 +55,5 @@ void LogUtil_staticInit(void);
 void LogUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGUTIL_H

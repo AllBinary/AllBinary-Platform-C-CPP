@@ -34,7 +34,11 @@ typedef struct NullPaintable NullPaintable;
 typedef struct Paintable Paintable;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimulatedBuildingPropertiesFactory SimulatedBuildingPropertiesFactory;
 struct SimulatedBuildingPropertiesFactory {
@@ -61,6 +65,15 @@ void SimulatedBuildingPropertiesFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SimulatedBuildingPropertiesFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_BUILDING_SIMULATEDBUILDINGPROPERTIESFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_BUILDING_SIMULATEDBUILDINGPROPERTIESFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_BUILDING_SIMULATEDBUILDINGPROPERTIESFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+
+
 #if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
 #include "org/allbinary/game/combat/damage/DamageFloaters.h"
 #endif
@@ -74,4 +87,5 @@ void SimulatedBuildingPropertiesFactory_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_BUILDING_SIMULATEDBUILDINGPROPERTIESFACTORY_H
+#endif // ORG_ALLBINARY_GAME_LAYER_BUILDING_SIMULATEDBUILDINGPROPERTIESFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -27,6 +27,7 @@ void PreResourceImageUtil_register(void) {
     }
     registered = true;
     java_register_class("PreResourceImageUtil", nullptr);
+    java_register_method("PreResourceImageUtil", "<new>", (void*) PreResourceImageUtil_new);
     java_register_method("PreResourceImageUtil", "encapsulate", (void*) PreResourceImageUtil_encapsulate);
     java_register_method("PreResourceImageUtil", "updateGL", (void*) PreResourceImageUtil_updateGL);
     java_register_method("PreResourceImageUtil", "update", (void*) PreResourceImageUtil_update);

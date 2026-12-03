@@ -29,12 +29,6 @@ typedef struct AllBinarySensorListener AllBinarySensorListener;
 typedef struct ForcedLogUtil ForcedLogUtil;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/input/AllBinarySensorListener.h"
 
 typedef struct AllBinarySensor AllBinarySensor;
@@ -69,6 +63,13 @@ void AllBinarySensor_onSensorChange(AllBinarySensor* this);
 void AllBinarySensor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinarySensor_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_ALLBINARYSENSOR_H

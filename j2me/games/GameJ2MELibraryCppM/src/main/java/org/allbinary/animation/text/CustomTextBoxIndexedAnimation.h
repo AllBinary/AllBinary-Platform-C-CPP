@@ -60,7 +60,11 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/text/TextInterface.h"
+#if !__has_include("org/allbinary/animation/text/TextChangeListener.h") && __has_include("TextChangeListener.h")
+#include "TextChangeListener.h"
+#else
 class TextChangeListener;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -99,6 +103,7 @@ public: CustomTextBoxIndexedAnimation(CustomTextBox* customTextBox);
     public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
 
     public: int32_t getWidth();
+
 
 };
 

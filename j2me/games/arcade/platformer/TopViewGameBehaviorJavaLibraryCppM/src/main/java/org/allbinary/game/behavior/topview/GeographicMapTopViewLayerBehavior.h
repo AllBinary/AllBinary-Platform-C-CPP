@@ -108,6 +108,8 @@ public: GeographicMapTopViewLayerBehavior(int32_t maxGravityActionIndex);
 
     public: bool isOffMap(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray);
 
+
+    public: using TopViewGameLayerBehavior::gravity;
 };
 
             

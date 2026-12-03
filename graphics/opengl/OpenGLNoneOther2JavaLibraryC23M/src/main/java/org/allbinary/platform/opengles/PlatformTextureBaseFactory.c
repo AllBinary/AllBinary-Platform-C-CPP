@@ -24,6 +24,7 @@ void PlatformTextureBaseFactory_register(void) {
     }
     registered = true;
     java_register_class("PlatformTextureBaseFactory", nullptr);
+    java_register_method("PlatformTextureBaseFactory", "<new>", (void*) PlatformTextureBaseFactory_new);
     java_register_method("PlatformTextureBaseFactory", "load", (void*) PlatformTextureBaseFactory_load);
 }
 

@@ -49,4 +49,5 @@ void GraphicsStrings_staticInit(void);
 void GraphicsStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_GRAPHICSSTRINGS_H

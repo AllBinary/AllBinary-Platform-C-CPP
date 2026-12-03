@@ -59,4 +59,5 @@ void Direction_staticInit(void);
 void Direction_register(void);
 
 
+
 #endif // ORG_ALLBINARY_DIRECTION_DIRECTION_H

@@ -75,10 +75,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+        #if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#elif __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerCompositePaintable.h")
 #include "org/allbinary/game/layer/RTSLayerCompositePaintable.h"
+#elif __has_include("RTSLayerCompositePaintable.h")
+#include "RTSLayerCompositePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/UpgradableWideRTSLayerPaintable.h")
 #include "org/allbinary/game/layer/UpgradableWideRTSLayerPaintable.h"
+#elif __has_include("UpgradableWideRTSLayerPaintable.h")
+#include "UpgradableWideRTSLayerPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
 
 auto UpgradableRTSLayerHudPaintable::instance_owner() -> UpgradableRTSLayerHudPaintable* { static std::unique_ptr<UpgradableRTSLayerHudPaintable> value(new UpgradableRTSLayerHudPaintable()); return value.get(); }
 UpgradableRTSLayerHudPaintable* UpgradableRTSLayerHudPaintable::instance = UpgradableRTSLayerHudPaintable::instance_owner();
@@ -91,7 +107,6 @@ UpgradableRTSLayerHudPaintable* UpgradableRTSLayerHudPaintable::instance = Upgra
                         
                         
                         return UpgradableRTSLayerHudPaintable::instance;
-    
 }
 
 
@@ -223,7 +238,6 @@ this->rtsLayer= rtsLayer;
                         
                         
                         return this->rtsLayer;
-    
 }
 
 

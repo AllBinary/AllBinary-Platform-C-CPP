@@ -28,9 +28,6 @@ typedef struct CommonStrings CommonStrings;
 #include "java/io/Closeable.h"
 #include "java/io/InputStream.h"
 #include "java/io/OutputStream.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct ApplicationConfiguration ApplicationConfiguration;
 struct ApplicationConfiguration {
@@ -72,6 +69,10 @@ const char* ApplicationConfiguration_toString(ApplicationConfiguration* this);
 void ApplicationConfiguration_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ApplicationConfiguration_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_CONFIGURATION_APPLICATIONCONFIGURATION_H

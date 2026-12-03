@@ -75,7 +75,6 @@ PrimaryWaypointHelper* PrimaryWaypointHelper::instance = PrimaryWaypointHelper::
                         
                         
                         return PrimaryWaypointHelper::instance;
-    
 }
 
 
@@ -91,7 +90,6 @@ PrimaryWaypointHelper::PrimaryWaypointHelper() : waypointLayer(NullPathFindingLa
                         
                         
                         return this->waypointLayer;
-    
 }
 
 

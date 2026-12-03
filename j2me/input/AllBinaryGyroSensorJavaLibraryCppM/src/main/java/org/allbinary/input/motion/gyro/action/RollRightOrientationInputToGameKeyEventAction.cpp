@@ -86,7 +86,6 @@ Object* RollRightOrientationInputToGameKeyEventAction::instance = NullUtil::getI
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(RollRightOrientationInputToGameKeyEventAction::instance);
-    
 }
 
 

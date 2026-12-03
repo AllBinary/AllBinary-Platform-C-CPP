@@ -83,9 +83,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+        #if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#elif __has_include("BaseImageAnimationFactory.h")
+#include "BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimation.h"
+#elif __has_include("ImageArrayRotationAnimation.h")
+#include "ImageArrayRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#elif __has_include("AdjustedImageArrayRotationAnimation.h")
+#include "AdjustedImageArrayRotationAnimation.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -103,7 +115,6 @@ arrayImageRotationAnimationFactory->initDXY(dx, dy);
                         
                         
                         return arrayImageRotationAnimationFactory;
-    
 }
 
 
@@ -122,7 +133,6 @@ arrayImageRotationAnimationFactory->initDXY(dx, dy);
                         
                         
                         return arrayImageRotationAnimationFactory;
-    
 }
 
 
@@ -175,7 +185,7 @@ this->animationFactoryInitializationVisitor->originalDy= dy;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -196,7 +206,6 @@ scaledImageArray[index]= this->animationFactoryImageScaleUtil->createImage(image
                         
                         
                         return new AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo::getInstance(this->getAngleIncrement()), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -208,7 +217,6 @@ scaledImageArray[index]= this->animationFactoryImageScaleUtil->createImage(image
                         
                         
                         return new ImageArrayRotationAnimation(scaledImageArray, AngleInfo::getInstance(this->getAngleIncrement()), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                         }
                             
@@ -229,7 +237,6 @@ this->imageArray= imageArray;
                         
                         
                         return this->angleIncrement;
-    
 }
 
 

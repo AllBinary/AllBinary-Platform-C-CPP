@@ -26,6 +26,7 @@ void CaptionAnimationHelperBase_register(void) {
     }
     registered = true;
     java_register_class("CaptionAnimationHelperBase", "Animation");
+    java_register_method("CaptionAnimationHelperBase", "<new>", (void*) CaptionAnimationHelperBase_new);
     java_register_method("CaptionAnimationHelperBase", "isShowing", (void*) CaptionAnimationHelperBase_isShowing);
     java_register_method("CaptionAnimationHelperBase", "tick", (void*) CaptionAnimationHelperBase_tick);
     java_register_method("CaptionAnimationHelperBase", "update", (void*) CaptionAnimationHelperBase_update);

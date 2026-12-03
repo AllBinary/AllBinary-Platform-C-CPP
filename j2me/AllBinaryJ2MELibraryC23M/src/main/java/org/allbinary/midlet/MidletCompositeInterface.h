@@ -51,6 +51,7 @@ static inline Displayable* MidletCompositeInterface_getDisplayable(void* this) {
     return ((__typeof__(((MidletCompositeInterface*) nullptr)->getDisplayable)) java_method_of(this, "getDisplayable"))(this);
 }
 
+
 #if __has_include("javax/microedition/lcdui/Displayable.h")
 #include "javax/microedition/lcdui/Displayable.h"
 #endif

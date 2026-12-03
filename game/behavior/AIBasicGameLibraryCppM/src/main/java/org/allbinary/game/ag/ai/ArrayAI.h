@@ -76,6 +76,7 @@ public: ArrayAI(std::vector<ArtificialIntelligenceInterface*> artificialIntellig
 
     public: std::vector<ArtificialIntelligenceInterface*> getArtificialIntelligenceInterface();
 
+
 };
 
             

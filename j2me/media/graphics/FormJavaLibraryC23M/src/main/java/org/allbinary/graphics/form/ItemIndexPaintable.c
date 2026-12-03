@@ -24,6 +24,7 @@ void ItemIndexPaintable_register(void) {
     }
     registered = true;
     java_register_class("ItemIndexPaintable", nullptr);
+    java_register_method("ItemIndexPaintable", "<new>", (void*) ItemIndexPaintable_new);
     java_register_method("ItemIndexPaintable", "paint", (void*) ItemIndexPaintable_paint);
 }
 

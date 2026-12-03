@@ -28,6 +28,7 @@ void HardwareFactory_register(void) {
     }
     registered = true;
     java_register_class("HardwareFactory", nullptr);
+    java_register_method("HardwareFactory", "<new>", (void*) HardwareFactory_new);
 }
 
 
@@ -52,7 +53,7 @@ HardwareFactory* HardwareFactory_new(void) {
 HardwareInterface* HardwareFactory_getInstance1(GenericOperatingSystem* os) {
         JAVA_TRY {
             OperatingSystems* operatingSystems = OperatingSystems_getInstance();
-            if (JAVA_CALL(GenericOperatingSystem_getName(os), compareTo, operatingSystems->LINUX) == 0) {
+            if (((bool (*)(const void*, ...)) java_method_of((GenericOperatingSystem_getName(os)), "compareTo"))((GenericOperatingSystem_getName(os)), operatingSystems->LINUX) == 0) {
                 return ((HardwareInterface*) LinuxHardware_new());
             } else if (JAVA_CALL(GenericOperatingSystem_getName(os), indexOf, operatingSystems->WINDOWS) >= 0) {
                 return ((HardwareInterface*) WindowsHardware_new());

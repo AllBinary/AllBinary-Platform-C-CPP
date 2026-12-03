@@ -29,9 +29,6 @@ typedef struct TrackingEventFactory TrackingEventFactory;
 typedef struct TrackingEvent TrackingEvent;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryEventCircularPool AllBinaryEventCircularPool;
-#if __has_include("org/allbinary/logic/util/event/AllBinaryEventCircularPool.h")
-#include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
-#endif
 
 typedef struct TrackingEventCircularStaticPool TrackingEventCircularStaticPool;
 struct TrackingEventCircularStaticPool {
@@ -51,6 +48,10 @@ TrackingEvent* TrackingEventCircularStaticPool_getNextInstance(TrackingEventCirc
 void TrackingEventCircularStaticPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TrackingEventCircularStaticPool_register(void);
+
+#if __has_include("org/allbinary/logic/util/event/AllBinaryEventCircularPool.h")
+#include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_TRACKING_TRACKINGEVENTCIRCULARSTATICPOOL_H

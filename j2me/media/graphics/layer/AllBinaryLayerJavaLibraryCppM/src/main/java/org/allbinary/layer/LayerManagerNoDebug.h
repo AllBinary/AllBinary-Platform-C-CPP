@@ -67,6 +67,7 @@ class LayerManagerNoDebug: public LayerManagerLoggingBase {
             
     public: LayerManagerNoDebug();
         
+
 };
 
             

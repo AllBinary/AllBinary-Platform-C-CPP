@@ -47,4 +47,5 @@ void OpenGLVUtilBase_staticInit(void);
 void OpenGLVUtilBase_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLVUTILBASE_H

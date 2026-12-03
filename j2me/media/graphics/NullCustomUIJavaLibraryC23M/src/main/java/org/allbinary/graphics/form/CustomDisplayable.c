@@ -19,6 +19,7 @@ void CustomDisplayable_register(void) {
     }
     registered = true;
     java_register_class("CustomDisplayable", nullptr);
+    java_register_method("CustomDisplayable", "<new>", (void*) CustomDisplayable_new);
     java_register_method("CustomDisplayable", "setTitle", (void*) CustomDisplayable_setTitle);
 }
 

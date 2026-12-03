@@ -20,6 +20,7 @@ void ItemPaintable_register(void) {
     }
     registered = true;
     java_register_class("ItemPaintable", nullptr);
+    java_register_method("ItemPaintable", "<new>", (void*) ItemPaintable_new);
     java_register_method("ItemPaintable", "paint", (void*) ItemPaintable_paint);
 }
 

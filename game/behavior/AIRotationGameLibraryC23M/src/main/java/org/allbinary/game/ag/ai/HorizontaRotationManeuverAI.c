@@ -266,9 +266,9 @@ void HorizontaRotationManeuverAI_init(HorizontaRotationManeuverAI* this, AllBina
     HorizontaRotationManeuverAI_register();
         BasicAI_init(&this->base, ownerLayerInterface, gameInput);
         HorizontaRotationManeuverAI_initFields(this);
-        RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         this->rotationAnimationInterface = RotationAnimationInterfaceCompositeInterface_getRotationAnimationInterface(rotationAnimationInterfaceCompositeInterface);
-        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         this->baseVelocityInterface = VelocityInterfaceCompositeInterface_getVelocityProperties(velocityInterfaceCompositeInterface);
         this->velocityInterface = ((VelocityInterface*) this->baseVelocityInterface);
         RotationAnimationInterface* rotationAnimationInterface = ((RotationAnimationInterface*) this->rotationAnimationInterface);
@@ -286,9 +286,9 @@ HorizontaRotationManeuverAI* HorizontaRotationManeuverAI_new(AllBinaryLayer* own
 void HorizontaRotationManeuverAI_transition(HorizontaRotationManeuverAI* this) {
         RotationAnimationInterface* rotationAnimationInterface = ((RotationAnimationInterface*) this->rotationAnimationInterface);
         AngleIncrementInfo* angleIncrementInfo = AngleInfo_getAngleIncrementInfo(RotationAnimationInterface_getAngleInfoP(rotationAnimationInterface));
-        RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         RotationAnimationInterfaceCompositeInterface_setFrame(rotationAnimationInterfaceCompositeInterface, Integer_intValue(angleIncrementInfo->RIGHT_FRAME));
-        AllBinaryLayer* allbinaryLayer = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* allbinaryLayer = BasicAI_getOwnerLayerInterface((void*) this);
         AllBinaryLayer_setPosition(allbinaryLayer, AllBinaryLayer_getXP(allbinaryLayer), 1, AllBinaryLayer_getZP(allbinaryLayer));
 }
 
@@ -298,7 +298,7 @@ void HorizontaRotationManeuverAI_processAI(HorizontaRotationManeuverAI* this, Al
         RotationAnimationInterface* rotationAnimationInterface = (((RotationAnimationInterface*) this->rotationAnimationInterface));
         AngleIncrementInfo* angleIncrementInfo = AngleInfo_getAngleIncrementInfo(RotationAnimationInterface_getAngleInfoP(rotationAnimationInterface));
         int32_t frame = IndexedAnimation_getFrame(this->rotationAnimationInterface);
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         if (AllBinaryLayer_getXP(ownerLayerInterface) - AllBinaryLayer_getWidth(ownerLayerInterface) <= 0 && frame == Integer_intValue(angleIncrementInfo->LEFT_FRAME)) {
             HorizontaRotationManeuverAI_reverse(this);
             HorizontaRotationManeuverAI_drop(this);
@@ -328,11 +328,11 @@ void HorizontaRotationManeuverAI_reverse(HorizontaRotationManeuverAI* this) {
         AngleIncrementInfo* angleIncrementInfo = AngleInfo_getAngleIncrementInfo(RotationAnimationInterface_getAngleInfoP(rotationAnimationInterface));
         int32_t frame = IndexedAnimation_getFrame(this->rotationAnimationInterface);
         if (frame == Integer_intValue(angleIncrementInfo->LEFT_FRAME)) {
-            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
             RotationAnimationInterfaceCompositeInterface_setFrame(rotationAnimationInterfaceCompositeInterface, Integer_intValue(angleIncrementInfo->RIGHT_FRAME));
             BasicVelocityProperties_zero(this->baseVelocityInterface);
         } else if (frame == Integer_intValue(angleIncrementInfo->RIGHT_FRAME)) {
-            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
             RotationAnimationInterfaceCompositeInterface_setFrame(rotationAnimationInterfaceCompositeInterface, Integer_intValue(angleIncrementInfo->LEFT_FRAME));
             BasicVelocityProperties_zero(this->baseVelocityInterface);
         }
@@ -348,7 +348,7 @@ static void HorizontaRotationManeuverAI_accelerate(HorizontaRotationManeuverAI* 
 
 static void HorizontaRotationManeuverAI_drop(HorizontaRotationManeuverAI* this) {
         DisplayInfoSingleton* displayInfo = DisplayInfoSingleton_getInstance();
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t y = AllBinaryLayer_getYP(ownerLayerInterface);
         if (AllBinaryLayer_getY2(ownerLayerInterface) + AllBinaryLayer_getHeight(ownerLayerInterface) > DisplayInfoSingleton_getLastHeight(displayInfo)) {
             y = 0;

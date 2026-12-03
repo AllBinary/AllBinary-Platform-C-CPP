@@ -45,9 +45,21 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class StringBuffer;
+        #if !__has_include("org/allbinary/animation/StringBuffer.h") && __has_include("StringBuffer.h")
+#include "StringBuffer.h"
+#else
+class StringBuffer;
+#endif
+#if !__has_include("org/allbinary/animation/FixedPoint.h") && __has_include("FixedPoint.h")
+#include "FixedPoint.h"
+#else
 class FixedPoint;
+#endif
+#if !__has_include("org/allbinary/animation/PGUtil.h") && __has_include("PGUtil.h")
+#include "PGUtil.h"
+#else
 class PGUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

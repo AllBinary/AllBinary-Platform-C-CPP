@@ -37,6 +37,7 @@ void AnalogControllerConfigurationEventHandler_register(void) {
     }
     registered = true;
     java_register_class("AnalogControllerConfigurationEventHandler", "BasicEventHandler");
+    java_register_method("AnalogControllerConfigurationEventHandler", "<new>", (void*) AnalogControllerConfigurationEventHandler_new);
     java_register_method("AnalogControllerConfigurationEventHandler", "addListener", (void*) AnalogControllerConfigurationEventHandler_addListener);
     java_register_method("AnalogControllerConfigurationEventHandler", "removeAllListeners", (void*) AnalogControllerConfigurationEventHandler_removeAllListeners);
     java_register_method("AnalogControllerConfigurationEventHandler", "removeListener", (void*) AnalogControllerConfigurationEventHandler_removeListener);

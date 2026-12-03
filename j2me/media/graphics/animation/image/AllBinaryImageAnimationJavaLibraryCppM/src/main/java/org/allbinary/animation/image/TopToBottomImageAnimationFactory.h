@@ -58,7 +58,11 @@ class AnimationBehaviorFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/TopToBottomImageAnimation.h") && __has_include("TopToBottomImageAnimation.h")
+#include "TopToBottomImageAnimation.h"
+#else
 class TopToBottomImageAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +75,7 @@ public: TopToBottomImageAnimationFactory(Image* image, std::vector<int32_t> sequ
                 //@Throws(Exception.constructor)
             
     public: Animation* getInstance(int32_t instanceId);
+
 
 };
 

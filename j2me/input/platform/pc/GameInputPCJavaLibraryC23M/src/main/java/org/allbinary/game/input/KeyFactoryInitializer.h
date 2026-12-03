@@ -29,9 +29,6 @@ typedef struct Init Init;
 typedef struct LogUtil LogUtil;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 #include "org/allbinary/init/Init.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct KeyFactoryInitializer KeyFactoryInitializer;
 struct KeyFactoryInitializer {
@@ -48,6 +45,10 @@ void KeyFactoryInitializer_initMethod(KeyFactoryInitializer* this);
 void KeyFactoryInitializer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void KeyFactoryInitializer_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_KEYFACTORYINITIALIZER_H

@@ -78,7 +78,6 @@ this->list= new BasicArrayListD();
                         
                         
                         return this->list;
-    
 }
 
 
@@ -90,7 +89,6 @@ this->list= new BasicArrayListD();
                         
                         
                         return CountedPickedUpLayerInterfaceFactoryPool::SINGLETON;
-    
 }
 
 

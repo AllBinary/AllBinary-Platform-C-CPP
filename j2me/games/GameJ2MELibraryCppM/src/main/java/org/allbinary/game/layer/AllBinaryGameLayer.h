@@ -72,14 +72,29 @@ class ViewPositionEvent;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SWTUtil;
+        #if !__has_include("org/allbinary/game/layer/SWTUtil.h") && __has_include("SWTUtil.h")
+#include "SWTUtil.h"
+#else
+class SWTUtil;
+#endif
+#if !__has_include("org/allbinary/game/layer/SWTBlackPaintable.h") && __has_include("SWTBlackPaintable.h")
+#include "SWTBlackPaintable.h"
+#else
+class SWTBlackPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/GameLayerUtil.h") && __has_include("GameLayerUtil.h")
+#include "GameLayerUtil.h"
+#else
 class GameLayerUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class AllBinaryGameLayer: public AllBinaryLayer, public virtual ViewPositionEventListenerInterface, public virtual OpenGLSurfaceChangedInterface {
+
+    private: static Paintable* createPaintable();
 
     /*protected*/ public: CommonStrings* commonStrings;
 
@@ -126,6 +141,7 @@ public: AllBinaryGameLayer(std::string name, Rectangle* layerInfo, ViewPositionB
     public: void setWidth(int32_t width);
 
     public: void setHeight(int32_t height);
+
 
 };
 
@@ -199,6 +215,9 @@ public: AllBinaryGameLayer(std::string name, Rectangle* layerInfo, ViewPositionB
 #endif
 #if __has_include("org/allbinary/game/layer/SWTUtil.h")
 #include "org/allbinary/game/layer/SWTUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SWTBlackPaintable.h")
+#include "org/allbinary/game/layer/SWTBlackPaintable.h"
 #endif
 #if __has_include("org/allbinary/game/layer/GameLayerUtil.h")
 #include "org/allbinary/game/layer/GameLayerUtil.h"

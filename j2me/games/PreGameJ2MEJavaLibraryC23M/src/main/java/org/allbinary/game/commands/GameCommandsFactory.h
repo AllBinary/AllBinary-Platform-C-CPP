@@ -30,9 +30,6 @@ typedef struct CanvasStrings CanvasStrings;
 typedef struct NullUtil NullUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
 
 typedef struct GameCommandsFactory GameCommandsFactory;
 struct GameCommandsFactory {
@@ -77,6 +74,10 @@ void GameCommandsFactory_init(GameCommandsFactory* this);
 void GameCommandsFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameCommandsFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COMMANDS_GAMECOMMANDSFACTORY_H

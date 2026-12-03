@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AudioContentTypeData AudioContentTypeData;
-#if __has_include("org/allbinary/audio/AudioContentTypeData.h")
-#include "org/allbinary/audio/AudioContentTypeData.h"
-#endif
 
 typedef struct AudioContentTypeDataFactory AudioContentTypeDataFactory;
 struct AudioContentTypeDataFactory {
@@ -52,6 +49,10 @@ void AudioContentTypeDataFactory_init(AudioContentTypeDataFactory* this);
 void AudioContentTypeDataFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AudioContentTypeDataFactory_register(void);
+
+#if __has_include("org/allbinary/audio/AudioContentTypeData.h")
+#include "org/allbinary/audio/AudioContentTypeData.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_AUDIO_AUDIOCONTENTTYPEDATAFACTORY_H

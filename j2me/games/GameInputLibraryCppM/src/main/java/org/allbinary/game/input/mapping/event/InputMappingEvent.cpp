@@ -86,7 +86,6 @@ this->inputToGameKeyMapping= inputToGameKeyMapping;
                         
                         
                         return this->inputToGameKeyMapping;
-    
 }
 
 

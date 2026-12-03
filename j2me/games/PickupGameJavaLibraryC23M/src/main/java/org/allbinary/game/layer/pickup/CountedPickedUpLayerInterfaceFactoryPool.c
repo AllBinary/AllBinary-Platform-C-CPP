@@ -26,6 +26,7 @@ void CountedPickedUpLayerInterfaceFactoryPool_register(void) {
     }
     registered = true;
     java_register_class("CountedPickedUpLayerInterfaceFactoryPool", nullptr);
+    java_register_method("CountedPickedUpLayerInterfaceFactoryPool", "<new>", (void*) CountedPickedUpLayerInterfaceFactoryPool_new);
     java_register_method("CountedPickedUpLayerInterfaceFactoryPool", "getList", (void*) CountedPickedUpLayerInterfaceFactoryPool_getList);
 }
 

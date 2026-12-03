@@ -44,6 +44,7 @@ void SWTJOGLProcessor_register(void) {
     }
     registered = true;
     java_register_class("SWTJOGLProcessor", nullptr);
+    java_register_method("SWTJOGLProcessor", "<new>", (void*) SWTJOGLProcessor_new);
     java_register_method("SWTJOGLProcessor", "init", (void*) SWTJOGLProcessor_initMethod);
     java_register_method("SWTJOGLProcessor", "isHolderCreated", (void*) SWTJOGLProcessor_isHolderCreated);
     java_register_method("SWTJOGLProcessor", "setRenderer", (void*) SWTJOGLProcessor_setRenderer);

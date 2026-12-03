@@ -95,4 +95,5 @@ void NoPlayerGameInput_staticInit(void);
 void NoPlayerGameInput_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_NOPLAYERGAMEINPUT_H

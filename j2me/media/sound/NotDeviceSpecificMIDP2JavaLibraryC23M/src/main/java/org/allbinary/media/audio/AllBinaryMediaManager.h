@@ -73,6 +73,7 @@ void AllBinaryMediaManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryMediaManager_register(void);
 
+
 #if __has_include("javax/microedition/media/Player.h")
 #include "javax/microedition/media/Player.h"
 #endif

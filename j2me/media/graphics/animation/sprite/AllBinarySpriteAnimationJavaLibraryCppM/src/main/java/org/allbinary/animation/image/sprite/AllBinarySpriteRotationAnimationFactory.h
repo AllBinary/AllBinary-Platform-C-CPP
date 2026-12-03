@@ -63,8 +63,16 @@ class PrimitiveIntUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinarySpriteRotationAnimation;
+        #if !__has_include("org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h") && __has_include("AllBinarySpriteRotationAnimation.h")
+#include "AllBinarySpriteRotationAnimation.h"
+#else
+class AllBinarySpriteRotationAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/image/sprite/AllBinaryAdjustedSpriteRotationAnimation.h") && __has_include("AllBinaryAdjustedSpriteRotationAnimation.h")
+#include "AllBinaryAdjustedSpriteRotationAnimation.h"
+#else
 class AllBinaryAdjustedSpriteRotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -111,6 +119,7 @@ public: AllBinarySpriteRotationAnimationFactory(Image* image, std::vector<int32_
                 //@Throws(Exception.constructor)
             
     public: Animation* getInstanceAnimation(Animation* animationInterface);
+
 
 };
 

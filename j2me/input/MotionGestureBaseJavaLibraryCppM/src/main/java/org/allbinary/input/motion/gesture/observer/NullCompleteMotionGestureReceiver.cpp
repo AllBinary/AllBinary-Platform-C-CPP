@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+        #if __has_include("org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h")
+#include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+#elif __has_include("CompleteMotionGestureListenerInterface.h")
+#include "CompleteMotionGestureListenerInterface.h"
+#endif
 
 
 NullCompleteMotionGestureReceiver::NullCompleteMotionGestureReceiver() : logUtil(LogUtil::getInstance()){

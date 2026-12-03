@@ -102,6 +102,7 @@ public: BasePatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* o
 
     public: void disable();
 
+
 };
 
             

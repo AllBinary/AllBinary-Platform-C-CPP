@@ -95,7 +95,6 @@
                         
                         
                         return new OwnershipPaintable();
-    
 }
 
 
@@ -132,7 +131,6 @@ this->color= basicColor->intValue();
                         
                         
                         return this->basicColor;
-    
 }
 
 

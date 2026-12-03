@@ -42,4 +42,5 @@ void Anchor_staticInit(void);
 void Anchor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_ANCHOR_H

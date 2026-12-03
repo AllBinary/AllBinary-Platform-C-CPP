@@ -36,12 +36,10 @@ typedef struct UnitWaypointBehavior UnitWaypointBehavior;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct CommonStrings CommonStrings;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/game/layer/RTSLayerEvent.h")
-#include "org/allbinary/game/layer/RTSLayerEvent.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AssignWaypointsUtil AssignWaypointsUtil;
 struct AssignWaypointsUtil {
@@ -63,3 +61,18 @@ void AssignWaypointsUtil_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_FORM_ASSIGNWAYPOINTSUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_FORM_ASSIGNWAYPOINTSUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_FORM_ASSIGNWAYPOINTSUTIL_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/game/layer/RTSLayerEvent.h")
+#include "org/allbinary/game/layer/RTSLayerEvent.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_ASSIGNWAYPOINTSUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

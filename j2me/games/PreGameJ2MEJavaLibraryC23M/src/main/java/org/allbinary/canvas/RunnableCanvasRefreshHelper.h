@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Processor Processor;
 typedef struct MyCanvas MyCanvas;
-#if __has_include("org/allbinary/graphics/displayable/MyCanvas.h")
-#include "org/allbinary/graphics/displayable/MyCanvas.h"
-#endif
 #include "org/allbinary/canvas/Processor.h"
 
 typedef struct RunnableCanvasRefreshHelper RunnableCanvasRefreshHelper;
@@ -56,6 +53,10 @@ void RunnableCanvasRefreshHelper_process(RunnableCanvasRefreshHelper* this);
 void RunnableCanvasRefreshHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RunnableCanvasRefreshHelper_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/MyCanvas.h")
+#include "org/allbinary/graphics/displayable/MyCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_CANVAS_RUNNABLECANVASREFRESHHELPER_H

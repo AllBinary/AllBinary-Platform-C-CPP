@@ -22,6 +22,7 @@ void FileWrapperUtil_register(void) {
     }
     registered = true;
     java_register_class("FileWrapperUtil", nullptr);
+    java_register_method("FileWrapperUtil", "<new>", (void*) FileWrapperUtil_new);
 }
 
 void FileWrapperUtil_init(FileWrapperUtil* this) {

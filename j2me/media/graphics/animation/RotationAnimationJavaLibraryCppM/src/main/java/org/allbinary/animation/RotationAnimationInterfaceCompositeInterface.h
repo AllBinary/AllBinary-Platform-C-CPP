@@ -51,7 +51,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/IndexedAnimationInterfaceCompositeInterface.h"
+#if !__has_include("org/allbinary/animation/RotationAnimation.h") && __has_include("RotationAnimation.h")
+#include "RotationAnimation.h"
+#else
 class RotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

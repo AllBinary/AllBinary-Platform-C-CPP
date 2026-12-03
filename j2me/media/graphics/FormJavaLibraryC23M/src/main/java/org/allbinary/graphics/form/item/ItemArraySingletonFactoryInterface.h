@@ -40,4 +40,5 @@ static inline ABCustomItem** ItemArraySingletonFactoryInterface_getItems(void* t
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ITEMARRAYSINGLETONFACTORYINTERFACE_H

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ArtificialIntelligenceInterface;
+        #if !__has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h") && __has_include("ArtificialIntelligenceInterface.h")
+#include "ArtificialIntelligenceInterface.h"
+#else
+class ArtificialIntelligenceInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

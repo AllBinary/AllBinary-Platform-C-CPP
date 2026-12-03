@@ -58,9 +58,21 @@ class JsConstructor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AngleIncrementInfo;
+        #if !__has_include("org/allbinary/math/AngleIncrementInfo.h") && __has_include("AngleIncrementInfo.h")
+#include "AngleIncrementInfo.h"
+#else
+class AngleIncrementInfo;
+#endif
+#if !__has_include("org/allbinary/math/AngleIncrementInfoFactory.h") && __has_include("AngleIncrementInfoFactory.h")
+#include "AngleIncrementInfoFactory.h"
+#else
 class AngleIncrementInfoFactory;
+#endif
+#if !__has_include("org/allbinary/math/FrameUtil.h") && __has_include("FrameUtil.h")
+#include "FrameUtil.h"
+#else
 class FrameUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

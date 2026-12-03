@@ -26,6 +26,7 @@ void BasicColorSetUtil_register(void) {
     }
     registered = true;
     java_register_class("BasicColorSetUtil", nullptr);
+    java_register_method("BasicColorSetUtil", "<new>", (void*) BasicColorSetUtil_new);
     java_register_method("BasicColorSetUtil", "setBasicColorP", (void*) BasicColorSetUtil_setBasicColorP);
     java_register_method("BasicColorSetUtil", "setBasicColorP3", (void*) BasicColorSetUtil_setBasicColorP3);
 }

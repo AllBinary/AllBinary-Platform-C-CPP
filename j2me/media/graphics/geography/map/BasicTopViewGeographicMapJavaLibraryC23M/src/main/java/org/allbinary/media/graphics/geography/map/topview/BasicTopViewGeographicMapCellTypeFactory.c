@@ -129,7 +129,7 @@ void BasicTopViewGeographicMapCellTypeFactory_init(BasicTopViewGeographicMapCell
         BasicTopViewGeographicMapCellType* basicPlatormGeographicMapCellType = nullptr;
         for (int32_t index = 0; index < size; index++) {
             key = ((const char*) keyArray[index]);
-            idsWithTypeList = ((BasicArrayList*) ABHashtable_get(tileTypeToTileIdsMap, key));
+            idsWithTypeList = ((BasicArrayList*) Hashtable_get(tileTypeToTileIdsMap, key));
             if ((strcmp(key, basicTopViewGeographicMapStrings->WALL) == 0)) {
                 basicPlatormGeographicMapCellType = BasicTopViewGeographicMapCellType_new(basicTopViewGeographicMapStrings->WALL, idsWithTypeList, 1000);
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType;

@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameNotificationHud;
+        #if !__has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h") && __has_include("GameNotificationHud.h")
+#include "GameNotificationHud.h"
+#else
+class GameNotificationHud;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

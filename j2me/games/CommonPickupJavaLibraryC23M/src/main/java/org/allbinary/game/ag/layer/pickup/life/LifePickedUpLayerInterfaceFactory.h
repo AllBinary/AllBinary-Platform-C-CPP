@@ -37,13 +37,7 @@ typedef struct PickedUpLayerTypeFactory PickedUpLayerTypeFactory;
 typedef struct PickupProcessorInterface PickupProcessorInterface;
 typedef struct AllBinaryLayer AllBinaryLayer;
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
-#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
-#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
-#endif
 #include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
-#if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h")
-#include "org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h"
-#endif
 
 typedef struct LifePickedUpLayerInterfaceFactory LifePickedUpLayerInterfaceFactory;
 struct LifePickedUpLayerInterfaceFactory {
@@ -88,6 +82,13 @@ void LifePickedUpLayerInterfaceFactory_process(LifePickedUpLayerInterfaceFactory
 void LifePickedUpLayerInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LifePickedUpLayerInterfaceFactory_register(void);
+
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h")
+#include "org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h"
+#endif
 
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"

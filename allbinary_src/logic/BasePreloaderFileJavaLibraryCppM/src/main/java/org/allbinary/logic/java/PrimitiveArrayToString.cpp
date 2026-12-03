@@ -71,7 +71,7 @@ PrimitiveArrayToString::PrimitiveArrayToString() {
 
 
 
-
+        
                         for (
     int32_t index = 0;index < floats.size(); index++)
         {
@@ -86,7 +86,6 @@ stringBuffer->appendfloat(floats[index]);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

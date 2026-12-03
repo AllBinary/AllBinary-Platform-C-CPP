@@ -45,17 +45,17 @@ ViewPositionBase* ViewPositionBase_new(int32_t x, int32_t y, int32_t z) {
 
 
 int32_t ViewPositionBase_getX2(ViewPositionBase* this) {
-        return GPoint_getX(this);
+        return GPoint_getX((void*) this);
 }
 
 
 int32_t ViewPositionBase_getY2(ViewPositionBase* this) {
-        return GPoint_getY(this);
+        return GPoint_getY((void*) this);
 }
 
 
 int32_t ViewPositionBase_getZ2(ViewPositionBase* this) {
-        return GPoint_getZ(this);
+        return GPoint_getZ((void*) this);
 }
 
 

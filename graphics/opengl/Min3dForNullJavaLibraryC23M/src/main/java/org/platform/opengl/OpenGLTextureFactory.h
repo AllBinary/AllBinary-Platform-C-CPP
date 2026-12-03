@@ -15,10 +15,11 @@ typedef struct OpenGLGLUUtils OpenGLGLUUtils;
 typedef struct GL10 GL10;
 typedef struct Image Image;
 typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
-#if __has_include("org/platform/opengl/OpenGLGLUUtils.h")
-#include "org/platform/opengl/OpenGLGLUUtils.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLTextureFactory OpenGLTextureFactory;
 struct OpenGLTextureFactory {
@@ -43,3 +44,16 @@ void OpenGLTextureFactory_register(void);
 
 
 #endif // ORG_PLATFORM_OPENGL_OPENGLTEXTUREFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_PLATFORM_OPENGL_OPENGLTEXTUREFACTORY_H_AFTER_STRUCT
+#define ORG_PLATFORM_OPENGL_OPENGLTEXTUREFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
+
+#if __has_include("org/platform/opengl/OpenGLGLUUtils.h")
+#include "org/platform/opengl/OpenGLGLUUtils.h"
+#endif
+
+
+#endif // ORG_PLATFORM_OPENGL_OPENGLTEXTUREFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

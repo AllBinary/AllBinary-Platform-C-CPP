@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GameKey GameKey;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
 
 typedef struct GameInputMapping GameInputMapping;
 struct GameInputMapping {
@@ -53,6 +50,10 @@ const char* GameInputMapping_getName(GameInputMapping* this);
 void GameInputMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInputMapping_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"

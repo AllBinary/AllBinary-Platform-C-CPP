@@ -58,7 +58,11 @@ class CommonSeps;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
+#if !__has_include("org/allbinary/graphics/opengles/shader/ShaderStrings.h") && __has_include("ShaderStrings.h")
+#include "ShaderStrings.h"
+#else
 class ShaderStrings;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -93,6 +97,8 @@ public: CompositeShaderUpdater(std::vector<std::string> uniformBlockArray, std::
 
     public: void onSurfaceDestroyed(GL10* gl);
 
+
+    public: using ShaderUpdater::onSurfaceCreated;
 };
 
             

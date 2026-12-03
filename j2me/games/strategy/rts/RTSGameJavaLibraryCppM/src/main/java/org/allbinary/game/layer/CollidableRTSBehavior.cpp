@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
+        #if __has_include("org/allbinary/game/layer/CollidableCompositeLayer.h")
+#include "org/allbinary/game/layer/CollidableCompositeLayer.h"
+#elif __has_include("CollidableCompositeLayer.h")
+#include "CollidableCompositeLayer.h"
+#endif
 
 
 CollidableRTSBehavior::CollidableRTSBehavior(bool collidable) : CollidableDestroyableDamageableBehavior(collidable){
@@ -84,14 +88,14 @@ CollidableRTSBehavior::CollidableRTSBehavior(bool collidable) : CollidableDestro
     CollisionType* collisionType = collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith(ownerLayer);;
     
 
-                        if(collisionType == collisionTypeFactory->PICKUP)
+                        if((dynamic_cast<const void*>(collisionType) == dynamic_cast<const void*>(collisionTypeFactory->PICKUP)))
                         
                                     {
                                     
                                     }
                                 
                              else 
-                        if(collisionType == collisionTypeFactory->COLLISION)
+                        if((dynamic_cast<const void*>(collisionType) == dynamic_cast<const void*>(collisionTypeFactory->COLLISION)))
                         
                                     {
                                     
@@ -101,7 +105,6 @@ CollidableRTSBehavior::CollidableRTSBehavior(bool collidable) : CollidableDestro
                         
                         
                         return CollidableDestroyableDamageableBehavior::isCollision(ownerLayer, collidableInterfaceCompositeInterface);;
-    
 
                                     }
                                 
@@ -117,7 +120,6 @@ CollidableRTSBehavior::CollidableRTSBehavior(bool collidable) : CollidableDestro
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -129,7 +131,6 @@ CollidableRTSBehavior::CollidableRTSBehavior(bool collidable) : CollidableDestro
                         
                         
                         return true;
-    
 
                         }
                             
@@ -143,7 +144,6 @@ CollidableRTSBehavior::CollidableRTSBehavior(bool collidable) : CollidableDestro
                         
                         
                         return false;
-    
 }
 
 
@@ -157,14 +157,14 @@ CollidableRTSBehavior::CollidableRTSBehavior(bool collidable) : CollidableDestro
     CollisionType* collisionType = collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith(ownerLayer);;
     
 
-                        if(collisionType == collisionTypeFactory->PICKUP)
+                        if((dynamic_cast<const void*>(collisionType) == dynamic_cast<const void*>(collisionTypeFactory->PICKUP)))
                         
                                     {
                                     
                                     }
                                 
                              else 
-                        if(collisionType == collisionTypeFactory->COLLISION)
+                        if((dynamic_cast<const void*>(collisionType) == dynamic_cast<const void*>(collisionTypeFactory->COLLISION)))
                         
                                     {
                                     CollidableDestroyableDamageableBehavior::collide(ownerLayer, collidableInterfaceCompositeInterface);

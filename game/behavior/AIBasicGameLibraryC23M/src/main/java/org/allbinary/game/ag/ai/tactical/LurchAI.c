@@ -68,7 +68,7 @@ void LurchAI_processAI(LurchAI* this, AllBinaryLayerManager* allBinaryLayerManag
         } else {
             this->currentSpeed = -1;
         }
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t x = AllBinaryLayer_getXP(ownerLayerInterface);
         if (AllBinaryLayer_getXP(ownerLayerInterface) - this->currentSpeed <= 0) {
             LurchAI_reverse(this);
@@ -110,7 +110,7 @@ static void LurchAI_accelerate(LurchAI* this) {
 
 
 static void LurchAI_drop(LurchAI* this) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t y = AllBinaryLayer_getYP(ownerLayerInterface);
         if (AllBinaryLayer_getY2(ownerLayerInterface) + AllBinaryLayer_getHeight(ownerLayerInterface) > DisplayInfoSingleton_getLastHeight(DisplayInfoSingleton_getInstance())) {
             y = 0;

@@ -30,6 +30,7 @@ void CollidableHelperFactory_register(void) {
     }
     registered = true;
     java_register_class("CollidableHelperFactory", nullptr);
+    java_register_method("CollidableHelperFactory", "<new>", (void*) CollidableHelperFactory_new);
 }
 
 void CollidableHelperFactory_init(CollidableHelperFactory* this) {

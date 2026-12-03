@@ -200,4 +200,5 @@ void ColorLessVectorAnimation_staticInit(void);
 void ColorLessVectorAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_COLORLESSVECTORANIMATION_H

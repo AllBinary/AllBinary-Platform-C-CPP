@@ -105,6 +105,7 @@ void CurrentlyPressedTouchButtonSingletonDebug_register(void) {
     }
     registered = true;
     java_register_class("CurrentlyPressedTouchButtonSingletonDebug", "CurrentlyPressedTouchButtonSingleton");
+    java_register_method("CurrentlyPressedTouchButtonSingletonDebug", "<new>", (void*) CurrentlyPressedTouchButtonSingletonDebug_new);
     java_register_method("CurrentlyPressedTouchButtonSingletonDebug", "appendTouchButtonInput", (void*) CurrentlyPressedTouchButtonSingletonDebug_appendTouchButtonInput);
     java_register_method("CurrentlyPressedTouchButtonSingletonDebug", "append", (void*) CurrentlyPressedTouchButtonSingletonDebug_append);
     java_register_method("CurrentlyPressedTouchButtonSingletonDebug", "clearLog", (void*) CurrentlyPressedTouchButtonSingletonDebug_clearLog);

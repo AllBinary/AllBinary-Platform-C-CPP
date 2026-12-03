@@ -66,9 +66,21 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SoundStrings;
+        #if !__has_include("org/allbinary/media/audio/SoundStrings.h") && __has_include("SoundStrings.h")
+#include "SoundStrings.h"
+#else
+class SoundStrings;
+#endif
+#if !__has_include("org/allbinary/media/audio/SoundsFactoryInterface.h") && __has_include("SoundsFactoryInterface.h")
+#include "SoundsFactoryInterface.h"
+#else
 class SoundsFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/media/audio/Sound.h") && __has_include("Sound.h")
+#include "Sound.h"
+#else
 class Sound;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

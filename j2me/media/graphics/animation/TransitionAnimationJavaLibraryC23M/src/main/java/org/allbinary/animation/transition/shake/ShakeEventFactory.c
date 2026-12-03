@@ -23,6 +23,7 @@ void ShakeEventFactory_register(void) {
     }
     registered = true;
     java_register_class("ShakeEventFactory", nullptr);
+    java_register_method("ShakeEventFactory", "<new>", (void*) ShakeEventFactory_new);
     java_register_method("ShakeEventFactory", "init", (void*) ShakeEventFactory_initMethod);
 }
 

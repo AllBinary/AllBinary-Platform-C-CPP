@@ -21,6 +21,7 @@ void Anchor_register(void) {
     }
     registered = true;
     java_register_class("Anchor", nullptr);
+    java_register_method("Anchor", "<new>", (void*) Anchor_new);
 }
 
 void Anchor_init(Anchor* this) {

@@ -21,6 +21,7 @@ void NullUtil_register(void) {
     }
     registered = true;
     java_register_class("NullUtil", nullptr);
+    java_register_method("NullUtil", "<new>", (void*) NullUtil_new);
 }
 
 static void NullUtil_initFields(NullUtil* this) {

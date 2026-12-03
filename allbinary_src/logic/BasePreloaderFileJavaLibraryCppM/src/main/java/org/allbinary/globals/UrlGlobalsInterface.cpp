@@ -74,7 +74,6 @@ UrlGlobalsInterface::UrlGlobalsInterface() {
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -86,7 +85,6 @@ UrlGlobalsInterface::UrlGlobalsInterface() {
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -98,7 +96,6 @@ UrlGlobalsInterface::UrlGlobalsInterface() {
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -110,7 +107,6 @@ UrlGlobalsInterface::UrlGlobalsInterface() {
                         
                         
                         return false;
-    
 }
 
 

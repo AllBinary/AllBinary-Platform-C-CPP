@@ -96,6 +96,7 @@ void AccelerometerSensorUpdateProcessor_register(void) {
     }
     registered = true;
     java_register_class("AccelerometerSensorUpdateProcessor", "Processor");
+    java_register_method("AccelerometerSensorUpdateProcessor", "<new>", (void*) AccelerometerSensorUpdateProcessor_new);
     java_register_method("AccelerometerSensorUpdateProcessor", "process", (void*) AccelerometerSensorUpdateProcessor_process);
 }
 

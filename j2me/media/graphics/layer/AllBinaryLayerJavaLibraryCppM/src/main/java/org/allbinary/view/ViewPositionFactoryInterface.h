@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ViewPositionBase;
+        #if !__has_include("org/allbinary/view/ViewPositionBase.h") && __has_include("ViewPositionBase.h")
+#include "ViewPositionBase.h"
+#else
+class ViewPositionBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

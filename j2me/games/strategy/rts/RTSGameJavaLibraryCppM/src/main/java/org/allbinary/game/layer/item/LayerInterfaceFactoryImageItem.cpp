@@ -98,7 +98,6 @@ this->layerInterfaceFactoryInterface= layerInterfaceFactoryInterface;
                         
                         
                         return this->layerInterfaceFactoryInterface;
-    
 }
 
 
@@ -108,7 +107,7 @@ ABCustomImageItem::paintXY(graphics, x, y);
 
 
 
-
+        
                         for (
     int32_t index = this->animationArray.size();--index >= 0; )
         {

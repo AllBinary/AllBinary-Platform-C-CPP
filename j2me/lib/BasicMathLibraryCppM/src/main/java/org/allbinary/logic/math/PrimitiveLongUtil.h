@@ -59,8 +59,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PrimitiveLongSingleton;
+        #if !__has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h") && __has_include("PrimitiveLongSingleton.h")
+#include "PrimitiveLongSingleton.h"
+#else
+class PrimitiveLongSingleton;
+#endif
+#if !__has_include("org/allbinary/logic/math/MathUtil.h") && __has_include("MathUtil.h")
+#include "MathUtil.h"
+#else
 class MathUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

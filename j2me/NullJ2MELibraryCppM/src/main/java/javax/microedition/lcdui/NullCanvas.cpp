@@ -47,10 +47,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "javax/microedition/lcdui/Canvas.h"
+        #if __has_include("javax/microedition/lcdui/Canvas.h")
+#include "javax/microedition/lcdui/Canvas.h"
+#elif __has_include("Canvas.h")
+#include "Canvas.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"
+#elif __has_include("Command.h")
+#include "Command.h"
+#endif
+#if __has_include("javax/microedition/lcdui/CommandListener.h")
 #include "javax/microedition/lcdui/CommandListener.h"
+#elif __has_include("CommandListener.h")
+#include "CommandListener.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Graphics.h")
 #include "javax/microedition/lcdui/Graphics.h"
+#elif __has_include("Graphics.h")
+#include "Graphics.h"
+#endif
 
 auto NullCanvas::NULL_CANVAS_owner() -> NullCanvas* { static std::unique_ptr<NullCanvas> value(new NullCanvas()); return value.get(); }
 NullCanvas* NullCanvas::NULL_CANVAS = NullCanvas::NULL_CANVAS_owner();

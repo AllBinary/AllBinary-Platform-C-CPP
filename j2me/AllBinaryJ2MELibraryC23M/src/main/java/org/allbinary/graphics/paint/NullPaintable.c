@@ -23,6 +23,7 @@ void NullPaintable_register(void) {
     }
     registered = true;
     java_register_class("NullPaintable", "Paintable");
+    java_register_method("NullPaintable", "<new>", (void*) NullPaintable_new);
 }
 
 

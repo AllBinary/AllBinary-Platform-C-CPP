@@ -42,19 +42,11 @@ typedef struct CustomItemUtil CustomItemUtil;
 typedef struct ItemArraySingletonFactoryInterface ItemArraySingletonFactoryInterface;
 typedef struct ImageCache ImageCache;
 typedef struct LayerInterfaceFactoryInterface LayerInterfaceFactoryInterface;
-#if __has_include("org/allbinary/game/layer/resources/BasicGameResources.h")
-#include "org/allbinary/game/layer/resources/BasicGameResources.h"
-#endif
-#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
-#include "org/allbinary/graphics/form/item/ABCustomItem.h"
-#endif
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UnitItemArrayFactory UnitItemArrayFactory;
 struct UnitItemArrayFactory {
@@ -85,8 +77,30 @@ void UnitItemArrayFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UnitItemArrayFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITITEMARRAYFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_UNIT_UNITITEMARRAYFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_UNIT_UNITITEMARRAYFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.h"
+
+#if __has_include("org/allbinary/game/layer/resources/BasicGameResources.h")
+#include "org/allbinary/game/layer/resources/BasicGameResources.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
+#include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+
 #if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITITEMARRAYFACTORY_H
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITITEMARRAYFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

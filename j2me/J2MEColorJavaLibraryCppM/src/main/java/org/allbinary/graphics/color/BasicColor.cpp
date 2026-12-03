@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColorUtil.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColorUtil.h")
+#include "org/allbinary/graphics/color/BasicColorUtil.h"
+#elif __has_include("BasicColorUtil.h")
+#include "BasicColorUtil.h"
+#endif
 
 
 BasicColor::BasicColor(int32_t alphaValue, int32_t value, std::string name){
@@ -150,7 +154,6 @@ this->value= tempValue;
                         
                         
                         return this->value;
-    
 }
 
 
@@ -162,7 +165,6 @@ this->value= tempValue;
                         
                         
                         return this->value;
-    
 }
 
 
@@ -199,7 +201,6 @@ stringBuffer->appendint(this->value);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -211,7 +212,6 @@ stringBuffer->appendint(this->value);
                         
                         
                         return this->name;
-    
 }
 
 
@@ -223,7 +223,6 @@ stringBuffer->appendint(this->value);
                         
                         
                         return this->redComponent;
-    
 }
 
 
@@ -235,7 +234,6 @@ stringBuffer->appendint(this->value);
                         
                         
                         return this->greenComponent;
-    
 }
 
 
@@ -247,7 +245,6 @@ stringBuffer->appendint(this->value);
                         
                         
                         return this->blueComponent;
-    
 }
 
 
@@ -259,7 +256,6 @@ stringBuffer->appendint(this->value);
                         
                         
                         return this->alphaComponent;
-    
 }
 
 

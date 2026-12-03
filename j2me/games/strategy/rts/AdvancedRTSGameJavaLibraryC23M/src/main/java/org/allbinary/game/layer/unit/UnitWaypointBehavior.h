@@ -51,36 +51,13 @@ typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/game/layer/SensorAction.h")
-#include "org/allbinary/game/layer/SensorAction.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
-#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
-#endif
 #include "org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#endif
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h")
-#include "org/allbinary/game/layer/unit/UnitWaypointStrings.h"
-#endif
-#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
-#include "org/allbinary/game/layer/unit/UnitLayer.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UnitWaypointBehavior UnitWaypointBehavior;
 struct UnitWaypointBehavior {
@@ -234,6 +211,44 @@ void UnitWaypointBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UnitWaypointBehavior_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#include "org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface.h"
+#include "java/lang/Integer.h"
+
+#if __has_include("org/allbinary/game/layer/SensorAction.h")
+#include "org/allbinary/game/layer/SensorAction.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h")
+#include "org/allbinary/game/layer/unit/UnitWaypointStrings.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
+#include "org/allbinary/game/layer/unit/UnitLayer.h"
+#endif
+
 #if __has_include("org/allbinary/game/layer/SensorAction.h")
 #include "org/allbinary/game/layer/SensorAction.h"
 #endif
@@ -253,4 +268,5 @@ void UnitWaypointBehavior_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTBEHAVIOR_H
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

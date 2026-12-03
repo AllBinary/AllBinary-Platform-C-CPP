@@ -21,6 +21,7 @@ void GameKeyEventUtil_register(void) {
     }
     registered = true;
     java_register_class("GameKeyEventUtil", nullptr);
+    java_register_method("GameKeyEventUtil", "<new>", (void*) GameKeyEventUtil_new);
 }
 
 

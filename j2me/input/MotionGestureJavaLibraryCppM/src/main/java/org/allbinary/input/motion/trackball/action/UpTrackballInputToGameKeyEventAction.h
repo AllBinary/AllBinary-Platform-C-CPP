@@ -69,6 +69,7 @@ class UpTrackballInputToGameKeyEventAction: public GameKeyCompleteMotionGestureI
 
 private: UpTrackballInputToGameKeyEventAction();
 
+
 };
 
             

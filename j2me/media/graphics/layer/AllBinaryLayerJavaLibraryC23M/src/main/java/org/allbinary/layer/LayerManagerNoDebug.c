@@ -22,6 +22,7 @@ void LayerManagerNoDebug_register(void) {
     }
     registered = true;
     java_register_class("LayerManagerNoDebug", "LayerManagerLoggingBase");
+    java_register_method("LayerManagerNoDebug", "<new>", (void*) LayerManagerNoDebug_new);
 }
 
 void LayerManagerNoDebug_init(LayerManagerNoDebug* this) {

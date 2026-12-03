@@ -41,4 +41,5 @@ static inline VectorAnimation* VectorAnimationFactoryInterface_getInstance(void*
 }
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONFACTORYINTERFACE_H

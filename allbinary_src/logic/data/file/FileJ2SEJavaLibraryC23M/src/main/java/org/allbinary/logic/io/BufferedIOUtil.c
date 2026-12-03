@@ -25,6 +25,7 @@ void BufferedIOUtil_register(void) {
     }
     registered = true;
     java_register_class("BufferedIOUtil", nullptr);
+    java_register_method("BufferedIOUtil", "<new>", (void*) BufferedIOUtil_new);
 }
 
 void BufferedIOUtil_init(BufferedIOUtil* this) {

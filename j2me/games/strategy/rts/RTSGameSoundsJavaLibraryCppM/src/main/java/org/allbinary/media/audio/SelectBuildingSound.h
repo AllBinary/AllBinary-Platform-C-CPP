@@ -64,6 +64,7 @@ class SelectBuildingSound: public CompositeSound {
 
 private: SelectBuildingSound();
 
+
 };
 
             

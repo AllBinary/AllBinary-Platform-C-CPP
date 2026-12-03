@@ -50,7 +50,11 @@ class ThreadObjectUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TimeDelayHelper;
+        #if !__has_include("org/allbinary/time/TimeDelayHelper.h") && __has_include("TimeDelayHelper.h")
+#include "TimeDelayHelper.h"
+#else
+class TimeDelayHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

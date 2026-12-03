@@ -66,10 +66,26 @@ class ViewPosition;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/GameInputInterface.h"
+#if !__has_include("org/allbinary/game/input/InputFactory.h") && __has_include("InputFactory.h")
+#include "InputFactory.h"
+#else
 class InputFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessor.h") && __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#else
 class GameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessorUtil.h") && __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#else
 class GameInputProcessorUtil;
+#endif
+#if !__has_include("org/allbinary/game/input/TestInputInterface.h") && __has_include("TestInputInterface.h")
+#include "TestInputInterface.h"
+#else
 class TestInputInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -86,7 +102,7 @@ class TestingInputSingleton: public AllBinaryGameLayer, public virtual GameInput
 
 private: TestingInputSingleton();
 
-    private: PaintableInterface* paintable;
+    private: PaintableInterface* testInputPaintable;
 
     public: void initInputProcessors();
 
@@ -105,6 +121,9 @@ private: TestingInputSingleton();
     public: void paint(Graphics* graphics);
 
     public: bool implmentsGameInputInterface();
+
+    public: using AllBinaryGameLayer::getName;
+    public: std::string getName() override { return AllBinaryGameLayer::getName(); } //inherited interface method
 
 };
 

@@ -74,6 +74,7 @@ public: PathFindingNodeCostInfoFactory(int32_t max);
             
     public: int64_t getTotalCost(BasicGeographicMap* geographicMapInterface, GeographicMapCellPosition* comingFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition);
 
+
 };
 
             

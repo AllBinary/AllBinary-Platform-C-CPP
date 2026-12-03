@@ -52,9 +52,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+        #if __has_include("org/allbinary/game/collision/CollidableBaseBehaviorFactory.h")
+#include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+#elif __has_include("CollidableBaseBehaviorFactory.h")
+#include "CollidableBaseBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableNeverCollideBehavior.h")
 #include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+#elif __has_include("CollidableNeverCollideBehavior.h")
+#include "CollidableNeverCollideBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#elif __has_include("CollidableBaseBehavior.h")
+#include "CollidableBaseBehavior.h"
+#endif
 
 
 CollidableNeverCollideBehaviorFactory::CollidableNeverCollideBehaviorFactory() : instance(new CollidableNeverCollideBehavior(false)) {
@@ -70,7 +82,6 @@ CollidableNeverCollideBehaviorFactory* CollidableNeverCollideBehaviorFactory::in
                         
                         
                         return CollidableNeverCollideBehaviorFactory::instanceC;
-    
 }
 
 
@@ -82,7 +93,6 @@ CollidableNeverCollideBehaviorFactory* CollidableNeverCollideBehaviorFactory::in
                         
                         
                         return this->instance;
-    
 }
 
 

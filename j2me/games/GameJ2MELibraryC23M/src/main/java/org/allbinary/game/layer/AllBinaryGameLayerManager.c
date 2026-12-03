@@ -161,7 +161,7 @@ void AllBinaryGameLayerManager_setLayerProcessorList(AllBinaryGameLayerManager* 
         for (int32_t index = 0; index < size; index++) {
             layerProcessorInterfaceArray[index] = ((LayerProcessor*) list->objectArray[index]);
         }
-        AllBinaryLayerManager_setLayerProcessorArray(this, layerProcessorInterfaceArray);
+        AllBinaryLayerManager_setLayerProcessorArray((void*) this, layerProcessorInterfaceArray);
 }
 
 

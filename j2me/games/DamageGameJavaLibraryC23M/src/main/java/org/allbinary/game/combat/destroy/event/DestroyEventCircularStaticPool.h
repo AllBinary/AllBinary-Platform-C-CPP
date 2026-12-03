@@ -30,9 +30,6 @@ typedef struct DestroyedEvent DestroyedEvent;
 typedef struct AllBinaryGameCanvas AllBinaryGameCanvas;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryEventCircularPool AllBinaryEventCircularPool;
-#if __has_include("org/allbinary/logic/util/event/AllBinaryEventCircularPool.h")
-#include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
-#endif
 
 typedef struct DestroyEventCircularStaticPool DestroyEventCircularStaticPool;
 struct DestroyEventCircularStaticPool {
@@ -55,6 +52,10 @@ DestroyedEvent* DestroyEventCircularStaticPool_getInstanceForLayer(DestroyEventC
 void DestroyEventCircularStaticPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DestroyEventCircularStaticPool_register(void);
+
+#if __has_include("org/allbinary/logic/util/event/AllBinaryEventCircularPool.h")
+#include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEVENTCIRCULARSTATICPOOL_H

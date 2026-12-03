@@ -69,7 +69,6 @@ CommonStateStrings* CommonStateStrings::instance = CommonStateStrings::instance_
                         
                         
                         return CommonStateStrings::instance;
-    
 }
 
 

@@ -91,7 +91,6 @@ this->resourceLoadingLevel= ResourceLoadingLevelFactory::getInstance()->LEVEL;
                         
                         
                         return this->level;
-    
 }
 
 
@@ -111,7 +110,6 @@ this->level= this->resourceLoadingLevel->getLevel();
                         
                         
                         return this->resourceLoadingLevel;
-    
 }
 
 

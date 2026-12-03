@@ -32,9 +32,6 @@ typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 // #include "org/allbinary/logic/string/StringUtil.h"
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
 #include "java/lang/Character.h"
 
 typedef struct CamelCaseUtil CamelCaseUtil;
@@ -53,6 +50,10 @@ const char* CamelCaseUtil_getAsCamelCase(CamelCaseUtil* this, const char* string
 void CamelCaseUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CamelCaseUtil_register(void);
+
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_DATA_CAMELCASEUTIL_H

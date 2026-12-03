@@ -57,4 +57,5 @@ void InputFeature_staticInit(void);
 void InputFeature_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_INPUTFEATURE_H

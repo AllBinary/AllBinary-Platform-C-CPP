@@ -49,7 +49,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h")
+#include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+#elif __has_include("LockableFeature.h")
+#include "LockableFeature.h"
+#endif
 
 auto InApplicationPurchaseFactory::instance_owner() -> InApplicationPurchaseFactory* { static std::unique_ptr<InApplicationPurchaseFactory> value(new InApplicationPurchaseFactory()); return value.get(); }
 InApplicationPurchaseFactory* InApplicationPurchaseFactory::instance = InApplicationPurchaseFactory::instance_owner();
@@ -62,7 +66,6 @@ InApplicationPurchaseFactory* InApplicationPurchaseFactory::instance = InApplica
                         
                         
                         return InApplicationPurchaseFactory::instance;
-    
 }
 
 
@@ -110,7 +113,6 @@ InApplicationPurchaseFactory::InApplicationPurchaseFactory(){
                         
                         
                         return false;
-    
 }
 
 
@@ -126,7 +128,6 @@ InApplicationPurchaseFactory::InApplicationPurchaseFactory(){
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -138,7 +139,6 @@ InApplicationPurchaseFactory::InApplicationPurchaseFactory(){
                         
                         
                         return false;
-    
 }
 
 

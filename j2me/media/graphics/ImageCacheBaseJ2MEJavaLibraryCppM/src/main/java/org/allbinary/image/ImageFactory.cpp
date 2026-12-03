@@ -44,6 +44,9 @@
 #include <javax/microedition/lcdui/Image.h>
 
       
+#include <org/allbinary/MIDPUtil.h>
+
+      
 
 
 
@@ -77,7 +80,6 @@ ImageFactory* ImageFactory::instance = ImageFactory::instance_owner();
                         
                         
                         return ImageFactory::instance;
-    
 }
 
 
@@ -91,7 +93,6 @@ ImageFactory* ImageFactory::instance = ImageFactory::instance_owner();
                         
                         
                         return Image::createImage(url);;
-    
 }
 
 
@@ -104,8 +105,7 @@ ImageFactory* ImageFactory::instance = ImageFactory::instance_owner();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Image::createImage(width, height);;
-    
+                        return MIDPUtil::getInstance()->createImageWH(width, height);;
 }
 
 
@@ -113,7 +113,7 @@ ImageFactory* ImageFactory::instance = ImageFactory::instance_owner();
             
     auto ImageFactory::createImageFromInputStream(Object* key, InputStream* inputStream) -> Image*{
 
-    Image* image = Image::createImage(inputStream);;
+    Image* image = MIDPUtil::getInstance()->createImageFromInputStream(inputStream);;
     
 
 
@@ -122,7 +122,6 @@ ImageFactory* ImageFactory::instance = ImageFactory::instance_owner();
                         
                         
                         return image;
-    
 }
 
 
@@ -135,8 +134,7 @@ ImageFactory* ImageFactory::instance = ImageFactory::instance_owner();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Image::createImage(inputStream);;
-    
+                        return MIDPUtil::getInstance()->createImageFromInputStream(inputStream);;
 }
 
 

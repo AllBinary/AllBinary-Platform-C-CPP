@@ -74,6 +74,7 @@ public: NumberLayersSequenceAI(int32_t numberOfEnemiesLeft, std::vector<Artifici
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

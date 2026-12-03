@@ -86,4 +86,5 @@ void J2MEGameInputMapping_staticInit(void);
 void J2MEGameInputMapping_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_J2MEGAMEINPUTMAPPING_H

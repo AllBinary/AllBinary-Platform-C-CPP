@@ -69,7 +69,6 @@ PathData* PathData::instance = PathData::instance_owner();
                         
                         
                         return PathData::instance;
-    
 }
 
 

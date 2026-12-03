@@ -71,7 +71,6 @@ BooleanFactory* BooleanFactory::instance = BooleanFactory::instance_owner();
                         
                         
                         return BooleanFactory::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ BooleanFactory* BooleanFactory::instance = BooleanFactory::instance_owner();
                         
                         
                         return this->TRUE_STRING;
-    
 
                                     }
                                 
@@ -99,7 +97,6 @@ BooleanFactory* BooleanFactory::instance = BooleanFactory::instance_owner();
                         
                         
                         return this->FALSE_STRING;
-    
 
                         }
                             

@@ -28,9 +28,6 @@
 typedef struct InitUpdatePaintable InitUpdatePaintable;
 typedef struct Graphics Graphics;
 typedef struct Animation Animation;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
 
 typedef struct AnimationCompositePaintable AnimationCompositePaintable;
@@ -59,6 +56,10 @@ void AnimationCompositePaintable_paintThreed(AnimationCompositePaintable* this, 
 void AnimationCompositePaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnimationCompositePaintable_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_ANIMATIONCOMPOSITEPAINTABLE_H

@@ -130,7 +130,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#elif __has_include("WaypointBase.h")
+#include "WaypointBase.h"
+#endif
 
 
 Waypoint::Waypoint(PathFindingLayerInterface* ownerLayer, Sound* sound) : WaypointBase(sound), logUtil(LogUtil::getInstance()), basicArrayListUtil(BasicArrayListUtil::getInstance()), endList(this->basicArrayListUtil->getImmutableInstance()), paths(this->basicArrayListUtil->NULL_ARRAY_OF_ARRAY){
@@ -184,14 +188,14 @@ this->clearPaths();
 
 
 
-
+        
                         for (
     int32_t columnIndex = this->paths.size();--columnIndex >= 0; )
         {
 
 
 
-
+        
                         for (
     int32_t rowIndex = this->paths.size();--rowIndex >= 0; )
         {
@@ -224,7 +228,6 @@ this->clearPaths();
                         
                         
                         return this->paths[geographicMapCellPosition->getColumn()][geographicMapCellPosition->getRow()];
-    
 }
 
 
@@ -252,7 +255,6 @@ this->paths[geographicMapCellPosition->getColumn()][geographicMapCellPosition->g
                         
                         
                         return pathsList;
-    
 }
 
 
@@ -267,7 +269,7 @@ this->paths[geographicMapCellPosition->getColumn()][geographicMapCellPosition->g
                                     
 
 
-
+        
                         for (
     int32_t index = this->endList->size() -1;index >= 0; index--)
         {
@@ -295,7 +297,6 @@ endGeographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(this->end
                         
                         
                         return endGeographicMapCellPosition;
-    
 }
 
 
@@ -313,7 +314,6 @@ endGeographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(this->end
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 
                                     }
                                 
@@ -333,7 +333,6 @@ endGeographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(this->end
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 
                                     }
                                 
@@ -352,7 +351,6 @@ endGeographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(this->end
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 
                                     }
                                 
@@ -417,7 +415,6 @@ customMapArray[endGeographicMapCellPosition->getRow()][endGeographicMapCellPosit
                         
                         
                         return list;
-    
 }
 
 
@@ -439,14 +436,14 @@ this->clearPaths();
 
 
 
-
+        
                         for (
     int32_t columnIndex = this->paths.size();--columnIndex >= 0; )
         {
 
 
 
-
+        
                         for (
     int32_t rowIndex = this->paths.size();--rowIndex >= 0; )
         {
@@ -481,7 +478,6 @@ this->releaseCachedPaths();
                         
                         
                         return ;
-    
 
                                     }
                                 

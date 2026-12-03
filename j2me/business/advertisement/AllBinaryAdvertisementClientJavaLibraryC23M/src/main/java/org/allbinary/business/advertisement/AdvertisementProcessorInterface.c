@@ -21,6 +21,7 @@ void AdvertisementProcessorInterface_register(void) {
     }
     registered = true;
     java_register_class("AdvertisementProcessorInterface", nullptr);
+    java_register_method("AdvertisementProcessorInterface", "<new>", (void*) AdvertisementProcessorInterface_new);
     java_register_method("AdvertisementProcessorInterface", "process", (void*) AdvertisementProcessorInterface_process);
     java_register_method("AdvertisementProcessorInterface", "start", (void*) AdvertisementProcessorInterface_start);
     java_register_method("AdvertisementProcessorInterface", "stop", (void*) AdvertisementProcessorInterface_stop);

@@ -53,7 +53,7 @@ ThreedObjResources* ThreedObjResources_getInstance(void) {
 
 
 const char* ThreedObjResources_get(ThreedObjResources* this, const char* resourceName) {
-        const char* resourceName2 = ((const char*) ABHashtable_get(this->hashtable, resourceName));
+        const char* resourceName2 = ((const char*) Hashtable_get(this->hashtable, resourceName));
         if (resourceName2 != nullptr) {
             return resourceName2;
         }

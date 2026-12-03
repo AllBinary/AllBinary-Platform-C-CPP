@@ -30,9 +30,10 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct CellPositionsUtil CellPositionsUtil;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
-#if __has_include("org/allbinary/media/graphics/geography/map/CellPositionsUtil.h")
-#include "org/allbinary/media/graphics/geography/map/CellPositionsUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LayerCoveringCellPositionsUtil LayerCoveringCellPositionsUtil;
 struct LayerCoveringCellPositionsUtil {
@@ -53,8 +54,20 @@ void LayerCoveringCellPositionsUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerCoveringCellPositionsUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_LAYERCOVERINGCELLPOSITIONSUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_LAYERCOVERINGCELLPOSITIONSUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_LAYERCOVERINGCELLPOSITIONSUTIL_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/media/graphics/geography/map/CellPositionsUtil.h")
+#include "org/allbinary/media/graphics/geography/map/CellPositionsUtil.h"
+#endif
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_LAYERCOVERINGCELLPOSITIONSUTIL_H
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_LAYERCOVERINGCELLPOSITIONSUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

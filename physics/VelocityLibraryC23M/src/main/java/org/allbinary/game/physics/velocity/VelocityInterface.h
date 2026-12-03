@@ -88,4 +88,5 @@ static inline void VelocityInterface_setMaxReverseVelocity(void* this, int32_t m
 #define VelocityInterface_addVelocityi BasicVelocityInterface_addVelocityi
 
 
+
 #endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_VELOCITYINTERFACE_H

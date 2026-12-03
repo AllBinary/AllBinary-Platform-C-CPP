@@ -107,9 +107,9 @@ GameInputMappingInstructionsCanvas* GameInputMappingInstructionsCanvas_new(Comma
 
 
 void GameInputMappingInstructionsCanvas_initCommands(GameInputMappingInstructionsCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
-        MyCanvas_addCommand(this, (GameInputMappingInstructionsCanvas_staticInit(), GameInputMappingInstructionsCanvas_CLOSE));
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_removeAllCommands((void*) this);
+        MyCanvas_addCommand((void*) this, (GameInputMappingInstructionsCanvas_staticInit(), GameInputMappingInstructionsCanvas_CLOSE));
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 

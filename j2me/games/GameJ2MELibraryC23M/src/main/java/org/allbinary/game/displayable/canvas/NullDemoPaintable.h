@@ -45,4 +45,5 @@ void NullDemoPaintable_staticInit(void);
 void NullDemoPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDEMOPAINTABLE_H

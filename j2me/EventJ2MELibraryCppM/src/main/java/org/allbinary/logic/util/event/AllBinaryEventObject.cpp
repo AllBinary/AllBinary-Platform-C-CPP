@@ -74,7 +74,7 @@ auto AllBinaryEventObject::NULL_EVENT_owner() -> AllBinaryEventObject* { static 
 AllBinaryEventObject* AllBinaryEventObject::NULL_EVENT = AllBinaryEventObject::NULL_EVENT_owner();
 
 AllBinaryEventObject::AllBinaryEventObject(Object* anyType){
-this->source= anyType;
+this->source= JavaBoxes::toObject(anyType);
     
 }
 
@@ -87,12 +87,11 @@ this->source= anyType;
                         
                         
                         return JavaBoxes::toObject(this->source);
-    
 }
 
 
     auto AllBinaryEventObject::setSource(Object* source) -> void{
-this->source= source;
+this->source= JavaBoxes::toObject(source);
     
 }
 

@@ -27,6 +27,7 @@ void ScrolledMotionGesturesHandler_register(void) {
     }
     registered = true;
     java_register_class("ScrolledMotionGesturesHandler", "BasicEventHandler");
+    java_register_method("ScrolledMotionGesturesHandler", "<new>", (void*) ScrolledMotionGesturesHandler_new);
     java_register_method("ScrolledMotionGesturesHandler", "process", (void*) ScrolledMotionGesturesHandler_process);
 }
 

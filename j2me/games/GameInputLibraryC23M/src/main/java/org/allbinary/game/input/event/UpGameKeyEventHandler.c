@@ -32,6 +32,7 @@ void UpGameKeyEventHandler_register(void) {
     }
     registered = true;
     java_register_class("UpGameKeyEventHandler", "UpGameKeyEventHandlerBase");
+    java_register_method("UpGameKeyEventHandler", "<new>", (void*) UpGameKeyEventHandler_new);
     java_register_method("UpGameKeyEventHandler", "getInstanceForDevice", (void*) UpGameKeyEventHandler_getInstanceForDevice);
     java_register_method("UpGameKeyEventHandler", "getInstanceForPlayer", (void*) UpGameKeyEventHandler_getInstanceForPlayer);
     java_register_method("UpGameKeyEventHandler", "removeAllListeners", (void*) UpGameKeyEventHandler_removeAllListeners);

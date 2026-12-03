@@ -22,6 +22,7 @@ void MotionJ2MEGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("MotionJ2MEGameInputMapping", "J2MEGameInputMapping");
+    java_register_method("MotionJ2MEGameInputMapping", "<new>", (void*) MotionJ2MEGameInputMapping_new);
     java_register_method("MotionJ2MEGameInputMapping", "getDefault", (void*) MotionJ2MEGameInputMapping_getDefault);
 }
 

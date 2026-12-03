@@ -24,6 +24,7 @@ void KeyFactoryInitializer_register(void) {
     }
     registered = true;
     java_register_class("KeyFactoryInitializer", "Init");
+    java_register_method("KeyFactoryInitializer", "<new>", (void*) KeyFactoryInitializer_new);
     java_register_method("KeyFactoryInitializer", "init", (void*) KeyFactoryInitializer_initMethod);
 }
 

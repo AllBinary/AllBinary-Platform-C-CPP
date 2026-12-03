@@ -35,12 +35,6 @@ typedef struct LogUtil LogUtil;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct GameConfigurationUtil GameConfigurationUtil;
@@ -74,6 +68,13 @@ int32_t GameConfigurationUtil_getCompetitionValue(GameConfigurationUtil* this);
 void GameConfigurationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameConfigurationUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATIONUTIL_H

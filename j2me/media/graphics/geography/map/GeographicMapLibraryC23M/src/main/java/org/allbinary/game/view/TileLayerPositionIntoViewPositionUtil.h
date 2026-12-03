@@ -30,6 +30,10 @@ typedef struct AllBinaryGameCanvas AllBinaryGameCanvas;
 typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TileLayerPositionIntoViewPositionUtil TileLayerPositionIntoViewPositionUtil;
 struct TileLayerPositionIntoViewPositionUtil {
@@ -48,3 +52,12 @@ void TileLayerPositionIntoViewPositionUtil_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITIONUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITIONUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITIONUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_VIEW_TILELAYERPOSITIONINTOVIEWPOSITIONUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

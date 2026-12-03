@@ -122,11 +122,11 @@ void ScrollCurrentSelectionForm_processTempHorizontalForm(ScrollCurrentSelection
 
 
 void ScrollCurrentSelectionForm_processHorizontalForm(ScrollCurrentSelectionForm* this) {
-        int32_t size = ABCustomForm_size(this);
+        int32_t size = ABCustomForm_size((void*) this);
         int32_t totalWidth = 0;
         ABCustomItem* item = nullptr;
         for (int32_t index = 0; index < size; index++) {
-            item = ABCustomForm_get(this, index);
+            item = ABCustomForm_get((void*) this, index);
             totalWidth += ABCustomItem_getMinimumWidth(item) + this->base.border;
         }
         this->dx = this->base.base.x + (Rectangle_getWidth(this->base.base.rectangle) >> 1) - (totalWidth >> 1);
@@ -142,17 +142,17 @@ void ScrollCurrentSelectionForm_processHorizontalForm(ScrollCurrentSelectionForm
 
 void ScrollCurrentSelectionForm_processVerticalForm(ScrollCurrentSelectionForm* this) {
         int32_t totalHeight = 0;
-        int32_t size = ABCustomForm_size(this);
+        int32_t size = ABCustomForm_size((void*) this);
         ABCustomItem* item2 = nullptr;
         for (int32_t index = 0; index < size; index++) {
-            item2 = ABCustomForm_get(this, index);
+            item2 = ABCustomForm_get((void*) this, index);
             if (this->maxWidth < ABCustomItem_getMinimumWidth(item2)) {
                 this->maxWidth = ABCustomItem_getMinimumWidth(item2);
             }
             totalHeight += ABCustomItem_getMinimumHeight(item2) + this->base.border;
         }
         this->dx = ((Rectangle_getWidth(this->base.base.rectangle) - this->maxWidth) / 2);
-        if (ABCustomForm_size(this) > 0) {
+        if (ABCustomForm_size((void*) this) > 0) {
             this->dy = this->base.base.y + ((Rectangle_getHeight(this->base.base.rectangle) - totalHeight) / 2);
             if (this->moveForSmallScreen) {
                 int32_t maxTitleHeight = 175;
@@ -202,17 +202,17 @@ void ScrollCurrentSelectionForm_paint(ScrollCurrentSelectionForm* this, Graphics
             int32_t delta = 0;
             int32_t deltaX = ScrollCurrentSelectionForm_getDx(this);
             int32_t deltaY = ScrollCurrentSelectionForm_getDy(this);
-            int32_t size = ABCustomForm_size(this);
+            int32_t size = ABCustomForm_size((void*) this);
             FormTypeFactory* formTypeFactory = FormTypeFactory_getInstance();
             ABCustomItem* item = nullptr;
             for (int32_t index = 0; index < size; index++) {
-                item = ABCustomForm_get(this, index);
+                item = ABCustomForm_get((void*) this, index);
                 int32_t diffX = ItemIndexDx_getDx(this->preItemIndexDx, index, item, this->dx, this->dy);
-                if (index == ABCustomForm_getSelectedIndex(this)) {
-                    delta = ScrollSelectionForm_paintItem(this, graphics, index, item, deltaX + diffX, deltaY);
+                if (index == ABCustomForm_getSelectedIndex((void*) this)) {
+                    delta = ScrollSelectionForm_paintItem((void*) this, graphics, index, item, deltaX + diffX, deltaY);
                     ItemPaintable_paint(this->base.paintable, graphics, index, deltaX + diffX, deltaY);
                 } else {
-                    delta = ScrollSelectionForm_paintUnselectedItem(this, graphics, index, item, deltaX + diffX, deltaY);
+                    delta = ScrollSelectionForm_paintUnselectedItem((void*) this, graphics, index, item, deltaX + diffX, deltaY);
                     ItemPaintable_paint(this->base.paintable, graphics, index, deltaX + diffX, deltaY);
                 }
                 if (this->base.base.formType == formTypeFactory->TEMP_HORIZONTAL_FORM) {

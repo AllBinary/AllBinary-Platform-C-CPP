@@ -21,6 +21,7 @@ void ScreenInfo_register(void) {
     }
     registered = true;
     java_register_class("ScreenInfo", nullptr);
+    java_register_method("ScreenInfo", "<new>", (void*) ScreenInfo_new);
 }
 
 static void ScreenInfo_initFields(ScreenInfo* this) {

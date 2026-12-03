@@ -27,6 +27,7 @@ void GameFeatureEventHandler_register(void) {
     }
     registered = true;
     java_register_class("GameFeatureEventHandler", "BasicEventHandler");
+    java_register_method("GameFeatureEventHandler", "<new>", (void*) GameFeatureEventHandler_new);
     java_register_method("GameFeatureEventHandler", "process", (void*) GameFeatureEventHandler_process);
 }
 

@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/LockedUtilInterface.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/LockedUtilInterface.h")
+#include "org/allbinary/logic/system/security/licensing/LockedUtilInterface.h"
+#elif __has_include("LockedUtilInterface.h")
+#include "LockedUtilInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h")
 #include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+#elif __has_include("LockableFeature.h")
+#include "LockableFeature.h"
+#endif
 
 
 LockedUtil::LockedUtil() {
@@ -71,7 +79,6 @@ LockedUtil* LockedUtil::instance = LockedUtil::instance_owner();
                         
                         
                         return LockedUtil::instance;
-    
 }
 
 
@@ -83,7 +90,6 @@ LockedUtil* LockedUtil::instance = LockedUtil::instance_owner();
                         
                         
                         return true;
-    
 }
 
 
@@ -95,7 +101,6 @@ LockedUtil* LockedUtil::instance = LockedUtil::instance_owner();
                         
                         
                         return true;
-    
 }
 
 

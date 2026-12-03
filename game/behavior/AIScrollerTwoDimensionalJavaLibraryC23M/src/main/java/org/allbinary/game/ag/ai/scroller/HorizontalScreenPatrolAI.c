@@ -127,7 +127,7 @@ HorizontalScreenPatrolAI* HorizontalScreenPatrolAI_new(ABHashtable* hashtable, A
 void HorizontalScreenPatrolAI_processAI(HorizontalScreenPatrolAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
         BasicAI_processKeyAI((&this->base), this->keyDirection);
         if (TimeDelayHelper_isTimeTNT(this->timeDelayHelper)) {
-            AllBinaryLayer* layerInterface = BasicAI_getOwnerLayerInterface(this);
+            AllBinaryLayer* layerInterface = BasicAI_getOwnerLayerInterface((void*) this);
             int32_t currentOwnerLayerX = AllBinaryLayer_getXP(layerInterface);
             if (currentOwnerLayerX < -AllBinaryLayer_getWidth(layerInterface)) {
                 int32_t y = MyRandomFactory_getAbsoluteNextIntAllowZero(MyRandomFactory_getInstance(), 50);

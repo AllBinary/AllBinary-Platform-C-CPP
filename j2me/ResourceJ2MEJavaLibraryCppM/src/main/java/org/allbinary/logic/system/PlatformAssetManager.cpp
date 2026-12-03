@@ -77,7 +77,6 @@ PlatformAssetManager* PlatformAssetManager::instance = PlatformAssetManager::ins
                         
                         
                         return PlatformAssetManager::instance;
-    
 }
 
 
@@ -97,7 +96,6 @@ PlatformAssetManager* PlatformAssetManager::instance = PlatformAssetManager::ins
                         
                         
                         return inputStream;
-    
 }
 
 

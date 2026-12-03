@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GameState GameState;
 typedef struct GameStateFactory GameStateFactory;
-#if __has_include("org/allbinary/game/state/GameState.h")
-#include "org/allbinary/game/state/GameState.h"
-#endif
 
 typedef struct IntermissionFactory IntermissionFactory;
 struct IntermissionFactory {
@@ -48,6 +45,10 @@ IntermissionFactory* IntermissionFactory_getInstance(void);
 void IntermissionFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void IntermissionFactory_register(void);
+
+#if __has_include("org/allbinary/game/state/GameState.h")
+#include "org/allbinary/game/state/GameState.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INTERMISSIONFACTORY_H

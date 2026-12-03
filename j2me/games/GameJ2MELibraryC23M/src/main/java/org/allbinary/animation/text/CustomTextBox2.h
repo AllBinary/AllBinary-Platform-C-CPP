@@ -384,4 +384,5 @@ void CustomTextBox2_staticInit(void);
 void CustomTextBox2_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOX2_H

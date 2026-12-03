@@ -61,8 +61,16 @@ class RemoteInfo;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
+#if !__has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.h") && __has_include("WaypointInfoHudPaintableSingleton.h")
+#include "WaypointInfoHudPaintableSingleton.h"
+#else
 class WaypointInfoHudPaintableSingleton;
+#endif
+#if !__has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h") && __has_include("WaypointInfoHudPaintable.h")
+#include "WaypointInfoHudPaintable.h"
+#else
 class WaypointInfoHudPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +83,7 @@ public: VisualWaypointLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* p
     public: SelectionHudPaintable* createHudPaintable();
 
     public: SelectionHudPaintable* getHudPaintable();
+
 
 };
 

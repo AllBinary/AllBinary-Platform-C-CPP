@@ -83,7 +83,6 @@ CommonStrings* CommonStrings::instance = CommonStrings::instance_owner();
                         
                         
                         return CommonStrings::instance;
-    
 }
 
 

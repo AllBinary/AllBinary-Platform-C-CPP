@@ -21,6 +21,7 @@ void RendererStrings_register(void) {
     }
     registered = true;
     java_register_class("RendererStrings", nullptr);
+    java_register_method("RendererStrings", "<new>", (void*) RendererStrings_new);
 }
 
 static void RendererStrings_initFields(RendererStrings* this) {

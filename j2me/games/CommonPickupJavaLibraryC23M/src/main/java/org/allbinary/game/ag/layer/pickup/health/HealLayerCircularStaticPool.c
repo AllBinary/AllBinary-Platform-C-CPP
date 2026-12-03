@@ -44,7 +44,7 @@ HealLayerCircularStaticPool* HealLayerCircularStaticPool_new(AllBinaryLayerFacto
 
 // throws Exception
 void HealLayerCircularStaticPool_visit(HealLayerCircularStaticPool* this, AllBinaryLayer* sourceLayerInterface) {
-        HealLayer* healLayer = ((HealLayer*) BaseCircularPool_getNextInstance(this));
+        HealLayer* healLayer = ((HealLayer*) BaseCircularPool_getNextInstance((void*) this));
         HealthInterfaceCompositeInterface* healthInterfaceCompositeInterface = ((HealthInterfaceCompositeInterface*) sourceLayerInterface);
         HealthInterface* healthInterface = HealthInterfaceCompositeInterface_getHealthInterface(healthInterfaceCompositeInterface);
         HealLayer_visit(healLayer, healthInterface);

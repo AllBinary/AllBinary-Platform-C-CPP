@@ -21,6 +21,7 @@ void MidletStrings_register(void) {
     }
     registered = true;
     java_register_class("MidletStrings", nullptr);
+    java_register_method("MidletStrings", "<new>", (void*) MidletStrings_new);
 }
 
 static void MidletStrings_initFields(MidletStrings* this) {

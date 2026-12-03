@@ -175,7 +175,7 @@ AllBinaryGameCanvas::processPlayingGame();
 
 
 
-
+        
                         for (
     int32_t index = CombatGameCanvas::basicLayerProcessor.size();--index >= 0; )
         {
@@ -194,7 +194,7 @@ AllBinaryGameCanvas::cleanupGame();
 
 
 
-
+        
                         for (
     int32_t index = CombatGameCanvas::basicLayerProcessor.size();--index >= 0; )
         {

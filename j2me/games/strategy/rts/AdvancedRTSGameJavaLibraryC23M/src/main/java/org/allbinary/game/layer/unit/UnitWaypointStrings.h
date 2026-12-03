@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CommonLabels CommonLabels;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UnitWaypointStrings UnitWaypointStrings;
 struct UnitWaypointStrings {
@@ -61,3 +65,12 @@ void UnitWaypointStrings_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTSTRINGS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTSTRINGS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTSTRINGS_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITWAYPOINTSTRINGS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

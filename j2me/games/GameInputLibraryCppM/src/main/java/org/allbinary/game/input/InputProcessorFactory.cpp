@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/InputProcessor.h"
+        #if __has_include("org/allbinary/game/input/InputProcessor.h")
+#include "org/allbinary/game/input/InputProcessor.h"
+#elif __has_include("InputProcessor.h")
+#include "InputProcessor.h"
+#endif
 
 
 InputProcessorFactory::InputProcessorFactory() : inputProcessor(new InputProcessor()) {
@@ -70,7 +74,6 @@ InputProcessorFactory* InputProcessorFactory::instance = InputProcessorFactory::
                         
                         
                         return InputProcessorFactory::instance;
-    
 }
 
 
@@ -82,7 +85,6 @@ InputProcessorFactory* InputProcessorFactory::instance = InputProcessorFactory::
                         
                         
                         return this->inputProcessor;
-    
 }
 
 

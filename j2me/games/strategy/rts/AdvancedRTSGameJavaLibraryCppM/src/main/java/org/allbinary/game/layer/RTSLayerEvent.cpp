@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+        #if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
+#include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#elif __has_include("NullPathFindingLayer.h")
+#include "NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
 
 
 RTSLayerEvent::RTSLayerEvent(PathFindingLayerInterface* rtsLayer) : AllBinaryEventObject(rtsLayer), rtsLayer(NullPathFindingLayer::NULL_PATH_FINDING_LAYER){
@@ -88,7 +96,6 @@ stringBuffer->append(JavaString::valueOf(this->getRtsLayer()));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -100,7 +107,6 @@ stringBuffer->append(JavaString::valueOf(this->getRtsLayer()));
                         
                         
                         return this->rtsLayer;
-    
 }
 
 

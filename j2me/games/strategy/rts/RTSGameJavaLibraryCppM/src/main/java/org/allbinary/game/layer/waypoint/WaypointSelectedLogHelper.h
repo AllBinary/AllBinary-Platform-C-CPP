@@ -105,6 +105,7 @@ class WaypointSelectedLogHelper: public WaypointLogHelper {
 
     public: void setNextUnvisitedPathGeographicMapCellPosition(PathFindingLayerInterface* associatedAdvancedRTSGameLayer, GeographicMapCellPosition* existingNextUnvisitedPathGeographicMapCellPosition, GeographicMapCellPosition* nextUnvisitedPathGeographicMapCellPosition);
 
+
 };
 
             

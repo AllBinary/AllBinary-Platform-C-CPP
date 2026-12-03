@@ -67,6 +67,7 @@ class NullDropCellPositionGenerator: public BaseDropCellPositionGenerator {
             
     public: NullDropCellPositionGenerator();
         
+
 };
 
             

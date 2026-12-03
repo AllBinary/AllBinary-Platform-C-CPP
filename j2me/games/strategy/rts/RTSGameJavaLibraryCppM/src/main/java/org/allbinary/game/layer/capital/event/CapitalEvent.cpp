@@ -86,7 +86,6 @@ stringBuffer->appendint(this->getValue());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -98,7 +97,6 @@ stringBuffer->appendint(this->getValue());
                         
                         
                         return this->value;
-    
 }
 
 

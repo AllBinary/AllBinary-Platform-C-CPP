@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/sequence/NumberLayersSequenceAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/sequence/NumberLayersSequenceAI.h")
+#include "org/allbinary/game/ag/ai/sequence/NumberLayersSequenceAI.h"
+#elif __has_include("NumberLayersSequenceAI.h")
+#include "NumberLayersSequenceAI.h"
+#endif
 
 
 NumberLayersSequenceAIFactory::NumberLayersSequenceAIFactory() {
@@ -79,7 +83,6 @@ NumberLayersSequenceAIFactory::NumberLayersSequenceAIFactory() {
                         
                         
                         return new NumberLayersSequenceAI(numberOfEnemiesLeft, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
-    
 }
 
 

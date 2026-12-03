@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchScreenTypesFactory.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchScreenTypesFactory.h")
+#include "org/allbinary/input/motion/button/TouchScreenTypesFactory.h"
+#elif __has_include("TouchScreenTypesFactory.h")
+#include "TouchScreenTypesFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchScreenType.h")
 #include "org/allbinary/input/motion/button/TouchScreenType.h"
+#elif __has_include("TouchScreenType.h")
+#include "TouchScreenType.h"
+#endif
 
 auto TouchScreenFactory::SINGLETON_owner() -> TouchScreenFactory* { static std::unique_ptr<TouchScreenFactory> value(new TouchScreenFactory()); return value.get(); }
 TouchScreenFactory* TouchScreenFactory::SINGLETON = TouchScreenFactory::SINGLETON_owner();
@@ -72,7 +80,6 @@ TouchScreenFactory::TouchScreenFactory() : touchScreenType(TouchScreenTypesFacto
                         
                         
                         return TouchScreenFactory::SINGLETON;
-    
 }
 
 
@@ -84,7 +91,6 @@ TouchScreenFactory::TouchScreenFactory() : touchScreenType(TouchScreenTypesFacto
                         
                         
                         return this->multiTouch;
-    
 }
 
 
@@ -100,7 +106,6 @@ TouchScreenFactory::TouchScreenFactory() : touchScreenType(TouchScreenTypesFacto
                         
                         
                         return this->touch;
-    
 }
 
 
@@ -112,7 +117,6 @@ TouchScreenFactory::TouchScreenFactory() : touchScreenType(TouchScreenTypesFacto
                         
                         
                         return this->touchScreenType;
-    
 }
 
 

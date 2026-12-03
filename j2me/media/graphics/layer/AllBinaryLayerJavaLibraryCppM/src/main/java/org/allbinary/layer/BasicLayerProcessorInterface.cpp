@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/AllBinaryLayerManager.h"
+        #if __has_include("org/allbinary/layer/AllBinaryLayerManager.h")
+#include "org/allbinary/layer/AllBinaryLayerManager.h"
+#elif __has_include("AllBinaryLayerManager.h")
+#include "AllBinaryLayerManager.h"
+#endif
 
 //Interface - declared in the header
 

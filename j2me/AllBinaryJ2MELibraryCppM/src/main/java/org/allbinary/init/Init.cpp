@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/init/InitInterface.h"
+        #if __has_include("org/allbinary/init/InitInterface.h")
+#include "org/allbinary/init/InitInterface.h"
+#elif __has_include("InitInterface.h")
+#include "InitInterface.h"
+#endif
 
 
 Init::Init() : commonStrings(CommonStrings::getInstance()) {

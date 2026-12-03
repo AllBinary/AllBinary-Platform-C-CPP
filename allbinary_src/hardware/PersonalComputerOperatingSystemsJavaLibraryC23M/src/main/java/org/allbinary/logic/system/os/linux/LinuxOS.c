@@ -20,6 +20,7 @@ void LinuxOS_register(void) {
     }
     registered = true;
     java_register_class("LinuxOS", "GenericOperatingSystem");
+    java_register_method("LinuxOS", "<new>", (void*) LinuxOS_new);
     java_register_method("LinuxOS", "isAutoHide", (void*) LinuxOS_isAutoHide);
 }
 

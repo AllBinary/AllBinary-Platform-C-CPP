@@ -35,6 +35,7 @@ void IntermissionFactory_register(void) {
     }
     registered = true;
     java_register_class("IntermissionFactory", nullptr);
+    java_register_method("IntermissionFactory", "<new>", (void*) IntermissionFactory_new);
 }
 
 static void IntermissionFactory_initFields(IntermissionFactory* this) {

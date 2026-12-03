@@ -69,7 +69,7 @@ StringValidationJSEUtil::StringValidationJSEUtil(){
 
 
 
-
+        
                         for (
     int32_t i = 0;i < len; i++)
         {
@@ -87,7 +87,6 @@ StringValidationJSEUtil::StringValidationJSEUtil(){
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -100,7 +99,6 @@ StringValidationJSEUtil::StringValidationJSEUtil(){
                         
                         
                         return true;
-    
 }
 
 

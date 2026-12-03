@@ -41,6 +41,7 @@ void OpenGLBitmapFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLBitmapFactory", "PlatformBitmapBaseFactory");
+    java_register_method("OpenGLBitmapFactory", "<new>", (void*) OpenGLBitmapFactory_new);
     java_register_method("OpenGLBitmapFactory", "createBitmap", (void*) OpenGLBitmapFactory_createBitmap4);
     java_register_method("OpenGLBitmapFactory", "createBitmap@4", (void*) OpenGLBitmapFactory_createBitmap4);
     java_register_method("OpenGLBitmapFactory", "decodeStream", (void*) OpenGLBitmapFactory_decodeStream);

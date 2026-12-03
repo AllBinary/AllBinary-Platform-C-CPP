@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/MotionRecognizer.h"
+        #if __has_include("org/allbinary/input/motion/MotionRecognizer.h")
+#include "org/allbinary/input/motion/MotionRecognizer.h"
+#elif __has_include("MotionRecognizer.h")
+#include "MotionRecognizer.h"
+#endif
 
 auto AllMotionRecognizer::pointCircularPool_owner() -> GPointCircularPool* { static std::unique_ptr<GPointCircularPool> value(new GPointCircularPool(40)); return value.get(); }
 GPointCircularPool* AllMotionRecognizer::pointCircularPool = AllMotionRecognizer::pointCircularPool_owner();
@@ -233,7 +237,6 @@ this->motionGestureRecognizer->processScrolledMotionEvent(point, deviceId, modif
                         
                         
                         return this->motionGestureRecognizer;
-    
 }
 
 

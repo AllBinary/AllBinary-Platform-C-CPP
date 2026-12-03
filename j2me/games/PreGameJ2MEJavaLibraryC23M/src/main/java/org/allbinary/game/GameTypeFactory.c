@@ -26,6 +26,7 @@ void GameTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("GameTypeFactory", nullptr);
+    java_register_method("GameTypeFactory", "<new>", (void*) GameTypeFactory_new);
 }
 
 static void GameTypeFactory_initFields(GameTypeFactory* this) {

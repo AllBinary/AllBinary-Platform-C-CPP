@@ -100,6 +100,15 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/drop/BasicArrayList.h")
 #include "org/allbinary/media/graphics/geography/map/drop/BasicArrayList.h"
 #endif
+#if __has_include("java/util/BasicArrayList.h")
+#include "java/util/BasicArrayList.h"
+#elif __has_include("java/io/BasicArrayList.h")
+#include "java/io/BasicArrayList.h"
+#elif __has_include("java/lang/reflect/BasicArrayList.h")
+#include "java/lang/reflect/BasicArrayList.h"
+#elif __has_include("java/net/BasicArrayList.h")
+#include "java/net/BasicArrayList.h"
+#endif
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
 #endif

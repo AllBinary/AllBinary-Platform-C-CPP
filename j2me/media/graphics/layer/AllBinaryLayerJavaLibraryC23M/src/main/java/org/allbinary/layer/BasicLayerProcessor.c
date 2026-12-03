@@ -33,6 +33,7 @@ void BasicLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("BasicLayerProcessor", nullptr);
+    java_register_method("BasicLayerProcessor", "<new>", (void*) BasicLayerProcessor_new);
     java_register_method("BasicLayerProcessor", "add", (void*) BasicLayerProcessor_add);
     java_register_method("BasicLayerProcessor", "process", (void*) BasicLayerProcessor_process);
     java_register_method("BasicLayerProcessor", "getList", (void*) BasicLayerProcessor_getList);

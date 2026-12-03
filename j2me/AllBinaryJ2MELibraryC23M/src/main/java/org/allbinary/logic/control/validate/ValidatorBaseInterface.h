@@ -56,6 +56,7 @@ static inline BasicArrayList* ValidatorBaseInterface_toList(void* this) {
     return ((__typeof__(((ValidatorBaseInterface*) nullptr)->toList)) java_method_of(this, "toList"))(this);
 }
 
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif

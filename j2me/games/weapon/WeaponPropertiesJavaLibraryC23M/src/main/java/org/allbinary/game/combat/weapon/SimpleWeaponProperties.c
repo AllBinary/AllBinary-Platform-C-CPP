@@ -25,6 +25,7 @@ void SimpleWeaponProperties_register(void) {
     }
     registered = true;
     java_register_class("SimpleWeaponProperties", nullptr);
+    java_register_method("SimpleWeaponProperties", "<new>", (void*) SimpleWeaponProperties_new);
     java_register_method("SimpleWeaponProperties", "set", (void*) SimpleWeaponProperties_set);
     java_register_method("SimpleWeaponProperties", "setDamage", (void*) SimpleWeaponProperties_setDamage);
     java_register_method("SimpleWeaponProperties", "getDamage", (void*) SimpleWeaponProperties_getDamage);

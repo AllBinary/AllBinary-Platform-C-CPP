@@ -26,6 +26,7 @@ void MineLayerCircularStaticPool_register(void) {
     }
     registered = true;
     java_register_class("MineLayerCircularStaticPool", nullptr);
+    java_register_method("MineLayerCircularStaticPool", "<new>", (void*) MineLayerCircularStaticPool_new);
 }
 
 void MineLayerCircularStaticPool_init(MineLayerCircularStaticPool* this) {

@@ -66,9 +66,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+        #if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#elif __has_include("BaseImageAnimationFactory.h")
+#include "BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/RightToLeftImageAnimation.h")
 #include "org/allbinary/animation/image/RightToLeftImageAnimation.h"
+#elif __has_include("RightToLeftImageAnimation.h")
+#include "RightToLeftImageAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedRightToLeftImageAnimation.h")
 #include "org/allbinary/animation/image/AdjustedRightToLeftImageAnimation.h"
+#elif __has_include("AdjustedRightToLeftImageAnimation.h")
+#include "AdjustedRightToLeftImageAnimation.h"
+#endif
 
 
 RightToLeftImageAnimationFactory::RightToLeftImageAnimationFactory(Image* image, int32_t dx, int32_t dy, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getWidth(), image->getHeight(), dx, dy, animationBehaviorFactory){
@@ -100,7 +112,6 @@ RightToLeftImageAnimationFactory::RightToLeftImageAnimationFactory(Image* image,
                         
                         
                         return new AdjustedRightToLeftImageAnimation(scaledImage, this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -112,7 +123,6 @@ RightToLeftImageAnimationFactory::RightToLeftImageAnimationFactory(Image* image,
                         
                         
                         return new RightToLeftImageAnimation(scaledImage, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                         }
                             

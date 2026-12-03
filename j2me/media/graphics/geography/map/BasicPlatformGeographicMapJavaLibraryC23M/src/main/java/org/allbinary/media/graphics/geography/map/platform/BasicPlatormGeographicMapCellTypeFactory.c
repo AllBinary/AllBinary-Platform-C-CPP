@@ -58,14 +58,14 @@ void BasicPlatormGeographicMapCellTypeFactory_init(BasicPlatormGeographicMapCell
         const char* PLATFORM = "Platform";
         const char* JUMP_TRHU = "JumpThru";
         const char* LADDER = "Ladder";
-        Enumeration* enumeration = ABHashtable_keys(tileTypeToTileIdsMap);
+        Enumeration* enumeration = Hashtable_keys(tileTypeToTileIdsMap);
         BasicArrayList* idsWithTypeList = nullptr;
         const char* key = nullptr;
         BasicPlatormGeographicMapCellType* basicPlatormGeographicMapCellType = nullptr;
         while (EnumerationUtil_hasMoreElements(this->enumerationUtil, enumeration)) {
             key = ((const char*) EnumerationUtil_nextElement(this->enumerationUtil, enumeration));
             LogUtil_putF(this->base.logUtil, key, this, commonStrings->INIT);
-            idsWithTypeList = ((BasicArrayList*) ABHashtable_get(tileTypeToTileIdsMap, key));
+            idsWithTypeList = ((BasicArrayList*) Hashtable_get(tileTypeToTileIdsMap, key));
             basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType_new(idsWithTypeList);
             if ((strcmp(key, PLATFORM) == 0)) {
                 BLOCK_CELL_TYPE = basicPlatormGeographicMapCellType;

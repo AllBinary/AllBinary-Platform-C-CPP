@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct PickedUpLayerType PickedUpLayerType;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
-#include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
-#endif
 
 typedef struct PickedUpLayerTypeFactory PickedUpLayerTypeFactory;
 struct PickedUpLayerTypeFactory {
@@ -54,6 +51,10 @@ PickedUpLayerTypeFactory* PickedUpLayerTypeFactory_getInstance(void);
 void PickedUpLayerTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PickedUpLayerTypeFactory_register(void);
+
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERTYPEFACTORY_H

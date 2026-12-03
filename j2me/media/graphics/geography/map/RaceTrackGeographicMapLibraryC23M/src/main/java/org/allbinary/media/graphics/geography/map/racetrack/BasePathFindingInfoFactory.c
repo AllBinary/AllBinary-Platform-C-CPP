@@ -161,6 +161,30 @@
 #endif
 
 
+typedef struct RaceTrackGeographicMapCellPositionFactoryInitVisitor RaceTrackGeographicMapCellPositionFactoryInitVisitor;
+struct RaceTrackGeographicMapCellPositionFactoryInitVisitor {
+    GeographicMapCellPositionFactoryInitVisitorInterface GeographicMapCellPositionFactoryInitVisitorInterface_interface;
+    int32_t startLineId;
+    int32_t finishLineId;
+    BasePathFindingInfoFactory* pathFindingInfoFactory;
+    BasicGeographicMap* geographicMapInterface;
+    PathFindingInfo* pathFindingInfo;
+    int32_t** mapArray;
+};
+
+
+RaceTrackGeographicMapCellPositionFactoryInitVisitor* RaceTrackGeographicMapCellPositionFactoryInitVisitor_new(BasePathFindingInfoFactory* pathFindingInfoFactory, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray);
+        
+void RaceTrackGeographicMapCellPositionFactoryInitVisitor_init(RaceTrackGeographicMapCellPositionFactoryInitVisitor* this, BasePathFindingInfoFactory* pathFindingInfoFactory, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray);
+        
+void RaceTrackGeographicMapCellPositionFactoryInitVisitor_visit(RaceTrackGeographicMapCellPositionFactoryInitVisitor* this, AllBinaryTiledLayer* tiledLayer, GeographicMapCellPosition* cellPosition);
+#define RaceTrackGeographicMapCellPositionFactoryInitVisitor_new4 RaceTrackGeographicMapCellPositionFactoryInitVisitor_new
+#define RaceTrackGeographicMapCellPositionFactoryInitVisitor_init4 RaceTrackGeographicMapCellPositionFactoryInitVisitor_init
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void RaceTrackGeographicMapCellPositionFactoryInitVisitor_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void RaceTrackGeographicMapCellPositionFactoryInitVisitor_register(void);
+
 
 
 static void BasePathFindingInfoFactory_addStartPathFindingNode(BasePathFindingInfoFactory* this, PathFindingInfo* pathFindingInfo, GeographicMapCellPosition* startGeographicMapCellPosition);
@@ -208,7 +232,28 @@ BasePathFindingInfoFactory* BasePathFindingInfoFactory_new(void) {
 
 // throws Exception
 void BasePathFindingInfoFactory_initMethod(BasePathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, PathFindingInfo* pathFindingInfo, int32_t** mapArray) {
-        #if 0 /* Java local class: move it to file scope */
+        /* Java local class RaceTrackGeographicMapCellPositionFactoryInitVisitor: at file scope */
+        BasicGeographicMapCellPositionFactory_visit(BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface), RaceTrackGeographicMapCellPositionFactoryInitVisitor_new(this, geographicMapInterface, pathFindingInfo, mapArray));
+}
+
+
+// throws Exception
+static void BasePathFindingInfoFactory_addStartPathFindingNode(BasePathFindingInfoFactory* this, PathFindingInfo* pathFindingInfo, GeographicMapCellPosition* startGeographicMapCellPosition) {
+        PathFindingInfo_addStartPathFindingNode(pathFindingInfo, PathFindingNode_new(NullUtil_getInstance()->NULL_OBJECT, startGeographicMapCellPosition));
+}
+
+
+// throws Exception
+static void BasePathFindingInfoFactory_addEndPathFindingNode(BasePathFindingInfoFactory* this, PathFindingInfo* pathFindingInfo, GeographicMapCellPosition* endGeographicMapCellPosition) {
+        PathFindingInfo_addEndPathFindingNode(pathFindingInfo, PathFindingNode_new(NullUtil_getInstance()->NULL_OBJECT, endGeographicMapCellPosition));
+}
+
+
+// throws Exception
+PathFindingInfo* BasePathFindingInfoFactory_getInstancePathFindingInfo(BasePathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, int32_t** graphArray) {
+        java_throw(java_exception_new("RuntimeException", ""));
+}
+
 
         
         
@@ -285,29 +330,8 @@ static void RaceTrackGeographicMapCellPositionFactoryInitVisitor_initFields(Race
                     }
                 } JAVA_CATCH(Exception, e) {
                     CommonSeps* commonSeps = CommonSeps_getInstance();
-                    LogUtil_put(this->pathFindingInfoFactory->logUtil, java_string_of(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), row), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), column), "] in ["), java_array_length(this->mapArray)), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), java_array_length(this->mapArray[0])), commonSeps->BRACKET_CLOSE)), this, "visit", e);
-                    java_throw(e);
+                    LogUtil_put(this->pathFindingInfoFactory->logUtil, java_string_of(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_new(), commonSeps->BRACKET_OPEN), row), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), column), "] in ["), java_array_length(this->mapArray)), commonSeps->BRACKET_CLOSE), commonSeps->BRACKET_OPEN), java_array_length(this->mapArray[0])), commonSeps->BRACKET_CLOSE)), this, "visit", BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_e);
+                    java_throw(BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_e);
                 } JAVA_END_TRY;
         }
-#endif
-        BasicGeographicMapCellPositionFactory_visit(BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterface), RaceTrackGeographicMapCellPositionFactoryInitVisitor_new(this, geographicMapInterface, pathFindingInfo, mapArray));
-}
-
-
-// throws Exception
-static void BasePathFindingInfoFactory_addStartPathFindingNode(BasePathFindingInfoFactory* this, PathFindingInfo* pathFindingInfo, GeographicMapCellPosition* startGeographicMapCellPosition) {
-        PathFindingInfo_addStartPathFindingNode(pathFindingInfo, PathFindingNode_new(NullUtil_getInstance()->NULL_OBJECT, startGeographicMapCellPosition));
-}
-
-
-// throws Exception
-static void BasePathFindingInfoFactory_addEndPathFindingNode(BasePathFindingInfoFactory* this, PathFindingInfo* pathFindingInfo, GeographicMapCellPosition* endGeographicMapCellPosition) {
-        PathFindingInfo_addEndPathFindingNode(pathFindingInfo, PathFindingNode_new(NullUtil_getInstance()->NULL_OBJECT, endGeographicMapCellPosition));
-}
-
-
-// throws Exception
-PathFindingInfo* BasePathFindingInfoFactory_getInstancePathFindingInfo(BasePathFindingInfoFactory* this, BasicGeographicMap* geographicMapInterface, int32_t** graphArray) {
-        java_throw(java_exception_new("RuntimeException", ""));
-}
 

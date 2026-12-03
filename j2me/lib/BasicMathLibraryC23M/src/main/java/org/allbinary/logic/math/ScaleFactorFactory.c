@@ -21,6 +21,7 @@ void ScaleFactorFactory_register(void) {
     }
     registered = true;
     java_register_class("ScaleFactorFactory", nullptr);
+    java_register_method("ScaleFactorFactory", "<new>", (void*) ScaleFactorFactory_new);
 }
 
 static void ScaleFactorFactory_initFields(ScaleFactorFactory* this) {

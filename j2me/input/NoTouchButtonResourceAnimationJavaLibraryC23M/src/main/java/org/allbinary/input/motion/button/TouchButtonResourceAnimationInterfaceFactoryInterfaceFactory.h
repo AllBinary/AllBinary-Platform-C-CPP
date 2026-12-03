@@ -100,4 +100,5 @@ void TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_staticInit(voi
 void TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONRESOURCEANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H

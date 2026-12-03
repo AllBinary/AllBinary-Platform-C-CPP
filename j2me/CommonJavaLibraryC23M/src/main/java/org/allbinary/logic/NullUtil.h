@@ -53,4 +53,5 @@ void NullUtil_staticInit(void);
 void NullUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_NULLUTIL_H

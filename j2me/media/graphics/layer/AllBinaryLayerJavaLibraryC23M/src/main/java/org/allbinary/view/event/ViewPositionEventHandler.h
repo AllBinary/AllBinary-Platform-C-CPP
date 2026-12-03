@@ -35,9 +35,6 @@ typedef struct BasicEventHandler BasicEventHandler;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct ViewPositionEventHandler ViewPositionEventHandler;
 struct ViewPositionEventHandler {
@@ -88,6 +85,10 @@ void ViewPositionEventHandler_process(ViewPositionEventHandler* this, AllBinaryE
 void ViewPositionEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ViewPositionEventHandler_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_VIEW_EVENT_VIEWPOSITIONEVENTHANDLER_H

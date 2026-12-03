@@ -101,7 +101,6 @@ this->activeCommands->clear();
                         
                         
                         return this->activeCommands;
-    
 }
 
 
@@ -113,7 +112,6 @@ this->activeCommands->clear();
                         
                         
                         return this->diagonalMotionGestureAllowed;
-    
 }
 
 
@@ -125,7 +123,6 @@ this->activeCommands->clear();
                         
                         
                         return this->executingActions;
-    
 }
 
 
@@ -149,7 +146,6 @@ this->diagonalMotionGestureAllowed= diagonalMotionGestureAllowed;
                         
                         
                         return this->diagonalTolerance;
-    
 }
 
 
@@ -167,7 +163,6 @@ this->diagonalTolerance= diagonalTolerance;
                         
                         
                         return this->minimumMotionGesture;
-    
 }
 
 
@@ -185,7 +180,6 @@ this->minimumMotionGesture= minimumMotionGesture;
                         
                         
                         return this->button;
-    
 }
 
 
@@ -203,7 +197,6 @@ this->button= button;
                         
                         
                         return this->color;
-    
 }
 
 
@@ -221,7 +214,6 @@ this->color= color;
                         
                         
                         return this->mouseButtonMask;
-    
 }
 
 

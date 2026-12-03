@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/ClientInformation.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/ClientInformation.h")
+#include "org/allbinary/logic/system/security/licensing/ClientInformation.h"
+#elif __has_include("ClientInformation.h")
+#include "ClientInformation.h"
+#endif
 // This is the information sent to the license server
 
 AbeClientInformation::AbeClientInformation(std::string name, std::string version, std::string specialName, std::string shortName) : ClientInformation(name, version, specialName, shortName), logUtil(LogUtil::getInstance()){
@@ -107,7 +111,7 @@ this->setLicenseServers(licenseInitInfo->getServerList());
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;
     
 
-                        if(stringValidationUtil->isEmpty(this->getLicenseId()))
+                        if(JavaString::isEmpty(stringValidationUtil, this->getLicenseId()))
                         
                                     {
                                     

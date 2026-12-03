@@ -64,4 +64,5 @@ void CompositeSound_staticInit(void);
 void CompositeSound_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_COMPOSITESOUND_H

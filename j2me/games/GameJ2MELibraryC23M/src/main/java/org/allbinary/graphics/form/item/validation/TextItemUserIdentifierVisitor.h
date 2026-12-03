@@ -31,9 +31,6 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct StringValidationUtil StringValidationUtil;
 typedef struct Visitor Visitor;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 
 typedef struct TextItemUserIdentifierVisitor TextItemUserIdentifierVisitor;
@@ -59,6 +56,10 @@ bool TextItemUserIdentifierVisitor_isLetter(TextItemUserIdentifierVisitor* this,
 void TextItemUserIdentifierVisitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TextItemUserIdentifierVisitor_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_TEXTITEMUSERIDENTIFIERVISITOR_H

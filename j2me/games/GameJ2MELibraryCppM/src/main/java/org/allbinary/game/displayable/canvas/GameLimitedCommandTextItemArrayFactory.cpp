@@ -75,7 +75,6 @@ GameLimitedCommandTextItemArrayFactory* GameLimitedCommandTextItemArrayFactory::
                         
                         
                         return GameLimitedCommandTextItemArrayFactory::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ GameLimitedCommandTextItemArrayFactory* GameLimitedCommandTextItemArrayFactory::
                         
                         
                         return this->commandTextItemArrayFactory;
-    
 }
 
 

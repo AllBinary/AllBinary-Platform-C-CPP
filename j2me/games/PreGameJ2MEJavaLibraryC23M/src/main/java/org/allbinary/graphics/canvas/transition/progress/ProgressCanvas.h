@@ -51,30 +51,9 @@ typedef struct StringUtil StringUtil;
 typedef struct AllBinaryMidlet AllBinaryMidlet;
 typedef struct PathFindingThreadPool PathFindingThreadPool;
 typedef struct ThreadPool ThreadPool;
-#if __has_include("org/allbinary/canvas/Processor.h")
-#include "org/allbinary/canvas/Processor.h"
-#endif
 #include "org/allbinary/canvas/RunnableCanvas.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/graphics/form/item/ABCustomGaugeItem.h")
-#include "org/allbinary/graphics/form/item/ABCustomGaugeItem.h"
-#endif
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
-#if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
-#include "org/allbinary/midlet/AllBinaryMidlet.h"
-#endif
-#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h")
-#include "org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h"
-#endif
 
 typedef struct ProgressCanvas ProgressCanvas;
 struct ProgressCanvas {
@@ -455,6 +434,28 @@ bool ProgressCanvas_isBackground(ProgressCanvas* this);
 void ProgressCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ProgressCanvas_register(void);
+
+#if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABCustomGaugeItem.h")
+#include "org/allbinary/graphics/form/item/ABCustomGaugeItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
+#include "org/allbinary/midlet/AllBinaryMidlet.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSCANVAS_H

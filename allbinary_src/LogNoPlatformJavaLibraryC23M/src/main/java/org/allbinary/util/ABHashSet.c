@@ -18,6 +18,7 @@ void ABHashSet_register(void) {
     }
     registered = true;
     java_register_class("ABHashSet", "HashSet");
+    java_register_method("ABHashSet", "<new>", (void*) ABHashSet_new);
 }
 
 void ABHashSet_init(ABHashSet* this) {

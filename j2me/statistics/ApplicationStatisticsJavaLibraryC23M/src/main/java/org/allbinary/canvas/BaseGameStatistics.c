@@ -47,6 +47,7 @@ void BaseGameStatistics_register(void) {
     }
     registered = true;
     java_register_class("BaseGameStatistics", nullptr);
+    java_register_method("BaseGameStatistics", "<new>", (void*) BaseGameStatistics_new);
     java_register_method("BaseGameStatistics", "init", (void*) BaseGameStatistics_initMethod);
     java_register_method("BaseGameStatistics", "add", (void*) BaseGameStatistics_add);
     java_register_method("BaseGameStatistics", "process", (void*) BaseGameStatistics_process);

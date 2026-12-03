@@ -69,21 +69,21 @@ void HighScoresCanvasInputProcessor_close(HighScoresCanvasInputProcessor* this) 
 // synchronized
 void HighScoresCanvasInputProcessor_onPressGameKeyEvent(HighScoresCanvasInputProcessor* this, GameKeyEvent* gameKeyEvent) {
         PlayerGameInput_onPressGameKeyEvent((&this->base), gameKeyEvent);
-        GameInput_update(this);
+        GameInput_update((void*) this);
 }
 
 
 // synchronized
 void HighScoresCanvasInputProcessor_onDownGameKeyEvent(HighScoresCanvasInputProcessor* this, GameKeyEvent* gameKeyEvent) {
         PlayerGameInput_onDownGameKeyEvent((&this->base), gameKeyEvent);
-        GameInput_update(this);
+        GameInput_update((void*) this);
 }
 
 
 // synchronized
 void HighScoresCanvasInputProcessor_onUpGameKeyEvent(HighScoresCanvasInputProcessor* this, GameKeyEvent* gameKeyEvent) {
         PlayerGameInput_onUpGameKeyEvent((&this->base), gameKeyEvent);
-        GameInput_update(this);
+        GameInput_update((void*) this);
 }
 
 

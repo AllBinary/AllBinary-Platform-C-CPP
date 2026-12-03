@@ -33,21 +33,10 @@ typedef struct LogUtil LogUtil;
 typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
 typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
-#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicGeographicMapCellPositionFactory BasicGeographicMapCellPositionFactory;
 struct BasicGeographicMapCellPositionFactory {
@@ -86,3 +75,27 @@ void BasicGeographicMapCellPositionFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_BASICGEOGRAPHICMAPCELLPOSITIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_BASICGEOGRAPHICMAPCELLPOSITIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_BASICGEOGRAPHICMAPCELLPOSITIONFACTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_BASICGEOGRAPHICMAPCELLPOSITIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

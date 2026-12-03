@@ -47,4 +47,5 @@ void CanvasUtil_staticInit(void);
 void CanvasUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_CANVASUTIL_H

@@ -22,6 +22,7 @@ void PrimaryPlayerQueueFactory_register(void) {
     }
     registered = true;
     java_register_class("PrimaryPlayerQueueFactory", nullptr);
+    java_register_method("PrimaryPlayerQueueFactory", "<new>", (void*) PrimaryPlayerQueueFactory_new);
 }
 
 void PrimaryPlayerQueueFactory_init(PrimaryPlayerQueueFactory* this) {

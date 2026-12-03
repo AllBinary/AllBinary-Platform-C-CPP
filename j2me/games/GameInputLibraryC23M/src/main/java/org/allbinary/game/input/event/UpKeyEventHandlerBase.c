@@ -41,6 +41,7 @@ void UpKeyEventHandlerBase_register(void) {
     }
     registered = true;
     java_register_class("UpKeyEventHandlerBase", "BasicEventHandler");
+    java_register_method("UpKeyEventHandlerBase", "<new>", (void*) UpKeyEventHandlerBase_new);
     java_register_method("UpKeyEventHandlerBase", "addListener", (void*) UpKeyEventHandlerBase_addListener);
     java_register_method("UpKeyEventHandlerBase", "removeAllListeners", (void*) UpKeyEventHandlerBase_removeAllListeners);
     java_register_method("UpKeyEventHandlerBase", "removeListenerSingleThreaded", (void*) UpKeyEventHandlerBase_removeListenerSingleThreaded);

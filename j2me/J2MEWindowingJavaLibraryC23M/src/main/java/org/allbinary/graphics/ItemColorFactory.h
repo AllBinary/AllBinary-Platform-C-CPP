@@ -44,4 +44,5 @@ void ItemColorFactory_staticInit(void);
 void ItemColorFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_ITEMCOLORFACTORY_H

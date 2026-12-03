@@ -61,10 +61,26 @@ class ABCustomItem;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScrollSelectionFormNoneFactory;
+        #if !__has_include("org/allbinary/graphics/form/ScrollSelectionFormNoneFactory.h") && __has_include("ScrollSelectionFormNoneFactory.h")
+#include "ScrollSelectionFormNoneFactory.h"
+#else
+class ScrollSelectionFormNoneFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/form/CommandCurrentSelectionForm.h") && __has_include("CommandCurrentSelectionForm.h")
+#include "CommandCurrentSelectionForm.h"
+#else
 class CommandCurrentSelectionForm;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ScrollSelectionForm.h") && __has_include("ScrollSelectionForm.h")
+#include "ScrollSelectionForm.h"
+#else
 class ScrollSelectionForm;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormType.h") && __has_include("FormType.h")
+#include "FormType.h"
+#else
 class FormType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

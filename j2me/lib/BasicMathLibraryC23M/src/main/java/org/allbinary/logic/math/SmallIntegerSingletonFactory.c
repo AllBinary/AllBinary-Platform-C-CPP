@@ -47,6 +47,7 @@ void SmallIntegerSingletonFactory_register(void) {
     }
     registered = true;
     java_register_class("SmallIntegerSingletonFactory", nullptr);
+    java_register_method("SmallIntegerSingletonFactory", "<new>", (void*) SmallIntegerSingletonFactory_new);
     java_register_method("SmallIntegerSingletonFactory", "getMin", (void*) SmallIntegerSingletonFactory_getMin);
     java_register_method("SmallIntegerSingletonFactory", "getMinAllowed", (void*) SmallIntegerSingletonFactory_getMinAllowed);
     java_register_method("SmallIntegerSingletonFactory", "initWithRange", (void*) SmallIntegerSingletonFactory_initWithRange);

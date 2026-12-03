@@ -76,7 +76,6 @@ ThreadUtil* ThreadUtil::instance = ThreadUtil::instance_owner();
                         
                         
                         return ThreadUtil::instance;
-    
 }
 
 
@@ -94,7 +93,6 @@ ThreadUtil* ThreadUtil::instance = ThreadUtil::instance_owner();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -106,7 +104,6 @@ ThreadUtil* ThreadUtil::instance = ThreadUtil::instance_owner();
                         
                         
                         return false;
-    
 
                         }
                             

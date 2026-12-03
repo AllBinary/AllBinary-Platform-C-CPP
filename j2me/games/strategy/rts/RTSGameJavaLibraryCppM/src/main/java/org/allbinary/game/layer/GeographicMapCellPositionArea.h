@@ -99,6 +99,7 @@ public: GeographicMapCellPositionArea(AllBinaryLayer* layerInterface);
 
     public: GeographicMapCellPosition* getNextSurroundingGeographicMapCellPosition();
 
+
 };
 
             

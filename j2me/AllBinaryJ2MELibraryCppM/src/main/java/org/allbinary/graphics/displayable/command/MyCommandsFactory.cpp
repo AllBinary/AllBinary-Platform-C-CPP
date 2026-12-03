@@ -72,7 +72,6 @@ MyCommandsFactory* MyCommandsFactory::instance = MyCommandsFactory::instance_own
                         
                         
                         return MyCommandsFactory::instance;
-    
 }
 
 

@@ -23,6 +23,7 @@ void NullOutputStream_register(void) {
     }
     registered = true;
     java_register_class("NullOutputStream", "OutputStream");
+    java_register_method("NullOutputStream", "<new>", (void*) NullOutputStream_new);
     java_register_method("NullOutputStream", "write", (void*) NullOutputStream_write2);
     java_register_method("NullOutputStream", "write@2", (void*) NullOutputStream_write2);
     java_register_method("NullOutputStream", "write@4", (void*) NullOutputStream_write4);

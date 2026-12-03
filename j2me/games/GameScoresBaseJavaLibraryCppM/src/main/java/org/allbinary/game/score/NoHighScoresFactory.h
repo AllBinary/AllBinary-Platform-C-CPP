@@ -55,10 +55,26 @@ class LogUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/score/HighScoresBase.h"
+#if !__has_include("org/allbinary/game/score/HighScores.h") && __has_include("HighScores.h")
+#include "HighScores.h"
+#else
 class HighScores;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScoresResultsListener.h") && __has_include("HighScoresResultsListener.h")
+#include "HighScoresResultsListener.h"
+#else
 class HighScoresResultsListener;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScoresHelperBase.h") && __has_include("HighScoresHelperBase.h")
+#include "HighScoresHelperBase.h"
+#else
 class HighScoresHelperBase;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h") && __has_include("HighScoresHelperBaseInterface.h")
+#include "HighScoresHelperBaseInterface.h"
+#else
 class HighScoresHelperBaseInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -80,6 +96,7 @@ private: NoHighScoresFactory();
     public: void fetchHighScores(GameInfo* gameInfo, HighScoresResultsListener* highScoresResultsListener);
 
     public: HighScoresHelperBaseInterface* createHighScoresHelper();
+
 
 };
 

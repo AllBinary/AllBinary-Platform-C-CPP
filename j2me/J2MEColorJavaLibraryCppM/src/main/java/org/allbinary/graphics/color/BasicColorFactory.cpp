@@ -66,8 +66,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColor.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#elif __has_include("BasicColor.h")
+#include "BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorUtil.h")
 #include "org/allbinary/graphics/color/BasicColorUtil.h"
+#elif __has_include("BasicColorUtil.h")
+#include "BasicColorUtil.h"
+#endif
 
 
 BasicColorFactory::BasicColorFactory() : NULL_COLOR(this->createInstanceARGB(255, 255, 255, 255, "null color")), TAN(this->createInstance(0xE9D8B5)), SKIN_PINK(this->createInstance(0xFDCECE)), RED(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0xFF0000, "red")), LIGHT_RED(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0xFFA0A0, "light red")), DARK_GREEN(this->createInstance(0x00FF00)), GREEN(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0x00DD00, "green")), LIGHT_GREEN(this->createInstance(0x007700)), PURPLE(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0x400040, "purple")), BLUE(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0x0000FF, "blue")), LIGHT_BLUE(this->createInstance(0x00aaff)), VERY_LIGHT_BLUE(this->createInstance(0x000033)), PUCE(this->createInstance(0xFF00AA)), AQUA(this->createInstance(0x00FFFF)), YELLOW(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0xFFFF00, "yellow")), PINK(this->createInstance(0xFF00FF)), BLACK(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0x000000, "black")), GREY(this->createInstanceAN(BasicColorUtil::getInstance()->ALPHA, 0xAAAAAA, "grey")), LIGHT_GREY(this->createInstance(0xC0C0C0)), DARK_GREY(this->createInstance(0x404040)), ORANGE(this->createInstance(0xe07718)), BROWN(this->createInstance(0x956B00)), WHITE(this->createInstance(0xFFFFFF)), TRANSPARENT_COLOR(this->createInstanceAN(0x00000000, 0x000000, StringUtil::getInstance()->EMPTY_STRING)), TRANSPARENT_GREY(this->createInstanceAN(0x52000000, 0xECECEC, StringUtil::getInstance()->EMPTY_STRING)), TRANSPARENT_BLACK(this->createInstanceAN(0x52000000, 0x000000, StringUtil::getInstance()->EMPTY_STRING)), TRANSPARENT_RED(this->createInstanceAN(0x52000000, 0xFF0000, StringUtil::getInstance()->EMPTY_STRING)), CLEAR_COLOR(this->BLACK), BORDER_COLOR(this->WHITE) {
@@ -83,7 +91,6 @@ BasicColorFactory* BasicColorFactory::instance = BasicColorFactory::instance_own
                         
                         
                         return BasicColorFactory::instance;
-    
 }
 
 
@@ -95,7 +102,6 @@ BasicColorFactory* BasicColorFactory::instance = BasicColorFactory::instance_own
                         
                         
                         return new BasicColor(BasicColorUtil::getInstance()->ALPHA, value, StringUtil::getInstance()->EMPTY_STRING);
-    
 }
 
 
@@ -107,7 +113,6 @@ BasicColorFactory* BasicColorFactory::instance = BasicColorFactory::instance_own
                         
                         
                         return new BasicColor(alphaValue, value, StringUtil::getInstance()->EMPTY_STRING);
-    
 }
 
 
@@ -119,7 +124,6 @@ BasicColorFactory* BasicColorFactory::instance = BasicColorFactory::instance_own
                         
                         
                         return new BasicColor(alphaValue, value, name);
-    
 }
 
 
@@ -134,7 +138,6 @@ BasicColorFactory* BasicColorFactory::instance = BasicColorFactory::instance_own
                         
                         
                         return new BasicColor(alphaValue, ((alphaValue<<24)&ALPHA_MASK) +((r<<16)&0x00FF0000) +((g<<8)&0x0000FF00) +(b&0x000000FF), StringUtil::getInstance()->EMPTY_STRING);
-    
 }
 
 

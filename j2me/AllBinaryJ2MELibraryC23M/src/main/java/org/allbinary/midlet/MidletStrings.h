@@ -42,4 +42,5 @@ void MidletStrings_staticInit(void);
 void MidletStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MIDLET_MIDLETSTRINGS_H

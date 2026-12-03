@@ -44,4 +44,5 @@ static inline const char* HardwareComponentInterface_toString(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_HARDWARECOMPONENTINTERFACE_H

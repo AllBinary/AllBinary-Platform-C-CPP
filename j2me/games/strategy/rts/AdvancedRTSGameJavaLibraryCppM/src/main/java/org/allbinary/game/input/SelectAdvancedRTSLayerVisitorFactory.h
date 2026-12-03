@@ -54,8 +54,16 @@ class Visitor;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#if !__has_include("org/allbinary/game/input/SelectAdvancedRTSLayerVisitor.h") && __has_include("SelectAdvancedRTSLayerVisitor.h")
+#include "SelectAdvancedRTSLayerVisitor.h"
+#else
 class SelectAdvancedRTSLayerVisitor;
+#endif
+#if !__has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h") && __has_include("SelectedRTSLayersPlayerGameInput.h")
+#include "SelectedRTSLayersPlayerGameInput.h"
+#else
 class SelectedRTSLayersPlayerGameInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -74,9 +74,17 @@ class TimeDelayHelper;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/GameInputProcessorInterface.h"
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#if !__has_include("org/allbinary/game/input/PlayerGameInput.h") && __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#else
 class PlayerGameInput;
+#endif
 //class MapSelectionRunnable;
+#if !__has_include("org/allbinary/game/input/GameInputProcessorComposite.h") && __has_include("GameInputProcessorComposite.h")
+#include "GameInputProcessorComposite.h"
+#else
 class GameInputProcessorComposite;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -104,11 +112,12 @@ public: class MapSelectionRunnable: public ABRunnable {
 
     public: MapSelectionGameInputProcessor* outer = nullptr;
 
-    private: MapSelectionGameInputProcessor* inputProcessor;
+    public: MapSelectionGameInputProcessor* inputProcessor;
 
 public: MapSelectionRunnable(MapSelectionGameInputProcessor* inputProcessor);
 
     public: void run();
+
 
 };
 
@@ -134,6 +143,7 @@ public: MapSelectionGameInputProcessor(AllBinaryGameCanvas* gameCanvas, MultiLev
     public: std::string getName();
 
     public: PlayerGameInput* getPlayerGameInput();
+
 
 };
 

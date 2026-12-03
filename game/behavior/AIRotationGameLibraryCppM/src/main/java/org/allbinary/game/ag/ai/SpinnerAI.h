@@ -76,6 +76,7 @@ public: SpinnerAI(std::vector<int32_t> direction, AllBinaryLayer* ownerLayerInte
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

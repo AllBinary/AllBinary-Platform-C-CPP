@@ -42,4 +42,5 @@ static inline void AnimationListener_onEnd(void* this) {
 #define AnimationListener_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ANIMATIONLISTENER_H

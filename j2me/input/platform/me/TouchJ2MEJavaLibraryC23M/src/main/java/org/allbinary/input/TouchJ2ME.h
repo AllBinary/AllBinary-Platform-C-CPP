@@ -31,12 +31,6 @@ typedef struct GameMotionGestureListener GameMotionGestureListener;
 typedef struct MotionGestureReceiveInterfaceFactory MotionGestureReceiveInterfaceFactory;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/input/motion/AllMotionRecognizer.h")
-#include "org/allbinary/input/motion/AllMotionRecognizer.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 //TouchJ2ME
 typedef struct TouchJ2ME TouchJ2ME;
@@ -62,6 +56,13 @@ void TouchJ2ME_pointerReleased(TouchJ2ME* this, int32_t x, int32_t y);
 void TouchJ2ME_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchJ2ME_register(void);
+
+#if __has_include("org/allbinary/input/motion/AllMotionRecognizer.h")
+#include "org/allbinary/input/motion/AllMotionRecognizer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_TOUCHJ2ME_H

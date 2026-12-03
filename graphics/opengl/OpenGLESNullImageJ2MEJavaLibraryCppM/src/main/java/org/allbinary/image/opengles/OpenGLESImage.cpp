@@ -86,8 +86,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h")
+#include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#elif __has_include("OpenGLSurfaceChangedInterface.h")
+#include "OpenGLSurfaceChangedInterface.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h")
 #include "org/allbinary/image/opengles/OpenGLESImageProperties.h"
+#elif __has_include("OpenGLESImageProperties.h")
+#include "OpenGLESImageProperties.h"
+#endif
 //OpenGLESNullImageJ2MEJavaLibrary
 auto OpenGLESImage::NULL_OPENGL_IMAGE_owner() -> OpenGLESImage* { static std::unique_ptr<OpenGLESImage> value(new OpenGLESImage(NullImage::NULL_IMAGE, PlatformBitmapBaseFactory::NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory::NULL_PLATFORM_TEXTURE_BASE_FACTORY)); return value.get(); }
 OpenGLESImage* OpenGLESImage::NULL_OPENGL_IMAGE = OpenGLESImage::NULL_OPENGL_IMAGE_owner();
@@ -120,7 +128,6 @@ this->textureFactory= textureFactory;
                         
                         
                         return false;
-    
 }
 
 
@@ -140,7 +147,6 @@ this->textureFactory= textureFactory;
                         
                         
                         return OpenGLESImage::TYPE;
-    
 }
 
 

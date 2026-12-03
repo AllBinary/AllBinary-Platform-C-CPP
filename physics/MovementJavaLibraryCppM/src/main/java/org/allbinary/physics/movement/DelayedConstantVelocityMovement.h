@@ -75,6 +75,7 @@ public: DelayedConstantVelocityMovement(BasicDecimal* basicDecimal, BasicVelocit
             
     public: void process(AllBinaryGameLayer* layer);
 
+
 };
 
             

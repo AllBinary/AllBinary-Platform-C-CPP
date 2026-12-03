@@ -54,7 +54,11 @@ class NullUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h") && __has_include("GeographicMapCellHistory.h")
+#include "GeographicMapCellHistory.h"
+#else
 class GeographicMapCellHistory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +75,7 @@ public: GeographicMapCellHistoryProgress(std::vector<GeographicMapCellHistory*> 
     public: void init();
 
     public: bool isAnyProgress();
+
 
 };
 

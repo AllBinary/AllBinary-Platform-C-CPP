@@ -38,4 +38,5 @@ void BasicEventListenerInterface_staticInit(void);
 #define BasicEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_BASICEVENTLISTENERINTERFACE_H

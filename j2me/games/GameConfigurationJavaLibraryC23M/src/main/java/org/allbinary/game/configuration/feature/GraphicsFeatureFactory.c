@@ -27,6 +27,7 @@ void GraphicsFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("GraphicsFeatureFactory", nullptr);
+    java_register_method("GraphicsFeatureFactory", "<new>", (void*) GraphicsFeatureFactory_new);
 }
 
 static void GraphicsFeatureFactory_initFields(GraphicsFeatureFactory* this) {

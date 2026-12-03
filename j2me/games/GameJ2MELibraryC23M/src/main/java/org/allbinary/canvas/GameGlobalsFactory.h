@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GPoint GPoint;
 typedef struct PointFactory PointFactory;
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct GameGlobalsFactory GameGlobalsFactory;
@@ -48,6 +45,10 @@ GameGlobalsFactory* GameGlobalsFactory_getInstance(void);
 void GameGlobalsFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameGlobalsFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_CANVAS_GAMEGLOBALSFACTORY_H

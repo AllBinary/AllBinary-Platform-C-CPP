@@ -22,6 +22,7 @@ void J2MEUtil_register(void) {
     }
     registered = true;
     java_register_class("J2MEUtil", nullptr);
+    java_register_method("J2MEUtil", "<new>", (void*) J2MEUtil_new);
 }
 
 

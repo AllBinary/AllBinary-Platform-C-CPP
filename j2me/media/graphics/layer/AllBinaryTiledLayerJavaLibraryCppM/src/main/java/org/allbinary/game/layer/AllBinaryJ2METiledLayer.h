@@ -99,6 +99,7 @@ public: AllBinaryJ2METiledLayer(int32_t dataId, TiledLayer* tiledLayer, std::vec
 
     public: int32_t getAnimatedTile(int32_t animationTileIndex);
 
+
 };
 
             

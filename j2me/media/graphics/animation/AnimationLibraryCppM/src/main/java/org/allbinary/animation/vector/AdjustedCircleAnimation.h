@@ -77,6 +77,7 @@ public: AdjustedCircleAnimation(int32_t width, int32_t height, BasicColor* basic
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

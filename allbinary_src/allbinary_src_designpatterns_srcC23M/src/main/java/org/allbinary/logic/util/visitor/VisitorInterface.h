@@ -39,4 +39,5 @@ static inline void* VisitorInterface_visit(void* this, void* anyType) {
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_VISITOR_VISITORINTERFACE_H

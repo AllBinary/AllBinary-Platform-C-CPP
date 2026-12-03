@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/GameMidletEventListener.h"
+        #if __has_include("org/allbinary/game/midlet/GameMidletEventListener.h")
+#include "org/allbinary/game/midlet/GameMidletEventListener.h"
+#elif __has_include("GameMidletEventListener.h")
+#include "GameMidletEventListener.h"
+#endif
 
 auto GameMidletEventHandler::gameKeyEventHandler_owner() -> GameMidletEventHandler* { static std::unique_ptr<GameMidletEventHandler> value(new GameMidletEventHandler()); return value.get(); }
 GameMidletEventHandler* GameMidletEventHandler::gameKeyEventHandler = GameMidletEventHandler::gameKeyEventHandler_owner();
@@ -80,7 +84,6 @@ GameMidletEventHandler::GameMidletEventHandler(){
                         
                         
                         return GameMidletEventHandler::gameKeyEventHandler;
-    
 }
 
 

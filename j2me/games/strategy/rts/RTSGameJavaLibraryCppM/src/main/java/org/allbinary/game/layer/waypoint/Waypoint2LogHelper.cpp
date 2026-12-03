@@ -81,7 +81,6 @@ Waypoint2LogHelper* Waypoint2LogHelper::instance = Waypoint2LogHelper::instance_
                         
                         
                         return Waypoint2LogHelper::instance;
-    
 }
 
 

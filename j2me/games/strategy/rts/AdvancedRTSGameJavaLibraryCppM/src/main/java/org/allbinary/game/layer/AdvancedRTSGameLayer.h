@@ -98,13 +98,46 @@ class ViewPositionBase;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/RTSLayer.h"
+#if !__has_include("org/allbinary/game/layer/NullPathFindingLayer.h") && __has_include("NullPathFindingLayer.h")
+#include "NullPathFindingLayer.h"
+#else
 class NullPathFindingLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/AdvancedRTSProperties.h") && __has_include("AdvancedRTSProperties.h")
+#include "AdvancedRTSProperties.h"
+#else
 class AdvancedRTSProperties;
+#endif
+#if !__has_include("org/allbinary/game/layer/PathFindingLayerInterface.h") && __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#else
 class PathFindingLayerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/WaypointBehaviorBase.h") && __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#else
 class WaypointBehaviorBase;
+#endif
+#if !__has_include("org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface.h") && __has_include("AdvancedRTSPlayerLayerInterface.h")
+#include "AdvancedRTSPlayerLayerInterface.h"
+#else
 class AdvancedRTSPlayerLayerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h") && __has_include("RTSPlayerLayerInterface.h")
+#include "RTSPlayerLayerInterface.h"
+#else
 class RTSPlayerLayerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSLayerUtil.h") && __has_include("RTSLayerUtil.h")
+#include "RTSLayerUtil.h"
+#else
 class RTSLayerUtil;
+#endif
+#if !__has_include("org/allbinary/game/layer/AllBinaryEventObject.h") && __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#else
+class AllBinaryEventObject;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -171,6 +204,9 @@ public: AdvancedRTSGameLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* 
     /*protected*/ public: void setSelected(bool selected);
 
     public: void onDestroyed(DestroyedEvent* destroyedEvent);
+
+    public: using RTSLayer::onEvent;
+    public: void onEvent(AllBinaryEventObject* eventObject) override { return RTSLayer::onEvent(eventObject); } //inherited interface method
 
 };
 
@@ -334,6 +370,9 @@ public: AdvancedRTSGameLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* 
 #endif
 #if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
 #include "org/allbinary/game/layer/RTSLayerUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryEventObject.h")
+#include "org/allbinary/game/layer/AllBinaryEventObject.h"
 #endif
 
         #endif

@@ -30,9 +30,6 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/DataOutputStream.h"
-#if __has_include("org/allbinary/game/GameInfo.h")
-#include "org/allbinary/game/GameInfo.h"
-#endif
 #include "java/lang/Long.h"
 
 typedef struct HighScore HighScore;
@@ -70,6 +67,10 @@ const char* HighScore_toString(HighScore* this);
 void HighScore_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScore_register(void);
+
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
 
 #if __has_include("org/allbinary/game/GameInfo.h")
 #include "org/allbinary/game/GameInfo.h"

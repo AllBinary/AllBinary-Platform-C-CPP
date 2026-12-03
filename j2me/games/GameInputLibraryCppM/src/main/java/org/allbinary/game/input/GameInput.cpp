@@ -97,7 +97,6 @@ this->isRemoveDuplicateKeyPresses= Features::getInstance()->isFeature(InputFeatu
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -137,7 +136,6 @@ this->removalGameKeyEventList->add(gameKeyEvent);
                         
                         
                         return this->removalGameKeyEventList->contains(gameKeyEvent);;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -159,7 +157,7 @@ this->gameKeyEventList->clear();
 
 
 
-
+        
                         for (
     int32_t index = list->size();--index >= 0; )
         {
@@ -193,7 +191,7 @@ gameKeyEvent= dynamic_cast<GameKeyEvent*>(list->objectArray[index]);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -203,7 +201,7 @@ gameKeyEvent= dynamic_cast<GameKeyEvent*>(list->objectArray[index]);
 
 
 
-
+        
                         for (
     int32_t index2 = list->size();--index2 >= 0; )
         {
@@ -233,7 +231,6 @@ removeList->clear();
                         
                         
                         return this->removalGameKeyEventList;
-    
 }
 
 
@@ -245,7 +242,6 @@ removeList->clear();
                         
                         
                         return this->gameKeyEventList;
-    
 }
 
 

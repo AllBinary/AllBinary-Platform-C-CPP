@@ -31,6 +31,7 @@ void AnimationFactorySpriteScaleUtil_register(void) {
     }
     registered = true;
     java_register_class("AnimationFactorySpriteScaleUtil", nullptr);
+    java_register_method("AnimationFactorySpriteScaleUtil", "<new>", (void*) AnimationFactorySpriteScaleUtil_new);
     java_register_method("AnimationFactorySpriteScaleUtil", "createImage", (void*) AnimationFactorySpriteScaleUtil_createImage);
 }
 

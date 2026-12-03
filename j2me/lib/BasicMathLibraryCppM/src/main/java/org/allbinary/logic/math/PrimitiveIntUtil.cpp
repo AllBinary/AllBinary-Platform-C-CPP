@@ -73,7 +73,6 @@ PrimitiveIntUtil::PrimitiveIntUtil(){
                         
                         
                         return NullUtil::getInstance()->NULL_INT_ARRAY;
-    
 }
 
 
@@ -85,7 +84,6 @@ PrimitiveIntUtil::PrimitiveIntUtil(){
                         
                         
                         return NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY;
-    
 }
 
 

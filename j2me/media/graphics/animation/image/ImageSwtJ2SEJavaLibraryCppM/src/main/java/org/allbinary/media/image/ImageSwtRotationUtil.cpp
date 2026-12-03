@@ -50,13 +50,16 @@
 #include <org/allbinary/string/CommonStrings.h>
 
       
-#include <org/eclipse/swt/SWT.h>
+#include <org/eclipse/swt/EclipseSWT.h>
 
       
-#include <org/eclipse/swt/graphics/GC.h>
+#include <org/eclipse/swt/graphics/EclipseGC.h>
 
       
-#include <org/eclipse/swt/graphics/ImageData.h>
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
+
+      
+#include <org/eclipse/swt/graphics/EclipseImage.h>
 
       
 
@@ -77,8 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/image/ImageUtil.h"
-#include "org/allbinary/media/image/Image.h"
+        #if __has_include("org/allbinary/media/image/ImageUtil.h")
+#include "org/allbinary/media/image/ImageUtil.h"
+#elif __has_include("ImageUtil.h")
+#include "ImageUtil.h"
+#endif
 
 auto ImageSwtRotationUtil::instance_owner() -> ImageSwtRotationUtil* { static std::unique_ptr<ImageSwtRotationUtil> value(new ImageSwtRotationUtil()); return value.get(); }
 ImageSwtRotationUtil* ImageSwtRotationUtil::instance = ImageSwtRotationUtil::instance_owner();
@@ -91,7 +97,6 @@ ImageSwtRotationUtil* ImageSwtRotationUtil::instance = ImageSwtRotationUtil::ins
                         
                         
                         return ImageSwtRotationUtil::instance;
-    
 }
 
 
@@ -99,7 +104,7 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
 }
 
 
-    auto ImageSwtRotationUtil::getRotatedImage(org::eclipse::swt::graphics::Image* bufferedImage, int32_t totalAngle) -> org::eclipse::swt::graphics::Image*{
+    auto ImageSwtRotationUtil::getRotatedImage(EclipseImage* bufferedImage, int32_t totalAngle) -> EclipseImage*{
 
                         if(!this->features->isFeature(this->gameFeatureFactory->POST_IMAGE_LOADING_MODIFICATION))
                         
@@ -113,7 +118,6 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
                         
                         
                         return bufferedImage;
-    
 
                                     }
                                 
@@ -124,11 +128,10 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
                         
                         
                         return bufferedImage;
-    
 }
 
 
-    auto ImageSwtRotationUtil::getRotatedImage2(org::eclipse::swt::graphics::Image* bufferedImage, org::eclipse::swt::graphics::Image* newBufferedImage, GC* gc, float angle) -> org::eclipse::swt::graphics::Image*{
+    auto ImageSwtRotationUtil::getRotatedImage2(EclipseImage* bufferedImage, EclipseImage* newBufferedImage, EclipseGC* gc, float angle) -> EclipseImage*{
 
                         if(!this->features->isFeature(this->gameFeatureFactory->POST_IMAGE_LOADING_MODIFICATION))
                         
@@ -142,7 +145,6 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
                         
                         
                         return bufferedImage;
-    
 
                                     }
                                 
@@ -153,11 +155,10 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
                         
                         
                         return bufferedImage;
-    
 }
 
 
-    auto ImageSwtRotationUtil::rotateImage(org::eclipse::swt::graphics::Image* originalSwtImage, org::eclipse::swt::graphics::Image* newSwtImage, GC* gc, int32_t totalAngle) -> org::eclipse::swt::graphics::Image*{
+    auto ImageSwtRotationUtil::rotateImage(EclipseImage* originalSwtImage, EclipseImage* newSwtImage, EclipseGC* gc, int32_t totalAngle) -> EclipseImage*{
 
 
 
@@ -165,11 +166,10 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
                         
                         
                         return this->getRotatedImage2(originalSwtImage, newSwtImage, gc, totalAngle);;
-    
 }
 
 
-    auto ImageSwtRotationUtil::getRotatedImageSWT(org::eclipse::swt::graphics::Image* bufferedImage, org::eclipse::swt::graphics::Image* newSwtImage, GC* gc, int32_t totalAngle) -> org::eclipse::swt::graphics::Image*{
+    auto ImageSwtRotationUtil::getRotatedImageSWT(EclipseImage* bufferedImage, EclipseImage* newSwtImage, EclipseGC* gc, int32_t totalAngle) -> EclipseImage*{
 
 
 
@@ -177,13 +177,12 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
                         
                         
                         return this->getRotatedImage2(bufferedImage, newSwtImage, gc, totalAngle);;
-    
 }
 
 
-    auto ImageSwtRotationUtil::getRotatedImages(org::eclipse::swt::graphics::Image* bufferedImage, int32_t numberOfFrames, int32_t totalAngle) -> std::vector<org::eclipse::swt::graphics::Image*>{
+    auto ImageSwtRotationUtil::getRotatedImages(EclipseImage* bufferedImage, int32_t numberOfFrames, int32_t totalAngle) -> std::vector<EclipseImage*>{
 
-    std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray = std::vector<org::eclipse::swt::graphics::Image*>(numberOfFrames);;
+    std::vector<EclipseImage*> bufferedImageArray = std::vector<EclipseImage*>(numberOfFrames);;
     
 
     int32_t angle= 0;;
@@ -194,7 +193,7 @@ ImageSwtRotationUtil::ImageSwtRotationUtil() : logUtil(LogUtil::getInstance()), 
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -211,11 +210,10 @@ bufferedImageArray[index]= this->getRotatedImage(bufferedImage, angle);
                         
                         
                         return bufferedImageArray;
-    
 }
 
 
-    auto ImageSwtRotationUtil::createSpriteImage(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray) -> org::eclipse::swt::graphics::Image*{
+    auto ImageSwtRotationUtil::createSpriteImage(std::vector<EclipseImage*> bufferedImageArray) -> EclipseImage*{
 
     int32_t columns = 9;;
     
@@ -246,20 +244,20 @@ rows= (size /columns);
                                     }
                                 
 
-    org::eclipse::swt::graphics::Image* firstBufferedImage = bufferedImageArray[0];;
+    EclipseImage* firstBufferedImage = bufferedImageArray[0];;
     
 
-    ImageData* imageData = firstBufferedImage->getImageData();;
+    EclipseImageData* imageData = firstBufferedImage->getImageData();;
     
 
-    org::eclipse::swt::graphics::Image* bufferedImage = this->imageUtil->create(imageData->width *columns, imageData->height *rows);;
+    EclipseImage* bufferedImage = this->imageUtil->create(imageData->width *columns, imageData->height *rows);;
     
 
-    GC* gc = new GC(bufferedImage);;
+    EclipseGC* gc = new EclipseGC(bufferedImage);;
     
-gc->setAntialias(SWT::ON);
+gc->setAntialias(EclipseSWT::ON);
     
-gc->setInterpolation(SWT::HIGH);
+gc->setInterpolation(EclipseSWT::HIGH);
     
 
     int32_t columnIndex = 0;;
@@ -268,12 +266,12 @@ gc->setInterpolation(SWT::HIGH);
     int32_t rowIndex = 0;;
     
 
-    org::eclipse::swt::graphics::Image* nextBufferedImage;;
+    EclipseImage* nextBufferedImage;;
     
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -307,7 +305,6 @@ gc->dispose();
                         
                         
                         return bufferedImage;
-    
 }
 
 

@@ -41,6 +41,7 @@ void MyFormUtil_register(void) {
     }
     registered = true;
     java_register_class("MyFormUtil", nullptr);
+    java_register_method("MyFormUtil", "<new>", (void*) MyFormUtil_new);
     java_register_method("MyFormUtil", "updateMeasurement", (void*) MyFormUtil_updateMeasurement);
     java_register_method("MyFormUtil", "getPopupMenuRectangle", (void*) MyFormUtil_getPopupMenuRectangle);
 }

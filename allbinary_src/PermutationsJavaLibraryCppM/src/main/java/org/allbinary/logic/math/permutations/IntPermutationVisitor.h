@@ -68,6 +68,7 @@ public: IntPermutationVisitor(std::vector<int32_t> data);
 
     public: void print(std::vector<int32_t> data, StringMaker* stringBuilder);
 
+
 };
 
             

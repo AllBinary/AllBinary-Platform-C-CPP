@@ -69,13 +69,41 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/PlayerGameInput.h"
+#if !__has_include("org/allbinary/game/input/InputFactory.h") && __has_include("InputFactory.h")
+#include "InputFactory.h"
+#else
 class InputFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessor.h") && __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#else
 class GameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/ScrollMapUpGameInputProcessor.h") && __has_include("ScrollMapUpGameInputProcessor.h")
+#include "ScrollMapUpGameInputProcessor.h"
+#else
 class ScrollMapUpGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/ScrollMapDownGameInputProcessor.h") && __has_include("ScrollMapDownGameInputProcessor.h")
+#include "ScrollMapDownGameInputProcessor.h"
+#else
 class ScrollMapDownGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/ScrollMapRightGameInputProcessor.h") && __has_include("ScrollMapRightGameInputProcessor.h")
+#include "ScrollMapRightGameInputProcessor.h"
+#else
 class ScrollMapRightGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/ScrollMapLeftGameInputProcessor.h") && __has_include("ScrollMapLeftGameInputProcessor.h")
+#include "ScrollMapLeftGameInputProcessor.h"
+#else
 class ScrollMapLeftGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessorUtil.h") && __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#else
 class GameInputProcessorUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -152,6 +180,7 @@ public: ScrollMapPlayerGameInput(BasicGeographicMap* geographicMapInterface, Bas
     public: bool keepOnMapMaxX(int32_t newX);
 
     public: bool keepOnMapMinX(int32_t newX);
+
 
 };
 

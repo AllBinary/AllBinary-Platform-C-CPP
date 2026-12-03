@@ -29,9 +29,6 @@ typedef struct SensorGameUpdateProcessor SensorGameUpdateProcessor;
 typedef struct AccelerometerSensorUpdateProcessor AccelerometerSensorUpdateProcessor;
 typedef struct GyroSensorUpdateProcessor GyroSensorUpdateProcessor;
 typedef struct Processor Processor;
-#if __has_include("org/allbinary/canvas/Processor.h")
-#include "org/allbinary/canvas/Processor.h"
-#endif
 #include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
 
 typedef struct SingleSensorGameUpdateProcessor SingleSensorGameUpdateProcessor;
@@ -64,6 +61,10 @@ void SingleSensorGameUpdateProcessor_sendNotifications(SingleSensorGameUpdatePro
 void SingleSensorGameUpdateProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SingleSensorGameUpdateProcessor_register(void);
+
+#if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_GYRO_SINGLESENSORGAMEUPDATEPROCESSOR_H

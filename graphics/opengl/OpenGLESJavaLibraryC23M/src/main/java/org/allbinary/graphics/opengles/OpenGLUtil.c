@@ -104,7 +104,7 @@ void OpenGLUtil_onSurfaceCreated2(OpenGLUtil* this, GL10* gl) {
         JAVA_TRY {
             if (!this->created) {
                 this->created = true;
-                PreLogUtil_put(java_concat(java_string_of(CommonLabels_getInstance()->START_LABEL), java_string_of(OpenGLCapabilities_getInstance())), this, this->renderStrings->ON_SURFACE_CREATED);
+                PreLogUtil_put(java_concat(CommonLabels_getInstance()->START_LABEL, java_string_of(OpenGLCapabilities_getInstance())), this, this->renderStrings->ON_SURFACE_CREATED);
             }
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->logUtil, this->commonStrings->EXCEPTION, this, this->renderStrings->ON_SURFACE_CREATED, e);

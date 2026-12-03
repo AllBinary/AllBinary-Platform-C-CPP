@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/terrain/BasicTerrainInfo.h"
+        #if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
+#include "org/allbinary/game/terrain/BasicTerrainInfo.h"
+#elif __has_include("BasicTerrainInfo.h")
+#include "BasicTerrainInfo.h"
+#endif
 
 
 TerrainEvent::TerrainEvent(Object* basicTerrainInfo) : AllBinaryEventObject(basicTerrainInfo), basicTerrainInfo(BasicTerrainInfo::NULL_BASIC_TERRAIN_INFO){
@@ -95,7 +99,6 @@ stringBuffer->append(JavaString::valueOf(this->basicTerrainInfo));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -107,7 +110,6 @@ stringBuffer->append(JavaString::valueOf(this->basicTerrainInfo));
                         
                         
                         return this->basicTerrainInfo;
-    
 }
 
 

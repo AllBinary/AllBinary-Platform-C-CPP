@@ -56,7 +56,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Shader;
+        #if !__has_include("org/allbinary/graphics/opengles/shader/Shader.h") && __has_include("Shader.h")
+#include "Shader.h"
+#else
+class Shader;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -53,8 +53,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/view/ViewPositionFactoryInterface.h"
+#if !__has_include("org/allbinary/view/ViewPosition.h") && __has_include("ViewPosition.h")
+#include "ViewPosition.h"
+#else
 class ViewPosition;
+#endif
+#if !__has_include("org/allbinary/view/ViewPositionBase.h") && __has_include("ViewPositionBase.h")
+#include "ViewPositionBase.h"
+#else
 class ViewPositionBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

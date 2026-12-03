@@ -54,13 +54,41 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresBase.h"
+        #if __has_include("org/allbinary/game/score/HighScoresBase.h")
+#include "org/allbinary/game/score/HighScoresBase.h"
+#elif __has_include("HighScoresBase.h")
+#include "HighScoresBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresResultsListener.h")
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
+#elif __has_include("HighScoresResultsListener.h")
+#include "HighScoresResultsListener.h"
+#endif
+#if __has_include("org/allbinary/game/score/RecordStoreHighScores.h")
 #include "org/allbinary/game/score/RecordStoreHighScores.h"
+#elif __has_include("RecordStoreHighScores.h")
+#include "RecordStoreHighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/ScoreComparator.h")
 #include "org/allbinary/game/score/ScoreComparator.h"
+#elif __has_include("ScoreComparator.h")
+#include "ScoreComparator.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelper2.h")
 #include "org/allbinary/game/score/HighScoresHelper2.h"
+#elif __has_include("HighScoresHelper2.h")
+#include "HighScoresHelper2.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#elif __has_include("HighScoresHelperBaseInterface.h")
+#include "HighScoresHelperBaseInterface.h"
+#endif
 
 
 BasicHighScoresFactory::BasicHighScoresFactory(AbeClientInformationInterface* abeClientInformation, SoftwareInformation* softwareInformation) : logUtil(LogUtil::getInstance()), highScoresArray(std::vector<HighScores*>(1)){
@@ -103,7 +131,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->FETCH, &e);
                         
                         
                         return new HighScoresHelper2();
-    
 }
 
 
@@ -119,7 +146,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->FETCH, &e);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -130,7 +156,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->FETCH, &e);
                         
                         
                         return false;
-    
 }
 
 

@@ -43,6 +43,7 @@ void ArrayUtil_register(void) {
     }
     registered = true;
     java_register_class("ArrayUtil", nullptr);
+    java_register_method("ArrayUtil", "<new>", (void*) ArrayUtil_new);
     java_register_method("ArrayUtil", "copyOf", (void*) ArrayUtil_copyOf);
     java_register_method("ArrayUtil", "copyOfType", (void*) ArrayUtil_copyOfType);
     java_register_method("ArrayUtil", "copyOfbyte", (void*) ArrayUtil_copyOfbyte);

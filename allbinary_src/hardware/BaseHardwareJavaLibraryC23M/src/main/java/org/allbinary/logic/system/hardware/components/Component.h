@@ -45,4 +45,5 @@ void Component_staticInit(void);
 void Component_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_COMPONENT_H

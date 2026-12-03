@@ -77,6 +77,7 @@ public: VehicleFrictionProperties(int32_t tireFriction, int32_t brakeFriction, i
 
     public: int32_t getCrashFrictionNominator();
 
+
 };
 
             

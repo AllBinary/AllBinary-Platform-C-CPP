@@ -80,7 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/scroller/TimeFiredInterface.h"
+        #if __has_include("org/allbinary/game/ag/ai/scroller/TimeFiredInterface.h")
+#include "org/allbinary/game/ag/ai/scroller/TimeFiredInterface.h"
+#elif __has_include("TimeFiredInterface.h")
+#include "TimeFiredInterface.h"
+#endif
 
 int32_t TimedFireAI::TIME = SmallIntegerSingletonFactory::getInstance()->getAt(1);
 

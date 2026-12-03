@@ -47,6 +47,7 @@ void LayerInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("LayerInterfaceFactory", nullptr);
+    java_register_method("LayerInterfaceFactory", "<new>", (void*) LayerInterfaceFactory_new);
     java_register_method("LayerInterfaceFactory", "init", (void*) LayerInterfaceFactory_initMethod);
     java_register_method("LayerInterfaceFactory", "getNexInstance", (void*) LayerInterfaceFactory_getNexInstance);
     java_register_method("LayerInterfaceFactory", "add", (void*) LayerInterfaceFactory_add);
@@ -84,7 +85,7 @@ void LayerInterfaceFactory_initMethod(LayerInterfaceFactory* this) {
 AllBinaryLayer* LayerInterfaceFactory_getNexInstance(LayerInterfaceFactory* this, ABHashtable* hashtable, int32_t x, int32_t y, int32_t z) {
         CommonStrings* commonStrings = CommonStrings_getInstance();
         LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->HASHTABLE_LABEL), StringUtil_toString(StringUtil_getInstance(), hashtable))), this, commonStrings->GET_INSTANCE);
-        int32_t typeInteger = ((int32_t) Hashtable_get(hashtable, ((void*) (Layer_staticInit(), Layer_ID))));
+        int32_t typeInteger = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, ((void*) (Layer_staticInit(), Layer_ID)))));
         LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface = ((LayerInterfaceFactoryInterface*) this->list->objectArray[Integer_intValue(typeInteger) - 1]);
         return LayerInterfaceFactoryInterface_getNextInstance(layerInterfaceFactoryInterface, hashtable, x, y, z);
 }

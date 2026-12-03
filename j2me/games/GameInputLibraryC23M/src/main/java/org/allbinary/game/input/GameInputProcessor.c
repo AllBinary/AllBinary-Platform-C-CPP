@@ -29,6 +29,7 @@ void GameInputProcessor_register(void) {
     }
     registered = true;
     java_register_class("GameInputProcessor", nullptr);
+    java_register_method("GameInputProcessor", "<new>", (void*) GameInputProcessor_new);
     java_register_method("GameInputProcessor", "processEvent", (void*) GameInputProcessor_processEvent);
     java_register_method("GameInputProcessor", "processReleasedEvent", (void*) GameInputProcessor_processReleasedEvent);
     java_register_method("GameInputProcessor", "processAnalog", (void*) GameInputProcessor_processAnalog);

@@ -56,4 +56,5 @@ void RegistrationConfiguration_staticInit(void);
 void RegistrationConfiguration_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_REGISTRATION_REGISTRATIONCONFIGURATION_H

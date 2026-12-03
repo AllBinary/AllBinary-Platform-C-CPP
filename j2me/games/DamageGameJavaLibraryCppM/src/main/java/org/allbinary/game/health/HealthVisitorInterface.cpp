@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/health/HealthInterface.h"
+        #if __has_include("org/allbinary/game/health/HealthInterface.h")
+#include "org/allbinary/game/health/HealthInterface.h"
+#elif __has_include("HealthInterface.h")
+#include "HealthInterface.h"
+#endif
 
 //Interface - declared in the header
 

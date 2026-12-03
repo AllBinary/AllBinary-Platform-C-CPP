@@ -45,6 +45,7 @@ void InputFactory_register(void) {
     }
     registered = true;
     java_register_class("InputFactory", nullptr);
+    java_register_method("InputFactory", "<new>", (void*) InputFactory_new);
     java_register_method("InputFactory", "add", (void*) InputFactory_add);
     java_register_method("InputFactory", "getInstanceById", (void*) InputFactory_getInstanceById);
 }

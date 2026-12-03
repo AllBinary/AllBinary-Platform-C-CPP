@@ -29,9 +29,6 @@ typedef struct GPoint GPoint;
 typedef struct PointFactory PointFactory;
 typedef struct MotionEventCircularPool MotionEventCircularPool;
 typedef struct MotionGestureEvent MotionGestureEvent;
-#if __has_include("org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h")
-#include "org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct MirrorMotionGestureEventUtil MirrorMotionGestureEventUtil;
@@ -55,6 +52,10 @@ MirrorMotionGestureEventUtil* MirrorMotionGestureEventUtil_getInstance(void);
 void MirrorMotionGestureEventUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MirrorMotionGestureEventUtil_register(void);
+
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h")
+#include "org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h"
+#endif
 
 #if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"

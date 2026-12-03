@@ -29,6 +29,7 @@ void BaseSecretComposite_register(void) {
     }
     registered = true;
     java_register_class("BaseSecretComposite", nullptr);
+    java_register_method("BaseSecretComposite", "<new>", (void*) BaseSecretComposite_new);
     java_register_method("BaseSecretComposite", "encrypt", (void*) BaseSecretComposite_encrypt);
     java_register_method("BaseSecretComposite", "decrypt", (void*) BaseSecretComposite_decrypt);
 }

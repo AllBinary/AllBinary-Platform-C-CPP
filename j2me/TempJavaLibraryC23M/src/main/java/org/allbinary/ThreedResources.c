@@ -22,6 +22,7 @@ void ThreedResources_register(void) {
     }
     registered = true;
     java_register_class("ThreedResources", nullptr);
+    java_register_method("ThreedResources", "<new>", (void*) ThreedResources_new);
     java_register_method("ThreedResources", "add", (void*) ThreedResources_add);
 }
 

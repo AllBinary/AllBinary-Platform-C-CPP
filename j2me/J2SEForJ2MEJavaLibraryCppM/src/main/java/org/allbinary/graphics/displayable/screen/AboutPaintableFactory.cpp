@@ -80,7 +80,6 @@ AboutPaintableFactory* AboutPaintableFactory::instance = AboutPaintableFactory::
                         
                         
                         return AboutPaintableFactory::instance;
-    
 }
 
 

@@ -61,9 +61,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "javax/microedition/lcdui/NullImage.h"
+        #if __has_include("javax/microedition/lcdui/NullImage.h")
+#include "javax/microedition/lcdui/NullImage.h"
+#elif __has_include("NullImage.h")
+#include "NullImage.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
+#elif __has_include("Image.h")
+#include "Image.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Graphics.h")
 #include "javax/microedition/lcdui/Graphics.h"
+#elif __has_include("Graphics.h")
+#include "Graphics.h"
+#endif
 //PlatformNullImageJavaLibrary
 
 PlatformImage::PlatformImage() {
@@ -77,7 +89,6 @@ PlatformImage::PlatformImage() {
                         
                         
                         return JavaBoxes::toObject(NullImage::NULL_IMAGE);
-    
 }
 
 
@@ -89,7 +100,6 @@ PlatformImage::PlatformImage() {
                         
                         
                         return width;
-    
 }
 
 
@@ -101,7 +111,6 @@ PlatformImage::PlatformImage() {
                         
                         
                         return height;
-    
 }
 
 
@@ -113,7 +122,6 @@ PlatformImage::PlatformImage() {
                         
                         
                         return width;
-    
 }
 
 
@@ -125,7 +133,6 @@ PlatformImage::PlatformImage() {
                         
                         
                         return height;
-    
 }
 
 
@@ -162,7 +169,6 @@ PlatformImage::PlatformImage() {
                         
                         
                         return NullUtil::getInstance()->NULL_INT_ARRAY;
-    
 }
 
 

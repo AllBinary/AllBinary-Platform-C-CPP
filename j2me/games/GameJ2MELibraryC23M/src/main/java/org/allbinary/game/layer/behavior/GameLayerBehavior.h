@@ -40,4 +40,5 @@ void GameLayerBehavior_staticInit(void);
 void GameLayerBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_BEHAVIOR_GAMELAYERBEHAVIOR_H

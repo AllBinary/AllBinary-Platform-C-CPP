@@ -41,24 +41,13 @@ typedef struct NullUtil NullUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
 typedef struct EventStrings EventStrings;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h")
-#include "org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/rts/technology/event/TechEventListenerInterface.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/animation/Animation.h"
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
-#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSLayerCostAnimation RTSLayerCostAnimation;
 struct RTSLayerCostAnimation {
@@ -100,3 +89,30 @@ void RTSLayerCostAnimation_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERCOSTANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERCOSTANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERCOSTANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/game/rts/technology/event/TechEventListenerInterface.h"
+#include "org/allbinary/animation/Animation.h"
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERCOSTANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

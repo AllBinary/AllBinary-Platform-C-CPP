@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct AppUrlGlobals AppUrlGlobals;
 typedef struct UrlGlobalsInterface UrlGlobalsInterface;
-#if __has_include("org/allbinary/globals/UrlGlobalsInterface.h")
-#include "org/allbinary/globals/UrlGlobalsInterface.h"
-#endif
 
 typedef struct URLGLOBALS URLGLOBALS;
 struct URLGLOBALS {
@@ -53,6 +50,10 @@ const char* URLGLOBALS_getMainPath(void);
 void URLGLOBALS_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void URLGLOBALS_register(void);
+
+#if __has_include("org/allbinary/globals/UrlGlobalsInterface.h")
+#include "org/allbinary/globals/UrlGlobalsInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GLOBALS_URLGLOBALS_H

@@ -73,7 +73,6 @@ ExceptionUtil* ExceptionUtil::instance = ExceptionUtil::instance_owner();
                         
                         
                         return ExceptionUtil::instance;
-    
 }
 
 
@@ -93,7 +92,6 @@ e->printStackTrace();
                         
                         
                         return this->NONE;
-    
 }
 
 

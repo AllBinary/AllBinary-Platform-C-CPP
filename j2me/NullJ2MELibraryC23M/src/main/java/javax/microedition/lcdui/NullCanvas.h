@@ -187,4 +187,5 @@ void NullCanvas_staticInit(void);
 void NullCanvas_register(void);
 
 
+
 #endif // JAVAX_MICROEDITION_LCDUI_NULLCANVAS_H

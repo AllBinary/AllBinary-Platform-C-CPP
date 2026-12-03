@@ -39,6 +39,7 @@ static inline GameCanvasRunnableInterface* DemoGameMidletJs_createDemoGameCanvas
     return ((__typeof__(((DemoGameMidletJs*) nullptr)->createDemoGameCanvasRunnableInterface)) java_method_of(this, "createDemoGameCanvasRunnableInterface"))(this);
 }
 
+
 #if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #endif

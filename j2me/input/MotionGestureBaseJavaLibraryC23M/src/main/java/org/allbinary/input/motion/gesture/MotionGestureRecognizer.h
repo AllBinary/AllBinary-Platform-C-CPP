@@ -41,27 +41,6 @@ typedef struct LogUtil LogUtil;
 typedef struct J2SEMath J2SEMath;
 typedef struct BasicEventHandler BasicEventHandler;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
-#if __has_include("org/allbinary/graphics/Line.h")
-#include "org/allbinary/graphics/Line.h"
-#endif
-#if __has_include("org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h")
-#include "org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h"
-#endif
-#if __has_include("org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h")
-#include "org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/math/J2SEMath.h")
-#include "org/allbinary/logic/math/J2SEMath.h"
-#endif
-#if __has_include("org/allbinary/logic/util/event/handler/BasicEventHandler.h")
-#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
-#endif
 
 typedef struct MotionGestureRecognizer MotionGestureRecognizer;
 struct MotionGestureRecognizer {
@@ -99,6 +78,28 @@ BasicMotionGesturesHandler* MotionGestureRecognizer_getMotionGesturesHandler(Mot
 void MotionGestureRecognizer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionGestureRecognizer_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/Line.h")
+#include "org/allbinary/graphics/Line.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h")
+#include "org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h")
+#include "org/allbinary/input/motion/gesture/observer/MotionEventCircularPool.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/math/J2SEMath.h")
+#include "org/allbinary/logic/math/J2SEMath.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/handler/BasicEventHandler.h")
+#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+#endif
 
 #if __has_include("org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h")
 #include "org/allbinary/input/motion/gesture/observer/BasicMotionGesturesHandler.h"

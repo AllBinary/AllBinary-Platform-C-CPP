@@ -79,7 +79,7 @@ this->HIGH_SCORE_COMMANDS= HIGH_SCORE_COMMANDS;
 
 
 
-
+        
                         for (
     int32_t index = this->HIGH_SCORE_COMMANDS.size() -1;index >= 0; index--)
         {
@@ -94,7 +94,6 @@ this->HIGH_SCORE_COMMANDS= HIGH_SCORE_COMMANDS;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -107,7 +106,6 @@ this->HIGH_SCORE_COMMANDS= HIGH_SCORE_COMMANDS;
                         
                         
                         return false;
-    
 }
 
 
@@ -117,7 +115,7 @@ this->HIGH_SCORE_COMMANDS= HIGH_SCORE_COMMANDS;
 
 
 
-
+        
                         for (
     int32_t index = this->HIGH_SCORE_COMMANDS.size() -1;index >= 0; index--)
         {
@@ -132,7 +130,6 @@ this->HIGH_SCORE_COMMANDS= HIGH_SCORE_COMMANDS;
                         
                         
                         return index;
-    
 
                                     }
                                 

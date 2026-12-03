@@ -39,4 +39,5 @@ void BasicGameInfoFactory_staticInit(void);
 void BasicGameInfoFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_BASICGAMEINFOFACTORY_H

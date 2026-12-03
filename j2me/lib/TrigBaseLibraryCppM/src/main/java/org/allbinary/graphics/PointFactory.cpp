@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/GPoint.h"
+        #if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#elif __has_include("GPoint.h")
+#include "GPoint.h"
+#endif
 
 auto PointFactory::instance_owner() -> PointFactory* { static std::unique_ptr<PointFactory> value(new PointFactory()); return value.get(); }
 PointFactory* PointFactory::instance = PointFactory::instance_owner();
@@ -79,7 +83,6 @@ PointFactory* PointFactory::instance = PointFactory::instance_owner();
                         
                         
                         return PointFactory::instance;
-    
 }
 
 
@@ -99,7 +102,6 @@ PointFactory::PointFactory() : ZERO_ZERO(this->createXYZ(0, 0, 0)){
                         
                         
                         return new GPoint(x, y, 0);
-    
 }
 
 
@@ -111,7 +113,6 @@ PointFactory::PointFactory() : ZERO_ZERO(this->createXYZ(0, 0, 0)){
                         
                         
                         return new GPoint(x, y, z);
-    
 }
 
 

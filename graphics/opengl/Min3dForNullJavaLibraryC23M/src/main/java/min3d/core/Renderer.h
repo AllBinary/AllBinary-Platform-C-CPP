@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct EGLConfig EGLConfig;
 typedef struct GL10 GL10;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Renderer Renderer;
 struct Renderer {
@@ -52,3 +56,12 @@ static inline void Renderer_onDrawFrame(void* this, GL10* gl) {
 
 
 #endif // MIN3D_CORE_RENDERER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef MIN3D_CORE_RENDERER_H_AFTER_STRUCT
+#define MIN3D_CORE_RENDERER_H_AFTER_STRUCT
+
+
+
+
+#endif // MIN3D_CORE_RENDERER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

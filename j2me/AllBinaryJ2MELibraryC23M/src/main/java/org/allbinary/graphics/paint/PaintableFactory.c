@@ -21,6 +21,7 @@ void PaintableFactory_register(void) {
     }
     registered = true;
     java_register_class("PaintableFactory", nullptr);
+    java_register_method("PaintableFactory", "<new>", (void*) PaintableFactory_new);
     java_register_method("PaintableFactory", "getInstance", (void*) PaintableFactory_getInstance);
 }
 

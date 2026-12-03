@@ -78,6 +78,7 @@ public: RTSLayerTextAnimation(std::string text, Image* image);
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

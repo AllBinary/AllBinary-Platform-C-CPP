@@ -67,6 +67,7 @@ class PostLoadPlatformImage: public PlatformImage {
             
     public: PostLoadPlatformImage();
         
+
 };
 
             

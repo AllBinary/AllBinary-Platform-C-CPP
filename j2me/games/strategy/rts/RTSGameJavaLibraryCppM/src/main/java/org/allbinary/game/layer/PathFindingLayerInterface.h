@@ -57,9 +57,21 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCellPositionAreaBase;
+        #if !__has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h") && __has_include("GeographicMapCellPositionAreaBase.h")
+#include "GeographicMapCellPositionAreaBase.h"
+#else
+class GeographicMapCellPositionAreaBase;
+#endif
+#if !__has_include("org/allbinary/game/layer/SelectionHudPaintable.h") && __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#else
 class SelectionHudPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h") && __has_include("RTSLayer2LogHelper.h")
+#include "RTSLayer2LogHelper.h"
+#else
 class RTSLayer2LogHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

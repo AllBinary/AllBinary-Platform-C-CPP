@@ -73,6 +73,7 @@ void NoGyroSensor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoGyroSensor_register(void);
 
+
 #if __has_include("org/allbinary/logic/math/Orientation.h")
 #include "org/allbinary/logic/math/Orientation.h"
 #endif

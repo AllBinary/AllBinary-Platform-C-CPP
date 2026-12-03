@@ -22,6 +22,7 @@ void DamageFloaters_register(void) {
     }
     registered = true;
     java_register_class("DamageFloaters", "Paintable");
+    java_register_method("DamageFloaters", "<new>", (void*) DamageFloaters_new);
     java_register_method("DamageFloaters", "add", (void*) DamageFloaters_add);
 }
 

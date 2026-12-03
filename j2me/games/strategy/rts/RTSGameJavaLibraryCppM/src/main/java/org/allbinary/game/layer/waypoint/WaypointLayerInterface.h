@@ -59,9 +59,21 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class WaypointLogHelper;
+        #if !__has_include("org/allbinary/game/layer/waypoint/WaypointLogHelper.h") && __has_include("WaypointLogHelper.h")
+#include "WaypointLogHelper.h"
+#else
+class WaypointLogHelper;
+#endif
+#if !__has_include("org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h") && __has_include("Waypoint2LogHelper.h")
+#include "Waypoint2LogHelper.h"
+#else
 class Waypoint2LogHelper;
+#endif
+#if !__has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h") && __has_include("WaypointRunnableLogHelper.h")
+#include "WaypointRunnableLogHelper.h"
+#else
 class WaypointRunnableLogHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

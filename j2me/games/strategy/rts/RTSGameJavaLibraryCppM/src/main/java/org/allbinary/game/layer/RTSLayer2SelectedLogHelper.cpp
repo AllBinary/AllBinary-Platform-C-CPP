@@ -58,8 +58,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+        #if __has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h")
+#include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#elif __has_include("RTSLayer2LogHelper.h")
+#include "RTSLayer2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
 
 
 RTSLayer2SelectedLogHelper::RTSLayer2SelectedLogHelper() : logUtil(LogUtil::getInstance()) {
@@ -75,7 +83,6 @@ RTSLayer2SelectedLogHelper* RTSLayer2SelectedLogHelper::instanceC = RTSLayer2Sel
                         
                         
                         return RTSLayer2SelectedLogHelper::instanceC;
-    
 }
 
 

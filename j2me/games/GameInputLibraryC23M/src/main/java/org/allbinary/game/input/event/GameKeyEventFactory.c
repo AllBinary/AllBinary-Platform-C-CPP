@@ -43,6 +43,7 @@ void GameKeyEventFactory_register(void) {
     }
     registered = true;
     java_register_class("GameKeyEventFactory", nullptr);
+    java_register_method("GameKeyEventFactory", "<new>", (void*) GameKeyEventFactory_new);
     java_register_method("GameKeyEventFactory", "init", (void*) GameKeyEventFactory_initMethod);
     java_register_method("GameKeyEventFactory", "getInstanceForKey", (void*) GameKeyEventFactory_getInstanceForKey);
     java_register_method("GameKeyEventFactory", "getInstanceForInput", (void*) GameKeyEventFactory_getInstanceForInput);

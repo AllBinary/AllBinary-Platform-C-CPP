@@ -71,7 +71,6 @@ PointsUtil* PointsUtil::instance = PointsUtil::instance_owner();
                         
                         
                         return PointsUtil::instance;
-    
 }
 
 
@@ -85,7 +84,7 @@ PointsUtil* PointsUtil::instance = PointsUtil::instance_owner();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -97,7 +96,7 @@ newPoints[index]= std::vector<std::vector<int32_t>>(size2, std::vector<int32_t>(
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {
@@ -131,7 +130,6 @@ newPoints[index][index2][1]= 1000;
                         
                         
                         return newPoints;
-    
 }
 
 
@@ -143,7 +141,6 @@ newPoints[index][index2][1]= 1000;
                         
                         
                         return this->adjust(points, both, both);;
-    
 }
 
 
@@ -154,7 +151,7 @@ newPoints[index][index2][1]= 1000;
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < points.size(); index2++)
         {
@@ -186,7 +183,6 @@ newPoints[index2][1]= 1000;
                         
                         
                         return newPoints;
-    
 }
 
 

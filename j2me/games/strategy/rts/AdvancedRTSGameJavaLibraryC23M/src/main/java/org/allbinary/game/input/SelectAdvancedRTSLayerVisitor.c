@@ -71,6 +71,6 @@ void* SelectAdvancedRTSLayerVisitor_visit(SelectAdvancedRTSLayerVisitor* this, v
                 }
             }
         }
-        return NullUtil_getInstance()->NULL_OBJECT;
+        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
 }
 

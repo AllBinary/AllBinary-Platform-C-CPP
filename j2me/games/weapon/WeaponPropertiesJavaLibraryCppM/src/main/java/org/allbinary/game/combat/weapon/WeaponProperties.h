@@ -106,6 +106,7 @@ public: WeaponProperties(int64_t reloadTime, int64_t targetingTime, int64_t spee
 
     public: std::string toString();
 
+
 };
 
             

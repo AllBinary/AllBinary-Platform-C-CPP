@@ -45,7 +45,7 @@ class PersistentInputMapping;
 class BasicColor;
 class BasicColorFactory;
 class BasicColorUtil;
-class NullUtil;
+
 class LogUtil;
 class StringMaker;
 class StringUtil;
@@ -72,14 +72,17 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/paint/help/HelpPaintable.h"
-//class UpdateMyFontProperties;
+#if !__has_include("org/allbinary/game/paint/help/UpdateMyFontProperties.h") && __has_include("UpdateMyFontProperties.h")
+#include "UpdateMyFontProperties.h"
+#else
+class UpdateMyFontProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class InputMappingHelpPaintable: public HelpPaintable {
-private: class UpdateMyFontProperties;
 
     private: static inline const std::string AND = " and ";
 
@@ -111,36 +114,6 @@ private: class UpdateMyFontProperties;
 
     private: BasicColor* selectedBasicColor;
 
-//inner= member=true isStatic=
-private: class UpdateMyFontProperties
-            : public virtual Object
-         {
-
-    public: InputMappingHelpPaintable* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-
-            
-    public: UpdateMyFontProperties();
-        
-    public: std::vector<std::string> actionStringArray;
-
-    public: std::vector<int32_t> keymappingBeginWidthArray;
-
-    public: std::vector<int32_t> actionStringDeltaXArray;
-
-    public: std::vector<std::vector<int32_t>> inputDeltaXArray;
-
-    public: std::vector<std::vector<std::string>> sepArray;
-
-    public: std::vector<std::vector<int32_t>> sepWidthArray;
-
-    public: int32_t charHeight= 0;
-
-};
-
-            
     private: UpdateMyFontProperties* updateMyFontProperties;
 
 /*protected*/ public: InputMappingHelpPaintable(std::vector<GameInputMapping*> gameInputMappingArray, BasicColor* backgroundBasicColor, BasicColor* basicColor);
@@ -152,6 +125,7 @@ private: class UpdateMyFontProperties
     private: std::string get(BasicArrayList* keyList);
 
     public: void paint(Graphics* graphics);
+
 
 };
 
@@ -196,9 +170,7 @@ private: class UpdateMyFontProperties
 #if __has_include(<org/allbinary/graphics/color/BasicColorUtil.h>)
 #include <org/allbinary/graphics/color/BasicColorUtil.h>
 #endif
-#if __has_include(<org/allbinary/logic/NullUtil.h>)
-#include <org/allbinary/logic/NullUtil.h>
-#endif
+
 #if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
 #include <org/allbinary/logic/communication/log/LogUtil.h>
 #endif
@@ -222,6 +194,9 @@ private: class UpdateMyFontProperties
 #endif
 #if __has_include("org/allbinary/game/paint/help/HelpPaintable.h")
 #include "org/allbinary/game/paint/help/HelpPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/help/UpdateMyFontProperties.h")
+#include "org/allbinary/game/paint/help/UpdateMyFontProperties.h"
 #endif
 
         #endif

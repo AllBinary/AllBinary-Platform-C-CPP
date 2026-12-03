@@ -23,6 +23,7 @@ void FullScreenPaintableFactory_register(void) {
     }
     registered = true;
     java_register_class("FullScreenPaintableFactory", nullptr);
+    java_register_method("FullScreenPaintableFactory", "<new>", (void*) FullScreenPaintableFactory_new);
 }
 
 static void FullScreenPaintableFactory_initFields(FullScreenPaintableFactory* this) {

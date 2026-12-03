@@ -24,6 +24,7 @@ void ShakeAnimationListener_register(void) {
     }
     registered = true;
     java_register_class("ShakeAnimationListener", nullptr);
+    java_register_method("ShakeAnimationListener", "<new>", (void*) ShakeAnimationListener_new);
     java_register_method("ShakeAnimationListener", "onSmallShakeEvent", (void*) ShakeAnimationListener_onSmallShakeEvent);
     java_register_method("ShakeAnimationListener", "onMediumShakeEvent", (void*) ShakeAnimationListener_onMediumShakeEvent);
     java_register_method("ShakeAnimationListener", "onLargeShakeEvent", (void*) ShakeAnimationListener_onLargeShakeEvent);

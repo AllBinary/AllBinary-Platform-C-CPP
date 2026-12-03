@@ -38,9 +38,6 @@ typedef struct NoMovementFactory NoMovementFactory;
 typedef struct ViewPositionBase ViewPositionBase;
 typedef struct ViewPositionEventHandler ViewPositionEventHandler;
 #include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
-#if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
-#include "org/allbinary/view/event/ViewPositionEventHandler.h"
-#endif
 
 typedef struct MineLayer MineLayer;
 struct MineLayer {
@@ -495,6 +492,10 @@ void MineLayer_setDestroyed(MineLayer* this, bool destroyed);
 void MineLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MineLayer_register(void);
+
+#if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
+#include "org/allbinary/view/event/ViewPositionEventHandler.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINELAYER_H

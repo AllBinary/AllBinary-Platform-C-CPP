@@ -69,7 +69,6 @@ ThirdPartyMessageFactory* ThirdPartyMessageFactory::instance = ThirdPartyMessage
                         
                         
                         return ThirdPartyMessageFactory::instance;
-    
 }
 
 

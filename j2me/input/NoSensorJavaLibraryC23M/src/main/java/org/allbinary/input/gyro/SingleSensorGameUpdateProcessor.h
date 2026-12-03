@@ -58,4 +58,5 @@ void SingleSensorGameUpdateProcessor_staticInit(void);
 void SingleSensorGameUpdateProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_GYRO_SINGLESENSORGAMEUPDATEPROCESSOR_H

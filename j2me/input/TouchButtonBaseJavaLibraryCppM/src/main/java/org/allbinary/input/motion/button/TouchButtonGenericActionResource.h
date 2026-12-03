@@ -64,6 +64,7 @@ class TouchButtonGenericActionResource: public TouchButtonResource {
 
 private: TouchButtonGenericActionResource();
 
+
 };
 
             

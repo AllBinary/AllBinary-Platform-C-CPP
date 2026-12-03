@@ -26,6 +26,7 @@ void PointFactory_register(void) {
     }
     registered = true;
     java_register_class("PointFactory", nullptr);
+    java_register_method("PointFactory", "<new>", (void*) PointFactory_new);
     java_register_method("PointFactory", "init", (void*) PointFactory_initMethod);
     java_register_method("PointFactory", "createXY", (void*) PointFactory_createXY);
     java_register_method("PointFactory", "createXYZ", (void*) PointFactory_createXYZ);

@@ -112,7 +112,6 @@ event->setCurrentPoint(mirroredCurrentPoint);
                         
                         
                         return event;
-    
 }
 
 
@@ -142,7 +141,6 @@ event->setCurrentPoint(mirroredCurrentPoint);
                         
                         
                         return newX;
-    
 }
 
 
@@ -154,7 +152,6 @@ event->setCurrentPoint(mirroredCurrentPoint);
                         
                         
                         return MirrorMotionGestureEventUtil::instance;
-    
 }
 
 

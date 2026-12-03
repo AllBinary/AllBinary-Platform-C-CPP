@@ -25,9 +25,13 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/eclipse/swt/graphics/Color.h"
 // #include "org/eclipse/swt/graphics/RGB.h"
 // #include "org/microemu/app/BareMain.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageSwtUtil ImageSwtUtil;
 struct ImageSwtUtil {
@@ -46,3 +50,15 @@ void ImageSwtUtil_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGESWTUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_IMAGE_IMAGESWTUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_IMAGE_IMAGESWTUTIL_H_AFTER_STRUCT
+
+// #include "org/eclipse/swt/graphics/Color.h"
+// #include "org/eclipse/swt/graphics/RGB.h"
+// #include "org/microemu/app/BareMain.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGESWTUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

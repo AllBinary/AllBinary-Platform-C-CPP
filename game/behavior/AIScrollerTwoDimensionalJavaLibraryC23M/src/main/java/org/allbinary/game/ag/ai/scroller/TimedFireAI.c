@@ -85,7 +85,7 @@ TimedFireAI* TimedFireAI_new(int32_t delay, AllBinaryLayer* ownerLayerInterface,
 
 // throws Exception
 void TimedFireAI_processAI(TimedFireAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        TimeFiredInterface* timeFiredInterface = ((TimeFiredInterface*) BasicAI_getOwnerLayerInterface(this));
+        TimeFiredInterface* timeFiredInterface = ((TimeFiredInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         if (TimeDelayHelper_isTime(this->maxFireDelayTimeHelper, GameTickTimeDelayHelperFactory_getInstance()->startTime) && TimeFiredInterface_getLastFireTime(timeFiredInterface) + this->maxFireDelayTimeHelper->delay < TimeDelayHelper_getStartTime(this->maxFireDelayTimeHelper)) {
             BasicAI_processKeyAI((&this->base), (Canvas_staticInit(), Canvas_KEY_NUM1));
             this->maxFireDelayTimeHelper->delay = this->delay;

@@ -21,4 +21,5 @@ struct GL {
 void GL_staticInit(void);
 
 
+
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL_H

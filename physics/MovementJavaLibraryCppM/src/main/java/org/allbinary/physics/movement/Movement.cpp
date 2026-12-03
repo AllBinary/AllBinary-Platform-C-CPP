@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/physics/movement/MovementInterface.h"
+        #if __has_include("org/allbinary/physics/movement/MovementInterface.h")
+#include "org/allbinary/physics/movement/MovementInterface.h"
+#elif __has_include("MovementInterface.h")
+#include "MovementInterface.h"
+#endif
 
 
 Movement::Movement(){

@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/event/VirtualKeyboardEvent.h"
+        #if __has_include("org/allbinary/input/event/VirtualKeyboardEvent.h")
+#include "org/allbinary/input/event/VirtualKeyboardEvent.h"
+#elif __has_include("VirtualKeyboardEvent.h")
+#include "VirtualKeyboardEvent.h"
+#endif
 
 //Interface - declared in the header
 

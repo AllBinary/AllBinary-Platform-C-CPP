@@ -62,10 +62,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/util/EnumerationUtil.h"
+        #if __has_include("org/allbinary/util/EnumerationUtil.h")
+#include "org/allbinary/util/EnumerationUtil.h"
+#elif __has_include("EnumerationUtil.h")
+#include "EnumerationUtil.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
+#elif __has_include("ABHashtable.h")
+#include "ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListS.h")
 #include "org/allbinary/util/BasicArrayListS.h"
+#elif __has_include("BasicArrayListS.h")
+#include "BasicArrayListS.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
+#elif __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#endif
 
 
 HashtableUtil::HashtableUtil() : enumerationUtil(EnumerationUtil::getInstance()) {
@@ -81,7 +97,6 @@ HashtableUtil* HashtableUtil::instance = HashtableUtil::instance_owner();
                         
                         
                         return HashtableUtil::instance;
-    
 }
 
 
@@ -98,9 +113,9 @@ HashtableUtil* HashtableUtil::instance = HashtableUtil::instance_owner();
 
         while(this->enumerationUtil->hasMoreElements(enumeration))
         {
-keyCanBeNull= this->enumerationUtil->nextElement(enumeration);
+keyCanBeNull= JavaBoxes::toObject(this->enumerationUtil->nextElement(enumeration));
     
-valueCanBeNull= hashtable->get(keyCanBeNull);
+valueCanBeNull= JavaBoxes::toObject(hashtable->get(keyCanBeNull));
     
 
                         if(valueCanBeNull == 
@@ -146,7 +161,6 @@ objectArray[index++]= this->enumerationUtil->nextElement(enumeration);
                         
                         
                         return objectArray;
-    
 }
 
 
@@ -171,7 +185,6 @@ list->add(this->enumerationUtil->nextElement(enumeration));
                         
                         
                         return list;
-    
 }
 
 

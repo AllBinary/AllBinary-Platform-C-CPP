@@ -156,7 +156,7 @@ void TrueTypeFontUtil_saveFontAtlasAsFile(TrueTypeFontUtil* this) {
         }
         imageData->transparentPixel = ImageData_getPixel(imageData, 0, 0);
         imageLoader->data = ((ImageData**) java_array_from(sizeof(ImageData*), sizeof((ImageData*[]){ imageData }) / sizeof(ImageData*), (ImageData*[]){ imageData }));
-        ImageLoader_save(imageLoader, CommonSeps_getInstance()->PERIOD + CanvasStrings_getInstance()->FONT_ATLAS, (SWT_staticInit(), SWT_IMAGE_PNG));
+        ImageLoader_save(imageLoader, java_concat(CommonSeps_getInstance()->PERIOD, java_string_of(CanvasStrings_getInstance()->FONT_ATLAS)), (SWT_staticInit(), SWT_IMAGE_PNG));
 }
 
 
@@ -175,7 +175,7 @@ Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filena
         int32_t x = 0;
         int32_t y = 0;
         for (int32_t index = 0; index < this->base.size; index++) {
-            this->base.characterArray[0] = JAVA_CALL(this->base.pattern, charAt, index);
+            this->base.characterArray[0] = ((uint16_t (*)(const void*, ...)) java_method_of((this->base.pattern), "charAt"))((this->base.pattern), index);
             this->base._characterWidth[index] = Rectangle_getMaxX(bounds);
             if (Rectangle_getMaxY(bounds) - JAVA_CALL(Rectangle_getPoint(bounds), getX) > biggestHeight) {
                 biggestHeight = Rectangle_getMaxY(bounds) - JAVA_CALL(Rectangle_getPoint(bounds), getX);
@@ -216,11 +216,11 @@ Image* TrueTypeFontUtil_getFontBitmap(TrueTypeFontUtil* this, const char* filena
 int32_t* TrueTypeFontUtil_getFontWidths(TrueTypeFontUtil* this, const char* filename, int32_t fontSize) {
         CommonStrings* commonStrings = CommonStrings_getInstance();
         for (int32_t index = 0; index < this->base.size; index++) {
-            this->base.characterArray[0] = JAVA_CALL(this->base.pattern, charAt, index);
+            this->base.characterArray[0] = ((uint16_t (*)(const void*, ...)) java_method_of((this->base.pattern), "charAt"))((this->base.pattern), index);
             if (this->base.characterArray[0] == u' ') {
                 this->base._characterWidth[index] = (fontSize / 4);
             } else {
-                int32_t shortPatternIndex = JAVA_CALL(this->base.shortPattern, indexOf, this->base.characterArray[0]);
+                int32_t shortPatternIndex = ((int32_t (*)(const void*, ...)) java_method_of((this->base.shortPattern), "indexOf"))((this->base.shortPattern), this->base.characterArray[0]);
                 int32_t w = ((int32_t) (this->widthFloatArray[shortPatternIndex] / 75.0f)) + 19;
                 this->base._characterWidth[index] = w;
                 if (this->base.characterArray[0] == u'.' || this->base.characterArray[0] == u'1') {

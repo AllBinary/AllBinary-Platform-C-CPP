@@ -41,6 +41,6 @@ CompositeSound* CompositeSound_new(const char* resource) {
 
 // throws Exception
 void CompositeSound_initMethod(CompositeSound* this) {
-        Sound_setPlayerP(this, PlayerComposite_new(AllBinaryMediaManager_createPlayer(Sound_getResource(this)), 570));
+        Sound_setPlayerP((void*) this, PlayerComposite_new(AllBinaryMediaManager_createPlayer(Sound_getResource((void*) this)), 570));
 }
 

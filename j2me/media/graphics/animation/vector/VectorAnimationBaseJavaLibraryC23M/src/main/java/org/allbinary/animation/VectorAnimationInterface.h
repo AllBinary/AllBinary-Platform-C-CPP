@@ -47,4 +47,5 @@ static inline int32_t** VectorAnimationInterface_getPoints(void* this, int32_t f
 #define VectorAnimationInterface_getBasicColorP ColorCompositeInterface_getBasicColorP
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONINTERFACE_H

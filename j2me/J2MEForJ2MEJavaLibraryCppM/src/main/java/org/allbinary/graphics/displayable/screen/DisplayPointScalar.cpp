@@ -72,7 +72,6 @@ DisplayPointScalar* DisplayPointScalar::instance = DisplayPointScalar::instance_
                         
                         
                         return DisplayPointScalar::instance;
-    
 }
 
 
@@ -84,7 +83,6 @@ DisplayPointScalar* DisplayPointScalar::instance = DisplayPointScalar::instance_
                         
                         
                         return value;
-    
 }
 
 
@@ -96,7 +94,6 @@ DisplayPointScalar* DisplayPointScalar::instance = DisplayPointScalar::instance_
                         
                         
                         return value;
-    
 }
 
 
@@ -108,7 +105,6 @@ DisplayPointScalar* DisplayPointScalar::instance = DisplayPointScalar::instance_
                         
                         
                         return point;
-    
 }
 
 

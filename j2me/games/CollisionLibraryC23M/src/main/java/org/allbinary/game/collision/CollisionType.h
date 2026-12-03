@@ -45,4 +45,5 @@ void CollisionType_staticInit(void);
 void CollisionType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLISIONTYPE_H

@@ -74,7 +74,6 @@ AppletUtil::applet= true;
                         
                         
                         return AppletUtil::applet;
-    
 }
 
 

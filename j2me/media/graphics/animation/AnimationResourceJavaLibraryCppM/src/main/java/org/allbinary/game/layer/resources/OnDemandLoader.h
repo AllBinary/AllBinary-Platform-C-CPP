@@ -66,8 +66,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OnDemandResourcesFactory;
+        #if !__has_include("org/allbinary/game/layer/resources/OnDemandResourcesFactory.h") && __has_include("OnDemandResourcesFactory.h")
+#include "OnDemandResourcesFactory.h"
+#else
+class OnDemandResourcesFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/resources/OnDemandResources.h") && __has_include("OnDemandResources.h")
+#include "OnDemandResources.h"
+#else
 class OnDemandResources;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

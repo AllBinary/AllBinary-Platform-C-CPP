@@ -31,14 +31,12 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct CommonLabels CommonLabels;
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Comparable.h"
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
-#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
-#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathFindingNodeCost PathFindingNodeCost;
 struct PathFindingNodeCost {
@@ -76,3 +74,20 @@ void PathFindingNodeCost_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOST_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOST_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOST_H_AFTER_STRUCT
+
+#include "java/lang/Comparable.h"
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOST_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

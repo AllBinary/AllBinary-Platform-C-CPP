@@ -28,9 +28,6 @@
 typedef struct BaseResourceAnimationInterfaceFactoryInterfaceFactory BaseResourceAnimationInterfaceFactoryInterfaceFactory;
 typedef struct ImageCache ImageCache;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct OnDemandResources OnDemandResources;
 struct OnDemandResources {
@@ -54,6 +51,10 @@ int32_t OnDemandResources_initAt(OnDemandResources* this, ImageCache* imageCache
 void OnDemandResources_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OnDemandResources_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDRESOURCES_H

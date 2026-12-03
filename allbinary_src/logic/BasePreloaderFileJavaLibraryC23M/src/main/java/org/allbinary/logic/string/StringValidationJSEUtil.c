@@ -20,6 +20,7 @@ void StringValidationJSEUtil_register(void) {
     }
     registered = true;
     java_register_class("StringValidationJSEUtil", nullptr);
+    java_register_method("StringValidationJSEUtil", "<new>", (void*) StringValidationJSEUtil_new);
 }
 
 

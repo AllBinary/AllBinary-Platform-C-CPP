@@ -50,7 +50,7 @@ void BottomToTopImageAnimation_init(BottomToTopImageAnimation* this, Image* imag
     BottomToTopImageAnimation_register();
         ImageSegmentAnimation_init(&this->base, image, PrimitiveIntUtil_getArrayInstance(), animationBehavior);
         BottomToTopImageAnimation_initFields(this);
-        BottomToTopImageAnimation_setFrame(this, ImageSegmentAnimation_getSize(this) - 1);
+        BottomToTopImageAnimation_setFrame(this, ImageSegmentAnimation_getSize((void*) this) - 1);
 }
 
 BottomToTopImageAnimation* BottomToTopImageAnimation_new(Image* image, AnimationBehavior* animationBehavior) {
@@ -79,12 +79,12 @@ void BottomToTopImageAnimation_setFrame(BottomToTopImageAnimation* this, int32_t
 
 
 static void BottomToTopImageAnimation_update(BottomToTopImageAnimation* this) {
-        this->startHeight = ImageSegmentAnimation_getDrawHeight(this) * ImageSegmentAnimation_getFrame(this) / ImageSegmentAnimation_getSize(this);
-        this->currentHeight = ImageSegmentAnimation_getDrawHeight(this) - this->startHeight;
+        this->startHeight = ImageSegmentAnimation_getDrawHeight((void*) this) * ImageSegmentAnimation_getFrame((void*) this) / ImageSegmentAnimation_getSize((void*) this);
+        this->currentHeight = ImageSegmentAnimation_getDrawHeight((void*) this) - this->startHeight;
 }
 
 
 void BottomToTopImageAnimation_paintXY(BottomToTopImageAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        Graphics_drawRegion(graphics, ImageAnimation_getImage(this), ImageSegmentAnimation_getStartX(this), this->startHeight, ImageSegmentAnimation_getDrawWidth(this), this->currentHeight, (Sprite_staticInit(), Sprite_TRANS_NONE), x, y + this->startHeight, this->anchor);
+        Graphics_drawRegion(graphics, ImageAnimation_getImage((void*) this), ImageSegmentAnimation_getStartX((void*) this), this->startHeight, ImageSegmentAnimation_getDrawWidth((void*) this), this->currentHeight, (Sprite_staticInit(), Sprite_TRANS_NONE), x, y + this->startHeight, this->anchor);
 }
 

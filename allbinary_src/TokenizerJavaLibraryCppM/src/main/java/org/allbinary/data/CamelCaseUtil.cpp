@@ -94,28 +94,12 @@ CamelCaseUtil* CamelCaseUtil::instance = CamelCaseUtil::instance_owner();
                         
                         
                         return CamelCaseUtil::instance;
-    
 }
 
 
                 //@Throws(Exception.constructor)
             
     auto CamelCaseUtil::getAsCamelCase(std::string string, StringMaker* stringBuilder) -> std::string{
-
-                        if(false)
-                        
-                                    {
-                                    
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return StringUtil::getInstance()->EMPTY_STRING;
-    
-
-                                    }
-                                
 
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;
     
@@ -138,14 +122,14 @@ tokenizer->getTokensFromString(string, list);
 
 
 
-
+        
                         for (
     int32_t i = 0;i < size; i++)
         {
 word= JavaBoxes::unbox<std::string>(list->get(i));
     
-word= stringValidationUtil->isEmpty(word)
-                        ?       
+word= JavaString::isEmpty(stringValidationUtil, word)
+                        ?
                                 word
                                 :
 
@@ -162,7 +146,6 @@ stringBuilder->append(word);
                         
                         
                         return JavaString::valueOf(stringBuilder);;
-    
 }
 
 

@@ -37,15 +37,6 @@ typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 typedef struct SWTJOGLProcessor SWTJOGLProcessor;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/graphics/Rectangle.h")
-#include "org/allbinary/graphics/Rectangle.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct MyFormUtil MyFormUtil;
 struct MyFormUtil {
@@ -67,6 +58,16 @@ Rectangle* MyFormUtil_getPopupMenuRectangle(MyFormUtil* this);
 void MyFormUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MyFormUtil_register(void);
+
+#if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"

@@ -32,16 +32,11 @@ typedef struct InitEmulatorFactory InitEmulatorFactory;
 typedef struct CommonStrings CommonStrings;
 typedef struct LogUtil LogUtil;
 typedef struct PreLogUtil PreLogUtil;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Thread.h"
-#if __has_include("org/allbinary/graphics/opengles/renderer/RendererStrings.h")
-#include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct EmulatorCustomRenderer EmulatorCustomRenderer;
 struct EmulatorCustomRenderer {
@@ -62,3 +57,22 @@ void EmulatorCustomRenderer_register(void);
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_RENDERER_EMULATORCUSTOMRENDERER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_RENDERER_EMULATORCUSTOMRENDERER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_RENDERER_EMULATORCUSTOMRENDERER_H_AFTER_STRUCT
+
+#include "java/lang/Thread.h"
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/renderer/RendererStrings.h")
+#include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_RENDERER_EMULATORCUSTOMRENDERER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

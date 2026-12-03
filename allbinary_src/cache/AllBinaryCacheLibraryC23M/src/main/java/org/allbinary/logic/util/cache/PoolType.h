@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CacheType CacheType;
-#if __has_include("org/allbinary/logic/util/cache/CacheType.h")
-#include "org/allbinary/logic/util/cache/CacheType.h"
-#endif
 
 typedef struct PoolType PoolType;
 struct PoolType {
@@ -49,6 +46,10 @@ const char* PoolType_toString(PoolType* this);
 void PoolType_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PoolType_register(void);
+
+#if __has_include("org/allbinary/logic/util/cache/CacheType.h")
+#include "org/allbinary/logic/util/cache/CacheType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_POOLTYPE_H

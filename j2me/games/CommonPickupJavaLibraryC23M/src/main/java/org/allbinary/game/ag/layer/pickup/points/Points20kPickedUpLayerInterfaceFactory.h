@@ -38,13 +38,7 @@ typedef struct PickedUpLayerTypeFactory PickedUpLayerTypeFactory;
 typedef struct PickupProcessorInterface PickupProcessorInterface;
 typedef struct AllBinaryLayer AllBinaryLayer;
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
-#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
-#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
-#endif
 #include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
-#if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h")
-#include "org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h"
-#endif
 
 typedef struct Points20kPickedUpLayerInterfaceFactory Points20kPickedUpLayerInterfaceFactory;
 struct Points20kPickedUpLayerInterfaceFactory {
@@ -89,6 +83,13 @@ void Points20kPickedUpLayerInterfaceFactory_process(Points20kPickedUpLayerInterf
 void Points20kPickedUpLayerInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Points20kPickedUpLayerInterfaceFactory_register(void);
+
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h")
+#include "org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h"
+#endif
 
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"

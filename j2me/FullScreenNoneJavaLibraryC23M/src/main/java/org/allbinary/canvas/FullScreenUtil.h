@@ -54,4 +54,5 @@ void FullScreenUtil_staticInit(void);
 void FullScreenUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_CANVAS_FULLSCREENUTIL_H

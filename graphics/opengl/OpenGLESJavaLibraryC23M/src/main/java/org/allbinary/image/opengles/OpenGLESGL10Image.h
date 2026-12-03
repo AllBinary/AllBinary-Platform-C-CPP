@@ -37,13 +37,14 @@ typedef struct OpenGLLogUtil OpenGLLogUtil;
 typedef struct GLUtil GLUtil;
 typedef struct PlatformBitmapBaseFactory PlatformBitmapBaseFactory;
 typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/nio/ByteBuffer.h"
 #include "java/nio/ByteOrder.h"
 #include "java/nio/FloatBuffer.h"
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
-#if __has_include("org/allbinary/image/opengles/OpenGLESImageDraw.h")
-#include "org/allbinary/image/opengles/OpenGLESImageDraw.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLESGL10Image OpenGLESGL10Image;
 struct OpenGLESGL10Image {
@@ -74,3 +75,19 @@ void OpenGLESGL10Image_register(void);
 
 
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL10IMAGE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL10IMAGE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL10IMAGE_H_AFTER_STRUCT
+
+#include "java/nio/ByteBuffer.h"
+#include "java/nio/ByteOrder.h"
+#include "java/nio/FloatBuffer.h"
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
+
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageDraw.h")
+#include "org/allbinary/image/opengles/OpenGLESImageDraw.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL10IMAGE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

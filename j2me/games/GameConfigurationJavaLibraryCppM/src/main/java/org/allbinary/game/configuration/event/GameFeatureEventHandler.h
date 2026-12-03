@@ -55,8 +55,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameFeatureListenerInterface;
+        #if !__has_include("org/allbinary/game/configuration/event/GameFeatureListenerInterface.h") && __has_include("GameFeatureListenerInterface.h")
+#include "GameFeatureListenerInterface.h"
+#else
+class GameFeatureListenerInterface;
+#endif
+#if !__has_include("org/allbinary/game/configuration/event/GameFeatureEvent.h") && __has_include("GameFeatureEvent.h")
+#include "GameFeatureEvent.h"
+#else
 class GameFeatureEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +82,7 @@ private: GameFeatureEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

@@ -22,6 +22,7 @@ void AllBinaryNoVibration_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryNoVibration", "AllBinaryVibrationME");
+    java_register_method("AllBinaryNoVibration", "<new>", (void*) AllBinaryNoVibration_new);
     java_register_method("AllBinaryNoVibration", "vibrate", (void*) AllBinaryNoVibration_vibrate);
 }
 

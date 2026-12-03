@@ -22,6 +22,7 @@ void NullLocationPaintable_register(void) {
     }
     registered = true;
     java_register_class("NullLocationPaintable", "LocationPaintable");
+    java_register_method("NullLocationPaintable", "<new>", (void*) NullLocationPaintable_new);
 }
 
 void NullLocationPaintable_init(NullLocationPaintable* this) {

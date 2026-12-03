@@ -34,14 +34,12 @@ typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
 typedef struct Paintable Paintable;
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //SWTToJ2ME
 typedef struct AboutPaintable AboutPaintable;
@@ -82,3 +80,20 @@ void AboutPaintable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_PAINT_ABOUTPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PAINT_ABOUTPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PAINT_ABOUTPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#include "org/allbinary/graphics/paint/Paintable.h"
+
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_PAINT_ABOUTPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

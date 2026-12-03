@@ -35,19 +35,7 @@ typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct MotionGestureInput MotionGestureInput;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
 #include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
-#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
-#include "org/allbinary/game/input/event/GameKeyEvent.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
-#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
-#endif
-#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
-#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
-#endif
 
 typedef struct GameKeyCompleteMotionGestureInputEvent GameKeyCompleteMotionGestureInputEvent;
 struct GameKeyCompleteMotionGestureInputEvent {
@@ -100,6 +88,19 @@ GameKey* GameKeyCompleteMotionGestureInputEvent_getGameKey(GameKeyCompleteMotion
 void GameKeyCompleteMotionGestureInputEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyCompleteMotionGestureInputEvent_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
+#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"

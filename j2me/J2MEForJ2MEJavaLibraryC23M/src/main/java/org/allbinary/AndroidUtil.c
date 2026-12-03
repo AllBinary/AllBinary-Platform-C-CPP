@@ -21,6 +21,7 @@ void AndroidUtil_register(void) {
     }
     registered = true;
     java_register_class("AndroidUtil", nullptr);
+    java_register_method("AndroidUtil", "<new>", (void*) AndroidUtil_new);
 }
 
 

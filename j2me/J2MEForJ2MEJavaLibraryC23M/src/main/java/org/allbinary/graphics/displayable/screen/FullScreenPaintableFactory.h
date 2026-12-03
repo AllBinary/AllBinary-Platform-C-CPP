@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct NullPaintable NullPaintable;
 typedef struct Paintable Paintable;
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 
 typedef struct FullScreenPaintableFactory FullScreenPaintableFactory;
 struct FullScreenPaintableFactory {
@@ -45,6 +42,10 @@ FullScreenPaintableFactory* FullScreenPaintableFactory_getInstance(void);
 void FullScreenPaintableFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void FullScreenPaintableFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_FULLSCREENPAINTABLEFACTORY_H

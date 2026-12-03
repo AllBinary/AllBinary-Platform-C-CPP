@@ -68,8 +68,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+        #if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
+#include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#elif __has_include("AdjustedImageArrayRotationAnimation.h")
+#include "AdjustedImageArrayRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#elif __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#endif
 
 
 ImageArrayRotationAnimationCacheable::ImageArrayRotationAnimationCacheable(Object* anyType, AnimationBehavior* animationBehavior) : AdjustedImageArrayRotationAnimation((dynamic_cast<ImageArrayRotationAnimationInfo*>(anyType))->getImageArray(), (dynamic_cast<ImageArrayRotationAnimationInfo*>(anyType))->getAngleInfoP(), (dynamic_cast<ImageArrayRotationAnimationInfo*>(anyType))->getTotalAngle(), (dynamic_cast<ImageArrayRotationAnimationInfo*>(anyType))->getDx(), (dynamic_cast<ImageArrayRotationAnimationInfo*>(anyType))->getDy(), animationBehavior){
@@ -90,7 +98,6 @@ ImageArrayRotationAnimationCacheable::ImageArrayRotationAnimationCacheable(Objec
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 
@@ -102,7 +109,6 @@ ImageArrayRotationAnimationCacheable::ImageArrayRotationAnimationCacheable(Objec
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 

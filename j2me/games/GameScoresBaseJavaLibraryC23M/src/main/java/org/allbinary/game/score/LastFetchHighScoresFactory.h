@@ -28,9 +28,6 @@
 typedef struct NoHighScoresFactory NoHighScoresFactory;
 typedef struct HighScores HighScores;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/game/score/HighScores.h")
-#include "org/allbinary/game/score/HighScores.h"
-#endif
 
 typedef struct LastFetchHighScoresFactory LastFetchHighScoresFactory;
 struct LastFetchHighScoresFactory {
@@ -46,6 +43,10 @@ LastFetchHighScoresFactory* LastFetchHighScoresFactory_getInstance(void);
 void LastFetchHighScoresFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LastFetchHighScoresFactory_register(void);
+
+#if __has_include("org/allbinary/game/score/HighScores.h")
+#include "org/allbinary/game/score/HighScores.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_LASTFETCHHIGHSCORESFACTORY_H

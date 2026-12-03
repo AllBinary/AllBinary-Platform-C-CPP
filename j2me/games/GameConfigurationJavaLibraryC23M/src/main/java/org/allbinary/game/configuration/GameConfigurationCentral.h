@@ -37,13 +37,7 @@ typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
-#include "org/allbinary/game/configuration/GameConfiguration.h"
-#endif
 
 typedef struct GameConfigurationCentral GameConfigurationCentral;
 struct GameConfigurationCentral {
@@ -86,6 +80,13 @@ const char* GameConfigurationCentral_toString(GameConfigurationCentral* this);
 void GameConfigurationCentral_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameConfigurationCentral_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
+#include "org/allbinary/game/configuration/GameConfiguration.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATIONCENTRAL_H

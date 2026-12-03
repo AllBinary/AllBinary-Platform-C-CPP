@@ -70,7 +70,6 @@ PointsResources::PointsResources(){
                         
                         
                         return PointsResources::SINGLETON;
-    
 }
 
 

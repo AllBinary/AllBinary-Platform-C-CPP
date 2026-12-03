@@ -68,11 +68,31 @@ class BasicArrayListUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NullRunnable;
+        #if !__has_include("org/allbinary/thread/NullRunnable.h") && __has_include("NullRunnable.h")
+#include "NullRunnable.h"
+#else
+class NullRunnable;
+#endif
+#if !__has_include("org/allbinary/thread/ThreadPoolStrings.h") && __has_include("ThreadPoolStrings.h")
+#include "ThreadPoolStrings.h"
+#else
 class ThreadPoolStrings;
+#endif
+#if !__has_include("org/allbinary/thread/ThreadObjectUtil.h") && __has_include("ThreadObjectUtil.h")
+#include "ThreadObjectUtil.h"
+#else
 class ThreadObjectUtil;
+#endif
+#if !__has_include("org/allbinary/thread/PooledThread.h") && __has_include("PooledThread.h")
+#include "PooledThread.h"
+#else
 class PooledThread;
+#endif
+#if !__has_include("org/allbinary/thread/PriorityRunnable.h") && __has_include("PriorityRunnable.h")
+#include "PriorityRunnable.h"
+#else
 class PriorityRunnable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

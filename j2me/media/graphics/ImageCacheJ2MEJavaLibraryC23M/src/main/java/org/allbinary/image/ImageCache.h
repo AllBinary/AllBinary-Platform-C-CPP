@@ -37,13 +37,7 @@ typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct Memory Memory;
 #include "java/io/InputStream.h"
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
 // #include "org/allbinary/logic/ABSystemWrapper.h"
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/Thread.h"
 #include "org/allbinary/image/ImageCacheBase.h"
 
@@ -108,6 +102,13 @@ bool ImageCache_isLazy(ImageCache* this);
 void ImageCache_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageCache_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"

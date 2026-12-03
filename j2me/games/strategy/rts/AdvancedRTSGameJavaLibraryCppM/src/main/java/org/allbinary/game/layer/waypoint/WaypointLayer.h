@@ -69,9 +69,21 @@ class AttackSound;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CollidableWaypointBehavior;
+        #if !__has_include("org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.h") && __has_include("CollidableWaypointBehavior.h")
+#include "CollidableWaypointBehavior.h"
+#else
+class CollidableWaypointBehavior;
+#endif
+#if !__has_include("org/allbinary/game/layer/waypoint/Waypoint.h") && __has_include("Waypoint.h")
+#include "Waypoint.h"
+#else
 class Waypoint;
+#endif
+#if !__has_include("org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h") && __has_include("WaypointCellPositionHistory.h")
+#include "WaypointCellPositionHistory.h"
+#else
 class WaypointCellPositionHistory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -102,6 +114,7 @@ class WaypointLayer: public AdvancedRTSGameLayer {
     public: int32_t getType();
 
     public: bool isSelfUpgradeable();
+
 
 };
 

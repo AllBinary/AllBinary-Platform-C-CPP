@@ -61,4 +61,5 @@ void AnalogInputBuilder_staticInit(void);
 void AnalogInputBuilder_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_ANALOGINPUTBUILDER_H

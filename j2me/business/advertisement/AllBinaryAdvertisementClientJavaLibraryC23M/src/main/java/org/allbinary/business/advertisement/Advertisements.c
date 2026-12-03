@@ -35,6 +35,7 @@ void Advertisements_register(void) {
     }
     registered = true;
     java_register_class("Advertisements", nullptr);
+    java_register_method("Advertisements", "<new>", (void*) Advertisements_new);
     java_register_method("Advertisements", "addPage", (void*) Advertisements_addPage);
     java_register_method("Advertisements", "startRandomPage", (void*) Advertisements_startRandomPage);
     java_register_method("Advertisements", "processRandomPage", (void*) Advertisements_processRandomPage);

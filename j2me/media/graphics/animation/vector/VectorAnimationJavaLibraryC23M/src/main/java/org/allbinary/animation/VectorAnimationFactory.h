@@ -47,4 +47,5 @@ void VectorAnimationFactory_staticInit(void);
 void VectorAnimationFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONFACTORY_H

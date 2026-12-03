@@ -45,27 +45,6 @@ typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/graphics/displayable/event/DisplayChangeEvent.h")
-#include "org/allbinary/graphics/displayable/event/DisplayChangeEvent.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonLabels.h")
-#include "org/allbinary/string/CommonLabels.h"
-#endif
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/BaseScalable.h")
-#include "org/allbinary/graphics/displayable/BaseScalable.h"
-#endif
 
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 struct DisplayInfoSingleton {
@@ -186,6 +165,28 @@ int32_t DisplayInfoSingleton_getyOffset(DisplayInfoSingleton* this);
 void DisplayInfoSingleton_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DisplayInfoSingleton_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/event/DisplayChangeEvent.h")
+#include "org/allbinary/graphics/displayable/event/DisplayChangeEvent.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/BaseScalable.h")
+#include "org/allbinary/graphics/displayable/BaseScalable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_DISPLAYINFOSINGLETON_H

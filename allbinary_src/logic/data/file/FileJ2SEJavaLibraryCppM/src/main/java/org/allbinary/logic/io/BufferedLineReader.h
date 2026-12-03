@@ -77,6 +77,10 @@ public: BufferedLineReader(AbFile* file);
             
     public: std::string readLine();
 
+                //@Throws(Exception.constructor)
+            
+    public: bool ready();
+
     public: int64_t getSize();
 
     public: int32_t getCurrent();

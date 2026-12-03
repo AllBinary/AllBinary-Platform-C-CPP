@@ -86,7 +86,6 @@ PathCacheFactory::PathCacheFactory() : basicArrayListUtil(BasicArrayListUtil::ge
                         
                         
                         return PathCacheFactory::pathFactory;
-    
 }
 
 
@@ -98,7 +97,6 @@ PathCacheFactory::PathCacheFactory() : basicArrayListUtil(BasicArrayListUtil::ge
                         
                         
                         return this->hashtable->size();;
-    
 }
 
 
@@ -146,7 +144,7 @@ this->hashtable->clear();
                                 )
                         
                                     {
-                                    listCanBeNull= this->basicArrayListUtil->getImmutableInstance();
+                                    listCanBeNull= JavaBoxes::toObject(this->basicArrayListUtil->getImmutableInstance());
     
 
                                     }
@@ -158,7 +156,6 @@ this->hashtable->clear();
                         
                         
                         return dynamic_cast<BasicArrayList*>(listCanBeNull);
-    
 }
 
 

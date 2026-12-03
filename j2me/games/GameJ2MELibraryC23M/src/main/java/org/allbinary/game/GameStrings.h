@@ -51,4 +51,5 @@ void GameStrings_staticInit(void);
 void GameStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_GAMESTRINGS_H

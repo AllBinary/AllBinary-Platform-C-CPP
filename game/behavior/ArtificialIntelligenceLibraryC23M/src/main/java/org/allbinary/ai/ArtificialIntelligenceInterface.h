@@ -43,4 +43,5 @@ static inline void ArtificialIntelligenceInterface_processAI(void* this, AllBina
 #define ArtificialIntelligenceInterface_getId IdentifierInterface_getId
 
 
+
 #endif // ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCEINTERFACE_H

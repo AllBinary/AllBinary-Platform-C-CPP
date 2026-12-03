@@ -29,9 +29,6 @@ typedef struct Image Image;
 typedef struct NullImage NullImage;
 typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 
 typedef struct PlatformBitmapBase PlatformBitmapBase;
 struct PlatformBitmapBase {
@@ -53,6 +50,10 @@ Image* PlatformBitmapBase_getImage(PlatformBitmapBase* this);
 void PlatformBitmapBase_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlatformBitmapBase_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"

@@ -46,4 +46,5 @@ void AdvertisementProcessorInterface_staticInit(void);
 void AdvertisementProcessorInterface_register(void);
 
 
+
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_ADVERTISEMENTPROCESSORINTERFACE_H

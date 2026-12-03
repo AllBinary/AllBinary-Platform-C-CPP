@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicUserRoles;
+        #if !__has_include("org/allbinary/business/user/role/BasicUserRoles.h") && __has_include("BasicUserRoles.h")
+#include "BasicUserRoles.h"
+#else
+class BasicUserRoles;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

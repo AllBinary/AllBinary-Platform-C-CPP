@@ -44,4 +44,5 @@ void ForcedLogUtil_staticInit(void);
 void ForcedLogUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_FORCEDLOGUTIL_H

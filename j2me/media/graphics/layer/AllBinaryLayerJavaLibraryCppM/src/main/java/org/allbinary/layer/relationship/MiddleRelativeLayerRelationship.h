@@ -65,6 +65,7 @@ class MiddleRelativeLayerRelationship: public RelativeLayerRelationship {
 
 public: MiddleRelativeLayerRelationship(AllBinaryLayer* layer);
 
+
 };
 
             

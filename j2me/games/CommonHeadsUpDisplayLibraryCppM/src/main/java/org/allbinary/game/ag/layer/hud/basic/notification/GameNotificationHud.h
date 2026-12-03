@@ -66,7 +66,11 @@ class EventStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameNotification;
+        #if !__has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotification.h") && __has_include("GameNotification.h")
+#include "GameNotification.h"
+#else
+class GameNotification;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -98,6 +102,7 @@ public: GameNotificationHud(int32_t location, int32_t direction, int32_t bufferZ
     public: void paint(Graphics* graphics);
 
     public: void clear();
+
 
 };
 

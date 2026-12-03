@@ -40,4 +40,5 @@ static inline Direction* DirectionCompositeInterface_getDirection(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_DIRECTION_DIRECTIONCOMPOSITEINTERFACE_H

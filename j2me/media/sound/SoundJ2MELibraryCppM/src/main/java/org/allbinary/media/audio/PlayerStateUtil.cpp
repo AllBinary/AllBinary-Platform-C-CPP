@@ -75,7 +75,6 @@ PlayerStateUtil* PlayerStateUtil::instance = PlayerStateUtil::instance_owner();
                         
                         
                         return PlayerStateUtil::instance;
-    
 }
 
 
@@ -91,7 +90,6 @@ PlayerStateUtil* PlayerStateUtil::instance = PlayerStateUtil::instance_owner();
                         
                         
                         return this->UNREALIZED;
-    
 
                                     }
                                 
@@ -106,7 +104,6 @@ PlayerStateUtil* PlayerStateUtil::instance = PlayerStateUtil::instance_owner();
                         
                         
                         return this->REALIZED;
-    
 
                                     }
                                 
@@ -121,7 +118,6 @@ PlayerStateUtil* PlayerStateUtil::instance = PlayerStateUtil::instance_owner();
                         
                         
                         return this->PREFETCHED;
-    
 
                                     }
                                 
@@ -136,7 +132,6 @@ PlayerStateUtil* PlayerStateUtil::instance = PlayerStateUtil::instance_owner();
                         
                         
                         return this->STARTED;
-    
 
                                     }
                                 
@@ -151,7 +146,6 @@ PlayerStateUtil* PlayerStateUtil::instance = PlayerStateUtil::instance_owner();
                         
                         
                         return this->CLOSED;
-    
 
                                     }
                                 
@@ -162,7 +156,6 @@ PlayerStateUtil* PlayerStateUtil::instance = PlayerStateUtil::instance_owner();
                         
                         
                         return this->commonStrings->UNKNOWN;
-    
 }
 
 

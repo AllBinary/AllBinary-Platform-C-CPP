@@ -20,6 +20,7 @@ void OptimizedAllBinaryCollisionLayerManager_register(void) {
     }
     registered = true;
     java_register_class("OptimizedAllBinaryCollisionLayerManager", "LayerManager");
+    java_register_method("OptimizedAllBinaryCollisionLayerManager", "<new>", (void*) OptimizedAllBinaryCollisionLayerManager_new);
 }
 
 

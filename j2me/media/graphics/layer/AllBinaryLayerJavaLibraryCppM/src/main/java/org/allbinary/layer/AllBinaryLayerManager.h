@@ -57,9 +57,21 @@ class LayerManagerEventHandler;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/layer/LayerManager.h"
+#if !__has_include("org/allbinary/layer/LayerProcessor.h") && __has_include("LayerProcessor.h")
+#include "LayerProcessor.h"
+#else
 class LayerProcessor;
+#endif
+#if !__has_include("org/allbinary/layer/LayerManagerNoDebug.h") && __has_include("LayerManagerNoDebug.h")
+#include "LayerManagerNoDebug.h"
+#else
 class LayerManagerNoDebug;
+#endif
+#if !__has_include("org/allbinary/layer/AllBinaryLayer.h") && __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#else
 class AllBinaryLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -107,6 +119,7 @@ class AllBinaryLayerManager: public LayerManager {
                 //@Throws(Exception.constructor)
             
     public: void cleanup();
+
 
 };
 

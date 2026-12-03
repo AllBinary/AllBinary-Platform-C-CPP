@@ -154,6 +154,7 @@ void LayerManagerLogging_register(void) {
     }
     registered = true;
     java_register_class("LayerManagerLogging", "LayerManagerLoggingBase");
+    java_register_method("LayerManagerLogging", "<new>", (void*) LayerManagerLogging_new);
     java_register_method("LayerManagerLogging", "append", (void*) LayerManagerLogging_append);
     java_register_method("LayerManagerLogging", "appendAt", (void*) LayerManagerLogging_appendAt);
     java_register_method("LayerManagerLogging", "remove", (void*) LayerManagerLogging_remove);

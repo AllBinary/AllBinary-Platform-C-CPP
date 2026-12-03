@@ -31,9 +31,6 @@ typedef struct BasicDecimal BasicDecimal;
 typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
-#include "org/allbinary/logic/math/BasicDecimal.h"
-#endif
 #include "org/allbinary/game/combat/weapon/SimpleWeaponProperties.h"
 
 typedef struct WeaponProperties WeaponProperties;
@@ -94,6 +91,10 @@ const char* WeaponProperties_toString(WeaponProperties* this);
 void WeaponProperties_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void WeaponProperties_register(void);
+
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 
 #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"

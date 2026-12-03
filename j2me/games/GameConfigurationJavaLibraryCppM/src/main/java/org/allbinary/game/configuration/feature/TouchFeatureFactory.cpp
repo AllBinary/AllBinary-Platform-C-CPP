@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/TouchFeature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/TouchFeature.h")
+#include "org/allbinary/game/configuration/feature/TouchFeature.h"
+#elif __has_include("TouchFeature.h")
+#include "TouchFeature.h"
+#endif
 
 auto TouchFeatureFactory::instance_owner() -> TouchFeatureFactory* { static std::unique_ptr<TouchFeatureFactory> value(new TouchFeatureFactory()); return value.get(); }
 TouchFeatureFactory* TouchFeatureFactory::instance = TouchFeatureFactory::instance_owner();
@@ -67,7 +71,6 @@ TouchFeatureFactory* TouchFeatureFactory::instance = TouchFeatureFactory::instan
                         
                         
                         return TouchFeatureFactory::instance;
-    
 }
 
 

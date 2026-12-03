@@ -40,18 +40,6 @@ typedef struct BasicArrayListD BasicArrayListD;
 #include "java/io/OutputStream.h"
 #include "java/io/Reader.h"
 #include "java/io/Writer.h"
-#if __has_include("org/allbinary/logic/NullUtil.h")
-#include "org/allbinary/logic/NullUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/io/StreamUtil.h")
-#include "org/allbinary/logic/io/StreamUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct SimpleFileUtil SimpleFileUtil;
 struct SimpleFileUtil {
@@ -84,6 +72,19 @@ const char* SimpleFileUtil_createStringFromArrayOfStrings(SimpleFileUtil* this, 
 void SimpleFileUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SimpleFileUtil_register(void);
+
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/io/StreamUtil.h")
+#include "org/allbinary/logic/io/StreamUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

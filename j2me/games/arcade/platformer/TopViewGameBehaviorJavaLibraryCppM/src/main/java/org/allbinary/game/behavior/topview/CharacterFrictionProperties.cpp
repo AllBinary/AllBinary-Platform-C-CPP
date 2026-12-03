@@ -78,7 +78,6 @@ this->WATER_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -waterFri
                         
                         
                         return this->WATER_FRICTION_NOMINATOR;
-    
 }
 
 
@@ -90,7 +89,6 @@ this->WATER_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -waterFri
                         
                         
                         return this->AIR_FRICTION_NOMINATOR;
-    
 }
 
 
@@ -102,7 +100,6 @@ this->WATER_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -waterFri
                         
                         
                         return this->COLLISION_FRICTION_NOMINATOR;
-    
 }
 
 

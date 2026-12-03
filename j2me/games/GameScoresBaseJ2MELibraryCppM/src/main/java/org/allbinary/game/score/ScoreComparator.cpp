@@ -97,12 +97,11 @@ this->isHighestBest= isHighestBest;
                         
                         
                         return this->isHighestBest
-                        ?       
+                        ?
                                 Long.MAX_VALUE
                                 :
 
                             0;;
-    
 }
 
 
@@ -177,7 +176,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return this->getHighTooLow(scoreOne, scoreTwo);;
-    
 
                                     }
                                 
@@ -189,7 +187,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return this->getLowTooHigh(scoreOne, scoreTwo);;
-    
 
                         }
                             
@@ -208,7 +205,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return RecordComparator::PRECEDES;
-    
 
                                     }
                                 
@@ -223,7 +219,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return RecordComparator::FOLLOWS;
-    
 
                                     }
                                 
@@ -235,7 +230,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return RecordComparator::EQUIVALENT;
-    
 
                         }
                             
@@ -254,7 +248,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return RecordComparator::PRECEDES;
-    
 
                                     }
                                 
@@ -269,7 +262,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return RecordComparator::FOLLOWS;
-    
 
                                     }
                                 
@@ -281,7 +273,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "compare", &e);
                         
                         
                         return RecordComparator::EQUIVALENT;
-    
 
                         }
                             

@@ -20,6 +20,7 @@ void BasicColorUtilFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicColorUtilFactory", nullptr);
+    java_register_method("BasicColorUtilFactory", "<new>", (void*) BasicColorUtilFactory_new);
 }
 
 void BasicColorUtilFactory_init(BasicColorUtilFactory* this) {

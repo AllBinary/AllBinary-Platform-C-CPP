@@ -23,6 +23,7 @@ void AnimationBehaviorFactory_register(void) {
     }
     registered = true;
     java_register_class("AnimationBehaviorFactory", nullptr);
+    java_register_method("AnimationBehaviorFactory", "<new>", (void*) AnimationBehaviorFactory_new);
     java_register_method("AnimationBehaviorFactory", "getOrCreateInstance", (void*) AnimationBehaviorFactory_getOrCreateInstance);
 }
 

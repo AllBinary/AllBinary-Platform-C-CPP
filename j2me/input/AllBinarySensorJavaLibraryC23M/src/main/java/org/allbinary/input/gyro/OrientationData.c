@@ -22,6 +22,7 @@ void OrientationData_register(void) {
     }
     registered = true;
     java_register_class("OrientationData", nullptr);
+    java_register_method("OrientationData", "<new>", (void*) OrientationData_new);
 }
 
 static void OrientationData_initFields(OrientationData* this) {

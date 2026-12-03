@@ -129,8 +129,8 @@ int32_t* IndexedAnimation_getSequence(IndexedAnimation* this) {
 
 void IndexedAnimation_setState(IndexedAnimation* this, IndexedAnimation* indexedAnimation) {
         IndexedAnimation_setFrame(this, IndexedAnimation_getFrame(indexedAnimation));
-        Animation_setDx(this, Animation_getDx(indexedAnimation));
-        Animation_setDy(this, Animation_getDy(indexedAnimation));
+        Animation_setDx((void*) this, Animation_getDx(indexedAnimation));
+        Animation_setDy((void*) this, Animation_getDy(indexedAnimation));
 }
 
 

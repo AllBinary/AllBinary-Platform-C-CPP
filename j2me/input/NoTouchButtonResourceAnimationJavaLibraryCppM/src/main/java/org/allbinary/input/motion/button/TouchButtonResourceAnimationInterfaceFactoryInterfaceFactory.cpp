@@ -85,7 +85,6 @@
                         
                         
                         return new TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("TouchButton Animations");
-    
 }
 
 
@@ -121,7 +120,6 @@ this->initImageCache(ImageCacheFactory::getInstance(), level);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -145,7 +143,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -157,7 +154,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return BaseResourceAnimationInterfaceFactoryInterfaceFactory::isLoadingLevel(level);;
-    
 
                         }
                             
@@ -176,7 +172,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -188,7 +183,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return false;
-    
 
                         }
                             

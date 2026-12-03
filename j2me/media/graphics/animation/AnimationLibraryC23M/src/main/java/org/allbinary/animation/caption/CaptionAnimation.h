@@ -106,4 +106,5 @@ void CaptionAnimation_staticInit(void);
 void CaptionAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONANIMATION_H

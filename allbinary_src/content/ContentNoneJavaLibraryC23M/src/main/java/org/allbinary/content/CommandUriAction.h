@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Command Command;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct CommandUriAction CommandUriAction;
 struct CommandUriAction {
@@ -49,6 +46,10 @@ void CommandUriAction_process(CommandUriAction* this, Command* command);
 void CommandUriAction_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandUriAction_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_CONTENT_COMMANDURIACTION_H

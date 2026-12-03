@@ -29,7 +29,11 @@ typedef struct CustomMapGeneratorBaseFactory CustomMapGeneratorBaseFactory;
 typedef struct CustomMapGenerator CustomMapGenerator;
 typedef struct CustomMapGeneratorBase CustomMapGeneratorBase;
 typedef struct RaceTrackGeographicMap RaceTrackGeographicMap;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CustomMapGeneratorFactory CustomMapGeneratorFactory;
 struct CustomMapGeneratorFactory {
@@ -51,3 +55,13 @@ void CustomMapGeneratorFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATORFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATORFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATORFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATORFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

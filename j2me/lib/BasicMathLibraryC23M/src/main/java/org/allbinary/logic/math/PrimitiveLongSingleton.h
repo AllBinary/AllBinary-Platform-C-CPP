@@ -49,4 +49,5 @@ void PrimitiveLongSingleton_staticInit(void);
 void PrimitiveLongSingleton_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_PRIMITIVELONGSINGLETON_H

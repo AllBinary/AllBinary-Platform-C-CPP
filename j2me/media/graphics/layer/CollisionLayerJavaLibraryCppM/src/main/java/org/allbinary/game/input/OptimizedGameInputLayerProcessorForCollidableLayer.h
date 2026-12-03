@@ -56,7 +56,11 @@ class AllBinaryLayerManager;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OptimizedGameInputLayerManager;
+        #if !__has_include("org/allbinary/game/input/OptimizedGameInputLayerManager.h") && __has_include("OptimizedGameInputLayerManager.h")
+#include "OptimizedGameInputLayerManager.h"
+#else
+class OptimizedGameInputLayerManager;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +75,7 @@ public: OptimizedGameInputLayerProcessorForCollidableLayer();
     public: void processAt(AllBinaryLayerManager* allBinaryLayerManager, AllBinaryLayer* layerInterface, int32_t index);
 
     public: bool isProcessorLayer(AllBinaryLayer* layerInterface);
+
 
 };
 

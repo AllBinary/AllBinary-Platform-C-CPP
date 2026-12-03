@@ -47,4 +47,5 @@ void BasicBuildGameInitializerFactory_staticInit(void);
 void BasicBuildGameInitializerFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INIT_BASICBUILDGAMEINITIALIZERFACTORY_H

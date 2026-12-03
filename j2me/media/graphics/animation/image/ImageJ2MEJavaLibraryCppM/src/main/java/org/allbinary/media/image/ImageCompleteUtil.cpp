@@ -74,7 +74,6 @@ ImageCompleteUtil* ImageCompleteUtil::instance = ImageCompleteUtil::instance_own
                         
                         
                         return ImageCompleteUtil::instance;
-    
 }
 
 

@@ -24,6 +24,7 @@ void WeaponLayerCircularPool_register(void) {
     }
     registered = true;
     java_register_class("WeaponLayerCircularPool", "AllBinaryLayerCircularPool");
+    java_register_method("WeaponLayerCircularPool", "<new>", (void*) WeaponLayerCircularPool_new);
     java_register_method("WeaponLayerCircularPool", "getInstanceWeaponLayer", (void*) WeaponLayerCircularPool_getInstanceWeaponLayer);
 }
 
@@ -42,7 +43,7 @@ WeaponLayerCircularPool* WeaponLayerCircularPool_new(void) {
 
 // throws Exception
 WeaponLayer* WeaponLayerCircularPool_getInstanceWeaponLayer(WeaponLayerCircularPool* this, AllBinaryLayer* sourceLayerInterface, int32_t x, int32_t y, int32_t z, int32_t angle, int32_t otherAngle, WeaponProperties* weaponProperties, ScoreableInterface* scoreable) {
-        WeaponLayer* weaponLayer = ((WeaponLayer*) BaseCircularPool_getNextInstance((&this->base)));
+        WeaponLayer* weaponLayer = ((WeaponLayer*) BaseCircularPool_getNextInstance((void*) (&this->base)));
         WeaponLayer_initXYZ(weaponLayer, x, y, z);
         WeaponLayer_initMethod(weaponLayer, sourceLayerInterface, angle, otherAngle, weaponProperties, scoreable);
         return weaponLayer;

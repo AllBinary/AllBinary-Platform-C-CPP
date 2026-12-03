@@ -145,10 +145,26 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameMidletStateFactory;
+        #if !__has_include("org/allbinary/game/midlet/GameMidletStateFactory.h") && __has_include("GameMidletStateFactory.h")
+#include "GameMidletStateFactory.h"
+#else
+class GameMidletStateFactory;
+#endif
+#if !__has_include("org/allbinary/game/midlet/GameMidletEventHandler.h") && __has_include("GameMidletEventHandler.h")
+#include "GameMidletEventHandler.h"
+#else
 class GameMidletEventHandler;
+#endif
+#if !__has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h") && __has_include("DemoGameMidletEvent.h")
+#include "DemoGameMidletEvent.h"
+#else
 class DemoGameMidletEvent;
+#endif
+#if !__has_include("org/allbinary/game/midlet/DemoGameMidletStateFactory.h") && __has_include("DemoGameMidletStateFactory.h")
+#include "DemoGameMidletStateFactory.h"
+#else
 class DemoGameMidletStateFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -306,6 +322,7 @@ public: GameMidlet(ClientInformationFactory* clientInformationFactory);
     private: bool startedBefore = false;
 
     public: bool isDemoLoading();
+
 
 };
 

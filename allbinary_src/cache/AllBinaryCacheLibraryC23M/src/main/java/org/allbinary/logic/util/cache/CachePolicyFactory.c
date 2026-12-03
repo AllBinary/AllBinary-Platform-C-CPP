@@ -22,6 +22,7 @@ void CachePolicyFactory_register(void) {
     }
     registered = true;
     java_register_class("CachePolicyFactory", nullptr);
+    java_register_method("CachePolicyFactory", "<new>", (void*) CachePolicyFactory_new);
 }
 
 static void CachePolicyFactory_initFields(CachePolicyFactory* this) {

@@ -69,7 +69,7 @@ public: XmlRpcClient(std::string url);
 
                 //@Throws(XmlRpcException.constructor, IOException.constructor)
             
-    public: Object* execute(std::string method, BasicArrayList* params, CryptInterface* cryptInterface);
+    public: Object* executeWithCrypt(std::string method, BasicArrayList* params, CryptInterface* cryptInterface);
 
 };
 

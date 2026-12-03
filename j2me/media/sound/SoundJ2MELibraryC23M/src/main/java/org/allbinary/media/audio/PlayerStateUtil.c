@@ -24,6 +24,7 @@ void PlayerStateUtil_register(void) {
     }
     registered = true;
     java_register_class("PlayerStateUtil", nullptr);
+    java_register_method("PlayerStateUtil", "<new>", (void*) PlayerStateUtil_new);
     java_register_method("PlayerStateUtil", "convert", (void*) PlayerStateUtil_convert);
 }
 

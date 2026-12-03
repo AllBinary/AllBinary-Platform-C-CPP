@@ -63,6 +63,7 @@ class AbFileLocalInputStream: public AbFileInputStream {
 
 public: AbFileLocalInputStream(AbFile* file);
 
+
 };
 
             

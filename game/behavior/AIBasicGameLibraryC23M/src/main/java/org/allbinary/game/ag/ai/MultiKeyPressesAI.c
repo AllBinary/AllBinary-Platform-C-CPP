@@ -67,10 +67,10 @@ void MultiKeyPressesAI_processAI(MultiKeyPressesAI* this, AllBinaryLayerManager*
 
 // throws Exception
 static void MultiKeyPressesAI_update(MultiKeyPressesAI* this) {
-        GameInput* gameInput = BasicAI_getGameInput(this);
+        GameInput* gameInput = BasicAI_getGameInput((void*) this);
         int32_t* keys = this->base.keys;
         int32_t size = java_array_length(keys);
-        if (KeyPressesAI_isOn(this)) {
+        if (KeyPressesAI_isOn((void*) this)) {
             for (int32_t index = 0; index < size; index++) {
                 int32_t key = Integer_intValue(keys[index]);
                 if (key != -1) {

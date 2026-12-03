@@ -48,6 +48,8 @@ static inline bool PriorityRunnable_isDone(void* this) {
 static inline void PriorityRunnable_reset(void* this) {
     ((__typeof__(((PriorityRunnable*) nullptr)->reset)) java_method_of(this, "reset"))(this);
 }
+#define PriorityRunnable_run Runnable_run
+
 
 
 #endif // ORG_ALLBINARY_THREAD_PRIORITYRUNNABLE_H

@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct VisitorInterface VisitorInterface;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/logic/NullUtil.h")
-#include "org/allbinary/logic/NullUtil.h"
-#endif
 #include "org/allbinary/logic/util/visitor/VisitorInterface.h"
 
 typedef struct Visitor Visitor;
@@ -49,6 +46,10 @@ Visitor* Visitor_getInstance(void);
 void Visitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Visitor_register(void);
+
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_VISITOR_VISITOR_H

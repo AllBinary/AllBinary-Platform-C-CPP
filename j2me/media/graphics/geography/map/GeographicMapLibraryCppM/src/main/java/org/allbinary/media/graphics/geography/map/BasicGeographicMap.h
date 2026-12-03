@@ -63,13 +63,41 @@ class BasicArrayList;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMap.h"
 #include "org/allbinary/media/graphics/geography/map/GeographicMapInterface.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h") && __has_include("BasicGeographicMapCellPositionFactory.h")
+#include "BasicGeographicMapCellPositionFactory.h"
+#else
 class BasicGeographicMapCellPositionFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h") && __has_include("GeographicMapCellPositionFactoryInterface.h")
+#include "GeographicMapCellPositionFactoryInterface.h"
+#else
 class GeographicMapCellPositionFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h") && __has_include("GeographicMapCellTypeFactory.h")
+#include "GeographicMapCellTypeFactory.h"
+#else
 class GeographicMapCellTypeFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.h") && __has_include("GeographicMapCellPositionBaseFactory.h")
+#include "GeographicMapCellPositionBaseFactory.h"
+#else
 class GeographicMapCellPositionBaseFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h") && __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#else
 class GeographicMapCellPosition;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h") && __has_include("SimpleGeographicMapCellPositionFactory.h")
+#include "SimpleGeographicMapCellPositionFactory.h"
+#else
 class SimpleGeographicMapCellPositionFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h") && __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#else
 class GeographicMapCellType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -146,6 +174,7 @@ public: BasicGeographicMap(int32_t id, std::string name, std::vector<int32_t> ce
     public: BasicColor* getForegroundBasicColor();
 
     public: BasicColor* getBackgroundBasicColor();
+
 
 };
 

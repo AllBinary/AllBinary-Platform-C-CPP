@@ -27,6 +27,7 @@ void NoPlayerGameInput_register(void) {
     }
     registered = true;
     java_register_class("NoPlayerGameInput", "PlayerGameInput");
+    java_register_method("NoPlayerGameInput", "<new>", (void*) NoPlayerGameInput_new);
     java_register_method("NoPlayerGameInput", "onDownGameKeyEvent", (void*) NoPlayerGameInput_onDownGameKeyEvent);
     java_register_method("NoPlayerGameInput", "onUpGameKeyEvent", (void*) NoPlayerGameInput_onUpGameKeyEvent);
 }

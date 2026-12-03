@@ -21,6 +21,7 @@ void IconLayerFactory_register(void) {
     }
     registered = true;
     java_register_class("IconLayerFactory", nullptr);
+    java_register_method("IconLayerFactory", "<new>", (void*) IconLayerFactory_new);
 }
 
 void IconLayerFactory_init(IconLayerFactory* this) {

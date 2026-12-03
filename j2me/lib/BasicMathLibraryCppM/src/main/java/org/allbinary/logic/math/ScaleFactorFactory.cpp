@@ -69,7 +69,6 @@ ScaleFactorFactory* ScaleFactorFactory::instance = ScaleFactorFactory::instance_
                         
                         
                         return ScaleFactorFactory::instance;
-    
 }
 
 

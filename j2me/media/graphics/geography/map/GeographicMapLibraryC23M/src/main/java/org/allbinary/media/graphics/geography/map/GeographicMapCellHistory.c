@@ -158,7 +158,7 @@ void GeographicMapCellHistory_trackAll(GeographicMapCellHistory* this, BasicArra
 void GeographicMapCellHistory_track(GeographicMapCellHistory* this, GeographicMapCellPosition* geographicMapCellPosition) {
         if (!BasicArrayList_contains(this->list, geographicMapCellPosition)) {
             BasicArrayList_add(this->list, geographicMapCellPosition);
-            BasicArrayList_add(this->visitedList, this->booleanFactory->FALSE);
+            BasicArrayList_add(this->visitedList, JAVA_BOX(this->booleanFactory->FALSE));
         }
 }
 
@@ -189,7 +189,7 @@ GeographicMapCellPosition* GeographicMapCellHistory_getFirstUnvisited(Geographic
         int32_t size = BasicArrayList_size(localVisitedList);
         bool value = 0;
         for (int32_t index = 0; index < size; index++) {
-            value = ((bool) BasicArrayList_get(this->visitedList, index));
+            value = ((bool) java_unbox_int64_nullable(BasicArrayList_get(this->visitedList, index)));
             if (value == this->booleanFactory->FALSE) {
                 return ((GeographicMapCellPosition*) BasicArrayList_get(localList, index));
             }
@@ -203,7 +203,7 @@ int32_t GeographicMapCellHistory_getFirstUnvisitedIndex(GeographicMapCellHistory
         int32_t size = BasicArrayList_size(localVisitedList);
         bool value = 0;
         for (int32_t index = 0; index < size; index++) {
-            value = ((bool) BasicArrayList_get(this->visitedList, index));
+            value = ((bool) java_unbox_int64_nullable(BasicArrayList_get(this->visitedList, index)));
             if (value == this->booleanFactory->FALSE) {
                 return index;
             }
@@ -230,7 +230,7 @@ BasicArrayList* GeographicMapCellHistory_getInPathButNotTracked(GeographicMapCel
 bool GeographicMapCellHistory_isVisited(GeographicMapCellHistory* this, GeographicMapCellPosition* geographicMapCellPosition) {
         int32_t index = BasicArrayList_indexOf(this->list, geographicMapCellPosition);
         if (index != -1) {
-            bool value = ((bool) BasicArrayList_get(this->visitedList, index));
+            bool value = ((bool) java_unbox_int64_nullable(BasicArrayList_get(this->visitedList, index)));
             if (value == this->booleanFactory->TRUE) {
                 return true;
             }
@@ -244,10 +244,10 @@ bool GeographicMapCellHistory_visit(GeographicMapCellHistory* this, GeographicMa
         int32_t index = BasicArrayList_indexOf(this->list, geographicMapCellPosition);
         bool value = 0;
         if (index != -1) {
-            value = ((bool) BasicArrayList_get(this->visitedList, index));
+            value = ((bool) java_unbox_int64_nullable(BasicArrayList_get(this->visitedList, index)));
             bool TRUE = this->booleanFactory->TRUE;
             if (value != TRUE) {
-                BasicArrayList_set(this->visitedList, index, TRUE);
+                BasicArrayList_set(this->visitedList, index, JAVA_BOX(TRUE));
                 this->totalVisited++;
                 return true;
             }
@@ -296,7 +296,7 @@ void GeographicMapCellHistory_reset(GeographicMapCellHistory* this) {
         bool localFalseBoolean = this->booleanFactory->FALSE;
         int32_t size = BasicArrayList_size(localVisitedList);
         for (int32_t index = size - 1; index >= 0; index--) {
-            BasicArrayList_set(localVisitedList, index, localFalseBoolean);
+            BasicArrayList_set(localVisitedList, index, JAVA_BOX(localFalseBoolean));
         }
         this->totalVisited = 0;
 }
@@ -323,7 +323,7 @@ void GeographicMapCellHistory_paintNotVisited(GeographicMapCellHistory* this, Gr
             bool isCellVisitedBoolean = 0;
             for (int32_t index = size; --index >= 0; ) {
                 geographicMapCellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(this->list, index));
-                isCellVisitedBoolean = ((bool) BasicArrayList_get(localVisitedList, index));
+                isCellVisitedBoolean = ((bool) java_unbox_int64_nullable(BasicArrayList_get(localVisitedList, index)));
                 if (!Boolean_booleanValue(isCellVisitedBoolean)) {
                     GeographicMapCellHistory_paintNotVisitedRelativeToPoint(this, graphics, BasicGeographicMap_getAllBinaryTiledLayer(geographicMapInterface), GeographicMapCellPosition_getPoint(geographicMapCellPosition));
                 }

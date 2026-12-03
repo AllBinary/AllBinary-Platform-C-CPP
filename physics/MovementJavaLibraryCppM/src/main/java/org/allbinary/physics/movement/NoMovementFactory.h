@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Movement;
+        #if !__has_include("org/allbinary/physics/movement/Movement.h") && __has_include("Movement.h")
+#include "Movement.h"
+#else
+class Movement;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

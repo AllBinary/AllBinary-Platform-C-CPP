@@ -24,6 +24,7 @@ void Paintable_register(void) {
     }
     registered = true;
     java_register_class("Paintable", nullptr);
+    java_register_method("Paintable", "<new>", (void*) Paintable_new);
     java_register_method("Paintable", "setBasicColorP", (void*) Paintable_setBasicColorP);
     java_register_method("Paintable", "paint", (void*) Paintable_paint);
     java_register_method("Paintable", "paintThreed", (void*) Paintable_paintThreed);

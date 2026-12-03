@@ -85,4 +85,5 @@ void GameNotificationEventHandler_staticInit(void);
 void GameNotificationEventHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_HUD_EVENT_GAMENOTIFICATIONEVENTHANDLER_H

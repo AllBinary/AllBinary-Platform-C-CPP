@@ -80,9 +80,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/terrain/TerrainEventListener.h"
+        #if __has_include("org/allbinary/game/terrain/TerrainEventListener.h")
+#include "org/allbinary/game/terrain/TerrainEventListener.h"
+#elif __has_include("TerrainEventListener.h")
+#include "TerrainEventListener.h"
+#endif
+#if __has_include("org/allbinary/game/terrain/TerrainEvent.h")
 #include "org/allbinary/game/terrain/TerrainEvent.h"
+#elif __has_include("TerrainEvent.h")
+#include "TerrainEvent.h"
+#endif
+#if __has_include("org/allbinary/game/terrain/TerrainEventListenerInterface.h")
 #include "org/allbinary/game/terrain/TerrainEventListenerInterface.h"
+#elif __has_include("TerrainEventListenerInterface.h")
+#include "TerrainEventListenerInterface.h"
+#endif
 
 ABHashtable<Object*, Object*>* TerrainEventHandler::hashtable = StdUtil::getInstance()->NULL_TABLE;
 
@@ -116,7 +128,6 @@ TerrainEventHandler::hashtable->put(anyType, eventHandlerCanBeNull);
                         
                         
                         return dynamic_cast<TerrainEventHandler*>(eventHandlerCanBeNull);
-    
 }
 
 
@@ -159,7 +170,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

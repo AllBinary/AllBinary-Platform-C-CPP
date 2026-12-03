@@ -29,12 +29,6 @@ typedef struct GameRunnable GameRunnable;
 typedef struct RunnableCanvas RunnableCanvas;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/canvas/RunnableCanvas.h")
-#include "org/allbinary/canvas/RunnableCanvas.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
 
 typedef struct RunnableCanvasSingleThreadStartRunnable RunnableCanvasSingleThreadStartRunnable;
@@ -58,6 +52,13 @@ void RunnableCanvasSingleThreadStartRunnable_processLoopSleep(RunnableCanvasSing
 void RunnableCanvasSingleThreadStartRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RunnableCanvasSingleThreadStartRunnable_register(void);
+
+#if __has_include("org/allbinary/canvas/RunnableCanvas.h")
+#include "org/allbinary/canvas/RunnableCanvas.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_RUNNABLECANVASSINGLETHREADSTARTRUNNABLE_H

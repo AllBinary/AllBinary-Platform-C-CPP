@@ -33,15 +33,9 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonPhoneStrings CommonPhoneStrings;
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
-#include "org/allbinary/game/rand/MyRandomFactory.h"
-#endif
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsProperty.h"
 #include "java/lang/System.h"
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct BasicArrayListUtil BasicArrayListUtil;
 struct BasicArrayListUtil {
@@ -71,6 +65,13 @@ void BasicArrayListUtil_main(const char** args);
 void BasicArrayListUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicArrayListUtil_register(void);
+
+#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
+#include "org/allbinary/game/rand/MyRandomFactory.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTUTIL_H

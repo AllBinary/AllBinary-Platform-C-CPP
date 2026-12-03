@@ -28,6 +28,7 @@ void MathUtil_register(void) {
     }
     registered = true;
     java_register_class("MathUtil", nullptr);
+    java_register_method("MathUtil", "<new>", (void*) MathUtil_new);
     java_register_method("MathUtil", "getTotalDigits", (void*) MathUtil_getTotalDigits);
     java_register_method("MathUtil", "sqrt", (void*) MathUtil_sqrt);
     java_register_method("MathUtil", "sqrtd", (void*) MathUtil_sqrtd);

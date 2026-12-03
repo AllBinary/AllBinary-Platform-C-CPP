@@ -50,6 +50,6 @@ const char* GameFeatureEvent_getWhatChanged(GameFeatureEvent* this) {
 
 
 void* GameFeatureEvent_getGameOption(GameFeatureEvent* this) {
-        return AllBinaryEventObject_getSource(this);
+        return JAVA_BOX(AllBinaryEventObject_getSource((void*) this));
 }
 

@@ -67,6 +67,7 @@ class NullLocationPaintable: public LocationPaintable {
             
     public: NullLocationPaintable();
         
+
 };
 
             

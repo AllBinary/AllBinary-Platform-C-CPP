@@ -40,4 +40,5 @@ static inline BasicVelocityProperties* VelocityInterfaceCompositeInterface_getVe
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_VELOCITYINTERFACECOMPOSITEINTERFACE_H

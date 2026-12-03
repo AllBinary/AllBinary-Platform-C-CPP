@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+        #if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+#elif __has_include("GenericOperatingSystem.h")
+#include "GenericOperatingSystem.h"
+#endif
 
 auto NoOperatingSystem::NO_OPERATING_SYSTEM_owner() -> GenericOperatingSystem* { static std::unique_ptr<GenericOperatingSystem> value(new GenericOperatingSystem()); return value.get(); }
 GenericOperatingSystem* NoOperatingSystem::NO_OPERATING_SYSTEM = NoOperatingSystem::NO_OPERATING_SYSTEM_owner();

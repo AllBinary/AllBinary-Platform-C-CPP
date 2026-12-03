@@ -44,22 +44,11 @@ typedef struct RaceTrackGeographicMapInterface RaceTrackGeographicMapInterface;
 typedef struct RaceTrackRoadsGeographicMapCellHistoryFactory RaceTrackRoadsGeographicMapCellHistoryFactory;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
-#include "org/allbinary/util/BasicArrayListUtil.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h")
-#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackDropCellPositionGenerator RaceTrackDropCellPositionGenerator;
 struct RaceTrackDropCellPositionGenerator {
@@ -97,3 +86,28 @@ void RaceTrackDropCellPositionGenerator_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKDROPCELLPOSITIONGENERATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h"
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

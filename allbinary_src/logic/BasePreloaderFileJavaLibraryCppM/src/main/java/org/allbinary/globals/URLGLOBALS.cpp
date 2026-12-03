@@ -56,8 +56,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/globals/AppUrlGlobals.h"
+        #if __has_include("org/allbinary/globals/AppUrlGlobals.h")
+#include "org/allbinary/globals/AppUrlGlobals.h"
+#elif __has_include("AppUrlGlobals.h")
+#include "AppUrlGlobals.h"
+#endif
+#if __has_include("org/allbinary/globals/UrlGlobalsInterface.h")
 #include "org/allbinary/globals/UrlGlobalsInterface.h"
+#elif __has_include("UrlGlobalsInterface.h")
+#include "UrlGlobalsInterface.h"
+#endif
 
 
 URLGLOBALS::URLGLOBALS() {
@@ -78,7 +86,6 @@ URLGLOBALS::urlGlobalsInterface= urlGlobalsInterface;
                         
                         
                         return URLGLOBALS::urlGlobalsInterface->isTestingMode();;
-    
 }
 
 
@@ -90,7 +97,6 @@ URLGLOBALS::urlGlobalsInterface= urlGlobalsInterface;
                         
                         
                         return URLGLOBALS::urlGlobalsInterface->getWebappPath();;
-    
 }
 
 
@@ -102,7 +108,6 @@ URLGLOBALS::urlGlobalsInterface= urlGlobalsInterface;
                         
                         
                         return URLGLOBALS::urlGlobalsInterface->getTestHtmlPath();;
-    
 }
 
 
@@ -116,7 +121,6 @@ URLGLOBALS::urlGlobalsInterface= urlGlobalsInterface;
                         
                         
                         return URLGLOBALS::urlGlobalsInterface->getMainPath();;
-    
 }
 
 

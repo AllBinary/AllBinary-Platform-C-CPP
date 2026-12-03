@@ -46,6 +46,7 @@ void ImageArrayRotationAnimationCacheableInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArrayRotationAnimationCacheableInterfaceFactory_register(void);
 
+
 #if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
 #endif

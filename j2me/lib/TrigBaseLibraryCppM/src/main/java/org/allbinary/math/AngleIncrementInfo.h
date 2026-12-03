@@ -60,8 +60,16 @@ class JsConstructor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AngleFactory;
+        #if !__has_include("org/allbinary/math/AngleFactory.h") && __has_include("AngleFactory.h")
+#include "AngleFactory.h"
+#else
+class AngleFactory;
+#endif
+#if !__has_include("org/allbinary/math/FrameUtil.h") && __has_include("FrameUtil.h")
+#include "FrameUtil.h"
+#else
 class FrameUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

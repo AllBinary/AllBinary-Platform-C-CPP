@@ -33,12 +33,6 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct AnimationBehaviorFactory AnimationBehaviorFactory;
 typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
 typedef struct ScaleProperties ScaleProperties;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
-#include "org/allbinary/animation/AnimationBehaviorFactory.h"
-#endif
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 // #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
 
@@ -65,6 +59,13 @@ void ImageArrayAnimationFactory_setInitialScale(ImageArrayAnimationFactory* this
 void ImageArrayAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArrayAnimationFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
+#include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

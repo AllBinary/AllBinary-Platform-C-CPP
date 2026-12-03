@@ -25,10 +25,14 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/nio/Buffer.h"
 #include "java/nio/ByteBuffer.h"
 #include "java/nio/ByteOrder.h"
 #include "java/nio/FloatBuffer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GLUtil GLUtil;
 struct GLUtil {
@@ -58,3 +62,16 @@ void GLUtil_register(void);
 
 
 #endif // ORG_ALLBINARY_OPENGLES_GLUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_OPENGLES_GLUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_OPENGLES_GLUTIL_H_AFTER_STRUCT
+
+#include "java/nio/Buffer.h"
+#include "java/nio/ByteBuffer.h"
+#include "java/nio/ByteOrder.h"
+#include "java/nio/FloatBuffer.h"
+
+
+
+#endif // ORG_ALLBINARY_OPENGLES_GLUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

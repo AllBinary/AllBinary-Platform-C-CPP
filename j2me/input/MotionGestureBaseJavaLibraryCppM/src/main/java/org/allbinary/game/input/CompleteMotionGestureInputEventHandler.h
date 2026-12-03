@@ -58,9 +58,21 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CompleteMotionGestureInputEventListener;
+        #if !__has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListener.h") && __has_include("CompleteMotionGestureInputEventListener.h")
+#include "CompleteMotionGestureInputEventListener.h"
+#else
+class CompleteMotionGestureInputEventListener;
+#endif
+#if !__has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h") && __has_include("CompleteMotionGestureInputEvent.h")
+#include "CompleteMotionGestureInputEvent.h"
+#else
 class CompleteMotionGestureInputEvent;
+#endif
+#if !__has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h") && __has_include("CompleteMotionGestureInputEventListenerInterface.h")
+#include "CompleteMotionGestureInputEventListenerInterface.h"
+#else
 class CompleteMotionGestureInputEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -90,6 +102,7 @@ private: CompleteMotionGestureInputEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

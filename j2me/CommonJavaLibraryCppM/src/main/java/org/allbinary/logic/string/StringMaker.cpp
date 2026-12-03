@@ -84,7 +84,6 @@ this->currentLength += stringLength;
                         
                         
                         return this;
-    
 }
 
 
@@ -100,7 +99,6 @@ this->charArray[this->currentLength++]= c;
                         
                         
                         return this;
-    
 }
 
 
@@ -110,7 +108,7 @@ this->ensureCapacity(this->currentLength +(end -start));
 
 
 
-
+        
                         for (
     int32_t index = start;index < end; index++)
         {
@@ -125,7 +123,6 @@ this->charArray[this->currentLength++]= charArray[index];
                         
                         
                         return this;
-    
 }
 
 
@@ -139,7 +136,6 @@ this->append(std::to_string(b));
                         
                         
                         return this;
-    
 }
 
 
@@ -153,7 +149,6 @@ this->append(std::to_string(b));
                         
                         
                         return this;
-    
 }
 
 
@@ -167,7 +162,6 @@ this->append(std::to_string(i));
                         
                         
                         return this;
-    
 }
 
 
@@ -181,7 +175,6 @@ this->append(std::to_string(l));
                         
                         
                         return this;
-    
 }
 
 
@@ -195,7 +188,6 @@ this->append(std::to_string(f));
                         
                         
                         return this;
-    
 }
 
 
@@ -240,7 +232,6 @@ this->charArray[this->currentLength++]= 'e';
                         
                         
                         return this;
-    
 }
 
 
@@ -283,12 +274,11 @@ this->charArray= copy;
                         
                         
                         return (value <= value2)
-                        ?       
+                        ?
                                 value
                                 :
 
                             value2;;
-    
 }
 
 
@@ -302,7 +292,6 @@ this->currentLength -= (end -start);
                         
                         
                         return this;
-    
 }
 
 
@@ -314,7 +303,6 @@ this->currentLength -= (end -start);
                         
                         
                         return this->currentLength;
-    
 }
 
 
@@ -326,7 +314,6 @@ this->currentLength -= (end -start);
                         
                         
                         return std::string(this->charArray.begin() + 0, this->charArray.begin() + 0 + this->currentLength);
-    
 }
 
 

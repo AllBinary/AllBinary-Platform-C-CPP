@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellTypeFactory;
 typedef struct EmptyRaceRaceTrackGeographicMapCellTypeFactory EmptyRaceRaceTrackGeographicMapCellTypeFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CloseLoopRaceTrackGeographicMapCellTypeFactory CloseLoopRaceTrackGeographicMapCellTypeFactory;
 struct CloseLoopRaceTrackGeographicMapCellTypeFactory {
@@ -79,3 +83,13 @@ void CloseLoopRaceTrackGeographicMapCellTypeFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CLOSELOOPRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CLOSELOOPRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CLOSELOOPRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CLOSELOOPRACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

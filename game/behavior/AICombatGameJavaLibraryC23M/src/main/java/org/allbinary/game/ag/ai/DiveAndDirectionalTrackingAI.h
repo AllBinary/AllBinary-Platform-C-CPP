@@ -56,42 +56,9 @@ typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
-#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
-#endif
-#if __has_include("org/allbinary/direction/Direction.h")
-#include "org/allbinary/direction/Direction.h"
-#endif
-#if __has_include("org/allbinary/direction/DirectionFactory.h")
-#include "org/allbinary/direction/DirectionFactory.h"
-#endif
-#if __has_include("org/allbinary/direction/DirectionalInterface.h")
-#include "org/allbinary/direction/DirectionalInterface.h"
-#endif
 #include "org/allbinary/game/ai/BasicAI.h"
 #include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
-#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
-#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
-#endif
 #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
-#if __has_include("org/allbinary/logic/math/MathUtil.h")
-#include "org/allbinary/logic/math/MathUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
-#include "org/allbinary/logic/util/visitor/Visitor.h"
-#endif
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
-#include "org/allbinary/time/GameTickTimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct DiveAndDirectionalTrackingAI DiveAndDirectionalTrackingAI;
 struct DiveAndDirectionalTrackingAI {
@@ -179,6 +146,40 @@ const char* DiveAndDirectionalTrackingAI_toString(DiveAndDirectionalTrackingAI* 
 void DiveAndDirectionalTrackingAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DiveAndDirectionalTrackingAI_register(void);
+
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
+#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+#endif
+#if __has_include("org/allbinary/direction/Direction.h")
+#include "org/allbinary/direction/Direction.h"
+#endif
+#if __has_include("org/allbinary/direction/DirectionFactory.h")
+#include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/direction/DirectionalInterface.h")
+#include "org/allbinary/direction/DirectionalInterface.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
+#include "org/allbinary/logic/math/MathUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
+#include "org/allbinary/logic/util/visitor/Visitor.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/direction/Direction.h")
 #include "org/allbinary/direction/Direction.h"

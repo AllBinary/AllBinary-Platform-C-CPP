@@ -60,10 +60,26 @@ class CommonSeps;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicGeographicMap;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h") && __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#else
+class BasicGeographicMap;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h") && __has_include("GeographicMapCellPositionFactoryInterface.h")
+#include "GeographicMapCellPositionFactoryInterface.h"
+#else
 class GeographicMapCellPositionFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h") && __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#else
 class GeographicMapCellPosition;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h") && __has_include("GeographicMapCellPositionFactoryInitVisitorInterface.h")
+#include "GeographicMapCellPositionFactoryInitVisitorInterface.h"
+#else
 class GeographicMapCellPositionFactoryInitVisitorInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

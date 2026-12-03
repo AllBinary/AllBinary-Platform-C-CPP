@@ -73,4 +73,5 @@ void SpecialGameInput_staticInit(void);
 void SpecialGameInput_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALGAMEINPUT_H

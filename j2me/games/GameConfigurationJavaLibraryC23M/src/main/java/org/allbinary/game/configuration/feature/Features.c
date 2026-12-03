@@ -82,6 +82,7 @@ void Features_register(void) {
     }
     registered = true;
     java_register_class("Features", nullptr);
+    java_register_method("Features", "<new>", (void*) Features_new);
     java_register_method("Features", "addDefault", (void*) Features_addDefault);
     java_register_method("Features", "add", (void*) Features_add);
     java_register_method("Features", "removeDefault", (void*) Features_removeDefault);

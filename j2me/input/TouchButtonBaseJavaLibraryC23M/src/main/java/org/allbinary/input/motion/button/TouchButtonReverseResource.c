@@ -23,6 +23,7 @@ void TouchButtonReverseResource_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonReverseResource", "TouchButtonResource");
+    java_register_method("TouchButtonReverseResource", "<new>", (void*) TouchButtonReverseResource_new);
 }
 
 

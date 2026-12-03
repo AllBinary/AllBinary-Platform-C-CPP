@@ -29,9 +29,6 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct BasicColor BasicColor;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 
 typedef struct ColorChangeEvent ColorChangeEvent;
 struct ColorChangeEvent {
@@ -59,6 +56,10 @@ BasicColor* ColorChangeEvent_getBasicColorP(ColorChangeEvent* this);
 void ColorChangeEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ColorChangeEvent_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_COLORCHANGEEVENT_H

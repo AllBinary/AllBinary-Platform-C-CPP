@@ -102,7 +102,6 @@ this->id= AllMotionRecognizer::index++;
                         
                         
                         return this->id;
-    
 }
 
 

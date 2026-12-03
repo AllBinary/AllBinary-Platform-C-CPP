@@ -38,7 +38,7 @@
         
 class Image;
 class CommonStrings;
-class Resource;
+class EclipseResource;
 class SwtMutableImage;
 
 
@@ -80,7 +80,7 @@ class DisposalUtil
 
     public: void disposeImage(Image* image);
 
-    public: void disposeResource(Resource* resource);
+    public: void disposeResource(EclipseResource* resource);
 
 };
 
@@ -98,8 +98,8 @@ class DisposalUtil
 #if __has_include(<org/allbinary/string/CommonStrings.h>)
 #include <org/allbinary/string/CommonStrings.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/Resource.h>)
-#include <org/eclipse/swt/graphics/Resource.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseResource.h>)
+#include <org/eclipse/swt/graphics/EclipseResource.h>
 #endif
 #if __has_include(<org/microemu/device/swt/SwtMutableImage.h>)
 #include <org/microemu/device/swt/SwtMutableImage.h>

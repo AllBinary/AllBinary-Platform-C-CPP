@@ -79,9 +79,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Sounds.h"
+        #if __has_include("org/allbinary/media/audio/Sounds.h")
+#include "org/allbinary/media/audio/Sounds.h"
+#elif __has_include("Sounds.h")
+#include "Sounds.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
 #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#elif __has_include("SoundsFactoryInterface.h")
+#include "SoundsFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#elif __has_include("NoPlayer.h")
+#include "NoPlayer.h"
+#endif
 //NotDeviceSpecificNoMediaMIDP1Library
 
 AllBinaryMediaManager::AllBinaryMediaManager(){
@@ -96,7 +108,6 @@ AllBinaryMediaManager::AllBinaryMediaManager(){
                         
                         
                         return false;
-    
 }
 
 
@@ -112,7 +123,6 @@ AllBinaryMediaManager::AllBinaryMediaManager(){
                         
                         
                         return true;
-    
 }
 
 
@@ -162,7 +172,6 @@ logUtil->putF(commonString->START, AllBinaryMediaManager::THIS, "creatPlayer(Inp
                         
                         
                         return dynamic_cast<Player*>(NoPlayer::NO_PLAYER);
-    
 }
 
 
@@ -182,7 +191,6 @@ logUtil->putF(commonString->START, AllBinaryMediaManager::THIS, "creatPlayer(loc
                         
                         
                         return dynamic_cast<Player*>(NoPlayer::NO_PLAYER);
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -199,7 +207,6 @@ logUtil->putF(commonString->START, AllBinaryMediaManager::THIS, "creatPlayer(loc
                         
                         
                         return StringUtil::getInstance()->getArrayInstance();;
-    
 }
 
 
@@ -211,7 +218,6 @@ logUtil->putF(commonString->START, AllBinaryMediaManager::THIS, "creatPlayer(loc
                         
                         
                         return StringUtil::getInstance()->getArrayInstance();;
-    
 }
 
 

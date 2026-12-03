@@ -109,7 +109,7 @@ void AllBinarySpriteRotationAnimation_setFrameToAngle(AllBinarySpriteRotationAni
 
 void AllBinarySpriteRotationAnimation_setFrame(AllBinarySpriteRotationAnimation* this, int32_t index) {
         Sprite_setFrame(this->base.sprite, index);
-        AngleInfo_adjustAngle(this->base.base.angleInfo, HackRotationSpriteIndexedAnimation_getFrame(this));
+        AngleInfo_adjustAngle(this->base.base.angleInfo, HackRotationSpriteIndexedAnimation_getFrame((void*) this));
 }
 
 

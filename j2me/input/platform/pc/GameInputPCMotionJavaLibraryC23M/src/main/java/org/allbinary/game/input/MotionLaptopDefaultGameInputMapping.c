@@ -28,6 +28,7 @@ void MotionLaptopDefaultGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("MotionLaptopDefaultGameInputMapping", "PersistentInputMapping");
+    java_register_method("MotionLaptopDefaultGameInputMapping", "<new>", (void*) MotionLaptopDefaultGameInputMapping_new);
 }
 
 
@@ -35,7 +36,7 @@ void MotionLaptopDefaultGameInputMapping_init(MotionLaptopDefaultGameInputMappin
     MotionLaptopDefaultGameInputMapping_register();
         PersistentInputMapping_init(&this->base, GamePersistanceStrings_getInstance()->DEFAULT_INPUT_MAPPING_RECORD_ID);
         PCKeyFactory* pcKeyFactory = PCKeyFactory_getInstance();
-        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping(this);
+        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping((void*) this);
         GameKeyFactory* gameKeyFactory = GameKeyFactory_getInstance();
         TouchMotionGestureFactory* touchMotionGestureFactory = TouchMotionGestureFactory_getInstance();
         BasicTouchInputFactory* basicTouchInputFactory = BasicTouchInputFactory_getInstance();

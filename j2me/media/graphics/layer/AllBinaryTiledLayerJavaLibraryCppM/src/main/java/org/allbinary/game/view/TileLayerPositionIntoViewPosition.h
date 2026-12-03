@@ -73,6 +73,7 @@ public: TileLayerPositionIntoViewPosition();
 
     public: void setTiledLayer(AllBinaryTiledLayer* tiledLayer);
 
+
 };
 
             

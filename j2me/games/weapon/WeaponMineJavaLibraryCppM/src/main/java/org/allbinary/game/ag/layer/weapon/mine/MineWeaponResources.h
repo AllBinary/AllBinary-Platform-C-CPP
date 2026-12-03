@@ -75,6 +75,7 @@ class MineWeaponResources: public BasicGameResources {
 
 /*protected*/ public: MineWeaponResources();
 
+
 };
 
             

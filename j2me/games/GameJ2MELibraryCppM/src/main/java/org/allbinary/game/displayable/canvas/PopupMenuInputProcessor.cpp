@@ -99,8 +99,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#elif __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
 
 
 PopupMenuInputProcessor::PopupMenuInputProcessor(BasicArrayList* gameKeyEventList, int32_t playerInputId, MyCanvas* gameCanvas, Rectangle* rectangle) : BasicMenuInputProcessor(gameKeyEventList, playerInputId, gameCanvas), rectangleCollisionUtil(RectangleCollisionUtil::getInstance()), clickTimeHelper(new TimeDelayHelper(this->CLICK_DELAY)){
@@ -140,7 +148,6 @@ gameCanvas->toggleMenu();
                         
                         
                         return 1;
-    
 
                                     }
                                 
@@ -151,7 +158,6 @@ gameCanvas->toggleMenu();
                         
                         
                         return 0;
-    
 }
 
 
@@ -178,7 +184,7 @@ gameCanvas->toggleMenu();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -220,7 +226,6 @@ this->clear();
                         
                         
                         return 1;
-    
 
                                     }
                                 
@@ -232,7 +237,6 @@ this->clear();
                         
                         
                         return  -1;
-    
 
                         }
                             
@@ -249,7 +253,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, GameInputStrings::getIn
                         
                         
                         return  -1;
-    
 }
 
 }
@@ -282,7 +285,6 @@ this->motionGestureEventList->clear();
                         
                         
                         return lastIndex;
-    
 }
 
 
@@ -304,7 +306,6 @@ this->motionGestureEventList->clear();
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -315,7 +316,7 @@ this->motionGestureEventList->clear();
     MotionGestureInput* motionGestureInput = motionGestureEvent->getMotionGesture();;
     
 
-                        if(motionGestureInput == touchMotionGestureFactory->RELEASED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(touchMotionGestureFactory->RELEASED)))
                         
                                     {
                                     

@@ -27,11 +27,12 @@
 #include "allbinary_java.h"
 typedef struct MIDlet MIDlet;
 typedef struct Processor Processor;
-#if __has_include("javax/microedition/midlet/MIDlet.h")
-#include "javax/microedition/midlet/MIDlet.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/Processor.h"
 #include "java/lang/System.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MidletExitProcessor MidletExitProcessor;
 struct MidletExitProcessor {
@@ -54,3 +55,17 @@ void MidletExitProcessor_register(void);
 
 
 #endif // ORG_ALLBINARY_MIDLET_MIDLETEXITPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MIDLET_MIDLETEXITPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MIDLET_MIDLETEXITPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/canvas/Processor.h"
+#include "java/lang/System.h"
+
+#if __has_include("javax/microedition/midlet/MIDlet.h")
+#include "javax/microedition/midlet/MIDlet.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MIDLET_MIDLETEXITPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

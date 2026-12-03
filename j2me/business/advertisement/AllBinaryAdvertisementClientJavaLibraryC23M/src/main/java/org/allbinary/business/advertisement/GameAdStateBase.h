@@ -32,12 +32,6 @@ typedef struct GameState GameState;
 typedef struct ForcedLogUtil ForcedLogUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
-#if __has_include("org/allbinary/business/advertisement/AdConfiguration.h")
-#include "org/allbinary/business/advertisement/AdConfiguration.h"
-#endif
-#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
-#include "org/allbinary/business/advertisement/Advertisements.h"
-#endif
 
 typedef struct GameAdStateBase GameAdStateBase;
 struct GameAdStateBase {
@@ -98,6 +92,13 @@ bool GameAdStateBase_isEnabled(GameAdStateBase* this);
 void GameAdStateBase_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameAdStateBase_register(void);
+
+#if __has_include("org/allbinary/business/advertisement/AdConfiguration.h")
+#include "org/allbinary/business/advertisement/AdConfiguration.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
+#include "org/allbinary/business/advertisement/Advertisements.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_GAMEADSTATEBASE_H

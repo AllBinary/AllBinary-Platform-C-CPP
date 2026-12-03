@@ -39,7 +39,7 @@
 #include <javax/microedition/lcdui/Image.h>
 
       
-#include <org/eclipse/swt/graphics/Resource.h>
+#include <org/eclipse/swt/graphics/EclipseResource.h>
 
       
 
@@ -75,7 +75,6 @@ DisposalUtil* DisposalUtil::instance = DisposalUtil::instance_owner();
                         
                         
                         return DisposalUtil::instance;
-    
 }
 
 
@@ -83,7 +82,7 @@ DisposalUtil* DisposalUtil::instance = DisposalUtil::instance_owner();
 }
 
 
-    auto DisposalUtil::disposeResource(Resource* resource) -> void{
+    auto DisposalUtil::disposeResource(EclipseResource* resource) -> void{
 
                         if(!resource->isDisposed())
                         

@@ -80,7 +80,6 @@ CustomMapGeneratorBase::CustomMapGeneratorBase() {
                         
                         
                         return NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY;
-    
 }
 
 
@@ -94,7 +93,6 @@ CustomMapGeneratorBase::CustomMapGeneratorBase() {
                         
                         
                         return  -1;
-    
 }
 
 

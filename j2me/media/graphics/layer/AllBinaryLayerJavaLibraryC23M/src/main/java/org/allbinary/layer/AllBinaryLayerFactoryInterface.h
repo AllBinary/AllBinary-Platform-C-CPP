@@ -40,4 +40,5 @@ static inline AllBinaryLayer* AllBinaryLayerFactoryInterface_getInstance(void* t
 }
 
 
+
 #endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYERFACTORYINTERFACE_H

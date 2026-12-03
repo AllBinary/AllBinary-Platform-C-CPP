@@ -38,6 +38,8 @@
         
             #include "java/lang/Exception.h"
         
+            #include "java/lang/RuntimeException.h"
+        
 class CircularIndexUtil;
 
 
@@ -57,7 +59,11 @@ class CircularIndexUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class WeaponLayer;
+        #if !__has_include("org/allbinary/game/layer/weapon/WeaponLayer.h") && __has_include("WeaponLayer.h")
+#include "WeaponLayer.h"
+#else
+class WeaponLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -80,13 +86,18 @@ class WeaponLayerArrayLayerCircularStaticPool
 
     private: CircularIndexUtil* circularIndexUtil;
 
-    private: std::vector<std::vector<std::vector<Object*>>> ALL_WEAPONLAYER_ARRAY;
+    private: std::vector<std::vector<WeaponLayer*>> WEAPONLAYER_ARRAY;
+
+    private: std::vector<std::vector<WeaponLayer*>> TWO_WEAPONLAYER_ARRAY;
+
+    private: std::vector<std::vector<WeaponLayer*>> THREE_WEAPONLAYER_ARRAY;
 
     public: void init();
 
-                //@Throws(Exception.constructor)
-            //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
+    private: std::vector<std::vector<WeaponLayer*>> getWeaponLayerArrays(int32_t size);
 
+                //@Throws(Exception.constructor)
+            
     public: std::vector<WeaponLayer*> getInstanceArray(int32_t size);
 
 };

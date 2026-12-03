@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ProcessPaintable;
+        #if !__has_include("org/allbinary/graphics/paint/ProcessPaintable.h") && __has_include("ProcessPaintable.h")
+#include "ProcessPaintable.h"
+#else
+class ProcessPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

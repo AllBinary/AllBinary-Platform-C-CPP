@@ -29,6 +29,7 @@ void DamageUtil_register(void) {
     }
     registered = true;
     java_register_class("DamageUtil", nullptr);
+    java_register_method("DamageUtil", "<new>", (void*) DamageUtil_new);
     java_register_method("DamageUtil", "process", (void*) DamageUtil_process);
     java_register_method("DamageUtil", "debugDamage", (void*) DamageUtil_debugDamage);
 }

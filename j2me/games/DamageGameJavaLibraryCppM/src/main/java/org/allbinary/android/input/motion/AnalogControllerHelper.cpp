@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/android/input/motion/AnalogControllerConfigurationFactory.h"
+        #if __has_include("org/allbinary/android/input/motion/AnalogControllerConfigurationFactory.h")
+#include "org/allbinary/android/input/motion/AnalogControllerConfigurationFactory.h"
+#elif __has_include("AnalogControllerConfigurationFactory.h")
+#include "AnalogControllerConfigurationFactory.h"
+#endif
 
 
 AnalogControllerHelper::AnalogControllerHelper(int32_t reduceTimeFactor) : SCALE_VALUE(AnalogControllerConfigurationFactory::getInstance()->SCALE_VALUE), rightTimeElapsedHelper(new TimeDelayHelper(0)), leftTimeElapsedHelper(new TimeDelayHelper(0)), downTimeElapsedHelper(new TimeDelayHelper(0)), upTimeElapsedHelper(new TimeDelayHelper(0)){

@@ -121,39 +121,19 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //#include "org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h"
-//#include "org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h"
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h")
+#include "org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h"
+#elif __has_include("SetAndRemoveProcessor.h")
+#include "SetAndRemoveProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h")
+#include "org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h"
+#elif __has_include("NextUnremoveableProcessor.h")
+#include "NextUnremoveableProcessor.h"
+#endif
 
 
-PlayerGameNotificationHud::SetAndRemoveProcessor::SetAndRemoveProcessor(PlayerGameNotificationHud* updateMeasurementProcessor){
-this->updateMeasurementProcessor= updateMeasurementProcessor;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto PlayerGameNotificationHud::SetAndRemoveProcessor::process() -> void{
-this->updateMeasurementProcessor->setAndRemoveProcess();
-    
-}
-
-
-PlayerGameNotificationHud::NextUnremoveableProcessor::NextUnremoveableProcessor(PlayerGameNotificationHud* updateMeasurementProcessor){
-this->updateMeasurementProcessor= updateMeasurementProcessor;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto PlayerGameNotificationHud::NextUnremoveableProcessor::process() -> void{
-this->updateMeasurementProcessor->setNextUnremoveableProcess();
-    
-}
-
-
-PlayerGameNotificationHud::PlayerGameNotificationHud(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor) : GameNotificationHud(location, direction, bufferZone, basicColor), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()), EMPTY_STRING(StringUtil::getInstance()->EMPTY_STRING), displayInfo(DisplayInfoSingleton::getInstance()), timeDelayHelper(new TimeDelayHelper(0)), gameNotification(new GameNotification()), permanentGameNotification(new GameNotification()), setAndRemoveProcessor(javaInner(new SetAndRemoveProcessor(this), this)), nextUnremoveableProcessor(javaInner(new NextUnremoveableProcessor(this), this)), processor(Processor::getInstance()), lastString(StringUtil::getInstance()->EMPTY_STRING), string(this->EMPTY_STRING), point(CustomGPoint::NULL_CUSTOM_POINT){
+PlayerGameNotificationHud::PlayerGameNotificationHud(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor) : GameNotificationHud(location, direction, bufferZone, basicColor), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()), EMPTY_STRING(StringUtil::getInstance()->EMPTY_STRING), displayInfo(DisplayInfoSingleton::getInstance()), timeDelayHelper(new TimeDelayHelper(0)), gameNotification(new GameNotification()), permanentGameNotification(new GameNotification()), setAndRemoveProcessor(new SetAndRemoveProcessor(this)), nextUnremoveableProcessor(new NextUnremoveableProcessor(this)), processor(Processor::getInstance()), lastString(StringUtil::getInstance()->EMPTY_STRING), string(this->EMPTY_STRING), point(CustomGPoint::NULL_CUSTOM_POINT){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -217,7 +197,6 @@ this->point->setY(y);
                         
                         
                         return this->point;
-    
 }
 
 

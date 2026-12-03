@@ -26,9 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OpenGLESGraphicsFactory OpenGLESGraphicsFactory;
-#if __has_include("org/allbinary/device/OpenGLESGraphicsFactory.h")
-#include "org/allbinary/device/OpenGLESGraphicsFactory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLESGraphicsCompositeFactory OpenGLESGraphicsCompositeFactory;
 struct OpenGLESGraphicsCompositeFactory {
@@ -51,3 +52,15 @@ void OpenGLESGraphicsCompositeFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICSCOMPOSITEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICSCOMPOSITEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICSCOMPOSITEFACTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/device/OpenGLESGraphicsFactory.h")
+#include "org/allbinary/device/OpenGLESGraphicsFactory.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICSCOMPOSITEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

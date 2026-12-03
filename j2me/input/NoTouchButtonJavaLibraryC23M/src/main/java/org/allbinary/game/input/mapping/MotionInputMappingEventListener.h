@@ -50,4 +50,5 @@ void MotionInputMappingEventListener_staticInit(void);
 void MotionInputMappingEventListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_MOTIONINPUTMAPPINGEVENTLISTENER_H

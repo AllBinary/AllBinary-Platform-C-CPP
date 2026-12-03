@@ -57,8 +57,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class FeaturedResourceFactory;
+        #if !__has_include("org/allbinary/game/resource/FeaturedResourceFactory.h") && __has_include("FeaturedResourceFactory.h")
+#include "FeaturedResourceFactory.h"
+#else
+class FeaturedResourceFactory;
+#endif
+#if !__has_include("org/allbinary/game/resource/FeaturedResourceRelativeRelationshipFactory.h") && __has_include("FeaturedResourceRelativeRelationshipFactory.h")
+#include "FeaturedResourceRelativeRelationshipFactory.h"
+#else
 class FeaturedResourceRelativeRelationshipFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

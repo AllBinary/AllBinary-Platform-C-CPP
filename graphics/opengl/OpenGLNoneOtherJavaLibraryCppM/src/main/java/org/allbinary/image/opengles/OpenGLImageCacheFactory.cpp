@@ -71,7 +71,6 @@ OpenGLImageCacheFactory::OpenGLImageCacheFactory() {
                         
                         
                         return OpenGLImageCacheFactory::IMAGE_CACHE;
-    
 }
 
 

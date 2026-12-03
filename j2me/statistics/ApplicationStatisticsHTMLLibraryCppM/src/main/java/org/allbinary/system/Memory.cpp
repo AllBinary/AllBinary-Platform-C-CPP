@@ -70,7 +70,6 @@ Memory::Memory() {
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 

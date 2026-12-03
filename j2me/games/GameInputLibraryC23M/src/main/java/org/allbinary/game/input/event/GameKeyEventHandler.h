@@ -31,21 +31,6 @@ typedef struct DownGameKeyEventHandler DownGameKeyEventHandler;
 typedef struct LogUtil LogUtil;
 typedef struct EventListenerInterface EventListenerInterface;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/PressGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/PressGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
-#endif
 
 typedef struct GameKeyEventHandler GameKeyEventHandler;
 struct GameKeyEventHandler {
@@ -73,6 +58,22 @@ void GameKeyEventHandler_removeListener(GameKeyEventHandler* this, EventListener
 void GameKeyEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyEventHandler_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PressGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/PressGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_GAMEKEYEVENTHANDLER_H

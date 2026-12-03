@@ -48,4 +48,5 @@ static inline void AnimationInterfaceFactoryInterface_setInitialScale(void* this
 }
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACEFACTORYINTERFACE_H

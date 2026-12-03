@@ -22,6 +22,7 @@ void NoCacheableFactory_register(void) {
     }
     registered = true;
     java_register_class("NoCacheableFactory", nullptr);
+    java_register_method("NoCacheableFactory", "<new>", (void*) NoCacheableFactory_new);
     java_register_method("NoCacheableFactory", "getInstance", (void*) NoCacheableFactory_getInstance);
 }
 

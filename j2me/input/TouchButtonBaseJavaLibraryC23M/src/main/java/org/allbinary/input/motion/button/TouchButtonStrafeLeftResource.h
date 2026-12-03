@@ -47,4 +47,5 @@ void TouchButtonStrafeLeftResource_staticInit(void);
 void TouchButtonStrafeLeftResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONSTRAFELEFTRESOURCE_H

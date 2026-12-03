@@ -39,4 +39,5 @@ static inline void PositionInterface_setPosition(void* this, int32_t x, int32_t 
 }
 
 
+
 #endif // ORG_ALLBINARY_LAYER_POSITIONINTERFACE_H

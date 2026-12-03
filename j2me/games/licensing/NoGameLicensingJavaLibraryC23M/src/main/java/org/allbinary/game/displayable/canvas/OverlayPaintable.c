@@ -24,6 +24,7 @@ void OverlayPaintable_register(void) {
     }
     registered = true;
     java_register_class("OverlayPaintable", "InitUpdatePaintable");
+    java_register_method("OverlayPaintable", "<new>", (void*) OverlayPaintable_new);
     java_register_method("OverlayPaintable", "update", (void*) OverlayPaintable_update);
     java_register_method("OverlayPaintable", "paint", (void*) OverlayPaintable_paint);
 }

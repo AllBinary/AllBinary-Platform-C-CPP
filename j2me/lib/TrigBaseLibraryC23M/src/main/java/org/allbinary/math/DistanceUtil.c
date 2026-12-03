@@ -23,6 +23,7 @@ void DistanceUtil_register(void) {
     }
     registered = true;
     java_register_class("DistanceUtil", nullptr);
+    java_register_method("DistanceUtil", "<new>", (void*) DistanceUtil_new);
     java_register_method("DistanceUtil", "getDistance", (void*) DistanceUtil_getDistance);
 }
 

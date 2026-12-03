@@ -64,7 +64,11 @@ class SmallIntegerSingletonFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/waypoint/Waypoint.h"
+#if !__has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h") && __has_include("WaypointInfoHudPaintable.h")
+#include "WaypointInfoHudPaintable.h"
+#else
 class WaypointInfoHudPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -82,6 +86,8 @@ public: WorkWaypoint(PathFindingLayerInterface* ownerLayer);
 
     public: int32_t getType();
 
+
+    public: using Waypoint::visit;
 };
 
             

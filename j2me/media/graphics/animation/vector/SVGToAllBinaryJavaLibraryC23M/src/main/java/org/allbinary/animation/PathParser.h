@@ -15,8 +15,13 @@ typedef struct FixedPoint FixedPoint;
 typedef struct PGUtil PGUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/StdUtil.h"
 #include "java/lang/Double.h"
+#include "java/lang/StringBuffer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathParser PathParser;
 struct PathParser {
@@ -37,3 +42,15 @@ void PathParser_register(void);
 
 
 #endif // ORG_ALLBINARY_ANIMATION_PATHPARSER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_PATHPARSER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_PATHPARSER_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/StdUtil.h"
+#include "java/lang/Double.h"
+#include "java/lang/StringBuffer.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_PATHPARSER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

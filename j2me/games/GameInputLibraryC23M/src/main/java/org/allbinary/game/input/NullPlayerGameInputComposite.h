@@ -55,4 +55,5 @@ void NullPlayerGameInputComposite_staticInit(void);
 void NullPlayerGameInputComposite_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_NULLPLAYERGAMEINPUTCOMPOSITE_H

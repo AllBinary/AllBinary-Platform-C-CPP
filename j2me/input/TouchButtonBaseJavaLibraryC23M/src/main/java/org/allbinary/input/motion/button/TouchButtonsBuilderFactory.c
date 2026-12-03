@@ -23,6 +23,7 @@ void TouchButtonsBuilderFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonsBuilderFactory", nullptr);
+    java_register_method("TouchButtonsBuilderFactory", "<new>", (void*) TouchButtonsBuilderFactory_new);
     java_register_method("TouchButtonsBuilderFactory", "getInstance", (void*) TouchButtonsBuilderFactory_getInstance);
 }
 

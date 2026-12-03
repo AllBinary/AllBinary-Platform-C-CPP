@@ -81,6 +81,7 @@ public: InGameOptionsForm(CommandListener* commandListener, std::string title, B
 
     public: void initCommands(CommandListener* cmdListener);
 
+
 };
 
             

@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/BasicPlayer.h"
+        #if __has_include("org/allbinary/media/audio/BasicPlayer.h")
+#include "org/allbinary/media/audio/BasicPlayer.h"
+#elif __has_include("BasicPlayer.h")
+#include "BasicPlayer.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullControl.h")
 #include "org/allbinary/media/audio/NullControl.h"
+#elif __has_include("NullControl.h")
+#include "NullControl.h"
+#endif
 
 auto NoPlayer::NO_PLAYER_owner() -> NoPlayer* { static std::unique_ptr<NoPlayer> value(new NoPlayer()); return value.get(); }
 NoPlayer* NoPlayer::NO_PLAYER = NoPlayer::NO_PLAYER_owner();
@@ -82,7 +90,6 @@ NoPlayer::NoPlayer(){
                         
                         
                         return StringUtil::getInstance()->NULL_STRING;
-    
 }
 
 
@@ -94,7 +101,6 @@ NoPlayer::NoPlayer(){
                         
                         
                         return new NullControl();
-    
 }
 
 
@@ -106,7 +112,6 @@ NoPlayer::NoPlayer(){
                         
                         
                         return {};
-    
 }
 
 

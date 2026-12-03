@@ -43,4 +43,5 @@ void GDResources_staticInit(void);
 void GDResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_GD_RESOURCE_GDRESOURCES_H

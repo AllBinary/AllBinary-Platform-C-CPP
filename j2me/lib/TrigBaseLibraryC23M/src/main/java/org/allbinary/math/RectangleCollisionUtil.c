@@ -24,6 +24,7 @@ void RectangleCollisionUtil_register(void) {
     }
     registered = true;
     java_register_class("RectangleCollisionUtil", nullptr);
+    java_register_method("RectangleCollisionUtil", "<new>", (void*) RectangleCollisionUtil_new);
     java_register_method("RectangleCollisionUtil", "isCollision", (void*) RectangleCollisionUtil_isCollision);
     java_register_method("RectangleCollisionUtil", "isInside", (void*) RectangleCollisionUtil_isInside);
 }

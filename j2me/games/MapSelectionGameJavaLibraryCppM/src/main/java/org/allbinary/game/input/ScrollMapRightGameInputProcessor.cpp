@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/ScrollMapGameInputProcessor.h"
+        #if __has_include("org/allbinary/game/input/ScrollMapGameInputProcessor.h")
+#include "org/allbinary/game/input/ScrollMapGameInputProcessor.h"
+#elif __has_include("ScrollMapGameInputProcessor.h")
+#include "ScrollMapGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h")
 #include "org/allbinary/game/input/ScrollMapPlayerGameInput.h"
+#elif __has_include("ScrollMapPlayerGameInput.h")
+#include "ScrollMapPlayerGameInput.h"
+#endif
 
 
 ScrollMapRightGameInputProcessor::ScrollMapRightGameInputProcessor(ScrollMapPlayerGameInput* scrollMapPlayerGameInput) : ScrollMapGameInputProcessor(scrollMapPlayerGameInput){

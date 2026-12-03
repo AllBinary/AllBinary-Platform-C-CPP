@@ -79,6 +79,7 @@ class AbFileOutputStream: public FileOutputStream {
 
 public: AbFileOutputStream(std::string name, bool append);
 
+
 };
 
             

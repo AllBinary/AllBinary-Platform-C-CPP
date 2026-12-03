@@ -1477,9 +1477,9 @@ void UnitLayer_setAllBinaryGameLayerManager(UnitLayer* this, AllBinaryGameLayerM
 // throws Exception
 void UnitLayer_updateWaypointBehavior(UnitLayer* this, BasicGeographicMap* geographicMapInterface) {
         ABHashtable* hashtable = StdUtil_createHashtable(StdUtil_getInstance());
-        ABHashtable_put(hashtable, this->groupCommonFactory->ID, MultiPlayerGameLayer_getGroupInterface((void*) this));
-        ABHashtable_put(hashtable, (Layer_staticInit(), Layer_ID), this);
-        ABHashtable_put(hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), this->base.base.base.allBinaryGameLayerManagerP);
+        Hashtable_put(hashtable, this->groupCommonFactory->ID, MultiPlayerGameLayer_getGroupInterface((void*) this));
+        Hashtable_put(hashtable, (Layer_staticInit(), Layer_ID), this);
+        Hashtable_put(hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), this->base.base.base.allBinaryGameLayerManagerP);
         AdvancedRTSGameLayer_setWaypointBehavior((void*) this, UnitWaypointBehavior2_new(this, ((AdvancedRTSGameLayer*) LayerInterfaceFactoryInterface_getNextInstance(this->waypointLayerInterfaceFactoryInterface, hashtable, this->base.base.base.x, this->base.base.base.y, this->base.base.base.z))));
         Features* features = Features_getInstance();
         WaypointBase* waypoint = (J2MEUtil_isHTML() ? MultipassNoCacheWaypoint_new(this, AttackSound_getInstance()) : NoCacheWaypoint_new(this, AttackSound_getInstance()));
@@ -1763,7 +1763,7 @@ void UnitLayer_accelerate(UnitLayer* this, BasicDecimal* accelerate) {
 void UnitLayer_fireAll(UnitLayer* this, AllBinaryLayerManager* layerManager) {
         AngleInfo* angleInfo = RotationAnimation_getAngleInfoP(this->rotationAnimationInterfaceP);
         int32_t angle = ((int32_t) (AngleInfo_getAngle(angleInfo) + this->base.base.slightAngle));
-        ABHashtable_put(this->base.base.hashtable, SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 1), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), JAVA_CALL(AngleFactory_getAt(AngleFactory_getInstance(), angle), getValue)));
+        Hashtable_put(this->base.base.hashtable, SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 1), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), ((int32_t (*)(const void*, ...)) java_method_of((AngleFactory_getAt(AngleFactory_getInstance(), angle)), "getValue"))((AngleFactory_getAt(AngleFactory_getInstance(), angle)))));
         SalvoInterface* salvoInterface = ((SalvoInterface*) MultiPlayerGameLayer_getPartInterfaceArray((void*) this)[0]);
         SalvoInterface_process(salvoInterface, layerManager, ((int16_t) angle), ((int16_t) 90));
 }
@@ -1944,8 +1944,8 @@ void UnitLayer_fireOrMove(UnitLayer* this) {
 void UnitLayer_move(UnitLayer* this) {
         JAVA_TRY {
             VelocityProperties* velocityProperties = VehicleProperties_getVelocityProperties(UnitLayer_getVehicleProperties(this));
-            int64_t velocityXScaled = ((int64_t) JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(velocityProperties), getScaled));
-            int64_t velocityYScaled = ((int64_t) JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(velocityProperties), getScaled));
+            int64_t velocityXScaled = ((int64_t) ((int32_t (*)(const void*, ...)) java_method_of((VelocityProperties_getVelocityXBasicDecimalP(velocityProperties)), "getScaled"))((VelocityProperties_getVelocityXBasicDecimalP(velocityProperties))));
+            int64_t velocityYScaled = ((int64_t) ((int32_t (*)(const void*, ...)) java_method_of((VelocityProperties_getVelocityYBasicDecimalP(velocityProperties)), "getScaled"))((VelocityProperties_getVelocityYBasicDecimalP(velocityProperties))));
             UnitWaypointBehavior_move(UnitLayer_getUnitWaypointBehavior(this));
             if (velocityXScaled != 0LL || velocityYScaled != 0LL) {
                 UnitWaypointBehavior_setMoving(UnitLayer_getUnitWaypointBehavior(this), true);

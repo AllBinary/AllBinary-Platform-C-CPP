@@ -83,8 +83,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/Waypoint.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/Waypoint.h")
+#include "org/allbinary/game/layer/waypoint/Waypoint.h"
+#elif __has_include("Waypoint.h")
+#include "Waypoint.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#elif __has_include("WaypointInfoHudPaintable.h")
+#include "WaypointInfoHudPaintable.h"
+#endif
 
 int32_t WorkWaypoint::ID = SmallIntegerSingletonFactory::getInstance()->getAt(25);
 
@@ -112,7 +120,6 @@ WorkWaypoint::WorkWaypoint(PathFindingLayerInterface* ownerLayer) : Waypoint(own
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -138,7 +145,7 @@ WorkWaypoint::WorkWaypoint(PathFindingLayerInterface* ownerLayer) : Waypoint(own
 
 
 
-
+        
                         for (
     int32_t index = occupyList->size();--index >= 0; )
         {
@@ -228,7 +235,6 @@ break;
                         
                         
                         return 2;
-    
 }
 
 

@@ -759,9 +759,9 @@ void GameCommandCanvas_onDisplayChangeEvent(GameCommandCanvas* this, DisplayChan
 
 
 void GameCommandCanvas_initCommands(GameCommandCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
-        MyCanvas_addCommand(this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_removeAllCommands((void*) this);
+        MyCanvas_addCommand((void*) this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 
@@ -779,7 +779,7 @@ void GameCommandCanvas_initMenu(GameCommandCanvas* this) {
 
 // throws Exception
 ScrollSelectionForm* GameCommandCanvas_createForm(GameCommandCanvas* this) {
-        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(CommandTextItemArrayFactory_new(AllCommandsVisitor_new()), MyCanvas_getCommandStack(this), this->backgroundBasicColor, this->foregroundBasicColor);
+        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(CommandTextItemArrayFactory_new(AllCommandsVisitor_new()), MyCanvas_getCommandStack((void*) this), this->backgroundBasicColor, this->foregroundBasicColor);
         Rectangle* rectangle = GameCommandCanvas_createRectangle(this, java_array_length(items));
         return CommandCurrentSelectionFormFactory_getInstance(StringUtil_getInstance()->EMPTY_STRING, items, rectangle, FormTypeFactory_getInstance()->VERTICAL_CENTER_FORM, 15, false, this->backgroundBasicColor, this->foregroundBasicColor);
 }

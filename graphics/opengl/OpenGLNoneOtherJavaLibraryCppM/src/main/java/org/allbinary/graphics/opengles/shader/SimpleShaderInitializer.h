@@ -67,6 +67,7 @@ class SimpleShaderInitializer: public ShaderInitializer {
             
     public: SimpleShaderInitializer();
         
+
 };
 
             

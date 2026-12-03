@@ -61,6 +61,7 @@ public: template<typename BoxElement> OpenGLBitmap(const std::vector<BoxElement>
 
     public: void recycle();
 
+
 };
 
             

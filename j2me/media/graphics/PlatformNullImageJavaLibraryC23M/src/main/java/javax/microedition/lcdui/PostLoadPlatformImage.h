@@ -78,4 +78,5 @@ void PostLoadPlatformImage_staticInit(void);
 void PostLoadPlatformImage_register(void);
 
 
+
 #endif // JAVAX_MICROEDITION_LCDUI_POSTLOADPLATFORMIMAGE_H

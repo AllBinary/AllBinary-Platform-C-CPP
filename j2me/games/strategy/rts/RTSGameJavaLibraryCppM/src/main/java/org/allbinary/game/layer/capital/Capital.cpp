@@ -68,7 +68,6 @@ Capital::Capital(){
                         
                         
                         return this->value;
-    
 }
 
 

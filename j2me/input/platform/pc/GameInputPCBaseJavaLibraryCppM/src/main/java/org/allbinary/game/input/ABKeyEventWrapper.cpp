@@ -75,7 +75,6 @@ ABKeyEventWrapper* ABKeyEventWrapper::instance = ABKeyEventWrapper::instance_own
                         
                         
                         return ABKeyEventWrapper::instance;
-    
 }
 
 

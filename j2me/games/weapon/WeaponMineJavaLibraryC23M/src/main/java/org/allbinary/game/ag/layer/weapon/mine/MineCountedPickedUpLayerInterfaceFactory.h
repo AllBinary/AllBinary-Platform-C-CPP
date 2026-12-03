@@ -38,19 +38,7 @@ typedef struct ScoreableInterface ScoreableInterface;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
-#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
-#endif
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
-#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
-#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
-#endif
-#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
-#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
-#endif
-#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
-#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct MineCountedPickedUpLayerInterfaceFactory MineCountedPickedUpLayerInterfaceFactory;
@@ -100,6 +88,19 @@ AllBinaryLayer* MineCountedPickedUpLayerInterfaceFactory_getNextInstance(MineCou
 void MineCountedPickedUpLayerInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MineCountedPickedUpLayerInterfaceFactory_register(void);
+
+#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
+#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
+#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
 
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"

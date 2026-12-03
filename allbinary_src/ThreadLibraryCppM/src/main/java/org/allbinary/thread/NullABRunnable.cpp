@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ABRunnable.h"
+        #if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#elif __has_include("ABRunnable.h")
+#include "ABRunnable.h"
+#endif
 
 
 NullABRunnable::NullABRunnable() {
@@ -68,7 +72,6 @@ NullABRunnable* NullABRunnable::instance = NullABRunnable::instance_owner();
                         
                         
                         return NullABRunnable::instance;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -81,7 +84,6 @@ NullABRunnable* NullABRunnable::instance = NullABRunnable::instance_owner();
                         
                         
                         return false;
-    
 }
 
 

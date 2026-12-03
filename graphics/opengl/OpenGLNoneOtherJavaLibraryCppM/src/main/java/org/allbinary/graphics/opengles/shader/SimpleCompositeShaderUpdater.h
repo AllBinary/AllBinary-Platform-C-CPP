@@ -62,6 +62,7 @@ class SimpleCompositeShaderUpdater: public CompositeShaderUpdater {
 
 public: SimpleCompositeShaderUpdater(std::vector<std::string> uniformBlockArray, std::vector<std::string> uniformArray, std::vector<std::string> attributeArray, std::vector<int32_t> attributeHandleArray);
 
+
 };
 
             

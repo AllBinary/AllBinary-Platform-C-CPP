@@ -37,4 +37,5 @@ static inline void EmulatorViewInterface_onSetDisplayable(void* this, Displayabl
 }
 
 
+
 #endif // ORG_ALLBINARY_VIEW_EMULATORVIEWINTERFACE_H

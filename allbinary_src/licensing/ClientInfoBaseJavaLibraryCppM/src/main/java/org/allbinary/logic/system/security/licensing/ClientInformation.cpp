@@ -90,8 +90,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#elif __has_include("AbeClientInformationInterface.h")
+#include "AbeClientInformationInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationData.h")
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationData.h"
+#elif __has_include("AbeClientInformationData.h")
+#include "AbeClientInformationData.h"
+#endif
 // This is the information sent to the license server
 
 ClientInformation::ClientInformation(std::string name, std::string version, std::string specialName, std::string shortName) : operatingSystemInterface(NoOperatingSystem::NO_OPERATING_SYSTEM), tsUtil(TsUtil::getInstance()), licenseId(StringUtil::getInstance()->EMPTY_STRING), licenseServers(BasicArrayListUtil::getInstance()->getImmutableInstance()){
@@ -120,7 +128,6 @@ this->init();
                         
                         
                         return this->operatingSystemInterface;
-    
 }
 
 
@@ -132,7 +139,6 @@ this->init();
                         
                         
                         return this->name;
-    
 }
 
 
@@ -144,7 +150,6 @@ this->init();
                         
                         
                         return this->specialName;
-    
 }
 
 
@@ -156,7 +161,6 @@ this->init();
                         
                         
                         return this->version;
-    
 }
 
 
@@ -168,7 +172,6 @@ this->init();
                         
                         
                         return this->licenseId;
-    
 }
 
 
@@ -180,7 +183,6 @@ this->init();
                         
                         
                         return this->licenseServers;
-    
 }
 
 
@@ -192,7 +194,6 @@ this->init();
                         
                         
                         return JavaBoxes::unbox<std::string>(this->licenseServers->objectArray[index]);
-    
 }
 
 
@@ -204,7 +205,6 @@ this->init();
                         
                         
                         return this->licenseServers->size();;
-    
 }
 
 
@@ -249,7 +249,6 @@ clientInfoHashtable->put(abeClientInformationData->HARDWARE, hardwareString);
                         
                         
                         return clientInfoHashtable;
-    
 }
 
 
@@ -265,7 +264,6 @@ clientInfoHashtable->put(abeClientInformationData->HARDWARE, hardwareString);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -277,7 +275,6 @@ clientInfoHashtable->put(abeClientInformationData->HARDWARE, hardwareString);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -302,14 +299,13 @@ clientInfoHashtable->put(abeClientInformationData->HARDWARE, hardwareString);
                         
                         
                         return true;
-    
 
                                     }
                                 
 
 
 
-
+        
                         for (
     int32_t index = size;index >= 0; index--)
         {
@@ -319,7 +315,7 @@ clientInfoHashtable->put(abeClientInformationData->HARDWARE, hardwareString);
 
 
 
-
+        
                         for (
     int32_t index2 = currentSize;index2 >= 0; index2--)
         {
@@ -337,7 +333,6 @@ clientInfoHashtable->put(abeClientInformationData->HARDWARE, hardwareString);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -352,7 +347,6 @@ clientInfoHashtable->put(abeClientInformationData->HARDWARE, hardwareString);
                         
                         
                         return false;
-    
 }
 
 
@@ -370,7 +364,6 @@ this->hardSale= hardSale;
                         
                         
                         return this->hardSale;
-    
 }
 
 
@@ -400,7 +393,6 @@ this->licenseServers= licenseServers;
                         
                         
                         return this->shortName;
-    
 }
 
 

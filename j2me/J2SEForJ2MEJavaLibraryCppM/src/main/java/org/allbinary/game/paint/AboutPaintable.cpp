@@ -91,7 +91,6 @@
                         
                         
                         return new AboutPaintable(info, developers);
-    
 }
 
 
@@ -124,7 +123,7 @@ this->aboutBeginWidth= (font->stringWidth(this->ABOUT)>>1);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < infoSize; index++)
         {
@@ -138,7 +137,7 @@ this->infoBeginWidth[index]= (font->stringWidth(this->info[index])>>1);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -159,7 +158,6 @@ this->myFontProcessor= MyFontProcessor::getInstance();
                         
                         
                         return this->paintableArray;
-    
 }
 
 
@@ -177,7 +175,7 @@ graphics->drawString(this->ABOUT, halfWidth -this->aboutBeginWidth, 2 *this->cha
 
 
 
-
+        
                         for (
     int32_t index = 0;index < infoSize; index++)
         {
@@ -191,7 +189,7 @@ graphics->drawString(this->info[index], halfWidth -this->infoBeginWidth[index], 
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

@@ -109,4 +109,5 @@ void SelectableTextItem_staticInit(void);
 void SelectableTextItem_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_SELECTABLETEXTITEM_H

@@ -40,4 +40,5 @@ static inline ArtificialIntelligence* ArtificialIntelligenceFactoryInterface_get
 }
 
 
+
 #endif // ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCEFACTORYINTERFACE_H

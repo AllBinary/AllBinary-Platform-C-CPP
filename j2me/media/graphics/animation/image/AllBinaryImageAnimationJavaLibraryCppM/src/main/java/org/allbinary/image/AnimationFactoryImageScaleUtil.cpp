@@ -98,7 +98,6 @@ AnimationFactoryImageScaleUtil* AnimationFactoryImageScaleUtil::instance = Anima
                         
                         
                         return AnimationFactoryImageScaleUtil::instance;
-    
 }
 
 
@@ -155,7 +154,6 @@ scaledImage= this->imageScaleUtil->scale(image, scaledWidth, scaledHeight);
                         
                         
                         return scaledImage;
-    
 }
 
 

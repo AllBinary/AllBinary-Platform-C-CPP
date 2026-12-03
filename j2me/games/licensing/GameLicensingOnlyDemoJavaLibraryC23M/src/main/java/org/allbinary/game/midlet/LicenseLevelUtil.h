@@ -44,4 +44,5 @@ void LicenseLevelUtil_staticInit(void);
 void LicenseLevelUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_LICENSELEVELUTIL_H

@@ -41,10 +41,10 @@
 class GL10;
 class Graphics;
 class Image;
-class SWT;
-class ImageData;
-class ImageLoader;
-class SwtMutableImage;
+class EclipseSWT;
+class EclipseImageData;
+class EclipseImageLoader;
+class EclipsePaletteData;
 class AvianUtil;
 class ResourceUtil;
 class PointFactory;
@@ -107,6 +107,7 @@ private: TrueTypeFontUtil();
 
     public: std::vector<int32_t> getFontWidths(std::string filename, int32_t fontSize);
 
+
 };
 
             
@@ -126,17 +127,17 @@ private: TrueTypeFontUtil();
 #if __has_include(<javax/microedition/lcdui/Image.h>)
 #include <javax/microedition/lcdui/Image.h>
 #endif
-#if __has_include(<org/eclipse/swt/SWT.h>)
-#include <org/eclipse/swt/SWT.h>
+#if __has_include(<org/eclipse/swt/EclipseSWT.h>)
+#include <org/eclipse/swt/EclipseSWT.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/ImageData.h>)
-#include <org/eclipse/swt/graphics/ImageData.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseImageData.h>)
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/ImageLoader.h>)
-#include <org/eclipse/swt/graphics/ImageLoader.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseImageLoader.h>)
+#include <org/eclipse/swt/graphics/EclipseImageLoader.h>
 #endif
-#if __has_include(<org/microemu/device/swt/SwtMutableImage.h>)
-#include <org/microemu/device/swt/SwtMutableImage.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipsePaletteData.h>)
+#include <org/eclipse/swt/graphics/EclipsePaletteData.h>
 #endif
 #if __has_include(<org/allbinary/AvianUtil.h>)
 #include <org/allbinary/AvianUtil.h>

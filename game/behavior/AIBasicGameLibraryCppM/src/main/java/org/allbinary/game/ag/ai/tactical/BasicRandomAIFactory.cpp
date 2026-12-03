@@ -80,7 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/tactical/BasicRandomAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/tactical/BasicRandomAI.h")
+#include "org/allbinary/game/ag/ai/tactical/BasicRandomAI.h"
+#elif __has_include("BasicRandomAI.h")
+#include "BasicRandomAI.h"
+#endif
 
 
 BasicRandomAIFactory::BasicRandomAIFactory() {
@@ -116,7 +120,6 @@ BasicRandomAIFactory::BasicRandomAIFactory() {
                         
                         
                         return new BasicRandomAI(ownerLayerInterface, gameInput, inputProbability, visitor);
-    
 }
 
 

@@ -59,6 +59,7 @@ void SensorGameUpdateProcessor_register(void) {
     }
     registered = true;
     java_register_class("SensorGameUpdateProcessor", nullptr);
+    java_register_method("SensorGameUpdateProcessor", "<new>", (void*) SensorGameUpdateProcessor_new);
     java_register_method("SensorGameUpdateProcessor", "setInputSensor", (void*) SensorGameUpdateProcessor_setInputSensor);
     java_register_method("SensorGameUpdateProcessor", "getInputSensor", (void*) SensorGameUpdateProcessor_getInputSensor);
     java_register_method("SensorGameUpdateProcessor", "process", (void*) SensorGameUpdateProcessor_process);

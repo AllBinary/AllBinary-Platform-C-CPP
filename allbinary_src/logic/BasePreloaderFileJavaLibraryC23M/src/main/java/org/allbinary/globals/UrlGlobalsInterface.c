@@ -32,6 +32,7 @@ void UrlGlobalsInterface_register(void) {
     }
     registered = true;
     java_register_class("UrlGlobalsInterface", nullptr);
+    java_register_method("UrlGlobalsInterface", "<new>", (void*) UrlGlobalsInterface_new);
     java_register_method("UrlGlobalsInterface", "getMainPath", (void*) UrlGlobalsInterface_getMainPath);
     java_register_method("UrlGlobalsInterface", "getTestHtmlPath", (void*) UrlGlobalsInterface_getTestHtmlPath);
     java_register_method("UrlGlobalsInterface", "getWebappPath", (void*) UrlGlobalsInterface_getWebappPath);

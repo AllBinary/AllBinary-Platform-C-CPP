@@ -33,6 +33,7 @@ void AppUrlGlobals_register(void) {
     }
     registered = true;
     java_register_class("AppUrlGlobals", "UrlGlobalsInterface");
+    java_register_method("AppUrlGlobals", "<new>", (void*) AppUrlGlobals_new);
     java_register_method("AppUrlGlobals", "isTestingMode", (void*) AppUrlGlobals_isTestingMode);
     java_register_method("AppUrlGlobals", "getWebappPath", (void*) AppUrlGlobals_getWebappPath);
     java_register_method("AppUrlGlobals", "setWebappPath", (void*) AppUrlGlobals_setWebappPath);

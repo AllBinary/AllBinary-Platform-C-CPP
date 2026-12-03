@@ -86,7 +86,6 @@ Object* DownTouchInputToGameKeyEventAction::instance = NullUtil::getInstance()->
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(DownTouchInputToGameKeyEventAction::instance);
-    
 }
 
 

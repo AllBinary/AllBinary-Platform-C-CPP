@@ -56,6 +56,7 @@ void LinuxHardware_register(void) {
     }
     registered = true;
     java_register_class("LinuxHardware", nullptr);
+    java_register_method("LinuxHardware", "<new>", (void*) LinuxHardware_new);
     java_register_method("LinuxHardware", "getMultimedia", (void*) LinuxHardware_getMultimedia);
     java_register_method("LinuxHardware", "getBridge", (void*) LinuxHardware_getBridge);
     java_register_method("LinuxHardware", "getCpu", (void*) LinuxHardware_getCpu);

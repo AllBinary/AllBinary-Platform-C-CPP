@@ -75,7 +75,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/platform/BasicPlatormGeographicMapCellType.h"
+#elif __has_include("BasicPlatormGeographicMapCellType.h")
+#include "BasicPlatormGeographicMapCellType.h"
+#endif
 
 
 BasicPlatormGeographicMapCellTypeFactory::BasicPlatormGeographicMapCellTypeFactory(ABHashtable<Object*, Object*>* tileTypeToTileIdsMap, int32_t maxTileId) : enumerationUtil(EnumerationUtil::getInstance()){
@@ -179,7 +183,6 @@ new GeographicMapCellType(this->maxTileId -2, 0);
                         
                         
                         return this->maxTileId -1;
-    
 }
 
 
@@ -191,7 +194,6 @@ new GeographicMapCellType(this->maxTileId -2, 0);
                         
                         
                         return this->maxTileId -2;
-    
 }
 
 
@@ -203,7 +205,6 @@ new GeographicMapCellType(this->maxTileId -2, 0);
                         
                         
                         return 0;
-    
 }
 
 
@@ -219,7 +220,6 @@ new GeographicMapCellType(this->maxTileId -2, 0);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -230,7 +230,6 @@ new GeographicMapCellType(this->maxTileId -2, 0);
                         
                         
                         return false;
-    
 }
 
 

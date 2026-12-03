@@ -38,6 +38,7 @@ void HighScoresHelperBase_register(void) {
     }
     registered = true;
     java_register_class("HighScoresHelperBase", nullptr);
+    java_register_method("HighScoresHelperBase", "<new>", (void*) HighScoresHelperBase_new);
     java_register_method("HighScoresHelperBase", "setHighScoresArray", (void*) HighScoresHelperBase_setHighScoresArray);
     java_register_method("HighScoresHelperBase", "getNextHighScores", (void*) HighScoresHelperBase_getNextHighScores);
     java_register_method("HighScoresHelperBase", "isAnyHighScores", (void*) HighScoresHelperBase_isAnyHighScores);

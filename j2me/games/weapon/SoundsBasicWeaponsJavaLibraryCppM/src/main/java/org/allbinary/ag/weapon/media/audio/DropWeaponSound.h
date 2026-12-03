@@ -65,6 +65,7 @@ class DropWeaponSound: public CompositeSound {
 
 private: DropWeaponSound();
 
+
 };
 
             

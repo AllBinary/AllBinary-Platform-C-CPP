@@ -75,6 +75,7 @@ class CaptionAnimationHelperBase: public Animation {
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

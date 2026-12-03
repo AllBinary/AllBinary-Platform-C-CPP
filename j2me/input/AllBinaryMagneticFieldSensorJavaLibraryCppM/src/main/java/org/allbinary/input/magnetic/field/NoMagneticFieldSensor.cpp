@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/magnetic/field/AllBinaryMagneticFieldSensor.h"
+        #if __has_include("org/allbinary/input/magnetic/field/AllBinaryMagneticFieldSensor.h")
+#include "org/allbinary/input/magnetic/field/AllBinaryMagneticFieldSensor.h"
+#elif __has_include("AllBinaryMagneticFieldSensor.h")
+#include "AllBinaryMagneticFieldSensor.h"
+#endif
 
 
 NoMagneticFieldSensor::NoMagneticFieldSensor() {
@@ -76,7 +80,6 @@ NoMagneticFieldSensor::NoMagneticFieldSensor() {
                         
                         
                         return Orientation::NONE;
-    
 }
 
 

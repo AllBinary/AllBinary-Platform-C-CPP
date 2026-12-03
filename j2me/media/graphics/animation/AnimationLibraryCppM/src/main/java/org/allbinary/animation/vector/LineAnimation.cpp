@@ -139,7 +139,6 @@ graphics->drawLine(currentLine[0][0], currentLine[0][1], currentLine[1][0], curr
                         
                         
                         return Animation::getBasicColorP();;
-    
 }
 
 

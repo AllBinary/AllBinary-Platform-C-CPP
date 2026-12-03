@@ -79,8 +79,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/text/TextInterface.h"
+        #if __has_include("org/allbinary/animation/text/TextInterface.h")
+#include "org/allbinary/animation/text/TextInterface.h"
+#elif __has_include("TextInterface.h")
+#include "TextInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
 #include "org/allbinary/animation/text/TextChangeListener.h"
+#elif __has_include("TextChangeListener.h")
+#include "TextChangeListener.h"
+#endif
 
 
 CustomTextBoxIndexedAnimation::CustomTextBoxIndexedAnimation(CustomTextBox* customTextBox) : IndexedAnimation(AnimationBehavior::getInstance()), lastText(StringUtil::getInstance()->INIT_STRING), textChangeListener(TextChangeListener::getInstance()){
@@ -151,7 +159,6 @@ this->customTextBox->getTextFieldItem()->setString(text);
                         
                         
                         return this->customTextBox->getTextFieldItem()->getString();;
-    
 }
 
 
@@ -169,7 +176,6 @@ this->customTextBox->onEventRaw(keyCode, deviceId, repeated);
                         
                         
                         return this->customTextBox->getTextFieldItem()->getFontHeight();;
-    
 }
 
 
@@ -191,7 +197,6 @@ this->customTextBox->paintXY(graphics, x, y);
                         
                         
                         return IndexedAnimation::getWidth();;
-    
 }
 
 

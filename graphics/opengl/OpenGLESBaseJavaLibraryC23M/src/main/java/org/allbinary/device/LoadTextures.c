@@ -20,6 +20,7 @@ void LoadTextures_register(void) {
     }
     registered = true;
     java_register_class("LoadTextures", nullptr);
+    java_register_method("LoadTextures", "<new>", (void*) LoadTextures_new);
     java_register_method("LoadTextures", "load", (void*) LoadTextures_load);
 }
 

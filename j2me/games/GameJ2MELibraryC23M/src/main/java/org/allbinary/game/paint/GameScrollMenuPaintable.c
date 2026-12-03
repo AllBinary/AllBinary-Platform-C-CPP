@@ -59,7 +59,7 @@ GameScrollMenuPaintable* GameScrollMenuPaintable_new(Paintable* mainDemoStatePai
 
 
 void GameScrollMenuPaintable_setState(GameScrollMenuPaintable* this, int32_t state) {
-        BasicGameDemoPaintable_setCurrentStatePaintable(this, BasicGameDemoPaintable_getMainDemoStatePaintable(this));
+        BasicGameDemoPaintable_setCurrentStatePaintable((void*) this, BasicGameDemoPaintable_getMainDemoStatePaintable((void*) this));
 }
 
 
@@ -68,7 +68,7 @@ void GameScrollMenuPaintable_onEvent(GameScrollMenuPaintable* this, AllBinaryEve
 
 
 void GameScrollMenuPaintable_setColor(GameScrollMenuPaintable* this, BasicColor* basicColor) {
-        MainGameDemoStatePaintable* mainGameDemoStatePaintable = ((MainGameDemoStatePaintable*) BasicGameDemoPaintable_getMainDemoStatePaintable(this));
+        MainGameDemoStatePaintable* mainGameDemoStatePaintable = ((MainGameDemoStatePaintable*) BasicGameDemoPaintable_getMainDemoStatePaintable((void*) this));
         FormPaintable* formPaintable = ((FormPaintable*) MainGameDemoStatePaintable_getMenuPaintableInterface(mainGameDemoStatePaintable));
         ScrollSelectionForm* scrollSelectionForm = ((ScrollSelectionForm*) FormPaintable_getForm(formPaintable));
         Paintable_setBasicColorP(MainGameDemoStatePaintable_getOwnershipPaintableInterface(mainGameDemoStatePaintable), basicColor);

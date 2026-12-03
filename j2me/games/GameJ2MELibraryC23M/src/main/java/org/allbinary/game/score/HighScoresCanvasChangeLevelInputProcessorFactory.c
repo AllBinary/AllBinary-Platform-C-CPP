@@ -23,6 +23,7 @@ void HighScoresCanvasChangeLevelInputProcessorFactory_register(void) {
     }
     registered = true;
     java_register_class("HighScoresCanvasChangeLevelInputProcessorFactory", nullptr);
+    java_register_method("HighScoresCanvasChangeLevelInputProcessorFactory", "<new>", (void*) HighScoresCanvasChangeLevelInputProcessorFactory_new);
     java_register_method("HighScoresCanvasChangeLevelInputProcessorFactory", "getInstance", (void*) HighScoresCanvasChangeLevelInputProcessorFactory_getInstance);
 }
 

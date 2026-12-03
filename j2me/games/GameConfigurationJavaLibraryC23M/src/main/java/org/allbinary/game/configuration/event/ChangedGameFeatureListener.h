@@ -68,4 +68,5 @@ void ChangedGameFeatureListener_staticInit(void);
 void ChangedGameFeatureListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_CHANGEDGAMEFEATURELISTENER_H

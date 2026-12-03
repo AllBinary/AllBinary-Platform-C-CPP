@@ -90,7 +90,6 @@ this->velocityInterface= dynamic_cast<VelocityInterface*>(velocityInterfaceCompo
                         
                         
                         return this->layerInterface->getXP();;
-    
 }
 
 
@@ -102,7 +101,6 @@ this->velocityInterface= dynamic_cast<VelocityInterface*>(velocityInterfaceCompo
                         
                         
                         return this->layerInterface->getYP();;
-    
 }
 
 

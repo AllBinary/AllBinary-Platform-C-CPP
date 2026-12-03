@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/J2MEGameInputMapping.h"
+        #if __has_include("org/allbinary/game/input/J2MEGameInputMapping.h")
+#include "org/allbinary/game/input/J2MEGameInputMapping.h"
+#elif __has_include("J2MEGameInputMapping.h")
+#include "J2MEGameInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/MotionJ2MEDefaultGameInputMapping.h")
 #include "org/allbinary/game/input/MotionJ2MEDefaultGameInputMapping.h"
+#elif __has_include("MotionJ2MEDefaultGameInputMapping.h")
+#include "MotionJ2MEDefaultGameInputMapping.h"
+#endif
 
 
 MotionJ2MEGameInputMapping::MotionJ2MEGameInputMapping() {
@@ -70,7 +78,6 @@ MotionJ2MEGameInputMapping::MotionJ2MEGameInputMapping() {
                         
                         
                         return (new MotionJ2MEDefaultGameInputMapping())->getInputMapping();;
-    
 }
 
 

@@ -96,7 +96,7 @@ reusableList->clear();
     GeographicMapCellPosition* bottomRightGeographicMapCellPosition = geographicMapInterface->getCellPositionAtXYNoThrow(layerInterface->getXP() +layerInterface->getWidth(), layerInterface->getYP() +layerInterface->getHeight());;
     
 
-                        if(topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(topLeftGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     reusableList->add(topLeftGeographicMapCellPosition);
@@ -105,7 +105,7 @@ reusableList->clear();
                                     }
                                 
 
-                        if(topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition)
+                        if((dynamic_cast<const void*>(topRightGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition)
                         
                                     {
                                     reusableList->add(topRightGeographicMapCellPosition);
@@ -114,7 +114,7 @@ reusableList->clear();
                                     }
                                 
 
-                        if(bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList->contains(bottomLeftGeographicMapCellPosition))
+                        if((dynamic_cast<const void*>(bottomLeftGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && !reusableList->contains(bottomLeftGeographicMapCellPosition))
                         
                                     {
                                     reusableList->add(bottomLeftGeographicMapCellPosition);
@@ -123,7 +123,7 @@ reusableList->clear();
                                     }
                                 
 
-                        if(bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList->contains(bottomRightGeographicMapCellPosition))
+                        if((dynamic_cast<const void*>(bottomRightGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && !reusableList->contains(bottomRightGeographicMapCellPosition))
                         
                                     {
                                     reusableList->add(bottomRightGeographicMapCellPosition);
@@ -138,7 +138,6 @@ reusableList->clear();
                         
                         
                         return reusableList;
-    
 }
 
 
@@ -160,7 +159,7 @@ reusableList->clear();
     GeographicMapCellPosition* bottomRightGeographicMapCellPosition = geographicMapInterface->getCellPositionAtXYNoThrow(layerInterface->getXP() +layerInterface->getWidth() +dx, layerInterface->getYP() +layerInterface->getHeight() +dy);;
     
 
-                        if(topLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(topLeftGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     reusableList->add(topLeftGeographicMapCellPosition);
@@ -169,7 +168,7 @@ reusableList->clear();
                                     }
                                 
 
-                        if(topRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition)
+                        if((dynamic_cast<const void*>(topRightGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && topLeftGeographicMapCellPosition != topRightGeographicMapCellPosition)
                         
                                     {
                                     reusableList->add(topRightGeographicMapCellPosition);
@@ -178,7 +177,7 @@ reusableList->clear();
                                     }
                                 
 
-                        if(bottomLeftGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList->contains(bottomLeftGeographicMapCellPosition))
+                        if((dynamic_cast<const void*>(bottomLeftGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && !reusableList->contains(bottomLeftGeographicMapCellPosition))
                         
                                     {
                                     reusableList->add(bottomLeftGeographicMapCellPosition);
@@ -187,7 +186,7 @@ reusableList->clear();
                                     }
                                 
 
-                        if(bottomRightGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && !reusableList->contains(bottomRightGeographicMapCellPosition))
+                        if((dynamic_cast<const void*>(bottomRightGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && !reusableList->contains(bottomRightGeographicMapCellPosition))
                         
                                     {
                                     reusableList->add(bottomRightGeographicMapCellPosition);
@@ -202,7 +201,6 @@ reusableList->clear();
                         
                         
                         return reusableList;
-    
 }
 
 
@@ -214,7 +212,6 @@ reusableList->clear();
                         
                         
                         return LayerPartialCellPositionsUtil::instance;
-    
 }
 
 

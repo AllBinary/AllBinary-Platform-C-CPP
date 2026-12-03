@@ -78,7 +78,6 @@ SelectBuildingSound::SelectBuildingSound() : CompositeSound("resource:/wav/selec
                         
                         
                         return SelectBuildingSound::soundInterface;
-    
 }
 
 

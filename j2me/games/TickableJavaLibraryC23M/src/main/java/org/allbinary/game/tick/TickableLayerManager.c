@@ -20,6 +20,7 @@ void TickableLayerManager_register(void) {
     }
     registered = true;
     java_register_class("TickableLayerManager", "LayerManager");
+    java_register_method("TickableLayerManager", "<new>", (void*) TickableLayerManager_new);
 }
 
 

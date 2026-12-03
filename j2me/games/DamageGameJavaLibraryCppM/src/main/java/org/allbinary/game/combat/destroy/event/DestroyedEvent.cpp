@@ -70,7 +70,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h"
+        #if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h")
+#include "org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h"
+#elif __has_include("DestroyedEventHandler.h")
+#include "DestroyedEventHandler.h"
+#endif
 
 
 DestroyedEvent::DestroyedEvent(AllBinaryGameCanvas* combatGameCanvas) : AllBinaryEventObject(DestroyedEventHandler::getInstance()), allBinaryGameCanvas(NullGameCanvas::getInstance()), allBinaryLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER){
@@ -93,7 +97,6 @@ this->setAllBinaryGameCanvas(combatGameCanvas);
                         
                         
                         return this->allBinaryGameCanvas;
-    
 }
 
 
@@ -105,7 +108,6 @@ this->setAllBinaryGameCanvas(combatGameCanvas);
                         
                         
                         return this->allBinaryLayerInterface;
-    
 }
 
 
@@ -142,7 +144,6 @@ stringBuffer->append(StringUtil::getInstance()->toString(this->getAllBinaryGameC
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

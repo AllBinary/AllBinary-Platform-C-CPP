@@ -41,6 +41,7 @@ void PCGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("PCGameInputMapping", "PersistentInputMapping");
+    java_register_method("PCGameInputMapping", "<new>", (void*) PCGameInputMapping_new);
     java_register_method("PCGameInputMapping", "init", (void*) PCGameInputMapping_initMethod);
     java_register_method("PCGameInputMapping", "isDelete", (void*) PCGameInputMapping_isDelete);
     java_register_method("PCGameInputMapping", "isSystemInput", (void*) PCGameInputMapping_isSystemInput);
@@ -64,9 +65,9 @@ void PCGameInputMapping_initMethod(PCGameInputMapping* this, AbeClientInformatio
         LogUtil_putF(this->base.logUtil, this->base.commonStrings->START, this, this->base.commonStrings->INIT);
         PCKeyFactory_getInstance();
         PersistentInputMapping_initMethod((&this->base), abeClientInformation);
-        if (PersistentInputMapping_getTotalMapped(this) == 0 || PersistentInputMapping_isDefaultNew(this)) {
-            InputToGameKeyMapping_addMapping(PersistentInputMapping_getInputMapping(this), PersistentInputMapping_getDefault(this));
-            PersistentInputMapping_save(this, abeClientInformation);
+        if (PersistentInputMapping_getTotalMapped((void*) this) == 0 || PersistentInputMapping_isDefaultNew((void*) this)) {
+            InputToGameKeyMapping_addMapping(PersistentInputMapping_getInputMapping((void*) this), PersistentInputMapping_getDefault((void*) this));
+            PersistentInputMapping_save((void*) this, abeClientInformation);
         }
 }
 

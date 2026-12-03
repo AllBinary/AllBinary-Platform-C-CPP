@@ -56,4 +56,5 @@ void NullPaintable_staticInit(void);
 void NullPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_NULLPAINTABLE_H

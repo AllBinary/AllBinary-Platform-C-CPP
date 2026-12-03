@@ -62,8 +62,16 @@ class AbeClientInformationInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameInitializationInterface;
+        #if !__has_include("org/allbinary/game/init/GameInitializationInterface.h") && __has_include("GameInitializationInterface.h")
+#include "GameInitializationInterface.h"
+#else
+class GameInitializationInterface;
+#endif
+#if !__has_include("org/allbinary/game/init/BasicBuildGameInitializerFactory.h") && __has_include("BasicBuildGameInitializerFactory.h")
+#include "BasicBuildGameInitializerFactory.h"
+#else
 class BasicBuildGameInitializerFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

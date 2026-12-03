@@ -43,4 +43,5 @@ void ProgressEndListener_staticInit(void);
 void ProgressEndListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSENDLISTENER_H

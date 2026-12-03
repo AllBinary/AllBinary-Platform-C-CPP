@@ -21,6 +21,7 @@ void LockedResources_register(void) {
     }
     registered = true;
     java_register_class("LockedResources", nullptr);
+    java_register_method("LockedResources", "<new>", (void*) LockedResources_new);
 }
 
 static void LockedResources_initFields(LockedResources* this) {

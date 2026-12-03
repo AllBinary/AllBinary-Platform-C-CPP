@@ -67,8 +67,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/math/permutations/ComparableObject.h"
+        #if __has_include("org/allbinary/logic/math/permutations/ComparableObject.h")
+#include "org/allbinary/logic/math/permutations/ComparableObject.h"
+#elif __has_include("ComparableObject.h")
+#include "ComparableObject.h"
+#endif
+#if __has_include("org/allbinary/logic/math/permutations/ObjectPermutationVisitor.h")
 #include "org/allbinary/logic/math/permutations/ObjectPermutationVisitor.h"
+#elif __has_include("ObjectPermutationVisitor.h")
+#include "ObjectPermutationVisitor.h"
+#endif
 
 auto OrderedObjectArrayPermutationUtil::instance_owner() -> OrderedObjectArrayPermutationUtil* { static std::unique_ptr<OrderedObjectArrayPermutationUtil> value(new OrderedObjectArrayPermutationUtil()); return value.get(); }
 OrderedObjectArrayPermutationUtil* OrderedObjectArrayPermutationUtil::instance = OrderedObjectArrayPermutationUtil::instance_owner();
@@ -81,7 +89,6 @@ OrderedObjectArrayPermutationUtil* OrderedObjectArrayPermutationUtil::instance =
                         
                         
                         return OrderedObjectArrayPermutationUtil::instance;
-    
 }
 
 
@@ -158,7 +165,7 @@ data[b]= temp;
                                     
 
 
-
+        
                         for (
     int32_t i = 1;i <= dataLength; i++)
         {
@@ -176,7 +183,6 @@ temp *= i;
                         
                         
                         return temp;
-    
 }
 
 
@@ -191,7 +197,7 @@ System.out.println(iterations);
 
 
 
-
+        
                         for (
     int64_t count = 0;count < iterations -1; count++)
         {
@@ -216,7 +222,7 @@ System.out.println(this->FINISHED);
 
 
 
-
+        
                         for (
     int32_t i = 0;i < TOTAL; i++)
         {

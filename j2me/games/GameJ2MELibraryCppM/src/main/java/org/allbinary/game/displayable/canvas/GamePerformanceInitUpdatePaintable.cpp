@@ -130,9 +130,9 @@ graphics->setColor(this->RED);
 
 
 
-
+        
                         for (
-    int32_t index = size;index >= 0; )
+    int32_t index = size;index >= 0; index -= 2)
         {
 charArray= this->baseRefreshHelperCharArray[index];
     

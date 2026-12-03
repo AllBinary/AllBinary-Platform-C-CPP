@@ -76,6 +76,7 @@ public: AdjustedImageBaseRotationAnimation(Image* image, AngleInfo* angleInfo, i
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

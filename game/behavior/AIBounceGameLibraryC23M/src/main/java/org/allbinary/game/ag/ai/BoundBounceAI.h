@@ -33,12 +33,6 @@ typedef struct GameInput GameInput;
 typedef struct Rectangle Rectangle;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
-#if __has_include("org/allbinary/bounds/BoundsVisitorInterface.h")
-#include "org/allbinary/bounds/BoundsVisitorInterface.h"
-#endif
-#if __has_include("org/allbinary/bounds/LayerBounds.h")
-#include "org/allbinary/bounds/LayerBounds.h"
-#endif
 #include "org/allbinary/game/ai/BasicAI.h"
 
 typedef struct BoundBounceAI BoundBounceAI;
@@ -93,6 +87,13 @@ void BoundBounceAI_processAI(BoundBounceAI* this, AllBinaryLayerManager* allBina
 void BoundBounceAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BoundBounceAI_register(void);
+
+#if __has_include("org/allbinary/bounds/BoundsVisitorInterface.h")
+#include "org/allbinary/bounds/BoundsVisitorInterface.h"
+#endif
+#if __has_include("org/allbinary/bounds/LayerBounds.h")
+#include "org/allbinary/bounds/LayerBounds.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_BOUNDBOUNCEAI_H

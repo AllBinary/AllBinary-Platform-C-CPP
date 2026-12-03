@@ -29,6 +29,7 @@ void GravityUtil_register(void) {
     }
     registered = true;
     java_register_class("GravityUtil", nullptr);
+    java_register_method("GravityUtil", "<new>", (void*) GravityUtil_new);
     java_register_method("GravityUtil", "process", (void*) GravityUtil_process);
 }
 

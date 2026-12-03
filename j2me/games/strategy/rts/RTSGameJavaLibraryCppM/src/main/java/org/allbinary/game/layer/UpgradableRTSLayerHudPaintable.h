@@ -60,9 +60,21 @@ class CommonButtons;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#if !__has_include("org/allbinary/game/layer/RTSLayerCompositePaintable.h") && __has_include("RTSLayerCompositePaintable.h")
+#include "RTSLayerCompositePaintable.h"
+#else
 class RTSLayerCompositePaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/UpgradableWideRTSLayerPaintable.h") && __has_include("UpgradableWideRTSLayerPaintable.h")
+#include "UpgradableWideRTSLayerPaintable.h"
+#else
 class UpgradableWideRTSLayerPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSLayer.h") && __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#else
 class RTSLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -114,6 +126,7 @@ private: UpgradableRTSLayerHudPaintable();
     public: void setRtsLayer(RTSLayer* rtsLayer);
 
     /*protected*/ public: CollidableDestroyableDamageableLayer* getRtsLayer();
+
 
 };
 

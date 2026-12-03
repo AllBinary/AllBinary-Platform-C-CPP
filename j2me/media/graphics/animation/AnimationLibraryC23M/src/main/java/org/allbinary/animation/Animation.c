@@ -50,6 +50,7 @@ void Animation_register(void) {
     }
     registered = true;
     java_register_class("Animation", nullptr);
+    java_register_method("Animation", "<new>", (void*) Animation_new);
     java_register_method("Animation", "setAlpha", (void*) Animation_setAlpha);
     java_register_method("Animation", "nextFrame", (void*) Animation_nextFrame);
     java_register_method("Animation", "paintXY", (void*) Animation_paintXY);

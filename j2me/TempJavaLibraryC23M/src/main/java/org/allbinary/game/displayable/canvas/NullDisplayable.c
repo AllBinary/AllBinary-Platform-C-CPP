@@ -24,6 +24,7 @@ void NullDisplayable_register(void) {
     }
     registered = true;
     java_register_class("NullDisplayable", "Canvas");
+    java_register_method("NullDisplayable", "<new>", (void*) NullDisplayable_new);
     java_register_method("NullDisplayable", "paint", (void*) NullDisplayable_paint);
 }
 

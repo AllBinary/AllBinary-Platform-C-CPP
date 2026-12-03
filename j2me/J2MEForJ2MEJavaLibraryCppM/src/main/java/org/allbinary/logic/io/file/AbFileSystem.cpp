@@ -88,7 +88,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return AbFileSystem::instance;
-    
 }
 
 
@@ -100,7 +99,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return false;
-    
 }
 
 
@@ -112,7 +110,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return false;
-    
 }
 
 
@@ -124,7 +121,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return StringUtil::getInstance()->getArrayInstance();;
-    
 }
 
 
@@ -139,7 +135,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return this->readAsString(fileName, bytes);;
-    
 }
 
 
@@ -151,7 +146,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -179,7 +173,6 @@ inputStream->close();
                         
                         
                         return true;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -193,7 +186,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CL
                         
                         
                         return false;
-    
 }
 
 }

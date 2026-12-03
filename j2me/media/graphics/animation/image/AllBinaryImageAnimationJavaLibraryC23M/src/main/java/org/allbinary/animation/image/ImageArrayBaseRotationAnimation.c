@@ -117,13 +117,13 @@ ImageArrayBaseRotationAnimation* ImageArrayBaseRotationAnimation_new(Image** ori
 
 // throws Exception
 int32_t ImageArrayBaseRotationAnimation_getAnimationSize(ImageArrayBaseRotationAnimation* this) {
-        return RotationAnimation_getSize(this);
+        return RotationAnimation_getSize((void*) this);
 }
 
 
 void ImageArrayBaseRotationAnimation_setAlpha(ImageArrayBaseRotationAnimation* this, int32_t alpha) {
         if (this->base.base.base.alphaP != alpha) {
-            Animation_setAlpha((&this->base), alpha);
+            Animation_setAlpha((void*) (&this->base), alpha);
             ImageModifierUtil_reset(this->imageModifierUtil);
             int32_t index = CircularIndexUtil_getIndex(this->base.circularIndexUtil);
             ImageModifierUtil_setAlpha(this->imageModifierUtil, this->originalImageArray[index], this->imageArray[index], index, this->base.base.base.alphaP);

@@ -54,6 +54,11 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/paint/Paintable.h"
 #include "org/allbinary/graphics/paint/InitUpdatePaintableInterface.h"
+#if !__has_include("org/allbinary/graphics/paint/Graphics.h") && __has_include("Graphics.h")
+#include "Graphics.h"
+#else
+class Graphics;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +73,11 @@ class InitUpdatePaintable: public Paintable, public virtual InitUpdatePaintableI
     public: void init();
 
     public: void update();
+
+    public: using Paintable::paint;
+    public: void paint(Graphics* graphics) override { return Paintable::paint(graphics); } //inherited interface method
+    public: using Paintable::paintThreed;
+    public: void paintThreed(Graphics* graphics) override { return Paintable::paintThreed(graphics); } //inherited interface method
 
 };
 
@@ -84,6 +94,9 @@ class InitUpdatePaintable: public Paintable, public virtual InitUpdatePaintableI
 #endif
 #if __has_include("org/allbinary/graphics/paint/InitUpdatePaintableInterface.h")
 #include "org/allbinary/graphics/paint/InitUpdatePaintableInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Graphics.h")
+#include "org/allbinary/graphics/paint/Graphics.h"
 #endif
 
         #endif

@@ -36,6 +36,7 @@ void SpecialGameInput_register(void) {
     }
     registered = true;
     java_register_class("SpecialGameInput", nullptr);
+    java_register_method("SpecialGameInput", "<new>", (void*) SpecialGameInput_new);
     java_register_method("SpecialGameInput", "up", (void*) SpecialGameInput_up);
     java_register_method("SpecialGameInput", "down", (void*) SpecialGameInput_down);
     java_register_method("SpecialGameInput", "right", (void*) SpecialGameInput_right);

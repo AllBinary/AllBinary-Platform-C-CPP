@@ -17,12 +17,6 @@ typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonLabels CommonLabels;
-#if __has_include("org/allbinary/game/state/GameState.h")
-#include "org/allbinary/game/state/GameState.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct GameMidletStateFactory GameMidletStateFactory;
 struct GameMidletStateFactory {
@@ -46,6 +40,13 @@ void GameMidletStateFactory_setCurrentGameState(GameMidletStateFactory* this, Ga
 void GameMidletStateFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameMidletStateFactory_register(void);
+
+#if __has_include("org/allbinary/game/state/GameState.h")
+#include "org/allbinary/game/state/GameState.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/game/state/GameState.h")
 #include "org/allbinary/game/state/GameState.h"

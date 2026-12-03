@@ -120,8 +120,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#elif __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/CommandRunnable.h")
 #include "org/allbinary/game/displayable/canvas/CommandRunnable.h"
+#elif __has_include("CommandRunnable.h")
+#include "CommandRunnable.h"
+#endif
 //In general allow scrolling of the menu and selection the center item
 
 CommandFormInputProcessor::CommandFormInputProcessor(BasicArrayList* gameKeyEventList, int32_t playerInputId, MyCanvas* gameCanvas, ScrollSelectionForm* form) : BasicMenuInputProcessor(gameKeyEventList, playerInputId, gameCanvas), MOTION_GESTURE_SOURCE_ID(GameKeyEventFactory::getInstance()->MOTION_GESTURE_SOURCE_ID), clickTimeHelper(new TimeDelayHelper(this->CLICK_DELAY)), doubleClickTimeHelper(new TimeDelayHelper(this->DOUBLE_CLICK_DELAY)), isSingleKeyProcessing(InputFeatureFactory::getInstance()->isSingleKeyProcessing()){
@@ -154,7 +162,6 @@ this->form->processInputKey(key);
                         
                         
                         return 1;
-    
 
                                     }
                                 
@@ -171,7 +178,6 @@ this->form->processInputKey(key);
                         
                         
                         return this->processCommand();;
-    
 
                                     }
                                 
@@ -182,7 +188,6 @@ this->form->processInputKey(key);
                         
                         
                         return 0;
-    
 }
 
 
@@ -202,7 +207,7 @@ this->logUtil->putF(JavaString::valueOf(command), this, this->PROCESS_COMMAND);
     OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory::getInstance();;
     
 
-                        if(SWTUtil::isSWT && features->isFeature(openGLFeatureFactory->OPENGL) && command != GameCommandsFactory::getInstance()->EXIT_COMMAND)
+                        if(SWTUtil::isSWT && features->isFeature(openGLFeatureFactory->OPENGL) && (dynamic_cast<const void*>(command) != dynamic_cast<const void*>(GameCommandsFactory::getInstance()->EXIT_COMMAND)))
                         
                                     {
                                     (new CommandRunnable(this, command))->run();
@@ -217,7 +222,7 @@ this->logUtil->putF(JavaString::valueOf(command), this, this->PROCESS_COMMAND);
                         }
                             
 
-                        if(command == GameCommandsFactory::getInstance()->QUIT_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(GameCommandsFactory::getInstance()->QUIT_COMMAND)))
                         
                                     {
                                     
@@ -227,7 +232,6 @@ this->logUtil->putF(JavaString::valueOf(command), this, this->PROCESS_COMMAND);
                         
                         
                         return  -1;
-    
 
                                     }
                                 
@@ -239,7 +243,6 @@ this->logUtil->putF(JavaString::valueOf(command), this, this->PROCESS_COMMAND);
                         
                         
                         return 1;
-    
 
                         }
                             
@@ -269,7 +272,7 @@ this->logUtil->putF(JavaString::valueOf(command), this, this->PROCESS_COMMAND);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -309,7 +312,6 @@ this->clear();
                         
                         
                         return 1;
-    
 
                                     }
                                 
@@ -321,7 +323,6 @@ this->clear();
                         
                         
                         return  -1;
-    
 
                         }
                             
@@ -338,7 +339,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return  -1;
-    
 }
 
 }
@@ -371,7 +371,6 @@ this->motionGestureEventList->clear();
                         
                         
                         return lastIndex;
-    
 }
 
 
@@ -385,7 +384,7 @@ this->motionGestureEventList->clear();
     MotionGestureInput* motionGestureInput = motionGestureEvent->getMotionGesture();;
     
 
-                        if(motionGestureInput == touchMotionGestureFactory->RELEASED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(touchMotionGestureFactory->RELEASED)))
                         
                                     {
                                     
@@ -464,7 +463,7 @@ this->hasPressed= false;
                                     }
                                 
                              else 
-                        if(motionGestureInput == touchMotionGestureFactory->PRESSED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(touchMotionGestureFactory->PRESSED)))
                         
                                     {
                                     this->doubleClickTimeHelper->delay= 0;
@@ -485,7 +484,6 @@ this->hasPressed= true;
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(BasicMenuInputProcessor::toString())->append(this->NAME_LABEL)->append(JavaString::valueOf(this->form)));;
-    
 }
 
 

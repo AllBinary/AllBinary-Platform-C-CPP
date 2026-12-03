@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Image Image;
 typedef struct AngleInfo AngleInfo;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 
 typedef struct ImageArrayRotationAnimationInfo ImageArrayRotationAnimationInfo;
 struct ImageArrayRotationAnimationInfo {
@@ -68,6 +65,10 @@ int32_t ImageArrayRotationAnimationInfo_getDy(ImageArrayRotationAnimationInfo* t
 void ImageArrayRotationAnimationInfo_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArrayRotationAnimationInfo_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
 
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"

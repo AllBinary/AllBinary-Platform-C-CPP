@@ -176,4 +176,5 @@ void AdjustedImageAnimation_staticInit(void);
 void AdjustedImageAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEANIMATION_H

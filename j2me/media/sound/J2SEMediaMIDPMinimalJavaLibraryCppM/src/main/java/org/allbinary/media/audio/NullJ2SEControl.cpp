@@ -34,7 +34,7 @@
             #include "java/lang/String.h"
 
         
-#include <javax/sound/sampled/Control.h>
+#include <javax/sound/sampled/SampledControl.h>
 
       
 
@@ -55,10 +55,14 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Type.h"
+        #if __has_include("org/allbinary/media/audio/Type.h")
+#include "org/allbinary/media/audio/Type.h"
+#elif __has_include("Type.h")
+#include "Type.h"
+#endif
 
 
-NullJ2SEControl::NullJ2SEControl(Type* type) : Control(type){
+NullJ2SEControl::NullJ2SEControl(Type* type) : SampledControl(type){
 
                         //super/this constructor call is in the constructor initializer list.
                     

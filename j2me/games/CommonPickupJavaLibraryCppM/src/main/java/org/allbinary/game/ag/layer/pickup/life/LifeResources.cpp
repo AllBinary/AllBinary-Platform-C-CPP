@@ -70,7 +70,6 @@ LifeResources::LifeResources(){
                         
                         
                         return LifeResources::SINGLETON;
-    
 }
 
 

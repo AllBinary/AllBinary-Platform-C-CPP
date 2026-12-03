@@ -36,6 +36,7 @@ void VirtualKeyboardEventHandler_register(void) {
     }
     registered = true;
     java_register_class("VirtualKeyboardEventHandler", "BasicEventHandler");
+    java_register_method("VirtualKeyboardEventHandler", "<new>", (void*) VirtualKeyboardEventHandler_new);
     java_register_method("VirtualKeyboardEventHandler", "process", (void*) VirtualKeyboardEventHandler_process);
     java_register_method("VirtualKeyboardEventHandler", "open", (void*) VirtualKeyboardEventHandler_open);
     java_register_method("VirtualKeyboardEventHandler", "close", (void*) VirtualKeyboardEventHandler_close);
@@ -75,7 +76,7 @@ void VirtualKeyboardEventHandler_process(VirtualKeyboardEventHandler* this, AllB
 void VirtualKeyboardEventHandler_open(VirtualKeyboardEventHandler* this) {
         JAVA_TRY {
             java_sleep(120);
-            BasicEventHandler_fireEvent(this, this->SHOW_EVENT);
+            BasicEventHandler_fireEvent((void*) this, this->SHOW_EVENT);
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.logUtil, this->base.commonStrings->EXCEPTION, this, "open", e);
         } JAVA_END_TRY;
@@ -86,7 +87,7 @@ void VirtualKeyboardEventHandler_open(VirtualKeyboardEventHandler* this) {
 void VirtualKeyboardEventHandler_close(VirtualKeyboardEventHandler* this) {
         JAVA_TRY {
             java_sleep(120);
-            BasicEventHandler_fireEvent(this, this->HIDE_EVENT);
+            BasicEventHandler_fireEvent((void*) this, this->HIDE_EVENT);
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.logUtil, this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->CLOSE, e);
         } JAVA_END_TRY;

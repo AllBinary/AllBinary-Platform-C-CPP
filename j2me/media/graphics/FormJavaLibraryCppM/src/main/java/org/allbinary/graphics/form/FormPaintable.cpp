@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/PaintableForm.h"
+        #if __has_include("org/allbinary/graphics/form/PaintableForm.h")
+#include "org/allbinary/graphics/form/PaintableForm.h"
+#elif __has_include("PaintableForm.h")
+#include "PaintableForm.h"
+#endif
 
 
 FormPaintable::FormPaintable(PaintableForm* form){
@@ -81,7 +85,6 @@ this->form->paint(graphics);
                         
                         
                         return this->form;
-    
 }
 
 

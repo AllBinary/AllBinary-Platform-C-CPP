@@ -69,6 +69,7 @@ class RightTrackballInputToGameKeyEventAction: public GameKeyCompleteMotionGestu
 
 private: RightTrackballInputToGameKeyEventAction();
 
+
 };
 
             

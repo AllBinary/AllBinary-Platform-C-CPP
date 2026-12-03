@@ -26,6 +26,7 @@ void NoThirdPartyStore_register(void) {
     }
     registered = true;
     java_register_class("NoThirdPartyStore", "ThirdPartyStore");
+    java_register_method("NoThirdPartyStore", "<new>", (void*) NoThirdPartyStore_new);
     java_register_method("NoThirdPartyStore", "authorize", (void*) NoThirdPartyStore_authorize);
 }
 
@@ -43,6 +44,6 @@ NoThirdPartyStore* NoThirdPartyStore_new(void) {
 
 
 void NoThirdPartyStore_authorize(NoThirdPartyStore* this, AbeClientInformationInterface* clientInformationInterface) {
-        ThirdPartyStore_setAuthorized(this, true);
+        ThirdPartyStore_setAuthorized((void*) this, true);
 }
 

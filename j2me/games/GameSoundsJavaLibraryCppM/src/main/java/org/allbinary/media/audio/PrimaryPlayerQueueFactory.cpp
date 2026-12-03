@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/PlayerQueue.h"
+        #if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#elif __has_include("PlayerQueue.h")
+#include "PlayerQueue.h"
+#endif
 
 
 PrimaryPlayerQueueFactory::PrimaryPlayerQueueFactory() {
@@ -70,7 +74,6 @@ PlayerQueue* PrimaryPlayerQueueFactory::SINGLETON = PrimaryPlayerQueueFactory::S
                         
                         
                         return PrimaryPlayerQueueFactory::SINGLETON;
-    
 }
 
 

@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NoShakeAnimationListener;
+        #if !__has_include("org/allbinary/animation/transition/shake/NoShakeAnimationListener.h") && __has_include("NoShakeAnimationListener.h")
+#include "NoShakeAnimationListener.h"
+#else
+class NoShakeAnimationListener;
+#endif
+#if !__has_include("org/allbinary/animation/transition/shake/ShakeAnimationListener.h") && __has_include("ShakeAnimationListener.h")
+#include "ShakeAnimationListener.h"
+#else
 class ShakeAnimationListener;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

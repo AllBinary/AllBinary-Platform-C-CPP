@@ -25,6 +25,7 @@ void SpinnerAIFactory_register(void) {
     }
     registered = true;
     java_register_class("SpinnerAIFactory", nullptr);
+    java_register_method("SpinnerAIFactory", "<new>", (void*) SpinnerAIFactory_new);
     java_register_method("SpinnerAIFactory", "getInstance", (void*) SpinnerAIFactory_getInstance);
 }
 

@@ -60,4 +60,5 @@ void WeaponLayerCircularPool_staticInit(void);
 void WeaponLayerCircularPool_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERCIRCULARPOOL_H

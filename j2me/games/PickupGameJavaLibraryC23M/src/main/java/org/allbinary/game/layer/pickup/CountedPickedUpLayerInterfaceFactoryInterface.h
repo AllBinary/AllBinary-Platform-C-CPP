@@ -52,4 +52,5 @@ static inline int32_t CountedPickedUpLayerInterfaceFactoryInterface_getTotal(voi
 #define CountedPickedUpLayerInterfaceFactoryInterface_getNextInstance LayerInterfaceFactoryInterface_getNextInstance
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_COUNTEDPICKEDUPLAYERINTERFACEFACTORYINTERFACE_H

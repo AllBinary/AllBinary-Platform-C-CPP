@@ -49,4 +49,5 @@ void UniformTextureOpenGLProcessor_staticInit(void);
 void UniformTextureOpenGLProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_UNIFORMTEXTUREOPENGLPROCESSOR_H

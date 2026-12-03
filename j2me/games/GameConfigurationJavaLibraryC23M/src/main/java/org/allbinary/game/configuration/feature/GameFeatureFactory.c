@@ -24,6 +24,7 @@ void GameFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("GameFeatureFactory", nullptr);
+    java_register_method("GameFeatureFactory", "<new>", (void*) GameFeatureFactory_new);
 }
 
 static void GameFeatureFactory_initFields(GameFeatureFactory* this) {

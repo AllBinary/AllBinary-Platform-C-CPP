@@ -55,9 +55,21 @@ class CommonSeps;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ABKeyEventWrapper;
+        #if !__has_include("org/allbinary/game/input/ABKeyEventWrapper.h") && __has_include("ABKeyEventWrapper.h")
+#include "ABKeyEventWrapper.h"
+#else
+class ABKeyEventWrapper;
+#endif
+#if !__has_include("org/allbinary/game/input/PCGameKey.h") && __has_include("PCGameKey.h")
+#include "PCGameKey.h"
+#else
 class PCGameKey;
+#endif
+#if !__has_include("org/allbinary/game/input/Input.h") && __has_include("Input.h")
+#include "Input.h"
+#else
 class Input;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

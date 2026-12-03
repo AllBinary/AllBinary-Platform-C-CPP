@@ -96,6 +96,7 @@ static inline void BasicVelocityInterface_addVelocityi(void* this, int64_t magni
     ((__typeof__(((BasicVelocityInterface*) nullptr)->addVelocityi)) java_method_of(this, "addVelocityi"))(this, magnitude, angle, otherAngle);
 }
 
+
 #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #endif

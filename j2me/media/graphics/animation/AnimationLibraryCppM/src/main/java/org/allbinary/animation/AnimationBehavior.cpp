@@ -69,7 +69,6 @@ AnimationBehavior* AnimationBehavior::instance = AnimationBehavior::instance_own
                         
                         
                         return AnimationBehavior::instance;
-    
 }
 
 

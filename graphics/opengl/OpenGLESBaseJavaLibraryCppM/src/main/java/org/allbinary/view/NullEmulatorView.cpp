@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/EmulatorViewInterface.h"
+        #if __has_include("org/allbinary/view/EmulatorViewInterface.h")
+#include "org/allbinary/view/EmulatorViewInterface.h"
+#elif __has_include("EmulatorViewInterface.h")
+#include "EmulatorViewInterface.h"
+#endif
 
 
 NullEmulatorView::NullEmulatorView() {

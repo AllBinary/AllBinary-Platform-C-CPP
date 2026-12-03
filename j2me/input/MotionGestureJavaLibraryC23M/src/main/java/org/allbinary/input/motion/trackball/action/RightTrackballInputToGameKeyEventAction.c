@@ -52,6 +52,7 @@ void RightTrackballInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("RightTrackballInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("RightTrackballInputToGameKeyEventAction", "<new>", (void*) RightTrackballInputToGameKeyEventAction_new);
 }
 
 

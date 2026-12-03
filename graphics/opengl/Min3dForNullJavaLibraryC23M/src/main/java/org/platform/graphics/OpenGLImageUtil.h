@@ -12,7 +12,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OpenGLImageUtilBase OpenGLImageUtilBase;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/image/opengles/OpenGLImageUtilBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLImageUtil OpenGLImageUtil;
 struct OpenGLImageUtil {
@@ -31,3 +35,13 @@ void OpenGLImageUtil_register(void);
 
 
 #endif // ORG_PLATFORM_GRAPHICS_OPENGLIMAGEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_PLATFORM_GRAPHICS_OPENGLIMAGEUTIL_H_AFTER_STRUCT
+#define ORG_PLATFORM_GRAPHICS_OPENGLIMAGEUTIL_H_AFTER_STRUCT
+
+#include "org/allbinary/image/opengles/OpenGLImageUtilBase.h"
+
+
+
+#endif // ORG_PLATFORM_GRAPHICS_OPENGLIMAGEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

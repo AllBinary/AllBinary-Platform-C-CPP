@@ -53,7 +53,11 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class HighScore;
+        #if !__has_include("org/allbinary/game/score/HighScore.h") && __has_include("HighScore.h")
+#include "HighScore.h"
+#else
+class HighScore;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

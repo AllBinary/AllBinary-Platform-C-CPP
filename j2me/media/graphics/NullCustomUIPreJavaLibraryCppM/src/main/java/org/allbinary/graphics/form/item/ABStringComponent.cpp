@@ -58,7 +58,6 @@ ABStringComponent* ABStringComponent::NULL_STRING_COMPONENT = ABStringComponent:
                         
                         
                         return BasicColorFactory::getInstance()->WHITE;
-    
 }
 
 
@@ -74,7 +73,6 @@ ABStringComponent::ABStringComponent(BasicColor* backgroundBasicColor, BasicColo
                         
                         
                         return BasicColorFactory::getInstance()->WHITE;
-    
 }
 
 

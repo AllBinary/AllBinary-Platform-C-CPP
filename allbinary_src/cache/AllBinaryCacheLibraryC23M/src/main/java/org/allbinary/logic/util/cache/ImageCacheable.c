@@ -47,7 +47,7 @@ ImageCacheable* ImageCacheable_new(const char* name, void* anyType) {
 
 
 void* ImageCacheable_getKey(ImageCacheable* this) {
-        return this->name;
+        return JAVA_BOX(this->name);
 }
 
 

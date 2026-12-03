@@ -64,8 +64,16 @@ class ImageToRotationImageArrayUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimation.h") && __has_include("ImageArrayRotationAnimation.h")
+#include "ImageArrayRotationAnimation.h"
+#else
 class ImageArrayRotationAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h") && __has_include("AdjustedImageArrayRotationAnimation.h")
+#include "AdjustedImageArrayRotationAnimation.h"
+#else
 class AdjustedImageArrayRotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -100,6 +108,7 @@ public: AllBinaryArrayImageRotationAnimationFactory(Image* image, int32_t width,
     /*protected*/ public: void setImageArray(std::vector<Image*> imageArray);
 
     /*protected*/ public: int32_t getAngleIncrement();
+
 
 };
 

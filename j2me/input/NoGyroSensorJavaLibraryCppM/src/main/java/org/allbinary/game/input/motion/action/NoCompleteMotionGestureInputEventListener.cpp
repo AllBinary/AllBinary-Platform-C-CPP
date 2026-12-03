@@ -95,7 +95,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return NoCompleteMotionGestureInputEventListener::instance;
-    
 }
 
 

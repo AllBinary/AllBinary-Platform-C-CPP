@@ -51,6 +51,7 @@ void AbPathData_register(void) {
     }
     registered = true;
     java_register_class("AbPathData", nullptr);
+    java_register_method("AbPathData", "<new>", (void*) AbPathData_new);
     java_register_method("AbPathData", "getExtensionIndex", (void*) AbPathData_getExtensionIndex);
     java_register_method("AbPathData", "getExtensionWithDot", (void*) AbPathData_getExtensionWithDot);
     java_register_method("AbPathData", "getExtension", (void*) AbPathData_getExtension);

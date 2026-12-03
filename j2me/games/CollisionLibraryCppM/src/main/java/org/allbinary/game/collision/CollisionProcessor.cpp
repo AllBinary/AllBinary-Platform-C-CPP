@@ -56,7 +56,6 @@ CollisionProcessor::CollisionProcessor() {
                         
                         
                         return false;
-    
 }
 
 

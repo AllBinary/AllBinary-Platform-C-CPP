@@ -46,4 +46,5 @@ void MotionRecognizer_staticInit(void);
 void MotionRecognizer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_MOTIONRECOGNIZER_H

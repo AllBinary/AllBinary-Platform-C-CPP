@@ -64,4 +64,5 @@ void DrawVerticalStringUtil_staticInit(void);
 void DrawVerticalStringUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DRAW_DRAWVERTICALSTRINGUTIL_H

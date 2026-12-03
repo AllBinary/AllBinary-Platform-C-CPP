@@ -66,7 +66,11 @@ class CommonSeps;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ABTextFieldItem;
+        #if !__has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h") && __has_include("ABTextFieldItem.h")
+#include "ABTextFieldItem.h"
+#else
+class ABTextFieldItem;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -99,6 +103,7 @@ public: CustomTextBox(CommandListener* cmdListener, std::string label, std::stri
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
     public: ABTextFieldItem* getTextFieldItem();
+
 
 };
 

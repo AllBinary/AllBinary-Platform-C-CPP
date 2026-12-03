@@ -55,8 +55,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameInitializedListenerInterface;
+        #if !__has_include("org/allbinary/game/configuration/event/GameInitializedListenerInterface.h") && __has_include("GameInitializedListenerInterface.h")
+#include "GameInitializedListenerInterface.h"
+#else
+class GameInitializedListenerInterface;
+#endif
+#if !__has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h") && __has_include("GameInitializedEvent.h")
+#include "GameInitializedEvent.h"
+#else
 class GameInitializedEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +82,7 @@ private: GameInitializedEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

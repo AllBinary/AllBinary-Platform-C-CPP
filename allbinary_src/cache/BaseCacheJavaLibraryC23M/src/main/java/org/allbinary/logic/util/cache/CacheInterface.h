@@ -52,4 +52,5 @@ static inline void CacheInterface_clear(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEINTERFACE_H

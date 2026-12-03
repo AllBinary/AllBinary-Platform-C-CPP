@@ -69,7 +69,6 @@ RendererStateFactory* RendererStateFactory::instance = RendererStateFactory::ins
                         
                         
                         return RendererStateFactory::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ this->loaded= loaded;
                         
                         
                         return this->loaded;
-    
 }
 
 
@@ -105,7 +103,6 @@ this->surfaceChanged= initialized;
                         
                         
                         return this->surfaceChanged;
-    
 }
 
 

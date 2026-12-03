@@ -102,7 +102,6 @@ stringBuffer->append(JavaString::valueOf(this->z));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

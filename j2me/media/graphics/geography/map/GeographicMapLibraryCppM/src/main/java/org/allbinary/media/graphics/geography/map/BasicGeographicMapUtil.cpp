@@ -64,8 +64,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#elif __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#endif
 
 
 BasicGeographicMapUtil::BasicGeographicMapUtil() : logUtil(LogUtil::getInstance()) {
@@ -81,7 +89,6 @@ BasicGeographicMapUtil* BasicGeographicMapUtil::instance = BasicGeographicMapUti
                         
                         
                         return BasicGeographicMapUtil::instance;
-    
 }
 
 
@@ -102,7 +109,6 @@ BasicGeographicMapUtil* BasicGeographicMapUtil::instance = BasicGeographicMapUti
                         
                         
                         return oldGeographicMapCellPosition->getRow();;
-    
 }
 case 1: {
 
@@ -111,7 +117,6 @@ case 1: {
                         
                         
                         return oldGeographicMapCellPosition->getRow();;
-    
 }
 case 2: {
 
@@ -120,7 +125,6 @@ case 2: {
                         
                         
                         return oldGeographicMapCellPosition->getRow() +LOCATION_CHANGE;
-    
 }
 case 3: {
 
@@ -129,7 +133,6 @@ case 3: {
                         
                         
                         return oldGeographicMapCellPosition->getRow() -LOCATION_CHANGE;
-    
 }
 default: {
 
@@ -161,7 +164,6 @@ default: {
                         
                         
                         return oldGeographicMapCellPosition->getColumn() -LOCATION_CHANGE;
-    
 }
 case 1: {
 
@@ -170,7 +172,6 @@ case 1: {
                         
                         
                         return oldGeographicMapCellPosition->getColumn() +LOCATION_CHANGE;
-    
 }
 case 2: {
 
@@ -179,7 +180,6 @@ case 2: {
                         
                         
                         return oldGeographicMapCellPosition->getColumn();;
-    
 }
 case 3: {
 
@@ -188,7 +188,6 @@ case 3: {
                         
                         
                         return oldGeographicMapCellPosition->getColumn();;
-    
 }
 default: {
 
@@ -229,7 +228,6 @@ default: {
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -241,7 +239,6 @@ default: {
                         
                         
                         return false;
-    
 
                         }
                             
@@ -259,7 +256,6 @@ default: {
                         
                         
                         return this->getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0);;
-    
 }
 
 
@@ -276,7 +272,7 @@ default: {
 
 
 
-
+        
                         for (
     int32_t index = size +startIndex;--index >= startIndex; )
         {
@@ -293,7 +289,6 @@ tiledLayerArray[count++]= geographicMapInterface->getAllBinaryTiledLayer();
                         
                         
                         return tiledLayerArray;
-    
 }
 
 
@@ -307,7 +302,7 @@ tiledLayerArray[count++]= geographicMapInterface->getAllBinaryTiledLayer();
 
 
 
-
+        
                         for (
     int32_t index = size;--index >= 0; )
         {
@@ -330,7 +325,7 @@ geographicMapInterface->getAllBinaryTiledLayer()->moveDXY(dx, dy);
 
 
 
-
+        
                         for (
     int32_t index = size;--index >= 0; )
         {

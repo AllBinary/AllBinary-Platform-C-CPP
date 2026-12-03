@@ -37,12 +37,6 @@ typedef struct AnimationFactorySpriteScaleUtil AnimationFactorySpriteScaleUtil;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h")
-#include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
-#endif
 
 typedef struct ColorCompositeSpriteIndexedAnimationFactory ColorCompositeSpriteIndexedAnimationFactory;
 struct ColorCompositeSpriteIndexedAnimationFactory {
@@ -87,6 +81,13 @@ Animation* ColorCompositeSpriteIndexedAnimationFactory_getInstanceAnimation(Colo
 void ColorCompositeSpriteIndexedAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ColorCompositeSpriteIndexedAnimationFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h")
+#include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

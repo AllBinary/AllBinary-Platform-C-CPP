@@ -31,11 +31,12 @@ typedef struct Screen Screen;
 typedef struct ABCustomItem ABCustomItem;
 typedef struct ABCustomItemInterface ABCustomItemInterface;
 typedef struct BasicColor BasicColor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
 #include "org/allbinary/graphics/form/item/ABCustomItemInterface.h"
-#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
-#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TileLayerItem TileLayerItem;
 struct TileLayerItem {
@@ -77,3 +78,17 @@ void TileLayerItem_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_TILELAYERITEM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_TILELAYERITEM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_TILELAYERITEM_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#include "org/allbinary/graphics/form/item/ABCustomItemInterface.h"
+
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_TILELAYERITEM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

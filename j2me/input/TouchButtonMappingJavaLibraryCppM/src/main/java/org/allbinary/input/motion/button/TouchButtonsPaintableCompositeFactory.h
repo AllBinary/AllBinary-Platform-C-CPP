@@ -55,7 +55,11 @@ class ProcessPaintable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchButtonsPaintableComposite;
+        #if !__has_include("org/allbinary/input/motion/button/TouchButtonsPaintableComposite.h") && __has_include("TouchButtonsPaintableComposite.h")
+#include "TouchButtonsPaintableComposite.h"
+#else
+class TouchButtonsPaintableComposite;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -63,9 +63,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/PressGameKeyEventHandler.h"
+        #if __has_include("org/allbinary/game/input/event/PressGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/PressGameKeyEventHandler.h"
+#elif __has_include("PressGameKeyEventHandler.h")
+#include "PressGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
 #include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
+#elif __has_include("UpGameKeyEventHandler.h")
+#include "UpGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
 #include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
+#elif __has_include("DownGameKeyEventHandler.h")
+#include "DownGameKeyEventHandler.h"
+#endif
 
 
 GameKeyEventHandler::GameKeyEventHandler() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), pressGameKeyEventHandler(PressGameKeyEventHandler::getInstance()), upGameKeyEventHandler(UpGameKeyEventHandler::getInstance()), downGameKeyEventHandler(DownGameKeyEventHandler::getInstance()) {
@@ -81,7 +93,6 @@ GameKeyEventHandler* GameKeyEventHandler::instance = GameKeyEventHandler::instan
                         
                         
                         return GameKeyEventHandler::instance;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.

@@ -47,6 +47,7 @@ void TerrainEventHandler_register(void) {
     }
     registered = true;
     java_register_class("TerrainEventHandler", "BasicEventHandler");
+    java_register_method("TerrainEventHandler", "<new>", (void*) TerrainEventHandler_new);
     java_register_method("TerrainEventHandler", "addListener", (void*) TerrainEventHandler_addListener);
     java_register_method("TerrainEventHandler", "removeAllListeners", (void*) TerrainEventHandler_removeAllListeners);
     java_register_method("TerrainEventHandler", "removeListener", (void*) TerrainEventHandler_removeListener);

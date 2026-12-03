@@ -92,7 +92,7 @@ this->animationInterfaceArray= animationInterfaceArray;
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -116,7 +116,6 @@ indexedAnimation->setFrame(frameIndex);
                         
                         
                         return indexedAnimation->getFrame();;
-    
 }
 
 
@@ -131,7 +130,6 @@ indexedAnimation->setFrame(frameIndex);
                         
                         
                         return indexedAnimation->getSize();;
-    
 }
 
 
@@ -142,7 +140,7 @@ indexedAnimation->setFrame(frameIndex);
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -167,7 +165,6 @@ indexedAnimation->previousFrame();
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -177,7 +174,7 @@ indexedAnimation->previousFrame();
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -195,7 +192,7 @@ this->animationInterfaceArray[index]->nextFrame();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -213,7 +210,7 @@ this->animationInterfaceArray[index]->paintXY(graphics, x, y);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -232,7 +229,6 @@ this->animationInterfaceArray[index]->paintThreedXYZ(graphics, x, y, z);
                         
                         
                         return this->animationInterfaceArray;
-    
 }
 
 

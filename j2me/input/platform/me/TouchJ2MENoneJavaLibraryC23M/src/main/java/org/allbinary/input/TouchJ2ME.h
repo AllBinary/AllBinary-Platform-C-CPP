@@ -50,4 +50,5 @@ void TouchJ2ME_staticInit(void);
 void TouchJ2ME_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_TOUCHJ2ME_H

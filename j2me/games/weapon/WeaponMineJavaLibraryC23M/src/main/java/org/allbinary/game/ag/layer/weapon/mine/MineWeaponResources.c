@@ -29,6 +29,7 @@ void MineWeaponResources_register(void) {
     }
     registered = true;
     java_register_class("MineWeaponResources", "BasicGameResources");
+    java_register_method("MineWeaponResources", "<new>", (void*) MineWeaponResources_new);
 }
 
 static void MineWeaponResources_initFields(MineWeaponResources* this) {

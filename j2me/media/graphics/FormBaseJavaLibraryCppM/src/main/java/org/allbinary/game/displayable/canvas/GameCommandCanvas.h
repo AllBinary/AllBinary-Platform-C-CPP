@@ -108,9 +108,21 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h") && __has_include("NoMenuInputProcessor.h")
+#include "NoMenuInputProcessor.h"
+#else
 class NoMenuInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h") && __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#else
 class BasicMenuInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/ImmediateCommandFormInputProcessor.h") && __has_include("ImmediateCommandFormInputProcessor.h")
+#include "ImmediateCommandFormInputProcessor.h"
+#else
 class ImmediateCommandFormInputProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -209,6 +221,7 @@ public: GameCommandCanvas(CommandListener* cmdListener, std::string name, BasicC
     private: void setMenuInputProcessor(BasicMenuInputProcessor* menuInputProcessor);
 
     /*protected*/ public: BasicMenuInputProcessor* getMenuInputProcessor();
+
 
 };
 

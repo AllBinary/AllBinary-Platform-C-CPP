@@ -47,7 +47,7 @@ void TouchButtonInput_init(TouchButtonInput* this, int32_t id, const char* name)
         Input_init(&this->base, id, name);
         TouchButtonInput_initFields(this);
         InputFactory* inputFactory = InputFactory_getInstance();
-        InputFactory_add(inputFactory, Input_getId(this), this);
+        InputFactory_add(inputFactory, Input_getId((void*) this), this);
 }
 
 TouchButtonInput* TouchButtonInput_new(int32_t id, const char* name) {
@@ -59,7 +59,7 @@ TouchButtonInput* TouchButtonInput_new(int32_t id, const char* name) {
 
 void TouchButtonInput_update(TouchButtonInput* this, InputToGameKeyMapping* inputToGameKeyMapping) {
         JAVA_TRY {
-            GameKey* gameKey = InputToGameKeyMapping_getInstance(inputToGameKeyMapping, Input_getId(this));
+            GameKey* gameKey = InputToGameKeyMapping_getInstance(inputToGameKeyMapping, Input_getId((void*) this));
             this->gameKeyEvent = GameKeyEventFactory_getInstanceForInput(this->gameKeyEventFactory, this, gameKey);
         } JAVA_CATCH(Exception, e) {
             CommonStrings* commonStrings = CommonStrings_getInstance();

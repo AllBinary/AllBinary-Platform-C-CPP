@@ -43,33 +43,9 @@ typedef struct RunnableInterface RunnableInterface;
 typedef struct ThreadObjectUtil ThreadObjectUtil;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
 #include "org/allbinary/graphics/displayable/MyCanvas.h"
-#if __has_include("org/allbinary/logic/ABSystemWrapper.h")
-#include "org/allbinary/logic/ABSystemWrapper.h"
-#endif
-#if __has_include("org/allbinary/logic/NullUtil.h")
-#include "org/allbinary/logic/NullUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/StdUtil.h")
-#include "org/allbinary/logic/StdUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonLabels.h")
-#include "org/allbinary/string/CommonLabels.h"
-#endif
 #include "org/allbinary/thread/RunnableInterface.h"
-#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
-#include "org/allbinary/thread/ThreadObjectUtil.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "java/lang/Thread.h"
-#if __has_include("org/allbinary/canvas/Processor.h")
-#include "org/allbinary/canvas/Processor.h"
-#endif
 
 typedef struct RunnableCanvas RunnableCanvas;
 struct RunnableCanvas {
@@ -383,6 +359,31 @@ int32_t RunnableCanvas_getType(RunnableCanvas* this);
 void RunnableCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RunnableCanvas_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/ABSystemWrapper.h")
+#include "org/allbinary/logic/ABSystemWrapper.h"
+#endif
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/StdUtil.h")
+#include "org/allbinary/logic/StdUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
+#include "org/allbinary/thread/ThreadObjectUtil.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#endif
 
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"

@@ -53,7 +53,7 @@ ImageAnimationFactory* ImageAnimationFactory_new(Image* image, int32_t width, in
 
 // throws Exception
 Animation* ImageAnimationFactory_getInstance(ImageAnimationFactory* this, int32_t instanceId) {
-        Image* scaledImage = AnimationFactoryImageScaleUtil_createImage(this->base.animationFactoryImageScaleUtil, BaseImageAnimationFactory_getImage(this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
+        Image* scaledImage = AnimationFactoryImageScaleUtil_createImage(this->base.animationFactoryImageScaleUtil, BaseImageAnimationFactory_getImage((void*) this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
         OpenGLUtil* openGLUtil = OpenGLUtil_getInstance();
         scaledImage = OpenGLUtil_addImage(openGLUtil, scaledImage);
         if (this->base.animationFactoryInitializationVisitor->dx != 0 || this->base.animationFactoryInitializationVisitor->dy != 0) {

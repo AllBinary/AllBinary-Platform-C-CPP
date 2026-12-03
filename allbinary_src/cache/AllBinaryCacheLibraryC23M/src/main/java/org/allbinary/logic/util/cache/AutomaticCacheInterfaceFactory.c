@@ -24,6 +24,7 @@ void AutomaticCacheInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("AutomaticCacheInterfaceFactory", nullptr);
+    java_register_method("AutomaticCacheInterfaceFactory", "<new>", (void*) AutomaticCacheInterfaceFactory_new);
 }
 
 

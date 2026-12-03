@@ -34,10 +34,11 @@ typedef struct MyFontProcessor MyFontProcessor;
 typedef struct MathUtil MathUtil;
 typedef struct PrimitiveLongSingleton PrimitiveLongSingleton;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
-#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
-#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VelocityWidget VelocityWidget;
 struct VelocityWidget {
@@ -79,3 +80,16 @@ void VelocityWidget_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_HUD_BASIC_VELOCITYWIDGET_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_HUD_BASIC_VELOCITYWIDGET_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_HUD_BASIC_VELOCITYWIDGET_H_AFTER_STRUCT
+
+#include "org/allbinary/game/graphics/hud/BasicHud.h"
+
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_HUD_BASIC_VELOCITYWIDGET_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

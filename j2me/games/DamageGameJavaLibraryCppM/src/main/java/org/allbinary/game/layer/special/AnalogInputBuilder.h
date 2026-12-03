@@ -56,19 +56,71 @@ class GameInputProcessor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SpecialUpGameInputProcessor;
+        #if !__has_include("org/allbinary/game/layer/special/SpecialUpGameInputProcessor.h") && __has_include("SpecialUpGameInputProcessor.h")
+#include "SpecialUpGameInputProcessor.h"
+#else
+class SpecialUpGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialDownGameInputProcessor.h") && __has_include("SpecialDownGameInputProcessor.h")
+#include "SpecialDownGameInputProcessor.h"
+#else
 class SpecialDownGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialRightGameInputProcessor.h") && __has_include("SpecialRightGameInputProcessor.h")
+#include "SpecialRightGameInputProcessor.h"
+#else
 class SpecialRightGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialLeftGameInputProcessor.h") && __has_include("SpecialLeftGameInputProcessor.h")
+#include "SpecialLeftGameInputProcessor.h"
+#else
 class SpecialLeftGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/Special1GameInputProcessor.h") && __has_include("Special1GameInputProcessor.h")
+#include "Special1GameInputProcessor.h"
+#else
 class Special1GameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/Special3GameInputProcessor.h") && __has_include("Special3GameInputProcessor.h")
+#include "Special3GameInputProcessor.h"
+#else
 class Special3GameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h") && __has_include("CollidableDestroyableDamageableLayer.h")
+#include "CollidableDestroyableDamageableLayer.h"
+#else
 class CollidableDestroyableDamageableLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialAnalogUpGameInputProcessor.h") && __has_include("SpecialAnalogUpGameInputProcessor.h")
+#include "SpecialAnalogUpGameInputProcessor.h"
+#else
 class SpecialAnalogUpGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialAnalogDownGameInputProcessor.h") && __has_include("SpecialAnalogDownGameInputProcessor.h")
+#include "SpecialAnalogDownGameInputProcessor.h"
+#else
 class SpecialAnalogDownGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialAnalogRightGameInputProcessor.h") && __has_include("SpecialAnalogRightGameInputProcessor.h")
+#include "SpecialAnalogRightGameInputProcessor.h"
+#else
 class SpecialAnalogRightGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialAnalogLeftGameInputProcessor.h") && __has_include("SpecialAnalogLeftGameInputProcessor.h")
+#include "SpecialAnalogLeftGameInputProcessor.h"
+#else
 class SpecialAnalogLeftGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialAnalogLeftTriggerGameInputProcessor.h") && __has_include("SpecialAnalogLeftTriggerGameInputProcessor.h")
+#include "SpecialAnalogLeftTriggerGameInputProcessor.h"
+#else
 class SpecialAnalogLeftTriggerGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/layer/special/SpecialAnalogRightTriggerGameInputProcessor.h") && __has_include("SpecialAnalogRightTriggerGameInputProcessor.h")
+#include "SpecialAnalogRightTriggerGameInputProcessor.h"
+#else
 class SpecialAnalogRightTriggerGameInputProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

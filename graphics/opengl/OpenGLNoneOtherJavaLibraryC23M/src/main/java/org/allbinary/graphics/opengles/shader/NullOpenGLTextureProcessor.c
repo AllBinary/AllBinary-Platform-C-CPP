@@ -22,6 +22,7 @@ void NullOpenGLTextureProcessor_register(void) {
     }
     registered = true;
     java_register_class("NullOpenGLTextureProcessor", nullptr);
+    java_register_method("NullOpenGLTextureProcessor", "<new>", (void*) NullOpenGLTextureProcessor_new);
 }
 
 void NullOpenGLTextureProcessor_init(NullOpenGLTextureProcessor* this) {

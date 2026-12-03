@@ -31,10 +31,11 @@ typedef struct LockedResources LockedResources;
 typedef struct LockedUtil LockedUtil;
 typedef struct LockablePaintable LockablePaintable;
 typedef struct ScrollCurrentSelectionForm ScrollCurrentSelectionForm;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/LockablePaintable.h"
-#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
-#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PreGameLockablePaintable PreGameLockablePaintable;
 struct PreGameLockablePaintable {
@@ -58,8 +59,21 @@ void PreGameLockablePaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PreGameLockablePaintable_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/LockablePaintable.h"
+
 #if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEPAINTABLE_H
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

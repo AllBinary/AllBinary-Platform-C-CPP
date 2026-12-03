@@ -112,6 +112,7 @@ class ImageSegmentAnimation: public ImageAnimation {
 
     public: void setDrawHeight(int32_t drawHeight);
 
+
 };
 
             

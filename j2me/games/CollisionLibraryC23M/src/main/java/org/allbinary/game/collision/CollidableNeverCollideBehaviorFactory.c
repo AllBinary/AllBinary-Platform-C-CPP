@@ -25,6 +25,7 @@ void CollidableNeverCollideBehaviorFactory_register(void) {
     }
     registered = true;
     java_register_class("CollidableNeverCollideBehaviorFactory", "CollidableBaseBehaviorFactory");
+    java_register_method("CollidableNeverCollideBehaviorFactory", "<new>", (void*) CollidableNeverCollideBehaviorFactory_new);
     java_register_method("CollidableNeverCollideBehaviorFactory", "createBehavior", (void*) CollidableNeverCollideBehaviorFactory_createBehavior);
 }
 

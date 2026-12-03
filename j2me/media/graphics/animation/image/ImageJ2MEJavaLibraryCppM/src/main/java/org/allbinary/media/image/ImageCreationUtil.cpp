@@ -74,7 +74,6 @@ ImageCreationUtil* ImageCreationUtil::instance = ImageCreationUtil::instance_own
                         
                         
                         return ImageCreationUtil::instance;
-    
 }
 
 
@@ -95,7 +94,6 @@ ImageCreationUtil::ImageCreationUtil(){
                         
                         
                         return image;
-    
 }
 
 
@@ -112,7 +110,6 @@ ImageCreationUtil::ImageCreationUtil(){
                         
                         
                         return image;
-    
 }
 
 

@@ -13,9 +13,6 @@
 #include "allbinary_java.h"
 typedef struct PoolType PoolType;
 typedef struct CacheTypeFactory CacheTypeFactory;
-#if __has_include("org/allbinary/logic/util/cache/PoolType.h")
-#include "org/allbinary/logic/util/cache/PoolType.h"
-#endif
 
 typedef struct PoolTypeFactory PoolTypeFactory;
 struct PoolTypeFactory {
@@ -31,6 +28,10 @@ PoolTypeFactory* PoolTypeFactory_getInstance(void);
 void PoolTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PoolTypeFactory_register(void);
+
+#if __has_include("org/allbinary/logic/util/cache/PoolType.h")
+#include "org/allbinary/logic/util/cache/PoolType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_POOLTYPEFACTORY_H

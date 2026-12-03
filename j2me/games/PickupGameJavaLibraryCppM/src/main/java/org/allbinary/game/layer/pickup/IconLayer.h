@@ -78,6 +78,7 @@ public: IconLayer(Animation* animationInterface, int32_t width, int32_t height);
 
     public: Animation* getAnimationInterface();
 
+
 };
 
             

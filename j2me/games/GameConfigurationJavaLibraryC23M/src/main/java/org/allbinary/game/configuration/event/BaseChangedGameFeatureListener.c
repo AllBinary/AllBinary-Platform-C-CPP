@@ -53,6 +53,7 @@ void BaseChangedGameFeatureListener_register(void) {
     }
     registered = true;
     java_register_class("BaseChangedGameFeatureListener", nullptr);
+    java_register_method("BaseChangedGameFeatureListener", "<new>", (void*) BaseChangedGameFeatureListener_new);
     java_register_method("BaseChangedGameFeatureListener", "onEvent", (void*) BaseChangedGameFeatureListener_onEvent);
     java_register_method("BaseChangedGameFeatureListener", "onGameFeatureChange", (void*) BaseChangedGameFeatureListener_onGameFeatureChange);
     java_register_method("BaseChangedGameFeatureListener", "add", (void*) BaseChangedGameFeatureListener_add);

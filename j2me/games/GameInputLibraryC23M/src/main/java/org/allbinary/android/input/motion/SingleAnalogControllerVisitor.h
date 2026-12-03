@@ -52,4 +52,5 @@ void SingleAnalogControllerVisitor_staticInit(void);
 void SingleAnalogControllerVisitor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_SINGLEANALOGCONTROLLERVISITOR_H

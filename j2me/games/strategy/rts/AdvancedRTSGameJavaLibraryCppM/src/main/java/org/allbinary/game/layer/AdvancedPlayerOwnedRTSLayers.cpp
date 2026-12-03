@@ -61,9 +61,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+        #if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
+#include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#elif __has_include("PlayerOwnedRTSLayers.h")
+#include "PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayer.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#elif __has_include("AllBinaryGameLayer.h")
+#include "AllBinaryGameLayer.h"
+#endif
 
 
 AdvancedPlayerOwnedRTSLayers::AdvancedPlayerOwnedRTSLayers() : unitsList(new BasicArrayListD()), waypointsList(new BasicArrayListD()), buildingList(new BasicArrayListD()), baseList(new BasicArrayListD()), garrisonList(new BasicArrayListD()), houseList(new BasicArrayListD()), labList(new BasicArrayListD()), factoryList(new BasicArrayListD()) {
@@ -159,7 +171,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->unitsList;
-    
 }
 
 
@@ -171,7 +182,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->waypointsList;
-    
 }
 
 
@@ -183,7 +193,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->baseList;
-    
 }
 
 
@@ -195,7 +204,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->garrisonList;
-    
 }
 
 
@@ -207,7 +215,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->houseList;
-    
 }
 
 
@@ -219,7 +226,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->labList;
-    
 }
 
 
@@ -231,7 +237,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->factoryList;
-    
 }
 
 
@@ -243,7 +248,6 @@ this->rtsLayerList->remove(gameLayer);
                         
                         
                         return this->baseList->size() +this->garrisonList->size() +this->houseList->size() +this->labList->size() +this->factoryList->size();
-    
 }
 
 
@@ -339,7 +343,6 @@ stringBuffer->appendint(this->getUnitsList()->size());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -351,7 +354,6 @@ stringBuffer->appendint(this->getUnitsList()->size());
                         
                         
                         return this->buildingList;
-    
 }
 
 

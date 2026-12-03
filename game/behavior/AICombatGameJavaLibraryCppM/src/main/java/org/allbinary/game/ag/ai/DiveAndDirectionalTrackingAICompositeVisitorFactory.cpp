@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h")
+#include "org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h"
+#elif __has_include("DiveAndDirectionalTrackingAI.h")
+#include "DiveAndDirectionalTrackingAI.h"
+#endif
 
 
 DiveAndDirectionalTrackingAICompositeVisitorFactory::DiveAndDirectionalTrackingAICompositeVisitorFactory() {
@@ -71,7 +75,6 @@ DiveAndDirectionalTrackingAICompositeVisitorFactory::DiveAndDirectionalTrackingA
                         
                         
                         return Visitor::getInstance();;
-    
 }
 
 

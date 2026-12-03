@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/user/role/BasicUserRoles.h"
+        #if __has_include("org/allbinary/business/user/role/BasicUserRoles.h")
+#include "org/allbinary/business/user/role/BasicUserRoles.h"
+#elif __has_include("BasicUserRoles.h")
+#include "BasicUserRoles.h"
+#endif
 
 
 BasicUserRole::BasicUserRole(std::string aRole, int32_t a_int_RoleId, int64_t aSessionTimeout, int64_t aSessionInactivityTimeout) : BasicUserRole(aRole, aRole, a_int_RoleId, aSessionTimeout, aSessionInactivityTimeout){
@@ -94,7 +98,6 @@ BasicUserRoles::getInstance()->roleVector->add(this);
                         
                         
                         return this->m_int_RoleId;
-    
 }
 
 
@@ -106,7 +109,6 @@ BasicUserRoles::getInstance()->roleVector->add(this);
                         
                         
                         return this->role;
-    
 }
 
 
@@ -118,7 +120,6 @@ BasicUserRoles::getInstance()->roleVector->add(this);
                         
                         
                         return this->sessionTimeout;
-    
 }
 
 
@@ -130,7 +131,6 @@ BasicUserRoles::getInstance()->roleVector->add(this);
                         
                         
                         return this->sessionInactivityTimeout;
-    
 }
 
 
@@ -146,7 +146,6 @@ BasicUserRoles::getInstance()->roleVector->add(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -157,7 +156,6 @@ BasicUserRoles::getInstance()->roleVector->add(this);
                         
                         
                         return false;
-    
 }
 
 
@@ -169,7 +167,6 @@ BasicUserRoles::getInstance()->roleVector->add(this);
                         
                         
                         return this->getRole();;
-    
 }
 
 

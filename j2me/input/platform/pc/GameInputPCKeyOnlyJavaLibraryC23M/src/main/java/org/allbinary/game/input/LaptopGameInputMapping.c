@@ -22,6 +22,7 @@ void LaptopGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("LaptopGameInputMapping", "PCGameInputMapping");
+    java_register_method("LaptopGameInputMapping", "<new>", (void*) LaptopGameInputMapping_new);
     java_register_method("LaptopGameInputMapping", "getDefault", (void*) LaptopGameInputMapping_getDefault);
 }
 

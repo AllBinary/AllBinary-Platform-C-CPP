@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ThreadPool.h"
+        #if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#elif __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#endif
 
 
 SoundThreadPool::SoundThreadPool() {
@@ -70,7 +74,6 @@ ThreadPool* SoundThreadPool::instance = SoundThreadPool::instance_owner();
                         
                         
                         return SoundThreadPool::instance;
-    
 }
 
 

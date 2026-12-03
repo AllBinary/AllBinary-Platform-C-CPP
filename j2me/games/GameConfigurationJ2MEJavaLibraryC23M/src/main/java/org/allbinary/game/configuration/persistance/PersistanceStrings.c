@@ -21,6 +21,7 @@ void PersistanceStrings_register(void) {
     }
     registered = true;
     java_register_class("PersistanceStrings", nullptr);
+    java_register_method("PersistanceStrings", "<new>", (void*) PersistanceStrings_new);
 }
 
 static void PersistanceStrings_initFields(PersistanceStrings* this) {

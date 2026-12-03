@@ -39,6 +39,7 @@ static inline BasicAnimationInterfaceFactoryInterface* ResourceAnimationInterfac
     return ((__typeof__(((ResourceAnimationInterfaceFactoryInterface*) nullptr)->getBasicAnimationInterfaceFactoryInstance)) java_method_of(this, "getBasicAnimationInterfaceFactoryInstance"))(this, resource);
 }
 
+
 #if __has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"
 #endif

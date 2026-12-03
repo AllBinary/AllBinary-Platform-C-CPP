@@ -41,4 +41,5 @@ void CaptionResources_staticInit(void);
 void CaptionResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONRESOURCES_H

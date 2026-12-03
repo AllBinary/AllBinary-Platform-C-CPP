@@ -237,4 +237,5 @@ void AdjustedLeftToRightImageAnimation_staticInit(void);
 void AdjustedLeftToRightImageAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDLEFTTORIGHTIMAGEANIMATION_H

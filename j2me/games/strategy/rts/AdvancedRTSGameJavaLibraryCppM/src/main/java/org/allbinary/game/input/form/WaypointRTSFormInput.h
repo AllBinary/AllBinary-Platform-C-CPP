@@ -93,7 +93,11 @@ class RaceTrackGeographicMapCellTypeFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/form/RTSFormInput.h"
+#if !__has_include("org/allbinary/game/input/form/PrimaryWaypointHelper.h") && __has_include("PrimaryWaypointHelper.h")
+#include "PrimaryWaypointHelper.h"
+#else
 class PrimaryWaypointHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -144,6 +148,7 @@ public: WaypointRTSFormInput(std::vector<Group*> groupInterface, bool isPrimaryW
                 //@Throws(Exception.constructor)
             
     private: void addWayPoint(WaypointLayer* layerInterface);
+
 
 };
 

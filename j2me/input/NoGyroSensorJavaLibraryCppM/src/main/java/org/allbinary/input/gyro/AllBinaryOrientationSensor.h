@@ -76,6 +76,7 @@ public: AllBinaryOrientationSensor();
             
     public: Orientation* getOrientation();
 
+
 };
 
             

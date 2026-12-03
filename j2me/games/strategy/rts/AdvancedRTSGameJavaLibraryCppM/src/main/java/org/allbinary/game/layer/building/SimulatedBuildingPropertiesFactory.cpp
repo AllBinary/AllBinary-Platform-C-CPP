@@ -77,8 +77,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+        #if __has_include("org/allbinary/game/layer/building/BuildingPropertiesFactory.h")
+#include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+#elif __has_include("BuildingPropertiesFactory.h")
+#include "BuildingPropertiesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/BuildingLayer.h")
 #include "org/allbinary/game/layer/building/BuildingLayer.h"
+#elif __has_include("BuildingLayer.h")
+#include "BuildingLayer.h"
+#endif
 
 
 SimulatedBuildingPropertiesFactory::SimulatedBuildingPropertiesFactory() {
@@ -94,7 +102,6 @@ SimulatedBuildingPropertiesFactory* SimulatedBuildingPropertiesFactory::instance
                         
                         
                         return SimulatedBuildingPropertiesFactory::instanceC;
-    
 }
 
 
@@ -106,7 +113,6 @@ SimulatedBuildingPropertiesFactory* SimulatedBuildingPropertiesFactory::instance
                         
                         
                         return 0;
-    
 }
 
 
@@ -123,7 +129,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return damageFloaters;
-    
 }
 
 
@@ -137,7 +142,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return NullPaintable::getInstance();;
-    
 }
 
 
@@ -149,7 +153,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 
@@ -161,7 +164,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return new TrackingEvent(TrackingEventHandler::getInstance());
-    
 }
 
 

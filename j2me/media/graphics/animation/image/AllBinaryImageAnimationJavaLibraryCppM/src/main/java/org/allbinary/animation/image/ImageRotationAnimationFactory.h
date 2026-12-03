@@ -60,8 +60,16 @@ class AngleInfo;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/ImageBaseRotationAnimation.h") && __has_include("ImageBaseRotationAnimation.h")
+#include "ImageBaseRotationAnimation.h"
+#else
 class ImageBaseRotationAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/image/AdjustedImageBaseRotationAnimation.h") && __has_include("AdjustedImageBaseRotationAnimation.h")
+#include "AdjustedImageBaseRotationAnimation.h"
+#else
 class AdjustedImageBaseRotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -78,6 +86,7 @@ public: ImageRotationAnimationFactory(Image* image, int32_t width, int32_t heigh
     public: Animation* getInstance(int32_t instanceId);
 
     /*protected*/ public: int16_t getAngleIncrementP();
+
 
 };
 

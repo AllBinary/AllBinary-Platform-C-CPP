@@ -55,8 +55,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/logic/util/cache/BasicArrayListCacheable.h") && __has_include("BasicArrayListCacheable.h")
+#include "BasicArrayListCacheable.h"
+#else
 class BasicArrayListCacheable;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterface.h") && __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#else
 class CacheableInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

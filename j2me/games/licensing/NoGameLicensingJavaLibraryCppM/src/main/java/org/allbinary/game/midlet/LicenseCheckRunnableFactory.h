@@ -54,7 +54,11 @@ class NullABRunnable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SpecialDemoGameMidlet;
+        #if !__has_include("org/allbinary/game/midlet/SpecialDemoGameMidlet.h") && __has_include("SpecialDemoGameMidlet.h")
+#include "SpecialDemoGameMidlet.h"
+#else
+class SpecialDemoGameMidlet;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

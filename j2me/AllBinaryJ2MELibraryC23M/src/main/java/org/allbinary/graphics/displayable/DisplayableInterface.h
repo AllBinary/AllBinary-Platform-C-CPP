@@ -61,4 +61,5 @@ static inline void DisplayableInterface_setCommandListener(void* this, CommandLi
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_DISPLAYABLEINTERFACE_H

@@ -73,9 +73,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/IndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#elif __has_include("IndexedAnimation.h")
+#include "IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/RotationAnimationInterface.h")
 #include "org/allbinary/animation/RotationAnimationInterface.h"
+#elif __has_include("RotationAnimationInterface.h")
+#include "RotationAnimationInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
 RotationAnimation::RotationAnimation(AngleInfo* angleInfo, CircularIndexUtil* circularIndexUtil, AnimationBehavior* animationBehavior) : IndexedAnimation(animationBehavior), frameUtil(FrameUtil::getInstance()), directionUtil(DirectionUtil::getInstance()){
@@ -166,7 +178,6 @@ this->setFrame(this->frameUtil->getFrameForAngle(angle, static_cast<int32_t>(thi
                         
                         
                         return this->circularIndexUtil->getIndex();;
-    
 }
 
 
@@ -178,7 +189,6 @@ this->setFrame(this->frameUtil->getFrameForAngle(angle, static_cast<int32_t>(thi
                         
                         
                         return this->circularIndexUtil->getSize();;
-    
 }
 
 
@@ -190,7 +200,6 @@ this->setFrame(this->frameUtil->getFrameForAngle(angle, static_cast<int32_t>(thi
                         
                         
                         return this->angleInfo;
-    
 }
 
 
@@ -202,7 +211,6 @@ this->setFrame(this->frameUtil->getFrameForAngle(angle, static_cast<int32_t>(thi
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(IndexedAnimation::toString())->append("circularIndexUtil: ")->append(JavaString::valueOf(this->circularIndexUtil))->append("angleInfo: ")->append(JavaString::valueOf(this->angleInfo)));;
-    
 }
 
 

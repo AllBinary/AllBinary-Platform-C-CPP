@@ -31,9 +31,6 @@ typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInter
 typedef struct BasicColor BasicColor;
 typedef struct ScaleProperties ScaleProperties;
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 
 typedef struct LineAnimationFactory LineAnimationFactory;
 struct LineAnimationFactory {
@@ -55,6 +52,10 @@ void LineAnimationFactory_setInitialScale(LineAnimationFactory* this, ScalePrope
 void LineAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LineAnimationFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

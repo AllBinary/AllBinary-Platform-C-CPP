@@ -110,7 +110,7 @@ void NullGameCanvas_init(NullGameCanvas* this, AllBinaryGameLayerManager* gameLa
     NullGameCanvas_register();
         AllBinaryGameCanvas_init(&this->base, (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER), gameLayerManager, NoHighScoresFactory_getInstance(), (BasicBuildGameInitializerFactory_staticInit(), BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY), false);
         NullGameCanvas_initFields(this);
-        RunnableCanvas_setWait((&this->base), 1200);
+        RunnableCanvas_setWait((void*) (&this->base), 1200);
 }
 
 NullGameCanvas* NullGameCanvas_new(AllBinaryGameLayerManager* gameLayerManager) {
@@ -139,19 +139,19 @@ bool NullGameCanvas_isRunning(NullGameCanvas* this) {
 
 // synchronized
 void NullGameCanvas_pause(NullGameCanvas* this) {
-        MyCanvas_setPaused(this, true);
+        MyCanvas_setPaused((void*) this, true);
 }
 
 
 // synchronized
 void NullGameCanvas_unPause(NullGameCanvas* this) {
-        MyCanvas_setPaused(this, false);
+        MyCanvas_setPaused((void*) this, false);
 }
 
 
 void NullGameCanvas_initCommands(NullGameCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_removeAllCommands((void*) this);
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 

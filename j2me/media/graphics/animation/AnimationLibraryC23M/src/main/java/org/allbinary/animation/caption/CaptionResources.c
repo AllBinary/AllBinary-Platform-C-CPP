@@ -19,6 +19,7 @@ void CaptionResources_register(void) {
     }
     registered = true;
     java_register_class("CaptionResources", nullptr);
+    java_register_method("CaptionResources", "<new>", (void*) CaptionResources_new);
 }
 
 void CaptionResources_init(CaptionResources* this) {

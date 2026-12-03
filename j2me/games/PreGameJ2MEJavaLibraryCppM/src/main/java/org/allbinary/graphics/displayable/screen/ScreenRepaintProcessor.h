@@ -54,7 +54,11 @@ class Displayable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScreenRepaintUtil;
+        #if !__has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintUtil.h") && __has_include("ScreenRepaintUtil.h")
+#include "ScreenRepaintUtil.h"
+#else
+class ScreenRepaintUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,7 @@ public: ScreenRepaintProcessor(Displayable* displayable);
                 //@Throws(Exception.constructor)
             
     public: void process();
+
 
 };
 

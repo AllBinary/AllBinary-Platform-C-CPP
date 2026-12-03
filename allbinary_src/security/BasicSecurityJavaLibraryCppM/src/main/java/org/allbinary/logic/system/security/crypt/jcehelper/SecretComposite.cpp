@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
+        #if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h")
+#include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
+#elif __has_include("BaseSecretComposite.h")
+#include "BaseSecretComposite.h"
+#endif
 
 
 SecretComposite::SecretComposite(SecretKey* secretKey, Cipher* cipher, std::vector<int8_t> key) : byteUtil(ByteUtil::getInstance()){
@@ -92,7 +96,6 @@ this->cipher->init(Cipher::ENCRYPT_MODE, this->secretKey);
                         
                         
                         return this->cipher->doFinal(array);;
-    
 }
 
 
@@ -108,7 +111,6 @@ this->cipher->init(Cipher::DECRYPT_MODE, this->secretKey);
                         
                         
                         return this->mutilate(this->cipher->doFinal(array));;
-    
 }
 
 
@@ -116,7 +118,7 @@ this->cipher->init(Cipher::DECRYPT_MODE, this->secretKey);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->key.size(); index++)
         {
@@ -141,7 +143,6 @@ this->cipher->init(Cipher::DECRYPT_MODE, this->secretKey);
                         
                         
                         return array;
-    
 }
 
 

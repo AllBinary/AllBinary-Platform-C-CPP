@@ -21,6 +21,7 @@ void ProgressEndListener_register(void) {
     }
     registered = true;
     java_register_class("ProgressEndListener", nullptr);
+    java_register_method("ProgressEndListener", "<new>", (void*) ProgressEndListener_new);
     java_register_method("ProgressEndListener", "onEndEvent", (void*) ProgressEndListener_onEndEvent);
 }
 

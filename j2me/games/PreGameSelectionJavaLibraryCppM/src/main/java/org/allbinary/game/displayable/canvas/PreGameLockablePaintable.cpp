@@ -109,7 +109,6 @@ this->halfWidth= GameFeatureImageCacheFactory::getInstance()->getWithKey(LockedR
                         
                         
                         return this->paintableForm;
-    
 }
 
 

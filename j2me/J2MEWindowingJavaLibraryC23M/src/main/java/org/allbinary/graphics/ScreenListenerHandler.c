@@ -26,6 +26,7 @@ void ScreenListenerHandler_register(void) {
     }
     registered = true;
     java_register_class("ScreenListenerHandler", nullptr);
+    java_register_method("ScreenListenerHandler", "<new>", (void*) ScreenListenerHandler_new);
     java_register_method("ScreenListenerHandler", "setListener", (void*) ScreenListenerHandler_setListener);
     java_register_method("ScreenListenerHandler", "fireWithState", (void*) ScreenListenerHandler_fireWithState);
     java_register_method("ScreenListenerHandler", "fire", (void*) ScreenListenerHandler_fire);

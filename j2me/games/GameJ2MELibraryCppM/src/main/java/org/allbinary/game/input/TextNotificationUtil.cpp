@@ -99,7 +99,6 @@ TextNotificationUtil* TextNotificationUtil::instance = TextNotificationUtil::ins
                         
                         
                         return TextNotificationUtil::instance;
-    
 }
 
 

@@ -73,7 +73,6 @@ GeographicMapCellPathHistoryInfo::GeographicMapCellPathHistoryInfo() : previousG
                         
                         
                         return this->previousGeographicMapCellPosition;
-    
 }
 
 
@@ -91,7 +90,6 @@ this->previousGeographicMapCellPosition= previousGeographicMapCellPosition;
                         
                         
                         return this->previousOnPathGeographicMapCellPosition;
-    
 }
 
 
@@ -109,7 +107,6 @@ this->previousOnPathGeographicMapCellPosition= previousOnPathGeographicMapCellPo
                         
                         
                         return this->nextUnvisitedOnPathGeographicMapCellPosition;
-    
 }
 
 
@@ -127,7 +124,6 @@ this->nextUnvisitedOnPathGeographicMapCellPosition= nextUnvisitedOnPathGeographi
                         
                         
                         return this->nextOnPathGeographicMapCellPosition;
-    
 }
 
 
@@ -145,7 +141,6 @@ this->nextOnPathGeographicMapCellPosition= nextOnPathGeographicMapCellPosition;
                         
                         
                         return this->nextChosenOnPathGeographicMapCellPosition;
-    
 }
 
 

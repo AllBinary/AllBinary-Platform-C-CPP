@@ -108,6 +108,7 @@ void AllBinaryMediaManager_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryMediaManager", nullptr);
+    java_register_method("AllBinaryMediaManager", "<new>", (void*) AllBinaryMediaManager_new);
 }
 
 

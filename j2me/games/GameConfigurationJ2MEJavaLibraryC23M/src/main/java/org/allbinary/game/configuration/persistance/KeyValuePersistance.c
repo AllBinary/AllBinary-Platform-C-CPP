@@ -90,7 +90,7 @@ void KeyValuePersistance_loadAll(KeyValuePersistance* this, AbeClientInformation
 void KeyValuePersistance_loadAllSize(KeyValuePersistance* this, AbeClientInformationInterface* abeClientInformation, int32_t size) {
         RecordStore* recordStore = (NullRecordStore_staticInit(), NullRecordStore_NULL_RECORD_STORE);
         JAVA_TRY {
-            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId(this, abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId((void*) this, abeClientInformation), true);
             RecordEnumeration* recordEnum = RecordStore_enumerateRecords(recordStore, (NullRecordFilter_staticInit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_staticInit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             ABHashtable* hashtable = nullptr;
             const char* name = nullptr;
@@ -135,7 +135,7 @@ void KeyValuePersistance_save(KeyValuePersistance* this, AbeClientInformationInt
         RecordStore* recordStore = (NullRecordStore_staticInit(), NullRecordStore_NULL_RECORD_STORE);
         JAVA_TRY {
             LogUtil_putF(this->base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->base.persistanceStrings->SAVING), StringUtil_toString(StringUtil_getInstance(), hashtable))), this, this->base.commonStrings->SAVE);
-            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId(this, abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId((void*) this, abeClientInformation), true);
             ByteArrayOutputStream* byteArrayOutputStream = ByteArrayOutputStream_new();
             DataOutputStream* outputStream = DataOutputStream_new(byteArrayOutputStream);
             const char* value = nullptr;

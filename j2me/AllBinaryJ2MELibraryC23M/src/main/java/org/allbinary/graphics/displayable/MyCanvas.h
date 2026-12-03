@@ -44,35 +44,8 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct StdUtil StdUtil;
 typedef struct ABStack ABStack;
 #include "javax/microedition/lcdui/Canvas.h"
-#if __has_include("javax/microedition/lcdui/CommandListener.h")
-#include "javax/microedition/lcdui/CommandListener.h"
-#endif
 #include "org/allbinary/graphics/displayable/command/MyCommandInterface.h"
-#if __has_include("org/allbinary/input/TouchJ2ME.h")
-#include "org/allbinary/input/TouchJ2ME.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringUtil.h")
-#include "org/allbinary/logic/string/StringUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/util/ABStack.h")
-#include "org/allbinary/util/ABStack.h"
-#endif
 #include "org/allbinary/graphics/displayable/DisplayableInterface.h"
-#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
-#include "org/allbinary/graphics/displayable/CanvasStrings.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
 
 typedef struct MyCanvas MyCanvas;
 struct MyCanvas {
@@ -263,6 +236,34 @@ void MyCanvas_nextSong(MyCanvas* this, Sound* nextSongSound, int32_t leftVolume,
 void MyCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MyCanvas_register(void);
+
+#if __has_include("javax/microedition/lcdui/CommandListener.h")
+#include "javax/microedition/lcdui/CommandListener.h"
+#endif
+#if __has_include("org/allbinary/input/TouchJ2ME.h")
+#include "org/allbinary/input/TouchJ2ME.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/ABStack.h")
+#include "org/allbinary/util/ABStack.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
+#include "org/allbinary/graphics/displayable/CanvasStrings.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/CommandListener.h")
 #include "javax/microedition/lcdui/CommandListener.h"

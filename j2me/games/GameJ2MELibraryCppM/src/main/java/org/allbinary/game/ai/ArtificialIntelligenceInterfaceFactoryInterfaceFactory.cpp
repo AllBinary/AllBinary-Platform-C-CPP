@@ -68,8 +68,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ai/BasicAI.h"
+        #if __has_include("org/allbinary/game/ai/BasicAI.h")
+#include "org/allbinary/game/ai/BasicAI.h"
+#elif __has_include("BasicAI.h")
+#include "BasicAI.h"
+#endif
+#if __has_include("org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h")
 #include "org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h"
+#elif __has_include("ArtificialIntelligenceInterfaceFactoryInterface.h")
+#include "ArtificialIntelligenceInterfaceFactoryInterface.h"
+#endif
 
 
 ArtificialIntelligenceInterfaceFactoryInterfaceFactory::ArtificialIntelligenceInterfaceFactoryInterfaceFactory() : list(BasicArrayListUtil::getInstance()->getImmutableInstance()) {
@@ -91,7 +99,6 @@ this->list= new BasicArrayListD();
                         
                         
                         return ArtificialIntelligenceInterfaceFactoryInterfaceFactory::SINGLETON;
-    
 }
 
 
@@ -112,7 +119,6 @@ this->list= new BasicArrayListD();
                         
                         
                         return artificialIntelligenceInterfaceFactoryInterface;
-    
 }
 
 

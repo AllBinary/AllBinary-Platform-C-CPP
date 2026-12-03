@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thirdparty/store/ThirdPartyStore.h"
+        #if __has_include("org/allbinary/thirdparty/store/ThirdPartyStore.h")
+#include "org/allbinary/thirdparty/store/ThirdPartyStore.h"
+#elif __has_include("ThirdPartyStore.h")
+#include "ThirdPartyStore.h"
+#endif
 
 
 NoThirdPartyStore::NoThirdPartyStore() : ThirdPartyStore(StringUtil::getInstance()->EMPTY_STRING){

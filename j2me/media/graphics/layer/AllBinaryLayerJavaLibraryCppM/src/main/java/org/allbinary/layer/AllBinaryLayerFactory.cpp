@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+        #if __has_include("org/allbinary/layer/AllBinaryLayerFactoryInterface.h")
+#include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#elif __has_include("AllBinaryLayerFactoryInterface.h")
+#include "AllBinaryLayerFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
 
 
 AllBinaryLayerFactory::AllBinaryLayerFactory(Rectangle* rectangle){
@@ -81,7 +89,6 @@ this->rectangle= rectangle;
                         
                         
                         return new AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, this->rectangle, ViewPosition::getInstanceD());
-    
 }
 
 

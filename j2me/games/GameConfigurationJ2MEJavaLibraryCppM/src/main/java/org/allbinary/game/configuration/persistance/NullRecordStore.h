@@ -65,6 +65,7 @@ class NullRecordStore: public RecordStore {
             
     public: NullRecordStore();
         
+
 };
 
             

@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/globals/UrlGlobalsInterface.h"
+        #if __has_include("org/allbinary/globals/UrlGlobalsInterface.h")
+#include "org/allbinary/globals/UrlGlobalsInterface.h"
+#elif __has_include("UrlGlobalsInterface.h")
+#include "UrlGlobalsInterface.h"
+#endif
 //implements
 
 AppUrlGlobals::AppUrlGlobals() : path(StringUtil::getInstance()->EMPTY_STRING) {
@@ -73,7 +77,6 @@ AppUrlGlobals* AppUrlGlobals::NULL_APP_URL_GLOBALS = AppUrlGlobals::NULL_APP_URL
                         
                         
                         return false;
-    
 }
 
 
@@ -85,7 +88,6 @@ AppUrlGlobals* AppUrlGlobals::NULL_APP_URL_GLOBALS = AppUrlGlobals::NULL_APP_URL
                         
                         
                         return this->path;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -113,7 +115,6 @@ this->path= path;
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -127,7 +128,6 @@ this->path= path;
                         
                         
                         return this->path;
-    
 }
 
 

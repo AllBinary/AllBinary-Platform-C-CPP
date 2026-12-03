@@ -37,17 +37,12 @@ typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/ABCustomImageItem.h"
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
-#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-#endif
-#if __has_include("org/allbinary/game/layer/RTSInterface.h")
-#include "org/allbinary/game/layer/RTSInterface.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TechnologyRTSInterfaceImageItem TechnologyRTSInterfaceImageItem;
 struct TechnologyRTSInterfaceImageItem {
@@ -91,3 +86,23 @@ void TechnologyRTSInterfaceImageItem_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_TECHNOLOGYRTSINTERFACEIMAGEITEM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_TECHNOLOGYRTSINTERFACEIMAGEITEM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_TECHNOLOGYRTSINTERFACEIMAGEITEM_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/ABCustomImageItem.h"
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSInterface.h")
+#include "org/allbinary/game/layer/RTSInterface.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_TECHNOLOGYRTSINTERFACEIMAGEITEM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

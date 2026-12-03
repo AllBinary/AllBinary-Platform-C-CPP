@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
+        #if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
+#elif __has_include("GeologicalResourceInfoHudPaintable.h")
+#include "GeologicalResourceInfoHudPaintable.h"
+#endif
 
 
 GeologicalResourceInfoHudPaintableSingleton::GeologicalResourceInfoHudPaintableSingleton() {
@@ -70,7 +74,6 @@ GeologicalResourceInfoHudPaintable* GeologicalResourceInfoHudPaintableSingleton:
                         
                         
                         return GeologicalResourceInfoHudPaintableSingleton::instance;
-    
 }
 
 

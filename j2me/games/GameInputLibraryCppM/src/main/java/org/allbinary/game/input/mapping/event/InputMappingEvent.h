@@ -72,6 +72,7 @@ public: template<typename BoxElement> InputMappingEvent(const std::vector<BoxEle
 
     public: InputToGameKeyMapping* getInputToGameKeyMapping();
 
+
 };
 
             

@@ -31,12 +31,6 @@ typedef struct LogUtil LogUtil;
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/InputStream.h"
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct BasicCryptUtil BasicCryptUtil;
 struct BasicCryptUtil {
@@ -56,6 +50,13 @@ InputStream* BasicCryptUtil_getDecryptedInputStream(BasicCryptUtil* this, InputS
 void BasicCryptUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicCryptUtil_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_BASICCRYPTUTIL_H

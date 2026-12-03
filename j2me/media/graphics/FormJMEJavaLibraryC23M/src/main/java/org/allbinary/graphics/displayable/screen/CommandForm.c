@@ -132,14 +132,14 @@ int32_t CommandForm_getSourceId(CommandForm* this) {
 
 void CommandForm_addCommand(CommandForm* this, Command* command) {
         Stack_push(this->commandStack, command);
-        Displayable_addCommand((&this->base), command);
+        Displayable_addCommand((void*) (&this->base), command);
 }
 
 
 void CommandForm_removeAllCommands(CommandForm* this) {
         int32_t size = Stack_size(this->commandStack);
         for (int32_t index = 0; index < size; index++) {
-            Displayable_removeCommand((&this->base), ((Command*) Stack_pop(this->commandStack)));
+            Displayable_removeCommand((void*) (&this->base), ((Command*) Stack_pop(this->commandStack)));
         }
 }
 

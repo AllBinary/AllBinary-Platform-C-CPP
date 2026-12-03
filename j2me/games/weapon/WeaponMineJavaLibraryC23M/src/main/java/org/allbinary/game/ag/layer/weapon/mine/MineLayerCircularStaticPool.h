@@ -29,9 +29,6 @@ typedef struct MineCountedPickedUpLayerInterfaceFactory MineCountedPickedUpLayer
 typedef struct MineLayerFactory MineLayerFactory;
 typedef struct WeaponLayerCircularPool WeaponLayerCircularPool;
 typedef struct ViewPositionFactoryInterface ViewPositionFactoryInterface;
-#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
-#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
-#endif
 
 typedef struct MineLayerCircularStaticPool MineLayerCircularStaticPool;
 struct MineLayerCircularStaticPool {
@@ -49,6 +46,10 @@ WeaponLayerCircularPool* MineLayerCircularStaticPool_getInstance(void);
 void MineLayerCircularStaticPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MineLayerCircularStaticPool_register(void);
+
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
+#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
+#endif
 
 #if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
 #include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"

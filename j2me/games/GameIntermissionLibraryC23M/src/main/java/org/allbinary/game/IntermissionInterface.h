@@ -55,6 +55,7 @@ static inline void IntermissionInterface_setListener(void* this, IntermissionEna
     ((__typeof__(((IntermissionInterface*) nullptr)->setListener)) java_method_of(this, "setListener"))(this, enableListener);
 }
 
+
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"
 #endif

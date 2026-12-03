@@ -24,6 +24,7 @@ void GameLimitedCommandTextItemArrayFactory_register(void) {
     }
     registered = true;
     java_register_class("GameLimitedCommandTextItemArrayFactory", nullptr);
+    java_register_method("GameLimitedCommandTextItemArrayFactory", "<new>", (void*) GameLimitedCommandTextItemArrayFactory_new);
     java_register_method("GameLimitedCommandTextItemArrayFactory", "getCommandTextItemArrayFactory", (void*) GameLimitedCommandTextItemArrayFactory_getCommandTextItemArrayFactory);
 }
 

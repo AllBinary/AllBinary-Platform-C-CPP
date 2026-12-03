@@ -26,10 +26,11 @@
 #include "allbinary_java.h"
 typedef struct CompositeSound CompositeSound;
 typedef struct Sound Sound;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/audio/CompositeSound.h"
-#if __has_include("org/allbinary/media/audio/Sound.h")
-#include "org/allbinary/media/audio/Sound.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AttackSound AttackSound;
 struct AttackSound {
@@ -51,3 +52,16 @@ void AttackSound_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_ATTACKSOUND_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_ATTACKSOUND_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_ATTACKSOUND_H_AFTER_STRUCT
+
+#include "org/allbinary/media/audio/CompositeSound.h"
+
+#if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_ATTACKSOUND_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

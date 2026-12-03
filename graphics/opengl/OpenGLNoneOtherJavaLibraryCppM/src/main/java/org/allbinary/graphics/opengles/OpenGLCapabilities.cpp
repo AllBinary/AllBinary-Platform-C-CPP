@@ -69,7 +69,6 @@ OpenGLCapabilities* OpenGLCapabilities::instance = OpenGLCapabilities::instance_
                         
                         
                         return OpenGLCapabilities::instance;
-    
 }
 
 
@@ -85,7 +84,6 @@ OpenGLCapabilities::OpenGLCapabilities() : glVersion(StringUtil::getInstance()->
                         
                         
                         return true;
-    
 }
 
 
@@ -101,7 +99,6 @@ OpenGLCapabilities::OpenGLCapabilities() : glVersion(StringUtil::getInstance()->
                         
                         
                         return false;
-    
 }
 
 
@@ -113,7 +110,6 @@ OpenGLCapabilities::OpenGLCapabilities() : glVersion(StringUtil::getInstance()->
                         
                         
                         return this->glVersion;
-    
 }
 
 
@@ -125,7 +121,6 @@ OpenGLCapabilities::OpenGLCapabilities() : glVersion(StringUtil::getInstance()->
                         
                         
                         return false;
-    
 }
 
 
@@ -137,7 +132,6 @@ OpenGLCapabilities::OpenGLCapabilities() : glVersion(StringUtil::getInstance()->
                         
                         
                         return true;
-    
 }
 
 

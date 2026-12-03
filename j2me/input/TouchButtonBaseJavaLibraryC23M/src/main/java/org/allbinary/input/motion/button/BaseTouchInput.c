@@ -24,6 +24,7 @@ void BaseTouchInput_register(void) {
     }
     registered = true;
     java_register_class("BaseTouchInput", nullptr);
+    java_register_method("BaseTouchInput", "<new>", (void*) BaseTouchInput_new);
     java_register_method("BaseTouchInput", "getList", (void*) BaseTouchInput_getList);
     java_register_method("BaseTouchInput", "toString", (void*) BaseTouchInput_toString);
 }

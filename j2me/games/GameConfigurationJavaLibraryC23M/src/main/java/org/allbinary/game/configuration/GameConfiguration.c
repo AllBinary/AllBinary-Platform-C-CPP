@@ -139,7 +139,7 @@ void GameConfiguration_setValue(GameConfiguration* this, int32_t value) {
         if (this->value != value) {
             int32_t oldValue = this->value;
             this->value = value;
-            BasicEventHandler_fireEvent(GameFeatureEventHandler_getInstance(), GameFeatureEvent_new(this, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), this->name), " value: from: "), ((int32_t) Integer_intValue(oldValue))), " to "), ((int32_t) Integer_intValue(this->value))))));
+            BasicEventHandler_fireEvent(GameFeatureEventHandler_getInstance(), GameFeatureEvent_new(this, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_appendint(StringMaker_append(StringMaker_append(StringMaker_new(), this->name), " value: from: "), Integer_intValue(oldValue)), " to "), Integer_intValue(this->value)))));
         }
 }
 
@@ -200,13 +200,13 @@ const char* GameConfiguration_toString(GameConfiguration* this) {
         StringMaker_append(stringBuffer, "Name: ");
         StringMaker_append(stringBuffer, this->name);
         StringMaker_append(stringBuffer, " Min: ");
-        StringMaker_appendint(stringBuffer, ((int32_t) Integer_intValue(GameConfiguration_getMinValue(this))));
+        StringMaker_appendint(stringBuffer, Integer_intValue(GameConfiguration_getMinValue(this)));
         StringMaker_append(stringBuffer, " Max: ");
-        StringMaker_appendint(stringBuffer, ((int32_t) Integer_intValue(GameConfiguration_getMaxValue(this))));
+        StringMaker_appendint(stringBuffer, Integer_intValue(GameConfiguration_getMaxValue(this)));
         StringMaker_append(stringBuffer, " Value: ");
-        StringMaker_appendint(stringBuffer, ((int32_t) Integer_intValue(GameConfiguration_getValue(this))));
+        StringMaker_appendint(stringBuffer, Integer_intValue(GameConfiguration_getValue(this)));
         StringMaker_append(stringBuffer, " Default: ");
-        StringMaker_appendint(stringBuffer, ((int32_t) Integer_intValue(GameConfiguration_getDefaultValue(this))));
+        StringMaker_appendint(stringBuffer, Integer_intValue(GameConfiguration_getDefaultValue(this)));
         StringMaker_append(stringBuffer, " Modifiable: ");
         StringMaker_appendboolean(stringBuffer, Boolean_booleanValue(GameConfiguration_isModifiable(this)));
         return java_string_of(stringBuffer);

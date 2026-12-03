@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -66,8 +68,26 @@ class GeographicMapCellType;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h") && __has_include("RaceTrackInfo.h")
+#include "RaceTrackInfo.h"
+#else
 class RaceTrackInfo;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h") && __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#else
 class RaceTrackData;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/Layer.h") && __has_include("Layer.h")
+#include "Layer.h"
+#else
+class Layer;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h") && __has_include("BasicGeographicMapCellPositionFactory.h")
+#include "BasicGeographicMapCellPositionFactory.h"
+#else
+class BasicGeographicMapCellPositionFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -114,6 +134,19 @@ public: BaseRaceTrackGeographicMap(RaceTrackInfo* raceTrackInfo, RaceTrackData* 
     public: BasicColor* getForegroundBasicColor();
 
     public: BasicColor* getBackgroundBasicColor();
+
+    public: using BasicGeographicMap::getCellPositionsAt;
+    public: bool getCellPositionsAt(Layer* layer, std::vector<std::vector<GeographicMapCellPosition*>> currentCellPositionArray, std::vector<std::vector<GeographicMapCellPosition*>> cellPositionArray) override { return BasicGeographicMap::getCellPositionsAt(layer, currentCellPositionArray, cellPositionArray); } //inherited interface method
+    public: using BasicGeographicMap::getCellPositionAtXY;
+    public: GeographicMapCellPosition* getCellPositionAtXY(int32_t x, int32_t y) override { return BasicGeographicMap::getCellPositionAtXY(x, y); } //inherited interface method
+    public: using BasicGeographicMap::getCellPositionAtXYNoThrow;
+    public: GeographicMapCellPosition* getCellPositionAtXYNoThrow(int32_t x, int32_t y) override { return BasicGeographicMap::getCellPositionAtXYNoThrow(x, y); } //inherited interface method
+    public: using BasicGeographicMap::getCellTypeAtXY;
+    public: GeographicMapCellType* getCellTypeAtXY(int32_t x, int32_t y) override { return BasicGeographicMap::getCellTypeAtXY(x, y); } //inherited interface method
+    public: using BasicGeographicMap::getGeographicMapCellPositionFactory;
+    public: BasicGeographicMapCellPositionFactory* getGeographicMapCellPositionFactory() override { return BasicGeographicMap::getGeographicMapCellPositionFactory(); } //inherited interface method
+    public: using BasicGeographicMap::getGeographicMapCellPositionFactoryInterface;
+    public: GeographicMapCellPositionFactoryInterface* getGeographicMapCellPositionFactoryInterface() override { return BasicGeographicMap::getGeographicMapCellPositionFactoryInterface(); } //inherited interface method
 
 };
 
@@ -166,6 +199,12 @@ public: BaseRaceTrackGeographicMap(RaceTrackInfo* raceTrackInfo, RaceTrackData* 
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Layer.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Layer.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
 #endif
 
         #endif

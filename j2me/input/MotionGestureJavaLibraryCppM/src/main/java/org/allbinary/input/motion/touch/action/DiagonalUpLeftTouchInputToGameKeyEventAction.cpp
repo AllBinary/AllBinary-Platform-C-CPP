@@ -86,7 +86,6 @@ Object* DiagonalUpLeftTouchInputToGameKeyEventAction::instance = NullUtil::getIn
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(DiagonalUpLeftTouchInputToGameKeyEventAction::instance);
-    
 }
 
 

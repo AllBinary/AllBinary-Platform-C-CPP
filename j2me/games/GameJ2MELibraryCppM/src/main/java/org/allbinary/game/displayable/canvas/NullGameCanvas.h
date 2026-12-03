@@ -117,6 +117,8 @@ class NullGameCanvas: public AllBinaryGameCanvas {
 
     public: int32_t getType();
 
+
+    public: using AllBinaryGameCanvas::draw;
 };
 
             

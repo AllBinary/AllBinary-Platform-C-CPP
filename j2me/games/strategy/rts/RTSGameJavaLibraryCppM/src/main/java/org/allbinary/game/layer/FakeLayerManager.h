@@ -66,7 +66,7 @@ class FakeLayerManager: public AllBinaryGameLayerManager, public virtual Geograp
 
     private: std::vector<BasicGeographicMap*> geographicMapInterfaceArray;
 
-    private: std::vector<GeographicMapCellType*> geographicMapCellTypeArray_;
+    private: std::vector<GeographicMapCellType*> cachedGeographicMapCellTypes;
 
 public: FakeLayerManager(GameInfo* gameInfo);
 
@@ -75,6 +75,7 @@ public: FakeLayerManager(GameInfo* gameInfo);
     public: void setGeographicMapInterface(std::vector<BasicGeographicMap*> geographicMapInterfaceArray);
 
     public: std::vector<GeographicMapCellType*> geographicMapCellTypeArray();
+
 
 };
 

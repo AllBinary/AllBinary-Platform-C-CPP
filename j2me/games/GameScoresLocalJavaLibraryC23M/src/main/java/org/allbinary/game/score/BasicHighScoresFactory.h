@@ -22,16 +22,7 @@ typedef struct GameInfo GameInfo;
 typedef struct LogUtil LogUtil;
 typedef struct SoftwareInformation SoftwareInformation;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
-#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
-#endif
 #include "org/allbinary/game/score/HighScoresBase.h"
-#if __has_include("org/allbinary/game/score/HighScores.h")
-#include "org/allbinary/game/score/HighScores.h"
-#endif
 
 typedef struct BasicHighScoresFactory BasicHighScoresFactory;
 struct BasicHighScoresFactory {
@@ -63,6 +54,16 @@ bool BasicHighScoresFactory_loaded(int32_t index2);
 void BasicHighScoresFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicHighScoresFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
+#include "org/allbinary/game/score/HighScores.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_BASICHIGHSCORESFACTORY_H

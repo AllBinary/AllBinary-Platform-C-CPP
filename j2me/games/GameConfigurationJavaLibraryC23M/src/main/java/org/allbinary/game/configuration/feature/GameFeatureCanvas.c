@@ -21,6 +21,7 @@ void GameFeatureCanvas_register(void) {
     }
     registered = true;
     java_register_class("GameFeatureCanvas", "Canvas");
+    java_register_method("GameFeatureCanvas", "<new>", (void*) GameFeatureCanvas_new);
     java_register_method("GameFeatureCanvas", "paint", (void*) GameFeatureCanvas_paint);
 }
 

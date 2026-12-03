@@ -44,4 +44,5 @@ void CharArrayFactory_staticInit(void);
 void CharArrayFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_JAVA_CHARACTER_CHARARRAYFACTORY_H

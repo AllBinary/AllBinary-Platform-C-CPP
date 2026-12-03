@@ -65,6 +65,8 @@ class GenericTrackingLayerCircularStaticPool: public AllBinaryLayerCircularPool 
 
 private: GenericTrackingLayerCircularStaticPool();
 
+
+    public: using AllBinaryLayerCircularPool::getInstance;
 };
 
             

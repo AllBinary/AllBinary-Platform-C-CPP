@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/communication/log/config/type/LogConfigType.h"
+        #if __has_include("org/allbinary/logic/communication/log/config/type/LogConfigType.h")
+#include "org/allbinary/logic/communication/log/config/type/LogConfigType.h"
+#elif __has_include("LogConfigType.h")
+#include "LogConfigType.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/config/type/LogConfigTypes.h")
 #include "org/allbinary/logic/communication/log/config/type/LogConfigTypes.h"
+#elif __has_include("LogConfigTypes.h")
+#include "LogConfigTypes.h"
+#endif
 
 auto LogConfigTypeFactory::instance_owner() -> LogConfigTypeFactory* { static std::unique_ptr<LogConfigTypeFactory> value(new LogConfigTypeFactory()); return value.get(); }
 LogConfigTypeFactory* LogConfigTypeFactory::instance = LogConfigTypeFactory::instance_owner();
@@ -68,7 +76,6 @@ LogConfigTypeFactory* LogConfigTypeFactory::instance = LogConfigTypeFactory::ins
                         
                         
                         return LogConfigTypeFactory::instance;
-    
 }
 
 

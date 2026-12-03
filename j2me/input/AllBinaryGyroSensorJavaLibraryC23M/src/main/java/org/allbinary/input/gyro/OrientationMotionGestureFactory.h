@@ -28,9 +28,6 @@
 typedef struct InputFactory InputFactory;
 typedef struct MotionGestureInput MotionGestureInput;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
-#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
-#endif
 
 typedef struct OrientationMotionGestureFactory OrientationMotionGestureFactory;
 struct OrientationMotionGestureFactory {
@@ -54,6 +51,10 @@ void OrientationMotionGestureFactory_init(OrientationMotionGestureFactory* this)
 void OrientationMotionGestureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OrientationMotionGestureFactory_register(void);
+
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_GYRO_ORIENTATIONMOTIONGESTUREFACTORY_H

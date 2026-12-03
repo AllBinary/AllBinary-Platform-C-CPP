@@ -88,6 +88,7 @@ public: NumberTextFieldItemValidator(ABTextFieldItem* textFieldItem, int32_t max
 
     public: BasicArrayList* toList();
 
+
 };
 
             

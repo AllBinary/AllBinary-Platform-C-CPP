@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/Feature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/Feature.h")
+#include "org/allbinary/game/configuration/feature/Feature.h"
+#elif __has_include("Feature.h")
+#include "Feature.h"
+#endif
 
 
 MainFeatureFactory::MainFeatureFactory() : FULL_SCREEN(new Feature("Full Screen")), TITLE_BAR(new Feature("Title Bar")), STATIC(new Feature("Static Dependent Feature")), LOAD_ONDEMAND(new Feature("Load OnDemand")), LOAD_ALL(new Feature("Load All")) {
@@ -70,7 +74,6 @@ MainFeatureFactory* MainFeatureFactory::instance = MainFeatureFactory::instance_
                         
                         
                         return MainFeatureFactory::instance;
-    
 }
 
 

@@ -34,6 +34,7 @@ void OrientationMotionGestureFactory_register(void) {
     }
     registered = true;
     java_register_class("OrientationMotionGestureFactory", nullptr);
+    java_register_method("OrientationMotionGestureFactory", "<new>", (void*) OrientationMotionGestureFactory_new);
 }
 
 static void OrientationMotionGestureFactory_initFields(OrientationMotionGestureFactory* this) {

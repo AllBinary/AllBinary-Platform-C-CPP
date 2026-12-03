@@ -38,6 +38,7 @@ void DestroyedEventHandler_register(void) {
     }
     registered = true;
     java_register_class("DestroyedEventHandler", "BasicEventHandler");
+    java_register_method("DestroyedEventHandler", "<new>", (void*) DestroyedEventHandler_new);
     java_register_method("DestroyedEventHandler", "addListener", (void*) DestroyedEventHandler_addListener);
     java_register_method("DestroyedEventHandler", "removeAllListeners", (void*) DestroyedEventHandler_removeAllListeners);
     java_register_method("DestroyedEventHandler", "removeListener", (void*) DestroyedEventHandler_removeListener);

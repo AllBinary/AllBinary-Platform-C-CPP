@@ -32,6 +32,10 @@ typedef struct Graphics Graphics;
 typedef struct Image Image;
 typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 typedef struct Features Features;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ChoiceGroupImageUtil ChoiceGroupImageUtil;
 struct ChoiceGroupImageUtil {
@@ -50,7 +54,7 @@ void ChoiceGroupImageUtil_update2_1(ChoiceGroupImageUtil* this, GL* gl);
 
 void ChoiceGroupImageUtil_update2_2(ChoiceGroupImageUtil* this, Graphics* graphics);
 #define ChoiceGroupImageUtil_update(...) JAVA_OVERLOADED(ChoiceGroupImageUtil_update, __VA_ARGS__)
-#define ChoiceGroupImageUtil_update2(a1, a2) _Generic((a2), GL*: ChoiceGroupImageUtil_update2_1, default: ChoiceGroupImageUtil_update2_2)(a1, a2)
+#define ChoiceGroupImageUtil_update2(a1, a2) _Generic((a2), GL*: ChoiceGroupImageUtil_update2_1, nullptr_t: ChoiceGroupImageUtil_update2_1, Graphics*: ChoiceGroupImageUtil_update2_2, default: ChoiceGroupImageUtil_update2_2)(a1, a2)
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void ChoiceGroupImageUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
@@ -58,3 +62,12 @@ void ChoiceGroupImageUtil_register(void);
 
 
 #endif // ORG_ALLBINARY_IMAGE_CHOICEGROUPIMAGEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_CHOICEGROUPIMAGEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_CHOICEGROUPIMAGEUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_IMAGE_CHOICEGROUPIMAGEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

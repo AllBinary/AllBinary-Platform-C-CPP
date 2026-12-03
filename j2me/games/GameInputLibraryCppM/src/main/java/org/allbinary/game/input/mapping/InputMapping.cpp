@@ -86,7 +86,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+        #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#elif __has_include("InputToGameKeyMapping.h")
+#include "InputToGameKeyMapping.h"
+#endif
 
 
 InputMapping::InputMapping() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), hashtable(StdUtil::getInstance()->createHashtable()), mappedList(new BasicArrayListD()){
@@ -101,7 +105,6 @@ InputMapping::InputMapping() : logUtil(LogUtil::getInstance()), commonStrings(Co
                         
                         
                         return this->hashtable->size();;
-    
 }
 
 
@@ -113,7 +116,6 @@ InputMapping::InputMapping() : logUtil(LogUtil::getInstance()), commonStrings(Co
                         
                         
                         return false;
-    
 }
 
 
@@ -125,7 +127,6 @@ InputMapping::InputMapping() : logUtil(LogUtil::getInstance()), commonStrings(Co
                         
                         
                         return InputToGameKeyMapping::getNullInstance();;
-    
 }
 
 
@@ -236,7 +237,6 @@ this->mappedList->add(mappedToInput);
                         
                         
                         return this->mappedList->contains(input);;
-    
 }
 
 
@@ -262,7 +262,6 @@ this->hashtable->put(id, list);
                         
                         
                         return list;
-    
 
                                     }
                                 
@@ -273,7 +272,6 @@ this->hashtable->put(id, list);
                         
                         
                         return dynamic_cast<BasicArrayList*>(mappingInputCanBeNullList);
-    
 }
 
 
@@ -285,7 +283,6 @@ this->hashtable->put(id, list);
                         
                         
                         return this->hashtable;
-    
 }
 
 

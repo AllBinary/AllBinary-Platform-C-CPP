@@ -52,6 +52,7 @@ void DownOrientationInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("DownOrientationInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("DownOrientationInputToGameKeyEventAction", "<new>", (void*) DownOrientationInputToGameKeyEventAction_new);
 }
 
 

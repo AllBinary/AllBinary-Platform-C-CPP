@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+        #if __has_include("org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h")
+#include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+#elif __has_include("BaseMotionGestureEventListener.h")
+#include "BaseMotionGestureEventListener.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+#elif __has_include("MotionGestureEvent.h")
+#include "MotionGestureEvent.h"
+#endif
 
 auto ScrolledMotionGesturesHandler::SINGLETON_owner() -> ScrolledMotionGesturesHandler* { static std::unique_ptr<ScrolledMotionGesturesHandler> value(new ScrolledMotionGesturesHandler()); return value.get(); }
 ScrolledMotionGesturesHandler* ScrolledMotionGesturesHandler::SINGLETON = ScrolledMotionGesturesHandler::SINGLETON_owner();
@@ -77,7 +85,6 @@ ScrolledMotionGesturesHandler* ScrolledMotionGesturesHandler::SINGLETON = Scroll
                         
                         
                         return ScrolledMotionGesturesHandler::SINGLETON;
-    
 }
 
 

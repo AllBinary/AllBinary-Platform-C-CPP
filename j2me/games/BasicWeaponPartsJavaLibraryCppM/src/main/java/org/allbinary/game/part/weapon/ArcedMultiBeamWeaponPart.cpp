@@ -81,7 +81,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+        #if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
+#include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#elif __has_include("BasicWeaponPart.h")
+#include "BasicWeaponPart.h"
+#endif
 
 
 ArcedMultiBeamWeaponPart::ArcedMultiBeamWeaponPart(Animation* animationInterface, AllBinaryLayer* sourceLayerInterface, WeaponLayerCircularPool* weaponLayerCircularStaticPool, int32_t total, WeaponProperties* weaponProperties, ScoreableInterface* scoreableInterface, RelativeRelationship* relativeRelationship) : BasicWeaponPart(animationInterface, sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship), TOTAL_ANGLE(static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE)){
@@ -116,7 +120,7 @@ this->weaponLayerCircularStaticPool= weaponLayerCircularStaticPool;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->total; index++)
         {

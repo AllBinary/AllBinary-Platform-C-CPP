@@ -35,16 +35,7 @@ typedef struct Anchor Anchor;
 typedef struct MyCanvas MyCanvas;
 typedef struct ProcessPaintable ProcessPaintable;
 typedef struct CircularIndexUtil CircularIndexUtil;
-#if __has_include("javax/microedition/lcdui/Canvas.h")
-#include "javax/microedition/lcdui/Canvas.h"
-#endif
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 #include "org/allbinary/graphics/paint/ProcessPaintable.h"
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 
 typedef struct BufferedGameCanvasPaintHelper BufferedGameCanvasPaintHelper;
 struct BufferedGameCanvasPaintHelper {
@@ -77,6 +68,16 @@ void BufferedGameCanvasPaintHelper_paint(BufferedGameCanvasPaintHelper* this, Gr
 void BufferedGameCanvasPaintHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BufferedGameCanvasPaintHelper_register(void);
+
+#if __has_include("javax/microedition/lcdui/Canvas.h")
+#include "javax/microedition/lcdui/Canvas.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BUFFEREDGAMECANVASPAINTHELPER_H

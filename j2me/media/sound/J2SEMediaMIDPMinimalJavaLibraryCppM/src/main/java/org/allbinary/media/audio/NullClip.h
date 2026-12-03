@@ -41,7 +41,7 @@ class AudioFormat;
 class AudioInputStream;
 class BooleanControl;
 #include <javax/sound/sampled/Clip.h>
-class Control;
+class SampledControl;
 class Type;
 class Info;
 class LineListener;
@@ -64,8 +64,16 @@ class LineUnavailableException;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NullJ2SEControl;
+        #if !__has_include("org/allbinary/media/audio/NullJ2SEControl.h") && __has_include("NullJ2SEControl.h")
+#include "NullJ2SEControl.h"
+#else
+class NullJ2SEControl;
+#endif
+#if !__has_include("org/allbinary/media/audio/NullAudioFormat.h") && __has_include("NullAudioFormat.h")
+#include "NullAudioFormat.h"
+#else
 class NullAudioFormat;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -138,11 +146,11 @@ class NullClip
 
     public: bool isOpen();
 
-    public: std::vector<Control*> getControls();
+    public: std::vector<SampledControl*> getControls();
 
     public: bool isControlSupported(Type* control);
 
-    public: Control* getControl(Type* control);
+    public: SampledControl* getControl(Type* control);
 
     public: void addLineListener(LineListener* listener);
 
@@ -173,14 +181,14 @@ class NullClip
 #if __has_include(<javax/sound/sampled/Clip.h>)
 #include <javax/sound/sampled/Clip.h>
 #endif
-#if __has_include(<javax/sound/sampled/Control.h>)
-#include <javax/sound/sampled/Control.h>
+#if __has_include(<javax/sound/sampled/SampledControl.h>)
+#include <javax/sound/sampled/SampledControl.h>
 #endif
-#if __has_include(<javax/sound/sampled/Control/Type.h>)
-#include <javax/sound/sampled/Control/Type.h>
+#if __has_include(<javax/sound/sampled/SampledControl/Type.h>)
+#include <javax/sound/sampled/SampledControl/Type.h>
 #endif
-#if __has_include(<javax/sound/sampled/Line/Info.h>)
-#include <javax/sound/sampled/Line/Info.h>
+#if __has_include(<javax/sound/sampled/DataLine/Info.h>)
+#include <javax/sound/sampled/DataLine/Info.h>
 #endif
 #if __has_include(<javax/sound/sampled/LineListener.h>)
 #include <javax/sound/sampled/LineListener.h>

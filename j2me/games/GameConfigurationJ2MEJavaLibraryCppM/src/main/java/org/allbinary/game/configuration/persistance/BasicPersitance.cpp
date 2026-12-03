@@ -85,8 +85,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/persistance/PersistanceStrings.h"
+        #if __has_include("org/allbinary/game/configuration/persistance/PersistanceStrings.h")
+#include "org/allbinary/game/configuration/persistance/PersistanceStrings.h"
+#elif __has_include("PersistanceStrings.h")
+#include "PersistanceStrings.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordStore.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordStore.h"
+#elif __has_include("NullRecordStore.h")
+#include "NullRecordStore.h"
+#endif
 
 
 BasicPersitance::BasicPersitance(std::string recordId) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), persistanceStrings(PersistanceStrings::getInstance()), platformRecordIdUtil(PlatformRecordIdUtil::getInstance()), valueList(new BasicArrayListD()), idList(new BasicArrayListD()){
@@ -112,7 +120,7 @@ RecordStore::deleteRecordStore(this->getRecordId(abeClientInformation));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -187,7 +195,6 @@ recordStore->deleteRecord(deleteId);
                         
                         
                         return this->platformRecordIdUtil->getRecordId(abeClientInformation, this->recordId);;
-    
 }
 
 
@@ -199,7 +206,6 @@ recordStore->deleteRecord(deleteId);
                         
                         
                         return this->valueList;
-    
 }
 
 
@@ -211,7 +217,6 @@ recordStore->deleteRecord(deleteId);
                         
                         
                         return this->idList;
-    
 }
 
 

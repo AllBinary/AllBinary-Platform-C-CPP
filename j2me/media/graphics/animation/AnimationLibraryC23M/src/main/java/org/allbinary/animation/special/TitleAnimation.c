@@ -125,7 +125,7 @@ TitleAnimation* TitleAnimation_new(IndexedAnimation** animationInterfaceArray, B
 void TitleAnimation_nextFrame(TitleAnimation* this) {
         int64_t currentTime = ABSystemWrapper_currentTimeMillis(this->systemWrapper);
         int64_t totalTimeElapsed = currentTime - this->lastFrameStartTime;
-        IndexedAnimationBehavior* indexedAnimationBehavior = ((IndexedAnimationBehavior*) IndexedAnimation_getAnimationBehavior(this));
+        IndexedAnimationBehavior* indexedAnimationBehavior = ((IndexedAnimationBehavior*) IndexedAnimation_getAnimationBehavior((void*) this));
         if (totalTimeElapsed > indexedAnimationBehavior->frameDelayTime) {
             TitleAnimation_previousFrame(this);
             this->lastFrameStartTime = currentTime;
@@ -137,7 +137,7 @@ void TitleAnimation_nextFrame(TitleAnimation* this) {
 
 
 bool TitleAnimation_isComplete(TitleAnimation* this) {
-        IndexedAnimationBehavior* indexedAnimationBehavior = ((IndexedAnimationBehavior*) IndexedAnimation_getAnimationBehavior(this));
+        IndexedAnimationBehavior* indexedAnimationBehavior = ((IndexedAnimationBehavior*) IndexedAnimation_getAnimationBehavior((void*) this));
         if (indexedAnimationBehavior->loopTotal == -1 || indexedAnimationBehavior->loopIndex < indexedAnimationBehavior->loopTotal || TitleAnimation_getFrame(this) != 0) {
             return false;
         } else {
@@ -179,7 +179,7 @@ void TitleAnimation_setLastFrame(TitleAnimation* this) {
 
 void TitleAnimation_reset(TitleAnimation* this) {
         TitleAnimation_setLastFrame(this);
-        IndexedAnimationBehavior* indexedAnimationBehavior = (((IndexedAnimationBehavior*) IndexedAnimation_getAnimationBehavior(this)));
+        IndexedAnimationBehavior* indexedAnimationBehavior = (((IndexedAnimationBehavior*) IndexedAnimation_getAnimationBehavior((void*) this)));
         IndexedAnimationBehavior_reset(indexedAnimationBehavior);
 }
 

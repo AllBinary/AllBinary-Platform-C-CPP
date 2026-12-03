@@ -31,6 +31,7 @@ void CurrentlyPressedTouchButtonSingleton_register(void) {
     }
     registered = true;
     java_register_class("CurrentlyPressedTouchButtonSingleton", nullptr);
+    java_register_method("CurrentlyPressedTouchButtonSingleton", "<new>", (void*) CurrentlyPressedTouchButtonSingleton_new);
     java_register_method("CurrentlyPressedTouchButtonSingleton", "size", (void*) CurrentlyPressedTouchButtonSingleton_size);
     java_register_method("CurrentlyPressedTouchButtonSingleton", "removeAt", (void*) CurrentlyPressedTouchButtonSingleton_removeAt);
     java_register_method("CurrentlyPressedTouchButtonSingleton", "remove", (void*) CurrentlyPressedTouchButtonSingleton_remove);

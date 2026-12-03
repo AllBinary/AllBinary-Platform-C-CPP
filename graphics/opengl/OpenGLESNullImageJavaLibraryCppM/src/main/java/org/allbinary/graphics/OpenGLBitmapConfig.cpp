@@ -2,15 +2,15 @@
         /*
                 *  
                 *  AllBinary Open License Version 1 
-                *  Copyright (c) 2022 AllBinary 
-                *   
+                *  Copyright (c) 2026 AllBinary 
+                *  
                 *  By agreeing to this license you and any business entity you represent are 
                 *  legally bound to the AllBinary Open License Version 1 legal agreement. 
-                *   
+                *  
                 *  You may obtain the AllBinary Open License Version 1 legal agreement from 
                 *  AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-                *   
-                *  Created By: Travis Berthelot    
+                *  
+                *  Created By: Travis Berthelot   
         */
         
         /* Generated Code Do Not Modify */
@@ -18,12 +18,14 @@
 
 
 
-        #ifndef ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_H
-        #define ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_H
+        #ifndef ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPCONFIG_CPP
+        #define ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPCONFIG_CPP
 
+        #ifndef JAVA_COMPLETE_TYPES
+        #define JAVA_COMPLETE_TYPES
+        #endif
         
-        #pragma push_macro("JAVA_COMPLETE_TYPES")
-        #undef JAVA_COMPLETE_TYPES
+        #include "org/allbinary/graphics/OpenGLBitmapConfig.h"
         
 
             #include <cstdint>
@@ -53,30 +55,13 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-                                
-        #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
-        
-class Display
-            : public virtual Object
-         {
-
-
-            
-    public: Display();
-        
-    public: void sleep();
-
-};
-
-            
-
-
-        #endif //ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_H
-
-        
-        #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_H_COMPLETE)
-        #define ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_H_COMPLETE
-        
-        #endif
+OpenGLBitmapConfig::OpenGLBitmapConfig(Object* bitmapConfig){
+this->bitmapConfig= JavaBoxes::toObject(bitmapConfig);
     
+}
+
+
+
+
+        #endif //ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPCONFIG_CPP

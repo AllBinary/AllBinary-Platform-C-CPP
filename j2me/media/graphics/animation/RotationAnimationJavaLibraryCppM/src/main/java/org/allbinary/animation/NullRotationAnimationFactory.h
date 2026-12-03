@@ -38,11 +38,7 @@
         
             #include "java/lang/Exception.h"
         
-class Graphics;
-class AngleFactory;
-class AngleInfo;
 class ScaleProperties;
-class CircularIndexUtil;
 
 
 
@@ -63,11 +59,21 @@ class CircularIndexUtil;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/animation/RotationAnimation.h") && __has_include("RotationAnimation.h")
+#include "RotationAnimation.h"
+#else
 class RotationAnimation;
-#include "org/allbinary/animation/NullRotationAnimation.h"
-class IndexedAnimationBehavior;
-//class NullRotationAnimation2;
+#endif
+#if !__has_include("org/allbinary/animation/NullRotationAnimation2.h") && __has_include("NullRotationAnimation2.h")
+#include "NullRotationAnimation2.h"
+#else
+class NullRotationAnimation2;
+#endif
+#if !__has_include("org/allbinary/animation/Animation.h") && __has_include("Animation.h")
+#include "Animation.h"
+#else
 class Animation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -76,7 +82,6 @@ class Animation;
 class NullRotationAnimationFactory
             : public virtual Object
         , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
-public: class NullRotationAnimation2;
 
     private: static NullRotationAnimationFactory* NULL_ROTATION_ANIMATION_FACTORY_owner();
     private: static NullRotationAnimationFactory* NULL_ROTATION_ANIMATION_FACTORY;
@@ -85,20 +90,6 @@ public: class NullRotationAnimation2;
 
     public: std::vector<RotationAnimation*> NULL_ROTATION_ANIMATION_ARRAY;
 
-//inner= member=true isStatic=
-public: class NullRotationAnimation2: public NullRotationAnimation {
-
-    public: NullRotationAnimationFactory* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-public: NullRotationAnimation2();
-
-    public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
-
-};
-
-            
     private: Animation* NULL_ANIMATION;
 
 private: NullRotationAnimationFactory();
@@ -121,20 +112,8 @@ private: NullRotationAnimationFactory();
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H_COMPLETE)
         #define ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H_COMPLETE
-        #if __has_include(<javax/microedition/lcdui/Graphics.h>)
-#include <javax/microedition/lcdui/Graphics.h>
-#endif
-#if __has_include(<org/allbinary/math/AngleFactory.h>)
-#include <org/allbinary/math/AngleFactory.h>
-#endif
-#if __has_include(<org/allbinary/math/AngleInfo.h>)
-#include <org/allbinary/math/AngleInfo.h>
-#endif
-#if __has_include(<org/allbinary/media/ScaleProperties.h>)
+        #if __has_include(<org/allbinary/media/ScaleProperties.h>)
 #include <org/allbinary/media/ScaleProperties.h>
-#endif
-#if __has_include(<org/allbinary/util/CircularIndexUtil.h>)
-#include <org/allbinary/util/CircularIndexUtil.h>
 #endif
 #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
@@ -145,11 +124,8 @@ private: NullRotationAnimationFactory();
 #if __has_include("org/allbinary/animation/RotationAnimation.h")
 #include "org/allbinary/animation/RotationAnimation.h"
 #endif
-#if __has_include("org/allbinary/animation/NullRotationAnimation.h")
-#include "org/allbinary/animation/NullRotationAnimation.h"
-#endif
-#if __has_include("org/allbinary/animation/IndexedAnimationBehavior.h")
-#include "org/allbinary/animation/IndexedAnimationBehavior.h"
+#if __has_include("org/allbinary/animation/NullRotationAnimation2.h")
+#include "org/allbinary/animation/NullRotationAnimation2.h"
 #endif
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

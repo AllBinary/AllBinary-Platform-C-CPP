@@ -46,4 +46,5 @@ void ErrorData_staticInit(void);
 void ErrorData_register(void);
 
 
+
 #endif // ORG_ALLBINARY_BUSINESS_ERROR_ERRORDATA_H

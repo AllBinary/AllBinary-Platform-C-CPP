@@ -137,4 +137,5 @@ static inline int32_t LayerInterface_getType(void* this) {
 #define LayerInterface_setPosition PositionInterface_setPosition
 
 
+
 #endif // ORG_ALLBINARY_LAYER_LAYERINTERFACE_H

@@ -31,6 +31,7 @@ void DropLayerFactory_register(void) {
     }
     registered = true;
     java_register_class("DropLayerFactory", nullptr);
+    java_register_method("DropLayerFactory", "<new>", (void*) DropLayerFactory_new);
     java_register_method("DropLayerFactory", "clear", (void*) DropLayerFactory_clear);
     java_register_method("DropLayerFactory", "getSize", (void*) DropLayerFactory_getSize);
     java_register_method("DropLayerFactory", "getRandomInstance", (void*) DropLayerFactory_getRandomInstance);

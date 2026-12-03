@@ -67,10 +67,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#elif __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#elif __has_include("AnimationBehaviorFactory.h")
+#include "AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimation.h")
 #include "org/allbinary/animation/VectorAnimation.h"
+#elif __has_include("VectorAnimation.h")
+#include "VectorAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 
 VectorAnimationInterfaceFactory::VectorAnimationInterfaceFactory(std::vector<std::vector<std::vector<int32_t>>> currentPoints, BasicColor* basicColor, AnimationBehaviorFactory* animationBehaviorFactory) : basicColor(BasicColorFactory::getInstance()->WHITE){
@@ -93,7 +109,6 @@ this->animationBehaviorFactory= animationBehaviorFactory;
                         
                         
                         return new VectorAnimation(this->currentPoints, this->getBasicColorP(), this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 
@@ -111,7 +126,6 @@ this->basicColor= basicColor;
                         
                         
                         return this->basicColor;
-    
 }
 
 

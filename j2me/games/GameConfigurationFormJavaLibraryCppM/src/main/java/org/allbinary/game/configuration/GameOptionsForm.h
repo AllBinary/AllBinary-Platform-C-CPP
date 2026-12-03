@@ -45,6 +45,7 @@ class Command;
 class CommandListener;
 class Item;
 class TextField;
+class MIDPUtil;
 class GameCommandsFactory;
 class GameFeatureChoiceGroups;
 class GameFeatureFormUtil;
@@ -57,7 +58,6 @@ class BasicColor;
 class MyCommandsFactory;
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
 class OrientationData;
-class MEUtil;
 class StringMaker;
 class AbeClientInformationInterface;
 class BasicArrayList;
@@ -82,12 +82,36 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameConfigurationTextInput;
+        #if !__has_include("org/allbinary/game/configuration/GameConfigurationTextInput.h") && __has_include("GameConfigurationTextInput.h")
+#include "GameConfigurationTextInput.h"
+#else
+class GameConfigurationTextInput;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h") && __has_include("GameConfigurationSingleton.h")
+#include "GameConfigurationSingleton.h"
+#else
 class GameConfigurationSingleton;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfiguration.h") && __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#else
 class GameConfiguration;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfigurationGauge.h") && __has_include("GameConfigurationGauge.h")
+#include "GameConfigurationGauge.h"
+#else
 class GameConfigurationGauge;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfigurationUtil.h") && __has_include("GameConfigurationUtil.h")
+#include "GameConfigurationUtil.h"
+#else
 class GameConfigurationUtil;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfigurationCentral.h") && __has_include("GameConfigurationCentral.h")
+#include "GameConfigurationCentral.h"
+#else
 class GameConfigurationCentral;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -95,7 +119,7 @@ class GameConfigurationCentral;
         
 class GameOptionsForm: public CommandForm {
 
-    private: MEUtil* meUtil;
+    private: MIDPUtil* meUtil;
 
 public: GameOptionsForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor);
 
@@ -114,6 +138,7 @@ public: GameOptionsForm(CommandListener* commandListener, std::string title, Bas
                 //@Throws(Exception.constructor)
             
     public: void save(AbeClientInformationInterface* abeClientInformation);
+
 
 };
 
@@ -139,6 +164,9 @@ public: GameOptionsForm(CommandListener* commandListener, std::string title, Bas
 #endif
 #if __has_include(<javax/microedition/lcdui/TextField.h>)
 #include <javax/microedition/lcdui/TextField.h>
+#endif
+#if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
 #endif
 #if __has_include(<org/allbinary/game/commands/GameCommandsFactory.h>)
 #include <org/allbinary/game/commands/GameCommandsFactory.h>
@@ -175,9 +203,6 @@ public: GameOptionsForm(CommandListener* commandListener, std::string title, Bas
 #endif
 #if __has_include(<org/allbinary/input/gyro/OrientationData.h>)
 #include <org/allbinary/input/gyro/OrientationData.h>
-#endif
-#if __has_include(<org/allbinary/logic/MEUtil.h>)
-#include <org/allbinary/logic/MEUtil.h>
 #endif
 #if __has_include(<org/allbinary/logic/string/StringMaker.h>)
 #include <org/allbinary/logic/string/StringMaker.h>

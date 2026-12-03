@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/ABTextItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/ABTextItem.h")
+#include "org/allbinary/graphics/form/item/ABTextItem.h"
+#elif __has_include("ABTextItem.h")
+#include "ABTextItem.h"
+#endif
 
 
 CommandTextItem::CommandTextItem(Command* command, int32_t layout, std::string altText, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : ABTextItem(command->getLabel(), layout, altText, backgroundBasicColor, foregroundBasicColor){
@@ -81,7 +85,6 @@ this->command= command;
                         
                         
                         return true;
-    
 }
 
 
@@ -93,7 +96,6 @@ this->command= command;
                         
                         
                         return this->command;
-    
 }
 
 

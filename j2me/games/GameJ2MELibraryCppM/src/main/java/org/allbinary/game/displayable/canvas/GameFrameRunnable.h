@@ -58,7 +58,11 @@ class GameTickTimeDelayHelperFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h") && __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#else
 class AllBinaryGameCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -77,6 +81,7 @@ public: GameFrameRunnable(AllBinaryGameCanvas* allBinaryGameCanvas);
     private: GameTickTimeDelayHelper* gameTickTimeDelayHelper;
 
     public: void run();
+
 
 };
 

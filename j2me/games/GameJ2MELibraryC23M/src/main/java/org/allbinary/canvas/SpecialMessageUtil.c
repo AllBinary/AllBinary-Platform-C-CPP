@@ -46,6 +46,7 @@ void SpecialMessageUtil_register(void) {
     }
     registered = true;
     java_register_class("SpecialMessageUtil", nullptr);
+    java_register_method("SpecialMessageUtil", "<new>", (void*) SpecialMessageUtil_new);
     java_register_method("SpecialMessageUtil", "get", (void*) SpecialMessageUtil_get);
 }
 

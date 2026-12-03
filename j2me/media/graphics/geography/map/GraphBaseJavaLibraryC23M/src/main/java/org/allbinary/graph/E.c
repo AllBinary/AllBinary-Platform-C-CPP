@@ -21,6 +21,7 @@ void E_register(void) {
     }
     registered = true;
     java_register_class("E", nullptr);
+    java_register_method("E", "<new>", (void*) E_new);
     java_register_method("E", "newInstance", (void*) E_newInstance);
 }
 

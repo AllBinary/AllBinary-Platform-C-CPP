@@ -24,6 +24,7 @@ void DemoLimitedCommandTextItemArrayFactory_register(void) {
     }
     registered = true;
     java_register_class("DemoLimitedCommandTextItemArrayFactory", nullptr);
+    java_register_method("DemoLimitedCommandTextItemArrayFactory", "<new>", (void*) DemoLimitedCommandTextItemArrayFactory_new);
     java_register_method("DemoLimitedCommandTextItemArrayFactory", "getCommandTextItemArrayFactory", (void*) DemoLimitedCommandTextItemArrayFactory_getCommandTextItemArrayFactory);
 }
 

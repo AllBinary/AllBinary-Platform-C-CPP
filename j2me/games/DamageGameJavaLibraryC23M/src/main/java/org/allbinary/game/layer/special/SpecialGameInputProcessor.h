@@ -28,9 +28,6 @@
 typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
 typedef struct GameInputProcessor GameInputProcessor;
 #include "org/allbinary/game/input/GameInputProcessor.h"
-#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
-#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
-#endif
 
 typedef struct SpecialGameInputProcessor SpecialGameInputProcessor;
 struct SpecialGameInputProcessor {
@@ -66,6 +63,10 @@ void SpecialGameInputProcessor_init(SpecialGameInputProcessor* this, CollidableD
 void SpecialGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SpecialGameInputProcessor_register(void);
+
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALGAMEINPUTPROCESSOR_H

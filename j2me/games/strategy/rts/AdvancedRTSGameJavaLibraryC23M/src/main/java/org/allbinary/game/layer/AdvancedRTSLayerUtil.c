@@ -52,7 +52,7 @@ AdvancedRTSLayerUtil* AdvancedRTSLayerUtil_getInstance(void) {
 
 ABHashtable* AdvancedRTSLayerUtil_createFakeRTSLayerHashtable(AdvancedRTSLayerUtil* this, BaseRaceTrackGeographicMap* baseRaceTrackGeographicMap) {
         ABHashtable* hashtable = RTSLayerUtil_createFakeRTSLayerHashtable(RTSLayerUtil_getInstance(), baseRaceTrackGeographicMap);
-        ABHashtable_put(hashtable, (WorkWaypoint_staticInit(), WorkWaypoint_ID), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 50));
+        Hashtable_put(hashtable, (WorkWaypoint_staticInit(), WorkWaypoint_ID), SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 50));
         return hashtable;
 }
 

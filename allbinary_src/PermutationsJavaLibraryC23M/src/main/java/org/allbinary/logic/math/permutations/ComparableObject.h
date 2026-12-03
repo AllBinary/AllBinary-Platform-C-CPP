@@ -44,4 +44,5 @@ void ComparableObject_staticInit(void);
 void ComparableObject_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_PERMUTATIONS_COMPARABLEOBJECT_H

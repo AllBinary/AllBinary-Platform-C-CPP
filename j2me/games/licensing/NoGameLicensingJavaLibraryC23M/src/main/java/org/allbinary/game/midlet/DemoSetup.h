@@ -43,4 +43,5 @@ void DemoSetup_staticInit(void);
 void DemoSetup_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_DEMOSETUP_H

@@ -60,7 +60,11 @@ class TimeDelayHelper;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
+#if !__has_include("org/allbinary/animation/caption/CaptionAnimation.h") && __has_include("CaptionAnimation.h")
+#include "CaptionAnimation.h"
+#else
 class CaptionAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -85,6 +89,7 @@ public: CaptionAnimationHelper(Animation* captionAnimation, int32_t captionDx, i
     public: void update(std::string message, BasicColor* basicColor);
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+
 
 };
 

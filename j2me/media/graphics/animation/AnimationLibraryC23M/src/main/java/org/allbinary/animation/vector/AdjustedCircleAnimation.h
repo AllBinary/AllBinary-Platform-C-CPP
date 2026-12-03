@@ -121,4 +121,5 @@ void AdjustedCircleAnimation_staticInit(void);
 void AdjustedCircleAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTOR_ADJUSTEDCIRCLEANIMATION_H

@@ -71,6 +71,7 @@ public: TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory();
 
     public: bool isFeature();
 
+
 };
 
             

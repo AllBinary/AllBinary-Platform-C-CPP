@@ -51,4 +51,5 @@ void RendererStateFactory_staticInit(void);
 void RendererStateFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_RENDERERSTATEFACTORY_H

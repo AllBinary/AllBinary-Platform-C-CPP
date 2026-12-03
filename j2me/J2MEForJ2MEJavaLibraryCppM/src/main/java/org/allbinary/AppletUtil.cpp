@@ -68,7 +68,6 @@ AppletUtil::AppletUtil(){
                         
                         
                         return false;
-    
 }
 
 

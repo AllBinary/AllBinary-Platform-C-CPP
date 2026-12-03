@@ -60,7 +60,11 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/score/HighScoresInterface.h"
+#if !__has_include("org/allbinary/game/score/HighScore.h") && __has_include("HighScore.h")
+#include "HighScore.h"
+#else
 class HighScore;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+        #if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
+#include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#elif __has_include("HighScoresCanvasInputProcessor.h")
+#include "HighScoresCanvasInputProcessor.h"
+#endif
 
 //Interface - declared in the header
 

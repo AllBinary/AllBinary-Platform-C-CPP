@@ -55,9 +55,21 @@ class AbeClientInformationInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class J2MEKeyFactory;
+        #if !__has_include("org/allbinary/game/input/J2MEKeyFactory.h") && __has_include("J2MEKeyFactory.h")
+#include "J2MEKeyFactory.h"
+#else
+class J2MEKeyFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/GameKeyFactory.h") && __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#else
 class GameKeyFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/Input.h") && __has_include("Input.h")
+#include "Input.h"
+#else
 class Input;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +86,7 @@ public: J2MEGameInputMapping();
     public: bool isDelete(Input* input);
 
     public: bool isSystemInput(Input* input);
+
 
 };
 

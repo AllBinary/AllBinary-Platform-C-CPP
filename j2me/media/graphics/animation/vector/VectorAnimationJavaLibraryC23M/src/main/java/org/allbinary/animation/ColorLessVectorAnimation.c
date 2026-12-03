@@ -44,6 +44,6 @@ ColorLessVectorAnimation* ColorLessVectorAnimation_new(int32_t*** currentPoints,
 
 
 void ColorLessVectorAnimation_paintXY(ColorLessVectorAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        VectorAnimation_paintVectors(this, graphics, x, y);
+        VectorAnimation_paintVectors((void*) this, graphics, x, y);
 }
 

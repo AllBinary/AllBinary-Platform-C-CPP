@@ -25,6 +25,7 @@ void OptimizedTickableLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("OptimizedTickableLayerProcessor", "LayerProcessor");
+    java_register_method("OptimizedTickableLayerProcessor", "<new>", (void*) OptimizedTickableLayerProcessor_new);
     java_register_method("OptimizedTickableLayerProcessor", "processAt", (void*) OptimizedTickableLayerProcessor_processAt);
     java_register_method("OptimizedTickableLayerProcessor", "isProcessorLayer", (void*) OptimizedTickableLayerProcessor_isProcessorLayer);
 }

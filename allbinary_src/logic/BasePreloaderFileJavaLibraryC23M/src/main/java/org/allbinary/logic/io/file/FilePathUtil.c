@@ -23,6 +23,7 @@ void FilePathUtil_register(void) {
     }
     registered = true;
     java_register_class("FilePathUtil", nullptr);
+    java_register_method("FilePathUtil", "<new>", (void*) FilePathUtil_new);
 }
 
 

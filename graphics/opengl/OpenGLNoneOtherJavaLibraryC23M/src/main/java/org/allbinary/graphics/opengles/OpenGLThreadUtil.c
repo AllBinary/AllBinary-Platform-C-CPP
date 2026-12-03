@@ -24,6 +24,7 @@ void OpenGLThreadUtil_register(void) {
     }
     registered = true;
     java_register_class("OpenGLThreadUtil", nullptr);
+    java_register_method("OpenGLThreadUtil", "<new>", (void*) OpenGLThreadUtil_new);
     java_register_method("OpenGLThreadUtil", "set", (void*) OpenGLThreadUtil_set);
     java_register_method("OpenGLThreadUtil", "onPause", (void*) OpenGLThreadUtil_onPause);
     java_register_method("OpenGLThreadUtil", "onResume", (void*) OpenGLThreadUtil_onResume);

@@ -51,4 +51,5 @@ void PlayerType_staticInit(void);
 void PlayerType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PLAYERTYPE_H

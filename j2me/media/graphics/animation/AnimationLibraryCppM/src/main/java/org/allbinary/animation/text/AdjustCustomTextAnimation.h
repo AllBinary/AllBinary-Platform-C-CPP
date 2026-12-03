@@ -76,6 +76,7 @@ public: AdjustCustomTextAnimation(std::string text, int32_t fontSize, int32_t dx
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

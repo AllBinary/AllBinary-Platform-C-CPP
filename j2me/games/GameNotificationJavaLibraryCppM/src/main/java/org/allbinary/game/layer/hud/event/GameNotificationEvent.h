@@ -92,6 +92,7 @@ public: template<typename BoxElement> GameNotificationEvent(const std::vector<Bo
 
     public: void setBasicColorP(BasicColor* basicColor);
 
+
 };
 
             

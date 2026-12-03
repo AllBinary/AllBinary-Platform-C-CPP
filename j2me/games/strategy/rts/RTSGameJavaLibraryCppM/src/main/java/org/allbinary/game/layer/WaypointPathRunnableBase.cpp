@@ -72,8 +72,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+        #if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
+#include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#elif __has_include("NullPathFindingLayer.h")
+#include "NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
 
 
 WaypointPathRunnableBase::WaypointPathRunnableBase() : layerDistanceUtil(LayerDistanceUtil::getInstance()), pathFindingLayer(NullPathFindingLayer::NULL_PATH_FINDING_LAYER), targetPathFindingLayer(NullPathFindingLayer::NULL_PATH_FINDING_LAYER), priorityP(Integer.MAX_VALUE) {
@@ -87,7 +95,6 @@ WaypointPathRunnableBase::WaypointPathRunnableBase() : layerDistanceUtil(LayerDi
                         
                         
                         return this->runningP;
-    
 }
 
 
@@ -146,7 +153,6 @@ this->priorityP= distanceCategory;
                         
                         
                         return this->targetPathFindingLayer;
-    
 }
 
 
@@ -164,7 +170,6 @@ this->pathFindingLayer= unitLayer;
                         
                         
                         return this->priorityP;
-    
 }
 
 
@@ -176,7 +181,6 @@ this->pathFindingLayer= unitLayer;
                         
                         
                         return true;
-    
 }
 
 

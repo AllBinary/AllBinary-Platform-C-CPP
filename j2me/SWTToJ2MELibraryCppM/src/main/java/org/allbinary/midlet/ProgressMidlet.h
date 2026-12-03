@@ -61,8 +61,16 @@ class ThreadPool;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/midlet/AllBinaryMidlet.h"
+#if !__has_include("org/allbinary/midlet/MidletExitProcessorFactory.h") && __has_include("MidletExitProcessorFactory.h")
+#include "MidletExitProcessorFactory.h"
+#else
 class MidletExitProcessorFactory;
+#endif
+#if !__has_include("org/allbinary/midlet/ExitRunnable.h") && __has_include("ExitRunnable.h")
+#include "ExitRunnable.h"
+#else
 class ExitRunnable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -79,6 +87,7 @@ public: ProgressMidlet(ClientInformationFactory* clientInformationFactory);
     public: void preInit();
 
     /*protected*/ public: void exitProgress(bool isProgress);
+
 
 };
 

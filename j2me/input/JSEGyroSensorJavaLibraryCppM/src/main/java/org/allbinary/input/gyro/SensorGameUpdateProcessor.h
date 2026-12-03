@@ -58,7 +58,11 @@ class AccelerometerSensorFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GyroSensorFactory;
+        #if !__has_include("org/allbinary/input/gyro/GyroSensorFactory.h") && __has_include("GyroSensorFactory.h")
+#include "GyroSensorFactory.h"
+#else
+class GyroSensorFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

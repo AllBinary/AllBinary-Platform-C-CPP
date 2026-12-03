@@ -28,9 +28,6 @@
 typedef struct ScoreHudWidget ScoreHudWidget;
 typedef struct Scoreable Scoreable;
 #include "org/allbinary/game/score/Scoreable.h"
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h")
-#include "org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h"
-#endif
 
 typedef struct ScoreableAddOnlyForHud ScoreableAddOnlyForHud;
 struct ScoreableAddOnlyForHud {
@@ -60,6 +57,10 @@ ScoreHudWidget* ScoreableAddOnlyForHud_getScoreHudWidget(ScoreableAddOnlyForHud*
 void ScoreableAddOnlyForHud_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScoreableAddOnlyForHud_register(void);
+
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h")
+#include "org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_SCORE_SCOREABLEADDONLYFORHUD_H

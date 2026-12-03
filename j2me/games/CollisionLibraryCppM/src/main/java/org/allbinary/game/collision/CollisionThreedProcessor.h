@@ -51,6 +51,7 @@ class CollisionThreedProcessor: public CollisionProcessor {
         
     public: bool isCollision(AllBinaryLayer* myLayer, AllBinaryLayer* myLayer2);
 
+
 };
 
             

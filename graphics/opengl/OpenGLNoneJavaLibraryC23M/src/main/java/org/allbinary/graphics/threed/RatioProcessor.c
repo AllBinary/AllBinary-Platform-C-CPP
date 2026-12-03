@@ -19,6 +19,7 @@ void RatioProcessor_register(void) {
     }
     registered = true;
     java_register_class("RatioProcessor", nullptr);
+    java_register_method("RatioProcessor", "<new>", (void*) RatioProcessor_new);
     java_register_method("RatioProcessor", "setCustom", (void*) RatioProcessor_setCustom);
 }
 

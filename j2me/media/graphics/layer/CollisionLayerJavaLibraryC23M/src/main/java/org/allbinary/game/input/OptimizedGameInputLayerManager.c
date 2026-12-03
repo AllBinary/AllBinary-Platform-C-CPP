@@ -20,6 +20,7 @@ void OptimizedGameInputLayerManager_register(void) {
     }
     registered = true;
     java_register_class("OptimizedGameInputLayerManager", "LayerManager");
+    java_register_method("OptimizedGameInputLayerManager", "<new>", (void*) OptimizedGameInputLayerManager_new);
 }
 
 

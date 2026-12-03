@@ -53,7 +53,11 @@ class SoftwareInformation;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameAdStateBase;
+        #if !__has_include("org/allbinary/business/advertisement/GameAdStateBase.h") && __has_include("GameAdStateBase.h")
+#include "GameAdStateBase.h"
+#else
+class GameAdStateBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

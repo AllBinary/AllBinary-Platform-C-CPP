@@ -57,7 +57,11 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicGraphicsPipeline;
+        #if !__has_include("org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h") && __has_include("BasicGraphicsPipeline.h")
+#include "BasicGraphicsPipeline.h"
+#else
+class BasicGraphicsPipeline;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

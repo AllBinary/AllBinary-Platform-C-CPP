@@ -38,21 +38,22 @@
         
             #include "java/lang/Exception.h"
         
-class SWT;
-class Canvas;
-class Composite;
-class GC;
-class ImageData;
+class EclipseSWT;
+class EclipseCanvas;
+class EclipseComposite;
+class EclipseGC;
+class EclipseImageData;
 class LogUtil;
 class CommonSeps;
 class CommonStrings;
 class StringMaker;
 class CommonLabels;
-class PaintEvent;
-class PaintListener;
-class Transform;
-class Display;
+class EclipsePaintEvent;
+class EclipsePaintListener;
+class EclipseTransform;
+class EclipseDisplay;
 class BareMain;
+class EclipseImage;
 
 
 
@@ -71,8 +72,7 @@ class BareMain;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Image;
-
+        
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -98,35 +98,35 @@ class ImageUtil
 
 private: ImageUtil();
 
-    public: org::eclipse::swt::graphics::Image* create(int32_t width, int32_t height);
+    public: EclipseImage* create(int32_t width, int32_t height);
 
                 //@Throws(Exception.constructor)
             
-    public: std::vector<org::eclipse::swt::graphics::Image*> createBufferedImage(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray, int32_t percent, bool scale);
+    public: std::vector<EclipseImage*> createBufferedImage(std::vector<EclipseImage*> bufferedImageArray, int32_t percent, bool scale);
 
                 //@Throws(Exception.constructor)
             
-    public: std::vector<org::eclipse::swt::graphics::Image*> createBufferedImage2(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray, float percent, bool scale);
+    public: std::vector<EclipseImage*> createBufferedImage2(std::vector<EclipseImage*> bufferedImageArray, float percent, bool scale);
 
                 //@Throws(Exception.constructor)
             
-    public: std::vector<org::eclipse::swt::graphics::Image*> createBufferedImage3(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray, int32_t width, int32_t height, bool scale);
+    public: std::vector<EclipseImage*> createBufferedImage3(std::vector<EclipseImage*> bufferedImageArray, int32_t width, int32_t height, bool scale);
 
                 //@Throws(Exception.constructor)
             
-    public: org::eclipse::swt::graphics::Image* createBufferedImage4(org::eclipse::swt::graphics::Image* bufferedImage, int32_t newWidth, int32_t newHeight);
+    public: EclipseImage* createBufferedImage4(EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight);
 
                 //@Throws(Exception.constructor)
             
-    public: org::eclipse::swt::graphics::Image* createBufferedImage5(org::eclipse::swt::graphics::Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale);
+    public: EclipseImage* createBufferedImage5(EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale);
 
                 //@Throws(Exception.constructor)
             
-    public: org::eclipse::swt::graphics::Image* createBufferedImage6(org::eclipse::swt::graphics::Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate);
+    public: EclipseImage* createBufferedImage6(EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate);
 
-    public: Canvas* drawTransformedImage(org::eclipse::swt::graphics::Image* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height);
+    public: EclipseCanvas* drawTransformedImage(EclipseImage* image, EclipseComposite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height);
 
-    public: std::string toString(org::eclipse::swt::graphics::Image* bufferedImage);
+    public: std::string toString(EclipseImage* bufferedImage);
 
 };
 
@@ -138,20 +138,20 @@ private: ImageUtil();
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H_COMPLETE)
         #define ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H_COMPLETE
-        #if __has_include(<org/eclipse/swt/SWT.h>)
-#include <org/eclipse/swt/SWT.h>
+        #if __has_include(<org/eclipse/swt/EclipseSWT.h>)
+#include <org/eclipse/swt/EclipseSWT.h>
 #endif
-#if __has_include(<org/eclipse/swt/widgets/Canvas.h>)
-#include <org/eclipse/swt/widgets/Canvas.h>
+#if __has_include(<org/eclipse/swt/widgets/EclipseCanvas.h>)
+#include <org/eclipse/swt/widgets/EclipseCanvas.h>
 #endif
-#if __has_include(<org/eclipse/swt/widgets/Composite.h>)
-#include <org/eclipse/swt/widgets/Composite.h>
+#if __has_include(<org/eclipse/swt/widgets/EclipseComposite.h>)
+#include <org/eclipse/swt/widgets/EclipseComposite.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/GC.h>)
-#include <org/eclipse/swt/graphics/GC.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseGC.h>)
+#include <org/eclipse/swt/graphics/EclipseGC.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/ImageData.h>)
-#include <org/eclipse/swt/graphics/ImageData.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseImageData.h>)
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
 #endif
 #if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
 #include <org/allbinary/logic/communication/log/LogUtil.h>
@@ -168,23 +168,23 @@ private: ImageUtil();
 #if __has_include(<org/allbinary/string/CommonLabels.h>)
 #include <org/allbinary/string/CommonLabels.h>
 #endif
-#if __has_include(<org/eclipse/swt/events/PaintEvent.h>)
-#include <org/eclipse/swt/events/PaintEvent.h>
+#if __has_include(<org/eclipse/swt/events/EclipsePaintEvent.h>)
+#include <org/eclipse/swt/events/EclipsePaintEvent.h>
 #endif
-#if __has_include(<org/eclipse/swt/events/PaintListener.h>)
-#include <org/eclipse/swt/events/PaintListener.h>
+#if __has_include(<org/eclipse/swt/events/EclipsePaintListener.h>)
+#include <org/eclipse/swt/events/EclipsePaintListener.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/Transform.h>)
-#include <org/eclipse/swt/graphics/Transform.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseTransform.h>)
+#include <org/eclipse/swt/graphics/EclipseTransform.h>
 #endif
-#if __has_include(<org/eclipse/swt/widgets/Display.h>)
-#include <org/eclipse/swt/widgets/Display.h>
+#if __has_include(<org/eclipse/swt/widgets/EclipseDisplay.h>)
+#include <org/eclipse/swt/widgets/EclipseDisplay.h>
 #endif
 #if __has_include(<org/microemu/app/BareMain.h>)
 #include <org/microemu/app/BareMain.h>
 #endif
-#if __has_include("org/allbinary/media/image/Image.h")
-#include "org/allbinary/media/image/Image.h"
+#if __has_include(<org/eclipse/swt/graphics/EclipseImage.h>)
+#include <org/eclipse/swt/graphics/EclipseImage.h>
 #endif
 
         #endif

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h"
+        #if __has_include("org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h")
+#include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h"
+#elif __has_include("MotionGestureConfiguration.h")
+#include "MotionGestureConfiguration.h"
+#endif
 
 auto MotionGestureConfigurationFactory::config_owner() -> MotionGestureConfiguration* { static std::unique_ptr<MotionGestureConfiguration> value(new MotionGestureConfiguration()); return value.get(); }
 MotionGestureConfiguration* MotionGestureConfigurationFactory::config = MotionGestureConfigurationFactory::config_owner();
@@ -71,7 +75,6 @@ MotionGestureConfigurationFactory::MotionGestureConfigurationFactory(){
                         
                         
                         return MotionGestureConfigurationFactory::config;
-    
 }
 
 

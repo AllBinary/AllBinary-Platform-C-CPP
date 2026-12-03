@@ -81,7 +81,6 @@ CanvasUtil::CanvasUtil(){
                         
                         
                         return commonPhoneStrings->UP;
-    
 
                                     }
                                 
@@ -96,7 +95,6 @@ CanvasUtil::CanvasUtil(){
                         
                         
                         return commonPhoneStrings->DOWN;
-    
 
                                     }
                                 
@@ -111,7 +109,6 @@ CanvasUtil::CanvasUtil(){
                         
                         
                         return commonPhoneStrings->RIGHT;
-    
 
                                     }
                                 
@@ -126,7 +123,6 @@ CanvasUtil::CanvasUtil(){
                         
                         
                         return commonPhoneStrings->LEFT;
-    
 
                                     }
                                 
@@ -141,7 +137,6 @@ CanvasUtil::CanvasUtil(){
                         
                         
                         return commonPhoneStrings->FIRE;
-    
 
                                     }
                                 
@@ -152,7 +147,6 @@ CanvasUtil::CanvasUtil(){
                         
                         
                         return "UNKNOWN KEY";
-    
 }
 
 

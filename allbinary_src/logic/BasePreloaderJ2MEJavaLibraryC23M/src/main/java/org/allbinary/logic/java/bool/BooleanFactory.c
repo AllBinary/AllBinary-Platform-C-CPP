@@ -22,6 +22,7 @@ void BooleanFactory_register(void) {
     }
     registered = true;
     java_register_class("BooleanFactory", nullptr);
+    java_register_method("BooleanFactory", "<new>", (void*) BooleanFactory_new);
     java_register_method("BooleanFactory", "toStringb", (void*) BooleanFactory_toStringb);
 }
 

@@ -38,6 +38,7 @@ void SolarisOperatingSystemFactory_register(void) {
     }
     registered = true;
     java_register_class("SolarisOperatingSystemFactory", nullptr);
+    java_register_method("SolarisOperatingSystemFactory", "<new>", (void*) SolarisOperatingSystemFactory_new);
     java_register_method("SolarisOperatingSystemFactory", "getOperatingSystemInstance", (void*) SolarisOperatingSystemFactory_getOperatingSystemInstance);
 }
 

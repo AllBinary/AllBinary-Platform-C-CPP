@@ -40,4 +40,5 @@ static inline Health* HealthInterfaceCompositeInterface_getHealthInterface(void*
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHINTERFACECOMPOSITEINTERFACE_H

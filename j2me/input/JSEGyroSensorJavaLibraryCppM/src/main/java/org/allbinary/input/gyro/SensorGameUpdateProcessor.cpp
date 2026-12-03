@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/gyro/GyroSensorFactory.h"
+        #if __has_include("org/allbinary/input/gyro/GyroSensorFactory.h")
+#include "org/allbinary/input/gyro/GyroSensorFactory.h"
+#elif __has_include("GyroSensorFactory.h")
+#include "GyroSensorFactory.h"
+#endif
 
 
 SensorGameUpdateProcessor::SensorGameUpdateProcessor() {
@@ -88,7 +92,6 @@ this->inputSensor= inputSensor;
                         
                         
                         return this->inputSensor;
-    
 }
 
 
@@ -116,7 +119,6 @@ this->inputSensor= inputSensor;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -128,7 +130,6 @@ this->inputSensor= inputSensor;
                         
                         
                         return true;
-    
 
                         }
                             

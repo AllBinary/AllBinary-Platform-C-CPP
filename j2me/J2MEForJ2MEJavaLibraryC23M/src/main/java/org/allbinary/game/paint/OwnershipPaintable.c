@@ -36,6 +36,7 @@ void OwnershipPaintable_register(void) {
     }
     registered = true;
     java_register_class("OwnershipPaintable", "Paintable");
+    java_register_method("OwnershipPaintable", "<new>", (void*) OwnershipPaintable_new);
     java_register_method("OwnershipPaintable", "updateMeasurement", (void*) OwnershipPaintable_updateMeasurement);
     java_register_method("OwnershipPaintable", "setBasicColorP", (void*) OwnershipPaintable_setBasicColorP);
     java_register_method("OwnershipPaintable", "getBasicColorP", (void*) OwnershipPaintable_getBasicColorP);

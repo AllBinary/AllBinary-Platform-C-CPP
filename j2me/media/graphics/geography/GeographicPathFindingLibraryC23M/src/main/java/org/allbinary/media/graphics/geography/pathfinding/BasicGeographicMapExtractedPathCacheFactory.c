@@ -60,7 +60,7 @@ BasicGeographicMapExtractedPathCacheFactory* BasicGeographicMapExtractedPathCach
 void BasicGeographicMapExtractedPathCacheFactory_initMethod(BasicGeographicMapExtractedPathCacheFactory* this, int32_t maxConcurrentPaths, int32_t maxPaths) {
         if (maxConcurrentPaths != this->maxConcurrentPaths) {
             for (int32_t index = maxConcurrentPaths; index >= this->maxConcurrentPaths; index--) {
-                JAVA_CALL(this->base.list, add, BasicArrayListS_new(maxPaths));
+                BasicArrayList_add(this->base.list, BasicArrayListS_new(maxPaths));
             }
             this->maxConcurrentPaths = maxConcurrentPaths;
         }
@@ -69,8 +69,8 @@ void BasicGeographicMapExtractedPathCacheFactory_initMethod(BasicGeographicMapEx
 
 
 BasicArrayList* BasicGeographicMapExtractedPathCacheFactory_getPath(BasicGeographicMapExtractedPathCacheFactory* this) {
-        if (JAVA_CALL(this->base.list, size) > 0) {
-            return ((BasicArrayList*) JAVA_CALL(this->base.list, removeAt, 0));
+        if (BasicArrayList_size(this->base.list) > 0) {
+            return ((BasicArrayList*) BasicArrayList_removeAt(this->base.list, 0));
         } else {
             return BasicArrayListS_new(this->maxPaths);
         }
@@ -79,6 +79,6 @@ BasicArrayList* BasicGeographicMapExtractedPathCacheFactory_getPath(BasicGeograp
 
 void BasicGeographicMapExtractedPathCacheFactory_release(BasicGeographicMapExtractedPathCacheFactory* this, BasicArrayList* list) {
         BasicArrayList_clear(list);
-        JAVA_CALL(this->base.list, add, list);
+        BasicArrayList_add(this->base.list, list);
 }
 

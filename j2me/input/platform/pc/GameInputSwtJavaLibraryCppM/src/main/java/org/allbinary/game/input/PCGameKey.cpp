@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/Input.h"
+        #if __has_include("org/allbinary/game/input/Input.h")
+#include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
 
 
 PCGameKey::PCGameKey(int32_t keyCode, std::string name) : Input(keyCode, name){
@@ -89,7 +97,6 @@ PCGameKey::PCGameKey(int32_t keyCode, std::string name) : Input(keyCode, name){
                         
                         
                         return JavaString::valueOf("PCGameKey: ") +JavaString::valueOf(Input::toString());
-    
 }
 
 
@@ -110,7 +117,6 @@ PCGameKey::PCGameKey(int32_t keyCode, std::string name) : Input(keyCode, name){
                         
                         
                         return input->getName();;
-    
 
                                     }
                                 
@@ -122,7 +128,6 @@ PCGameKey::PCGameKey(int32_t keyCode, std::string name) : Input(keyCode, name){
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 
                         }
                             

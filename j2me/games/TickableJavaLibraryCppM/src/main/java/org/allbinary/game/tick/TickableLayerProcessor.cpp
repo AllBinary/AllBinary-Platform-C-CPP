@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/tick/TickableLayerManager.h"
+        #if __has_include("org/allbinary/game/tick/TickableLayerManager.h")
+#include "org/allbinary/game/tick/TickableLayerManager.h"
+#elif __has_include("TickableLayerManager.h")
+#include "TickableLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/tick/TickableInterface.h")
 #include "org/allbinary/game/tick/TickableInterface.h"
+#elif __has_include("TickableInterface.h")
+#include "TickableInterface.h"
+#endif
 
 
 TickableLayerProcessor::TickableLayerProcessor() : LayerProcessor(new TickableLayerManager()){
@@ -100,7 +108,6 @@ tickableInterface->processTick(allBinaryLayerManager);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -112,7 +119,6 @@ tickableInterface->processTick(allBinaryLayerManager);
                         
                         
                         return false;
-    
 
                         }
                             

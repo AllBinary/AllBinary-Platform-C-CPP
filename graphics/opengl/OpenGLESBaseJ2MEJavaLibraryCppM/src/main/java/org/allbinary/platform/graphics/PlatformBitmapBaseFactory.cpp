@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
+        #if __has_include("org/allbinary/platform/graphics/PlatformBitmapBase.h")
+#include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
+#elif __has_include("PlatformBitmapBase.h")
+#include "PlatformBitmapBase.h"
+#endif
 
 
 PlatformBitmapBaseFactory::PlatformBitmapBaseFactory() {

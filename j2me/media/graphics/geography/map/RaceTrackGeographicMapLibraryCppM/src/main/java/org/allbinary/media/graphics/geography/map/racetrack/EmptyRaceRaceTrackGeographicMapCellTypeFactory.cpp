@@ -58,8 +58,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+#elif __has_include("RaceTrackGeographicMapCellTypeFactory.h")
+#include "RaceTrackGeographicMapCellTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
+#elif __has_include("RaceTrackGeographicMapCellType.h")
+#include "RaceTrackGeographicMapCellType.h"
+#endif
 
 auto EmptyRaceRaceTrackGeographicMapCellTypeFactory::instanceC_owner() -> EmptyRaceRaceTrackGeographicMapCellTypeFactory* { static std::unique_ptr<EmptyRaceRaceTrackGeographicMapCellTypeFactory> value(new EmptyRaceRaceTrackGeographicMapCellTypeFactory()); return value.get(); }
 EmptyRaceRaceTrackGeographicMapCellTypeFactory* EmptyRaceRaceTrackGeographicMapCellTypeFactory::instanceC = EmptyRaceRaceTrackGeographicMapCellTypeFactory::instanceC_owner();
@@ -72,7 +80,6 @@ EmptyRaceRaceTrackGeographicMapCellTypeFactory* EmptyRaceRaceTrackGeographicMapC
                         
                         
                         return EmptyRaceRaceTrackGeographicMapCellTypeFactory::instanceC;
-    
 }
 
 

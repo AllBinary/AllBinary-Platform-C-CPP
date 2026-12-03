@@ -54,7 +54,11 @@ class HighScoresCanvas;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h"
+#if !__has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h") && __has_include("HighScoresCanvasInputProcessor.h")
+#include "HighScoresCanvasInputProcessor.h"
+#else
 class HighScoresCanvasInputProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -49,7 +49,7 @@ class MyFontProcessor;
 class UpdateMyFontProcessor;
 class ABCustomGaugeItem;
 class NullPaintable;
-#include <org/allbinary/graphics/paint/Paintable.h>
+class Paintable;
 #include <org/allbinary/graphics/paint/PaintableInterface.h>
 class PreLogUtil;
 class SmallIntegerSingletonFactory;
@@ -76,34 +76,27 @@ class ThreadPool;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //class ProgressPaintable;
+        #if !__has_include("org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h") && __has_include("ProgressPaintable.h")
+#include "ProgressPaintable.h"
+#else
+class ProgressPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h") && __has_include("ProgressEndListener.h")
+#include "ProgressEndListener.h"
+#else
 class ProgressEndListener;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class ProgressCanvas: public RunnableCanvas, public virtual PaintableInterface, public virtual UpdateMyFontInterface {
-public: class ProgressPaintable;
 
     /*protected*/ public: bool hasPainted= false;
 
     private: BasicColor* backgroundBasicColor;
 
-//inner= member=true isStatic=
-public: class ProgressPaintable: public Paintable {
-
-    public: ProgressCanvas* outer = nullptr;
-
-    public: ProgressCanvas* progressCanvas;
-
-public: ProgressPaintable(ProgressCanvas* progressCanvas);
-
-    public: void paint(Graphics* graphics);
-
-};
-
-            
     public: Paintable* GAUGE_PAINTABLE;
 
     private: const float maxValue = 100.0;
@@ -196,6 +189,7 @@ public: ProgressCanvas(std::string title, BasicColor* backgroundBasicColor, Basi
 
     /*protected*/ public: bool isBackground();
 
+
 };
 
             
@@ -277,6 +271,9 @@ public: ProgressCanvas(std::string title, BasicColor* backgroundBasicColor, Basi
 #endif
 #if __has_include(<org/allbinary/thread/ThreadPool.h>)
 #include <org/allbinary/thread/ThreadPool.h>
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h"
 #endif
 #if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h")
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h"

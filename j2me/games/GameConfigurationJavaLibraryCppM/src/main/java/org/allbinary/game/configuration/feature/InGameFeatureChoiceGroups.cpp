@@ -81,7 +81,6 @@ InGameFeatureChoiceGroups::InGameFeatureChoiceGroups() : hashtable(StdUtil::getI
                         
                         
                         return InGameFeatureChoiceGroups::gameFeatureChoiceGroupsExclusive;
-    
 }
 
 
@@ -93,7 +92,6 @@ InGameFeatureChoiceGroups::InGameFeatureChoiceGroups() : hashtable(StdUtil::getI
                         
                         
                         return InGameFeatureChoiceGroups::gameFeatureChoiceGroupsMultiple;
-    
 }
 
 
@@ -105,7 +103,6 @@ InGameFeatureChoiceGroups::InGameFeatureChoiceGroups() : hashtable(StdUtil::getI
                         
                         
                         return this->hashtable;
-    
 }
 
 

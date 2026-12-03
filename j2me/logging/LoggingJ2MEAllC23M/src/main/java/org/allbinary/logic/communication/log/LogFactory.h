@@ -52,4 +52,5 @@ void LogFactory_staticInit(void);
 void LogFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFACTORY_H

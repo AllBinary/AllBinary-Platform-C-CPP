@@ -45,6 +45,7 @@ void ValidatorBase_register(void) {
     }
     registered = true;
     java_register_class("ValidatorBase", nullptr);
+    java_register_method("ValidatorBase", "<new>", (void*) ValidatorBase_new);
     java_register_method("ValidatorBase", "isValid", (void*) ValidatorBase_isValid);
     java_register_method("ValidatorBase", "validationInfo", (void*) ValidatorBase_validationInfo);
     java_register_method("ValidatorBase", "toHashtable", (void*) ValidatorBase_toHashtable);

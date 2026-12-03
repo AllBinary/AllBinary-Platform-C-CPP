@@ -49,6 +49,7 @@ static inline void SoundInterface_initMethod(void* this) {
     ((__typeof__(((SoundInterface*) nullptr)->init)) java_method_of(this, "init"))(this);
 }
 
+
 #if __has_include("javax/microedition/media/Player.h")
 #include "javax/microedition/media/Player.h"
 #endif

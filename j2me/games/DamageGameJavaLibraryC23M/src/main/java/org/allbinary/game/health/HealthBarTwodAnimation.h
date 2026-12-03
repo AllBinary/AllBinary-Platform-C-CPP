@@ -109,4 +109,5 @@ void HealthBarTwodAnimation_staticInit(void);
 void HealthBarTwodAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBARTWODANIMATION_H

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/SensorAction.h"
+        #if __has_include("org/allbinary/game/layer/SensorAction.h")
+#include "org/allbinary/game/layer/SensorAction.h"
+#elif __has_include("SensorAction.h")
+#include "SensorAction.h"
+#endif
 
 auto SensorActionFactory::instance_owner() -> SensorActionFactory* { static std::unique_ptr<SensorActionFactory> value(new SensorActionFactory()); return value.get(); }
 SensorActionFactory* SensorActionFactory::instance = SensorActionFactory::instance_owner();
@@ -67,7 +71,6 @@ SensorActionFactory* SensorActionFactory::instance = SensorActionFactory::instan
                         
                         
                         return SensorActionFactory::instance;
-    
 }
 
 

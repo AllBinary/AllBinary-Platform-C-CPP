@@ -44,9 +44,6 @@ typedef struct HashtableUtil HashtableUtil;
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/DataInputStream.h"
 #include "java/io/DataOutputStream.h"
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
 #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
 
 typedef struct KeyValuePersistance KeyValuePersistance;
@@ -94,6 +91,10 @@ ABHashtable* KeyValuePersistance_get(KeyValuePersistance* this, int32_t index);
 void KeyValuePersistance_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void KeyValuePersistance_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
 
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"

@@ -70,22 +70,11 @@ void OptimizedAllBinaryCollisionLayerManager_init(OptimizedAllBinaryCollisionLay
 #ifndef OptimizedAllBinaryCollisionLayerManager_paint
 #define OptimizedAllBinaryCollisionLayerManager_paint LayerManager_paint
 #endif
-#ifndef OptimizedAllBinaryCollisionLayerManager_append
-#define OptimizedAllBinaryCollisionLayerManager_append LayerManager_append
-#endif
-#ifndef OptimizedAllBinaryCollisionLayerManager_insert
-#define OptimizedAllBinaryCollisionLayerManager_insert LayerManager_insert
-#endif
-#ifndef OptimizedAllBinaryCollisionLayerManager_remove
-#define OptimizedAllBinaryCollisionLayerManager_remove LayerManager_remove
-#endif
-#ifndef OptimizedAllBinaryCollisionLayerManager_setViewWindow
-#define OptimizedAllBinaryCollisionLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OptimizedAllBinaryCollisionLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OptimizedAllBinaryCollisionLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_GAME_COLLISION_OPTIMIZEDALLBINARYCOLLISIONLAYERMANAGER_H

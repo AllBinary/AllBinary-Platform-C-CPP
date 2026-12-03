@@ -30,9 +30,6 @@ typedef struct NoCompleteMotionGestureInputEventListener NoCompleteMotionGesture
 typedef struct AllBinarySensor AllBinarySensor;
 typedef struct NoAllBinarySensor NoAllBinarySensor;
 typedef struct AccelerometerSensorFactory AccelerometerSensorFactory;
-#if __has_include("org/allbinary/input/AllBinarySensor.h")
-#include "org/allbinary/input/AllBinarySensor.h"
-#endif
 
 typedef struct SensorGameUpdateProcessor SensorGameUpdateProcessor;
 struct SensorGameUpdateProcessor {
@@ -58,6 +55,10 @@ void SensorGameUpdateProcessor_setNoSensors(SensorGameUpdateProcessor* this);
 void SensorGameUpdateProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SensorGameUpdateProcessor_register(void);
+
+#if __has_include("org/allbinary/input/AllBinarySensor.h")
+#include "org/allbinary/input/AllBinarySensor.h"
+#endif
 
 #if __has_include("org/allbinary/input/AllBinarySensor.h")
 #include "org/allbinary/input/AllBinarySensor.h"

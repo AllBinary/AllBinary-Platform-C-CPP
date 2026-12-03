@@ -29,13 +29,7 @@ typedef struct HighScoresHelperBase HighScoresHelperBase;
 typedef struct NullHighScoresSingletonFactory NullHighScoresSingletonFactory;
 typedef struct HighScores HighScores;
 typedef struct CircularIndexUtil CircularIndexUtil;
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 #include "org/allbinary/game/score/HighScoresHelperBase.h"
-#if __has_include("org/allbinary/game/score/HighScores.h")
-#include "org/allbinary/game/score/HighScores.h"
-#endif
 
 typedef struct HighScoresHelper2 HighScoresHelper2;
 struct HighScoresHelper2 {
@@ -68,6 +62,13 @@ void HighScoresHelper2_selectHighScores(HighScoresHelper2* this);
 void HighScoresHelper2_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoresHelper2_register(void);
+
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
+#include "org/allbinary/game/score/HighScores.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPER2_H

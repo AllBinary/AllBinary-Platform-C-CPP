@@ -27,6 +27,7 @@ void KeylessBasicArrayListCache_register(void) {
     }
     registered = true;
     java_register_class("KeylessBasicArrayListCache", "IndexedBasicArrayListCache");
+    java_register_method("KeylessBasicArrayListCache", "<new>", (void*) KeylessBasicArrayListCache_new);
     java_register_method("KeylessBasicArrayListCache", "get", (void*) KeylessBasicArrayListCache_get);
     java_register_method("KeylessBasicArrayListCache", "clear", (void*) KeylessBasicArrayListCache_clear);
     java_register_method("KeylessBasicArrayListCache", "log", (void*) KeylessBasicArrayListCache_log);
@@ -54,9 +55,9 @@ KeylessBasicArrayListCache* KeylessBasicArrayListCache_new(void) {
 BasicArrayList* KeylessBasicArrayListCache_get(KeylessBasicArrayListCache* this) {
         JAVA_TRY {
             if (this->base.index >= BasicArrayList_size(this->base.base.list)) {
-                IndexedBasicArrayListCache_addDefault(this);
+                IndexedBasicArrayListCache_addDefault((void*) this);
             }
-            BasicArrayList* list = ((BasicArrayList*) IndexedBasicArrayListCache_getAt(this, this->base.index++));
+            BasicArrayList* list = ((BasicArrayList*) IndexedBasicArrayListCache_getAt((void*) this, this->base.index++));
             return list;
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->logUtil, this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->GET, e);

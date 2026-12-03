@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CapitalEvent;
+        #if !__has_include("org/allbinary/game/layer/capital/event/CapitalEvent.h") && __has_include("CapitalEvent.h")
+#include "CapitalEvent.h"
+#else
+class CapitalEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

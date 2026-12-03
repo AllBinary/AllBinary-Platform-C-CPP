@@ -18,6 +18,7 @@ void ABHashMap_register(void) {
     }
     registered = true;
     java_register_class("ABHashMap", "HashMap");
+    java_register_method("ABHashMap", "<new>", (void*) ABHashMap_new);
 }
 
 void ABHashMap_init(ABHashMap* this) {

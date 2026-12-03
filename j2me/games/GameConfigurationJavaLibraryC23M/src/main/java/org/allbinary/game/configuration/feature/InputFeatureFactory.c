@@ -25,6 +25,7 @@ void InputFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("InputFeatureFactory", nullptr);
+    java_register_method("InputFeatureFactory", "<new>", (void*) InputFeatureFactory_new);
     java_register_method("InputFeatureFactory", "isSingleKeyProcessing", (void*) InputFeatureFactory_isSingleKeyProcessing);
 }
 

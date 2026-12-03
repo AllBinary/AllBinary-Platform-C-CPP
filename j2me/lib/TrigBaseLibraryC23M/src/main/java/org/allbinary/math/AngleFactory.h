@@ -34,21 +34,9 @@ typedef struct CommonPhoneStrings CommonPhoneStrings;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 // #include "jsinterop/annotations/JsProperty.h"
-#if __has_include("org/allbinary/math/Angle.h")
-#include "org/allbinary/math/Angle.h"
-#endif
-#if __has_include("org/allbinary/math/NamedAngle.h")
-#include "org/allbinary/math/NamedAngle.h"
-#endif
-#if __has_include("org/allbinary/math/FrameUtil.h")
-#include "org/allbinary/math/FrameUtil.h"
-#endif
 
 typedef struct AngleFactory AngleFactory;
 struct AngleFactory {
@@ -85,6 +73,19 @@ void AngleFactory_main(const char** args);
 void AngleFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AngleFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/math/Angle.h")
+#include "org/allbinary/math/Angle.h"
+#endif
+#if __has_include("org/allbinary/math/NamedAngle.h")
+#include "org/allbinary/math/NamedAngle.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
+#include "org/allbinary/math/FrameUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MATH_ANGLEFACTORY_H

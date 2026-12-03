@@ -22,6 +22,7 @@ void OpenGLVUtilBase_register(void) {
     }
     registered = true;
     java_register_class("OpenGLVUtilBase", nullptr);
+    java_register_method("OpenGLVUtilBase", "<new>", (void*) OpenGLVUtilBase_new);
     java_register_method("OpenGLVUtilBase", "glTexEnvix", (void*) OpenGLVUtilBase_glTexEnvix);
     java_register_method("OpenGLVUtilBase", "glTexParameterix", (void*) OpenGLVUtilBase_glTexParameterix);
     java_register_method("OpenGLVUtilBase", "glGenerateMipmap", (void*) OpenGLVUtilBase_glGenerateMipmap);

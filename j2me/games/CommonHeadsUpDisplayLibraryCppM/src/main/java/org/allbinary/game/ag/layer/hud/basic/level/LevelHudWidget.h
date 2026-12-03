@@ -104,6 +104,7 @@ public: LevelHudWidget(int32_t maxlevel, int32_t location, int32_t direction);
 
     public: void paintThreed(Graphics* graphics);
 
+
 };
 
             

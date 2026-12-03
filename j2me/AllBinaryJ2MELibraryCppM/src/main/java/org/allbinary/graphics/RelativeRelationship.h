@@ -54,8 +54,16 @@ class BasicArrayListUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PointFactory;
+        #if !__has_include("org/allbinary/graphics/PointFactory.h") && __has_include("PointFactory.h")
+#include "PointFactory.h"
+#else
+class PointFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/GPoint.h") && __has_include("GPoint.h")
+#include "GPoint.h"
+#else
 class GPoint;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

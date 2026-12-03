@@ -40,4 +40,5 @@ static inline void HealthVisitorInterface_visit(void* this, HealthInterface* hea
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHVISITORINTERFACE_H

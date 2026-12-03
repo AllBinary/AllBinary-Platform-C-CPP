@@ -29,6 +29,7 @@ void NullHighScoresSingletonFactory_register(void) {
     }
     registered = true;
     java_register_class("NullHighScoresSingletonFactory", nullptr);
+    java_register_method("NullHighScoresSingletonFactory", "<new>", (void*) NullHighScoresSingletonFactory_new);
 }
 
 void NullHighScoresSingletonFactory_init(NullHighScoresSingletonFactory* this) {

@@ -52,7 +52,11 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/audio/Sound.h"
+#if !__has_include("org/allbinary/media/audio/NoPlayer.h") && __has_include("NoPlayer.h")
+#include "NoPlayer.h"
+#else
 class NoPlayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -66,6 +70,7 @@ class NoSound: public Sound {
     private: static NoSound* instance;
 
 private: NoSound();
+
 
 };
 

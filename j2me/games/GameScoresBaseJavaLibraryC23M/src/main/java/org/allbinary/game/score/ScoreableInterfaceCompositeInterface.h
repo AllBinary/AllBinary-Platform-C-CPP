@@ -40,4 +40,5 @@ static inline Scoreable* ScoreableInterfaceCompositeInterface_getScoreableInterf
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_SCOREABLEINTERFACECOMPOSITEINTERFACE_H

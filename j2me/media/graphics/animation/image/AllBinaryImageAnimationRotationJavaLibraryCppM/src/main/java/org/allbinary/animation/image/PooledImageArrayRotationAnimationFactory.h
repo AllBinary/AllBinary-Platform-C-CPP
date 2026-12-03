@@ -65,8 +65,16 @@ class ImageToRotationImageArrayUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageArrayRotationAnimationInfo;
+        #if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h") && __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#else
+class ImageArrayRotationAnimationInfo;
+#endif
+#if !__has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h") && __has_include("AdjustedImageArrayRotationAnimation.h")
+#include "AdjustedImageArrayRotationAnimation.h"
+#else
 class AdjustedImageArrayRotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -51,8 +51,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+#if !__has_include("org/allbinary/game/collision/CollidableNeverCollideBehavior.h") && __has_include("CollidableNeverCollideBehavior.h")
+#include "CollidableNeverCollideBehavior.h"
+#else
 class CollidableNeverCollideBehavior;
+#endif
+#if !__has_include("org/allbinary/game/collision/CollidableBaseBehavior.h") && __has_include("CollidableBaseBehavior.h")
+#include "CollidableBaseBehavior.h"
+#else
 class CollidableBaseBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -72,6 +80,7 @@ class CollidableNeverCollideBehaviorFactory: public CollidableBaseBehaviorFactor
     private: CollidableNeverCollideBehavior* instance;
 
     public: CollidableBaseBehavior* createBehavior();
+
 
 };
 

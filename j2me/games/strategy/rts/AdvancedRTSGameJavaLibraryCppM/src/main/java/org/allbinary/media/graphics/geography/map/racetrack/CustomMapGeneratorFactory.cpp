@@ -54,10 +54,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#elif __has_include("CustomMapGeneratorBaseFactory.h")
+#include "CustomMapGeneratorBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.h"
+#elif __has_include("CustomMapGenerator.h")
+#include "CustomMapGenerator.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#elif __has_include("CustomMapGeneratorBase.h")
+#include "CustomMapGeneratorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#elif __has_include("RaceTrackGeographicMap.h")
+#include "RaceTrackGeographicMap.h"
+#endif
 
 
 CustomMapGeneratorFactory::CustomMapGeneratorFactory() {
@@ -73,7 +89,6 @@ CustomMapGeneratorFactory::CustomMapGeneratorFactory() {
                         
                         
                         return new CustomMapGenerator(raceTrackGeographicMap);
-    
 }
 
 

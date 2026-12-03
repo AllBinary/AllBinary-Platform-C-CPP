@@ -53,7 +53,7 @@
 #include <org/allbinary/logic/communication/log/PreLogUtil.h>
 
       
-#include <org/eclipse/swt/graphics/GC.h>
+#include <org/eclipse/swt/graphics/EclipseGC.h>
 
       
 #include <org/microemu/device/swt/SwtImmutableImage.h>
@@ -80,7 +80,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/image/ImageSwtRotationUtil.h"
+        #if __has_include("org/allbinary/media/image/ImageSwtRotationUtil.h")
+#include "org/allbinary/media/image/ImageSwtRotationUtil.h"
+#elif __has_include("ImageSwtRotationUtil.h")
+#include "ImageSwtRotationUtil.h"
+#endif
+#if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#elif __has_include("SwtOpenGLESImageBridge.h")
+#include "SwtOpenGLESImageBridge.h"
+#endif
 
 auto ImageRotationUtil::instance_owner() -> ImageRotationUtil* { static std::unique_ptr<ImageRotationUtil> value(new ImageRotationUtil()); return value.get(); }
 ImageRotationUtil* ImageRotationUtil::instance = ImageRotationUtil::instance_owner();
@@ -93,7 +102,6 @@ ImageRotationUtil* ImageRotationUtil::instance = ImageRotationUtil::instance_own
                         
                         
                         return ImageRotationUtil::instance;
-    
 }
 
 
@@ -114,7 +122,7 @@ ImageRotationUtil::ImageRotationUtil() : imageSwtRotationUtil(ImageSwtRotationUt
                         
                                     {
                                     
-    OpenGLESImage* openGLESImage = (dynamic_cast<OpenGLESImage*>(image));;
+    OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge::getOpenGLESImage(image);;
     
 openGLESImage->openGLESImageProperties->angle= totalAngle;
     
@@ -125,7 +133,6 @@ openGLESImage->openGLESImageProperties->angle= totalAngle;
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -139,15 +146,15 @@ openGLESImage->openGLESImageProperties->angle= totalAngle;
                                     }
                                 
 
-    org::eclipse::swt::graphics::Image* originalSwtImage = (dynamic_cast<org::eclipse::swt::graphics::Image*>(originalImage2->getImage()));;
+    Image* originalSwtImage = (dynamic_cast<Image*>(originalImage2->getImage()));;
     
 
-    GC* gc = 
+    EclipseGC* gc = 
                 nullptr
             ;;
     
 
-    org::eclipse::swt::graphics::Image* copySwtImage = 
+    Image* copySwtImage = 
                 nullptr
             ;;
     
@@ -158,7 +165,7 @@ openGLESImage->openGLESImageProperties->angle= totalAngle;
                                     
     SwtMutableImage* swtImage = dynamic_cast<SwtMutableImage*>(image);;
     
-copySwtImage= dynamic_cast<org::eclipse::swt::graphics::Image*>(swtImage->getImage());
+copySwtImage= dynamic_cast<Image*>(swtImage->getImage());
     
 gc= swtImage->getGc();
     
@@ -186,7 +193,6 @@ this->imageSwtRotationUtil->rotateImage(originalSwtImage, copySwtImage, gc, tota
                         
                         
                         return originalImage;
-    
 }
 
 

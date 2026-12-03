@@ -41,7 +41,11 @@ class Image;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLGLUUtils;
+        #if !__has_include("org/platform/opengl/OpenGLGLUUtils.h") && __has_include("OpenGLGLUUtils.h")
+#include "OpenGLGLUUtils.h"
+#else
+class OpenGLGLUUtils;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -59,6 +63,7 @@ class OpenGLTextureFactory: public PlatformTextureBaseFactory {
 private: OpenGLTextureFactory();
 
     public: void load(GL10* gl, int32_t target, int32_t level, Image* image, int32_t border, bool flip);
+
 
 };
 

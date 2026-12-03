@@ -23,6 +23,7 @@ void OpenGLFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLFeatureFactory", nullptr);
+    java_register_method("OpenGLFeatureFactory", "<new>", (void*) OpenGLFeatureFactory_new);
 }
 
 static void OpenGLFeatureFactory_initFields(OpenGLFeatureFactory* this) {

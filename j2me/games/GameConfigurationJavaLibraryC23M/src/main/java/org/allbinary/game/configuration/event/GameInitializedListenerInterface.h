@@ -43,4 +43,5 @@ static inline void GameInitializedListenerInterface_onGameInitialized(void* this
 #define GameInitializedListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_GAMEINITIALIZEDLISTENERINTERFACE_H

@@ -33,6 +33,7 @@ void StringMaker_register(void) {
     }
     registered = true;
     java_register_class("StringMaker", nullptr);
+    java_register_method("StringMaker", "<new>", (void*) StringMaker_new);
     java_register_method("StringMaker", "append", (void*) StringMaker_append);
     java_register_method("StringMaker", "appendchar", (void*) StringMaker_appendchar);
     java_register_method("StringMaker", "appendCharArray", (void*) StringMaker_appendCharArray);

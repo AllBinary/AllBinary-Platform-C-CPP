@@ -110,6 +110,7 @@ class RaceTrackDropCellPositionGenerator: public BaseDropCellPositionGenerator {
             
     /*protected*/ public: void drop(AllBinaryLayerManager* allBinaryLayerManager, int32_t index);
 
+
 };
 
             

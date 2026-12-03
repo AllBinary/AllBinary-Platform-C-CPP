@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonResource.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonResource.h")
+#include "org/allbinary/input/motion/button/TouchButtonResource.h"
+#elif __has_include("TouchButtonResource.h")
+#include "TouchButtonResource.h"
+#endif
 
 TouchButtonResource* TouchButtonBlankResource::instance = new TouchButtonBlankResource();
 
@@ -64,7 +68,6 @@ TouchButtonResource* TouchButtonBlankResource::instance = new TouchButtonBlankRe
                         
                         
                         return TouchButtonBlankResource::instance;
-    
 }
 
 

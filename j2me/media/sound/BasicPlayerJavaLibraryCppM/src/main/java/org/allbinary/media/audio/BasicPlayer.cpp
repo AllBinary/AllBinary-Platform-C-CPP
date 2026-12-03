@@ -80,8 +80,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Controllable2.h"
+        #if __has_include("org/allbinary/media/audio/Controllable2.h")
+#include "org/allbinary/media/audio/Controllable2.h"
+#elif __has_include("Controllable2.h")
+#include "Controllable2.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullControl.h")
 #include "org/allbinary/media/audio/NullControl.h"
+#elif __has_include("NullControl.h")
+#include "NullControl.h"
+#endif
 //BasicPlayerJavaLibrary
 
 BasicPlayer::BasicPlayer() : commonStrings(CommonStrings::getInstance()), listenersList(new BasicArrayListD()){
@@ -100,7 +108,6 @@ this->setState(Player::UNREALIZED);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -112,7 +119,6 @@ this->setState(Player::UNREALIZED);
                         
                         
                         return new NullControl();
-    
 }
 
 
@@ -124,7 +130,6 @@ this->setState(Player::UNREALIZED);
                         
                         
                         return {};
-    
 }
 
 
@@ -160,7 +165,6 @@ this->listenersList->remove(playerListener);
                         
                         
                         return this->stateP;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -179,7 +183,6 @@ this->stateP= state;
                         
                         
                         return 0;
-    
 }
 
 
@@ -191,7 +194,6 @@ this->stateP= state;
                         
                         
                         return 0;
-    
 }
 
 
@@ -226,7 +228,6 @@ this->loopCountP= count;
                         
                         
                         return this->loopCountP;
-    
 }
 
 
@@ -241,7 +242,6 @@ this->loopCountP= count;
                         
                         
                         return 0;
-    
 }
 
 

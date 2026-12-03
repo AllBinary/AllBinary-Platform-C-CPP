@@ -67,7 +67,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h")
+#include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
+#elif __has_include("PreGameScrollSelectionForm.h")
+#include "PreGameScrollSelectionForm.h"
+#endif
 
 
 PreGameSelectorPaintable::PreGameSelectorPaintable(std::string title, PreGameScrollSelectionForm* preGameScrollSelectionForm){
@@ -110,7 +114,6 @@ this->getPreGameSelectionForm()->paint(graphics);
                         
                         
                         return this->preGameScrollSelectionForm;
-    
 }
 
 

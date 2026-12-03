@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+        #if __has_include("org/allbinary/logic/util/event/EventListenerInterface.h")
+#include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#elif __has_include("EventListenerInterface.h")
+#include "EventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#elif __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#endif
 
 
 NullEventListener::NullEventListener() {

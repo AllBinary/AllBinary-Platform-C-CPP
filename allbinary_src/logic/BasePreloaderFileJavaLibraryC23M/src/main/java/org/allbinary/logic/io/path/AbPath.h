@@ -33,15 +33,6 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct StringValidationUtil StringValidationUtil;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
-#if __has_include("org/allbinary/logic/io/path/AbPathData.h")
-#include "org/allbinary/logic/io/path/AbPathData.h"
-#endif
-#if __has_include("org/allbinary/logic/io/path/PathUtil.h")
-#include "org/allbinary/logic/io/path/PathUtil.h"
-#endif
 
 typedef struct AbPath AbPath;
 struct AbPath {
@@ -87,6 +78,16 @@ void AbPath_setPath(AbPath* this, const char* path);
 void AbPath_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbPath_register(void);
+
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/AbPathData.h")
+#include "org/allbinary/logic/io/path/AbPathData.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/PathUtil.h")
+#include "org/allbinary/logic/io/path/PathUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_PATH_ABPATH_H

@@ -95,6 +95,7 @@ public: HighScoresCanvasLevelChangeInputProcessor(HighScoresCanvas* highScoresCa
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

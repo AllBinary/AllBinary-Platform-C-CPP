@@ -27,12 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GameFeature GameFeature;
 typedef struct Feature Feature;
-#if __has_include("org/allbinary/game/configuration/feature/GameFeature.h")
-#include "org/allbinary/game/configuration/feature/GameFeature.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
-#include "org/allbinary/game/configuration/feature/Feature.h"
-#endif
 
 typedef struct GameFeatureFactory GameFeatureFactory;
 struct GameFeatureFactory {
@@ -66,6 +60,13 @@ void GameFeatureFactory_init(GameFeatureFactory* this);
 void GameFeatureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameFeatureFactory_register(void);
+
+#if __has_include("org/allbinary/game/configuration/feature/GameFeature.h")
+#include "org/allbinary/game/configuration/feature/GameFeature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
+#include "org/allbinary/game/configuration/feature/Feature.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATUREFACTORY_H

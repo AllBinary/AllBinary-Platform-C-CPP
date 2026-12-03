@@ -111,6 +111,7 @@ public: RTSLayerCostAnimation(Image* image, CostLayerInterfaceFactoryInterface* 
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

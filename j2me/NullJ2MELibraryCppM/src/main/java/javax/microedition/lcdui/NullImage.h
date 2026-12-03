@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Image;
+        #if !__has_include("javax/microedition/lcdui/Image.h") && __has_include("Image.h")
+#include "Image.h"
+#else
+class Image;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

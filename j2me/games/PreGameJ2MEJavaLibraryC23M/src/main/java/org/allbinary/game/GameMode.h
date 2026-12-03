@@ -52,4 +52,5 @@ void GameMode_staticInit(void);
 void GameMode_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_GAMEMODE_H

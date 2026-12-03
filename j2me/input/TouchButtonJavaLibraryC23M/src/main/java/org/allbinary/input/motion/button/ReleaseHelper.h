@@ -28,9 +28,6 @@
 typedef struct TouchButtonRecognizer TouchButtonRecognizer;
 typedef struct TouchButtonInput TouchButtonInput;
 typedef struct GameKeyEvent GameKeyEvent;
-#if __has_include("org/allbinary/input/motion/button/TouchButtonRecognizer.h")
-#include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
-#endif
 
 typedef struct ReleaseHelper ReleaseHelper;
 struct ReleaseHelper {
@@ -49,6 +46,10 @@ void ReleaseHelper_release(ReleaseHelper* this, TouchButtonInput* touchButtonInp
 void ReleaseHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ReleaseHelper_register(void);
+
+#if __has_include("org/allbinary/input/motion/button/TouchButtonRecognizer.h")
+#include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_RELEASEHELPER_H

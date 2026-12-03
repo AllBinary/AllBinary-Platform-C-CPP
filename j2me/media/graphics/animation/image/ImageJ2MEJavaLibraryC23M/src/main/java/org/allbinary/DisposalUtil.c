@@ -25,6 +25,7 @@ void DisposalUtil_register(void) {
     }
     registered = true;
     java_register_class("DisposalUtil", nullptr);
+    java_register_method("DisposalUtil", "<new>", (void*) DisposalUtil_new);
     java_register_method("DisposalUtil", "disposeImage", (void*) DisposalUtil_disposeImage);
     java_register_method("DisposalUtil", "disposeResource", (void*) DisposalUtil_disposeResource);
 }

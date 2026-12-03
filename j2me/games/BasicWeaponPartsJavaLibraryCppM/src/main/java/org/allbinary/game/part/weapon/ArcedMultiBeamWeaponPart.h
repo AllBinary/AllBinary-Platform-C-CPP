@@ -81,6 +81,7 @@ public: ArcedMultiBeamWeaponPart(Animation* animationInterface, AllBinaryLayer* 
             
     public: void processScore(AllBinaryLayerManager* allbinaryLayerManager, int16_t angle, int16_t otherAngle, WeaponProperties* weaponProperties, ScoreableInterface* scoreableInterface);
 
+
 };
 
             

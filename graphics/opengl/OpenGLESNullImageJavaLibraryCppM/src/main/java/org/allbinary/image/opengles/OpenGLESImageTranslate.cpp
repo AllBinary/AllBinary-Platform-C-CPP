@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLESImage.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
+#elif __has_include("OpenGLESImage.h")
+#include "OpenGLESImage.h"
+#endif
 
 
 OpenGLESImageTranslate::OpenGLESImageTranslate() {
@@ -73,7 +77,6 @@ OpenGLESImageTranslate* OpenGLESImageTranslate::instance = OpenGLESImageTranslat
                         
                         
                         return OpenGLESImageTranslate::instance;
-    
 }
 
 

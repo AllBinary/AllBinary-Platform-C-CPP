@@ -24,6 +24,7 @@ void HorizontalScreenPatrolFiringAIFactory_register(void) {
     }
     registered = true;
     java_register_class("HorizontalScreenPatrolFiringAIFactory", nullptr);
+    java_register_method("HorizontalScreenPatrolFiringAIFactory", "<new>", (void*) HorizontalScreenPatrolFiringAIFactory_new);
     java_register_method("HorizontalScreenPatrolFiringAIFactory", "getInstance", (void*) HorizontalScreenPatrolFiringAIFactory_getInstance);
 }
 

@@ -47,6 +47,15 @@
 #if __has_include("org/allbinary/util/WaypointRunnableLogHelper.h")
 #include "org/allbinary/util/WaypointRunnableLogHelper.h"
 #endif
+#if __has_include("java/util/WaypointRunnableLogHelper.h")
+#include "java/util/WaypointRunnableLogHelper.h"
+#elif __has_include("java/io/WaypointRunnableLogHelper.h")
+#include "java/io/WaypointRunnableLogHelper.h"
+#elif __has_include("java/lang/reflect/WaypointRunnableLogHelper.h")
+#include "java/lang/reflect/WaypointRunnableLogHelper.h"
+#elif __has_include("java/net/WaypointRunnableLogHelper.h")
+#include "java/net/WaypointRunnableLogHelper.h"
+#endif
 #if __has_include("org/allbinary/game/layer/WaypointBase.h")
 #include "org/allbinary/game/layer/WaypointBase.h"
 #endif
@@ -167,12 +176,27 @@
 #if __has_include("org/allbinary/util/WaypointRunnableLogHelper.h")
 #include "org/allbinary/util/WaypointRunnableLogHelper.h"
 #endif
+#if __has_include("java/util/WaypointRunnableLogHelper.h")
+#include "java/util/WaypointRunnableLogHelper.h"
+#elif __has_include("java/io/WaypointRunnableLogHelper.h")
+#include "java/io/WaypointRunnableLogHelper.h"
+#elif __has_include("java/lang/reflect/WaypointRunnableLogHelper.h")
+#include "java/lang/reflect/WaypointRunnableLogHelper.h"
+#elif __has_include("java/net/WaypointRunnableLogHelper.h")
+#include "java/net/WaypointRunnableLogHelper.h"
+#endif
+
+// Java anonymous class new ARunnable() { ... }
+typedef struct MultipassWaypointPathRunnable_Anon1 MultipassWaypointPathRunnable_Anon1;
+static void* MultipassWaypointPathRunnable_Anon1_alloc(void* outer_this);
+static void* MultipassWaypointPathRunnable_Anon1_initFields(void* java_self);
 
 
 typedef struct FirstRunnable FirstRunnable;
 struct FirstRunnable {
     ARunnable base;
     MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
+    void* outer_this;
 };
 
 
@@ -193,6 +217,7 @@ typedef struct SecondRunnable SecondRunnable;
 struct SecondRunnable {
     ARunnable base;
     MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
+    void* outer_this;
 };
 
 
@@ -212,6 +237,7 @@ typedef struct EndRunnable EndRunnable;
 struct EndRunnable {
     ARunnable base;
     MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
+    void* outer_this;
 };
 
 
@@ -277,18 +303,10 @@ static void MultipassWaypointPathRunnable_initFields(MultipassWaypointPathRunnab
     this->done = false;
     this->list = BasicArrayListUtil_getImmutableInstance(this->basicArrayListUtil);
     this->pathFindingInfo = NullUtil_getInstance()->NULL_OBJECT;
-    this->FIRST_RUNNABLE = FirstRunnable_new(this);
-    this->SECOND_RUNNABLE = SecondRunnable_new(this);
-    this->END_RUNNABLE = EndRunnable_new(this);
-    this->ALREADY_ENDED_RUNNABLE = ARunnable_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-        
-
-    void MultipassWaypointPathRunnable_run(MultipassWaypointPathRunnable* this) {
-            java_throw(java_exception_new("RuntimeException", ""));
-    }
-#endif
-;
+    this->FIRST_RUNNABLE = JAVA_WITH_OUTER(this, FirstRunnable_new, this);
+    this->SECOND_RUNNABLE = JAVA_WITH_OUTER(this, SecondRunnable_new, this);
+    this->END_RUNNABLE = JAVA_WITH_OUTER(this, EndRunnable_new, this);
+    this->ALREADY_ENDED_RUNNABLE = ({ void* java_anon_new = MultipassWaypointPathRunnable_Anon1_alloc(this); ARunnable_init((ARunnable*) java_anon_new); MultipassWaypointPathRunnable_Anon1_initFields(java_anon_new); });
     this->currentPassRunnable = this->FIRST_RUNNABLE;
 }
 
@@ -438,6 +456,7 @@ static void FirstRunnable_initFields(FirstRunnable* this) {
 
     void FirstRunnable_init(FirstRunnable* this, MultipassWaypointPathRunnable* multipassWaypointPathRunnable) {
     FirstRunnable_register();
+    this->outer_this = java_outer_take();
     ARunnable_init(&this->base);
         FirstRunnable_initFields(this);
             this->multipassWaypointPathRunnable = multipassWaypointPathRunnable;
@@ -483,6 +502,7 @@ static void SecondRunnable_initFields(SecondRunnable* this) {
 
     void SecondRunnable_init(SecondRunnable* this, MultipassWaypointPathRunnable* multipassWaypointPathRunnable) {
     SecondRunnable_register();
+    this->outer_this = java_outer_take();
     ARunnable_init(&this->base);
         SecondRunnable_initFields(this);
             this->multipassWaypointPathRunnable = multipassWaypointPathRunnable;
@@ -528,6 +548,7 @@ static void EndRunnable_initFields(EndRunnable* this) {
 
     void EndRunnable_init(EndRunnable* this, MultipassWaypointPathRunnable* multipassWaypointPathRunnable) {
     EndRunnable_register();
+    this->outer_this = java_outer_take();
     ARunnable_init(&this->base);
         EndRunnable_initFields(this);
             this->multipassWaypointPathRunnable = multipassWaypointPathRunnable;
@@ -543,4 +564,44 @@ static void EndRunnable_initFields(EndRunnable* this) {
     void EndRunnable_run(EndRunnable* this) {
             MultipassWaypointPathRunnable_processEndRunnable(this->multipassWaypointPathRunnable);
     }
+
+struct MultipassWaypointPathRunnable_Anon1 {
+    ARunnable base;
+    void* outer_this;
+};
+
+static void MultipassWaypointPathRunnable_Anon1_run(void* java_self);
+
+static void MultipassWaypointPathRunnable_Anon1_run(void* java_self) {
+    MultipassWaypointPathRunnable_Anon1* java_anon = java_self;
+    (void) java_anon;
+    MultipassWaypointPathRunnable* this = java_anon->outer_this;
+    (void) this;
+            java_throw(java_exception_new("RuntimeException", ""));
+}
+
+static void MultipassWaypointPathRunnable_Anon1_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("MultipassWaypointPathRunnable_Anon1", "ARunnable");
+    java_register_method("MultipassWaypointPathRunnable_Anon1", "run", (void*) MultipassWaypointPathRunnable_Anon1_run);
+}
+
+static void* MultipassWaypointPathRunnable_Anon1_alloc(void* outer_this) {
+    MultipassWaypointPathRunnable_Anon1_register();
+    MultipassWaypointPathRunnable_Anon1* java_anon = java_object_alloc(sizeof(MultipassWaypointPathRunnable_Anon1), "MultipassWaypointPathRunnable_Anon1");
+    java_anon->outer_this = outer_this;
+    return java_anon;
+}
+
+static void* MultipassWaypointPathRunnable_Anon1_initFields(void* java_self) {
+    MultipassWaypointPathRunnable_Anon1* java_anon = java_self;
+    (void) java_anon;
+    MultipassWaypointPathRunnable* this = java_anon->outer_this;
+    (void) this;
+    return java_anon;
+}
 

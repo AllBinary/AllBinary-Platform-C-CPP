@@ -59,7 +59,7 @@ CheatGameInputProcessor* CheatGameInputProcessor_new(AllBinaryGameCanvas* gameCa
 void CheatGameInputProcessor_update(CheatGameInputProcessor* this) {
         JAVA_TRY {
             AllBinaryGameLayerManager* gameLayerManager = AllBinaryGameCanvas_getLayerManager(this->gameCanvas);
-            BasicArrayList* list = GameInput_getGameKeyEventList(this);
+            BasicArrayList* list = GameInput_getGameKeyEventList((void*) this);
             int32_t size = BasicArrayList_size(list);
             for (int32_t index = 0; index < size; index++) {
                 void* anyType = list->objectArray[index];

@@ -109,15 +109,15 @@ void GameDifficultyOptions_save(GameDifficultyOptions* this) {
 
 void GameDifficultyOptions_initCommands(GameDifficultyOptions* this, CommandListener* cmdListener) {
         GameCommandsFactory* gameCommandsFactory = GameCommandsFactory_getInstance();
-        CommandForm_removeAllCommands(this);
-        CommandForm_addCommand(this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
-        Displayable_setCommandListener(this, cmdListener);
+        CommandForm_removeAllCommands((void*) this);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
+        Displayable_setCommandListener((void*) this, cmdListener);
 }
 
 
 // throws Exception
 void GameDifficultyOptions_update(GameDifficultyOptions* this) {
-        Form_deleteAll(this);
+        Form_deleteAll((void*) this);
         GameDifficultyOptions_add(this, this->list, "Difficulty", (Choice_staticInit(), Choice_EXCLUSIVE));
         CommandForm_update((&this->base));
 }
@@ -148,19 +148,19 @@ static ChoiceGroup* GameDifficultyOptions_getChoiceGroup(GameDifficultyOptions* 
 
 
 void GameDifficultyOptions_setSelectedId(GameDifficultyOptions* this, int32_t id) {
-        ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get(this, 0));
+        ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get((void*) this, 0));
         ChoiceGroup_setSelectedIndex(choiceGroup, id, true);
 }
 
 
 int32_t GameDifficultyOptions_getSelectedId(GameDifficultyOptions* this) {
-        ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get(this, 0));
+        ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get((void*) this, 0));
         return ChoiceGroup_getSelectedIndex(choiceGroup);
 }
 
 
 int32_t GameDifficultyOptions_getSelectedText(GameDifficultyOptions* this) {
-        ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get(this, 0));
+        ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get((void*) this, 0));
         int32_t value = ((int32_t) (java_string_of(ChoiceGroup_getString(choiceGroup, ChoiceGroup_getSelectedIndex(choiceGroup)))));
         return value;
 }

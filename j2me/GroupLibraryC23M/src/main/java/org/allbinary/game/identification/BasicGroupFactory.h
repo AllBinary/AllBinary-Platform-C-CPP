@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Group Group;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/game/identification/Group.h")
-#include "org/allbinary/game/identification/Group.h"
-#endif
 
 typedef struct BasicGroupFactory BasicGroupFactory;
 struct BasicGroupFactory {
@@ -54,6 +51,10 @@ BasicGroupFactory* BasicGroupFactory_getInstance(void);
 void BasicGroupFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicGroupFactory_register(void);
+
+#if __has_include("org/allbinary/game/identification/Group.h")
+#include "org/allbinary/game/identification/Group.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_IDENTIFICATION_BASICGROUPFACTORY_H

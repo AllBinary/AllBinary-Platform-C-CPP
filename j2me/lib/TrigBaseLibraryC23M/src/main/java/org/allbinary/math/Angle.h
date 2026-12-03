@@ -48,4 +48,5 @@ void Angle_staticInit(void);
 void Angle_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MATH_ANGLE_H

@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class IntermissionInterface;
+        #if !__has_include("org/allbinary/game/IntermissionInterface.h") && __has_include("IntermissionInterface.h")
+#include "IntermissionInterface.h"
+#else
+class IntermissionInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

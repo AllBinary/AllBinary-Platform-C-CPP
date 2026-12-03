@@ -22,6 +22,7 @@ void BaseBasicArrayListCache_register(void) {
     }
     registered = true;
     java_register_class("BaseBasicArrayListCache", nullptr);
+    java_register_method("BaseBasicArrayListCache", "<new>", (void*) BaseBasicArrayListCache_new);
     java_register_method("BaseBasicArrayListCache", "log", (void*) BaseBasicArrayListCache_log);
 }
 

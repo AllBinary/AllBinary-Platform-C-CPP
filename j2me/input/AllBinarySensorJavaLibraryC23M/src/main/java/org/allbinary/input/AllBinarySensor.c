@@ -33,6 +33,7 @@ void AllBinarySensor_register(void) {
     }
     registered = true;
     java_register_class("AllBinarySensor", nullptr);
+    java_register_method("AllBinarySensor", "<new>", (void*) AllBinarySensor_new);
     java_register_method("AllBinarySensor", "init", (void*) AllBinarySensor_initMethod);
     java_register_method("AllBinarySensor", "update", (void*) AllBinarySensor_update);
     java_register_method("AllBinarySensor", "getId", (void*) AllBinarySensor_getId);

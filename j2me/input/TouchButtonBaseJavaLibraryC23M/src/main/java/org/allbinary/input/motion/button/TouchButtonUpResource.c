@@ -23,6 +23,7 @@ void TouchButtonUpResource_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonUpResource", "TouchButtonResource");
+    java_register_method("TouchButtonUpResource", "<new>", (void*) TouchButtonUpResource_new);
 }
 
 

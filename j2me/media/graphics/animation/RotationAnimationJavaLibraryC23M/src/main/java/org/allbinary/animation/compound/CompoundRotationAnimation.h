@@ -184,6 +184,7 @@ void CompoundRotationAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompoundRotationAnimation_register(void);
 
+
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif

@@ -22,6 +22,7 @@ void FilePathData_register(void) {
     }
     registered = true;
     java_register_class("FilePathData", nullptr);
+    java_register_method("FilePathData", "<new>", (void*) FilePathData_new);
 }
 
 static void FilePathData_initFields(FilePathData* this) {

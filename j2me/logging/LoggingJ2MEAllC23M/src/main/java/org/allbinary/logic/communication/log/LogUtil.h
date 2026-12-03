@@ -33,9 +33,6 @@ typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 #include "java/lang/System.h"
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/logic/communication/log/LogFormatUtil.h")
-#include "org/allbinary/logic/communication/log/LogFormatUtil.h"
-#endif
 
 //ActualPlatform
 typedef struct LogUtil LogUtil;
@@ -64,6 +61,10 @@ void LogUtil_put(LogUtil* this, const char* specialMessage, void* anyType, const
 void LogUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LogUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogFormatUtil.h")
+#include "org/allbinary/logic/communication/log/LogFormatUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGUTIL_H

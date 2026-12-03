@@ -45,4 +45,5 @@ void HealthResources_staticInit(void);
 void HealthResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_HEALTH_HEALTHRESOURCES_H

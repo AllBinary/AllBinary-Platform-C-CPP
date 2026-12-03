@@ -73,7 +73,6 @@
                         
                         
                         return new GameKeyEvent(anyType, sourceId, 0, 0, key, false);
-    
 }
 
 auto GameKeyEvent::NONE_owner() -> GameKeyEvent* { static std::unique_ptr<GameKeyEvent> value(new GameKeyEvent(NullUtil::getInstance()->NULL_OBJECT,  -1,  -1,  -1,  -1, false)); return value.get(); }
@@ -119,7 +118,6 @@ this->repeated= repeated;
                         
                         
                         return this->repeated;
-    
 }
 
 
@@ -131,7 +129,6 @@ this->repeated= repeated;
                         
                         
                         return this->key;
-    
 }
 
 
@@ -150,7 +147,6 @@ stringBuffer->appendint(this->getKey());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -162,7 +158,6 @@ stringBuffer->appendint(this->getKey());
                         
                         
                         return this->originalKey;
-    
 }
 
 
@@ -180,7 +175,6 @@ this->originalKey= originalKey;
                         
                         
                         return this->gameActionKey;
-    
 }
 
 
@@ -198,7 +192,6 @@ this->gameActionKey= gameActionKey;
                         
                         
                         return this->sourceId;
-    
 }
 
 

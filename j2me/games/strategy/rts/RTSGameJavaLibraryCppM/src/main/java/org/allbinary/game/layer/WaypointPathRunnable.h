@@ -58,7 +58,11 @@ class GeographicMapCellPosition;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#if !__has_include("org/allbinary/game/layer/WaypointBehaviorBase.h") && __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#else
 class WaypointBehaviorBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +77,7 @@ public: WaypointPathRunnable();
     public: void run();
 
     public: bool isDone();
+
 
 };
 

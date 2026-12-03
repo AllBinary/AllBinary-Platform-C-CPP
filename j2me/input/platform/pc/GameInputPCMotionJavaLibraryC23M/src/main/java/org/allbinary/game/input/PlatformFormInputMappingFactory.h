@@ -32,12 +32,6 @@ typedef struct BasicTouchInputFactory BasicTouchInputFactory;
 typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
-#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct PlatformFormInputMappingFactory PlatformFormInputMappingFactory;
 struct PlatformFormInputMappingFactory {
@@ -56,6 +50,13 @@ InputToGameKeyMapping* PlatformFormInputMappingFactory_getOrCreate(PlatformFormI
 void PlatformFormInputMappingFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlatformFormInputMappingFactory_register(void);
+
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"

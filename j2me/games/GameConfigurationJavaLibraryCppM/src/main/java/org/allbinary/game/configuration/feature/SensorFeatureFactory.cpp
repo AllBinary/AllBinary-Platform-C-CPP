@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/SensorFeature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/SensorFeature.h")
+#include "org/allbinary/game/configuration/feature/SensorFeature.h"
+#elif __has_include("SensorFeature.h")
+#include "SensorFeature.h"
+#endif
 
 auto SensorFeatureFactory::instance_owner() -> SensorFeatureFactory* { static std::unique_ptr<SensorFeatureFactory> value(new SensorFeatureFactory()); return value.get(); }
 SensorFeatureFactory* SensorFeatureFactory::instance = SensorFeatureFactory::instance_owner();
@@ -67,7 +71,6 @@ SensorFeatureFactory* SensorFeatureFactory::instance = SensorFeatureFactory::ins
                         
                         
                         return SensorFeatureFactory::instance;
-    
 }
 
 

@@ -21,6 +21,7 @@ void SoundStrings_register(void) {
     }
     registered = true;
     java_register_class("SoundStrings", nullptr);
+    java_register_method("SoundStrings", "<new>", (void*) SoundStrings_new);
 }
 
 static void SoundStrings_initFields(SoundStrings* this) {

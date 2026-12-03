@@ -66,13 +66,41 @@ class CommonStrings;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/pickup/PickupBehaviorInterface.h"
+#if !__has_include("org/allbinary/game/layer/pickup/PickupProcessorInterface.h") && __has_include("PickupProcessorInterface.h")
+#include "PickupProcessorInterface.h"
+#else
 class PickupProcessorInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h") && __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#else
 class PickedUpLayerInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h") && __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#else
 class PickedUpLayerType;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h") && __has_include("PickedUpLayerTypeFactory.h")
+#include "PickedUpLayerTypeFactory.h"
+#else
 class PickedUpLayerTypeFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h") && __has_include("CountedPickedUpLayerInterfaceFactoryInterface.h")
+#include "CountedPickedUpLayerInterfaceFactoryInterface.h"
+#else
 class CountedPickedUpLayerInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h") && __has_include("PickedUpLayerInterface.h")
+#include "PickedUpLayerInterface.h"
+#else
 class PickedUpLayerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h") && __has_include("CountedPickedUpLayerInterfaceFactory.h")
+#include "CountedPickedUpLayerInterfaceFactory.h"
+#else
 class CountedPickedUpLayerInterfaceFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

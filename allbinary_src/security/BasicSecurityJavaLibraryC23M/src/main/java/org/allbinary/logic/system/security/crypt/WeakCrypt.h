@@ -32,12 +32,6 @@ typedef struct StringUtil StringUtil;
 typedef struct AbCrypt AbCrypt;
 typedef struct KeySpecFactory KeySpecFactory;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/AbCrypt.h")
-#include "org/allbinary/logic/system/security/crypt/jcehelper/AbCrypt.h"
-#endif
 
 typedef struct WeakCrypt WeakCrypt;
 struct WeakCrypt {
@@ -60,6 +54,13 @@ const char* WeakCrypt_decrypt(WeakCrypt* this, const char* value);
 void WeakCrypt_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void WeakCrypt_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/AbCrypt.h")
+#include "org/allbinary/logic/system/security/crypt/jcehelper/AbCrypt.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_WEAKCRYPT_H

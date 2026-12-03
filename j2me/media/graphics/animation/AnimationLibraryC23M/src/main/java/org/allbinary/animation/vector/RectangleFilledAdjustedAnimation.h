@@ -114,6 +114,7 @@ void RectangleFilledAdjustedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RectangleFilledAdjustedAnimation_register(void);
 
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif

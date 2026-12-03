@@ -38,4 +38,5 @@ void CompleteMotionGestureInputInterface_staticInit(void);
 #define CompleteMotionGestureInputInterface_getName NamedInterface_getName
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTINTERFACE_H

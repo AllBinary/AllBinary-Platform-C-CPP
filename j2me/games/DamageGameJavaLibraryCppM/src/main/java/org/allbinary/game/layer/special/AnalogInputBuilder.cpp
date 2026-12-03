@@ -62,19 +62,71 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/special/SpecialUpGameInputProcessor.h"
+        #if __has_include("org/allbinary/game/layer/special/SpecialUpGameInputProcessor.h")
+#include "org/allbinary/game/layer/special/SpecialUpGameInputProcessor.h"
+#elif __has_include("SpecialUpGameInputProcessor.h")
+#include "SpecialUpGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialDownGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialDownGameInputProcessor.h"
+#elif __has_include("SpecialDownGameInputProcessor.h")
+#include "SpecialDownGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialRightGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialRightGameInputProcessor.h"
+#elif __has_include("SpecialRightGameInputProcessor.h")
+#include "SpecialRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialLeftGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialLeftGameInputProcessor.h"
+#elif __has_include("SpecialLeftGameInputProcessor.h")
+#include "SpecialLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/Special1GameInputProcessor.h")
 #include "org/allbinary/game/layer/special/Special1GameInputProcessor.h"
+#elif __has_include("Special1GameInputProcessor.h")
+#include "Special1GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/Special3GameInputProcessor.h")
 #include "org/allbinary/game/layer/special/Special3GameInputProcessor.h"
+#elif __has_include("Special3GameInputProcessor.h")
+#include "Special3GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#elif __has_include("CollidableDestroyableDamageableLayer.h")
+#include "CollidableDestroyableDamageableLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogUpGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogUpGameInputProcessor.h"
+#elif __has_include("SpecialAnalogUpGameInputProcessor.h")
+#include "SpecialAnalogUpGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogDownGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogDownGameInputProcessor.h"
+#elif __has_include("SpecialAnalogDownGameInputProcessor.h")
+#include "SpecialAnalogDownGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogRightGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogRightGameInputProcessor.h"
+#elif __has_include("SpecialAnalogRightGameInputProcessor.h")
+#include "SpecialAnalogRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogLeftGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogLeftGameInputProcessor.h"
+#elif __has_include("SpecialAnalogLeftGameInputProcessor.h")
+#include "SpecialAnalogLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogLeftTriggerGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogLeftTriggerGameInputProcessor.h"
+#elif __has_include("SpecialAnalogLeftTriggerGameInputProcessor.h")
+#include "SpecialAnalogLeftTriggerGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogRightTriggerGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogRightTriggerGameInputProcessor.h"
+#elif __has_include("SpecialAnalogRightTriggerGameInputProcessor.h")
+#include "SpecialAnalogRightTriggerGameInputProcessor.h"
+#endif
 
 
 AnalogInputBuilder::AnalogInputBuilder() {
@@ -90,7 +142,6 @@ AnalogInputBuilder* AnalogInputBuilder::instance = AnalogInputBuilder::instance_
                         
                         
                         return AnalogInputBuilder::instance;
-    
 }
 
 

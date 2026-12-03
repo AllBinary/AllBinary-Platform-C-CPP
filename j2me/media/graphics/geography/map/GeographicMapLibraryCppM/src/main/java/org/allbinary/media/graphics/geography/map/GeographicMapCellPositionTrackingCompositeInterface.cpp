@@ -38,7 +38,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
+#elif __has_include("GeographicMapCellPositionTracking.h")
+#include "GeographicMapCellPositionTracking.h"
+#endif
 
 //Interface - declared in the header
 

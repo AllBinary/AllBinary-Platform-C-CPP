@@ -105,7 +105,7 @@ ImageBaseRotationAnimation* ImageBaseRotationAnimation_new(Image* image, AngleIn
 
 // throws Exception
 int32_t ImageBaseRotationAnimation_getAnimationSize(ImageBaseRotationAnimation* this) {
-        return RotationAnimation_getSize(this);
+        return RotationAnimation_getSize((void*) this);
 }
 
 

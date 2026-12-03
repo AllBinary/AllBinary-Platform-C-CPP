@@ -43,4 +43,5 @@ void LicensedDemoSetupFactory_staticInit(void);
 void LicensedDemoSetupFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_LICENSEDDEMOSETUPFACTORY_H

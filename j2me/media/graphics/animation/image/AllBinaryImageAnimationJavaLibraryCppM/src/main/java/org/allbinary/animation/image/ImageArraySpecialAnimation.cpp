@@ -77,7 +77,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayAnimation.h")
+#include "org/allbinary/animation/image/ImageArrayAnimation.h"
+#elif __has_include("ImageArrayAnimation.h")
+#include "ImageArrayAnimation.h"
+#endif
 
 
 ImageArraySpecialAnimation::ImageArraySpecialAnimation(std::vector<Image*> imageArray, AnimationBehavior* animationBehavior) : ImageArrayAnimation(imageArray, animationBehavior), timeDelayHelper(new TimeDelayHelper(270)){
@@ -100,7 +104,6 @@ this->reset();
                         
                         
                         return this->loopCount;
-    
 }
 
 
@@ -159,7 +162,6 @@ this->loopCount= 0;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -171,7 +173,6 @@ this->loopCount= 0;
                         
                         
                         return true;
-    
 
                         }
                             

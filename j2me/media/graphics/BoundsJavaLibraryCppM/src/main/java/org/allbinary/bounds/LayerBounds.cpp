@@ -75,7 +75,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/bounds/BoundsVisitorInterface.h"
+        #if __has_include("org/allbinary/bounds/BoundsVisitorInterface.h")
+#include "org/allbinary/bounds/BoundsVisitorInterface.h"
+#elif __has_include("BoundsVisitorInterface.h")
+#include "BoundsVisitorInterface.h"
+#endif
 
 
 LayerBounds::LayerBounds(Rectangle* rectangle) : logUtil(LogUtil::getInstance()){
@@ -92,7 +96,6 @@ this->rectangle= rectangle;
                         
                         
                         return this->rectangle;
-    
 }
 
 

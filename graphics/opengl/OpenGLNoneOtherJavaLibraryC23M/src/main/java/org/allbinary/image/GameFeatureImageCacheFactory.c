@@ -23,6 +23,7 @@ void GameFeatureImageCacheFactory_register(void) {
     }
     registered = true;
     java_register_class("GameFeatureImageCacheFactory", nullptr);
+    java_register_method("GameFeatureImageCacheFactory", "<new>", (void*) GameFeatureImageCacheFactory_new);
 }
 
 void GameFeatureImageCacheFactory_init(GameFeatureImageCacheFactory* this) {

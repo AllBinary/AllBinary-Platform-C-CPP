@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/NormalJ2MEGameInputMapping.h"
+        #if __has_include("org/allbinary/game/input/NormalJ2MEGameInputMapping.h")
+#include "org/allbinary/game/input/NormalJ2MEGameInputMapping.h"
+#elif __has_include("NormalJ2MEGameInputMapping.h")
+#include "NormalJ2MEGameInputMapping.h"
+#endif
 
 
 PlatformInputMappingFactory::PlatformInputMappingFactory() : logUtil(LogUtil::getInstance()), inputToGameKeyMapping(PersistentInputMapping::getNullInstance()) {
@@ -81,7 +85,6 @@ PlatformInputMappingFactory* PlatformInputMappingFactory::instance = PlatformInp
                         
                         
                         return PlatformInputMappingFactory::instance;
-    
 }
 
 
@@ -115,7 +118,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return this->inputToGameKeyMapping;
-    
 }
 
 

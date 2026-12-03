@@ -97,6 +97,7 @@ public: PtsDamageFloaters(AllBinaryLayer* layerInterface);
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

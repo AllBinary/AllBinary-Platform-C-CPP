@@ -22,6 +22,7 @@ void TextChangeListener_register(void) {
     }
     registered = true;
     java_register_class("TextChangeListener", nullptr);
+    java_register_method("TextChangeListener", "<new>", (void*) TextChangeListener_new);
     java_register_method("TextChangeListener", "onMeasure", (void*) TextChangeListener_onMeasure);
 }
 

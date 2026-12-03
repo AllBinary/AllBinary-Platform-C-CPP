@@ -70,7 +70,6 @@ DamageFloaters* DamageFloaters::SINGLETON = DamageFloaters::SINGLETON_owner();
                         
                         
                         return DamageFloaters::SINGLETON;
-    
 }
 
 

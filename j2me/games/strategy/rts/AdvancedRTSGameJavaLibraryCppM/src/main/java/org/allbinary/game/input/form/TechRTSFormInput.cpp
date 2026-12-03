@@ -125,7 +125,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/RTSFormInput.h"
+        #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#elif __has_include("RTSFormInput.h")
+#include "RTSFormInput.h"
+#endif
 
 
 TechRTSFormInput::TechRTSFormInput(std::vector<Group*> groupInterface) : RTSFormInput(groupInterface), EVENT(new AllBinaryEventObject(this)){

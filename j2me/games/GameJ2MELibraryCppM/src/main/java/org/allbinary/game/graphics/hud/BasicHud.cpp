@@ -115,8 +115,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/graphics/hud/HudGraphicsPosition.h"
+        #if __has_include("org/allbinary/game/graphics/hud/HudGraphicsPosition.h")
+#include "org/allbinary/game/graphics/hud/HudGraphicsPosition.h"
+#elif __has_include("HudGraphicsPosition.h")
+#include "HudGraphicsPosition.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/BasicHudFactory.h")
 #include "org/allbinary/game/graphics/hud/BasicHudFactory.h"
+#elif __has_include("BasicHudFactory.h")
+#include "BasicHudFactory.h"
+#endif
 
 
 BasicHud::BasicHud(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), canvasStrings(CanvasStrings::getInstance()), basicSetColorUtil(BasicColorSetUtil::getInstance()), displayInfo(DisplayInfoSingleton::getInstance()), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), hudGraphicsPosition(HudGraphicsPosition::NULL_HUD_GRAPHICS_POSITION), basicColor(BasicColorFactory::getInstance()->BLACK){
@@ -168,7 +176,6 @@ this->myFontProcessor= MyFontProcessor::getInstance();
                         
                         
                         return this->location;
-    
 }
 
 
@@ -180,7 +187,6 @@ this->myFontProcessor= MyFontProcessor::getInstance();
                         
                         
                         return this->direction;
-    
 }
 
 
@@ -297,7 +303,6 @@ anchor= 0;
                         
                         
                         return new HudGraphicsPosition(this->getPoint(x, y), anchor);
-    
 }
 
 
@@ -321,7 +326,6 @@ this->myFontProcessor= this->updateMyFontProcessor;
                         
                         
                         return PointFactory::getInstance()->createXY(x, y);;
-    
 }
 
 
@@ -333,7 +337,6 @@ this->myFontProcessor= this->updateMyFontProcessor;
                         
                         
                         return this->bufferZone;
-    
 }
 
 
@@ -378,7 +381,6 @@ this->direction= direction;
                         
                         
                         return this->hudGraphicsPosition;
-    
 }
 
 
@@ -390,7 +392,6 @@ this->direction= direction;
                         
                         
                         return this->color;
-    
 }
 
 
@@ -402,7 +403,6 @@ this->direction= direction;
                         
                         
                         return this->x;
-    
 }
 
 
@@ -426,7 +426,6 @@ this->basicColor= basicColor;
                         
                         
                         return this->basicColor;
-    
 }
 
 
@@ -444,7 +443,6 @@ this->y= y;
                         
                         
                         return this->y;
-    
 }
 
 

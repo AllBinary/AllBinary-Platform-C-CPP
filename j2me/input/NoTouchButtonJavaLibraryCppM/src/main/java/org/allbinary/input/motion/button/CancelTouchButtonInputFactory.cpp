@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#elif __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#elif __has_include("BasicTouchInputFactory.h")
+#include "BasicTouchInputFactory.h"
+#endif
 
 Object* CancelTouchButtonInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -84,7 +92,6 @@ Object* CancelTouchButtonInputFactory::instance = NullUtil::getInstance()->NULL_
                         
                         
                         return dynamic_cast<CancelTouchButtonInputFactory*>(CancelTouchButtonInputFactory::instance);
-    
 }
 
 
@@ -95,7 +102,7 @@ CancelTouchButtonInputFactory::CancelTouchButtonInputFactory() : cancelInputArra
 
 
 
-
+        
                         for (
     int32_t index = this->cancelInputArray.size() -1;index >= 0; index--)
         {
@@ -122,7 +129,6 @@ this->cancelInputArray[basicTouchInputFactory->RIGHT->getId()]= basicTouchInputF
                         
                         
                         return this->cancelInputArray[touchButtonInput->getId()];
-    
 }
 
 

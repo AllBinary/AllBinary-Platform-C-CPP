@@ -22,6 +22,7 @@ void AllBinaryLayerCircularPool_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryLayerCircularPool", "BaseCircularPool");
+    java_register_method("AllBinaryLayerCircularPool", "<new>", (void*) AllBinaryLayerCircularPool_new);
     java_register_method("AllBinaryLayerCircularPool", "initAllBinaryLayerCircularPool", (void*) AllBinaryLayerCircularPool_initAllBinaryLayerCircularPool);
 }
 

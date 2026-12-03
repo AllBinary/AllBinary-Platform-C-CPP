@@ -21,6 +21,7 @@ void SingleLayerLayerManager_register(void) {
     }
     registered = true;
     java_register_class("SingleLayerLayerManager", "LayerManager");
+    java_register_method("SingleLayerLayerManager", "<new>", (void*) SingleLayerLayerManager_new);
 }
 
 

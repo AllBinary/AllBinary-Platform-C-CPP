@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/draw/DrawStringUtil.h"
+        #if __has_include("org/allbinary/graphics/draw/DrawStringUtil.h")
+#include "org/allbinary/graphics/draw/DrawStringUtil.h"
+#elif __has_include("DrawStringUtil.h")
+#include "DrawStringUtil.h"
+#endif
 
 auto CanvasDrawLineString::NULL_CANVAS_DRAW_LINE_STRING_owner() -> CanvasDrawLineString* { static std::unique_ptr<CanvasDrawLineString> value(new CanvasDrawLineString(0, 0)); return value.get(); }
 CanvasDrawLineString* CanvasDrawLineString::NULL_CANVAS_DRAW_LINE_STRING = CanvasDrawLineString::NULL_CANVAS_DRAW_LINE_STRING_owner();

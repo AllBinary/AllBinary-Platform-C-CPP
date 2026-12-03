@@ -23,6 +23,7 @@ void VectorUtil_register(void) {
     }
     registered = true;
     java_register_class("VectorUtil", nullptr);
+    java_register_method("VectorUtil", "<new>", (void*) VectorUtil_new);
     java_register_method("VectorUtil", "getSize", (void*) VectorUtil_getSize);
     java_register_method("VectorUtil", "elementAt", (void*) VectorUtil_elementAt);
 }
@@ -51,6 +52,6 @@ int32_t VectorUtil_getSize(VectorUtil* this, void* anyType) {
 
 void* VectorUtil_elementAt(VectorUtil* this, void* anyType, int32_t index) {
         Vector* vector = ((Vector*) anyType);
-        return Vector_elementAt(vector, index);
+        return JAVA_BOX(Vector_elementAt(vector, index));
 }
 

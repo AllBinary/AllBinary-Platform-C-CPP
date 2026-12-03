@@ -38,7 +38,7 @@
         
             #include "java/lang/Runnable.h"
         
-#include <org/eclipse/swt/widgets/Display.h>
+#include <org/eclipse/swt/widgets/EclipseDisplay.h>
 
       
 #include <org/allbinary/thread/NullRunnable.h>
@@ -77,11 +77,10 @@ SWTProcessor* SWTProcessor::instance = SWTProcessor::instance_owner();
                         
                         
                         return SWTProcessor::instance;
-    
 }
 
 
-    auto SWTProcessor::process(Display* display) -> void{
+    auto SWTProcessor::process(EclipseDisplay* display) -> void{
 display->sleep();
     
 }

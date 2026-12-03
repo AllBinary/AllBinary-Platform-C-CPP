@@ -61,8 +61,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameKeyEvent;
+        #if !__has_include("org/allbinary/game/input/event/GameKeyEvent.h") && __has_include("GameKeyEvent.h")
+#include "GameKeyEvent.h"
+#else
+class GameKeyEvent;
+#endif
+#if !__has_include("org/allbinary/game/input/event/DownKeyEventListenerInterface.h") && __has_include("DownKeyEventListenerInterface.h")
+#include "DownKeyEventListenerInterface.h"
+#else
 class DownKeyEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -104,6 +112,7 @@ public: DownKeyEventHandlerBase();
     /*protected*/ public: void processEvent(GameKeyEvent* eventObject, EventListenerInterface* eventListenerInterface);
 
     public: std::string toString();
+
 
 };
 

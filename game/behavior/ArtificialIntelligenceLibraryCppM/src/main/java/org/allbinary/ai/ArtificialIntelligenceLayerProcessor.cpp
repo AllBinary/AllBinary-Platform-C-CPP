@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/ai/ArtificialIntelligenceLayerManager.h"
+        #if __has_include("org/allbinary/ai/ArtificialIntelligenceLayerManager.h")
+#include "org/allbinary/ai/ArtificialIntelligenceLayerManager.h"
+#elif __has_include("ArtificialIntelligenceLayerManager.h")
+#include "ArtificialIntelligenceLayerManager.h"
+#endif
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceCompositeInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceCompositeInterface.h"
+#elif __has_include("ArtificialIntelligenceCompositeInterface.h")
+#include "ArtificialIntelligenceCompositeInterface.h"
+#endif
 
 
 ArtificialIntelligenceLayerProcessor::ArtificialIntelligenceLayerProcessor() : LayerProcessor(new ArtificialIntelligenceLayerManager()){
@@ -102,7 +110,6 @@ artificialIntelligenceCompositeInterface->getArtificialIntelligenceInterface()->
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -114,7 +121,6 @@ artificialIntelligenceCompositeInterface->getArtificialIntelligenceInterface()->
                         
                         
                         return false;
-    
 
                         }
                             

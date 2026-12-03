@@ -33,9 +33,6 @@ typedef struct CacheableInterface CacheableInterface;
 typedef struct CacheableInterfaceFactoryInterface CacheableInterfaceFactoryInterface;
 typedef struct PoolInterface PoolInterface;
 #include "org/allbinary/logic/util/cache/BasicArrayListResetablePool.h"
-#if __has_include("org/allbinary/logic/util/cache/PoolInterface.h")
-#include "org/allbinary/logic/util/cache/PoolInterface.h"
-#endif
 
 typedef struct ImageArrayRotationAnimationPool ImageArrayRotationAnimationPool;
 struct ImageArrayRotationAnimationPool {
@@ -68,6 +65,10 @@ CacheableInterface* ImageArrayRotationAnimationPool_remove(ImageArrayRotationAni
 void ImageArrayRotationAnimationPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArrayRotationAnimationPool_register(void);
+
+#if __has_include("org/allbinary/logic/util/cache/PoolInterface.h")
+#include "org/allbinary/logic/util/cache/PoolInterface.h"
+#endif
 
 #if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"

@@ -55,7 +55,11 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class WaypointEventListenerInterface;
+        #if !__has_include("org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface.h") && __has_include("WaypointEventListenerInterface.h")
+#include "WaypointEventListenerInterface.h"
+#else
+class WaypointEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +72,7 @@ public: WaypointEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

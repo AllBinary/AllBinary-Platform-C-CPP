@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PCGameInputMapping.h"
+        #if __has_include("org/allbinary/game/input/PCGameInputMapping.h")
+#include "org/allbinary/game/input/PCGameInputMapping.h"
+#elif __has_include("PCGameInputMapping.h")
+#include "PCGameInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/LaptopDefaultGameInputMapping.h")
 #include "org/allbinary/game/input/LaptopDefaultGameInputMapping.h"
+#elif __has_include("LaptopDefaultGameInputMapping.h")
+#include "LaptopDefaultGameInputMapping.h"
+#endif
 
 
 LaptopGameInputMapping::LaptopGameInputMapping() {
@@ -70,7 +78,6 @@ LaptopGameInputMapping::LaptopGameInputMapping() {
                         
                         
                         return (new LaptopDefaultGameInputMapping())->getInputMapping();;
-    
 }
 
 

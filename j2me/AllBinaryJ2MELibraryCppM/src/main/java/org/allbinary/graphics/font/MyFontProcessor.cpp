@@ -73,7 +73,6 @@ MyFontProcessor::MyFontProcessor() {
                         
                         
                         return font->charWidth('C');;
-    
 }
 
 
@@ -85,7 +84,6 @@ MyFontProcessor::MyFontProcessor() {
                         
                         
                         return MyFontProcessor::defaultCharWidth(font) *size;
-    
 }
 
 auto MyFontProcessor::instance_owner() -> MyFontProcessor* { static std::unique_ptr<MyFontProcessor> value(new MyFontProcessor()); return value.get(); }
@@ -99,7 +97,6 @@ MyFontProcessor* MyFontProcessor::instance = MyFontProcessor::instance_owner();
                         
                         
                         return MyFontProcessor::instance;
-    
 }
 
 

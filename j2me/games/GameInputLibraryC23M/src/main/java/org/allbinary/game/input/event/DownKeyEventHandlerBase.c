@@ -50,6 +50,7 @@ void DownKeyEventHandlerBase_register(void) {
     }
     registered = true;
     java_register_class("DownKeyEventHandlerBase", "BasicEventHandler");
+    java_register_method("DownKeyEventHandlerBase", "<new>", (void*) DownKeyEventHandlerBase_new);
     java_register_method("DownKeyEventHandlerBase", "addListener", (void*) DownKeyEventHandlerBase_addListener);
     java_register_method("DownKeyEventHandlerBase", "removeAllListeners", (void*) DownKeyEventHandlerBase_removeAllListeners);
     java_register_method("DownKeyEventHandlerBase", "removeListenerSingleThreaded", (void*) DownKeyEventHandlerBase_removeListenerSingleThreaded);

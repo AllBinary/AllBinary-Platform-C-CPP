@@ -27,6 +27,9 @@
 #include "allbinary_java.h"
 typedef struct NullJ2SEControl NullJ2SEControl;
 typedef struct NullAudioFormat NullAudioFormat;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/IOException.h"
 // #include "javax/sound/sampled/AudioFormat.h"
 // #include "javax/sound/sampled/AudioInputStream.h"
@@ -37,9 +40,7 @@ typedef struct NullAudioFormat NullAudioFormat;
 // #include "javax/sound/sampled/DataLine/Info.h"
 // #include "javax/sound/sampled/LineListener.h"
 // #include "javax/sound/sampled/LineUnavailableException.h"
-#if __has_include("org/allbinary/media/audio/NullJ2SEControl.h")
-#include "org/allbinary/media/audio/NullJ2SEControl.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullClip NullClip;
 struct NullClip {
@@ -118,3 +119,25 @@ void NullClip_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_NULLCLIP_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_NULLCLIP_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_NULLCLIP_H_AFTER_STRUCT
+
+#include "java/io/IOException.h"
+// #include "javax/sound/sampled/AudioFormat.h"
+// #include "javax/sound/sampled/AudioInputStream.h"
+// #include "javax/sound/sampled/BooleanControl.h"
+// #include "javax/sound/sampled/Clip.h"
+// #include "javax/sound/sampled/Control.h"
+// #include "javax/sound/sampled/Control/Type.h"
+// #include "javax/sound/sampled/DataLine/Info.h"
+// #include "javax/sound/sampled/LineListener.h"
+// #include "javax/sound/sampled/LineUnavailableException.h"
+
+#if __has_include("org/allbinary/media/audio/NullJ2SEControl.h")
+#include "org/allbinary/media/audio/NullJ2SEControl.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_NULLCLIP_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -117,7 +117,7 @@ void AllBinaryMediaManager_shutdown(SoundsFactoryInterface* soundsFactoryInterfa
 // throws Exception
 Player* AllBinaryMediaManager_createPlayer(const char* resource) {
         if ((strncmp(resource, (Manager_staticInit(), Manager_TONE_DEVICE_LOCATOR), strlen((Manager_staticInit(), Manager_TONE_DEVICE_LOCATOR))) == 0)) {
-            return AllBinaryMediaManager_createPlayerFromInputStream(ByteArrayInputStream_new(NullUtil_getInstance()->NULL_BYTE_ARRAY), JAVA_CALL(AudioContentTypeDataFactory_getInstance()->MIME_AUDIO_TONE, getName));
+            return AllBinaryMediaManager_createPlayerFromInputStream(ByteArrayInputStream_new(NullUtil_getInstance()->NULL_BYTE_ARRAY), AudioContentTypeData_getName(AudioContentTypeDataFactory_getInstance()->MIME_AUDIO_TONE));
         } else if (Features_isFeature(Features_getInstance(), GameFeatureFactory_getInstance()->SOUND)) {
             JAVA_TRY {
                 InputStream* inputStream = ResourceUtil_getResourceAsStream(ResourceUtil_getInstance(), resource);

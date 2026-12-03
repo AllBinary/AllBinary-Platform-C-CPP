@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/accelerometer/NoAccelerometerSensor.h"
+        #if __has_include("org/allbinary/input/accelerometer/NoAccelerometerSensor.h")
+#include "org/allbinary/input/accelerometer/NoAccelerometerSensor.h"
+#elif __has_include("NoAccelerometerSensor.h")
+#include "NoAccelerometerSensor.h"
+#endif
 
 
 AccelerometerSensorFactory::AccelerometerSensorFactory() {
@@ -133,7 +137,6 @@ AccelerometerSensorFactory::AccelerometerSensorFactory() {
                         
                         
                         return AccelerometerSensorFactory::allBinaryAccelerometerSensor;
-    
 }
 
 

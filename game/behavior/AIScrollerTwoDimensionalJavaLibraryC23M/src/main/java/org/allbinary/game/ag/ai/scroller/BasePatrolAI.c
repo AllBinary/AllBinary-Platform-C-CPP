@@ -104,7 +104,7 @@ void BasePatrolAI_init(BasePatrolAI* this, ABHashtable* hashtable, AllBinaryLaye
     BasePatrolAI_register();
         BasicAI_init(&this->base, ownerLayerInterface, gameInput);
         BasePatrolAI_initFields(this);
-        this->maxDistance = ((int32_t) Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE)));
+        this->maxDistance = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE))));
         this->currentDistance = Integer_intValue(this->maxDistance);
 }
 
@@ -122,7 +122,7 @@ void BasePatrolAI_update(BasePatrolAI* this) {
 
 
 static void BasePatrolAI_updateTotalDistance(BasePatrolAI* this) {
-        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         BasicVelocityProperties* velocityProperties = VelocityInterfaceCompositeInterface_getVelocityProperties(velocityInterfaceCompositeInterface);
         this->xTotalDistance += BasicDecimal_getScaled(BasicVelocityProperties_getVelocityXBasicDecimalP(velocityProperties));
 }

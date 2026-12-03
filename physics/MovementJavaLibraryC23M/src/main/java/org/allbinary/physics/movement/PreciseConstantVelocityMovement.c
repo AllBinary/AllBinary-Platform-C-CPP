@@ -71,7 +71,7 @@ void PreciseConstantVelocityMovement_initMethod(PreciseConstantVelocityMovement*
 // throws Exception
 void PreciseConstantVelocityMovement_process(PreciseConstantVelocityMovement* this, AllBinaryGameLayer* layer) {
         MathUtil* mathUtil = MathUtil_getInstance();
-        BasicVelocityProperties* velocityProperties = BasicConstantVelocityMovement_getVelocityProperties(this);
+        BasicVelocityProperties* velocityProperties = BasicConstantVelocityMovement_getVelocityProperties((void*) this);
         this->accumulatedX = ((int32_t) (((int64_t) this->accumulatedX) + BasicDecimal_getUnscaled(BasicVelocityProperties_getVelocityXBasicDecimalP(velocityProperties))));
         this->accumulatedY = ((int32_t) (((int64_t) this->accumulatedY) + BasicDecimal_getUnscaled(BasicVelocityProperties_getVelocityYBasicDecimalP(velocityProperties))));
         this->accumulatedZ = ((int32_t) (((int64_t) this->accumulatedZ) + BasicDecimal_getUnscaled(BasicVelocityProperties_getVelocityZBasicDecimalP(velocityProperties))));

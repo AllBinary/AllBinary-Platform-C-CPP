@@ -41,9 +41,6 @@ typedef struct ProgressCanvasFactory ProgressCanvasFactory;
 typedef struct BasicLayerProcessor BasicLayerProcessor;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
-#include "org/allbinary/layer/BasicLayerProcessor.h"
-#endif
 
 typedef struct CombatGameCanvas CombatGameCanvas;
 struct CombatGameCanvas {
@@ -846,6 +843,10 @@ void CombatGameCanvas_cleanupManager(CombatGameCanvas* this);
 void CombatGameCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CombatGameCanvas_register(void);
+
+#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
+#include "org/allbinary/layer/BasicLayerProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COMBAT_CANVAS_COMBATGAMECANVAS_H

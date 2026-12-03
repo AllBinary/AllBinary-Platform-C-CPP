@@ -43,7 +43,11 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct RTSPlayerLayerInterface RTSPlayerLayerInterface;
 typedef struct RemoteInfo RemoteInfo;
 typedef struct AttackSound AttackSound;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WaypointLayer WaypointLayer;
 struct WaypointLayer {
@@ -351,3 +355,13 @@ void WaypointLayer_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -68,6 +68,7 @@ class BasicArrayListS: public BasicArrayList {
 
 public: BasicArrayListS(int32_t size);
 
+
 };
 
             

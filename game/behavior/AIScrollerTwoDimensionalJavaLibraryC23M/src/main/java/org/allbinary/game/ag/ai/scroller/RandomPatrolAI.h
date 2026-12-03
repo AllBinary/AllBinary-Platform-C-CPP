@@ -99,4 +99,5 @@ void RandomPatrolAI_staticInit(void);
 void RandomPatrolAI_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_RANDOMPATROLAI_H

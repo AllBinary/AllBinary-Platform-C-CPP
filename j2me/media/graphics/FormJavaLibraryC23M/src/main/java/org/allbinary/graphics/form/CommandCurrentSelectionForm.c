@@ -103,7 +103,7 @@ CommandCurrentSelectionForm* CommandCurrentSelectionForm_new(const char* title, 
 
 
 void CommandCurrentSelectionForm_updateMeasurement(CommandCurrentSelectionForm* this, Graphics* graphics) {
-        CommandCurrentSelectionForm_updateAll(this, graphics, ABCustomForm_getAllitems(this));
+        CommandCurrentSelectionForm_updateAll(this, graphics, ABCustomForm_getAllitems((void*) this));
         ScrollCurrentSelectionForm_updateMeasurement((&this->base), graphics);
 }
 
@@ -203,37 +203,37 @@ static void CommandCurrentSelectionForm_updateAt(CommandCurrentSelectionForm* th
 
 
 Command* CommandCurrentSelectionForm_getSelectedCommand(CommandCurrentSelectionForm* this) {
-        int32_t index = ABCustomForm_getSelectedIndex((&this->base));
-        CommandTextItem* commandTextItem = ((CommandTextItem*) ABCustomForm_get(this, index));
+        int32_t index = ABCustomForm_getSelectedIndex((void*) (&this->base));
+        CommandTextItem* commandTextItem = ((CommandTextItem*) ABCustomForm_get((void*) this, index));
         return CommandTextItem_getCommand(commandTextItem);
 }
 
 
 int32_t CommandCurrentSelectionForm_append(CommandCurrentSelectionForm* this, ABCustomItem* item) {
-        int32_t result = ScrollSelectionForm_append((&this->base), item);
+        int32_t result = ScrollSelectionForm_append((void*) (&this->base), item);
         CommandCurrentSelectionForm_addAt(this, result, item);
         return result;
 }
 
 
 void CommandCurrentSelectionForm_delete(CommandCurrentSelectionForm* this, int32_t itemNum) {
-        ABCustomForm_delete((&this->base), itemNum);
+        ABCustomForm_delete((void*) (&this->base), itemNum);
 }
 
 
 void CommandCurrentSelectionForm_deleteAll(CommandCurrentSelectionForm* this) {
         CommandCurrentSelectionForm_initAnimations(this);
-        ABCustomForm_deleteAll((&this->base));
+        ABCustomForm_deleteAll((void*) (&this->base));
 }
 
 
 void CommandCurrentSelectionForm_insert(CommandCurrentSelectionForm* this, int32_t itemNum, ABCustomItem* item) {
-        ABCustomForm_insert((&this->base), itemNum, item);
+        ABCustomForm_insert((void*) (&this->base), itemNum, item);
 }
 
 
 void CommandCurrentSelectionForm_set(CommandCurrentSelectionForm* this, int32_t itemNum, ABCustomItem* item) {
-        ABCustomForm_set((&this->base), itemNum, item);
+        ABCustomForm_set((void*) (&this->base), itemNum, item);
 }
 
 
@@ -246,13 +246,13 @@ void CommandCurrentSelectionForm_paint(CommandCurrentSelectionForm* this, Graphi
 // throws Exception
 int32_t CommandCurrentSelectionForm_paintItem(CommandCurrentSelectionForm* this, Graphics* graphics, int32_t index, ABCustomItem* item, int32_t x, int32_t y) {
         Animation_paintXY(this->selectedAnimationArray[index], graphics, x, y);
-        return ScrollSelectionForm_paintItem((&this->base), graphics, index, item, x, y);
+        return ScrollSelectionForm_paintItem((void*) (&this->base), graphics, index, item, x, y);
 }
 
 
 // throws Exception
 int32_t CommandCurrentSelectionForm_paintUnselectedItem(CommandCurrentSelectionForm* this, Graphics* graphics, int32_t index, ABCustomItem* item, int32_t x, int32_t y) {
         Animation_paintXY(this->unSelectedAnimationArray[index], graphics, x, y);
-        return ScrollSelectionForm_paintUnselectedItem((&this->base), graphics, index, item, x, y);
+        return ScrollSelectionForm_paintUnselectedItem((void*) (&this->base), graphics, index, item, x, y);
 }
 

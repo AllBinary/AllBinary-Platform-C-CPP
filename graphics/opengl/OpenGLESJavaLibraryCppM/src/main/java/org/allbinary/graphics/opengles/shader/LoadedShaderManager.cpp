@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/shader/ShaderManager.h"
+        #if __has_include("org/allbinary/graphics/opengles/shader/ShaderManager.h")
+#include "org/allbinary/graphics/opengles/shader/ShaderManager.h"
+#elif __has_include("ShaderManager.h")
+#include "ShaderManager.h"
+#endif
 
 
 LoadedShaderManager::LoadedShaderManager() {
@@ -70,7 +74,6 @@ ShaderManager* LoadedShaderManager::instance = LoadedShaderManager::instance_own
                         
                         
                         return LoadedShaderManager::instance;
-    
 }
 
 

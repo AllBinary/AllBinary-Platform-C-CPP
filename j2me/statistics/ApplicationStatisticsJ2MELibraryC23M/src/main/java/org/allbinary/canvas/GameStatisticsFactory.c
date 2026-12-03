@@ -31,6 +31,7 @@ void GameStatisticsFactory_register(void) {
     }
     registered = true;
     java_register_class("GameStatisticsFactory", "BaseGameStatistics");
+    java_register_method("GameStatisticsFactory", "<new>", (void*) GameStatisticsFactory_new);
     java_register_method("GameStatisticsFactory", "add", (void*) GameStatisticsFactory_add);
     java_register_method("GameStatisticsFactory", "toString", (void*) GameStatisticsFactory_toString);
 }

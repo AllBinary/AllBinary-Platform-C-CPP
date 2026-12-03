@@ -32,6 +32,7 @@ void UpKeyEventHandler_register(void) {
     }
     registered = true;
     java_register_class("UpKeyEventHandler", "UpKeyEventHandlerBase");
+    java_register_method("UpKeyEventHandler", "<new>", (void*) UpKeyEventHandler_new);
     java_register_method("UpKeyEventHandler", "getInstanceForDevice", (void*) UpKeyEventHandler_getInstanceForDevice);
     java_register_method("UpKeyEventHandler", "getInstanceForPlayer", (void*) UpKeyEventHandler_getInstanceForPlayer);
     java_register_method("UpKeyEventHandler", "removeAllListeners", (void*) UpKeyEventHandler_removeAllListeners);

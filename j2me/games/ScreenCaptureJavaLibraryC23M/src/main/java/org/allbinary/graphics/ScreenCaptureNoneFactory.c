@@ -22,6 +22,7 @@ void ScreenCaptureNoneFactory_register(void) {
     }
     registered = true;
     java_register_class("ScreenCaptureNoneFactory", nullptr);
+    java_register_method("ScreenCaptureNoneFactory", "<new>", (void*) ScreenCaptureNoneFactory_new);
 }
 
 void ScreenCaptureNoneFactory_init(ScreenCaptureNoneFactory* this) {

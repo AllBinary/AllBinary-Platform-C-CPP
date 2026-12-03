@@ -102,6 +102,7 @@ private: RaceTrackRandomDropCellPositionGenerator();
             
     /*protected*/ public: void drop(AllBinaryLayerManager* allBinaryLayerManager, int32_t index);
 
+
 };
 
             

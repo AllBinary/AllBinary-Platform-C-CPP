@@ -53,7 +53,11 @@ class Canvas;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameInputStrings;
+        #if !__has_include("org/allbinary/game/input/GameInputStrings.h") && __has_include("GameInputStrings.h")
+#include "GameInputStrings.h"
+#else
+class GameInputStrings;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

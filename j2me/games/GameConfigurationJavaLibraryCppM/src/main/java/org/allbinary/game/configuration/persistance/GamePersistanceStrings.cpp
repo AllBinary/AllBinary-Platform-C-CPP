@@ -69,7 +69,6 @@ GamePersistanceStrings* GamePersistanceStrings::instance = GamePersistanceString
                         
                         
                         return GamePersistanceStrings::instance;
-    
 }
 
 

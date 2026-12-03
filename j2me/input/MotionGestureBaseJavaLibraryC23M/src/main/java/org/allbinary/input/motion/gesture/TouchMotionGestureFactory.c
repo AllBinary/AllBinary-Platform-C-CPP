@@ -34,6 +34,7 @@ void TouchMotionGestureFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchMotionGestureFactory", nullptr);
+    java_register_method("TouchMotionGestureFactory", "<new>", (void*) TouchMotionGestureFactory_new);
 }
 
 static void TouchMotionGestureFactory_initFields(TouchMotionGestureFactory* this) {

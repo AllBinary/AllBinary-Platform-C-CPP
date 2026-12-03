@@ -39,6 +39,7 @@
             #include "java/lang/System.h"
         
 class Visitor;
+class StringMaker;
 
 
 
@@ -57,7 +58,11 @@ class Visitor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class IntPermutationVisitor;
+        #if !__has_include("org/allbinary/logic/math/permutations/IntPermutationVisitor.h") && __has_include("IntPermutationVisitor.h")
+#include "IntPermutationVisitor.h"
+#else
+class IntPermutationVisitor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -100,6 +105,9 @@ private: OrderedIntArrayPermutationUtil();
         #define ORG_ALLBINARY_LOGIC_MATH_PERMUTATIONS_ORDEREDINTARRAYPERMUTATIONUTIL_H_COMPLETE
         #if __has_include(<org/allbinary/logic/util/visitor/Visitor.h>)
 #include <org/allbinary/logic/util/visitor/Visitor.h>
+#endif
+#if __has_include(<org/allbinary/logic/string/StringMaker.h>)
+#include <org/allbinary/logic/string/StringMaker.h>
 #endif
 #if __has_include("org/allbinary/logic/math/permutations/IntPermutationVisitor.h")
 #include "org/allbinary/logic/math/permutations/IntPermutationVisitor.h"

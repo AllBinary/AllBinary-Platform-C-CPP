@@ -44,9 +44,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/CustomCustomItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/CustomCustomItem.h")
+#include "org/allbinary/graphics/form/item/CustomCustomItem.h"
+#elif __has_include("CustomCustomItem.h")
+#include "CustomCustomItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItemInterface.h")
 #include "org/allbinary/graphics/form/item/ABCustomItemInterface.h"
+#elif __has_include("ABCustomItemInterface.h")
+#include "ABCustomItemInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABStringComponent.h")
 #include "org/allbinary/graphics/form/item/ABStringComponent.h"
+#elif __has_include("ABStringComponent.h")
+#include "ABStringComponent.h"
+#endif
 
 
 ABTextItem::ABTextItem(std::string label, int32_t layout, std::string altText, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : CustomCustomItem(label, backgroundBasicColor, foregroundBasicColor){
@@ -75,7 +87,6 @@ ABTextItem::ABTextItem(std::string label, int32_t layout, std::string altText, B
                         
                         
                         return ABStringComponent::NULL_STRING_COMPONENT;
-    
 }
 
 
@@ -87,7 +98,6 @@ ABTextItem::ABTextItem(std::string label, int32_t layout, std::string altText, B
                         
                         
                         return CustomCustomItem::getMinimumWidth();;
-    
 }
 
 
@@ -99,7 +109,6 @@ ABTextItem::ABTextItem(std::string label, int32_t layout, std::string altText, B
                         
                         
                         return CustomCustomItem::getMinimumHeight();;
-    
 }
 
 
@@ -111,7 +120,6 @@ ABTextItem::ABTextItem(std::string label, int32_t layout, std::string altText, B
                         
                         
                         return CustomCustomItem::getLabel();;
-    
 }
 
 

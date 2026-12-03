@@ -44,4 +44,5 @@ static inline int32_t* SequenceInterface_getSequence(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_SEQUENCEINTERFACE_H

@@ -105,7 +105,6 @@ TextItemUserIdentifierVisitor::TextItemUserIdentifierVisitor() : logUtil(LogUtil
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->TRUE);
-    
 
                                     }
                                 
@@ -120,7 +119,6 @@ TextItemUserIdentifierVisitor::TextItemUserIdentifierVisitor() : logUtil(LogUtil
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->TRUE);
-    
 
                                     }
                                 
@@ -147,7 +145,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->VISIT, &e);
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->FALSE);
-    
 
                         }
                             
@@ -162,7 +159,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->VISIT, &e);
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->FALSE);
-    
 
                         }
                             
@@ -180,7 +176,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->VISIT, &e);
                         
                         
                         return (value > 64 && value < 91) || (value > 96 && value < 123);
-    
 }
 
 

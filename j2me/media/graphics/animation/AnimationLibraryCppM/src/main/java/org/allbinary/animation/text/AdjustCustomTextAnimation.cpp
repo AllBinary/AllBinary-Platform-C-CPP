@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/text/CustomTextAnimation.h"
+        #if __has_include("org/allbinary/animation/text/CustomTextAnimation.h")
+#include "org/allbinary/animation/text/CustomTextAnimation.h"
+#elif __has_include("CustomTextAnimation.h")
+#include "CustomTextAnimation.h"
+#endif
 
 
 AdjustCustomTextAnimation::AdjustCustomTextAnimation(std::string text, int32_t fontSize, int32_t dx, int32_t dy, AnimationBehavior* animationBehavior) : CustomTextAnimation(text, fontSize, animationBehavior){
@@ -83,7 +87,6 @@ this->dy= dy;
                         
                         
                         return this->dx;
-    
 }
 
 
@@ -101,7 +104,6 @@ this->dx= dx;
                         
                         
                         return this->dy;
-    
 }
 
 

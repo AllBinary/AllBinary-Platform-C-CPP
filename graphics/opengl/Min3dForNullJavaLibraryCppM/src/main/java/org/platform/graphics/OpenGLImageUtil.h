@@ -53,6 +53,7 @@ class OpenGLImageUtil: public OpenGLImageUtilBase {
             
     public: OpenGLImageUtil();
         
+
 };
 
             

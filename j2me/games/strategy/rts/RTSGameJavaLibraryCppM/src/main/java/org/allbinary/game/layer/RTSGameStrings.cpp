@@ -69,7 +69,6 @@ RTSGameStrings* RTSGameStrings::instance = RTSGameStrings::instance_owner();
                         
                         
                         return RTSGameStrings::instance;
-    
 }
 
 

@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/image/ImageRotationUtil.h"
+        #if __has_include("org/allbinary/media/image/ImageRotationUtil.h")
+#include "org/allbinary/media/image/ImageRotationUtil.h"
+#elif __has_include("ImageRotationUtil.h")
+#include "ImageRotationUtil.h"
+#endif
 
 auto ImageToRotationImageArrayUtil::instance_owner() -> ImageToRotationImageArrayUtil* { static std::unique_ptr<ImageToRotationImageArrayUtil> value(new ImageToRotationImageArrayUtil()); return value.get(); }
 ImageToRotationImageArrayUtil* ImageToRotationImageArrayUtil::instance = ImageToRotationImageArrayUtil::instance_owner();
@@ -74,7 +78,6 @@ ImageToRotationImageArrayUtil* ImageToRotationImageArrayUtil::instance = ImageTo
                         
                         
                         return ImageToRotationImageArrayUtil::instance;
-    
 }
 
 
@@ -99,7 +102,7 @@ imageArray[0]= image;
 
 
 
-
+        
                         for (
     int32_t index = 1;index < totalFrames; index++)
         {
@@ -114,7 +117,6 @@ imageArray[index]= imageRotationUtil->createRotatedImage(image, index *angleIncr
                         
                         
                         return imageArray;
-    
 }
 
 

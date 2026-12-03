@@ -131,6 +131,7 @@ public: AutoCompoundRotationAnimation(std::vector<RotationAnimation*> animationI
             
     public: void set(GL* gl);
 
+
 };
 
             

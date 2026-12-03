@@ -42,12 +42,6 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct ViewPositionBase ViewPositionBase;
 typedef struct ViewPositionEvent ViewPositionEvent;
-#if __has_include("org/allbinary/view/ViewPositionBase.h")
-#include "org/allbinary/view/ViewPositionBase.h"
-#endif
-#if __has_include("org/allbinary/view/event/ViewPositionEvent.h")
-#include "org/allbinary/view/event/ViewPositionEvent.h"
-#endif
 #include "java/lang/Integer.h"
 #include "org/allbinary/layer/Layer.h"
 #include "org/allbinary/layer/LayerInterface.h"
@@ -148,22 +142,17 @@ const char* AllBinaryLayer_toString(AllBinaryLayer* this);
 #ifndef AllBinaryLayer_setLayerHeight
 #define AllBinaryLayer_setLayerHeight Layer_setLayerHeight
 #endif
-#ifndef AllBinaryLayer_setSize
-#define AllBinaryLayer_setSize Layer_setSize
-#endif
-#ifndef AllBinaryLayer_getX
-#define AllBinaryLayer_getX Layer_getX
-#endif
-#ifndef AllBinaryLayer_getY
-#define AllBinaryLayer_getY Layer_getY
-#endif
-#ifndef AllBinaryLayer_move
-#define AllBinaryLayer_move Layer_move
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void AllBinaryLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryLayer_register(void);
+
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
+#include "org/allbinary/view/ViewPositionBase.h"
+#endif
+#if __has_include("org/allbinary/view/event/ViewPositionEvent.h")
+#include "org/allbinary/view/event/ViewPositionEvent.h"
+#endif
 
 #if __has_include("org/allbinary/view/ViewPositionBase.h")
 #include "org/allbinary/view/ViewPositionBase.h"

@@ -32,7 +32,11 @@ typedef struct Graphics Graphics;
 typedef struct CommonSeps CommonSeps;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/RTSLayerCompositePaintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UpgradableWideRTSLayerPaintable UpgradableWideRTSLayerPaintable;
 struct UpgradableWideRTSLayerPaintable {
@@ -73,3 +77,13 @@ void UpgradableWideRTSLayerPaintable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_UPGRADABLEWIDERTSLAYERPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_UPGRADABLEWIDERTSLAYERPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_UPGRADABLEWIDERTSLAYERPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/RTSLayerCompositePaintable.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_UPGRADABLEWIDERTSLAYERPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

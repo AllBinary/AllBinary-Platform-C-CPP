@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OpenGLObject3dProcessor OpenGLObject3dProcessor;
-#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
-#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
-#endif
 
 typedef struct NullOpenGLTextureProcessor NullOpenGLTextureProcessor;
 struct NullOpenGLTextureProcessor {
@@ -44,6 +41,10 @@ OpenGLObject3dProcessor* NullOpenGLTextureProcessor_getInstance(void);
 void NullOpenGLTextureProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullOpenGLTextureProcessor_register(void);
+
+#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
+#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_NULLOPENGLTEXTUREPROCESSOR_H

@@ -30,7 +30,11 @@ typedef struct ItemPaintable ItemPaintable;
 typedef struct ItemPaintableFactory ItemPaintableFactory;
 typedef struct PaintableForm PaintableForm;
 typedef struct ScrollCurrentSelectionForm ScrollCurrentSelectionForm;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PreGameLockableFormPaintableFactory PreGameLockableFormPaintableFactory;
 struct PreGameLockableFormPaintableFactory {
@@ -51,8 +55,18 @@ void PreGameLockableFormPaintableFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PreGameLockableFormPaintableFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEFORMPAINTABLEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEFORMPAINTABLEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEFORMPAINTABLEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+
+
 #if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
 #include "org/allbinary/graphics/form/ItemPaintable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEFORMPAINTABLEFACTORY_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMELOCKABLEFORMPAINTABLEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

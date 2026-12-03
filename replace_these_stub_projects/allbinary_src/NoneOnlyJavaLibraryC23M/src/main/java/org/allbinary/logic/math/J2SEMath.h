@@ -48,4 +48,5 @@ void J2SEMath_staticInit(void);
 void J2SEMath_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_J2SEMATH_H

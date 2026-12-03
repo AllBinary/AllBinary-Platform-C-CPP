@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+        #if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
+#include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+#elif __has_include("GameConfigurationCentral.h")
+#include "GameConfigurationCentral.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#elif __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#endif
 
 
 GameSpeed::GameSpeed() {
@@ -74,7 +82,6 @@ GameSpeed* GameSpeed::instance = GameSpeed::instance_owner();
                         
                         
                         return (JavaBoxes::value<int32_t>(speedGameConfiguration->getMaxValue()) -JavaBoxes::value<int32_t>(speedGameConfiguration->getValue()) +1);
-    
 }
 
 
@@ -89,7 +96,6 @@ GameSpeed* GameSpeed::instance = GameSpeed::instance_owner();
                         
                         
                         return 19 *(JavaBoxes::value<int32_t>(speedGameConfiguration->getMaxValue()) -JavaBoxes::value<int32_t>(speedGameConfiguration->getValue()));
-    
 }
 
 
@@ -101,7 +107,6 @@ GameSpeed* GameSpeed::instance = GameSpeed::instance_owner();
                         
                         
                         return GameSpeed::instance;
-    
 }
 
 

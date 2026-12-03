@@ -70,22 +70,11 @@ void OptimizedTickableLayerManager_init(OptimizedTickableLayerManager* this);
 #ifndef OptimizedTickableLayerManager_paint
 #define OptimizedTickableLayerManager_paint LayerManager_paint
 #endif
-#ifndef OptimizedTickableLayerManager_append
-#define OptimizedTickableLayerManager_append LayerManager_append
-#endif
-#ifndef OptimizedTickableLayerManager_insert
-#define OptimizedTickableLayerManager_insert LayerManager_insert
-#endif
-#ifndef OptimizedTickableLayerManager_remove
-#define OptimizedTickableLayerManager_remove LayerManager_remove
-#endif
-#ifndef OptimizedTickableLayerManager_setViewWindow
-#define OptimizedTickableLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OptimizedTickableLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OptimizedTickableLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_GAME_TICK_OPTIMIZEDTICKABLELAYERMANAGER_H

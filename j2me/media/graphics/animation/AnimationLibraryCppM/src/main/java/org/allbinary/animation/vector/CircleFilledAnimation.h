@@ -75,6 +75,7 @@ public: CircleFilledAnimation(int32_t width, int32_t height, BasicColor* basicCo
 
     public: void setBasicColorP(BasicColor* basicColor);
 
+
 };
 
             

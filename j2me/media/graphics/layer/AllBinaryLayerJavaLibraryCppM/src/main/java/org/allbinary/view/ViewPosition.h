@@ -84,6 +84,7 @@ class ViewPosition: public ViewPositionBase {
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void setAllbinaryLayer(BoxValue allbinaryLayer) { return setAllbinaryLayer(JavaBoxes::toObject(allbinaryLayer)); }
     public: template<typename BoxElement> void setAllbinaryLayer(const std::vector<BoxElement>& allbinaryLayer) { return setAllbinaryLayer(JavaBoxes::toObject(allbinaryLayer)); }
 
+
 };
 
             

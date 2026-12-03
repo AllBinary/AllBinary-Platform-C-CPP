@@ -24,6 +24,7 @@ void OpenGLESGraphicsCompositeFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESGraphicsCompositeFactory", nullptr);
+    java_register_method("OpenGLESGraphicsCompositeFactory", "<new>", (void*) OpenGLESGraphicsCompositeFactory_new);
     java_register_method("OpenGLESGraphicsCompositeFactory", "set", (void*) OpenGLESGraphicsCompositeFactory_set);
     java_register_method("OpenGLESGraphicsCompositeFactory", "get", (void*) OpenGLESGraphicsCompositeFactory_get);
 }

@@ -69,6 +69,7 @@ public: NoBasicConstantVelocityMovement();
             
     public: void process(AllBinaryGameLayer* layer);
 
+
 };
 
             

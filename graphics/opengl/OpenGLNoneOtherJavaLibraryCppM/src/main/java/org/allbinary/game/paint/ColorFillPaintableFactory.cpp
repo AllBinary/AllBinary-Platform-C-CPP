@@ -63,9 +63,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/paint/ColorFillPaintable.h"
+        #if __has_include("org/allbinary/game/paint/ColorFillPaintable.h")
+#include "org/allbinary/game/paint/ColorFillPaintable.h"
+#elif __has_include("ColorFillPaintable.h")
+#include "ColorFillPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/OverScanColorFillPaintable.h")
 #include "org/allbinary/game/paint/OverScanColorFillPaintable.h"
+#elif __has_include("OverScanColorFillPaintable.h")
+#include "OverScanColorFillPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
 #include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#elif __has_include("ColorFillBasePaintable.h")
+#include "ColorFillBasePaintable.h"
+#endif
 
 
 ColorFillPaintableFactory::ColorFillPaintableFactory() {
@@ -81,7 +93,6 @@ ColorFillPaintableFactory* ColorFillPaintableFactory::instance = ColorFillPainta
                         
                         
                         return ColorFillPaintableFactory::instance;
-    
 }
 
 
@@ -100,7 +111,6 @@ ColorFillPaintableFactory* ColorFillPaintableFactory::instance = ColorFillPainta
                         
                         
                         return new OverScanColorFillPaintable(basicColor);
-    
 
                                     }
                                 
@@ -112,7 +122,6 @@ ColorFillPaintableFactory* ColorFillPaintableFactory::instance = ColorFillPainta
                         
                         
                         return new ColorFillPaintable(basicColor);
-    
 
                         }
                             

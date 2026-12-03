@@ -115,6 +115,7 @@ void AllBinaryMidlet_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryMidlet", "MIDlet");
+    java_register_method("AllBinaryMidlet", "<new>", (void*) AllBinaryMidlet_new);
     java_register_method("AllBinaryMidlet", "setDisplay", (void*) AllBinaryMidlet_setDisplay);
     java_register_method("AllBinaryMidlet", "getDisplay", (void*) AllBinaryMidlet_getDisplay);
     java_register_method("AllBinaryMidlet", "getCurrentDisplayable", (void*) AllBinaryMidlet_getCurrentDisplayable);

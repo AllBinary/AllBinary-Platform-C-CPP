@@ -27,6 +27,7 @@ void BoundsChangeEventHandler_register(void) {
     }
     registered = true;
     java_register_class("BoundsChangeEventHandler", "BasicEventHandler");
+    java_register_method("BoundsChangeEventHandler", "<new>", (void*) BoundsChangeEventHandler_new);
     java_register_method("BoundsChangeEventHandler", "process", (void*) BoundsChangeEventHandler_process);
 }
 

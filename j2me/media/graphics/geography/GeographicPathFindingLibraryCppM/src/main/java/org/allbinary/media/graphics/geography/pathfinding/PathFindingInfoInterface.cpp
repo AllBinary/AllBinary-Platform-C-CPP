@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#elif __has_include("GeographicPathFinderBase.h")
+#include "GeographicPathFinderBase.h"
+#endif
 
 //Interface - declared in the header
 

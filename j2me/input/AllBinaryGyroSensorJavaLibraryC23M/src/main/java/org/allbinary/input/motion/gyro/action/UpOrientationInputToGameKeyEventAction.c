@@ -52,6 +52,7 @@ void UpOrientationInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("UpOrientationInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("UpOrientationInputToGameKeyEventAction", "<new>", (void*) UpOrientationInputToGameKeyEventAction_new);
 }
 
 

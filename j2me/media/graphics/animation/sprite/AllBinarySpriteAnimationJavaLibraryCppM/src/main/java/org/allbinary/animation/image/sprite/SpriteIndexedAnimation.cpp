@@ -131,7 +131,6 @@ this->basicColorArray= basicColorArray;
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -139,7 +138,7 @@ this->basicColorArray= basicColorArray;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->basicColorArray.size(); index++)
         {
@@ -172,7 +171,6 @@ break;
                         
                         
                         return this->basicColorArray[this->getFrame()];
-    
 
                                     }
                                 
@@ -184,7 +182,6 @@ break;
                         
                         
                         return BasicColorFactory::getInstance()->WHITE;
-    
 
                         }
                             
@@ -235,7 +232,6 @@ this->sprite->prevFrame();
                         
                         
                         return this->sprite->getRawFrameCount();;
-    
 }
 
 
@@ -253,7 +249,6 @@ this->sprite->setFrame(frame);
                         
                         
                         return this->sprite->getFrame();;
-    
 }
 
 
@@ -269,7 +264,6 @@ this->sprite->setFrame(frame);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -281,7 +275,6 @@ this->sprite->setFrame(frame);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -296,7 +289,6 @@ this->sprite->setFrame(frame);
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -312,7 +304,6 @@ this->sprite->setFrame(frame);
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 

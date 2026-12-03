@@ -48,4 +48,5 @@ void PointsResources_staticInit(void);
 void PointsResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTSRESOURCES_H

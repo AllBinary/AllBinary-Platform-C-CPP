@@ -34,7 +34,7 @@
             #include "java/lang/String.h"
 
         
-#include <org/eclipse/swt/widgets/Display.h>
+#include <org/eclipse/swt/widgets/EclipseDisplay.h>
 
       
 
@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/emulator/swt/SWTProcessor.h"
+        #if __has_include("org/allbinary/emulator/swt/SWTProcessor.h")
+#include "org/allbinary/emulator/swt/SWTProcessor.h"
+#elif __has_include("SWTProcessor.h")
+#include "SWTProcessor.h"
+#endif
 
 auto SWTRunnableProcessor::instanceR_owner() -> SWTRunnableProcessor* { static std::unique_ptr<SWTRunnableProcessor> value(new SWTRunnableProcessor()); return value.get(); }
 SWTRunnableProcessor* SWTRunnableProcessor::instanceR = SWTRunnableProcessor::instanceR_owner();
@@ -68,7 +72,6 @@ SWTRunnableProcessor* SWTRunnableProcessor::instanceR = SWTRunnableProcessor::in
                         
                         
                         return SWTRunnableProcessor::instanceR;
-    
 }
 
 
@@ -76,7 +79,7 @@ SWTRunnableProcessor::SWTRunnableProcessor(){
 }
 
 
-    auto SWTRunnableProcessor::process(Display* display) -> void{
+    auto SWTRunnableProcessor::process(EclipseDisplay* display) -> void{
 this->runnable->run();
     
 }

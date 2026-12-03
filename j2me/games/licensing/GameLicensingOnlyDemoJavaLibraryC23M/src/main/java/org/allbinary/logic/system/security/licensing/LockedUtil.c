@@ -25,6 +25,7 @@ void LockedUtil_register(void) {
     }
     registered = true;
     java_register_class("LockedUtil", nullptr);
+    java_register_method("LockedUtil", "<new>", (void*) LockedUtil_new);
     java_register_method("LockedUtil", "isLocked", (void*) LockedUtil_isLocked);
     java_register_method("LockedUtil", "isLockedFeature", (void*) LockedUtil_isLockedFeature);
 }

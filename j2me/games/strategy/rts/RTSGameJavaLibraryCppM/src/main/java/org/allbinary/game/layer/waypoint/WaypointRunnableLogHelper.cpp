@@ -72,7 +72,6 @@ WaypointRunnableLogHelper* WaypointRunnableLogHelper::instance = WaypointRunnabl
                         
                         
                         return WaypointRunnableLogHelper::instance;
-    
 }
 
 

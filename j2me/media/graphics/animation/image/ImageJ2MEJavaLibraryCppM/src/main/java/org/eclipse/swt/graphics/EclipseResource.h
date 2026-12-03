@@ -4,8 +4,8 @@
 
 
 
-        #ifndef ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H
-        #define ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H
+        #ifndef ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_H
+        #define ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_H
 
         
         #pragma push_macro("JAVA_COMPLETE_TYPES")
@@ -43,13 +43,13 @@
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
-class Resource
+class EclipseResource
             : public virtual Object
          {
 
 
             
-    public: Resource();
+    public: EclipseResource();
         
     public: void dispose();
 
@@ -60,11 +60,11 @@ class Resource
             
 
 
-        #endif //ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H
+        #endif //ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_H
 
         
-        #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H_COMPLETE)
-        #define ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H_COMPLETE
+        #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_H_COMPLETE)
+        #define ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_H_COMPLETE
         
         #endif
     

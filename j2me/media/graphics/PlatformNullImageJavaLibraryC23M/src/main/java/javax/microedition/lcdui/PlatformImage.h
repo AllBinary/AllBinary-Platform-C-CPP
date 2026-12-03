@@ -67,4 +67,5 @@ void PlatformImage_staticInit(void);
 void PlatformImage_register(void);
 
 
+
 #endif // JAVAX_MICROEDITION_LCDUI_PLATFORMIMAGE_H

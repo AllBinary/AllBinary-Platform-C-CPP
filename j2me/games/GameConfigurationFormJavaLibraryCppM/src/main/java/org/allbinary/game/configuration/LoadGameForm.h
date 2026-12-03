@@ -44,11 +44,11 @@ class CommandListener;
 class Item;
 class NullImage;
 class StringItem;
+class MIDPUtil;
 class GameCommandsFactory;
 class GamePersistanceSingleton;
 class BasicColor;
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
-class MEUtil;
 class StringMaker;
 class StringUtil;
 class BasicArrayList;
@@ -77,7 +77,7 @@ class BasicArrayList;
         
 class LoadGameForm: public CommandForm {
 
-    private: MEUtil* meUtil;
+    private: MIDPUtil* meUtil;
 
     private: bool areChoices= false;
 
@@ -96,6 +96,7 @@ public: LoadGameForm(CommandListener* commandListener, std::string title, BasicC
     public: int32_t getSelectedId();
 
     public: int32_t getSelectedText();
+
 
 };
 
@@ -125,6 +126,9 @@ public: LoadGameForm(CommandListener* commandListener, std::string title, BasicC
 #if __has_include(<javax/microedition/lcdui/StringItem.h>)
 #include <javax/microedition/lcdui/StringItem.h>
 #endif
+#if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
+#endif
 #if __has_include(<org/allbinary/game/commands/GameCommandsFactory.h>)
 #include <org/allbinary/game/commands/GameCommandsFactory.h>
 #endif
@@ -136,9 +140,6 @@ public: LoadGameForm(CommandListener* commandListener, std::string title, BasicC
 #endif
 #if __has_include(<org/allbinary/graphics/displayable/screen/CommandForm.h>)
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
-#endif
-#if __has_include(<org/allbinary/logic/MEUtil.h>)
-#include <org/allbinary/logic/MEUtil.h>
 #endif
 #if __has_include(<org/allbinary/logic/string/StringMaker.h>)
 #include <org/allbinary/logic/string/StringMaker.h>

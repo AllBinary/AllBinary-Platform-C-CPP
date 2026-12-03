@@ -58,4 +58,5 @@ void VectorInfo_staticInit(void);
 void VectorInfo_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VECTOR_VECTORINFO_H

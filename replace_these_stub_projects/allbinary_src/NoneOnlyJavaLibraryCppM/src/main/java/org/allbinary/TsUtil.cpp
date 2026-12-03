@@ -75,7 +75,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return TsUtil::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return anyType->hashCode();;
-    
 }
 
 
@@ -110,7 +108,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return std::vector<int8_t>(0);
-    
 }
 
 
@@ -122,7 +119,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return a.compare(b);;
-    
 }
 
 
@@ -134,7 +130,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return JavaString::equalsIgnoreCase(a, b);;
-    
 }
 
 
@@ -146,7 +141,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return JavaObjects::equals(anyType, object2);;
-    
 }
 
 
@@ -158,7 +152,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return static_cast<int32_t>(value);
-    
 }
 
 
@@ -170,7 +163,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return value;
-    
 }
 
 
@@ -182,7 +174,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return JavaString::getBytes(string);;
-    
 }
 
 
@@ -194,7 +185,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return false;
-    
 }
 
 

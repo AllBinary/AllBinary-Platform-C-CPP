@@ -49,7 +49,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/platform/opengl/OpenGLGLUUtils.h"
+        #if __has_include("org/platform/opengl/OpenGLGLUUtils.h")
+#include "org/platform/opengl/OpenGLGLUUtils.h"
+#elif __has_include("OpenGLGLUUtils.h")
+#include "OpenGLGLUUtils.h"
+#endif
 
 auto OpenGLTextureFactory::instance_owner() -> OpenGLTextureFactory* { static std::unique_ptr<OpenGLTextureFactory> value(new OpenGLTextureFactory()); return value.get(); }
 OpenGLTextureFactory* OpenGLTextureFactory::instance = OpenGLTextureFactory::instance_owner();
@@ -62,7 +66,6 @@ OpenGLTextureFactory* OpenGLTextureFactory::instance = OpenGLTextureFactory::ins
                         
                         
                         return OpenGLTextureFactory::instance;
-    
 }
 
 

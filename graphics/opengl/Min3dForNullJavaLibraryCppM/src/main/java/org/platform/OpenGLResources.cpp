@@ -62,7 +62,6 @@ OpenGLResources* OpenGLResources::instance = OpenGLResources::instance_owner();
                         
                         
                         return OpenGLResources::instance;
-    
 }
 
 

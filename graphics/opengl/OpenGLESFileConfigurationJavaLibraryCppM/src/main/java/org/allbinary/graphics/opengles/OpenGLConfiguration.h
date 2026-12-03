@@ -74,8 +74,16 @@ class NullCloseable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLFeatureFactory;
+        #if !__has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h") && __has_include("OpenGLFeatureFactory.h")
+#include "OpenGLFeatureFactory.h"
+#else
+class OpenGLFeatureFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/OpenGLFeature.h") && __has_include("OpenGLFeature.h")
+#include "OpenGLFeature.h"
+#else
 class OpenGLFeature;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

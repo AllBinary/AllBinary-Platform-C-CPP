@@ -47,4 +47,5 @@ void AllBinaryRenderer_staticInit(void);
 void AllBinaryRenderer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANDROID_VIEW_ALLBINARYRENDERER_H

@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
+        #if __has_include("org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h")
+#include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
+#elif __has_include("DisplayChangeEventListener.h")
+#include "DisplayChangeEventListener.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/event/DisplayChangeEvent.h")
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEvent.h"
+#elif __has_include("DisplayChangeEvent.h")
+#include "DisplayChangeEvent.h"
+#endif
 
 auto LastDisplayChangeEventHandler::SINGLETON_owner() -> LastDisplayChangeEventHandler* { static std::unique_ptr<LastDisplayChangeEventHandler> value(new LastDisplayChangeEventHandler()); return value.get(); }
 LastDisplayChangeEventHandler* LastDisplayChangeEventHandler::SINGLETON = LastDisplayChangeEventHandler::SINGLETON_owner();
@@ -77,7 +85,6 @@ LastDisplayChangeEventHandler* LastDisplayChangeEventHandler::SINGLETON = LastDi
                         
                         
                         return LastDisplayChangeEventHandler::SINGLETON;
-    
 }
 
 

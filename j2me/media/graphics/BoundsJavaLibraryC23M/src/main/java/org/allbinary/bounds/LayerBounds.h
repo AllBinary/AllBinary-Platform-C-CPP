@@ -34,12 +34,6 @@ typedef struct LogUtil LogUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
 #include "org/allbinary/bounds/event/BoundsChangeEventListener.h"
-#if __has_include("org/allbinary/graphics/Rectangle.h")
-#include "org/allbinary/graphics/Rectangle.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct LayerBounds LayerBounds;
 struct LayerBounds {
@@ -66,6 +60,13 @@ void LayerBounds_onBoundsChangeEvent(LayerBounds* this, BoundsChangeEvent* bound
 void LayerBounds_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerBounds_register(void);
+
+#if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"

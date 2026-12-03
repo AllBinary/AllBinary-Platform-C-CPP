@@ -40,4 +40,5 @@ static inline CollidableBaseBehavior* CollidableBaseBehaviorFactoryInterface_cre
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEBASEBEHAVIORFACTORYINTERFACE_H

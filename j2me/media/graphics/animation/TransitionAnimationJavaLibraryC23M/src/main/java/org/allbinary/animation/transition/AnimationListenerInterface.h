@@ -49,4 +49,5 @@ static inline void AnimationListenerInterface_onPlatformAnimationRepeat(void* th
 }
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_ANIMATIONLISTENERINTERFACE_H

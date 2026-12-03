@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct BaseGameStatistics BaseGameStatistics;
 typedef struct StringMaker StringMaker;
-#if __has_include("org/allbinary/logic/string/StringMaker.h")
-#include "org/allbinary/logic/string/StringMaker.h"
-#endif
 #include "org/allbinary/canvas/BaseGameStatistics.h"
 
 //ActualPlatform
@@ -76,6 +73,10 @@ const char* GameStatisticsFactory_toString(GameStatisticsFactory* this);
 void GameStatisticsFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameStatisticsFactory_register(void);
+
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_CANVAS_GAMESTATISTICSFACTORY_H

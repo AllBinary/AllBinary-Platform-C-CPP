@@ -84,6 +84,7 @@ public: TouchButtonInput(int32_t id, std::string name);
 
     public: GameKeyEvent* getGameKeyEvent();
 
+
 };
 
             

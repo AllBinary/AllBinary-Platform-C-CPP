@@ -77,7 +77,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/image/ImageCreationUtil.h"
+        #if __has_include("org/allbinary/media/image/ImageCreationUtil.h")
+#include "org/allbinary/media/image/ImageCreationUtil.h"
+#elif __has_include("ImageCreationUtil.h")
+#include "ImageCreationUtil.h"
+#endif
 
 auto ImageCopyUtil::instance_owner() -> ImageCopyUtil* { static std::unique_ptr<ImageCopyUtil> value(new ImageCopyUtil()); return value.get(); }
 ImageCopyUtil* ImageCopyUtil::instance = ImageCopyUtil::instance_owner();
@@ -90,7 +94,6 @@ ImageCopyUtil* ImageCopyUtil::instance = ImageCopyUtil::instance_owner();
                         
                         
                         return ImageCopyUtil::instance;
-    
 }
 
 
@@ -108,7 +111,6 @@ ImageCopyUtil::ImageCopyUtil() : logUtil(LogUtil::getInstance()), commonStrings(
                         
                         
                         return this->createImage(originalImage);;
-    
 }
 
 
@@ -128,7 +130,6 @@ ImageCopyUtil::ImageCopyUtil() : logUtil(LogUtil::getInstance()), commonStrings(
                         
                         
                         return originalImage;
-    
 
                                     }
                                 
@@ -148,7 +149,6 @@ ImageCopyUtil::ImageCopyUtil() : logUtil(LogUtil::getInstance()), commonStrings(
                         
                         
                         return image;
-    
 
                                     }
                                 
@@ -180,7 +180,6 @@ ImageCopyUtil::ImageCopyUtil() : logUtil(LogUtil::getInstance()), commonStrings(
                         
                         
                         return originalImage;
-    
 
                                     }
                                 
@@ -240,7 +239,6 @@ graphics->drawImage(originalImage, halfWidthDelta, halfHeightDelta, this->anchor
                         
                         
                         return image;
-    
 
                                     }
                                 

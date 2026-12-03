@@ -76,7 +76,6 @@ ExceptionUtil* ExceptionUtil::instance = ExceptionUtil::instance_owner();
                         
                         
                         return ExceptionUtil::instance;
-    
 }
 
 
@@ -105,20 +104,12 @@ e->printStackTrace(printStream);
     std::string output = JavaString::valueOf(byteArrayOutputStream);;
     
 
-                        if(true)
-                        
-                                    {
-                                    
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
                         return std::string(output);
-    
-
-                                    }
-                                
 
                                     }
                                 
@@ -129,7 +120,6 @@ e->printStackTrace(printStream);
                         
                         
                         return this->NONE;
-    
 }
 
 

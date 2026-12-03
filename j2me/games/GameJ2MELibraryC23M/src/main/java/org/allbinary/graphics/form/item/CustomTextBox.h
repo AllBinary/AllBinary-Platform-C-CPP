@@ -41,13 +41,7 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonSeps CommonSeps;
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
-#if __has_include("org/allbinary/game/input/InputFactory.h")
-#include "org/allbinary/game/input/InputFactory.h"
-#endif
 #include "org/allbinary/game/input/event/RawKeyEventListener.h"
-#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
-#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
-#endif
 
 typedef struct CustomTextBox CustomTextBox;
 struct CustomTextBox {
@@ -342,6 +336,13 @@ ABTextFieldItem* CustomTextBox_getTextFieldItem(CustomTextBox* this);
 void CustomTextBox_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomTextBox_register(void);
+
+#if __has_include("org/allbinary/game/input/InputFactory.h")
+#include "org/allbinary/game/input/InputFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_CUSTOMTEXTBOX_H

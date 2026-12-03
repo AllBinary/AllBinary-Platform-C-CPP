@@ -119,7 +119,6 @@ this->currentImage= this->imageArray[this->circularIndexUtil->getIndex()];
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -194,7 +193,6 @@ this->currentImage= this->imageArray[index];
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -224,7 +222,7 @@ graphics->drawImage(this->currentImage, x, y, this->anchor);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size2; index++)
         {
@@ -238,7 +236,7 @@ disposalUtil->disposeImage(this->imageArray[index]);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -263,7 +261,7 @@ disposalUtil->disposeImage(this->currentImage);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size2; index++)
         {
@@ -277,7 +275,7 @@ disposalUtil->disposeImage(this->imageArray[index]);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

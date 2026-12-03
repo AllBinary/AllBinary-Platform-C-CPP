@@ -103,6 +103,7 @@ public: HorizontaRotationManeuverAI(AllBinaryLayer* ownerLayerInterface, GameInp
 
     public: int32_t getId();
 
+
 };
 
             

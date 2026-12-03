@@ -81,7 +81,6 @@ this->id= (row *columns) +column;
                         
                         
                         return this->column;
-    
 }
 
 
@@ -93,7 +92,6 @@ this->id= (row *columns) +column;
                         
                         
                         return this->row;
-    
 }
 
 
@@ -105,7 +103,6 @@ this->id= (row *columns) +column;
                         
                         
                         return CellPosition::toStringColRow(this->getColumn(), this->getRow());;
-    
 }
 
 
@@ -117,7 +114,6 @@ this->id= (row *columns) +column;
                         
                         
                         return CellPosition::toStringColRow(basicGeographicMapCellPosition->getColumn(), basicGeographicMapCellPosition->getRow());;
-    
 }
 
 
@@ -145,7 +141,6 @@ stringBuffer->append(commonSeps->PARENTHESIS_CLOSE);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -157,7 +152,6 @@ stringBuffer->append(commonSeps->PARENTHESIS_CLOSE);
                         
                         
                         return this->id;
-    
 }
 
 

@@ -21,6 +21,7 @@ void GameInputProcessorUtil_register(void) {
     }
     registered = true;
     java_register_class("GameInputProcessorUtil", nullptr);
+    java_register_method("GameInputProcessorUtil", "<new>", (void*) GameInputProcessorUtil_new);
 }
 
 void GameInputProcessorUtil_init(GameInputProcessorUtil* this) {

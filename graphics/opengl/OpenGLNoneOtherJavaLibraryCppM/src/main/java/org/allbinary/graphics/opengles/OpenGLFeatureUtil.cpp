@@ -66,7 +66,6 @@ OpenGLFeatureUtil* OpenGLFeatureUtil::instance = OpenGLFeatureUtil::instance_own
                         
                         
                         return OpenGLFeatureUtil::instance;
-    
 }
 
 
@@ -82,7 +81,6 @@ OpenGLFeatureUtil::OpenGLFeatureUtil(){
                         
                         
                         return false;
-    
 }
 
 

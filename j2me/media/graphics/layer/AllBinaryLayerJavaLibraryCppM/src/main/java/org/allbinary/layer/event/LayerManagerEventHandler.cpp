@@ -72,9 +72,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/event/LayerManagerEventListener.h"
+        #if __has_include("org/allbinary/layer/event/LayerManagerEventListener.h")
+#include "org/allbinary/layer/event/LayerManagerEventListener.h"
+#elif __has_include("LayerManagerEventListener.h")
+#include "LayerManagerEventListener.h"
+#endif
+#if __has_include("org/allbinary/layer/event/LayerManagerEvent.h")
 #include "org/allbinary/layer/event/LayerManagerEvent.h"
+#elif __has_include("LayerManagerEvent.h")
+#include "LayerManagerEvent.h"
+#endif
+#if __has_include("org/allbinary/layer/event/LayerManagerEventListenerInterface.h")
 #include "org/allbinary/layer/event/LayerManagerEventListenerInterface.h"
+#elif __has_include("LayerManagerEventListenerInterface.h")
+#include "LayerManagerEventListenerInterface.h"
+#endif
 
 auto LayerManagerEventHandler::instance_owner() -> LayerManagerEventHandler* { static std::unique_ptr<LayerManagerEventHandler> value(new LayerManagerEventHandler()); return value.get(); }
 LayerManagerEventHandler* LayerManagerEventHandler::instance = LayerManagerEventHandler::instance_owner();
@@ -87,7 +99,6 @@ LayerManagerEventHandler* LayerManagerEventHandler::instance = LayerManagerEvent
                         
                         
                         return LayerManagerEventHandler::instance;
-    
 }
 
 
@@ -130,7 +141,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {
@@ -163,7 +174,7 @@ BasicEventHandler::fireEvent(eventObject);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {
@@ -194,14 +205,14 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, EventStrings::getInstan
     LayerManagerEventListenerInterface* layerManagerEventListenerInterface;;
     
 
-    int32_t index = 0;;
+    int32_t listenerIndex = 0;;
     
 
-        while(index < eventListenerInterfaceList->size())
+        while(listenerIndex < eventListenerInterfaceList->size())
         {
 
         try {
-            eventListenerInterface= dynamic_cast<EventListenerInterface*>(eventListenerInterfaceList->objectArray[index]);
+            eventListenerInterface= dynamic_cast<EventListenerInterface*>(eventListenerInterfaceList->objectArray[listenerIndex]);
     
 layerManagerEventListenerInterface= (dynamic_cast<LayerManagerEventListenerInterface*>(eventListenerInterface));
     
@@ -215,7 +226,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, EventStrings::getInstan
     
 }
 
-index++;
+listenerIndex++;
     
 }
 

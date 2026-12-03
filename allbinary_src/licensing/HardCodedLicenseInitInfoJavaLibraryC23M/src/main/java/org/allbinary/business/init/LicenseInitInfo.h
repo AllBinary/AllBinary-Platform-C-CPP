@@ -30,9 +30,6 @@ typedef struct NoDebug NoDebug;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct LicenseInitInfo LicenseInitInfo;
 struct LicenseInitInfo {
@@ -68,6 +65,10 @@ void LicenseInitInfo_setServerList(LicenseInitInfo* this, BasicArrayList* server
 void LicenseInitInfo_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LicenseInitInfo_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

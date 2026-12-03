@@ -83,7 +83,6 @@ this->shortName= JavaString::valueOf((new StringMaker())->append(shortName)->app
                         
                         
                         return this->name;
-    
 }
 
 
@@ -95,7 +94,6 @@ this->shortName= JavaString::valueOf((new StringMaker())->append(shortName)->app
                         
                         
                         return this->version;
-    
 }
 
 
@@ -107,7 +105,6 @@ this->shortName= JavaString::valueOf((new StringMaker())->append(shortName)->app
                         
                         
                         return this->shortName;
-    
 }
 
 
@@ -138,7 +135,6 @@ stringBuffer->append(this->getVersion());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

@@ -69,6 +69,7 @@ class DiagonalUpRightTouchInputToGameKeyEventAction: public GameKeyCompleteMotio
 
 private: DiagonalUpRightTouchInputToGameKeyEventAction();
 
+
 };
 
             

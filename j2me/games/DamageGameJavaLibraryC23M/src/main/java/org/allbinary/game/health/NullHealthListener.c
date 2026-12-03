@@ -22,6 +22,7 @@ void NullHealthListener_register(void) {
     }
     registered = true;
     java_register_class("NullHealthListener", nullptr);
+    java_register_method("NullHealthListener", "<new>", (void*) NullHealthListener_new);
     java_register_method("NullHealthListener", "onHealthChange", (void*) NullHealthListener_onHealthChange);
 }
 

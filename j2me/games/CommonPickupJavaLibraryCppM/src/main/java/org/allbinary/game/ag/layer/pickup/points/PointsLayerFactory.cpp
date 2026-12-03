@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/pickup/points/PointsLayer.h"
+        #if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayer.h")
+#include "org/allbinary/game/ag/layer/pickup/points/PointsLayer.h"
+#elif __has_include("PointsLayer.h")
+#include "PointsLayer.h"
+#endif
 
 
 PointsLayerFactory::PointsLayerFactory(int32_t points){
@@ -81,7 +85,6 @@ this->points= points;
                         
                         
                         return new PointsLayer(this->points);
-    
 }
 
 

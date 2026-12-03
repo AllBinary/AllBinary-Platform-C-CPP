@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/TestInputInterface.h"
+        #if __has_include("org/allbinary/game/input/TestInputInterface.h")
+#include "org/allbinary/game/input/TestInputInterface.h"
+#elif __has_include("TestInputInterface.h")
+#include "TestInputInterface.h"
+#endif
 
 
 TestInputExample::TestInputExample() {

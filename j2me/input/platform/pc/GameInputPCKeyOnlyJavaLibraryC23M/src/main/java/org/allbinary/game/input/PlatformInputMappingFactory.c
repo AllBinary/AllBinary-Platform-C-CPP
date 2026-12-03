@@ -26,6 +26,7 @@ void PlatformInputMappingFactory_register(void) {
     }
     registered = true;
     java_register_class("PlatformInputMappingFactory", nullptr);
+    java_register_method("PlatformInputMappingFactory", "<new>", (void*) PlatformInputMappingFactory_new);
     java_register_method("PlatformInputMappingFactory", "getPersistentInputMappingInstance", (void*) PlatformInputMappingFactory_getPersistentInputMappingInstance);
 }
 

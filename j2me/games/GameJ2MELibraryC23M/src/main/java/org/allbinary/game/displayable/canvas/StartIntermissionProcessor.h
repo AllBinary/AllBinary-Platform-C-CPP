@@ -30,15 +30,6 @@ typedef struct Processor Processor;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/canvas/Processor.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct StartIntermissionProcessor StartIntermissionProcessor;
 struct StartIntermissionProcessor {
@@ -67,6 +58,16 @@ void StartIntermissionProcessor_process(StartIntermissionProcessor* this);
 void StartIntermissionProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void StartIntermissionProcessor_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_STARTINTERMISSIONPROCESSOR_H

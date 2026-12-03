@@ -772,4 +772,5 @@ static inline void GL10_glTexEnvfv4(void* this, int32_t target, int32_t pname, F
 }
 
 
+
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL10_H

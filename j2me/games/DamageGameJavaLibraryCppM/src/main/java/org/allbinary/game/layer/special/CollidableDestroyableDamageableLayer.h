@@ -256,6 +256,11 @@ public: CollidableDestroyableDamageableLayer(std::vector<Group*> groupInterface,
 
     public: std::string toString();
 
+    public: using CollidableCompositeLayer::getName;
+    public: std::string getName() override { return CollidableCompositeLayer::getName(); } //inherited interface method
+    public: using CollidableCompositeLayer::paintThreed;
+    public: void paintThreed(Graphics* graphics) override { return CollidableCompositeLayer::paintThreed(graphics); } //inherited interface method
+
 };
 
             

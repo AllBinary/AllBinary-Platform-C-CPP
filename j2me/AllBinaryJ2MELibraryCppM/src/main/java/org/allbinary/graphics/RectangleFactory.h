@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Rectangle;
+        #if !__has_include("org/allbinary/graphics/Rectangle.h") && __has_include("Rectangle.h")
+#include "Rectangle.h"
+#else
+class Rectangle;
+#endif
+#if !__has_include("org/allbinary/graphics/PointFactory.h") && __has_include("PointFactory.h")
+#include "PointFactory.h"
+#else
 class PointFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -36,18 +36,6 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 
 typedef struct InputMapping InputMapping;
 struct InputMapping {
@@ -87,6 +75,19 @@ ABHashtable* InputMapping_getHashtable(InputMapping* this);
 void InputMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputMapping_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

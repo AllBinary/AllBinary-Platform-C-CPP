@@ -22,6 +22,7 @@ void OpenGLObject3dProcessor_register(void) {
     }
     registered = true;
     java_register_class("OpenGLObject3dProcessor", nullptr);
+    java_register_method("OpenGLObject3dProcessor", "<new>", (void*) OpenGLObject3dProcessor_new);
     java_register_method("OpenGLObject3dProcessor", "process", (void*) OpenGLObject3dProcessor_process3);
     java_register_method("OpenGLObject3dProcessor", "process@3", (void*) OpenGLObject3dProcessor_process3);
     java_register_method("OpenGLObject3dProcessor", "process@4", (void*) OpenGLObject3dProcessor_process4);

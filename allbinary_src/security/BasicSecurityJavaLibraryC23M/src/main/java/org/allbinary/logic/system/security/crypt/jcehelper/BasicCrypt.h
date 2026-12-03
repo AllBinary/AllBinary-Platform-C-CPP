@@ -32,9 +32,6 @@ typedef struct PreLogUtil PreLogUtil;
 typedef struct ByteUtil ByteUtil;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
-#if __has_include("org/allbinary/logic/java/byteutil/ByteUtil.h")
-#include "org/allbinary/logic/java/byteutil/ByteUtil.h"
-#endif
 
 typedef struct BasicCrypt BasicCrypt;
 struct BasicCrypt {
@@ -59,6 +56,10 @@ int8_t* BasicCrypt_mutilate(BasicCrypt* this, int8_t* array);
 void BasicCrypt_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicCrypt_register(void);
+
+#if __has_include("org/allbinary/logic/java/byteutil/ByteUtil.h")
+#include "org/allbinary/logic/java/byteutil/ByteUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_BASICCRYPT_H

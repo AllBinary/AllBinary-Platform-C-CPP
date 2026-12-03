@@ -72,9 +72,9 @@ SaveGameForm* SaveGameForm_new(CommandListener* commandListener, const char* tit
 
 void SaveGameForm_initCommands(SaveGameForm* this, CommandListener* cmdListener) {
         GameCommandsFactory* gameCommandsFactory = GameCommandsFactory_getInstance();
-        CommandForm_removeAllCommands(this);
-        CommandForm_addCommand(this, gameCommandsFactory->SAVE);
-        CommandForm_addCommand(this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
-        Displayable_setCommandListener(this, cmdListener);
+        CommandForm_removeAllCommands((void*) this);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->SAVE);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
+        Displayable_setCommandListener((void*) this, cmdListener);
 }
 

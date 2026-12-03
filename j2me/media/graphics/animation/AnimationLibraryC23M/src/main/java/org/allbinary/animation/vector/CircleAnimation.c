@@ -63,7 +63,7 @@ void CircleAnimation_nextFrame(CircleAnimation* this) {
 
 
 void CircleAnimation_paintXY(CircleAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, CircleAnimation_getBasicColorP(this), Animation_getColor(this));
+        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, CircleAnimation_getBasicColorP(this), Animation_getColor((void*) this));
         Graphics_drawArc(graphics, x, y, this->width, this->height, 0, this->TOTAL_ANGLE);
 }
 

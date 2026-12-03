@@ -23,6 +23,7 @@ void NoAllBinarySensor_register(void) {
     }
     registered = true;
     java_register_class("NoAllBinarySensor", "AllBinarySensor");
+    java_register_method("NoAllBinarySensor", "<new>", (void*) NoAllBinarySensor_new);
 }
 
 

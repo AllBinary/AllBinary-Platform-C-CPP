@@ -60,6 +60,7 @@ class TouchFeature: public Feature {
 
 public: TouchFeature(std::string name);
 
+
 };
 
             

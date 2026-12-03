@@ -99,7 +99,6 @@ this->setGameOverStr(this->TEASER_DEMO_GAME_END);
                         
                         
                         return this->gameOverStr;
-    
 }
 
 
@@ -117,7 +116,6 @@ this->gameOverStr= gameOverStr;
                         
                         
                         return this->winStr;
-    
 }
 
 

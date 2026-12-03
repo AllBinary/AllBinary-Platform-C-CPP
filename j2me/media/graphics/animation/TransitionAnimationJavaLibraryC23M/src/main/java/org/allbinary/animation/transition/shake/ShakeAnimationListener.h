@@ -51,4 +51,5 @@ void ShakeAnimationListener_staticInit(void);
 void ShakeAnimationListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_SHAKEANIMATIONLISTENER_H

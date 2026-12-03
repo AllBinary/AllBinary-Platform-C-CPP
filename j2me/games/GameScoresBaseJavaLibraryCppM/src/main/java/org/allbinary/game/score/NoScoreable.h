@@ -69,6 +69,7 @@ private: NoScoreable();
 
     public: void removePoints(int32_t points);
 
+
 };
 
             

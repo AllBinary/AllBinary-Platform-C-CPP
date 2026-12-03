@@ -43,4 +43,5 @@ void PrimitiveArrayToString_staticInit(void);
 void PrimitiveArrayToString_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_JAVA_PRIMITIVEARRAYTOSTRING_H

@@ -75,10 +75,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h"
+        #if __has_include("org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h")
+#include "org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h"
+#elif __has_include("VehiclePropertiesCompositeInterface.h")
+#include "VehiclePropertiesCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CollidableCompositeLayer.h")
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
+#elif __has_include("CollidableCompositeLayer.h")
+#include "CollidableCompositeLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
 #include "org/allbinary/game/layer/VehicleProperties.h"
+#elif __has_include("VehicleProperties.h")
+#include "VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleFrictionProperties.h")
 #include "org/allbinary/game/layer/VehicleFrictionProperties.h"
+#elif __has_include("VehicleFrictionProperties.h")
+#include "VehicleFrictionProperties.h"
+#endif
 
 
 CollidableVehicleBehavior::CollidableVehicleBehavior(bool collidable) : CollidableDestroyableDamageableBehavior(collidable){
@@ -101,7 +117,7 @@ CollidableVehicleBehavior::CollidableVehicleBehavior(bool collidable) : Collidab
     CollisionType* collisionType = collidableInterfaceCompositeInterface->getCollidableInferface()->getCollisionTypeWith(ownerLayer);;
     
 
-                        if(collisionType == collisionTypeFactory->PICKUP)
+                        if((dynamic_cast<const void*>(collisionType) == dynamic_cast<const void*>(collisionTypeFactory->PICKUP)))
                         
                                     {
                                     
@@ -113,7 +129,7 @@ collidableDestroyableDamageableLayer->getPickupBehavior()->doPickupLayer(dynamic
                                     }
                                 
                              else 
-                        if(collisionType == collisionTypeFactory->COLLISION)
+                        if((dynamic_cast<const void*>(collisionType) == dynamic_cast<const void*>(collisionTypeFactory->COLLISION)))
                         
                                     {
                                     CollidableDestroyableDamageableBehavior::collide(ownerLayer, collidableInterfaceCompositeInterface);

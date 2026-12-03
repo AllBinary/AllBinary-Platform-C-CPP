@@ -20,18 +20,6 @@ typedef struct StringUtil StringUtil;
 typedef struct Visitor Visitor;
 typedef struct CommonStrings CommonStrings;
 typedef struct ThreadObjectUtil ThreadObjectUtil;
-#if __has_include("org/allbinary/logic/NullUtil.h")
-#include "org/allbinary/logic/NullUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
-#include "org/allbinary/thread/ThreadObjectUtil.h"
-#endif
 #include "java/lang/Boolean.h"
 
 typedef struct StupidTimer StupidTimer;
@@ -54,6 +42,19 @@ void StupidTimer_stopWaiting(StupidTimer* this);
 void StupidTimer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void StupidTimer_register(void);
+
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
+#include "org/allbinary/thread/ThreadObjectUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_TIME_STUPIDTIMER_H

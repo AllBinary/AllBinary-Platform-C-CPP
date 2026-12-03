@@ -107,6 +107,7 @@ void NoDecimalTrigTable_register(void) {
     }
     registered = true;
     java_register_class("NoDecimalTrigTable", nullptr);
+    java_register_method("NoDecimalTrigTable", "<new>", (void*) NoDecimalTrigTable_new);
     java_register_method("NoDecimalTrigTable", "sin", (void*) NoDecimalTrigTable_sin);
     java_register_method("NoDecimalTrigTable", "cos", (void*) NoDecimalTrigTable_cos);
     java_register_method("NoDecimalTrigTable", "tan", (void*) NoDecimalTrigTable_tan);

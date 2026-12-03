@@ -35,14 +35,12 @@ typedef struct FeatureResourceInitializationUtil FeatureResourceInitializationUt
 typedef struct SWTJOGLProcessor SWTJOGLProcessor;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
-#if __has_include("org/allbinary/graphics/threed/SWTJOGLProcessor.h")
-#include "org/allbinary/graphics/threed/SWTJOGLProcessor.h"
-#endif
 #include "java/lang/Thread.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DefaultGameInitializationListener DefaultGameInitializationListener;
 struct DefaultGameInitializationListener {
@@ -69,3 +67,20 @@ void DefaultGameInitializationListener_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INIT_DEFAULTGAMEINITIALIZATIONLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INIT_DEFAULTGAMEINITIALIZATIONLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INIT_DEFAULTGAMEINITIALIZATIONLISTENER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
+#include "java/lang/Thread.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/threed/SWTJOGLProcessor.h")
+#include "org/allbinary/graphics/threed/SWTJOGLProcessor.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INIT_DEFAULTGAMEINITIALIZATIONLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

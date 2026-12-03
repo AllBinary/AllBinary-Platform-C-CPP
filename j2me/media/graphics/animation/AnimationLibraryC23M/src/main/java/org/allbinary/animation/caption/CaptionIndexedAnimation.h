@@ -35,19 +35,7 @@ typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("javax/microedition/media/Player.h")
-#include "javax/microedition/media/Player.h"
-#endif
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/animation/IndexedAnimation.h"
-#if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
-#include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 
 typedef struct CaptionIndexedAnimation CaptionIndexedAnimation;
 struct CaptionIndexedAnimation {
@@ -160,6 +148,19 @@ void CaptionIndexedAnimation_paintThreedXYZ(CaptionIndexedAnimation* this, Graph
 void CaptionIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CaptionIndexedAnimation_register(void);
+
+#if __has_include("javax/microedition/media/Player.h")
+#include "javax/microedition/media/Player.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
+#include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONINDEXEDANIMATION_H

@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameConfiguration.h"
+        #if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
+#include "org/allbinary/game/configuration/GameConfiguration.h"
+#elif __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#endif
 
 auto GameConfigurationSingleton::SINGLETON_owner() -> GameConfigurationSingleton* { static std::unique_ptr<GameConfigurationSingleton> value(new GameConfigurationSingleton()); return value.get(); }
 GameConfigurationSingleton* GameConfigurationSingleton::SINGLETON = GameConfigurationSingleton::SINGLETON_owner();
@@ -79,7 +83,6 @@ GameConfigurationSingleton* GameConfigurationSingleton::SINGLETON = GameConfigur
                         
                         
                         return GameConfigurationSingleton::SINGLETON;
-    
 }
 
 
@@ -99,7 +102,6 @@ this->hashtable= StdUtil::getInstance()->createHashtable();
                         
                         
                         return dynamic_cast<GameConfiguration*>(this->hashtable->get(name));
-    
 }
 
 
@@ -111,7 +113,6 @@ this->hashtable= StdUtil::getInstance()->createHashtable();
                         
                         
                         return this->list;
-    
 }
 
 
@@ -129,7 +130,6 @@ this->list->add(gameConfiguration);
                         
                         
                         return this->hashtable;
-    
 }
 
 

@@ -29,9 +29,6 @@ typedef struct ProgressCanvas ProgressCanvas;
 typedef struct Graphics Graphics;
 typedef struct Paintable Paintable;
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
-#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
-#endif
 
 typedef struct ProgressPaintable ProgressPaintable;
 struct ProgressPaintable {
@@ -57,6 +54,10 @@ void ProgressPaintable_paint(ProgressPaintable* this, Graphics* graphics);
 void ProgressPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ProgressPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSPAINTABLE_H

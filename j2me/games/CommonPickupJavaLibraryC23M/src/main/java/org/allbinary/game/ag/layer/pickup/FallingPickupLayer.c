@@ -53,7 +53,7 @@ FallingPickupLayer* FallingPickupLayer_new(RemoteInfo* remoteInfo) {
 
 
 void FallingPickupLayer_processTick(FallingPickupLayer* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        AllBinaryLayer_setPosition(this, this->base.base.base.base.base.base.base.x, this->base.base.base.base.base.base.base.y + 1, this->base.base.base.base.base.base.base.z);
+        AllBinaryLayer_setPosition((void*) this, this->base.base.base.base.base.base.base.x, this->base.base.base.base.base.base.base.y + 1, this->base.base.base.base.base.base.base.z);
 }
 
 

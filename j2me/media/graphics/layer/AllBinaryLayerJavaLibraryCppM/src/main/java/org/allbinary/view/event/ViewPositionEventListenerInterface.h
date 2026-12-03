@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ViewPositionEvent;
+        #if !__has_include("org/allbinary/view/event/ViewPositionEvent.h") && __has_include("ViewPositionEvent.h")
+#include "ViewPositionEvent.h"
+#else
+class ViewPositionEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

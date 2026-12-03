@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/MotionLaptopGameInputMapping.h"
+        #if __has_include("org/allbinary/game/input/MotionLaptopGameInputMapping.h")
+#include "org/allbinary/game/input/MotionLaptopGameInputMapping.h"
+#elif __has_include("MotionLaptopGameInputMapping.h")
+#include "MotionLaptopGameInputMapping.h"
+#endif
 
 
 PlatformInputMappingFactory::PlatformInputMappingFactory() : logUtil(LogUtil::getInstance()), inputToGameKeyMapping(PersistentInputMapping::getNullInstance()) {
@@ -81,7 +85,6 @@ PlatformInputMappingFactory* PlatformInputMappingFactory::instance = PlatformInp
                         
                         
                         return PlatformInputMappingFactory::instance;
-    
 }
 
 
@@ -115,7 +118,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return this->inputToGameKeyMapping;
-    
 }
 
 

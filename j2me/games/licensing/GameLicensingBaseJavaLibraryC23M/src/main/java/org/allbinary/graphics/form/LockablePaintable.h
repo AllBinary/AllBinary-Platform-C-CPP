@@ -31,9 +31,6 @@ typedef struct Animation Animation;
 typedef struct FeaturedAnimationInterfaceFactoryInterfaceFactory FeaturedAnimationInterfaceFactoryInterfaceFactory;
 typedef struct LockedResources LockedResources;
 typedef struct LockedUtil LockedUtil;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/graphics/form/ItemPaintable.h"
 
 typedef struct LockablePaintable LockablePaintable;
@@ -59,6 +56,10 @@ Animation* LockablePaintable_getAnimation(LockablePaintable* this);
 void LockablePaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LockablePaintable_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

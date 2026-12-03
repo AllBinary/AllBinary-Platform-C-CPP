@@ -79,6 +79,7 @@ public: RectangleFilledAnimation(int32_t width, int32_t height, BasicColor* basi
 
     public: void setBasicColorP(BasicColor* basicColor);
 
+
 };
 
             

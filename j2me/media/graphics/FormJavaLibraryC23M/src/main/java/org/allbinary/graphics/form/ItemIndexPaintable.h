@@ -46,4 +46,5 @@ void ItemIndexPaintable_staticInit(void);
 void ItemIndexPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEMINDEXPAINTABLE_H

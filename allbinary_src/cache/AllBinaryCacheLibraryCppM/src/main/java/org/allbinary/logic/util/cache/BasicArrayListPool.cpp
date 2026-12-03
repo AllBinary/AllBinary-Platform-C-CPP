@@ -59,10 +59,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/AbstractArrayListPool.h"
+        #if __has_include("org/allbinary/logic/util/cache/AbstractArrayListPool.h")
+#include "org/allbinary/logic/util/cache/AbstractArrayListPool.h"
+#elif __has_include("AbstractArrayListPool.h")
+#include "AbstractArrayListPool.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#elif __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#elif __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/BasicArrayListCacheable.h")
 #include "org/allbinary/logic/util/cache/BasicArrayListCacheable.h"
+#elif __has_include("BasicArrayListCacheable.h")
+#include "BasicArrayListCacheable.h"
+#endif
 
 
 BasicArrayListPool::BasicArrayListPool(CacheableInterfaceFactoryInterface* cacheableInterfaceFactoryInterface) : AbstractArrayListPool(cacheableInterfaceFactoryInterface){
@@ -98,7 +114,6 @@ this->buffers->clear();
                         
                         
                         return dynamic_cast<CacheableInterface*>(this->buffers->removeAt(size -1));
-    
 
                                     }
                                 
@@ -110,7 +125,6 @@ this->buffers->clear();
                         
                         
                         return this->cacheableInterfaceFactoryInterface->getInstance(key);;
-    
 
                         }
                             
@@ -123,7 +137,7 @@ this->buffers->clear();
 
 
 
-
+        
                         for (
     int32_t index = usedList->size();--index >= 0; )
         {
@@ -145,7 +159,7 @@ usedList->clear();
 
 
 
-
+        
                         for (
     int32_t index = usedList->size();--index >= 0; )
         {

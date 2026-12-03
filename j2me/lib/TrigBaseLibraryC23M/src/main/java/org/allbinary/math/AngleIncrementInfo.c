@@ -89,16 +89,16 @@ const char* AngleIncrementInfo_toString(AngleIncrementInfo* this) {
 
 int32_t AngleIncrementInfo_getClosestGeneralDirection(AngleIncrementInfo* this, int16_t angle) {
         int32_t closestDirection = SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 360);
-        if (Integer_intValue(this->UP_FRAME) - angle < Integer_intValue(closestDirection) - angle) {
+        if (Integer_intValue(this->UP_FRAME) - ((int32_t) angle) < Integer_intValue(closestDirection) - ((int32_t) angle)) {
             closestDirection = this->UP_FRAME;
         }
-        if (Integer_intValue(this->DOWN_FRAME) - angle < Integer_intValue(closestDirection) - angle) {
+        if (Integer_intValue(this->DOWN_FRAME) - ((int32_t) angle) < Integer_intValue(closestDirection) - ((int32_t) angle)) {
             closestDirection = this->DOWN_FRAME;
         }
-        if (Integer_intValue(this->LEFT_FRAME) - angle < Integer_intValue(closestDirection) - angle) {
+        if (Integer_intValue(this->LEFT_FRAME) - ((int32_t) angle) < Integer_intValue(closestDirection) - ((int32_t) angle)) {
             closestDirection = this->LEFT_FRAME;
         }
-        if (Integer_intValue(this->RIGHT_FRAME) - angle < Integer_intValue(closestDirection) - angle) {
+        if (Integer_intValue(this->RIGHT_FRAME) - ((int32_t) angle) < Integer_intValue(closestDirection) - ((int32_t) angle)) {
             closestDirection = this->RIGHT_FRAME;
         }
         return Integer_intValue(closestDirection);

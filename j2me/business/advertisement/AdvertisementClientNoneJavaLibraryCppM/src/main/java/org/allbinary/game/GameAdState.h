@@ -73,6 +73,7 @@ public: GameAdState(AdConfiguration* adConfiguration);
 
     public: void onEvent(AllBinaryEventObject* eventObject);
 
+
 };
 
             

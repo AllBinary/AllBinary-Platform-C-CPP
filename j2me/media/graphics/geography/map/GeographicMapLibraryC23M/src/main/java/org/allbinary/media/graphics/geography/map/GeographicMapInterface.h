@@ -32,7 +32,11 @@ typedef struct GeographicMapCellPositionFactoryInterface GeographicMapCellPositi
 typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
 typedef struct BasicColor BasicColor;
 typedef struct Layer Layer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapInterface GeographicMapInterface;
 struct GeographicMapInterface {
@@ -111,6 +115,15 @@ static inline BasicColor* GeographicMapInterface_getBackgroundBasicColor(void* t
     return ((__typeof__(((GeographicMapInterface*) nullptr)->getBackgroundBasicColor)) java_method_of(this, "getBackgroundBasicColor"))(this);
 }
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPINTERFACE_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+
 #if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #endif
@@ -118,4 +131,5 @@ static inline BasicColor* GeographicMapInterface_getBackgroundBasicColor(void* t
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPINTERFACE_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

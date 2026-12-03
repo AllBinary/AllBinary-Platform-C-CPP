@@ -27,6 +27,7 @@ void LastDisplayChangeEventHandler_register(void) {
     }
     registered = true;
     java_register_class("LastDisplayChangeEventHandler", "BasicEventHandler");
+    java_register_method("LastDisplayChangeEventHandler", "<new>", (void*) LastDisplayChangeEventHandler_new);
     java_register_method("LastDisplayChangeEventHandler", "process", (void*) LastDisplayChangeEventHandler_process);
 }
 

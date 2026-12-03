@@ -42,4 +42,5 @@ void MultipassState_staticInit(void);
 void MultipassState_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_MULTIPASSSTATE_H

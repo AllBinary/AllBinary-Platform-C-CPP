@@ -103,9 +103,26 @@ class RotationAnimation;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SimulatedBuildingPropertiesFactory;
+        #if !__has_include("org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory.h") && __has_include("SimulatedBuildingPropertiesFactory.h")
+#include "SimulatedBuildingPropertiesFactory.h"
+#else
+class SimulatedBuildingPropertiesFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/building/BuildingPropertiesFactory.h") && __has_include("BuildingPropertiesFactory.h")
+#include "BuildingPropertiesFactory.h"
+#else
 class BuildingPropertiesFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/building/BuildingInfoHudPaintable.h") && __has_include("BuildingInfoHudPaintable.h")
+#include "BuildingInfoHudPaintable.h"
+#else
 class BuildingInfoHudPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/building/AllBinaryEventObject.h") && __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#else
+class AllBinaryEventObject;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -216,6 +233,9 @@ public: BuildingLayer(RemoteInfo* remoteInfo, BuildingPropertiesFactory* buildin
     public: RotationAnimation* getRotationAnimationInterface();
 
     public: void setFrame(int32_t index);
+
+    public: using AdvancedRTSGameLayer::onEvent;
+    public: void onEvent(AllBinaryEventObject* eventObject) override { return AdvancedRTSGameLayer::onEvent(eventObject); } //inherited interface method
 
 };
 
@@ -376,6 +396,9 @@ public: BuildingLayer(RemoteInfo* remoteInfo, BuildingPropertiesFactory* buildin
 #endif
 #if __has_include("org/allbinary/game/layer/building/BuildingInfoHudPaintable.h")
 #include "org/allbinary/game/layer/building/BuildingInfoHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/AllBinaryEventObject.h")
+#include "org/allbinary/game/layer/building/AllBinaryEventObject.h"
 #endif
 
         #endif

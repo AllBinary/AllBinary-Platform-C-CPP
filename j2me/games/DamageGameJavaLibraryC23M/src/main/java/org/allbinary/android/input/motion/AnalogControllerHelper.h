@@ -28,9 +28,6 @@
 typedef struct AnalogControllerConfigurationFactory AnalogControllerConfigurationFactory;
 typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 
 typedef struct AnalogControllerHelper AnalogControllerHelper;
 struct AnalogControllerHelper {
@@ -60,6 +57,10 @@ void AnalogControllerHelper_down(AnalogControllerHelper* this, CollidableDestroy
 void AnalogControllerHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnalogControllerHelper_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_ANALOGCONTROLLERHELPER_H

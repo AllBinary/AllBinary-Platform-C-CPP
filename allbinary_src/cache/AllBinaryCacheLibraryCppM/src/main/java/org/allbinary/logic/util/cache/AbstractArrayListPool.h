@@ -60,8 +60,16 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/util/cache/PoolInterface.h"
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h") && __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#else
 class CacheableInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterface.h") && __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#else
 class CacheableInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

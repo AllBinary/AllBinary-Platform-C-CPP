@@ -68,7 +68,6 @@ AndroidUtil::AndroidUtil(){
                         
                         
                         return true;
-    
 }
 
 
@@ -80,7 +79,6 @@ AndroidUtil::AndroidUtil(){
                         
                         
                         return false;
-    
 }
 
 

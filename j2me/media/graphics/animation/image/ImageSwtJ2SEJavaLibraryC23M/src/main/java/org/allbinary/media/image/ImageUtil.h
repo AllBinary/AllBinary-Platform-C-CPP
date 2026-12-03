@@ -41,15 +41,10 @@ typedef struct Transform Transform;
 typedef struct Display Display;
 typedef struct BareMain BareMain;
 typedef struct Image Image;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageUtil ImageUtil;
 struct ImageUtil {
@@ -91,6 +86,23 @@ void ImageUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+
 #if __has_include("org/eclipse/swt/widgets/Canvas.h")
 #include "org/eclipse/swt/widgets/Canvas.h"
 #endif
@@ -98,4 +110,5 @@ void ImageUtil_register(void);
 #include "org/eclipse/swt/graphics/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

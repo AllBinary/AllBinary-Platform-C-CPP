@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonsPaintable.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonsPaintable.h")
+#include "org/allbinary/input/motion/button/TouchButtonsPaintable.h"
+#elif __has_include("TouchButtonsPaintable.h")
+#include "TouchButtonsPaintable.h"
+#endif
 
 
 TouchButtonsPaintableFactory::TouchButtonsPaintableFactory() {
@@ -74,7 +78,6 @@ TouchButtonsPaintableFactory::TouchButtonsPaintableFactory() {
                         
                         
                         return new TouchButtonsPaintable(basicColor);
-    
 }
 
 

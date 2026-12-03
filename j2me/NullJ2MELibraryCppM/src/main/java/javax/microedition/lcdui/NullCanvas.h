@@ -44,9 +44,21 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "javax/microedition/lcdui/Canvas.h"
+#if !__has_include("javax/microedition/lcdui/Command.h") && __has_include("Command.h")
+#include "Command.h"
+#else
 class Command;
+#endif
+#if !__has_include("javax/microedition/lcdui/CommandListener.h") && __has_include("CommandListener.h")
+#include "CommandListener.h"
+#else
 class CommandListener;
+#endif
+#if !__has_include("javax/microedition/lcdui/Graphics.h") && __has_include("Graphics.h")
+#include "Graphics.h"
+#else
 class Graphics;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -101,6 +113,8 @@ public: NullCanvas();
 
     /*protected*/ public: void pointerReleased(int32_t x, int32_t y);
 
+
+    public: using Canvas::sizeChanged;
 };
 
             

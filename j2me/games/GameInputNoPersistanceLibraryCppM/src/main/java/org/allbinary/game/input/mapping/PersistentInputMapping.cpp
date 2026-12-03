@@ -104,7 +104,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+        #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#elif __has_include("InputToGameKeyMapping.h")
+#include "InputToGameKeyMapping.h"
+#endif
 //GameInputNoPersistanceLibrary
 Object* PersistentInputMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -125,7 +129,6 @@ Object* PersistentInputMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<PersistentInputMapping*>(PersistentInputMapping::instance);
-    
 }
 
 
@@ -143,7 +146,6 @@ this->inputPersistance= new InputPersistance(name);
                         
                         
                         return this->getInputMapping()->getHashtable()->size();;
-    
 }
 
 
@@ -155,7 +157,6 @@ this->inputPersistance= new InputPersistance(name);
                         
                         
                         return false;
-    
 }
 
 
@@ -167,7 +168,6 @@ this->inputPersistance= new InputPersistance(name);
                         
                         
                         return InputToGameKeyMapping::getNullInstance();;
-    
 }
 
 
@@ -261,7 +261,7 @@ this->inputPersistance->loadAll(abeClientInformation);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -314,7 +314,6 @@ this->inputMappingEventListenerInterface= inputMappingEventListenerInterface;
                         
                         
                         return this->inputMappingEventListenerInterface;
-    
 }
 
 
@@ -326,7 +325,6 @@ this->inputMappingEventListenerInterface= inputMappingEventListenerInterface;
                         
                         
                         return this->inputMapping;
-    
 }
 
 

@@ -76,7 +76,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/image/ImageCopyUtil.h"
+        #if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
+#include "org/allbinary/media/image/ImageCopyUtil.h"
+#elif __has_include("ImageCopyUtil.h")
+#include "ImageCopyUtil.h"
+#endif
 
 auto ImageScaleUtil::instance_owner() -> ImageScaleUtil* { static std::unique_ptr<ImageScaleUtil> value(new ImageScaleUtil()); return value.get(); }
 ImageScaleUtil* ImageScaleUtil::instance = ImageScaleUtil::instance_owner();
@@ -89,7 +93,6 @@ ImageScaleUtil* ImageScaleUtil::instance = ImageScaleUtil::instance_owner();
                         
                         
                         return ImageScaleUtil::instance;
-    
 }
 
 
@@ -107,7 +110,6 @@ ImageScaleUtil::ImageScaleUtil() : logUtil(LogUtil::getInstance()), commonString
                         
                         
                         return this->createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true);;
-    
 }
 
 
@@ -127,7 +129,6 @@ ImageScaleUtil::ImageScaleUtil() : logUtil(LogUtil::getInstance()), commonString
                         
                         
                         return originalImage;
-    
 
                                     }
                                 
@@ -153,7 +154,6 @@ ImageScaleUtil::ImageScaleUtil() : logUtil(LogUtil::getInstance()), commonString
                         
                         
                         return scaledImage;
-    
 }
 
 

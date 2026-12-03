@@ -35,8 +35,12 @@ typedef struct BasicGeographicMapCellPositionFactory BasicGeographicMapCellPosit
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCellPositionFactoryInterface GeographicMapCellPositionFactoryInterface;
 typedef struct GeographicMapCellType GeographicMapCellType;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullRaceTrackGeographicMap NullRaceTrackGeographicMap;
 struct NullRaceTrackGeographicMap {
@@ -88,6 +92,16 @@ void NullRaceTrackGeographicMap_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullRaceTrackGeographicMap_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NULLRACETRACKGEOGRAPHICMAP_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NULLRACETRACKGEOGRAPHICMAP_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NULLRACETRACKGEOGRAPHICMAP_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+
+
 #if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #endif
@@ -107,4 +121,5 @@ void NullRaceTrackGeographicMap_register(void);
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NULLRACETRACKGEOGRAPHICMAP_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_NULLRACETRACKGEOGRAPHICMAP_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

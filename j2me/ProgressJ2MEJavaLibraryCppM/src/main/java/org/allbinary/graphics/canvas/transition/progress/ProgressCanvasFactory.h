@@ -57,7 +57,11 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ProgressCanvas;
+        #if !__has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h") && __has_include("ProgressCanvas.h")
+#include "ProgressCanvas.h"
+#else
+class ProgressCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -75,7 +75,6 @@ CommonButtons* CommonButtons::instance = CommonButtons::instance_owner();
                         
                         
                         return CommonButtons::instance;
-    
 }
 
 

@@ -20,6 +20,7 @@ void CollidableInterfaceLayerManager_register(void) {
     }
     registered = true;
     java_register_class("CollidableInterfaceLayerManager", "LayerManager");
+    java_register_method("CollidableInterfaceLayerManager", "<new>", (void*) CollidableInterfaceLayerManager_new);
 }
 
 

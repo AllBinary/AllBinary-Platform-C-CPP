@@ -57,7 +57,11 @@ class Image;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageRotationUtil;
+        #if !__has_include("org/allbinary/media/image/ImageRotationUtil.h") && __has_include("ImageRotationUtil.h")
+#include "ImageRotationUtil.h"
+#else
+class ImageRotationUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

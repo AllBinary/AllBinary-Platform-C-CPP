@@ -37,14 +37,13 @@ typedef struct BasicArrayListD BasicArrayListD;
 typedef struct JSONArray JSONArray;
 typedef struct JSONException JSONException;
 typedef struct JSONObject JSONObject;
-#if __has_include("org/allbinary/graphics/GraphicsStrings.h")
-#include "org/allbinary/graphics/GraphicsStrings.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/System.h"
 #include "java/lang/Double.h"
-#if __has_include("org/allbinary/animation/ShapeTypeFactory.h")
-#include "org/allbinary/animation/ShapeTypeFactory.h"
-#endif
+#include "java/lang/Number.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SVGAsJSONSimpleLoader SVGAsJSONSimpleLoader;
 struct SVGAsJSONSimpleLoader {
@@ -98,3 +97,21 @@ void SVGAsJSONSimpleLoader_register(void);
 
 
 #endif // ORG_ALLBINARY_ANIMATION_SVGASJSONSIMPLELOADER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_SVGASJSONSIMPLELOADER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_SVGASJSONSIMPLELOADER_H_AFTER_STRUCT
+
+#include "java/lang/System.h"
+#include "java/lang/Double.h"
+#include "java/lang/Number.h"
+
+#if __has_include("org/allbinary/graphics/GraphicsStrings.h")
+#include "org/allbinary/graphics/GraphicsStrings.h"
+#endif
+#if __has_include("org/allbinary/animation/ShapeTypeFactory.h")
+#include "org/allbinary/animation/ShapeTypeFactory.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_ANIMATION_SVGASJSONSIMPLELOADER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

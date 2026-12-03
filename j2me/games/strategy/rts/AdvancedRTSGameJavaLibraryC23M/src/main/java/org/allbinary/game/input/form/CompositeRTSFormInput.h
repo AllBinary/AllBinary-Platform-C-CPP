@@ -40,7 +40,11 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
 typedef struct CommonLabels CommonLabels;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CompositeRTSFormInput CompositeRTSFormInput;
 struct CompositeRTSFormInput {
@@ -105,8 +109,18 @@ void CompositeRTSFormInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompositeRTSFormInput_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_COMPOSITERTSFORMINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_FORM_COMPOSITERTSFORMINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_FORM_COMPOSITERTSFORMINPUT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+
+
 #if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_FORM_COMPOSITERTSFORMINPUT_H
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_COMPOSITERTSFORMINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -24,6 +24,7 @@ void ErrorSound_register(void) {
     }
     registered = true;
     java_register_class("ErrorSound", "CompositeSound");
+    java_register_method("ErrorSound", "<new>", (void*) ErrorSound_new);
 }
 
 

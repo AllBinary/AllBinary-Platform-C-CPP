@@ -21,6 +21,7 @@ void NullRecordFilter_register(void) {
     }
     registered = true;
     java_register_class("NullRecordFilter", nullptr);
+    java_register_method("NullRecordFilter", "<new>", (void*) NullRecordFilter_new);
     java_register_method("NullRecordFilter", "matches", (void*) NullRecordFilter_matches);
 }
 

@@ -93,6 +93,7 @@ void TouchButtonRecognizer_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonRecognizer", nullptr);
+    java_register_method("TouchButtonRecognizer", "<new>", (void*) TouchButtonRecognizer_new);
     java_register_method("TouchButtonRecognizer", "processRelease", (void*) TouchButtonRecognizer_processRelease);
     java_register_method("TouchButtonRecognizer", "releaseTouchButtonInput", (void*) TouchButtonRecognizer_releaseTouchButtonInput);
     java_register_method("TouchButtonRecognizer", "pressTouchButtonInput", (void*) TouchButtonRecognizer_pressTouchButtonInput);

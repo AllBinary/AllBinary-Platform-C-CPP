@@ -51,7 +51,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DemoGameMidletEvent;
+        #if !__has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h") && __has_include("DemoGameMidletEvent.h")
+#include "DemoGameMidletEvent.h"
+#else
+class DemoGameMidletEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

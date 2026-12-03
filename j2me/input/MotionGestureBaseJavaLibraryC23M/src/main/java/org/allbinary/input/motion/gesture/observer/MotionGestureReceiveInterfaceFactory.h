@@ -47,4 +47,5 @@ void MotionGestureReceiveInterfaceFactory_staticInit(void);
 void MotionGestureReceiveInterfaceFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTURERECEIVEINTERFACEFACTORY_H

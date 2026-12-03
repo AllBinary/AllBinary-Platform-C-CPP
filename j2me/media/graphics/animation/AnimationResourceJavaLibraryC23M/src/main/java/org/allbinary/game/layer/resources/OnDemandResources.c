@@ -27,6 +27,7 @@ void OnDemandResources_register(void) {
     }
     registered = true;
     java_register_class("OnDemandResources", nullptr);
+    java_register_method("OnDemandResources", "<new>", (void*) OnDemandResources_new);
     java_register_method("OnDemandResources", "waitFor", (void*) OnDemandResources_waitFor);
     java_register_method("OnDemandResources", "init", (void*) OnDemandResources_initMethod);
     java_register_method("OnDemandResources", "initAt", (void*) OnDemandResources_initAt);

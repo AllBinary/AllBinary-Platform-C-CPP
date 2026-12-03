@@ -47,4 +47,5 @@ void LayerPlacementType_staticInit(void);
 void LayerPlacementType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACEMENTTYPE_H

@@ -48,4 +48,5 @@ void UpdateMyFontProperties_staticInit(void);
 void UpdateMyFontProperties_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PAINT_HELP_UPDATEMYFONTPROPERTIES_H

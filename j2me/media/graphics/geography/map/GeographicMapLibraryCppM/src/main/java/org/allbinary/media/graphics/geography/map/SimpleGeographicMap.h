@@ -62,9 +62,21 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCellTypeFactory;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h") && __has_include("GeographicMapCellTypeFactory.h")
+#include "GeographicMapCellTypeFactory.h"
+#else
+class GeographicMapCellTypeFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h") && __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#else
 class GeographicMapCellType;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h") && __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#else
 class GeographicMapCellPosition;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

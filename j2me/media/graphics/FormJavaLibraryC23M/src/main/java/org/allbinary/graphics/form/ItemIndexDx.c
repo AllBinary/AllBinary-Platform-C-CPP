@@ -23,6 +23,7 @@ void ItemIndexDx_register(void) {
     }
     registered = true;
     java_register_class("ItemIndexDx", nullptr);
+    java_register_method("ItemIndexDx", "<new>", (void*) ItemIndexDx_new);
     java_register_method("ItemIndexDx", "getDx", (void*) ItemIndexDx_getDx);
 }
 

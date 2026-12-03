@@ -61,6 +61,7 @@ class AbDataOutputStream: public DataOutputStream {
 
 public: AbDataOutputStream(OutputStream* out);
 
+
 };
 
             

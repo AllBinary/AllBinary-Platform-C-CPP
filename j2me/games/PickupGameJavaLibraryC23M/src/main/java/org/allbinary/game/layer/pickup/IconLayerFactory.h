@@ -44,4 +44,5 @@ void IconLayerFactory_staticInit(void);
 void IconLayerFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_ICONLAYERFACTORY_H

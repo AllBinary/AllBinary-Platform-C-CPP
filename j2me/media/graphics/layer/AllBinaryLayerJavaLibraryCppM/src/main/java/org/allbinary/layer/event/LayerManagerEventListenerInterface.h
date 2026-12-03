@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LayerManagerEvent;
+        #if !__has_include("org/allbinary/layer/event/LayerManagerEvent.h") && __has_include("LayerManagerEvent.h")
+#include "LayerManagerEvent.h"
+#else
+class LayerManagerEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

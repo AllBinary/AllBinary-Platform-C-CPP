@@ -110,7 +110,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/unit/UnitLayer.h"
+        #if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
+#include "org/allbinary/game/layer/unit/UnitLayer.h"
+#elif __has_include("UnitLayer.h")
+#include "UnitLayer.h"
+#endif
 //#include "org/allbinary/game/layer/unit/SimpleSteeringVisitor.h"
 
 
@@ -179,7 +183,6 @@ CollidableUnitBehavior::SimpleSteeringVisitor::SimpleSteeringVisitor() {
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 
                                     }
                                 
@@ -190,7 +193,6 @@ CollidableUnitBehavior::SimpleSteeringVisitor::SimpleSteeringVisitor() {
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->TRUE);
-    
 
                                     }
                                 
@@ -201,7 +203,6 @@ CollidableUnitBehavior::SimpleSteeringVisitor::SimpleSteeringVisitor() {
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 
                 //: 
 } catch(Exception& e) 
@@ -218,7 +219,6 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 }
@@ -253,7 +253,6 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -270,7 +269,6 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
                         
                         
                         return false;
-    
 
                                     }
                                 

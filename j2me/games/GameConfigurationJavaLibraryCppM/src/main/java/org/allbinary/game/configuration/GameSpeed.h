@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameConfigurationCentral;
+        #if !__has_include("org/allbinary/game/configuration/GameConfigurationCentral.h") && __has_include("GameConfigurationCentral.h")
+#include "GameConfigurationCentral.h"
+#else
+class GameConfigurationCentral;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfiguration.h") && __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#else
 class GameConfiguration;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

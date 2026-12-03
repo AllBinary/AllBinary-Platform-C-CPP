@@ -51,38 +51,8 @@ typedef struct Paintable Paintable;
 typedef struct SimpleTextPaintable SimpleTextPaintable;
 typedef struct StringMaker StringMaker;
 typedef struct SecondaryThreadPool SecondaryThreadPool;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
-#if __has_include("org/allbinary/game/GameInfo.h")
-#include "org/allbinary/game/GameInfo.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
-#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
-#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScoreCommandsFactory.h")
-#include "org/allbinary/game/score/HighScoreCommandsFactory.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
-#include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScoresFactoryInterface.h")
-#include "org/allbinary/game/score/HighScoresFactoryInterface.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScoresHelperBase.h")
-#include "org/allbinary/game/score/HighScoresHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScoresPaintable.h")
-#include "org/allbinary/game/score/HighScoresPaintable.h"
-#endif
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
-#if __has_include("org/allbinary/graphics/paint/SimpleTextPaintable.h")
-#include "org/allbinary/graphics/paint/SimpleTextPaintable.h"
-#endif
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
 // #include "org/allbinary/string/CommonStrings.h"
 
@@ -417,6 +387,37 @@ GameInfo* HighScoresCanvas_getGameInfo(HighScoresCanvas* this);
 void HighScoresCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoresCanvas_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
+#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoreCommandsFactory.h")
+#include "org/allbinary/game/score/HighScoreCommandsFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
+#include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresFactoryInterface.h")
+#include "org/allbinary/game/score/HighScoresFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBase.h")
+#include "org/allbinary/game/score/HighScoresHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresPaintable.h")
+#include "org/allbinary/game/score/HighScoresPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/SimpleTextPaintable.h")
+#include "org/allbinary/graphics/paint/SimpleTextPaintable.h"
+#endif
 
 #if __has_include("org/allbinary/game/GameInfo.h")
 #include "org/allbinary/game/GameInfo.h"

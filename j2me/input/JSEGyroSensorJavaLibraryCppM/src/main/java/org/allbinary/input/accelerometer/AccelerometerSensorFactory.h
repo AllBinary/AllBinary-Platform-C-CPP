@@ -57,7 +57,11 @@ class AllBinaryOrientationSensor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NoAccelerometerSensor;
+        #if !__has_include("org/allbinary/input/accelerometer/NoAccelerometerSensor.h") && __has_include("NoAccelerometerSensor.h")
+#include "NoAccelerometerSensor.h"
+#else
+class NoAccelerometerSensor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -84,7 +84,6 @@ this->ownershipPaintableInterface->paint(graphics);
                         
                         
                         return this->ownershipPaintableInterface;
-    
 }
 
 
@@ -96,7 +95,6 @@ this->ownershipPaintableInterface->paint(graphics);
                         
                         
                         return this->menuPaintableInterface;
-    
 }
 
 

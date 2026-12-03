@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/LayerPlacementInterfaceBasicArrayListFactoryInterface.h"
+        #if __has_include("org/allbinary/game/layer/LayerPlacementInterfaceBasicArrayListFactoryInterface.h")
+#include "org/allbinary/game/layer/LayerPlacementInterfaceBasicArrayListFactoryInterface.h"
+#elif __has_include("LayerPlacementInterfaceBasicArrayListFactoryInterface.h")
+#include "LayerPlacementInterfaceBasicArrayListFactoryInterface.h"
+#endif
 
 //Interface - declared in the header
 

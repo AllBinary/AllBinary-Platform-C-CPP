@@ -38,4 +38,5 @@ void RemoteInfo_staticInit(void);
 void RemoteInfo_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MULTIPLAYER_LAYER_REMOTEINFO_H

@@ -30,12 +30,6 @@ typedef struct ProgressCanvas ProgressCanvas;
 typedef struct ProgressCanvasFactory ProgressCanvasFactory;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/score/displayable/HighScoreTextBox.h")
-#include "org/allbinary/game/score/displayable/HighScoreTextBox.h"
-#endif
-#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
-#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
-#endif
 #include "java/lang/Runnable.h"
 
 typedef struct SaveHighScoreRunnable SaveHighScoreRunnable;
@@ -58,6 +52,13 @@ void SaveHighScoreRunnable_run(SaveHighScoreRunnable* this);
 void SaveHighScoreRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SaveHighScoreRunnable_register(void);
+
+#if __has_include("org/allbinary/game/score/displayable/HighScoreTextBox.h")
+#include "org/allbinary/game/score/displayable/HighScoreTextBox.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_SAVEHIGHSCORERUNNABLE_H

@@ -214,6 +214,82 @@ class CommonDataFileStrings
 
     public: const std::string _EXS = ".exs";
 
+    public: const std::string M = "m";
+
+    public: const std::string _M = ".m";
+
+    public: const std::string SWIFT = "swift";
+
+    public: const std::string _SWIFT = ".swift";
+
+    public: const std::string ASM = "asm";
+
+    public: const std::string _ASM = ".asm";
+
+    public: const std::string S = "s";
+
+    public: const std::string _S = ".s";
+
+    public: const std::string NIM = "nim";
+
+    public: const std::string _NIM = ".nim";
+
+    public: const std::string VALA = "vala";
+
+    public: const std::string _VALA = ".vala";
+
+    public: const std::string LISP = "lisp";
+
+    public: const std::string _LISP = ".lisp";
+
+    public: const std::string RKT = "rkt";
+
+    public: const std::string _RKT = ".rkt";
+
+    public: const std::string SCM = "scm";
+
+    public: const std::string _SCM = ".scm";
+
+    public: const std::string AS = "as";
+
+    public: const std::string _AS = ".as";
+
+    public: const std::string OBX = "obx";
+
+    public: const std::string _OBX = ".obx";
+
+    public: const std::string SCALA = "scala";
+
+    public: const std::string _SCALA = ".scala";
+
+    public: const std::string GROOVY = "groovy";
+
+    public: const std::string _GROOVY = ".groovy";
+
+    public: const std::string JL = "jl";
+
+    public: const std::string _JL = ".jl";
+
+    public: const std::string TCL = "tcl";
+
+    public: const std::string _TCL = ".tcl";
+
+    public: const std::string WREN = "wren";
+
+    public: const std::string _WREN = ".wren";
+
+    public: const std::string JANET = "janet";
+
+    public: const std::string _JANET = ".janet";
+
+    public: const std::string GR = "gr";
+
+    public: const std::string _GR = ".gr";
+
+    public: const std::string ELM = "elm";
+
+    public: const std::string _ELM = ".elm";
+
     public: const std::string KOTLIN = "kotlin";
 
     public: const std::string TYPESCRIPT = "typescript";
@@ -248,6 +324,20 @@ class CommonDataFileStrings
 
     public: const std::string ELIXIR = "elixir";
 
+    public: const std::string OBJECTIVE_C = "objective-c";
+
+    public: const std::string RACKET = "racket";
+
+    public: const std::string SCHEME = "scheme";
+
+    public: const std::string ACTIONSCRIPT = "actionscript";
+
+    public: const std::string OBERON_PLUS = "oberon+";
+
+    public: const std::string JULIA = "julia";
+
+    public: const std::string GRAIN = "grain";
+
     public: const std::string CPLUSPLUS = "cplusplus";
 
     public: const std::string GOLANG = "golang";
@@ -259,6 +349,18 @@ class CommonDataFileStrings
     public: const std::string PASCAL = "pascal";
 
     public: const std::string OBJECT_PASCAL_ALIAS = "object pascal";
+
+    public: const std::string OBJC = "objc";
+
+    public: const std::string OBJECTIVE_C_ALIAS = "objectivec";
+
+    public: const std::string ASSEMBLY = "assembly";
+
+    public: const std::string COMMON_LISP = "common lisp";
+
+    public: const std::string OBERON = "oberon";
+
+    public: const std::string OBERON_PLUS_ALIAS = "oberonplus";
 
     public: const std::string KT_SHORT_NAME = "Kt";
 
@@ -305,6 +407,42 @@ class CommonDataFileStrings
     public: const std::string DART_SHORT_NAME = "Dart";
 
     public: const std::string EX_SHORT_NAME = "Ex";
+
+    public: const std::string OBJC_SHORT_NAME = "ObjC";
+
+    public: const std::string SWIFT_SHORT_NAME = "Swift";
+
+    public: const std::string ASM_SHORT_NAME = "Asm";
+
+    public: const std::string NIM_SHORT_NAME = "Nim";
+
+    public: const std::string VALA_SHORT_NAME = "Vala";
+
+    public: const std::string LISP_SHORT_NAME = "Lisp";
+
+    public: const std::string RKT_SHORT_NAME = "Rkt";
+
+    public: const std::string SCM_SHORT_NAME = "Scm";
+
+    public: const std::string AS_SHORT_NAME = "As";
+
+    public: const std::string OBX_SHORT_NAME = "Obx";
+
+    public: const std::string SCALA_SHORT_NAME = "Scala";
+
+    public: const std::string GROOVY_SHORT_NAME = "Groovy";
+
+    public: const std::string JL_SHORT_NAME = "Jl";
+
+    public: const std::string TCL_SHORT_NAME = "Tcl";
+
+    public: const std::string WREN_SHORT_NAME = "Wren";
+
+    public: const std::string JANET_SHORT_NAME = "Janet";
+
+    public: const std::string GR_SHORT_NAME = "Gr";
+
+    public: const std::string ELM_SHORT_NAME = "Elm";
 
     public: const std::string UNCRYPTED_EXTENSION;
 

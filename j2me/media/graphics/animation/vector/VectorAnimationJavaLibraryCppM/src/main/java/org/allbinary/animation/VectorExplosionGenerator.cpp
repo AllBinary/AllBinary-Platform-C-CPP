@@ -79,8 +79,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/VectorExplosionType.h"
+        #if __has_include("org/allbinary/animation/VectorExplosionType.h")
+#include "org/allbinary/animation/VectorExplosionType.h"
+#elif __has_include("VectorExplosionType.h")
+#include "VectorExplosionType.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
 #include "org/allbinary/animation/VectorAnimationUtil.h"
+#elif __has_include("VectorAnimationUtil.h")
+#include "VectorAnimationUtil.h"
+#endif
 
 auto VectorExplosionGenerator::instance_owner() -> VectorExplosionGenerator* { static std::unique_ptr<VectorExplosionGenerator> value(new VectorExplosionGenerator()); return value.get(); }
 VectorExplosionGenerator* VectorExplosionGenerator::instance = VectorExplosionGenerator::instance_owner();
@@ -93,7 +101,6 @@ VectorExplosionGenerator* VectorExplosionGenerator::instance = VectorExplosionGe
                         
                         
                         return VectorExplosionGenerator::instance;
-    
 }
 
 
@@ -116,7 +123,7 @@ VectorExplosionGenerator::VectorExplosionGenerator() : RANDOM(new VectorExplosio
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -135,7 +142,6 @@ points[index][1]= point->getY();
                         
                         
                         return this->createListFromPoints(list, points, howMuch, type);;
-    
 }
 
 
@@ -158,7 +164,6 @@ points[index][1]= point->getY();
                         
                         
                         return newPoints;
-    
 }
 
 
@@ -210,7 +215,6 @@ frameIndex++;
                         
                         
                         return pointsBasicArrayList;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -264,7 +268,7 @@ index++;
 sectionBasicArrayList= RandomTranslation::getInstance(sectionBasicArrayList, howMuch);
     
 
-                        if(type == this->ROTATION)
+                        if((dynamic_cast<const void*>(type) == dynamic_cast<const void*>(this->ROTATION)))
                         
                                     {
                                     sectionBasicArrayList= this->randomRotationFactory->getInstanceList(sectionBasicArrayList, howMuch);
@@ -278,7 +282,7 @@ sectionBasicArrayList= RandomTranslation::getInstance(sectionBasicArrayList, how
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size; index2++)
         {
@@ -316,7 +320,6 @@ index++;
                         
                         
                         return pointBasicArrayList;
-    
 }
 
 
@@ -344,7 +347,7 @@ index++;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < points.size(); index++)
         {
@@ -359,7 +362,6 @@ firstPointBasicArrayList->add(pointFactory->createXY(points[index][0], points[in
                         
                         
                         return firstPointBasicArrayList;
-    
 }
 
 

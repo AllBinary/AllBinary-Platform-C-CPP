@@ -40,4 +40,5 @@ static inline Life* LifeInterfaceCompositeInterface_getLifeInterface(void* this)
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LIFE_LIFEINTERFACECOMPOSITEINTERFACE_H

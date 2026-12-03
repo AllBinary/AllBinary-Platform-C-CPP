@@ -45,6 +45,7 @@ void PathUtil_register(void) {
     }
     registered = true;
     java_register_class("PathUtil", nullptr);
+    java_register_method("PathUtil", "<new>", (void*) PathUtil_new);
     java_register_method("PathUtil", "getExtensionWithAbFilePath", (void*) PathUtil_getExtensionWithAbFilePath);
     java_register_method("PathUtil", "getExtensionWithAbPath", (void*) PathUtil_getExtensionWithAbPath);
     java_register_method("PathUtil", "getWithoutExtensionWithAbFilePath", (void*) PathUtil_getWithoutExtensionWithAbFilePath);

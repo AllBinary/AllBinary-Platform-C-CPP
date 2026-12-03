@@ -20,6 +20,7 @@ void LicensedDemoSetupFactory_register(void) {
     }
     registered = true;
     java_register_class("LicensedDemoSetupFactory", nullptr);
+    java_register_method("LicensedDemoSetupFactory", "<new>", (void*) LicensedDemoSetupFactory_new);
     java_register_method("LicensedDemoSetupFactory", "getInstance", (void*) LicensedDemoSetupFactory_getInstance);
 }
 

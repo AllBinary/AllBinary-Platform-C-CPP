@@ -49,4 +49,5 @@ void PointsUtil_staticInit(void);
 void PointsUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VECTOR_POINTSUTIL_H

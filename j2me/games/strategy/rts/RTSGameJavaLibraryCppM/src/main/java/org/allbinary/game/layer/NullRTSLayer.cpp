@@ -86,9 +86,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+        #if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
+#include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#elif __has_include("NullPathFindingLayer.h")
+#include "NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#elif __has_include("RTSPlayerLayerInterface.h")
+#include "RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
 #include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#elif __has_include("PlayerOwnedRTSLayers.h")
+#include "PlayerOwnedRTSLayers.h"
+#endif
 
 
 NullRTSLayer::NullRTSLayer() {
@@ -218,7 +230,6 @@ NullRTSLayer* NullRTSLayer::NULL_RTS_LAYER = NullRTSLayer::NULL_RTS_LAYER_owner(
                         
                         
                         return NullRTSFormInputFactory::getInstance();;
-    
 }
 
 

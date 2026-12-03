@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/midlet/AllBinaryMidlet.h"
+        #if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
+#include "org/allbinary/midlet/AllBinaryMidlet.h"
+#elif __has_include("AllBinaryMidlet.h")
+#include "AllBinaryMidlet.h"
+#endif
 
 //Interface - declared in the header
 

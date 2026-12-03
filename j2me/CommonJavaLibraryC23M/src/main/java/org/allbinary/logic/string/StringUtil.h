@@ -62,4 +62,5 @@ void StringUtil_staticInit(void);
 void StringUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_STRING_STRINGUTIL_H

@@ -53,7 +53,11 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GraphicsFeature;
+        #if !__has_include("org/allbinary/game/configuration/feature/GraphicsFeature.h") && __has_include("GraphicsFeature.h")
+#include "GraphicsFeature.h"
+#else
+class GraphicsFeature;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

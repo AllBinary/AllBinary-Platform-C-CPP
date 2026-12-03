@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/Feature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/Feature.h")
+#include "org/allbinary/game/configuration/feature/Feature.h"
+#elif __has_include("Feature.h")
+#include "Feature.h"
+#endif
 
 
 SensorFeature::SensorFeature(std::string name) : Feature(name){

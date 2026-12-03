@@ -56,8 +56,16 @@ class AllBinaryEventCircularPool;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TrackingEventFactory;
+        #if !__has_include("org/allbinary/game/tracking/TrackingEventFactory.h") && __has_include("TrackingEventFactory.h")
+#include "TrackingEventFactory.h"
+#else
+class TrackingEventFactory;
+#endif
+#if !__has_include("org/allbinary/game/tracking/TrackingEvent.h") && __has_include("TrackingEvent.h")
+#include "TrackingEvent.h"
+#else
 class TrackingEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

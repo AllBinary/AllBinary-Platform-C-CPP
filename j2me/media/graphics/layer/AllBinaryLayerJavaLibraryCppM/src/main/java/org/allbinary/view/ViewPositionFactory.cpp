@@ -54,9 +54,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/ViewPositionFactoryInterface.h"
+        #if __has_include("org/allbinary/view/ViewPositionFactoryInterface.h")
+#include "org/allbinary/view/ViewPositionFactoryInterface.h"
+#elif __has_include("ViewPositionFactoryInterface.h")
+#include "ViewPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPosition.h")
 #include "org/allbinary/view/ViewPosition.h"
+#elif __has_include("ViewPosition.h")
+#include "ViewPosition.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
 #include "org/allbinary/view/ViewPositionBase.h"
+#elif __has_include("ViewPositionBase.h")
+#include "ViewPositionBase.h"
+#endif
 
 
 ViewPositionFactory::ViewPositionFactory() {
@@ -70,7 +82,6 @@ ViewPositionFactory::ViewPositionFactory() {
                         
                         
                         return ViewPosition::getInstanceD();;
-    
 }
 
 

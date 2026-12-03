@@ -54,6 +54,7 @@ void MotionEventFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionEventFactory_register(void);
 
+
 #if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #endif

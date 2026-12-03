@@ -45,8 +45,16 @@ class SoftwareInformation;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/business/advertisement/GameAdStateFactoryInterface.h"
+#if !__has_include("org/allbinary/business/advertisement/AppNameLicensingAdConfiguration.h") && __has_include("AppNameLicensingAdConfiguration.h")
+#include "AppNameLicensingAdConfiguration.h"
+#else
 class AppNameLicensingAdConfiguration;
+#endif
+#if !__has_include("org/allbinary/business/advertisement/GameAdStateBase.h") && __has_include("GameAdStateBase.h")
+#include "GameAdStateBase.h"
+#else
 class GameAdStateBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -50,4 +50,5 @@ void RectangleCollisionPointUtil_staticInit(void);
 void RectangleCollisionPointUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MATH_RECTANGLECOLLISIONPOINTUTIL_H

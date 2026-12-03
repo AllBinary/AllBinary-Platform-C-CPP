@@ -78,7 +78,7 @@ class WaypointRTSFormInput;
 class AdvancedRTSProperties;
 class AllBinaryGameLayerManager;
 class AllBinaryTiledLayer;
-class CaptionResources;
+class LayerCaptionResources;
 class LinePathRelativeAnimation;
 class PathAnimation;
 class PathFindingLayerInterface;
@@ -171,9 +171,26 @@ class ViewPositionBase;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CollidableUnitBehavior;
+        #if !__has_include("org/allbinary/game/layer/unit/CollidableUnitBehavior.h") && __has_include("CollidableUnitBehavior.h")
+#include "CollidableUnitBehavior.h"
+#else
+class CollidableUnitBehavior;
+#endif
+#if !__has_include("org/allbinary/game/layer/unit/UnitWaypointBehavior2.h") && __has_include("UnitWaypointBehavior2.h")
+#include "UnitWaypointBehavior2.h"
+#else
 class UnitWaypointBehavior2;
+#endif
+#if !__has_include("org/allbinary/game/layer/unit/UnitWaypointBehavior.h") && __has_include("UnitWaypointBehavior.h")
+#include "UnitWaypointBehavior.h"
+#else
 class UnitWaypointBehavior;
+#endif
+#if !__has_include("org/allbinary/game/layer/unit/AllBinaryEventObject.h") && __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#else
+class AllBinaryEventObject;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -417,6 +434,9 @@ class UnitLayer: public AdvancedRTSGameLayer, public virtual BuildingEventListen
 
     public: int16_t getMaxResourceLoad();
 
+    public: using AdvancedRTSGameLayer::onEvent;
+    public: void onEvent(AllBinaryEventObject* eventObject) override { return AdvancedRTSGameLayer::onEvent(eventObject); } //inherited interface method
+
 };
 
             
@@ -535,8 +555,8 @@ class UnitLayer: public AdvancedRTSGameLayer, public virtual BuildingEventListen
 #if __has_include(<org/allbinary/game/layer/AllBinaryTiledLayer.h>)
 #include <org/allbinary/game/layer/AllBinaryTiledLayer.h>
 #endif
-#if __has_include(<org/allbinary/game/layer/CaptionResources.h>)
-#include <org/allbinary/game/layer/CaptionResources.h>
+#if __has_include(<org/allbinary/game/layer/LayerCaptionResources.h>)
+#include <org/allbinary/game/layer/LayerCaptionResources.h>
 #endif
 #if __has_include(<org/allbinary/game/layer/LinePathRelativeAnimation.h>)
 #include <org/allbinary/game/layer/LinePathRelativeAnimation.h>
@@ -768,6 +788,9 @@ class UnitLayer: public AdvancedRTSGameLayer, public virtual BuildingEventListen
 #endif
 #if __has_include("org/allbinary/game/layer/unit/UnitWaypointBehavior.h")
 #include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/AllBinaryEventObject.h")
+#include "org/allbinary/game/layer/unit/AllBinaryEventObject.h"
 #endif
 
         #endif

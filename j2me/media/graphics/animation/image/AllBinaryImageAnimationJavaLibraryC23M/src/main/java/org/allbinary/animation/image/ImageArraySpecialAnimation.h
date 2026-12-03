@@ -34,9 +34,6 @@ typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 #include "org/allbinary/animation/special/SpecialAnimationInterface.h"
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/animation/image/ImageArrayAnimation.h"
 
 typedef struct ImageArraySpecialAnimation ImageArraySpecialAnimation;
@@ -187,6 +184,10 @@ void ImageArraySpecialAnimation_paintXY(ImageArraySpecialAnimation* this, Graphi
 void ImageArraySpecialAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArraySpecialAnimation_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYSPECIALANIMATION_H

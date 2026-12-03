@@ -65,11 +65,31 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LinePathAnimation;
+        #if !__has_include("org/allbinary/game/layer/LinePathAnimation.h") && __has_include("LinePathAnimation.h")
+#include "LinePathAnimation.h"
+#else
+class LinePathAnimation;
+#endif
+#if !__has_include("org/allbinary/game/layer/PathFindingLayerInterface.h") && __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#else
 class PathFindingLayerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h") && __has_include("AllBinaryGameLayerManager.h")
+#include "AllBinaryGameLayerManager.h"
+#else
 class AllBinaryGameLayerManager;
+#endif
+#if !__has_include("org/allbinary/game/layer/WaypointBehaviorBase.h") && __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#else
 class WaypointBehaviorBase;
+#endif
+#if !__has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h") && __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#else
 class AllBinaryTiledLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -102,6 +122,7 @@ public: PathAnimation(PathFindingLayerInterface* pathFindingLayer, LinePathAnima
     private: BasicColor* endColor;
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+
 
 };
 

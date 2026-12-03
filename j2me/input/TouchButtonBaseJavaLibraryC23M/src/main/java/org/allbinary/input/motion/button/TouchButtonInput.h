@@ -36,15 +36,6 @@ typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
 #include "org/allbinary/game/input/Input.h"
-#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
-#include "org/allbinary/game/input/event/GameKeyEvent.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
-#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct TouchButtonInput TouchButtonInput;
 struct TouchButtonInput {
@@ -87,6 +78,16 @@ GameKeyEvent* TouchButtonInput_getGameKeyEvent(TouchButtonInput* this);
 void TouchButtonInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchButtonInput_register(void);
+
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
+#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
 #include "org/allbinary/game/input/event/GameKeyEvent.h"

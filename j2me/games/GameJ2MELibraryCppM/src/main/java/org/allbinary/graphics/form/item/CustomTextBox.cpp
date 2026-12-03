@@ -96,7 +96,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#elif __has_include("ABTextFieldItem.h")
+#include "ABTextFieldItem.h"
+#endif
 
 
 CustomTextBox::CustomTextBox(CommandListener* cmdListener, std::string label, std::string text, int32_t maxSize, int32_t constraints, Font* font, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : GameCommandCanvas(cmdListener, label, backgroundBasicColor, foregroundBasicColor), inputFactory(InputFactory::getInstance()){
@@ -229,7 +233,6 @@ this->textFieldItem->paintXY(graphics, x, y);
                         
                         
                         return this->textFieldItem;
-    
 }
 
 

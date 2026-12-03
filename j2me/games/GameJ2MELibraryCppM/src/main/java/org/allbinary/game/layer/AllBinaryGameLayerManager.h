@@ -112,6 +112,7 @@ public: AllBinaryGameLayerManager(BasicColor* backgroundBasicColor, BasicColor* 
 
     public: PlayerGameInputCompositeInterface* getPlayerGameInputCompositeInterface();
 
+
 };
 
             

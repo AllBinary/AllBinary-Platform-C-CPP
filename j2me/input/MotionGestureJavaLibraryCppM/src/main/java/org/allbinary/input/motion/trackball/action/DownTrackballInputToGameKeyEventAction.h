@@ -69,6 +69,7 @@ class DownTrackballInputToGameKeyEventAction: public GameKeyCompleteMotionGestur
 
 private: DownTrackballInputToGameKeyEventAction();
 
+
 };
 
             

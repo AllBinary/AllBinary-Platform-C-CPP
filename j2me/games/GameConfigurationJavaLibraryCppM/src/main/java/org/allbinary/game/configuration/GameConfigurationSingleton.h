@@ -56,7 +56,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameConfiguration;
+        #if !__has_include("org/allbinary/game/configuration/GameConfiguration.h") && __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#else
+class GameConfiguration;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

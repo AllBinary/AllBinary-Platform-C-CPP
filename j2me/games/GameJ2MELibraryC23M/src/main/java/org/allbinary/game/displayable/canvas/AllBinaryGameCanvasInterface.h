@@ -46,6 +46,7 @@ static inline AllBinaryGameLayerManager* AllBinaryGameCanvasInterface_getLayerMa
 #define AllBinaryGameCanvasInterface_removeCommand DisplayableInterface_removeCommand
 #define AllBinaryGameCanvasInterface_setCommandListener DisplayableInterface_setCommandListener
 
+
 #if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #endif

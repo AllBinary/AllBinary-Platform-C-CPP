@@ -107,7 +107,6 @@ this->setIndex(index);
                         
                         
                         return this->index;
-    
 }
 
 
@@ -134,7 +133,6 @@ this->setIndex(index);
                         
                         
                         return this->index;
-    
 }
 
 
@@ -150,7 +148,6 @@ this->setIndex(index);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -167,7 +164,6 @@ this->index= index;
                         
                         
                         return this->index;
-    
 }
 
 
@@ -179,7 +175,6 @@ this->index= index;
                         
                         
                         return new CircularIndexUtil(0, max);
-    
 }
 
 
@@ -191,7 +186,6 @@ this->index= index;
                         
                         
                         return new CircularIndexUtil(index, max);
-    
 }
 
 
@@ -213,7 +207,6 @@ this->index= 0;
                         
                         
                         return this->size;
-    
 }
 
 
@@ -225,7 +218,6 @@ this->index= 0;
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(CommonLabels::getInstance()->INDEX_LABEL)->appendint(this->index)->append("lastIndex: ")->appendint(this->lastIndex)->append("size: ")->appendint(this->size));;
-    
 }
 
 

@@ -40,6 +40,7 @@ void OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_register(vo
     }
     registered = true;
     java_register_class("OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer", "LayerProcessor");
+    java_register_method("OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer", "<new>", (void*) OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_new);
     java_register_method("OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer", "processAt", (void*) OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_processAt);
     java_register_method("OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer", "isProcessorLayer", (void*) OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer_isProcessorLayer);
 }

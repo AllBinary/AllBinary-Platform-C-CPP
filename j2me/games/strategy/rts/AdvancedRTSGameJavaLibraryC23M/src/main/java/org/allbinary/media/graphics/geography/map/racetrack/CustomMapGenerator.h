@@ -34,16 +34,11 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct BasicGeographicMapCellPositionFactory BasicGeographicMapCellPositionFactory;
 typedef struct GeographicMapCellTypeFactory GeographicMapCellTypeFactory;
 typedef struct DropCellPositionHistory DropCellPositionHistory;
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
-#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
-#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CustomMapGenerator CustomMapGenerator;
 struct CustomMapGenerator {
@@ -73,3 +68,22 @@ void CustomMapGenerator_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATOR_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_CUSTOMMAPGENERATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

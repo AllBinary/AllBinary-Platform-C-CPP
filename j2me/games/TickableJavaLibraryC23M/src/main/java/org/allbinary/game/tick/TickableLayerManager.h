@@ -70,22 +70,11 @@ void TickableLayerManager_init(TickableLayerManager* this);
 #ifndef TickableLayerManager_paint
 #define TickableLayerManager_paint LayerManager_paint
 #endif
-#ifndef TickableLayerManager_append
-#define TickableLayerManager_append LayerManager_append
-#endif
-#ifndef TickableLayerManager_insert
-#define TickableLayerManager_insert LayerManager_insert
-#endif
-#ifndef TickableLayerManager_remove
-#define TickableLayerManager_remove LayerManager_remove
-#endif
-#ifndef TickableLayerManager_setViewWindow
-#define TickableLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void TickableLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TickableLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_GAME_TICK_TICKABLELAYERMANAGER_H

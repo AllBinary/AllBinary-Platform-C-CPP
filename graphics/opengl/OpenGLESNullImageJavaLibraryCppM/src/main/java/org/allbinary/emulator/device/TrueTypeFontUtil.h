@@ -87,6 +87,7 @@ private: TrueTypeFontUtil();
 
     public: std::vector<int32_t> getFontWidths(std::string filename, int32_t fontSize);
 
+
 };
 
             

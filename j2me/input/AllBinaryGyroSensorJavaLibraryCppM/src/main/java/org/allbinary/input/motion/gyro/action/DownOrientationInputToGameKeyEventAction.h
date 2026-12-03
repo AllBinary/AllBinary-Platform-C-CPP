@@ -69,6 +69,7 @@ class DownOrientationInputToGameKeyEventAction: public GameKeyCompleteMotionGest
 
 private: DownOrientationInputToGameKeyEventAction();
 
+
 };
 
             

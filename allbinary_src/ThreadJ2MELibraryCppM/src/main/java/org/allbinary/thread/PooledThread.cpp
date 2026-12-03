@@ -72,8 +72,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ThreadObjectUtil.h"
+        #if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
+#include "org/allbinary/thread/ThreadObjectUtil.h"
+#elif __has_include("ThreadObjectUtil.h")
+#include "ThreadObjectUtil.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
 #include "org/allbinary/thread/ThreadPool.h"
+#elif __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#endif
 
 
 PooledThread::PooledThread(ThreadPool* threadPool) : Thread(threadPool->createName()), logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), threadObjectUtil(ThreadObjectUtil::getInstance()){
@@ -122,7 +130,7 @@ break;
 }
 
 
-                        if(task2 == this->threadObjectUtil->NULL_PRIORITY_RUNNABLE)
+                        if((dynamic_cast<const void*>(task2) == dynamic_cast<const void*>(this->threadObjectUtil->NULL_PRIORITY_RUNNABLE)))
                         
                                     {
                                     break;

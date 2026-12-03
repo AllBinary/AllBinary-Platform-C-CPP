@@ -100,6 +100,7 @@ private: AboutPaintable(std::vector<std::string> info, std::vector<std::string> 
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

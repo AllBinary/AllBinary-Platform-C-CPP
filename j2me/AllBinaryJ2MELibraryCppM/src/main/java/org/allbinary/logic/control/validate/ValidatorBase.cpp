@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/control/validate/ValidatorBaseInterface.h"
+        #if __has_include("org/allbinary/logic/control/validate/ValidatorBaseInterface.h")
+#include "org/allbinary/logic/control/validate/ValidatorBaseInterface.h"
+#elif __has_include("ValidatorBaseInterface.h")
+#include "ValidatorBaseInterface.h"
+#endif
 
 auto ValidatorBase::instance_owner() -> ValidatorBase* { static std::unique_ptr<ValidatorBase> value(new ValidatorBase()); return value.get(); }
 ValidatorBase* ValidatorBase::instance = ValidatorBase::instance_owner();
@@ -87,7 +91,6 @@ ValidatorBase* ValidatorBase::instance = ValidatorBase::instance_owner();
                         
                         
                         return ValidatorBase::instance;
-    
 }
 
 
@@ -103,7 +106,6 @@ ValidatorBase::ValidatorBase(){
                         
                         
                         return BooleanFactory::getInstance()->TRUE;
-    
 }
 
 
@@ -115,7 +117,6 @@ ValidatorBase::ValidatorBase(){
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -127,7 +128,6 @@ ValidatorBase::ValidatorBase(){
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 
@@ -139,7 +139,6 @@ ValidatorBase::ValidatorBase(){
                         
                         
                         return BasicArrayListUtil::getInstance()->getImmutableInstance();;
-    
 }
 
 

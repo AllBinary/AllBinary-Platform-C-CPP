@@ -28,9 +28,6 @@
 typedef struct ScreenRepaintUtil ScreenRepaintUtil;
 typedef struct Displayable Displayable;
 typedef struct Processor Processor;
-#if __has_include("javax/microedition/lcdui/Displayable.h")
-#include "javax/microedition/lcdui/Displayable.h"
-#endif
 #include "org/allbinary/canvas/Processor.h"
 
 typedef struct ScreenRepaintProcessor ScreenRepaintProcessor;
@@ -57,6 +54,10 @@ void ScreenRepaintProcessor_process(ScreenRepaintProcessor* this);
 void ScreenRepaintProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScreenRepaintProcessor_register(void);
+
+#if __has_include("javax/microedition/lcdui/Displayable.h")
+#include "javax/microedition/lcdui/Displayable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_SCREENREPAINTPROCESSOR_H

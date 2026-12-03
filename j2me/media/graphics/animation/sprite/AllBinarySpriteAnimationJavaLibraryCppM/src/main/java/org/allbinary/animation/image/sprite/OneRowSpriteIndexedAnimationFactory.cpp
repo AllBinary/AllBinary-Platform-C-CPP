@@ -80,8 +80,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
+#include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#elif __has_include("SpriteIndexedAnimation.h")
+#include "SpriteIndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/sprite/AdjustedSpriteIndexedAnimation.h")
 #include "org/allbinary/animation/image/sprite/AdjustedSpriteIndexedAnimation.h"
+#elif __has_include("AdjustedSpriteIndexedAnimation.h")
+#include "AdjustedSpriteIndexedAnimation.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -99,7 +107,6 @@ oneRowSpriteIndexedAnimationFactory->initW(dx);
                         
                         
                         return oneRowSpriteIndexedAnimationFactory;
-    
 }
 
 
@@ -118,7 +125,6 @@ oneRowSpriteIndexedAnimationFactory->init(dx, dy);
                         
                         
                         return oneRowSpriteIndexedAnimationFactory;
-    
 }
 
 
@@ -132,7 +138,6 @@ oneRowSpriteIndexedAnimationFactory->init(dx, dy);
                         
                         
                         return new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
-    
 }
 
 
@@ -146,7 +151,6 @@ oneRowSpriteIndexedAnimationFactory->init(dx, dy);
                         
                         
                         return new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), 0, 0, animationBehaviorFactory);
-    
 }
 
 
@@ -193,7 +197,6 @@ this->animationFactoryInitializationVisitor->dx +=  -(this->animationFactoryInit
                         
                         
                         return new AdjustedSpriteIndexedAnimation(sprite, this->getImage(), BasicColorUtil::getInstance()->ZERO_ARRAY, this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -205,7 +208,6 @@ this->animationFactoryInitializationVisitor->dx +=  -(this->animationFactoryInit
                         
                         
                         return new SpriteIndexedAnimation(sprite, this->getImage(), BasicColorUtil::getInstance()->ZERO_ARRAY, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                         }
                             

@@ -55,9 +55,21 @@ class AllBinaryEventCircularPool;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TerrainEventFactory;
+        #if !__has_include("org/allbinary/game/terrain/TerrainEventFactory.h") && __has_include("TerrainEventFactory.h")
+#include "TerrainEventFactory.h"
+#else
+class TerrainEventFactory;
+#endif
+#if !__has_include("org/allbinary/game/terrain/TerrainEvent.h") && __has_include("TerrainEvent.h")
+#include "TerrainEvent.h"
+#else
 class TerrainEvent;
+#endif
+#if !__has_include("org/allbinary/game/terrain/BasicTerrainInfo.h") && __has_include("BasicTerrainInfo.h")
+#include "BasicTerrainInfo.h"
+#else
 class BasicTerrainInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -23,4 +23,5 @@ struct GL10 {
 void GL10_staticInit(void);
 
 
+
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL10_H

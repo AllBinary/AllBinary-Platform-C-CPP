@@ -69,7 +69,6 @@ SoundStrings* SoundStrings::instance = SoundStrings::instance_owner();
                         
                         
                         return SoundStrings::instance;
-    
 }
 
 

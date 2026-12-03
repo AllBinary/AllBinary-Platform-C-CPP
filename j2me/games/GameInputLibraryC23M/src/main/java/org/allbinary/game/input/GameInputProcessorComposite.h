@@ -32,9 +32,6 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/game/input/PlayerGameInput.h"
-#if __has_include("org/allbinary/game/input/GameInputProcessorInterface.h")
-#include "org/allbinary/game/input/GameInputProcessorInterface.h"
-#endif
 
 typedef struct GameInputProcessorComposite GameInputProcessorComposite;
 struct GameInputProcessorComposite {
@@ -103,6 +100,10 @@ const char* GameInputProcessorComposite_toString(GameInputProcessorComposite* th
 void GameInputProcessorComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInputProcessorComposite_register(void);
+
+#if __has_include("org/allbinary/game/input/GameInputProcessorInterface.h")
+#include "org/allbinary/game/input/GameInputProcessorInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_GAMEINPUTPROCESSORCOMPOSITE_H

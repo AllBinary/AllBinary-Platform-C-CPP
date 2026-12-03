@@ -47,4 +47,5 @@ void HighScoresCanvasChangeLevelInputProcessorFactory_staticInit(void);
 void HighScoresCanvasChangeLevelInputProcessorFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASCHANGELEVELINPUTPROCESSORFACTORY_H

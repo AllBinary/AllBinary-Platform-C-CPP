@@ -49,4 +49,5 @@ void ScaleProperties_staticInit(void);
 void ScaleProperties_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MEDIA_SCALEPROPERTIES_H

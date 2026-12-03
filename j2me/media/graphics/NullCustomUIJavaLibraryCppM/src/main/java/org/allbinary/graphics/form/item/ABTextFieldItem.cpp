@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/ABTextItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/ABTextItem.h")
+#include "org/allbinary/graphics/form/item/ABTextItem.h"
+#elif __has_include("ABTextItem.h")
+#include "ABTextItem.h"
+#endif
 
 
 ABTextFieldItem::ABTextFieldItem(Canvas* canvas, Visitor* visitor, std::string label, std::string value, int32_t maxSize, int32_t layout, std::string altText, Font* font, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : ABTextItem(label, layout, altText, backgroundBasicColor, foregroundBasicColor){
@@ -76,7 +80,6 @@ this->font= font;
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -92,7 +95,6 @@ this->font= font;
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -112,7 +114,6 @@ this->font= font;
                         
                         
                         return this->font->getHeight();;
-    
 }
 
 

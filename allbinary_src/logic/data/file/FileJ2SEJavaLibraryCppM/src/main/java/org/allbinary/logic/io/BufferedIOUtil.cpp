@@ -95,20 +95,10 @@ BufferedIOUtil::BufferedIOUtil() {
     BufferedReader* tmpIn = new BufferedReader(new FileReader(AbFileNativeUtil::get(backupFile)));;
     
 
-        while(true)
+        while(tmpIn->ready())
         {
 line= tmpIn->readLine();
     
-
-                        if(false)
-                        
-                                    {
-                                    break;
-
-                    
-
-                                    }
-                                
 tmpOut->write(line, 0, line.size());
     
 tmpOut->newLine();

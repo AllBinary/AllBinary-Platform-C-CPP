@@ -68,11 +68,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#elif __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/NullRotationAnimation.h")
 #include "org/allbinary/animation/NullRotationAnimation.h"
+#elif __has_include("NullRotationAnimation.h")
+#include "NullRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 
     auto RotationAnimationFactory::createFactory() -> RotationAnimationFactory*{
@@ -86,7 +106,6 @@
                         
                         
                         return new RotationAnimationFactory(totalAngle, (totalAngle /GameConfigurationCentral::getInstance()->getGameControlFidelity()));
-    
 }
 
 
@@ -108,7 +127,6 @@ this->angleIncrement= angleIncrement;
                         
                         
                         return NullRotationAnimation::createTotalAngle(AngleInfo::getInstance(this->angleIncrement), this->totalAngle, AnimationBehavior::getInstance());;
-    
 }
 
 
@@ -122,7 +140,6 @@ this->angleIncrement= angleIncrement;
                         
                         
                         return NullRotationAnimation::createTotalAngle(AngleInfo::getInstance(this->angleIncrement), this->totalAngle, AnimationBehavior::getInstance());;
-    
 }
 
 

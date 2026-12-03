@@ -85,6 +85,7 @@ public: SecretComposite(SecretKey* secretKey, Cipher* cipher, std::vector<int8_t
 
     private: std::vector<int8_t> mutilate(std::vector<int8_t> array);
 
+
 };
 
             

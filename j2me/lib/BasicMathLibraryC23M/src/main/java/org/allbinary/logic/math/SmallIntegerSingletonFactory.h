@@ -71,4 +71,5 @@ void SmallIntegerSingletonFactory_staticInit(void);
 void SmallIntegerSingletonFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_SMALLINTEGERSINGLETONFACTORY_H

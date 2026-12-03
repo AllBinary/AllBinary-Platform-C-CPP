@@ -22,6 +22,7 @@ void SimpleShaderInitializer_register(void) {
     }
     registered = true;
     java_register_class("SimpleShaderInitializer", "ShaderInitializer");
+    java_register_method("SimpleShaderInitializer", "<new>", (void*) SimpleShaderInitializer_new);
 }
 
 void SimpleShaderInitializer_init(SimpleShaderInitializer* this) {

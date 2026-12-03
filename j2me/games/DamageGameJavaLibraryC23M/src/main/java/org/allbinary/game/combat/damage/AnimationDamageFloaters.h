@@ -34,18 +34,6 @@ typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct CircularIndexUtil CircularIndexUtil;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/animation/IndexedAnimation.h")
-#include "org/allbinary/animation/IndexedAnimation.h"
-#endif
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 // #include "org/allbinary/view/ViewPosition.h"
 #include "org/allbinary/game/combat/damage/DamageFloaters.h"
 
@@ -83,6 +71,19 @@ void AnimationDamageFloaters_paint(AnimationDamageFloaters* this, Graphics* grap
 void AnimationDamageFloaters_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnimationDamageFloaters_register(void);
+
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_ANIMATIONDAMAGEFLOATERS_H

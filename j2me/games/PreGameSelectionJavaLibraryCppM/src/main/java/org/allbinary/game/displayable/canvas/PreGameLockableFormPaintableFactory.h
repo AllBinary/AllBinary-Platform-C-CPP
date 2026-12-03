@@ -56,7 +56,11 @@ class ScrollCurrentSelectionForm;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PreGameLockablePaintable;
+        #if !__has_include("org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h") && __has_include("PreGameLockablePaintable.h")
+#include "PreGameLockablePaintable.h"
+#else
+class PreGameLockablePaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +75,7 @@ public: PreGameLockableFormPaintableFactory(int32_t lockedIndex);
                 //@Throws(Exception.constructor)
             
     public: ItemPaintable* getInstanceItemPaintable(PaintableForm* paintableForm);
+
 
 };
 

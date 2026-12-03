@@ -80,7 +80,6 @@ J2SEUtil* J2SEUtil::instance = J2SEUtil::instance_owner();
                         
                         
                         return J2SEUtil::instance;
-    
 }
 
 
@@ -95,7 +94,6 @@ J2SEUtil* J2SEUtil::instance = J2SEUtil::instance_owner();
                         
                         
                         return objectArray;
-    
 }
 
 
@@ -110,7 +108,6 @@ J2SEUtil* J2SEUtil::instance = J2SEUtil::instance_owner();
                         
                         
                         return objectArray;
-    
 }
 
 
@@ -125,7 +122,6 @@ J2SEUtil* J2SEUtil::instance = J2SEUtil::instance_owner();
                         
                         
                         return objectArray;
-    
 }
 
 

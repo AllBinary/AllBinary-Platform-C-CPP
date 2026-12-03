@@ -245,4 +245,5 @@ void NullGL10_staticInit(void);
 void NullGL10_register(void);
 
 
+
 #endif // ORG_ALLBINARY_DEVICE_NULLGL10_H

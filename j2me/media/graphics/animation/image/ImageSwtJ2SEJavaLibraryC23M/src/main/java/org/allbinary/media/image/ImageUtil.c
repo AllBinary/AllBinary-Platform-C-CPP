@@ -62,6 +62,11 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
 
+// Java anonymous class new PaintListener() { ... }
+typedef struct ImageUtil_Anon1 ImageUtil_Anon1;
+static void* ImageUtil_Anon1_alloc(void* outer_this, Image* image, int32_t dx, int32_t dy, int32_t width, int32_t height);
+static void* ImageUtil_Anon1_initFields(void* java_self);
+
 
 static ImageUtil* ImageUtil_instance;
 
@@ -237,20 +242,7 @@ Image* ImageUtil_createBufferedImage6(ImageUtil* this, Image* bufferedImage, int
 
 Canvas* ImageUtil_drawTransformedImage(ImageUtil* this, Image* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height) {
         Canvas* imageCanvas = Canvas_new(parent, (SWT_staticInit(), SWT_NONE));
-        Canvas_addPaintListener(imageCanvas, PaintListener_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        void ImageUtil_paintControl(ImageUtil* this, PaintEvent* event) {
-                GC* gc = event->base.gc;
-                Transform* affineTransform = Transform_new(JAVA_CALL(gc, getDevice));
-                Transform_translate(affineTransform, dx, dy);
-                JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
-                JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
-                JAVA_CALL(gc, drawImage, image, 0, 0, Image_getBounds(image)->width, Image_getBounds(image)->height, 0, 0, width, height);
-        }
-#endif
-);
+        Canvas_addPaintListener(imageCanvas, ImageUtil_Anon1_initFields(ImageUtil_Anon1_alloc(this, image, dx, dy, width, height)));
         return imageCanvas;
 }
 
@@ -267,5 +259,79 @@ const char* ImageUtil_toString(ImageUtil* this, Image* bufferedImage) {
         StringMaker_append(stringBuffer, " Type: ");
         StringMaker_appendint(stringBuffer, ((int32_t) imageData->type));
         return java_string_of(stringBuffer);
+}
+
+struct ImageUtil_Anon1 {
+    void* outer_this;
+    Image* image;
+    int32_t dx;
+    int32_t dy;
+    int32_t width;
+    int32_t height;
+};
+
+static void ImageUtil_Anon1_paintControl(void* java_self, PaintEvent* event);
+
+static void ImageUtil_Anon1_paintControl(void* java_self, PaintEvent* event) {
+    ImageUtil_Anon1* java_anon = java_self;
+    (void) java_anon;
+    ImageUtil* this = java_anon->outer_this;
+    (void) this;
+    Image* image = java_anon->image;
+    (void) image;
+    int32_t dx = java_anon->dx;
+    (void) dx;
+    int32_t dy = java_anon->dy;
+    (void) dy;
+    int32_t width = java_anon->width;
+    (void) width;
+    int32_t height = java_anon->height;
+    (void) height;
+                GC* gc = event->base.gc;
+                Transform* affineTransform = Transform_new(JAVA_CALL(gc, getDevice));
+                Transform_translate(affineTransform, dx, dy);
+                JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
+                JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
+                JAVA_CALL(gc, drawImage, image, 0, 0, Image_getBounds(image)->width, Image_getBounds(image)->height, 0, 0, width, height);
+}
+
+static void ImageUtil_Anon1_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ImageUtil_Anon1", nullptr);
+    java_register_method("ImageUtil_Anon1", "paintControl", (void*) ImageUtil_Anon1_paintControl);
+}
+
+static void* ImageUtil_Anon1_alloc(void* outer_this, Image* image, int32_t dx, int32_t dy, int32_t width, int32_t height) {
+    ImageUtil_Anon1_register();
+    ImageUtil_Anon1* java_anon = java_object_alloc(sizeof(ImageUtil_Anon1), "ImageUtil_Anon1");
+    java_anon->outer_this = outer_this;
+    java_anon->image = image;
+    java_anon->dx = dx;
+    java_anon->dy = dy;
+    java_anon->width = width;
+    java_anon->height = height;
+    return java_anon;
+}
+
+static void* ImageUtil_Anon1_initFields(void* java_self) {
+    ImageUtil_Anon1* java_anon = java_self;
+    (void) java_anon;
+    ImageUtil* this = java_anon->outer_this;
+    (void) this;
+    Image* image = java_anon->image;
+    (void) image;
+    int32_t dx = java_anon->dx;
+    (void) dx;
+    int32_t dy = java_anon->dy;
+    (void) dy;
+    int32_t width = java_anon->width;
+    (void) width;
+    int32_t height = java_anon->height;
+    (void) height;
+    return java_anon;
 }
 

@@ -59,4 +59,5 @@ void OptimizedGameInputLayerProcessorForCollidableLayer_staticInit(void);
 void OptimizedGameInputLayerProcessorForCollidableLayer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_OPTIMIZEDGAMEINPUTLAYERPROCESSORFORCOLLIDABLELAYER_H

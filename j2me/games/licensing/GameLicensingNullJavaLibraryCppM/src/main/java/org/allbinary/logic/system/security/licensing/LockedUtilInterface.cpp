@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h")
+#include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+#elif __has_include("LockableFeature.h")
+#include "LockableFeature.h"
+#endif
 
 //Interface - declared in the header
 

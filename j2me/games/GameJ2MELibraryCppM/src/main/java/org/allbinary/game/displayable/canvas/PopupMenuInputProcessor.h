@@ -68,7 +68,11 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h") && __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#else
 class AllBinaryGameCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -103,6 +107,7 @@ public: PopupMenuInputProcessor(BasicArrayList* gameKeyEventList, int32_t player
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void processMotionInput(MotionGestureEvent* motionGestureEvent);
+
 
 };
 

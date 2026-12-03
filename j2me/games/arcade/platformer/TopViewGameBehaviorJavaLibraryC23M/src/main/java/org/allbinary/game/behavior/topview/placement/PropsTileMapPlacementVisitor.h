@@ -31,13 +31,11 @@ typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct TileLayer TileLayer;
 typedef struct TiledMap TiledMap;
-#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
-#include "org/allbinary/game/rand/MyRandomFactory.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PropsTileMapPlacementVisitor PropsTileMapPlacementVisitor;
 struct PropsTileMapPlacementVisitor {
@@ -60,3 +58,19 @@ void PropsTileMapPlacementVisitor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_PLACEMENT_PROPSTILEMAPPLACEMENTVISITOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_PLACEMENT_PROPSTILEMAPPLACEMENTVISITOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_PLACEMENT_PROPSTILEMAPPLACEMENTVISITOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+
+#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
+#include "org/allbinary/game/rand/MyRandomFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_PLACEMENT_PROPSTILEMAPPLACEMENTVISITOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

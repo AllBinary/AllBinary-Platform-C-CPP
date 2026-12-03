@@ -55,4 +55,5 @@ void HighScoreCommandsFactory_staticInit(void);
 void HighScoreCommandsFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSFACTORY_H

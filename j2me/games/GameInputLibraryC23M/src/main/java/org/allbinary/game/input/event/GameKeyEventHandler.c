@@ -55,6 +55,7 @@ void GameKeyEventHandler_register(void) {
     }
     registered = true;
     java_register_class("GameKeyEventHandler", nullptr);
+    java_register_method("GameKeyEventHandler", "<new>", (void*) GameKeyEventHandler_new);
     java_register_method("GameKeyEventHandler", "removeAllListeners", (void*) GameKeyEventHandler_removeAllListeners);
     java_register_method("GameKeyEventHandler", "addListenerForPlayer", (void*) GameKeyEventHandler_addListenerForPlayer);
     java_register_method("GameKeyEventHandler", "addListener", (void*) GameKeyEventHandler_addListener);

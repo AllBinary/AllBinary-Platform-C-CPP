@@ -72,7 +72,6 @@ OpenGLESImageProcessor* OpenGLESImageProcessor::instance = OpenGLESImageProcesso
                         
                         
                         return OpenGLESImageProcessor::instance;
-    
 }
 
 

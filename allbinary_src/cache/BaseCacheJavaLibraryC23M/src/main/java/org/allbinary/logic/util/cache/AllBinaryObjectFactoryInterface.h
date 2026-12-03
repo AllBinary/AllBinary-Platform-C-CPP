@@ -41,4 +41,5 @@ static inline void* AllBinaryObjectFactoryInterface_getInstance(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_ALLBINARYOBJECTFACTORYINTERFACE_H

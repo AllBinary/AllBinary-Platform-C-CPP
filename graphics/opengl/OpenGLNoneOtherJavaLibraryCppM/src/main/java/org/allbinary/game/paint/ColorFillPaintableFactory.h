@@ -55,9 +55,21 @@ class OperatingSystemFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ColorFillPaintable;
+        #if !__has_include("org/allbinary/game/paint/ColorFillPaintable.h") && __has_include("ColorFillPaintable.h")
+#include "ColorFillPaintable.h"
+#else
+class ColorFillPaintable;
+#endif
+#if !__has_include("org/allbinary/game/paint/OverScanColorFillPaintable.h") && __has_include("OverScanColorFillPaintable.h")
+#include "OverScanColorFillPaintable.h"
+#else
 class OverScanColorFillPaintable;
+#endif
+#if !__has_include("org/allbinary/game/paint/ColorFillBasePaintable.h") && __has_include("ColorFillBasePaintable.h")
+#include "ColorFillBasePaintable.h"
+#else
 class ColorFillBasePaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ThreadPool.h"
+        #if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#elif __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#endif
 //This is mainly for network communications.
 ThreadPool* SecondaryThreadPool::instance = new SecondaryThreadPool("Secondary", 1, ThreadPool::NORMAL_PRIORITY);
 
@@ -77,7 +81,6 @@ ThreadPool* SecondaryThreadPool::instance = new SecondaryThreadPool("Secondary",
                         
                         
                         return SecondaryThreadPool::instance;
-    
 }
 
 

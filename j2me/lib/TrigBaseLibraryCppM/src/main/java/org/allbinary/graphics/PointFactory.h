@@ -56,7 +56,11 @@ class JsProperty;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GPoint;
+        #if !__has_include("org/allbinary/graphics/GPoint.h") && __has_include("GPoint.h")
+#include "GPoint.h"
+#else
+class GPoint;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

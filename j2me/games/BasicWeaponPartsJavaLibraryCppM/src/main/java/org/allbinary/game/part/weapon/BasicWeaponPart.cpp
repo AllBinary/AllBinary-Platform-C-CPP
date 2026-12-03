@@ -92,7 +92,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/part/weapon/SalvoInterface.h"
+        #if __has_include("org/allbinary/game/part/weapon/SalvoInterface.h")
+#include "org/allbinary/game/part/weapon/SalvoInterface.h"
+#elif __has_include("SalvoInterface.h")
+#include "SalvoInterface.h"
+#endif
 
 
     auto BasicWeaponPart::createBasicWeaponPart(Animation* animationInterface) -> BasicWeaponPart*{
@@ -103,7 +107,6 @@
                         
                         
                         return new BasicWeaponPart(animationInterface, AllBinaryLayer::NULL_ALLBINARY_LAYER, WeaponProperties::NULL_WEAPON_PROPERTIES, NoScoreable::getInstance(), RelativeRelationship::NULL_RELATIVE_RELATIONSHIP);
-    
 }
 
 BasicWeaponPart* BasicWeaponPart::NULL_BASIC_WEAPON_PART = BasicWeaponPart::createBasicWeaponPart(NullAnimationFactory::getFactoryInstance()->getInstance(0));
@@ -155,7 +158,6 @@ this->processScore(allbinaryLayerManager, angle, otherAngle, this->getWeaponProp
                         
                         
                         return this->ownerLayerInterface;
-    
 }
 
 
@@ -173,7 +175,6 @@ this->ownerLayerInterface= ownerLayerInterface;
                         
                         
                         return this->animationInterface;
-    
 }
 
 
@@ -210,7 +211,6 @@ this->animationInterface->paintXY(graphics, viewX, viewY);
                         
                         
                         return this->weaponProperties;
-    
 }
 
 

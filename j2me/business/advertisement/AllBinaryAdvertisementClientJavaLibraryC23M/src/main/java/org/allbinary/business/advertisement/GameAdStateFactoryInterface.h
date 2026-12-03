@@ -41,4 +41,5 @@ static inline GameAdStateBase* GameAdStateFactoryInterface_getInstanceForApp(voi
 }
 
 
+
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_GAMEADSTATEFACTORYINTERFACE_H

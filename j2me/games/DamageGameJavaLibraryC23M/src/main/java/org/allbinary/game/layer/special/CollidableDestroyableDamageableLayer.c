@@ -187,7 +187,7 @@ CollidableDestroyableDamageableLayer* CollidableDestroyableDamageableLayer_new(G
 
 // throws Exception
 void CollidableDestroyableDamageableLayer_initPosition(CollidableDestroyableDamageableLayer* this) {
-        AllBinaryLayer_setPosition(this, this->initX, this->initY, this->initZ);
+        AllBinaryLayer_setPosition((void*) this, this->initX, this->initY, this->initZ);
 }
 
 
@@ -200,7 +200,7 @@ void CollidableDestroyableDamageableLayer_initPositionXYZ(CollidableDestroyableD
 
 
 void CollidableDestroyableDamageableLayer_paint(CollidableDestroyableDamageableLayer* this, Graphics* graphics) {
-        AllBinaryLayer_paint((&this->base), graphics);
+        AllBinaryLayer_paint((void*) (&this->base), graphics);
 }
 
 

@@ -58,7 +58,11 @@ class WindowsHardware;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class HardwareInterface;
+        #if !__has_include("org/allbinary/logic/system/hardware/HardwareInterface.h") && __has_include("HardwareInterface.h")
+#include "HardwareInterface.h"
+#else
+class HardwareInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

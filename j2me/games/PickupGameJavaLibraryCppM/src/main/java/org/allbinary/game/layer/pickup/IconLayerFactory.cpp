@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/IconLayer.h"
+        #if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
+#include "org/allbinary/game/layer/pickup/IconLayer.h"
+#elif __has_include("IconLayer.h")
+#include "IconLayer.h"
+#endif
 
 
 IconLayerFactory::IconLayerFactory() {
@@ -75,7 +79,6 @@ IconLayerFactory::IconLayerFactory() {
                         
                         
                         return new IconLayer(animationInterface, width, height);
-    
 }
 
 

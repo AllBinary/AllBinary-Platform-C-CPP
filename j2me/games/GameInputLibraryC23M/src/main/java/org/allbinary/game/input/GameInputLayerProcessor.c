@@ -25,6 +25,7 @@ void GameInputLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("GameInputLayerProcessor", "LayerProcessor");
+    java_register_method("GameInputLayerProcessor", "<new>", (void*) GameInputLayerProcessor_new);
     java_register_method("GameInputLayerProcessor", "processAt", (void*) GameInputLayerProcessor_processAt);
     java_register_method("GameInputLayerProcessor", "isProcessorLayer", (void*) GameInputLayerProcessor_isProcessorLayer);
 }

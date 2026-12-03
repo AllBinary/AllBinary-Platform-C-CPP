@@ -75,8 +75,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class HudGraphicsPosition;
+        #if !__has_include("org/allbinary/game/graphics/hud/HudGraphicsPosition.h") && __has_include("HudGraphicsPosition.h")
+#include "HudGraphicsPosition.h"
+#else
+class HudGraphicsPosition;
+#endif
+#if !__has_include("org/allbinary/game/graphics/hud/BasicHudFactory.h") && __has_include("BasicHudFactory.h")
+#include "BasicHudFactory.h"
+#else
 class BasicHudFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

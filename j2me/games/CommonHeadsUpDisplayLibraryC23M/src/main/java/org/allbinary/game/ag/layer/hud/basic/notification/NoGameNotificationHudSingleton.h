@@ -31,12 +31,6 @@ typedef struct BasicHudFactory BasicHudFactory;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 // #include "org/allbinary/graphics/color/BasicColorFactory.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h")
-#include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
-#endif
 
 typedef struct NoGameNotificationHudSingleton NoGameNotificationHudSingleton;
 struct NoGameNotificationHudSingleton {
@@ -58,6 +52,13 @@ GameNotificationHud* NoGameNotificationHudSingleton_getGameNotificationHud(NoGam
 void NoGameNotificationHudSingleton_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoGameNotificationHudSingleton_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_NOGAMENOTIFICATIONHUDSINGLETON_H

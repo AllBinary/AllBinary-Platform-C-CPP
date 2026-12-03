@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/audio/AudioContentTypeData.h"
+        #if __has_include("org/allbinary/audio/AudioContentTypeData.h")
+#include "org/allbinary/audio/AudioContentTypeData.h"
+#elif __has_include("AudioContentTypeData.h")
+#include "AudioContentTypeData.h"
+#endif
 
 auto AudioContentTypeDataFactory::instance_owner() -> AudioContentTypeDataFactory* { static std::unique_ptr<AudioContentTypeDataFactory> value(new AudioContentTypeDataFactory()); return value.get(); }
 AudioContentTypeDataFactory* AudioContentTypeDataFactory::instance = AudioContentTypeDataFactory::instance_owner();
@@ -67,7 +71,6 @@ AudioContentTypeDataFactory* AudioContentTypeDataFactory::instance = AudioConten
                         
                         
                         return AudioContentTypeDataFactory::instance;
-    
 }
 
 

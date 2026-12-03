@@ -133,9 +133,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScores.h"
+        #if __has_include("org/allbinary/game/score/HighScores.h")
+#include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScore.h")
 #include "org/allbinary/game/score/HighScore.h"
+#elif __has_include("HighScore.h")
+#include "HighScore.h"
+#endif
+#if __has_include("org/allbinary/game/score/ScoreComparator.h")
 #include "org/allbinary/game/score/ScoreComparator.h"
+#elif __has_include("ScoreComparator.h")
+#include "ScoreComparator.h"
+#endif
 
 ABHashtable<Object*, Object*>* RecordStoreHighScores::hashTable = StdUtil::getInstance()->createHashtable();
 
@@ -180,7 +192,6 @@ RecordStoreHighScores::hashTable->put(highScores->getName(), highScores);
                         
                         
                         return highScores;
-    
 
                                     }
                                 
@@ -191,7 +202,6 @@ RecordStoreHighScores::hashTable->put(highScores->getName(), highScores);
                         
                         
                         return dynamic_cast<HighScores*>(highScoresCanBeNull);
-    
 }
 
 
@@ -203,7 +213,6 @@ RecordStoreHighScores::hashTable->put(highScores->getName(), highScores);
                         
                         
                         return this->platformRecordIdUtil->getRecordId(abeClientInformation, JavaString::valueOf((new StringMaker())->append(CommonSeps::getInstance()->UNDERSCORE)->append(this->getName())->append(this->RECORD_ID)));;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -514,7 +523,7 @@ inputStream= new DataInputStream(byteArrayInputStream);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -603,7 +612,6 @@ this->logUtil->put(this->commonStrings->UNKNOWN, this, this->commonStrings->LOAD
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -617,7 +625,6 @@ this->logUtil->put(this->commonStrings->UNKNOWN, this, this->commonStrings->LOAD
                         
                         
                         return true;
-    
 
                         }
                             
@@ -643,7 +650,6 @@ this->logUtil->put(this->commonStrings->UNKNOWN, this, this->commonStrings->LOAD
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -657,7 +663,7 @@ this->logUtil->put(this->commonStrings->UNKNOWN, this, this->commonStrings->LOAD
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -677,7 +683,6 @@ this->logUtil->put(this->commonStrings->UNKNOWN, this, this->commonStrings->LOAD
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -695,7 +700,6 @@ this->logUtil->putF("Not a High Score", this, "isBestScore");
                         
                         
                         return false;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -727,7 +731,7 @@ stringBuffer->append(HighScores::toString());
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -747,7 +751,6 @@ stringBuffer->append(CommonSeps::getInstance()->COMMA_SEP);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

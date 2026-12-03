@@ -78,6 +78,7 @@ class InGameFeatures: public Init {
 
     public: bool isAny();
 
+
 };
 
             

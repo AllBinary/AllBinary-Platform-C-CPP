@@ -32,7 +32,11 @@ typedef struct MultipassState MultipassState;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellHistory GeographicMapCellHistory;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathGenerator PathGenerator;
 struct PathGenerator {
@@ -62,8 +66,18 @@ void PathGenerator_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PathGenerator_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATOR_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h"
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATOR_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

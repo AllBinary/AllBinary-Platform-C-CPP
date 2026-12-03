@@ -27,6 +27,7 @@ void URLGLOBALS_register(void) {
     }
     registered = true;
     java_register_class("URLGLOBALS", nullptr);
+    java_register_method("URLGLOBALS", "<new>", (void*) URLGLOBALS_new);
 }
 
 void URLGLOBALS_init(URLGLOBALS* this) {
@@ -46,7 +47,7 @@ void URLGLOBALS_initMethod(UrlGlobalsInterface* urlGlobalsInterface) {
 
 
 bool URLGLOBALS_isTestingMode(void) {
-        return JAVA_CALL((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface), isTestingMode);
+        return ((bool (*)(const void*, ...)) java_method_of(((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface)), "isTestingMode"))(((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface)));
 }
 
 

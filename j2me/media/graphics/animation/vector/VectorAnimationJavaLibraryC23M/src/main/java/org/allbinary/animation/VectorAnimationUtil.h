@@ -53,4 +53,5 @@ void VectorAnimationUtil_staticInit(void);
 void VectorAnimationUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONUTIL_H

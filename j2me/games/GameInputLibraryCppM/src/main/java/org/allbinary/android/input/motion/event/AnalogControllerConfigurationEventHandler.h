@@ -58,8 +58,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AnalogControllerConfigurationEventListenerInterface;
+        #if !__has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventListenerInterface.h") && __has_include("AnalogControllerConfigurationEventListenerInterface.h")
+#include "AnalogControllerConfigurationEventListenerInterface.h"
+#else
+class AnalogControllerConfigurationEventListenerInterface;
+#endif
+#if !__has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h") && __has_include("AnalogControllerConfigurationEvent.h")
+#include "AnalogControllerConfigurationEvent.h"
+#else
 class AnalogControllerConfigurationEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -89,6 +97,7 @@ private: AnalogControllerConfigurationEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

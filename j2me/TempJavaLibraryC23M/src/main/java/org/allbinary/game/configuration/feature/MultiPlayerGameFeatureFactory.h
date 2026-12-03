@@ -33,4 +33,5 @@ void MultiPlayerGameFeatureFactory_staticInit(void);
 void MultiPlayerGameFeatureFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_MULTIPLAYERGAMEFEATUREFACTORY_H

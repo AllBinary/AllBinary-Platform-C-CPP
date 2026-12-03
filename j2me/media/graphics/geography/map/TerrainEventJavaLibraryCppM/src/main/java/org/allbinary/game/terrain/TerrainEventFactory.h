@@ -55,7 +55,11 @@ class AllBinaryEventObject;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TerrainEvent;
+        #if !__has_include("org/allbinary/game/terrain/TerrainEvent.h") && __has_include("TerrainEvent.h")
+#include "TerrainEvent.h"
+#else
+class TerrainEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

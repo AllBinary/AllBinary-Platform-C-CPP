@@ -29,9 +29,6 @@ typedef struct AboutPaintable AboutPaintable;
 typedef struct NullPaintable NullPaintable;
 typedef struct Paintable Paintable;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 
 typedef struct AboutPaintableFactory AboutPaintableFactory;
 struct AboutPaintableFactory {
@@ -50,6 +47,10 @@ void AboutPaintableFactory_init(AboutPaintableFactory* this);
 void AboutPaintableFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AboutPaintableFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_ABOUTPAINTABLEFACTORY_H

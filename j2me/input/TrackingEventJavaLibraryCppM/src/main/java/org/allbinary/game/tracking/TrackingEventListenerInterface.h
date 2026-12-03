@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TrackingEvent;
+        #if !__has_include("org/allbinary/game/tracking/TrackingEvent.h") && __has_include("TrackingEvent.h")
+#include "TrackingEvent.h"
+#else
+class TrackingEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

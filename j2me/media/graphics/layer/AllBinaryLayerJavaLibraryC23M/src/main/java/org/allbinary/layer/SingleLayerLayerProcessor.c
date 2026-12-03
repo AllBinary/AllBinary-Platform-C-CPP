@@ -25,6 +25,7 @@ void SingleLayerLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("SingleLayerLayerProcessor", "LayerProcessor");
+    java_register_method("SingleLayerLayerProcessor", "<new>", (void*) SingleLayerLayerProcessor_new);
     java_register_method("SingleLayerLayerProcessor", "process", (void*) SingleLayerLayerProcessor_process);
 }
 
@@ -43,7 +44,7 @@ SingleLayerLayerProcessor* SingleLayerLayerProcessor_new(void) {
 
 // throws Exception
 void SingleLayerLayerProcessor_process(SingleLayerLayerProcessor* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        LayerManager* layerManager = LayerProcessor_getLayerManager(this);
-        LayerProcessor_processAt(this, allBinaryLayerManager, ((AllBinaryLayer*) LayerManager_getLayerAt(layerManager, 0)), 0);
+        LayerManager* layerManager = LayerProcessor_getLayerManager((void*) this);
+        LayerProcessor_processAt((void*) this, allBinaryLayerManager, ((AllBinaryLayer*) LayerManager_getLayerAt(layerManager, 0)), 0);
 }
 

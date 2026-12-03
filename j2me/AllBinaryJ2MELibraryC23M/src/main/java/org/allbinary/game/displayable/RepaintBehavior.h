@@ -31,9 +31,6 @@ typedef struct Features Features;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 // #include "org/allbinary/string/CommonStrings.h"
 // #include "org/allbinary/thread/NullRunnable.h"
 #include "java/lang/Thread.h"
@@ -57,6 +54,10 @@ void RepaintBehavior_onChangeRepaint(RepaintBehavior* this, Canvas* canvas);
 void RepaintBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RepaintBehavior_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_REPAINTBEHAVIOR_H

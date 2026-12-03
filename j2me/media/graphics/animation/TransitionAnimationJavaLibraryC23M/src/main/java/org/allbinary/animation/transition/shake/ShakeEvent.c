@@ -19,6 +19,7 @@ void ShakeEvent_register(void) {
     }
     registered = true;
     java_register_class("ShakeEvent", nullptr);
+    java_register_method("ShakeEvent", "<new>", (void*) ShakeEvent_new);
 }
 
 

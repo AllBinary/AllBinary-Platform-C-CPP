@@ -92,9 +92,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/RTSFormInput.h"
+        #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#elif __has_include("RTSFormInput.h")
+#include "RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/WaypointRTSFormInput.h")
 #include "org/allbinary/game/input/form/WaypointRTSFormInput.h"
+#elif __has_include("WaypointRTSFormInput.h")
+#include "WaypointRTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/UnitRTSFormInput.h")
 #include "org/allbinary/game/input/form/UnitRTSFormInput.h"
+#elif __has_include("UnitRTSFormInput.h")
+#include "UnitRTSFormInput.h"
+#endif
 
 
 CompositeRTSFormInput::CompositeRTSFormInput(std::vector<Group*> groupInterface, bool isPrimaryWaypointCreator, std::vector<int32_t> itemIndex) : RTSFormInput(groupInterface){
@@ -134,7 +146,7 @@ RTSFormInput::setAllBinaryGameLayerManager(allBinaryGameLayerManager);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -228,7 +240,6 @@ this->logUtil->putF(JavaString::valueOf(JavaString::valueOf(CommonLabels::getIns
                         
                         
                         return this->rtsFormInputArray[0]->processSticky(associatedRtsLayer, rtsPlayerLayerInterface, layerManager, point);;
-    
 }
 
 
@@ -248,7 +259,6 @@ this->rtsFormInputArray[0]->processStickyGameSpecific(associatedRtsLayer, rtsPla
                         
                         
                         return this->rtsFormInputArray[0]->getSelectedStickyItemIndex();;
-    
 }
 
 
@@ -260,7 +270,6 @@ this->rtsFormInputArray[0]->processStickyGameSpecific(associatedRtsLayer, rtsPla
                         
                         
                         return this->rtsFormInputArray[0]->isStickyItemSelected();;
-    
 }
 
 
@@ -278,7 +287,6 @@ this->rtsFormInputArray[0]->setStickyItemSelected(stickyItemSelected);
                         
                         
                         return this->rtsFormInputArray[0]->getSelectedStickyItem();;
-    
 }
 
 

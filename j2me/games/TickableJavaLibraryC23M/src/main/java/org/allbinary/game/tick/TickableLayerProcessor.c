@@ -25,6 +25,7 @@ void TickableLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("TickableLayerProcessor", "LayerProcessor");
+    java_register_method("TickableLayerProcessor", "<new>", (void*) TickableLayerProcessor_new);
     java_register_method("TickableLayerProcessor", "processAt", (void*) TickableLayerProcessor_processAt);
     java_register_method("TickableLayerProcessor", "isProcessorLayer", (void*) TickableLayerProcessor_isProcessorLayer);
 }

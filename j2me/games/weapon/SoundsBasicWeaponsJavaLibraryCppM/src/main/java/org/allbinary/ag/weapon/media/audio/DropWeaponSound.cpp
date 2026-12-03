@@ -79,7 +79,6 @@ DropWeaponSound::DropWeaponSound() : CompositeSound("resource:/wav/mine.wav"){
                         
                         
                         return DropWeaponSound::soundInterface;
-    
 }
 
 

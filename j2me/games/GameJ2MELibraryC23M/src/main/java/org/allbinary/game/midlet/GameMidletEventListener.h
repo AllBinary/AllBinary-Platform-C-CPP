@@ -43,4 +43,5 @@ static inline void GameMidletEventListener_onGameEnd(void* this, AllBinaryEventO
 #define GameMidletEventListener_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_GAMEMIDLETEVENTLISTENER_H

@@ -43,4 +43,5 @@ static inline void ViewPositionEventListenerInterface_onChangeEvent(void* this, 
 #define ViewPositionEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_VIEW_EVENT_VIEWPOSITIONEVENTLISTENERINTERFACE_H

@@ -59,8 +59,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/hardware/NoHardware.h"
+        #if __has_include("org/allbinary/logic/system/hardware/NoHardware.h")
+#include "org/allbinary/logic/system/hardware/NoHardware.h"
+#elif __has_include("NoHardware.h")
+#include "NoHardware.h"
+#endif
+#if __has_include("org/allbinary/logic/system/hardware/HardwareInterface.h")
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#elif __has_include("HardwareInterface.h")
+#include "HardwareInterface.h"
+#endif
 
 auto HardwareFactory::instance_owner() -> HardwareFactory* { static std::unique_ptr<HardwareFactory> value(new HardwareFactory()); return value.get(); }
 HardwareFactory* HardwareFactory::instance = HardwareFactory::instance_owner();
@@ -73,7 +81,6 @@ HardwareFactory* HardwareFactory::instance = HardwareFactory::instance_owner();
                         
                         
                         return HardwareFactory::instance;
-    
 }
 
 
@@ -93,7 +100,6 @@ HardwareFactory::HardwareFactory() : SINGLETON(NoHardware::getInstance()){
                         
                         
                         return this->SINGLETON;
-    
 
                 //: 
 } catch(Exception& e) 

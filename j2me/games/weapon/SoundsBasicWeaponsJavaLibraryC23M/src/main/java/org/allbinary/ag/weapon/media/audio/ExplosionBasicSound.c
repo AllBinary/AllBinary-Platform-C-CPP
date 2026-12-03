@@ -23,6 +23,7 @@ void ExplosionBasicSound_register(void) {
     }
     registered = true;
     java_register_class("ExplosionBasicSound", "CompositeSound");
+    java_register_method("ExplosionBasicSound", "<new>", (void*) ExplosionBasicSound_new);
 }
 
 

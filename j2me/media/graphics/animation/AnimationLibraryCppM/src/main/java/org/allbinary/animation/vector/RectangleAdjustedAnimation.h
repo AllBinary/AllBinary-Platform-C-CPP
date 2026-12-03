@@ -87,6 +87,7 @@ public: RectangleAdjustedAnimation(int32_t width, int32_t height, int32_t offset
 
     public: void setBasicColorP(BasicColor* basicColor);
 
+
 };
 
             

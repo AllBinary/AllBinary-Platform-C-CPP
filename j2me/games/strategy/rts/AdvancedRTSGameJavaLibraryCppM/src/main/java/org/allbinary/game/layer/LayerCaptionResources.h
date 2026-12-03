@@ -18,14 +18,12 @@
 
 
 
-        #ifndef ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_CPP
-        #define ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_CPP
+        #ifndef ORG_ALLBINARY_GAME_LAYER_LAYERCAPTIONRESOURCES_H
+        #define ORG_ALLBINARY_GAME_LAYER_LAYERCAPTIONRESOURCES_H
 
-        #ifndef JAVA_COMPLETE_TYPES
-        #define JAVA_COMPLETE_TYPES
-        #endif
         
-        #include "org/allbinary/game/layer/CaptionResources.h"
+        #pragma push_macro("JAVA_COMPLETE_TYPES")
+        #undef JAVA_COMPLETE_TYPES
         
 
             #include <cstdint>
@@ -55,25 +53,33 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-auto CaptionResources::instance_owner() -> CaptionResources* { static std::unique_ptr<CaptionResources> value(new CaptionResources()); return value.get(); }
-CaptionResources* CaptionResources::instance = CaptionResources::instance_owner();
+                                
+        #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
-    auto CaptionResources::getInstance() -> CaptionResources*{
+        
+class LayerCaptionResources
+            : public virtual Object
+         {
+
+    private: static LayerCaptionResources* instance_owner();
+    private: static LayerCaptionResources* instance;
+
+    public: static LayerCaptionResources* getInstance();
+
+private: LayerCaptionResources();
+
+    public: const std::string RESOURCE = "/unit_message_bubbled_box.png";
+
+};
+
+            
 
 
+        #endif //ORG_ALLBINARY_GAME_LAYER_LAYERCAPTIONRESOURCES_H
 
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return CaptionResources::instance;
+        
+        #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_GAME_LAYER_LAYERCAPTIONRESOURCES_H_COMPLETE)
+        #define ORG_ALLBINARY_GAME_LAYER_LAYERCAPTIONRESOURCES_H_COMPLETE
+        
+        #endif
     
-}
-
-
-CaptionResources::CaptionResources(){
-}
-
-
-
-
-        #endif //ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_CPP

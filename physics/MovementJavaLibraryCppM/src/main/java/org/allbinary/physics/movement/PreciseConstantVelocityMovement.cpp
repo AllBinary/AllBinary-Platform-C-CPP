@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
+        #if __has_include("org/allbinary/physics/movement/BasicConstantVelocityMovement.h")
+#include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
+#elif __has_include("BasicConstantVelocityMovement.h")
+#include "BasicConstantVelocityMovement.h"
+#endif
 
 
 PreciseConstantVelocityMovement::PreciseConstantVelocityMovement(BasicDecimal* basicDecimal, BasicVelocityProperties* velocityProperties) : BasicConstantVelocityMovement(basicDecimal, velocityProperties), factorValue(ScaleFactorFactory::getInstance()->DEFAULT_SCALE_VALUE){

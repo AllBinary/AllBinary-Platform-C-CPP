@@ -88,6 +88,7 @@ void PCKeyFactory_register(void) {
     }
     registered = true;
     java_register_class("PCKeyFactory", nullptr);
+    java_register_method("PCKeyFactory", "<new>", (void*) PCKeyFactory_new);
     java_register_method("PCKeyFactory", "isSubmission", (void*) PCKeyFactory_isSubmission);
     java_register_method("PCKeyFactory", "isDelete", (void*) PCKeyFactory_isDelete);
     java_register_method("PCKeyFactory", "isBackSpace", (void*) PCKeyFactory_isBackSpace);

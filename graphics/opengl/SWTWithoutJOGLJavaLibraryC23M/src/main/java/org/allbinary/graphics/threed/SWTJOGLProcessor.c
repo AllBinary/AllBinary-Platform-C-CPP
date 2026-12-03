@@ -5,6 +5,11 @@
 #include "org/allbinary/graphics/threed/GLHolder.h"
 #include "org/allbinary/graphics/threed/RatioProcessor.h"
 
+// Java anonymous class new GLHolder() { ... }
+typedef struct SWTJOGLProcessor_Anon1 SWTJOGLProcessor_Anon1;
+static void* SWTJOGLProcessor_Anon1_alloc(void* outer_this);
+static void* SWTJOGLProcessor_Anon1_initFields(void* java_self);
+
 
 static SWTJOGLProcessor* SWTJOGLProcessor_instance;
 
@@ -44,6 +49,7 @@ void SWTJOGLProcessor_register(void) {
     }
     registered = true;
     java_register_class("SWTJOGLProcessor", nullptr);
+    java_register_method("SWTJOGLProcessor", "<new>", (void*) SWTJOGLProcessor_new);
     java_register_method("SWTJOGLProcessor", "init", (void*) SWTJOGLProcessor_initMethod);
     java_register_method("SWTJOGLProcessor", "isHolderCreated", (void*) SWTJOGLProcessor_isHolderCreated);
     java_register_method("SWTJOGLProcessor", "setRenderer", (void*) SWTJOGLProcessor_setRenderer);
@@ -66,14 +72,7 @@ void SWTJOGLProcessor_register(void) {
 }
 
 static void SWTJOGLProcessor_initFields(SWTJOGLProcessor* this) {
-    this->glHolder = GLHolder_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-        
-
-    void SWTJOGLProcessor_run(SWTJOGLProcessor* this, void* renderer) {
-    }
-#endif
-;
+    this->glHolder = ({ void* java_anon_new = SWTJOGLProcessor_Anon1_alloc(this); GLHolder_init((GLHolder*) java_anon_new); SWTJOGLProcessor_Anon1_initFields(java_anon_new); });
 }
 
 void SWTJOGLProcessor_init(SWTJOGLProcessor* this) {
@@ -172,5 +171,44 @@ int32_t SWTJOGLProcessor_stringWidth(SWTJOGLProcessor* this, Font* font, const c
 
 int32_t SWTJOGLProcessor_substringWidth(SWTJOGLProcessor* this, Font* font, const char* str, int32_t offset, int32_t len) {
         java_throw(java_exception_new("RuntimeException", ""));
+}
+
+struct SWTJOGLProcessor_Anon1 {
+    GLHolder base;
+    void* outer_this;
+};
+
+static void SWTJOGLProcessor_Anon1_run(void* java_self, void* renderer);
+
+static void SWTJOGLProcessor_Anon1_run(void* java_self, void* renderer) {
+    SWTJOGLProcessor_Anon1* java_anon = java_self;
+    (void) java_anon;
+    SWTJOGLProcessor* this = java_anon->outer_this;
+    (void) this;
+}
+
+static void SWTJOGLProcessor_Anon1_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("SWTJOGLProcessor_Anon1", "GLHolder");
+    java_register_method("SWTJOGLProcessor_Anon1", "run", (void*) SWTJOGLProcessor_Anon1_run);
+}
+
+static void* SWTJOGLProcessor_Anon1_alloc(void* outer_this) {
+    SWTJOGLProcessor_Anon1_register();
+    SWTJOGLProcessor_Anon1* java_anon = java_object_alloc(sizeof(SWTJOGLProcessor_Anon1), "SWTJOGLProcessor_Anon1");
+    java_anon->outer_this = outer_this;
+    return java_anon;
+}
+
+static void* SWTJOGLProcessor_Anon1_initFields(void* java_self) {
+    SWTJOGLProcessor_Anon1* java_anon = java_self;
+    (void) java_anon;
+    SWTJOGLProcessor* this = java_anon->outer_this;
+    (void) this;
+    return java_anon;
 }
 

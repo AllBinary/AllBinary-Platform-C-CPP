@@ -23,6 +23,7 @@ void DropWeaponSound_register(void) {
     }
     registered = true;
     java_register_class("DropWeaponSound", "CompositeSound");
+    java_register_method("DropWeaponSound", "<new>", (void*) DropWeaponSound_new);
 }
 
 

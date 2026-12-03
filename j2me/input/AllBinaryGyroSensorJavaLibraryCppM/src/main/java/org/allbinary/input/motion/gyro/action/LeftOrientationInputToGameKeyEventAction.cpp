@@ -86,7 +86,6 @@ Object* LeftOrientationInputToGameKeyEventAction::instance = NullUtil::getInstan
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(LeftOrientationInputToGameKeyEventAction::instance);
-    
 }
 
 

@@ -49,4 +49,5 @@ void J2MEUtil_staticInit(void);
 void J2MEUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_J2MEUTIL_H

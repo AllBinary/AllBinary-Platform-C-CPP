@@ -74,7 +74,6 @@ ImageRotationUtil* ImageRotationUtil::instance = ImageRotationUtil::instance_own
                         
                         
                         return ImageRotationUtil::instance;
-    
 }
 
 
@@ -92,7 +91,6 @@ ImageRotationUtil::ImageRotationUtil() : anchor(Anchor::TOP_LEFT){
                         
                         
                         return originalImage;
-    
 }
 
 

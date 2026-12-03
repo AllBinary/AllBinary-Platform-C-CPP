@@ -57,8 +57,16 @@ class AllBinaryEventCircularPool;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DestroyEventFactory;
+        #if !__has_include("org/allbinary/game/combat/destroy/event/DestroyEventFactory.h") && __has_include("DestroyEventFactory.h")
+#include "DestroyEventFactory.h"
+#else
+class DestroyEventFactory;
+#endif
+#if !__has_include("org/allbinary/game/combat/destroy/event/DestroyedEvent.h") && __has_include("DestroyedEvent.h")
+#include "DestroyedEvent.h"
+#else
 class DestroyedEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

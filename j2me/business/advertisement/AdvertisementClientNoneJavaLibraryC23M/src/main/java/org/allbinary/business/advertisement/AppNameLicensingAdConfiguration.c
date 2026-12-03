@@ -30,6 +30,7 @@ void AppNameLicensingAdConfiguration_register(void) {
     }
     registered = true;
     java_register_class("AppNameLicensingAdConfiguration", "AdConfiguration");
+    java_register_method("AppNameLicensingAdConfiguration", "<new>", (void*) AppNameLicensingAdConfiguration_new);
 }
 
 

@@ -165,6 +165,7 @@ public: AllBinaryLayer(std::string name, Rectangle* rectangle, ViewPositionBase*
 
     public: std::string toString();
 
+
 };
 
             

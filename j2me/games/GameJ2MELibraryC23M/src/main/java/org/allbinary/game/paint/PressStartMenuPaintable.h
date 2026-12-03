@@ -37,17 +37,8 @@ typedef struct Paintable Paintable;
 typedef struct TouchScreenFactory TouchScreenFactory;
 typedef struct StringUtil StringUtil;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 
 typedef struct PressStartMenuPaintable PressStartMenuPaintable;
 struct PressStartMenuPaintable {
@@ -88,6 +79,16 @@ void PressStartMenuPaintable_paint(PressStartMenuPaintable* this, Graphics* grap
 void PressStartMenuPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PressStartMenuPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PAINT_PRESSSTARTMENUPAINTABLE_H

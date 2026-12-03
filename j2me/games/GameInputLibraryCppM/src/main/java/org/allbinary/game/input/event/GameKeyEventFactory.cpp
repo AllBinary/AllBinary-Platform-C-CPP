@@ -73,7 +73,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/GameKeyEvent.h"
+        #if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#elif __has_include("GameKeyEvent.h")
+#include "GameKeyEvent.h"
+#endif
 
 Object* GameKeyEventFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -94,7 +98,6 @@ Object* GameKeyEventFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<GameKeyEventFactory*>(GameKeyEventFactory::instance);
-    
 }
 
 
@@ -112,14 +115,14 @@ GameKeyEventFactory::GameKeyEventFactory() : logUtil(LogUtil::getInstance()), AR
 
 
 
-
+        
                         for (
     int32_t index = this->MAX_SOURCES;--index >= 0; )
         {
 
 
 
-
+        
                         for (
     int32_t index2 = size;--index2 >= 0; )
         {
@@ -145,7 +148,6 @@ this->ARRAY[index][index2]= GameKeyEvent::createEvent(nullUtil->NULL_OBJECT, ind
                         
                         
                         return gameKeyEvent;
-    
 }
 
 
@@ -162,7 +164,6 @@ this->ARRAY[index][index2]= GameKeyEvent::createEvent(nullUtil->NULL_OBJECT, ind
                         
                         
                         return gameKeyEvent;
-    
 }
 
 

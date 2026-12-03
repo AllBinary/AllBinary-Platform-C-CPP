@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/CustomGPoint.h"
+        #if __has_include("org/allbinary/graphics/CustomGPoint.h")
+#include "org/allbinary/graphics/CustomGPoint.h"
+#elif __has_include("CustomGPoint.h")
+#include "CustomGPoint.h"
+#endif
 
 
 GPointCircularPool::GPointCircularPool(int32_t size){
@@ -71,7 +75,7 @@ this->OBJECT_ARRAY= std::vector<Object*>(size);
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {

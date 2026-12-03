@@ -53,7 +53,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if !__has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h") && __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#else
 class AllBinaryEventObject;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

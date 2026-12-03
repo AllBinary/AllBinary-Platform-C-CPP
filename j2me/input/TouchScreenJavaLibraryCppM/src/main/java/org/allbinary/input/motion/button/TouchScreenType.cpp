@@ -70,7 +70,6 @@ this->name= name;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -82,7 +81,6 @@ this->name= name;
                         
                         
                         return this->getName();;
-    
 }
 
 

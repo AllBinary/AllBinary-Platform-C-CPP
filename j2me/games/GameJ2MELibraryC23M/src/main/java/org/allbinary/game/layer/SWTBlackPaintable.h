@@ -30,12 +30,6 @@ typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct BasicColorSetUtil BasicColorSetUtil;
 typedef struct Paintable Paintable;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
-#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
-#endif
 #include "org/allbinary/graphics/paint/Paintable.h"
 
 typedef struct SWTBlackPaintable SWTBlackPaintable;
@@ -60,6 +54,13 @@ void SWTBlackPaintable_paint(SWTBlackPaintable* this, Graphics* graphics);
 void SWTBlackPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SWTBlackPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
+#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_SWTBLACKPAINTABLE_H

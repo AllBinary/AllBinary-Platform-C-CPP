@@ -50,4 +50,5 @@ void BooleanFactory_staticInit(void);
 void BooleanFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_JAVA_BOOL_BOOLEANFACTORY_H

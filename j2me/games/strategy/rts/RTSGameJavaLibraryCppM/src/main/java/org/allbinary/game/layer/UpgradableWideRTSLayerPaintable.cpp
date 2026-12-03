@@ -64,9 +64,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSLayerCompositePaintable.h"
+        #if __has_include("org/allbinary/game/layer/RTSLayerCompositePaintable.h")
+#include "org/allbinary/game/layer/RTSLayerCompositePaintable.h"
+#elif __has_include("RTSLayerCompositePaintable.h")
+#include "RTSLayerCompositePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h")
 #include "org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h"
+#elif __has_include("UpgradableRTSLayerHudPaintable.h")
+#include "UpgradableRTSLayerHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
 
 
 UpgradableWideRTSLayerPaintable::UpgradableWideRTSLayerPaintable(UpgradableRTSLayerHudPaintable* upgradableRTSLayerHudPaintable) : RTSLayerCompositePaintable(upgradableRTSLayerHudPaintable), cost(StringUtil::getInstance()->EMPTY_STRING){
@@ -107,7 +119,6 @@ this->cost= cost;
                         
                         
                         return this->cost;
-    
 }
 
 

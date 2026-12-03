@@ -42,4 +42,5 @@ void RatioProcessor_staticInit(void);
 void RatioProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_THREED_RATIOPROCESSOR_H

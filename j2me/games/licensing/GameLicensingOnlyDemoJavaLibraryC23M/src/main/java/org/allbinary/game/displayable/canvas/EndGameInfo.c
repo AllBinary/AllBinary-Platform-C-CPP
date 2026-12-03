@@ -29,6 +29,7 @@ void EndGameInfo_register(void) {
     }
     registered = true;
     java_register_class("EndGameInfo", nullptr);
+    java_register_method("EndGameInfo", "<new>", (void*) EndGameInfo_new);
     java_register_method("EndGameInfo", "update", (void*) EndGameInfo_update);
     java_register_method("EndGameInfo", "getGameOverStr", (void*) EndGameInfo_getGameOverStr);
     java_register_method("EndGameInfo", "setGameOverStr", (void*) EndGameInfo_setGameOverStr);

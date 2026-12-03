@@ -74,6 +74,7 @@ void FeaturedResourceFactory_register(void) {
     }
     registered = true;
     java_register_class("FeaturedResourceFactory", nullptr);
+    java_register_method("FeaturedResourceFactory", "<new>", (void*) FeaturedResourceFactory_new);
     java_register_method("FeaturedResourceFactory", "init", (void*) FeaturedResourceFactory_initMethod);
     java_register_method("FeaturedResourceFactory", "clear", (void*) FeaturedResourceFactory_clear);
     java_register_method("FeaturedResourceFactory", "add", (void*) FeaturedResourceFactory_add);

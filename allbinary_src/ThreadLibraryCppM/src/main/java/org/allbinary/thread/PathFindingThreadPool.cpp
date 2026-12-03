@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ThreadPool.h"
+        #if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#elif __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
 #include "org/allbinary/thread/PriorityRunnable.h"
+#elif __has_include("PriorityRunnable.h")
+#include "PriorityRunnable.h"
+#endif
 //This is mainly for network communications.
 ThreadPool* PathFindingThreadPool::instance = new PathFindingThreadPool("PathFinding", 1, 1);
 
@@ -67,7 +75,6 @@ ThreadPool* PathFindingThreadPool::instance = new PathFindingThreadPool("PathFin
                         
                         
                         return PathFindingThreadPool::instance;
-    
 }
 
 

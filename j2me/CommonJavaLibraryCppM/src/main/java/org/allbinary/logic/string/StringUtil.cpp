@@ -80,7 +80,6 @@ StringUtil* StringUtil::instance = StringUtil::instance_owner();
                         
                         
                         return StringUtil::instance;
-    
 }
 
 
@@ -93,32 +92,12 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
 
     auto StringUtil::getNonNull(std::string string) -> std::string{
 
-                        if(false)
-                        
-                                    {
-                                    
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->EMPTY_STRING;
-    
-
-                                    }
-                                
-                        else {
-                            
 
 
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
                         return string;
-    
-
-                        }
-                            
 }
 
 
@@ -130,7 +109,6 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
                         
                         
                         return this->stringArray;
-    
 }
 
 
@@ -144,7 +122,7 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -166,7 +144,6 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
                         
                         
                         return count;
-    
 }
 
 
@@ -184,7 +161,6 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
                         
                         
                         return JavaString::valueOf(anyType);;
-    
 
                                     }
                                 
@@ -196,7 +172,6 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
                         
                         
                         return this->NULL_STRING;
-    
 
                         }
                             

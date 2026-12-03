@@ -52,6 +52,7 @@ void RollLeftOrientationInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("RollLeftOrientationInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("RollLeftOrientationInputToGameKeyEventAction", "<new>", (void*) RollLeftOrientationInputToGameKeyEventAction_new);
 }
 
 

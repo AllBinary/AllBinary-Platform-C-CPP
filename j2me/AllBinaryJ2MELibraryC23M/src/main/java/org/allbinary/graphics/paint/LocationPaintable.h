@@ -47,4 +47,5 @@ void LocationPaintable_staticInit(void);
 void LocationPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_LOCATIONPAINTABLE_H

@@ -42,19 +42,7 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct AngleIncrementInfo AngleIncrementInfo;
 typedef struct CircularIndexUtil CircularIndexUtil;
 #include "org/allbinary/ai/ArtificialIntelligenceTransitionInterface.h"
-#if __has_include("org/allbinary/animation/IndexedAnimation.h")
-#include "org/allbinary/animation/IndexedAnimation.h"
-#endif
 #include "org/allbinary/game/ai/BasicAI.h"
-#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
-#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/VelocityInterface.h")
-#include "org/allbinary/game/physics/velocity/VelocityInterface.h"
-#endif
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct HorizontaRotationManeuverAI HorizontaRotationManeuverAI;
@@ -115,6 +103,19 @@ int32_t HorizontaRotationManeuverAI_getId(HorizontaRotationManeuverAI* this);
 void HorizontaRotationManeuverAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HorizontaRotationManeuverAI_register(void);
+
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/VelocityInterface.h")
+#include "org/allbinary/game/physics/velocity/VelocityInterface.h"
+#endif
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_HORIZONTAROTATIONMANEUVERAI_H

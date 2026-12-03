@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/bounds/LayerBounds.h"
+        #if __has_include("org/allbinary/bounds/LayerBounds.h")
+#include "org/allbinary/bounds/LayerBounds.h"
+#elif __has_include("LayerBounds.h")
+#include "LayerBounds.h"
+#endif
+#if __has_include("org/allbinary/bounds/BoundsVisitorInterface.h")
 #include "org/allbinary/bounds/BoundsVisitorInterface.h"
+#elif __has_include("BoundsVisitorInterface.h")
+#include "BoundsVisitorInterface.h"
+#endif
 
 
 TopULayerBounds::TopULayerBounds(Rectangle* rectangle) : LayerBounds(rectangle){

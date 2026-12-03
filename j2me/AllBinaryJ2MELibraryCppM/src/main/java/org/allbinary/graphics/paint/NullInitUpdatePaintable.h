@@ -65,6 +65,7 @@ class NullInitUpdatePaintable: public InitUpdatePaintable {
 
 private: NullInitUpdatePaintable();
 
+
 };
 
             

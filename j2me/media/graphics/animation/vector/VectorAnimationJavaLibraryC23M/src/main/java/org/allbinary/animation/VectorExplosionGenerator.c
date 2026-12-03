@@ -38,6 +38,7 @@ void VectorExplosionGenerator_register(void) {
     }
     registered = true;
     java_register_class("VectorExplosionGenerator", nullptr);
+    java_register_method("VectorExplosionGenerator", "<new>", (void*) VectorExplosionGenerator_new);
     java_register_method("VectorExplosionGenerator", "createList", (void*) VectorExplosionGenerator_createList);
     java_register_method("VectorExplosionGenerator", "getInstance@4", (void*) VectorExplosionGenerator_getInstance4);
     java_register_method("VectorExplosionGenerator", "getInstanceStartFrame", (void*) VectorExplosionGenerator_getInstanceStartFrame);

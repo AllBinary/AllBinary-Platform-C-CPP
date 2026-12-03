@@ -38,6 +38,9 @@ typedef struct LogUtil LogUtil;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct MusicThreadPool MusicThreadPool;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/InputStream.h"
 // #include "javax/sound/sampled/AudioInputStream.h"
@@ -46,10 +49,8 @@ typedef struct MusicThreadPool MusicThreadPool;
 // #include "javax/sound/sampled/FloatControl.h"
 // #include "javax/sound/sampled/LineEvent.h"
 // #include "javax/sound/sampled/LineListener.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/media/audio/BasicPlayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PCClipWavPlayer PCClipWavPlayer;
 struct PCClipWavPlayer {
@@ -140,8 +141,29 @@ void PCClipWavPlayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PCClipWavPlayer_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_PCCLIPWAVPLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_PCCLIPWAVPLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_PCCLIPWAVPLAYER_H_AFTER_STRUCT
+
+#include "java/io/ByteArrayInputStream.h"
+#include "java/io/InputStream.h"
+// #include "javax/sound/sampled/AudioInputStream.h"
+// #include "javax/sound/sampled/AudioSystem.h"
+// #include "javax/sound/sampled/Clip.h"
+// #include "javax/sound/sampled/FloatControl.h"
+// #include "javax/sound/sampled/LineEvent.h"
+// #include "javax/sound/sampled/LineListener.h"
+#include "org/allbinary/media/audio/BasicPlayer.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
 #if __has_include("javax/microedition/media/Control.h")
 #include "javax/microedition/media/Control.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_AUDIO_PCCLIPWAVPLAYER_H
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_PCCLIPWAVPLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

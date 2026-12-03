@@ -83,4 +83,5 @@ void DemoGameMidletEventHandler_staticInit(void);
 void DemoGameMidletEventHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETEVENTHANDLER_H

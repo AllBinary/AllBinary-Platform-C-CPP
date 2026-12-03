@@ -36,16 +36,7 @@ typedef struct ColorCompositeInterface ColorCompositeInterface;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-#if __has_include("javax/microedition/lcdui/game/Sprite.h")
-#include "javax/microedition/lcdui/game/Sprite.h"
-#endif
 #include "org/allbinary/animation/IndexedAnimation.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 #include "org/allbinary/graphics/color/ColorCompositeInterface.h"
 
 typedef struct SpriteIndexedAnimation SpriteIndexedAnimation;
@@ -161,6 +152,16 @@ void SpriteIndexedAnimation_finalize(SpriteIndexedAnimation* this);
 void SpriteIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SpriteIndexedAnimation_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("javax/microedition/lcdui/game/Sprite.h")
+#include "javax/microedition/lcdui/game/Sprite.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"

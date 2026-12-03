@@ -35,6 +35,7 @@ void J2MEKeyFactory_register(void) {
     }
     registered = true;
     java_register_class("J2MEKeyFactory", nullptr);
+    java_register_method("J2MEKeyFactory", "<new>", (void*) J2MEKeyFactory_new);
     java_register_method("J2MEKeyFactory", "init", (void*) J2MEKeyFactory_initMethod);
     java_register_method("J2MEKeyFactory", "isSubmission", (void*) J2MEKeyFactory_isSubmission);
     java_register_method("J2MEKeyFactory", "isDelete", (void*) J2MEKeyFactory_isDelete);

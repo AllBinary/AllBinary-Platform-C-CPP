@@ -23,4 +23,5 @@ struct GL11Ext {
 void GL11Ext_staticInit(void);
 
 
+
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H

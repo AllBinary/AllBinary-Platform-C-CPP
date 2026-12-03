@@ -44,4 +44,5 @@ void TouchButtonAndroidResources_staticInit(void);
 void TouchButtonAndroidResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_BUTTON_TOUCHBUTTONANDROIDRESOURCES_H

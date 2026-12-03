@@ -77,4 +77,5 @@ void ABCustomGaugeItem_staticInit(void);
 void ABCustomGaugeItem_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABCUSTOMGAUGEITEM_H

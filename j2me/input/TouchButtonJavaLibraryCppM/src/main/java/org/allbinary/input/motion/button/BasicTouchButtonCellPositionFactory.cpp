@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
+#include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#elif __has_include("TouchButtonLocationHelper.h")
+#include "TouchButtonLocationHelper.h"
+#endif
 
 
 BasicTouchButtonCellPositionFactory::BasicTouchButtonCellPositionFactory() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){

@@ -26,6 +26,7 @@ void HighScoresHelper2_register(void) {
     }
     registered = true;
     java_register_class("HighScoresHelper2", "HighScoresHelperBase");
+    java_register_method("HighScoresHelper2", "<new>", (void*) HighScoresHelper2_new);
     java_register_method("HighScoresHelper2", "setSelectedHighScores", (void*) HighScoresHelper2_setSelectedHighScores);
     java_register_method("HighScoresHelper2", "getSelectedHighScores", (void*) HighScoresHelper2_getSelectedHighScores);
     java_register_method("HighScoresHelper2", "setHighScoresArray", (void*) HighScoresHelper2_setHighScoresArray);

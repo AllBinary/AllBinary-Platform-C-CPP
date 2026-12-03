@@ -32,19 +32,7 @@ typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct GameTickTimeDelayHelper GameTickTimeDelayHelper;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
-#if __has_include("org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
-#include "org/allbinary/time/GameTickTimeDelayHelper.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct GameCanvasRunnable GameCanvasRunnable;
 struct GameCanvasRunnable {
@@ -69,6 +57,19 @@ void GameCanvasRunnable_processLoopSleep(GameCanvasRunnable* this);
 void GameCanvasRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameCanvasRunnable_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/GameTickDisplayInfoSingleton.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASRUNNABLE_H

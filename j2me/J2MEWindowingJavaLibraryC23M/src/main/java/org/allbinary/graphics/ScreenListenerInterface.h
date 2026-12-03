@@ -44,4 +44,5 @@ static inline void ScreenListenerInterface_onFullScreenDisplay(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_SCREENLISTENERINTERFACE_H

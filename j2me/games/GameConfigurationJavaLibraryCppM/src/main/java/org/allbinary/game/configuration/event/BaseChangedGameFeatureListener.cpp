@@ -87,8 +87,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+        #if __has_include("org/allbinary/game/configuration/event/GameFeatureListenerInterface.h")
+#include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+#elif __has_include("GameFeatureListenerInterface.h")
+#include "GameFeatureListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/GameFeatureEvent.h")
 #include "org/allbinary/game/configuration/event/GameFeatureEvent.h"
+#elif __has_include("GameFeatureEvent.h")
+#include "GameFeatureEvent.h"
+#endif
 
 
 BaseChangedGameFeatureListener::BaseChangedGameFeatureListener() : logUtil(LogUtil::getInstance()), gameFeatureUtil(GameFeatureUtil::getInstance()), list(new BasicArrayListD()) {
@@ -165,7 +173,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "isChanged");
                         
                         
                         return isChanged;
-    
 }
 
 
@@ -177,7 +184,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "isChanged");
                         
                         
                         return this->changed;
-    
 }
 
 

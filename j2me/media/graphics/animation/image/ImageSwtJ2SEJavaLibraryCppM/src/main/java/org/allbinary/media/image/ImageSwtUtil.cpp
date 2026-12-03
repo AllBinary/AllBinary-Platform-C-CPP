@@ -36,10 +36,10 @@
         
             #include "java/lang/Object.h"
         
-#include <org/eclipse/swt/graphics/Color.h>
+#include <org/eclipse/swt/graphics/EclipseColor.h>
 
       
-#include <org/eclipse/swt/graphics/RGB.h>
+#include <org/eclipse/swt/graphics/EclipseRGB.h>
 
       
 #include <org/microemu/app/BareMain.h>
@@ -78,7 +78,6 @@ ImageSwtUtil* ImageSwtUtil::instance = ImageSwtUtil::instance_owner();
                         
                         
                         return ImageSwtUtil::instance;
-    
 }
 
 

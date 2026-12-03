@@ -31,9 +31,6 @@ typedef struct LogUtil LogUtil;
 typedef struct BooleanFactory BooleanFactory;
 typedef struct Visitor Visitor;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "java/lang/Boolean.h"
 
@@ -59,6 +56,10 @@ void* ThrustAIVisitor_visit(ThrustAIVisitor* this, void* anyType);
 void ThrustAIVisitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ThrustAIVisitor_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_THRUSTAIVISITOR_H

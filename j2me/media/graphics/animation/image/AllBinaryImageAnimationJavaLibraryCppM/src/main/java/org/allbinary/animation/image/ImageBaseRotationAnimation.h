@@ -100,6 +100,7 @@ public: ImageBaseRotationAnimation(Image* image, AngleInfo* angleInfo, int16_t t
             
     /*protected*/ public: void finalize();
 
+
 };
 
             

@@ -83,6 +83,7 @@ public: LeftToRightImageAnimation(Image* image, std::vector<int32_t> sequenceArr
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

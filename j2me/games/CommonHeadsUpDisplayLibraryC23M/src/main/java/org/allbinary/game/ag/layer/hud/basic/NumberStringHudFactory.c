@@ -38,6 +38,7 @@ void NumberStringHudFactory_register(void) {
     }
     registered = true;
     java_register_class("NumberStringHudFactory", nullptr);
+    java_register_method("NumberStringHudFactory", "<new>", (void*) NumberStringHudFactory_new);
     java_register_method("NumberStringHudFactory", "createHud", (void*) NumberStringHudFactory_createHud);
 }
 

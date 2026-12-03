@@ -32,6 +32,7 @@ void NoPlayer_register(void) {
     }
     registered = true;
     java_register_class("NoPlayer", "BasicPlayer");
+    java_register_method("NoPlayer", "<new>", (void*) NoPlayer_new);
     java_register_method("NoPlayer", "close", (void*) NoPlayer_close);
     java_register_method("NoPlayer", "getContentType", (void*) NoPlayer_getContentType);
     java_register_method("NoPlayer", "getControl", (void*) NoPlayer_getControl);

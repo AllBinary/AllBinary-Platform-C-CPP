@@ -74,7 +74,6 @@ TouchButtonFactory* TouchButtonFactory::SINGLETON = TouchButtonFactory::SINGLETO
                         
                         
                         return TouchButtonFactory::SINGLETON;
-    
 }
 
 
@@ -179,7 +178,6 @@ this->list= list;
                         
                         
                         return this->list;
-    
 }
 
 

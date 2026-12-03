@@ -25,6 +25,7 @@ void OpenGLESImageTranslate_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESImageTranslate", nullptr);
+    java_register_method("OpenGLESImageTranslate", "<new>", (void*) OpenGLESImageTranslate_new);
     java_register_method("OpenGLESImageTranslate", "translate", (void*) OpenGLESImageTranslate_translate);
     java_register_method("OpenGLESImageTranslate", "translate2", (void*) OpenGLESImageTranslate_translate2);
 }

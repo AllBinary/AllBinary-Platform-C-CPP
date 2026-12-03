@@ -66,8 +66,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/GameRunnable.h")
+#include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#elif __has_include("GameRunnable.h")
+#include "GameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoCanvas.h")
 #include "org/allbinary/game/displayable/canvas/DemoCanvas.h"
+#elif __has_include("DemoCanvas.h")
+#include "DemoCanvas.h"
+#endif
 
 
 DemoGameRunnable::DemoGameRunnable(DemoCanvas* demoCanvas) : logUtil(LogUtil::getInstance()), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()){

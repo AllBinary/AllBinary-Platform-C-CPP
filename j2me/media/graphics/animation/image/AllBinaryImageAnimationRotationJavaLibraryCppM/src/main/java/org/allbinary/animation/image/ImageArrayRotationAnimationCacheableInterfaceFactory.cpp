@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h")
+#include "org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h"
+#elif __has_include("ImageArrayRotationAnimationCacheable.h")
+#include "ImageArrayRotationAnimationCacheable.h"
+#endif
 
 
 ImageArrayRotationAnimationCacheableInterfaceFactory::ImageArrayRotationAnimationCacheableInterfaceFactory() {
@@ -81,7 +85,6 @@ ImageArrayRotationAnimationCacheableInterfaceFactory::ImageArrayRotationAnimatio
                         
                         
                         return new ImageArrayRotationAnimationCacheable(key, AnimationBehavior::getInstance());
-    
 }
 
 

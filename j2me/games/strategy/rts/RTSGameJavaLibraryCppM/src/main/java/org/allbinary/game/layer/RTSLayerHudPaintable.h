@@ -60,7 +60,11 @@ class BasicWeaponPart;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#if !__has_include("org/allbinary/game/layer/RTSLayer.h") && __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#else
 class RTSLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -94,6 +98,7 @@ private: RTSLayerHudPaintable();
     public: void setRtsLayer(RTSLayer* rtsLayer);
 
     private: CollidableDestroyableDamageableLayer* getRtsLayer();
+
 
 };
 

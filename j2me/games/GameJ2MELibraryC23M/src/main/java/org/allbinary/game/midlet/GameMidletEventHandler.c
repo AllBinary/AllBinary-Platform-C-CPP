@@ -26,6 +26,7 @@ void GameMidletEventHandler_register(void) {
     }
     registered = true;
     java_register_class("GameMidletEventHandler", "BasicEventHandler");
+    java_register_method("GameMidletEventHandler", "<new>", (void*) GameMidletEventHandler_new);
     java_register_method("GameMidletEventHandler", "process", (void*) GameMidletEventHandler_process);
 }
 

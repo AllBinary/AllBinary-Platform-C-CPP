@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/file/AbFile.h"
+        #if __has_include("org/allbinary/logic/io/file/AbFile.h")
+#include "org/allbinary/logic/io/file/AbFile.h"
+#elif __has_include("AbFile.h")
+#include "AbFile.h"
+#endif
 
 
 AbFileNativeUtil::AbFileNativeUtil() {
@@ -71,7 +75,6 @@ AbFileNativeUtil::AbFileNativeUtil() {
                         
                         
                         return file->getFile();;
-    
 }
 
 

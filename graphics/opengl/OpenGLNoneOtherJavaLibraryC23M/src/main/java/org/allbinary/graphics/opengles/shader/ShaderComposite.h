@@ -35,24 +35,6 @@ typedef struct GL10 GL10;
 typedef struct NullOpenGLProcessorFactory NullOpenGLProcessorFactory;
 typedef struct OpenGLProcessor OpenGLProcessor;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
-#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
-#include "org/allbinary/graphics/opengles/shader/Shader.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
-#include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
-#include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h")
-#include "org/allbinary/graphics/opengles/shader/ModelViewProjection.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
-#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
-#endif
 
 typedef struct ShaderComposite ShaderComposite;
 struct ShaderComposite {
@@ -93,6 +75,25 @@ void ShaderComposite_initMethod(ShaderComposite* this, GL10* gl);
 void ShaderComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ShaderComposite_register(void);
+
+#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
+#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
+#include "org/allbinary/graphics/opengles/shader/Shader.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
+#include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
+#include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h")
+#include "org/allbinary/graphics/opengles/shader/ModelViewProjection.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
+#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H

@@ -56,8 +56,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#elif __has_include("CustomMapGeneratorBase.h")
+#include "CustomMapGeneratorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#elif __has_include("RaceTrackGeographicMap.h")
+#include "RaceTrackGeographicMap.h"
+#endif
 
 auto CustomMapGeneratorBaseFactory::instance_owner() -> CustomMapGeneratorBaseFactory* { static std::unique_ptr<CustomMapGeneratorBaseFactory> value(new CustomMapGeneratorBaseFactory()); return value.get(); }
 CustomMapGeneratorBaseFactory* CustomMapGeneratorBaseFactory::instance = CustomMapGeneratorBaseFactory::instance_owner();
@@ -70,7 +78,6 @@ CustomMapGeneratorBaseFactory* CustomMapGeneratorBaseFactory::instance = CustomM
                         
                         
                         return CustomMapGeneratorBaseFactory::instance;
-    
 }
 
 
@@ -88,7 +95,6 @@ CustomMapGeneratorBaseFactory::CustomMapGeneratorBaseFactory(){
                         
                         
                         return new CustomMapGeneratorBase();
-    
 }
 
 

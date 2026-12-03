@@ -22,6 +22,7 @@ void TouchButtonsPaintableCompositeFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonsPaintableCompositeFactory", nullptr);
+    java_register_method("TouchButtonsPaintableCompositeFactory", "<new>", (void*) TouchButtonsPaintableCompositeFactory_new);
 }
 
 void TouchButtonsPaintableCompositeFactory_init(TouchButtonsPaintableCompositeFactory* this) {

@@ -201,7 +201,7 @@ const char* AbFile_getParent(AbFile* this) {
 
 
 void* AbFile_getParentFile(AbFile* this) {
-        return File_getParentFile(this->file);
+        return JAVA_BOX(File_getParentFile(this->file));
 }
 
 
@@ -221,7 +221,7 @@ const char* AbFile_getAbsolutePath(AbFile* this) {
 
 
 void* AbFile_getAbsoluteFile(AbFile* this) {
-        return File_getAbsoluteFile(this->file);
+        return JAVA_BOX(File_getAbsoluteFile(this->file));
 }
 
 
@@ -233,7 +233,7 @@ const char* AbFile_getCanonicalPath(AbFile* this) {
 
 // throws IOException
 void* AbFile_getCanonicalFile(AbFile* this) {
-        return File_getCanonicalFile(this->file);
+        return JAVA_BOX(File_getCanonicalFile(this->file));
 }
 
 

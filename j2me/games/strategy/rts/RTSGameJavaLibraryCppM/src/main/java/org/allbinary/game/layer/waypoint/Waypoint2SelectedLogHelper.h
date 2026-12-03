@@ -143,6 +143,7 @@ class Waypoint2SelectedLogHelper: public Waypoint2LogHelper {
 
     public: void targetMovedSoRetarget(PathFindingLayerInterface* associatedAdvancedRTSGameLayer);
 
+
 };
 
             

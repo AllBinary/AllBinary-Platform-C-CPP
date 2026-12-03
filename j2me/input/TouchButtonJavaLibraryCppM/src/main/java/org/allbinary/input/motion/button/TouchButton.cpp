@@ -93,8 +93,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#elif __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonResource.h"
+#elif __has_include("TouchButtonResource.h")
+#include "TouchButtonResource.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -107,7 +115,6 @@
                         
                         
                         return new TouchButton(touchButtonInput, FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(touchButtonResource->RESOURCE)->getInstance(0), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(touchButtonResource->HINT)->getInstance(0), rawRectangle, cellPosition, xBorder, yBorder);
-    
 }
 
 
@@ -187,7 +194,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "updateRectangle", &e);
                         
                         
                         return this->cellPositionP;
-    
 }
 
 
@@ -199,7 +205,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "updateRectangle", &e);
                         
                         
                         return this->rectangleP;
-    
 }
 
 
@@ -211,7 +216,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "updateRectangle", &e);
                         
                         
                         return this->touchButtonInput;
-    
 }
 
 
@@ -245,7 +249,6 @@ stringBuffer->appendint(this->yBorder);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

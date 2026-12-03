@@ -30,6 +30,10 @@ typedef struct StringMaker StringMaker;
 typedef struct Direction Direction;
 typedef struct DirectionFactory DirectionFactory;
 typedef struct CellPosition CellPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapDirectionUtil GeographicMapDirectionUtil;
 struct GeographicMapDirectionUtil {
@@ -59,8 +63,17 @@ void GeographicMapDirectionUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GeographicMapDirectionUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPDIRECTIONUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPDIRECTIONUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPDIRECTIONUTIL_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/direction/Direction.h")
 #include "org/allbinary/direction/Direction.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPDIRECTIONUTIL_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPDIRECTIONUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

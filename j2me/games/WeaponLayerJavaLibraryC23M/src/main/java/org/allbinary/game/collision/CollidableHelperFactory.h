@@ -47,4 +47,5 @@ void CollidableHelperFactory_staticInit(void);
 void CollidableHelperFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEHELPERFACTORY_H

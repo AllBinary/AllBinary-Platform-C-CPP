@@ -26,6 +26,7 @@ void BasicColorUtil_register(void) {
     }
     registered = true;
     java_register_class("BasicColorUtil", nullptr);
+    java_register_method("BasicColorUtil", "<new>", (void*) BasicColorUtil_new);
     java_register_method("BasicColorUtil", "getRGB", (void*) BasicColorUtil_getRGB);
     java_register_method("BasicColorUtil", "getARGB", (void*) BasicColorUtil_getARGB);
     java_register_method("BasicColorUtil", "get", (void*) BasicColorUtil_get);
@@ -34,7 +35,7 @@ void BasicColorUtil_register(void) {
 
 static void BasicColorUtil_initFields(BasicColorUtil* this) {
     this->ZERO_ARRAY = ((BasicColor**) java_array_new(sizeof(BasicColor*), 0));
-    this->ALPHA = 0xFF000000;
+    this->ALPHA = ((int32_t) 0xFF000000u);
     this->isAlpha = true;
     this->ffOpaque = true;
 }

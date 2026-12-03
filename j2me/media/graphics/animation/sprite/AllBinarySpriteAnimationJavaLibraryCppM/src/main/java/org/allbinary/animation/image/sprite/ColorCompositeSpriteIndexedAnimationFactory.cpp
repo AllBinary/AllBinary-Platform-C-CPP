@@ -83,7 +83,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
+#include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#elif __has_include("SpriteIndexedAnimation.h")
+#include "SpriteIndexedAnimation.h"
+#endif
 
 
 ColorCompositeSpriteIndexedAnimationFactory::ColorCompositeSpriteIndexedAnimationFactory(Image* image, std::vector<BasicColor*> basicColorArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory), animationFactorySpriteScaleUtil(AnimationFactorySpriteScaleUtil::getInstance()){
@@ -111,7 +115,6 @@ this->basicColorArray= basicColorArray;
                         
                         
                         return new SpriteIndexedAnimation(sprite, this->getImage(), this->basicColorArray, this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 
@@ -125,7 +128,6 @@ this->basicColorArray= basicColorArray;
                         
                         
                         return this->getInstance(0);;
-    
 }
 
 

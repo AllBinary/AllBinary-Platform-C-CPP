@@ -31,9 +31,6 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct StringMaker StringMaker;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
-#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
-#endif
 #include "org/allbinary/logic/control/validate/ValidatorBase.h"
 #include "java/lang/Boolean.h"
 
@@ -69,6 +66,10 @@ BasicArrayList* TextFieldItemValidator_toList(TextFieldItemValidator* this);
 void TextFieldItemValidator_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TextFieldItemValidator_register(void);
+
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

@@ -65,9 +65,21 @@ class JsProperty;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Angle;
+        #if !__has_include("org/allbinary/math/Angle.h") && __has_include("Angle.h")
+#include "Angle.h"
+#else
+class Angle;
+#endif
+#if !__has_include("org/allbinary/math/NamedAngle.h") && __has_include("NamedAngle.h")
+#include "NamedAngle.h"
+#else
 class NamedAngle;
+#endif
+#if !__has_include("org/allbinary/math/FrameUtil.h") && __has_include("FrameUtil.h")
+#include "FrameUtil.h"
+#else
 class FrameUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

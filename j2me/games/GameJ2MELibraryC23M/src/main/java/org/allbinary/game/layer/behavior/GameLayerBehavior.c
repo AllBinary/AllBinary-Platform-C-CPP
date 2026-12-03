@@ -18,6 +18,7 @@ void GameLayerBehavior_register(void) {
     }
     registered = true;
     java_register_class("GameLayerBehavior", nullptr);
+    java_register_method("GameLayerBehavior", "<new>", (void*) GameLayerBehavior_new);
 }
 
 void GameLayerBehavior_init(GameLayerBehavior* this) {

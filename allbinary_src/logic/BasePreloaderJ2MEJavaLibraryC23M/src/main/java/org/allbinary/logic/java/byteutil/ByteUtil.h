@@ -55,4 +55,5 @@ void ByteUtil_staticInit(void);
 void ByteUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_JAVA_BYTEUTIL_BYTEUTIL_H

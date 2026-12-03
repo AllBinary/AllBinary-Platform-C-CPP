@@ -55,8 +55,16 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/RTSLayerCompositePaintable.h"
+#if !__has_include("org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h") && __has_include("UpgradableRTSLayerHudPaintable.h")
+#include "UpgradableRTSLayerHudPaintable.h"
+#else
 class UpgradableRTSLayerHudPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSLayer.h") && __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#else
 class RTSLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +83,7 @@ public: UpgradableWideRTSLayerPaintable(UpgradableRTSLayerHudPaintable* upgradab
     /*protected*/ public: void setCost(std::string cost);
 
     /*protected*/ public: std::string getCost();
+
 
 };
 

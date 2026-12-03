@@ -98,6 +98,7 @@ private: OwnershipPaintable();
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

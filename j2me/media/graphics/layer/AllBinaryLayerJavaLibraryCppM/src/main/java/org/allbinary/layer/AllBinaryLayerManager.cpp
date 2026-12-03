@@ -62,10 +62,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/LayerManager.h"
+        #if __has_include("org/allbinary/layer/LayerManager.h")
+#include "org/allbinary/layer/LayerManager.h"
+#elif __has_include("LayerManager.h")
+#include "LayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerProcessor.h")
 #include "org/allbinary/layer/LayerProcessor.h"
+#elif __has_include("LayerProcessor.h")
+#include "LayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManagerNoDebug.h")
 #include "org/allbinary/layer/LayerManagerNoDebug.h"
+#elif __has_include("LayerManagerNoDebug.h")
+#include "LayerManagerNoDebug.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
 
 
 AllBinaryLayerManager::AllBinaryLayerManager() : LayerManager(LayerManagerNoDebug::getInstance()), layerManagerEventHandler(LayerManagerEventHandler::getInstance()), createLayerManagerEvent(new LayerManagerEvent(this, this->layerManagerEventHandler->CREATE)), deleteLayerManagerEvent(new LayerManagerEvent(this, this->layerManagerEventHandler->DELETE)), basicLayerProcessorArray({}){
@@ -86,7 +102,6 @@ AllBinaryLayerManager::AllBinaryLayerManager() : LayerManager(LayerManagerNoDebu
                         
                         
                         return this->basicLayerProcessorArray;
-    
 }
 
 
@@ -103,7 +118,7 @@ this->basicLayerProcessorArray= layerProcessorArray;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -162,7 +177,7 @@ this->layerManagerEventHandler->fireEvent(this->createLayerManagerEvent);
 
 
 
-
+        
                         for (
     int32_t index = this->basicLayerProcessorArray.size();--index >= 0; )
         {
@@ -196,7 +211,7 @@ this->layerManagerEventHandler->fireDeleteEvent(this->deleteLayerManagerEvent);
 
 
 
-
+        
                         for (
     int32_t index = this->basicLayerProcessorArray.size();--index >= 0; )
         {
@@ -223,7 +238,7 @@ LayerManager::remove(layerInterface);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -248,7 +263,7 @@ layerProcessorInterface->process(this);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

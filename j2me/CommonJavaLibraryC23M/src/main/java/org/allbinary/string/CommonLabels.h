@@ -59,4 +59,5 @@ void CommonLabels_staticInit(void);
 void CommonLabels_register(void);
 
 
+
 #endif // ORG_ALLBINARY_STRING_COMMONLABELS_H

@@ -60,7 +60,11 @@ class PrimitiveLongSingleton;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Timer;
+        #if !__has_include("org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h") && __has_include("HudTimer.h")
+#include "HudTimer.h"
+#else
+class HudTimer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,7 +74,7 @@ class TimeHudWidget: public BasicHud {
 
                 //@Throws(Exception.constructor)
             
-    public: static TimeHudWidget* getInstance(int32_t location, int32_t direction, BasicColor* basicColor, Timer* timer);
+    public: static TimeHudWidget* getInstance(int32_t location, int32_t direction, BasicColor* basicColor, HudTimer* timer);
 
     private: const std::string TIME_STRING = "Time ";
 
@@ -82,9 +86,9 @@ class TimeHudWidget: public BasicHud {
 
     private: int32_t totalDigits = 1;
 
-    private: Timer* timer;
+    private: HudTimer* timer;
 
-public: TimeHudWidget(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor, Timer* timer);
+public: TimeHudWidget(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor, HudTimer* timer);
 
     public: void updateMeasurement(Graphics* graphics);
 
@@ -92,9 +96,10 @@ public: TimeHudWidget(int32_t location, int32_t direction, int32_t bufferZone, B
 
     private: void set();
 
-    public: Timer* getTimer();
+    public: HudTimer* getTimer();
 
     public: void paint(Graphics* graphics);
+
 
 };
 
@@ -124,8 +129,8 @@ public: TimeHudWidget(int32_t location, int32_t direction, int32_t bufferZone, B
 #if __has_include(<org/allbinary/logic/math/PrimitiveLongSingleton.h>)
 #include <org/allbinary/logic/math/PrimitiveLongSingleton.h>
 #endif
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/time/Timer.h")
-#include "org/allbinary/game/ag/layer/hud/basic/time/Timer.h"
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h")
+#include "org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h"
 #endif
 
         #endif

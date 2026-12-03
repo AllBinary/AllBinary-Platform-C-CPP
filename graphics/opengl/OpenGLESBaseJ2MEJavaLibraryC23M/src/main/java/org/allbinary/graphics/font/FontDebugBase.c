@@ -26,6 +26,7 @@ void FontDebugBase_register(void) {
     }
     registered = true;
     java_register_class("FontDebugBase", nullptr);
+    java_register_method("FontDebugBase", "<new>", (void*) FontDebugBase_new);
     java_register_method("FontDebugBase", "debugMetrics", (void*) FontDebugBase_debugMetrics);
     java_register_method("FontDebugBase", "debugDpi", (void*) FontDebugBase_debugDpi);
     java_register_method("FontDebugBase", "debugDimension", (void*) FontDebugBase_debugDimension);

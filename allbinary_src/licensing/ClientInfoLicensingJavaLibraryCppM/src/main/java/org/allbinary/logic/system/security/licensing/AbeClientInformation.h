@@ -74,6 +74,7 @@ public: AbeClientInformation(std::string name, std::string version, std::string 
 
     public: void init();
 
+
 };
 
             

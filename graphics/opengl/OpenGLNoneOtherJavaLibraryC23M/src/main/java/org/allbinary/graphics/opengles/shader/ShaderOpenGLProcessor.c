@@ -25,6 +25,7 @@ void ShaderOpenGLProcessor_register(void) {
     }
     registered = true;
     java_register_class("ShaderOpenGLProcessor", "OpenGLProcessor");
+    java_register_method("ShaderOpenGLProcessor", "<new>", (void*) ShaderOpenGLProcessor_new);
     java_register_method("ShaderOpenGLProcessor", "process0", (void*) ShaderOpenGLProcessor_process0);
     java_register_method("ShaderOpenGLProcessor", "process1", (void*) ShaderOpenGLProcessor_process1);
     java_register_method("ShaderOpenGLProcessor", "process", (void*) ShaderOpenGLProcessor_process);

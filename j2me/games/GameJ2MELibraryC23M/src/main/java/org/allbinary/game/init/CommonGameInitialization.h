@@ -36,9 +36,6 @@ typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 typedef struct AngleFactory AngleFactory;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/game/init/BaseGameInitialization.h"
 
 typedef struct CommonGameInitialization CommonGameInitialization;
@@ -91,6 +88,10 @@ void CommonGameInitialization_initGame(CommonGameInitialization* this);
 void CommonGameInitialization_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommonGameInitialization_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INIT_COMMONGAMEINITIALIZATION_H

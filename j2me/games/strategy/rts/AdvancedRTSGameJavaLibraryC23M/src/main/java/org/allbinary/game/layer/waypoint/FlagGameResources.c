@@ -72,23 +72,23 @@ FlagGameResources* FlagGameResources_new(void) {
 void FlagGameResources_append(FlagGameResources* this, const char* ROOT, const char* sizeString) {
         BasicGameResources_append((&this->base), ROOT, sizeString);
         const char* string = GameGraphicsResourceUtil_getName(GameGraphicsResourceUtil_getInstance());
-        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), length));
+        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, java_any_length((BasicGameResources_staticInit(), BasicGameResources_stringBuffer)));
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, ROOT);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, FlagGameResources_DESTROY);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, string);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, sizeString);
         this->base.RESOURCE_DESTROY = java_string_of((BasicGameResources_staticInit(), BasicGameResources_stringBuffer));
-        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), length));
+        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, java_any_length((BasicGameResources_staticInit(), BasicGameResources_stringBuffer)));
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, FlagGameResources_ICON);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, ROOT);
         this->RESOURCE_ICON_ANIMATION = java_string_of((BasicGameResources_staticInit(), BasicGameResources_stringBuffer));
-        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), length));
+        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, java_any_length((BasicGameResources_staticInit(), BasicGameResources_stringBuffer)));
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, ROOT);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, FlagGameResources_ICON);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, string);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, this->ICON_SIZE);
         this->RESOURCE_ICON = java_string_of((BasicGameResources_staticInit(), BasicGameResources_stringBuffer));
-        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), length));
+        JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), delete, 0, java_any_length((BasicGameResources_staticInit(), BasicGameResources_stringBuffer)));
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, ROOT);
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, (FlagGameResources_staticInit(), FlagGameResources_ICON_BUILD));
         JAVA_CALL((BasicGameResources_staticInit(), BasicGameResources_stringBuffer), append, string);

@@ -56,7 +56,7 @@ void KeyPressesAI_init(KeyPressesAI* this, ABHashtable* hashtable, AllBinaryLaye
         void** objectArray = HashtableUtil_getKeysAsArray(HashtableUtil_getInstance(), hashtable);
         int32_t size = java_array_length(objectArray);
         for (int32_t index = 0; index < size; index++) {
-            this->keys[index] = ((int32_t) Hashtable_get(hashtable, ((void*) objectArray[index])));
+            this->keys[index] = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, ((void*) objectArray[index]))));
         }
 }
 

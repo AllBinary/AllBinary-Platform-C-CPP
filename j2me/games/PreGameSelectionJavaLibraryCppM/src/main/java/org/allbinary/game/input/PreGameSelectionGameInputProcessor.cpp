@@ -110,11 +110,27 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameInputProcessorInterface.h"
+        #if __has_include("org/allbinary/game/input/GameInputProcessorInterface.h")
+#include "org/allbinary/game/input/GameInputProcessorInterface.h"
+#elif __has_include("GameInputProcessorInterface.h")
+#include "GameInputProcessorInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInputCompositeInterface.h")
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#elif __has_include("PlayerGameInputCompositeInterface.h")
+#include "PlayerGameInputCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
 //#include "org/allbinary/game/input/PreGameSelectionRunnable.h"
+#if __has_include("org/allbinary/game/input/GameInputProcessorComposite.h")
 #include "org/allbinary/game/input/GameInputProcessorComposite.h"
+#elif __has_include("GameInputProcessorComposite.h")
+#include "GameInputProcessorComposite.h"
+#endif
 
 
 PreGameSelectionGameInputProcessor::PreGameSelectionRunnable::PreGameSelectionRunnable(PreGameSelectionGameInputProcessor* inputProcessor){
@@ -186,7 +202,7 @@ this->getPlayerGameInput()->update();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -269,7 +285,6 @@ list->clear();
                         
                         
                         return this->preGameSelectorPaintable;
-    
 }
 
 
@@ -291,7 +306,6 @@ list->clear();
                         
                         
                         return JavaString::valueOf(this);;
-    
 }
 
 
@@ -303,7 +317,6 @@ list->clear();
                         
                         
                         return this->playerGameInput;
-    
 }
 
 

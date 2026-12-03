@@ -45,4 +45,5 @@ void AnimationBehaviorFactory_staticInit(void);
 void AnimationBehaviorFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ANIMATIONBEHAVIORFACTORY_H

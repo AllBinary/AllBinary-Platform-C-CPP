@@ -22,6 +22,7 @@ void ErrorData_register(void) {
     }
     registered = true;
     java_register_class("ErrorData", nullptr);
+    java_register_method("ErrorData", "<new>", (void*) ErrorData_new);
 }
 
 static void ErrorData_initFields(ErrorData* this) {

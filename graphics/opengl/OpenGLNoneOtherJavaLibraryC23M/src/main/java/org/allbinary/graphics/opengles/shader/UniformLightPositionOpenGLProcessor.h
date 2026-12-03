@@ -49,4 +49,5 @@ void UniformLightPositionOpenGLProcessor_staticInit(void);
 void UniformLightPositionOpenGLProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_UNIFORMLIGHTPOSITIONOPENGLPROCESSOR_H

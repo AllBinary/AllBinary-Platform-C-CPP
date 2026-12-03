@@ -50,7 +50,7 @@ class OpenGLESImageExclusionUtil;
 class OpenGLESImageProperties;
 class LogUtil;
 class CommonStrings;
-class ImageData;
+class EclipseImageData;
 class SwtDeviceComponent;
 class PostLoadSwtImmutableImageProcessor;
 class PostLoadSwtMutableImageProcessor;
@@ -74,7 +74,12 @@ class SwtMutableImage;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if !__has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h") && __has_include("SwtOpenGLESImageBridge.h")
+#include "SwtOpenGLESImageBridge.h"
+#else
+class SwtOpenGLESImageBridge;
+#endif
+
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -178,8 +183,8 @@ private: ImageCopyUtil();
 #if __has_include(<org/allbinary/string/CommonStrings.h>)
 #include <org/allbinary/string/CommonStrings.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/ImageData.h>)
-#include <org/eclipse/swt/graphics/ImageData.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseImageData.h>)
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
 #endif
 #if __has_include(<org/microemu/app/ui/swt/SwtDeviceComponent.h>)
 #include <org/microemu/app/ui/swt/SwtDeviceComponent.h>
@@ -195,6 +200,9 @@ private: ImageCopyUtil();
 #endif
 #if __has_include(<org/microemu/device/swt/SwtMutableImage.h>)
 #include <org/microemu/device/swt/SwtMutableImage.h>
+#endif
+#if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
 #endif
 
         #endif

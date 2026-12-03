@@ -34,7 +34,11 @@ typedef struct GL10 GL10;
 typedef struct NullOpenGLProcessorFactory NullOpenGLProcessorFactory;
 typedef struct OpenGLCapabilities OpenGLCapabilities;
 typedef struct OpenGLProcessor OpenGLProcessor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullShaderComposite NullShaderComposite;
 struct NullShaderComposite {
@@ -56,3 +60,13 @@ void NullShaderComposite_register(void);
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_NULLSHADERCOMPOSITE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_NULLSHADERCOMPOSITE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_NULLSHADERCOMPOSITE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_NULLSHADERCOMPOSITE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

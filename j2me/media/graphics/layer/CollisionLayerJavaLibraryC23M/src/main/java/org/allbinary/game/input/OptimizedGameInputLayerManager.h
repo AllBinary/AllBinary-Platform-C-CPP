@@ -70,22 +70,11 @@ void OptimizedGameInputLayerManager_init(OptimizedGameInputLayerManager* this);
 #ifndef OptimizedGameInputLayerManager_paint
 #define OptimizedGameInputLayerManager_paint LayerManager_paint
 #endif
-#ifndef OptimizedGameInputLayerManager_append
-#define OptimizedGameInputLayerManager_append LayerManager_append
-#endif
-#ifndef OptimizedGameInputLayerManager_insert
-#define OptimizedGameInputLayerManager_insert LayerManager_insert
-#endif
-#ifndef OptimizedGameInputLayerManager_remove
-#define OptimizedGameInputLayerManager_remove LayerManager_remove
-#endif
-#ifndef OptimizedGameInputLayerManager_setViewWindow
-#define OptimizedGameInputLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OptimizedGameInputLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OptimizedGameInputLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_OPTIMIZEDGAMEINPUTLAYERMANAGER_H

@@ -122,7 +122,6 @@ CompleteMotionGestureInputToGameMotionGestureInput* CompleteMotionGestureInputTo
                         
                         
                         return CompleteMotionGestureInputToGameMotionGestureInput::instance;
-    
 }
 
 

@@ -22,6 +22,7 @@ void RandomTranslation_register(void) {
     }
     registered = true;
     java_register_class("RandomTranslation", nullptr);
+    java_register_method("RandomTranslation", "<new>", (void*) RandomTranslation_new);
 }
 
 void RandomTranslation_init(RandomTranslation* this) {

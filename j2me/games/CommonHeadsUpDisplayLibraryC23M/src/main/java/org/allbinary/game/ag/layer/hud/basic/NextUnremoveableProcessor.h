@@ -28,9 +28,6 @@
 typedef struct PlayerGameNotificationHud PlayerGameNotificationHud;
 typedef struct Processor Processor;
 #include "org/allbinary/canvas/Processor.h"
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h")
-#include "org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h"
-#endif
 
 typedef struct NextUnremoveableProcessor NextUnremoveableProcessor;
 struct NextUnremoveableProcessor {
@@ -56,6 +53,10 @@ void NextUnremoveableProcessor_process(NextUnremoveableProcessor* this);
 void NextUnremoveableProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NextUnremoveableProcessor_register(void);
+
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NEXTUNREMOVEABLEPROCESSOR_H

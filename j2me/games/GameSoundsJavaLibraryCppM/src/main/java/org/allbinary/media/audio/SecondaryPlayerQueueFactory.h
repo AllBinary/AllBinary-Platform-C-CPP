@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PlayerQueue;
+        #if !__has_include("org/allbinary/media/audio/PlayerQueue.h") && __has_include("PlayerQueue.h")
+#include "PlayerQueue.h"
+#else
+class PlayerQueue;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

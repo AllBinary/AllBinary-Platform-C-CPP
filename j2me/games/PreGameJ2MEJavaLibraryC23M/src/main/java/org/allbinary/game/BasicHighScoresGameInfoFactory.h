@@ -29,9 +29,6 @@ typedef struct GameInfo GameInfo;
 typedef struct GameTypeFactory GameTypeFactory;
 typedef struct GameMode GameMode;
 typedef struct PlayerTypesFactory PlayerTypesFactory;
-#if __has_include("org/allbinary/game/GameInfo.h")
-#include "org/allbinary/game/GameInfo.h"
-#endif
 
 typedef struct BasicHighScoresGameInfoFactory BasicHighScoresGameInfoFactory;
 struct BasicHighScoresGameInfoFactory {
@@ -48,6 +45,10 @@ BasicHighScoresGameInfoFactory* BasicHighScoresGameInfoFactory_getInstance(void)
 void BasicHighScoresGameInfoFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicHighScoresGameInfoFactory_register(void);
+
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_BASICHIGHSCORESGAMEINFOFACTORY_H

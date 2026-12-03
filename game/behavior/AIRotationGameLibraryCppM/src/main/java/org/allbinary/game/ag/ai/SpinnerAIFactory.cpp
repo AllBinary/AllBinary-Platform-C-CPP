@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/SpinnerAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/SpinnerAI.h")
+#include "org/allbinary/game/ag/ai/SpinnerAI.h"
+#elif __has_include("SpinnerAI.h")
+#include "SpinnerAI.h"
+#endif
 
 
 SpinnerAIFactory::SpinnerAIFactory() {
@@ -91,7 +95,6 @@ SpinnerAIFactory::SpinnerAIFactory() {
                         
                         
                         return new SpinnerAI(direction, ownerLayerInterface, gameInput);
-    
 }
 
 

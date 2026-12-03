@@ -47,4 +47,5 @@ static inline int32_t DamageableInterface_getDamage(void* this, int32_t damageTy
 #define DamageableInterface_getName NamedInterface_getName
 
 
+
 #endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEINTERFACE_H

@@ -30,6 +30,7 @@ void BaseMenuBehavior_register(void) {
     }
     registered = true;
     java_register_class("BaseMenuBehavior", nullptr);
+    java_register_method("BaseMenuBehavior", "<new>", (void*) BaseMenuBehavior_new);
     java_register_method("BaseMenuBehavior", "onDisplayChangeEvent", (void*) BaseMenuBehavior_onDisplayChangeEvent);
     java_register_method("BaseMenuBehavior", "initSpecialPaint", (void*) BaseMenuBehavior_initSpecialPaint);
     java_register_method("BaseMenuBehavior", "initMenu", (void*) BaseMenuBehavior_initMenu);

@@ -156,6 +156,7 @@ void FeaturedAnimationInterfaceFactoryInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("FeaturedAnimationInterfaceFactoryInterfaceFactory", "FeaturedResourceFactory");
+    java_register_method("FeaturedAnimationInterfaceFactoryInterfaceFactory", "<new>", (void*) FeaturedAnimationInterfaceFactoryInterfaceFactory_new);
     java_register_method("FeaturedAnimationInterfaceFactoryInterfaceFactory", "getRectangle", (void*) FeaturedAnimationInterfaceFactoryInterfaceFactory_getRectangle);
     java_register_method("FeaturedAnimationInterfaceFactoryInterfaceFactory", "getRectangleXY", (void*) FeaturedAnimationInterfaceFactoryInterfaceFactory_getRectangleXY);
     java_register_method("FeaturedAnimationInterfaceFactoryInterfaceFactory", "getProcedural", (void*) FeaturedAnimationInterfaceFactoryInterfaceFactory_getProcedural);
@@ -190,9 +191,9 @@ Rectangle* FeaturedAnimationInterfaceFactoryInterfaceFactory_getRectangle(Featur
 // throws Exception
 Rectangle* FeaturedAnimationInterfaceFactoryInterfaceFactory_getRectangleXY(FeaturedAnimationInterfaceFactoryInterfaceFactory* this, const char* resource, int32_t x, int32_t y) {
         PointFactory* pointFactory = PointFactory_getInstance();
-        BasicArrayList* list = FeaturedResourceFactory_getList(this);
+        BasicArrayList* list = FeaturedResourceFactory_getList((void*) this);
         int32_t scale = Integer_intValue(GameConfiguration_getValue(GameConfigurationCentral_getInstance()->SCALE));
-        int32_t size = BasicArrayList_size(FeaturedResourceFactory_getList(this));
+        int32_t size = BasicArrayList_size(FeaturedResourceFactory_getList((void*) this));
         for (int32_t index = 0; index < size; index++) {
             FeatureResourceAnimationInterfaceFactoryInterface* featureInterface = ((FeatureResourceAnimationInterfaceFactoryInterface*) list->objectArray[index]);
             if (GameFeatureControlledInterface_isFeature(featureInterface)) {
@@ -220,9 +221,9 @@ AnimationInterfaceFactoryInterface* FeaturedAnimationInterfaceFactoryInterfaceFa
 
 // throws Exception
 static BasicAnimationInterfaceFactoryInterface* FeaturedAnimationInterfaceFactoryInterfaceFactory_getBasicAnimationInterfaceFactoryInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory* this, const char* resource) {
-        BasicArrayList* list = FeaturedResourceFactory_getList(this);
+        BasicArrayList* list = FeaturedResourceFactory_getList((void*) this);
         BasicArrayList* resourceTypeAvailableList = BasicArrayListD_new();
-        int32_t size = BasicArrayList_size(FeaturedResourceFactory_getList(this));
+        int32_t size = BasicArrayList_size(FeaturedResourceFactory_getList((void*) this));
         FeatureResourceAnimationInterfaceFactoryInterface* featureInterface = nullptr;
         BasicAnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface = nullptr;
         for (int32_t index = 0; index < size; index++) {

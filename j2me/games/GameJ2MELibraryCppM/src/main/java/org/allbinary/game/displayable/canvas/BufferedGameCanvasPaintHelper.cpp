@@ -83,7 +83,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
 
 
 BufferedGameCanvasPaintHelper::BufferedGameCanvasPaintHelper(AllBinaryGameCanvas* gameCanvas) : gameCanvas(NullCanvas::NULL_CANVAS), offScreenImage(std::vector<Image*>(BufferedGameCanvasPaintHelper::MAX_IMAGES)), previousImage(NullImage::NULL_IMAGE), circularIndexUtil(CircularIndexUtil::createInstance(BufferedGameCanvasPaintHelper::MAX_IMAGES)), drawCircularIndexUtil(CircularIndexUtil::createInstanceAt(BufferedGameCanvasPaintHelper::MAX_IMAGES -1, BufferedGameCanvasPaintHelper::MAX_IMAGES)), anchor(Anchor::TOP_LEFT){

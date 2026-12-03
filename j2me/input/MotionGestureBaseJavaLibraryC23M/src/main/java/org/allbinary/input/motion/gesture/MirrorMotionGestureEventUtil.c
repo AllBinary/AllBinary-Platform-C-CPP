@@ -40,6 +40,7 @@ void MirrorMotionGestureEventUtil_register(void) {
     }
     registered = true;
     java_register_class("MirrorMotionGestureEventUtil", nullptr);
+    java_register_method("MirrorMotionGestureEventUtil", "<new>", (void*) MirrorMotionGestureEventUtil_new);
     java_register_method("MirrorMotionGestureEventUtil", "mirrorVerticle", (void*) MirrorMotionGestureEventUtil_mirrorVerticle);
     java_register_method("MirrorMotionGestureEventUtil", "getNewX", (void*) MirrorMotionGestureEventUtil_getNewX);
 }

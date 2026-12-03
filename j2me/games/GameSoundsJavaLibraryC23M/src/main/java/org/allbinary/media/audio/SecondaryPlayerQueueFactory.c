@@ -22,6 +22,7 @@ void SecondaryPlayerQueueFactory_register(void) {
     }
     registered = true;
     java_register_class("SecondaryPlayerQueueFactory", nullptr);
+    java_register_method("SecondaryPlayerQueueFactory", "<new>", (void*) SecondaryPlayerQueueFactory_new);
 }
 
 void SecondaryPlayerQueueFactory_init(SecondaryPlayerQueueFactory* this) {

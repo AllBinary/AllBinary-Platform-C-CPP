@@ -69,6 +69,7 @@ public: ABTextFieldItem(Canvas* canvas, Visitor* visitor, std::string label, std
 
     public: void setForegroundBasicColorP(BasicColor* basicColor);
 
+
 };
 
             

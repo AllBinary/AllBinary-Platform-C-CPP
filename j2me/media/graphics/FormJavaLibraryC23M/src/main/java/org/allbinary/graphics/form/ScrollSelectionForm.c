@@ -272,7 +272,7 @@ int32_t ScrollSelectionForm_getSelectedIndexForPointTempHorizontalDx(ScrollSelec
 
 
 int32_t ScrollSelectionForm_append(ScrollSelectionForm* this, ABCustomItem* item) {
-        return ABCustomForm_append((&this->base), item);
+        return ABCustomForm_append((void*) (&this->base), item);
 }
 
 
@@ -280,7 +280,7 @@ int32_t ScrollSelectionForm_append(ScrollSelectionForm* this, ABCustomItem* item
 ABCustomItem* ScrollSelectionForm_getSelectedItem(ScrollSelectionForm* this, GPoint* point) {
         int32_t index = ScrollSelectionForm_getSelectedIndexForPoint(this, point);
         if (index != -1) {
-            return ABCustomForm_get(this, index);
+            return ABCustomForm_get((void*) this, index);
         } else {
             return ABCustomItem_getNullInstance();
         }
@@ -290,9 +290,9 @@ ABCustomItem* ScrollSelectionForm_getSelectedItem(ScrollSelectionForm* this, GPo
 // throws Exception
 int32_t ScrollSelectionForm_getItemIndex(ScrollSelectionForm* this, ABCustomItem* item) {
         ABCustomItem* nextItem = nullptr;
-        int32_t size = ABCustomForm_size(this);
+        int32_t size = ABCustomForm_size((void*) this);
         for (int32_t index = 0; index < size; index++) {
-            nextItem = ((ABCustomItem*) ABCustomForm_get(this, index));
+            nextItem = ((ABCustomItem*) ABCustomForm_get((void*) this, index));
             if (nextItem == item) {
                 return index;
             }
@@ -309,7 +309,7 @@ int32_t ScrollSelectionForm_getStartIndex(ScrollSelectionForm* this) {
 // throws Exception
 int32_t ScrollSelectionForm_getSelectedIndexForPoint(ScrollSelectionForm* this, GPoint* point) {
         int32_t start = ScrollSelectionForm_getStartIndex(this);
-        int32_t size = ABCustomForm_size(this);
+        int32_t size = ABCustomForm_size((void*) this);
         int32_t dx = ScrollSelectionForm_getDx(this);
         int32_t dy = ScrollSelectionForm_getDy(this);
         FormTypeFactory* formTypeFactory = FormTypeFactory_getInstance();
@@ -326,7 +326,7 @@ int32_t ScrollSelectionForm_getSelectedIndexForPoint(ScrollSelectionForm* this, 
         int32_t height = 0;
         int32_t diffX = 0;
         for (int32_t index = start; index < size; index++) {
-            item = ABCustomForm_get(this, index);
+            item = ABCustomForm_get((void*) this, index);
             width = ABCustomItem_getMinimumWidth(item);
             height = ABCustomItem_getMinimumHeight(item);
             diffX = ItemIndexDx_getDx(this->formTypeItemIndexDx, index, item, dx, dy);
@@ -362,10 +362,10 @@ int32_t ScrollSelectionForm_getSelectedIndexForPoint(ScrollSelectionForm* this, 
 // throws Exception
 int32_t ScrollSelectionForm_processInputKey(ScrollSelectionForm* this, int32_t gameKeyCode) {
         FormTypeFactory* formTypeFactory = FormTypeFactory_getInstance();
-        if (ABCustomForm_size(this) == 0) {
+        if (ABCustomForm_size((void*) this) == 0) {
             return -1;
         }
-        int32_t index = ABCustomForm_getSelectedIndex(this);
+        int32_t index = ABCustomForm_getSelectedIndex((void*) this);
         if (this->base.formType == formTypeFactory->HORIZONTAL_FORM || this->base.formType == formTypeFactory->TEMP_HORIZONTAL_FORM) {
             if (gameKeyCode == (Canvas_staticInit(), Canvas_RIGHT)) {
                 index++;
@@ -382,13 +382,13 @@ int32_t ScrollSelectionForm_processInputKey(ScrollSelectionForm* this, int32_t g
         } else {
             java_throw(java_exception_new("Exception", formTypeFactory->UNK));
         }
-        int32_t max = ABCustomForm_size(this) - 1;
+        int32_t max = ABCustomForm_size((void*) this) - 1;
         if (index < 0) {
-            ABCustomForm_setSelectedIndex(this, 0);
+            ABCustomForm_setSelectedIndex((void*) this, 0);
         } else if (index > max) {
-            ABCustomForm_setSelectedIndex(this, max);
+            ABCustomForm_setSelectedIndex((void*) this, max);
         } else {
-            ABCustomForm_setSelectedIndex(this, index);
+            ABCustomForm_setSelectedIndex((void*) this, index);
         }
         return -1;
 }

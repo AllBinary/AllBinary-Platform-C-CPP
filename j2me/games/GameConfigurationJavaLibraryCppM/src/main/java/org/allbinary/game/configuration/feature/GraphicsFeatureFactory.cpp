@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/GraphicsFeature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/GraphicsFeature.h")
+#include "org/allbinary/game/configuration/feature/GraphicsFeature.h"
+#elif __has_include("GraphicsFeature.h")
+#include "GraphicsFeature.h"
+#endif
 
 auto GraphicsFeatureFactory::instance_owner() -> GraphicsFeatureFactory* { static std::unique_ptr<GraphicsFeatureFactory> value(new GraphicsFeatureFactory()); return value.get(); }
 GraphicsFeatureFactory* GraphicsFeatureFactory::instance = GraphicsFeatureFactory::instance_owner();
@@ -70,7 +74,6 @@ GraphicsFeatureFactory* GraphicsFeatureFactory::instance = GraphicsFeatureFactor
                         
                         
                         return GraphicsFeatureFactory::instance;
-    
 }
 
 

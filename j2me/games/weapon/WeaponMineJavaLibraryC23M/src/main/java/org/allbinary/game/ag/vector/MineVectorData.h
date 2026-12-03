@@ -44,4 +44,5 @@ void MineVectorData_staticInit(void);
 void MineVectorData_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_VECTOR_MINEVECTORDATA_H

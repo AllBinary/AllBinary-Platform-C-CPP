@@ -75,7 +75,6 @@ IntermissionFactory* IntermissionFactory::instance = IntermissionFactory::instan
                         
                         
                         return IntermissionFactory::instance;
-    
 }
 
 

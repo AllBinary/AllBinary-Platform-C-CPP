@@ -41,4 +41,5 @@ static inline void InputMappingInterface_processInputMapping(void* this, GameKey
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPINGINTERFACE_H

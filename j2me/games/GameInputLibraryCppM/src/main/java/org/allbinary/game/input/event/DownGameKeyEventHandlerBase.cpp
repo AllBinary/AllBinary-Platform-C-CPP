@@ -78,8 +78,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/GameKeyEvent.h"
+        #if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#elif __has_include("GameKeyEvent.h")
+#include "GameKeyEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventListenerInterface.h")
 #include "org/allbinary/game/input/event/DownGameKeyEventListenerInterface.h"
+#elif __has_include("DownGameKeyEventListenerInterface.h")
+#include "DownGameKeyEventListenerInterface.h"
+#endif
 
 
 DownGameKeyEventHandlerBase::DownGameKeyEventHandlerBase() : list(new BasicArrayListD()){
@@ -130,7 +138,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {
@@ -216,7 +224,6 @@ index++;
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

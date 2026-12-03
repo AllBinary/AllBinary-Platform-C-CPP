@@ -69,6 +69,7 @@ public: ObjectPermutationVisitor(std::vector<Object*> data);
 
     public: void print(std::vector<Object*> data, StringMaker* stringBuilder);
 
+
 };
 
             

@@ -16,9 +16,6 @@ typedef struct Graphics Graphics;
 typedef struct BaseGameStatistics BaseGameStatistics;
 typedef struct GameStatisticsFactory GameStatisticsFactory;
 #include "javax/microedition/lcdui/Canvas.h"
-#if __has_include("org/allbinary/canvas/BaseGameStatistics.h")
-#include "org/allbinary/canvas/BaseGameStatistics.h"
-#endif
 
 //J2MEForJ2ME
 typedef struct NullDisplayable NullDisplayable;
@@ -191,6 +188,10 @@ void NullDisplayable_paint(NullDisplayable* this, Graphics* graphics);
 void NullDisplayable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullDisplayable_register(void);
+
+#if __has_include("org/allbinary/canvas/BaseGameStatistics.h")
+#include "org/allbinary/canvas/BaseGameStatistics.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H

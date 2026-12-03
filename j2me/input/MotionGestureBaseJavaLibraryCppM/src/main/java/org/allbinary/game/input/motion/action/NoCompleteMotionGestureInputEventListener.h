@@ -73,6 +73,7 @@ private: NoCompleteMotionGestureInputEventListener();
 
     public: void onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEvent* completeMotionGestureInputEvent);
 
+
 };
 
             

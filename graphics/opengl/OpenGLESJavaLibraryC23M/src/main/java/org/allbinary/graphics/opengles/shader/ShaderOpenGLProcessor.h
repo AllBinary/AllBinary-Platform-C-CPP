@@ -13,7 +13,11 @@
 #include "allbinary_java.h"
 typedef struct GL10 GL10;
 typedef struct OpenGLProcessor OpenGLProcessor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ShaderOpenGLProcessor ShaderOpenGLProcessor;
 struct ShaderOpenGLProcessor {
@@ -43,3 +47,13 @@ void ShaderOpenGLProcessor_register(void);
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADEROPENGLPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADEROPENGLPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADEROPENGLPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADEROPENGLPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -66,7 +66,6 @@ ErrorData* ErrorData::instance = ErrorData::instance_owner();
                         
                         
                         return ErrorData::instance;
-    
 }
 
 

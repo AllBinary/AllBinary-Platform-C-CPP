@@ -78,7 +78,6 @@ this->motionGestureAction= commandAction;
                         
                         
                         return this->list;
-    
 }
 
 
@@ -96,7 +95,6 @@ this->list= list;
                         
                         
                         return this->motionGestureAction;
-    
 }
 
 
@@ -121,14 +119,13 @@ this->motionGestureAction= commandAction;
                         
                         
                         return false;
-    
 
                                     }
                                 
 
 
 
-
+        
                         for (
     int32_t i = size -1;i >= 0; i--)
         {
@@ -143,7 +140,6 @@ this->motionGestureAction= commandAction;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -156,7 +152,6 @@ this->motionGestureAction= commandAction;
                         
                         
                         return true;
-    
 }
 
 

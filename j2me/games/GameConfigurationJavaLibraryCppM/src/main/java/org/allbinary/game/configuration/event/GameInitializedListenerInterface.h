@@ -51,7 +51,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameInitializedEvent;
+        #if !__has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h") && __has_include("GameInitializedEvent.h")
+#include "GameInitializedEvent.h"
+#else
+class GameInitializedEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchScreenTypesFactory;
+        #if !__has_include("org/allbinary/input/motion/button/TouchScreenTypesFactory.h") && __has_include("TouchScreenTypesFactory.h")
+#include "TouchScreenTypesFactory.h"
+#else
+class TouchScreenTypesFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchScreenType.h") && __has_include("TouchScreenType.h")
+#include "TouchScreenType.h"
+#else
 class TouchScreenType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

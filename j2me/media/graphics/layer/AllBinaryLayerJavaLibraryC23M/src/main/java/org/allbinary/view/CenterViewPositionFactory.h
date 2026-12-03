@@ -45,4 +45,5 @@ void CenterViewPositionFactory_staticInit(void);
 void CenterViewPositionFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VIEW_CENTERVIEWPOSITIONFACTORY_H

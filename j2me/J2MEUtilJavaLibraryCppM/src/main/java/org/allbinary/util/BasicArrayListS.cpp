@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/util/BasicArrayList.h"
+        #if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#elif __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#endif
 
 
 BasicArrayListS::BasicArrayListS(int32_t size) : BasicArrayList(NullUtil::getInstance()->NULL_OBJECT_ARRAY){

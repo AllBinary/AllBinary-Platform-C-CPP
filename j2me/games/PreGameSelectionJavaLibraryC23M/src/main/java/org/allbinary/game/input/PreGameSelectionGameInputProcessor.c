@@ -158,25 +158,6 @@
 #endif
 
 
-typedef struct PreGameSelectionRunnable PreGameSelectionRunnable;
-struct PreGameSelectionRunnable {
-    ABRunnable base;
-    PreGameSelectionGameInputProcessor* inputProcessor;
-};
-
-
-PreGameSelectionRunnable* PreGameSelectionRunnable_new(PreGameSelectionGameInputProcessor* inputProcessor);
-    
-void PreGameSelectionRunnable_init(PreGameSelectionRunnable* this, PreGameSelectionGameInputProcessor* inputProcessor);
-    
-void PreGameSelectionRunnable_run(PreGameSelectionRunnable* this);
-#define PreGameSelectionRunnable_new1 PreGameSelectionRunnable_new
-#define PreGameSelectionRunnable_init1 PreGameSelectionRunnable_init
-// Runs the Java static initialization of the class once. Reads of its static fields call it first.
-void PreGameSelectionRunnable_staticInit(void);
-// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
-void PreGameSelectionRunnable_register(void);
-
 
 
 
@@ -218,7 +199,7 @@ static void PreGameSelectionGameInputProcessor_initFields(PreGameSelectionGameIn
     
     
     
-    this->abRunnable = PreGameSelectionRunnable_new(this);
+    this->abRunnable = JAVA_WITH_OUTER(this, PreGameSelectionRunnable_new, this);
 }
 
 
@@ -327,6 +308,7 @@ static void PreGameSelectionRunnable_initFields(PreGameSelectionRunnable* this) 
 
     void PreGameSelectionRunnable_init(PreGameSelectionRunnable* this, PreGameSelectionGameInputProcessor* inputProcessor) {
     PreGameSelectionRunnable_register();
+    this->outer_this = java_outer_take();
     ABRunnable_init(&this->base);
         PreGameSelectionRunnable_initFields(this);
             this->inputProcessor = inputProcessor;

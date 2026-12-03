@@ -228,7 +228,6 @@ LinuxHardware::LinuxHardware(){
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -240,7 +239,6 @@ LinuxHardware::LinuxHardware(){
                         
                         
                         return true;
-    
 }
 
 
@@ -252,7 +250,6 @@ LinuxHardware::LinuxHardware(){
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 
@@ -264,7 +261,6 @@ LinuxHardware::LinuxHardware(){
                         
                         
                         return false;
-    
 }
 
 

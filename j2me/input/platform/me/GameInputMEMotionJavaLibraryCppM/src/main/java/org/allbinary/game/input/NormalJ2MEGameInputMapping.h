@@ -52,7 +52,11 @@ class InputToGameKeyMapping;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/J2MEGameInputMapping.h"
+#if !__has_include("org/allbinary/game/input/NormalJ2MEDefaultGameInputMapping.h") && __has_include("NormalJ2MEDefaultGameInputMapping.h")
+#include "NormalJ2MEDefaultGameInputMapping.h"
+#else
 class NormalJ2MEDefaultGameInputMapping;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -65,6 +69,7 @@ class NormalJ2MEGameInputMapping: public J2MEGameInputMapping {
     public: NormalJ2MEGameInputMapping();
         
     /*protected*/ public: InputToGameKeyMapping* getDefault();
+
 
 };
 

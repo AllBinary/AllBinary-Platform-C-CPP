@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/vector/LineAnimation.h"
+        #if __has_include("org/allbinary/animation/vector/LineAnimation.h")
+#include "org/allbinary/animation/vector/LineAnimation.h"
+#elif __has_include("LineAnimation.h")
+#include "LineAnimation.h"
+#endif
 
 
 LineAnimationFactory::LineAnimationFactory(BasicColor* basicColor){
@@ -87,7 +91,6 @@ this->basicColor= basicColor;
                         
                         
                         return new LineAnimation(this->basicColor);
-    
 }
 
 

@@ -55,8 +55,16 @@ class AllBinaryLayerManager;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameInputLayerManager;
+        #if !__has_include("org/allbinary/game/input/GameInputLayerManager.h") && __has_include("GameInputLayerManager.h")
+#include "GameInputLayerManager.h"
+#else
+class GameInputLayerManager;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputInterface.h") && __has_include("GameInputInterface.h")
+#include "GameInputInterface.h"
+#else
 class GameInputInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +79,7 @@ public: GameInputLayerProcessor();
     public: void processAt(AllBinaryLayerManager* allBinaryLayerManager, AllBinaryLayer* layerInterface, int32_t index);
 
     public: bool isProcessorLayer(AllBinaryLayer* layerInterface);
+
 
 };
 

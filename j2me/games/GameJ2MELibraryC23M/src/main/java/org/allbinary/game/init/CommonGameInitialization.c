@@ -64,8 +64,8 @@ CommonGameInitialization* CommonGameInitialization_new(ResourceInitialization** 
 void CommonGameInitialization_initMethod(CommonGameInitialization* this, AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, int32_t level) {
         BaseGameInitialization_initMethod((&this->base), abeClientInformation, commandListener, level);
         ResourceLoadingLevelFactory* resourceLoadingLevelFactory = ResourceLoadingLevelFactory_getInstance();
-        if (!BaseGameInitialization_isGameInitialized(this) && level == ResourceLoadingLevel_getLevel(resourceLoadingLevelFactory->LOAD_ALL)) {
-            BaseGameInitialization_setGameInitialized(this, true);
+        if (!BaseGameInitialization_isGameInitialized((void*) this) && level == ResourceLoadingLevel_getLevel(resourceLoadingLevelFactory->LOAD_ALL)) {
+            BaseGameInitialization_setGameInitialized((void*) this, true);
             ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
             SmallIntegerSingletonFactory_initMethod(SmallIntegerSingletonFactory_getInstance());
             ProgressCanvas_addNormalPortion(progressCanvas, 50, "Integers");

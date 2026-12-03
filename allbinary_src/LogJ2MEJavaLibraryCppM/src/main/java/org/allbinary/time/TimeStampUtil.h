@@ -35,7 +35,7 @@
             #include "java/lang/Object.h"
         
 #include <java/util/Calendar.h>
-//#include <java/util/Date.h>
+#include <java/util/Date.h>
 
 
 
@@ -85,7 +85,9 @@ private: TimeStampUtil();
         #if __has_include(<java/util/Calendar.h>)
 #include <java/util/Calendar.h>
 #endif
-
+#if __has_include(<java/util/Date.h>)
+#include <java/util/Date.h>
+#endif
 
         #endif
     

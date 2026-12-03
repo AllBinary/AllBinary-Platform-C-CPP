@@ -23,6 +23,7 @@ void PlatformAssetManager_register(void) {
     }
     registered = true;
     java_register_class("PlatformAssetManager", nullptr);
+    java_register_method("PlatformAssetManager", "<new>", (void*) PlatformAssetManager_new);
     java_register_method("PlatformAssetManager", "getResourceAsStream", (void*) PlatformAssetManager_getResourceAsStream);
 }
 

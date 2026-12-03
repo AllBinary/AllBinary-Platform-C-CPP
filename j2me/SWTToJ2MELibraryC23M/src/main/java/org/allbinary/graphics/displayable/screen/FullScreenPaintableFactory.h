@@ -27,9 +27,10 @@
 #include "allbinary_java.h"
 typedef struct FullScreenPaintable FullScreenPaintable;
 typedef struct Paintable Paintable;
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FullScreenPaintableFactory FullScreenPaintableFactory;
 struct FullScreenPaintableFactory {
@@ -48,3 +49,15 @@ void FullScreenPaintableFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_FULLSCREENPAINTABLEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_FULLSCREENPAINTABLEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_FULLSCREENPAINTABLEFACTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_FULLSCREENPAINTABLEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

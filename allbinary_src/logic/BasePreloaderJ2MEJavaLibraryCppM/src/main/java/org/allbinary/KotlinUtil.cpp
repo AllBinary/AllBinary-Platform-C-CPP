@@ -56,7 +56,6 @@ KotlinUtil::KotlinUtil() {
                         
                         
                         return false;
-    
 }
 
 
@@ -68,7 +67,6 @@ KotlinUtil::KotlinUtil() {
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 

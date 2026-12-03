@@ -24,6 +24,7 @@ void NoBasicConstantVelocityMovement_register(void) {
     }
     registered = true;
     java_register_class("NoBasicConstantVelocityMovement", "BasicConstantVelocityMovement");
+    java_register_method("NoBasicConstantVelocityMovement", "<new>", (void*) NoBasicConstantVelocityMovement_new);
     java_register_method("NoBasicConstantVelocityMovement", "process", (void*) NoBasicConstantVelocityMovement_process);
 }
 

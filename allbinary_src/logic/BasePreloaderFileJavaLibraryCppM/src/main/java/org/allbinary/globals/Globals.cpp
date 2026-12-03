@@ -74,8 +74,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/globals/AppUrlGlobals.h"
+        #if __has_include("org/allbinary/globals/AppUrlGlobals.h")
+#include "org/allbinary/globals/AppUrlGlobals.h"
+#elif __has_include("AppUrlGlobals.h")
+#include "AppUrlGlobals.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
 #include "org/allbinary/globals/URLGLOBALS.h"
+#elif __has_include("URLGLOBALS.h")
+#include "URLGLOBALS.h"
+#endif
 
 auto Globals::instance_owner() -> Globals* { static std::unique_ptr<Globals> value(new Globals()); return value.get(); }
 Globals* Globals::instance = Globals::instance_owner();
@@ -88,7 +96,6 @@ Globals* Globals::instance = Globals::instance_owner();
                         
                         
                         return Globals::instance;
-    
 }
 
 
@@ -126,7 +133,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, commonStrings->INIT
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;
     
 
-                        if(stringValidationUtil->isEmpty(pathString))
+                        if(JavaString::isEmpty(stringValidationUtil, pathString))
                         
                                     {
                                     stringBuffer->delete_(0, stringBuffer->length());

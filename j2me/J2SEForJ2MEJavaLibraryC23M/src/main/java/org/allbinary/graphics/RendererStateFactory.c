@@ -25,6 +25,7 @@ void RendererStateFactory_register(void) {
     }
     registered = true;
     java_register_class("RendererStateFactory", nullptr);
+    java_register_method("RendererStateFactory", "<new>", (void*) RendererStateFactory_new);
     java_register_method("RendererStateFactory", "setLoaded", (void*) RendererStateFactory_setLoaded);
     java_register_method("RendererStateFactory", "isLoaded", (void*) RendererStateFactory_isLoaded);
     java_register_method("RendererStateFactory", "setSurfaceChanged", (void*) RendererStateFactory_setSurfaceChanged);

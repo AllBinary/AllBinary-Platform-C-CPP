@@ -18,6 +18,7 @@ void ABPriorityQueue_register(void) {
     }
     registered = true;
     java_register_class("ABPriorityQueue", "PriorityQueue");
+    java_register_method("ABPriorityQueue", "<new>", (void*) ABPriorityQueue_new);
 }
 
 void ABPriorityQueue_init(ABPriorityQueue* this) {

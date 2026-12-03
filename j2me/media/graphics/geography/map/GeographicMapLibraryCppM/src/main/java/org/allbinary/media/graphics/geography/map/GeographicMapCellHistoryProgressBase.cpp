@@ -68,7 +68,6 @@ GeographicMapCellHistoryProgressBase* GeographicMapCellHistoryProgressBase::inst
                         
                         
                         return GeographicMapCellHistoryProgressBase::instance;
-    
 }
 
 

@@ -19,6 +19,7 @@ void Display_register(void) {
     }
     registered = true;
     java_register_class("Display", nullptr);
+    java_register_method("Display", "<new>", (void*) Display_new);
     java_register_method("Display", "sleep", (void*) Display_sleep);
 }
 

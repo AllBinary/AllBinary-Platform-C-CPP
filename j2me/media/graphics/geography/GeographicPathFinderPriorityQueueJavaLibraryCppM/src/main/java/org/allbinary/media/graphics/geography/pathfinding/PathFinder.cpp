@@ -105,11 +105,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#elif __has_include("GeographicPathFinderBase.h")
+#include "GeographicPathFinderBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost.h"
+#elif __has_include("PathFindingNodeCost.h")
+#include "PathFindingNodeCost.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#elif __has_include("PathFindingNodeCostInfo.h")
+#include "PathFindingNodeCostInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#elif __has_include("PathFindingNode.h")
+#include "PathFindingNode.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#elif __has_include("MultipassState.h")
+#include "MultipassState.h"
+#endif
 
 
 PathFinder::PathFinder() : logUtil(LogUtil::getInstance()), basicArrayListUtil(BasicArrayListUtil::getInstance()), mathUtil(MathUtil::getInstance()), openPriorityQueue(new ABPriorityQueue<PathFindingNodeCost*>()), closedSet(new ABHashSet<PathFindingNodeCost*>()), geographicMapInterface(NullUtil::getInstance()->NULL_OBJECT), costArray(PathFindingNodeCost::NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY) {
@@ -118,7 +138,7 @@ PathFinder::PathFinder() : logUtil(LogUtil::getInstance()), basicArrayListUtil(B
                 //@Throws(Exception.constructor)
             
     auto PathFinder::init(BasicGeographicMap* geographicMapInterface) -> void{
-this->geographicMapInterface= geographicMapInterface;
+this->geographicMapInterface= JavaBoxes::toObject(geographicMapInterface);
     
 
     AllBinaryTiledLayer* tiledLayer = geographicMapInterface->getAllBinaryTiledLayer();;
@@ -140,14 +160,14 @@ this->costArray= std::vector<std::vector<PathFindingNodeCost*>>(tiledLayer->getC
 
 
 
-
+        
                         for (
     int32_t column = 0;column < sizeX; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < sizeY; row++)
         {
@@ -178,7 +198,6 @@ this->costArray[column][row]= node;
                         
                         
                         return this->search(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(0)), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(0)));;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -195,7 +214,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "search", &e);
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 }
 
 }
@@ -233,7 +251,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "search", &e);
                         
                         
                         return this->searchN(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(0)), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(0)), multipassState);;
-    
 
                                     }
                                 
@@ -244,7 +261,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "search", &e);
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 }
 
 
@@ -266,7 +282,6 @@ pathList->add(list);
                         
                         
                         return pathList;
-    
 }
 
 
@@ -297,7 +312,6 @@ this->findPathStart(startPathFindingNode->geographicMapCellPosition, endPathFind
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 
                                     }
                                 
@@ -317,7 +331,6 @@ multipassState->step= 0;
                         
                         
                         return pathList;
-    
 }
 
 
@@ -349,14 +362,14 @@ this->closedSet->clear();
 
 
 
-
+        
                         for (
     int32_t column = 0;column < sizeX; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < sizeY; row++)
         {
@@ -410,7 +423,6 @@ this->closedSet->add(current);
                         
                         
                         return this->extractPath(start, current);;
-    
 
                                     }
                                 
@@ -426,14 +438,14 @@ this->closedSet->add(current);
 
 
 
-
+        
                         for (
     int32_t column = current->geographicMapCellPosition->getColumn() -1;column < current->geographicMapCellPosition->getColumn() +2; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = current->geographicMapCellPosition->getRow() -1;row < current->geographicMapCellPosition->getRow() +2; row++)
         {
@@ -494,7 +506,7 @@ neighbor->parent= current;
 
 }
 
-        while(!this->openPriorityQueue->isEmpty());
+        while(!JavaString::isEmpty(this->openPriorityQueue));
     
 
 
@@ -532,14 +544,14 @@ this->closedSet->clear();
 
 
 
-
+        
                         for (
     int32_t column = 0;column < sizeX; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < sizeY; row++)
         {
@@ -604,7 +616,6 @@ this->closedSet->add(current);
                         
                         
                         return this->extractPath(start, current);;
-    
 
                                     }
                                 
@@ -620,14 +631,14 @@ this->closedSet->add(current);
 
 
 
-
+        
                         for (
     int32_t column = current->geographicMapCellPosition->getColumn() -1;column < current->geographicMapCellPosition->getColumn() +2; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = current->geographicMapCellPosition->getRow() -1;row < current->geographicMapCellPosition->getRow() +2; row++)
         {
@@ -699,13 +710,12 @@ total++;
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 
                                     }
                                 
 }
 
-        while(!this->openPriorityQueue->isEmpty());
+        while(!JavaString::isEmpty(this->openPriorityQueue));
     
 
 
@@ -739,7 +749,6 @@ this->basicArrayListUtil->reverse(path);
                         
                         
                         return path;
-    
 }
 
 

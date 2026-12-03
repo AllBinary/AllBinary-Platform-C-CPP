@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class WaypointInfoHudPaintable;
+        #if !__has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h") && __has_include("WaypointInfoHudPaintable.h")
+#include "WaypointInfoHudPaintable.h"
+#else
+class WaypointInfoHudPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

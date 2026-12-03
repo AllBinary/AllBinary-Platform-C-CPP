@@ -56,7 +56,11 @@ class AllBinaryLayerFactoryInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PointsLayer;
+        #if !__has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayer.h") && __has_include("PointsLayer.h")
+#include "PointsLayer.h"
+#else
+class PointsLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,7 @@ public: PointsLayerCircularStaticPool(AllBinaryLayerFactoryInterface* allbinaryL
                 //@Throws(Exception.constructor)
             
     public: void visit(AllBinaryLayer* sourceLayerInterface);
+
 
 };
 

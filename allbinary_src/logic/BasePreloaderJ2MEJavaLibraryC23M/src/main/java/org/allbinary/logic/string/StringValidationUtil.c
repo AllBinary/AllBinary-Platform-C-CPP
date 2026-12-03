@@ -32,6 +32,7 @@ void StringValidationUtil_register(void) {
     }
     registered = true;
     java_register_class("StringValidationUtil", nullptr);
+    java_register_method("StringValidationUtil", "<new>", (void*) StringValidationUtil_new);
     java_register_method("StringValidationUtil", "containsSpaces", (void*) StringValidationUtil_containsSpaces);
     java_register_method("StringValidationUtil", "isNumber", (void*) StringValidationUtil_isNumber);
     java_register_method("StringValidationUtil", "isNumberFromChar", (void*) StringValidationUtil_isNumberFromChar);

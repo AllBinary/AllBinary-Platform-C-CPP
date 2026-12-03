@@ -70,7 +70,11 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Input;
+        #if !__has_include("org/allbinary/game/input/Input.h") && __has_include("Input.h")
+#include "Input.h"
+#else
+class Input;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -89,6 +93,7 @@ public: InputPersistance(std::string name);
                 //@Throws(Exception.constructor)
             
     public: void save(AbeClientInformationInterface* abeClientInformation, ABHashtable<Object*, Object*>* hashtable);
+
 
 };
 

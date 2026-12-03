@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h")
+#include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+#elif __has_include("InputMappingEventListenerInterface.h")
+#include "InputMappingEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h")
 #include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
+#elif __has_include("InputMappingEvent.h")
+#include "InputMappingEvent.h"
+#endif
 
 auto InputMappingEventHandler::gameKeyEventHandler_owner() -> InputMappingEventHandler* { static std::unique_ptr<InputMappingEventHandler> value(new InputMappingEventHandler()); return value.get(); }
 InputMappingEventHandler* InputMappingEventHandler::gameKeyEventHandler = InputMappingEventHandler::gameKeyEventHandler_owner();
@@ -81,7 +89,6 @@ InputMappingEventHandler::InputMappingEventHandler(){
                         
                         
                         return InputMappingEventHandler::gameKeyEventHandler;
-    
 }
 
 

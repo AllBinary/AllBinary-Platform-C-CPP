@@ -68,7 +68,6 @@ SystemProperties* SystemProperties::instance = SystemProperties::instance_owner(
                         
                         
                         return SystemProperties::instance;
-    
 }
 
 
@@ -84,7 +83,6 @@ SystemProperties::SystemProperties(){
                         
                         
                         return System.getProperty(this->OS_NAME);;
-    
 }
 
 
@@ -96,7 +94,6 @@ SystemProperties::SystemProperties(){
                         
                         
                         return System.getProperty(this->OS_ARCH);;
-    
 }
 
 
@@ -108,7 +105,6 @@ SystemProperties::SystemProperties(){
                         
                         
                         return System.getProperty(this->OS_VERSION);;
-    
 }
 
 
@@ -120,7 +116,6 @@ SystemProperties::SystemProperties(){
                         
                         
                         return System.getProperty(this->USER_HOME);;
-    
 }
 
 

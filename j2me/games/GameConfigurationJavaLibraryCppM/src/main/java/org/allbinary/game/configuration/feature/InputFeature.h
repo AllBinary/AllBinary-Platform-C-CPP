@@ -60,6 +60,7 @@ class InputFeature: public Feature {
 
 public: InputFeature(std::string name);
 
+
 };
 
             

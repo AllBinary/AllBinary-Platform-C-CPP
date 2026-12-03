@@ -85,6 +85,7 @@ private: FullScreenPaintable();
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

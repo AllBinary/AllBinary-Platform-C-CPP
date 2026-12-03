@@ -66,7 +66,6 @@ FileExtensionData* FileExtensionData::instance = FileExtensionData::instance_own
                         
                         
                         return FileExtensionData::instance;
-    
 }
 
 

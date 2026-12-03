@@ -75,6 +75,7 @@ public: PreGameLockablePaintable(ScrollCurrentSelectionForm* paintableForm, int3
 
     /*protected*/ public: ScrollCurrentSelectionForm* getPaintableForm();
 
+
 };
 
             

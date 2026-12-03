@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollisionType.h"
+        #if __has_include("org/allbinary/game/collision/CollisionType.h")
+#include "org/allbinary/game/collision/CollisionType.h"
+#elif __has_include("CollisionType.h")
+#include "CollisionType.h"
+#endif
 
 //Interface - declared in the header
 

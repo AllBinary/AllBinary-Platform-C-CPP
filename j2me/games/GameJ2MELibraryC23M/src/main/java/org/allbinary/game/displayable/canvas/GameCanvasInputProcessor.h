@@ -41,35 +41,8 @@ typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct LogUtil LogUtil;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct StringMaker StringMaker;
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
 #include "org/allbinary/game/input/InputProcessor.h"
-#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/DownKeyEventHandler.h")
-#include "org/allbinary/game/input/event/DownKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
-#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
-#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
-#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
-#endif
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct GameCanvasInputProcessor GameCanvasInputProcessor;
 struct GameCanvasInputProcessor {
@@ -100,6 +73,34 @@ void GameCanvasInputProcessor_keyReleasedByDevice(GameCanvasInputProcessor* this
 void GameCanvasInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameCanvasInputProcessor_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownKeyEventHandler.h")
+#include "org/allbinary/game/input/event/DownKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
+#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
+#include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASINPUTPROCESSOR_H

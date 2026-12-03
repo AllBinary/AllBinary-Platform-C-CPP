@@ -51,4 +51,5 @@ void MultitouchReleaseHelper_staticInit(void);
 void MultitouchReleaseHelper_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_MULTITOUCHRELEASEHELPER_H

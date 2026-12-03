@@ -81,7 +81,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/KeyPressesAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/KeyPressesAI.h")
+#include "org/allbinary/game/ag/ai/KeyPressesAI.h"
+#elif __has_include("KeyPressesAI.h")
+#include "KeyPressesAI.h"
+#endif
 
 
 MultiKeyPressesAI::MultiKeyPressesAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : KeyPressesAI(hashtable, ownerLayerInterface, gameInput), toggleTimeHelper(new TimeDelayHelper(600)), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()){
@@ -121,7 +125,7 @@ this->update();
                                     
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -146,7 +150,7 @@ this->update();
                             
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

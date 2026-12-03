@@ -35,9 +35,6 @@ typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct GameGraphicsResourceUtil GameGraphicsResourceUtil;
 struct GameGraphicsResourceUtil {
@@ -64,6 +61,10 @@ const char* GameGraphicsResourceUtil_getName(GameGraphicsResourceUtil* this);
 void GameGraphicsResourceUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameGraphicsResourceUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_GAMEGRAPHICSRESOURCEUTIL_H

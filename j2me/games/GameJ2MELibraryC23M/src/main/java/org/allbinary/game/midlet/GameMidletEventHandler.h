@@ -82,4 +82,5 @@ void GameMidletEventHandler_staticInit(void);
 void GameMidletEventHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_GAMEMIDLETEVENTHANDLER_H

@@ -95,6 +95,7 @@ public: NoZBasicConstantVelocityMovement(BasicDecimal* basicDecimal, BasicVeloci
 
     /*protected*/ public: BasicDecimal* getSpeedBasicDecimal();
 
+
 };
 
             

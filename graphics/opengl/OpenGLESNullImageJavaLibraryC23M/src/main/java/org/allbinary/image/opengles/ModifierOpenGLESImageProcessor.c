@@ -22,6 +22,7 @@ void ModifierOpenGLESImageProcessor_register(void) {
     }
     registered = true;
     java_register_class("ModifierOpenGLESImageProcessor", "OpenGLESImageProcessor");
+    java_register_method("ModifierOpenGLESImageProcessor", "<new>", (void*) ModifierOpenGLESImageProcessor_new);
 }
 
 void ModifierOpenGLESImageProcessor_init(ModifierOpenGLESImageProcessor* this) {

@@ -98,6 +98,7 @@ public: HelpPaintable(std::string title, BasicColor* backgroundBasicColor, Basic
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

@@ -86,4 +86,5 @@ void CollidableCharacterBehavior_staticInit(void);
 void CollidableCharacterBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_COLLIDABLECHARACTERBEHAVIOR_H

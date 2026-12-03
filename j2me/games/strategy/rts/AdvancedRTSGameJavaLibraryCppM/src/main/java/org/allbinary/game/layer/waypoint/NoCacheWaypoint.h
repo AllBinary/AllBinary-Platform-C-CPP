@@ -121,6 +121,7 @@ public: NoCacheWaypoint(PathFindingLayerInterface* ownerLayer, Sound* sound);
             
     public: void visit(PathFindingLayerInterface* unitLayer);
 
+
 };
 
             

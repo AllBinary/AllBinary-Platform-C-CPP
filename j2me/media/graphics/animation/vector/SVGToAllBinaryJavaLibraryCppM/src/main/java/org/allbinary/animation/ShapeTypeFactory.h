@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ShapeType;
+        #if !__has_include("org/allbinary/animation/ShapeType.h") && __has_include("ShapeType.h")
+#include "ShapeType.h"
+#else
+class ShapeType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,10 +71,6 @@ class ShapeTypeFactory
 
     public: static ShapeTypeFactory* getInstance();
 
-
-            
-    public: ShapeTypeFactory();
-        
     public: const std::string KEY_LINE = "line";
 
     public: const std::string KEY_CIRCLE = "circle";
@@ -84,6 +84,8 @@ class ShapeTypeFactory
     public: ShapeType* CIRCLE;
 
     public: ShapeType* RECTANGLE;
+
+public: ShapeTypeFactory();
 
 };
 

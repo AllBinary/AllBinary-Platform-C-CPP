@@ -54,7 +54,11 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TechEventListenerInterface;
+        #if !__has_include("org/allbinary/game/rts/technology/event/TechEventListenerInterface.h") && __has_include("TechEventListenerInterface.h")
+#include "TechEventListenerInterface.h"
+#else
+class TechEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -72,6 +76,7 @@ private: TechEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

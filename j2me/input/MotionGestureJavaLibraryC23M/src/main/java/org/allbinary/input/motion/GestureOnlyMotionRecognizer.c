@@ -29,6 +29,7 @@ void GestureOnlyMotionRecognizer_register(void) {
     }
     registered = true;
     java_register_class("GestureOnlyMotionRecognizer", "MotionRecognizer");
+    java_register_method("GestureOnlyMotionRecognizer", "<new>", (void*) GestureOnlyMotionRecognizer_new);
     java_register_method("GestureOnlyMotionRecognizer", "processStartMotionEvent", (void*) GestureOnlyMotionRecognizer_processStartMotionEvent);
     java_register_method("GestureOnlyMotionRecognizer", "processEndMotionEvent", (void*) GestureOnlyMotionRecognizer_processEndMotionEvent);
     java_register_method("GestureOnlyMotionRecognizer", "processDraggedMotionEvent", (void*) GestureOnlyMotionRecognizer_processDraggedMotionEvent);

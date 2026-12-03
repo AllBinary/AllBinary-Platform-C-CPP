@@ -41,9 +41,6 @@ typedef struct HashtableUtil HashtableUtil;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
 #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
-#if __has_include("org/allbinary/util/HashtableUtil.h")
-#include "org/allbinary/util/HashtableUtil.h"
-#endif
 
 //GameInputNoPersistanceLibrary
 typedef struct InputPersistance InputPersistance;
@@ -87,6 +84,10 @@ void InputPersistance_save(InputPersistance* this, AbeClientInformationInterface
 void InputPersistance_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputPersistance_register(void);
+
+#if __has_include("org/allbinary/util/HashtableUtil.h")
+#include "org/allbinary/util/HashtableUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_INPUTPERSISTANCE_H

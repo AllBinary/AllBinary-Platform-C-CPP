@@ -35,4 +35,5 @@ struct IndexedAnimationInterfaceCompositeInterface {
 void IndexedAnimationInterfaceCompositeInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_INDEXEDANIMATIONINTERFACECOMPOSITEINTERFACE_H

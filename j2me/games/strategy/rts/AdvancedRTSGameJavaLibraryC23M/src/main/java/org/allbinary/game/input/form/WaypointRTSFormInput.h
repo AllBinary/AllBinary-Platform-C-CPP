@@ -65,16 +65,11 @@ typedef struct GeographicMapCellType GeographicMapCellType;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
 typedef struct DropCellPositionHistory DropCellPositionHistory;
 typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellTypeFactory;
-#if __has_include("org/allbinary/game/layer/RTSLayerEvent.h")
-#include "org/allbinary/game/layer/RTSLayerEvent.h"
-#endif
-#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
-#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
-#endif
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WaypointRTSFormInput WaypointRTSFormInput;
 struct WaypointRTSFormInput {
@@ -158,3 +153,22 @@ void WaypointRTSFormInput_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_FORM_WAYPOINTRTSFORMINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_FORM_WAYPOINTRTSFORMINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_FORM_WAYPOINTRTSFORMINPUT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+
+#if __has_include("org/allbinary/game/layer/RTSLayerEvent.h")
+#include "org/allbinary/game/layer/RTSLayerEvent.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_WAYPOINTRTSFORMINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

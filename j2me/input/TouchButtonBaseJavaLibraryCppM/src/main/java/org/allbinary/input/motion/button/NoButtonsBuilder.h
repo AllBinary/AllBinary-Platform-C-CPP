@@ -71,6 +71,7 @@ class NoButtonsBuilder: public BaseTouchInput {
 
     public: BasicArrayList* getList();
 
+
 };
 
             

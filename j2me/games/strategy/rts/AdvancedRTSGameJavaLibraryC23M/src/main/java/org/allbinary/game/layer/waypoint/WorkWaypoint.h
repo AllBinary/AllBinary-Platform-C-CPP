@@ -36,8 +36,12 @@ typedef struct UnitWaypointBehavior UnitWaypointBehavior;
 typedef struct WorkSound WorkSound;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "org/allbinary/game/layer/waypoint/Waypoint.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WorkWaypoint WorkWaypoint;
 struct WorkWaypoint {
@@ -119,3 +123,14 @@ void WorkWaypoint_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WORKWAYPOINT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WORKWAYPOINT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WORKWAYPOINT_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "org/allbinary/game/layer/waypoint/Waypoint.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WORKWAYPOINT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

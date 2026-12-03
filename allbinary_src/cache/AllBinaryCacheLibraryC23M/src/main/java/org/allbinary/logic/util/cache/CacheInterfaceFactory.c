@@ -23,6 +23,7 @@ void CacheInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("CacheInterfaceFactory", nullptr);
+    java_register_method("CacheInterfaceFactory", "<new>", (void*) CacheInterfaceFactory_new);
 }
 
 

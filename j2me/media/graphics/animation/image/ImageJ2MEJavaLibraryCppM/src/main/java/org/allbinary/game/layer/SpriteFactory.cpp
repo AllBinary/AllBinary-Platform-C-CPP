@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/SpriteFactoryInterface.h"
+        #if __has_include("org/allbinary/game/layer/SpriteFactoryInterface.h")
+#include "org/allbinary/game/layer/SpriteFactoryInterface.h"
+#elif __has_include("SpriteFactoryInterface.h")
+#include "SpriteFactoryInterface.h"
+#endif
 
 
 SpriteFactory::SpriteFactory() : logUtil(LogUtil::getInstance()) {
@@ -79,7 +83,6 @@ SpriteFactory* SpriteFactory::instance = SpriteFactory::instance_owner();
                         
                         
                         return SpriteFactory::instance;
-    
 }
 
 
@@ -91,7 +94,6 @@ SpriteFactory* SpriteFactory::instance = SpriteFactory::instance_owner();
                         
                         
                         return new Sprite(image, frameWidth, frameHeight);
-    
 }
 
 

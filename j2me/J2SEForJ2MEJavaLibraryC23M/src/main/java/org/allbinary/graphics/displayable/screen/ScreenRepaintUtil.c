@@ -20,6 +20,7 @@ void ScreenRepaintUtil_register(void) {
     }
     registered = true;
     java_register_class("ScreenRepaintUtil", nullptr);
+    java_register_method("ScreenRepaintUtil", "<new>", (void*) ScreenRepaintUtil_new);
 }
 
 void ScreenRepaintUtil_init(ScreenRepaintUtil* this) {

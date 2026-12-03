@@ -79,7 +79,6 @@ this->value= angle;
                         
                         
                         return this->value;
-    
 }
 
 

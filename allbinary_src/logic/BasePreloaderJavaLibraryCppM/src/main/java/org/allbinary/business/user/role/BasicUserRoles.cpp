@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/user/role/BasicUserRole.h"
+        #if __has_include("org/allbinary/business/user/role/BasicUserRole.h")
+#include "org/allbinary/business/user/role/BasicUserRole.h"
+#elif __has_include("BasicUserRole.h")
+#include "BasicUserRole.h"
+#endif
 
 
 BasicUserRoles::BasicUserRoles() : roleVector(new BasicArrayListD()) {
@@ -78,7 +82,6 @@ BasicUserRoles* BasicUserRoles::instance = BasicUserRoles::instance_owner();
                         
                         
                         return BasicUserRoles::instance;
-    
 }
 
 
@@ -94,7 +97,7 @@ BasicUserRoles* BasicUserRoles::instance = BasicUserRoles::instance_owner();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -112,7 +115,6 @@ BasicUserRoles* BasicUserRoles::instance = BasicUserRoles::instance_owner();
                         
                         
                         return userRole;
-    
 
                                     }
                                 
@@ -134,7 +136,6 @@ BasicUserRoles* BasicUserRoles::instance = BasicUserRoles::instance_owner();
                         
                         
                         return this->roleVector;
-    
 }
 
 

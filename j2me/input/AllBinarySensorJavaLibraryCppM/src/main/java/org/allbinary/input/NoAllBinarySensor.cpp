@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/AllBinarySensor.h"
+        #if __has_include("org/allbinary/input/AllBinarySensor.h")
+#include "org/allbinary/input/AllBinarySensor.h"
+#elif __has_include("AllBinarySensor.h")
+#include "AllBinarySensor.h"
+#endif
 
 auto NoAllBinarySensor::instance_owner() -> NoAllBinarySensor* { static std::unique_ptr<NoAllBinarySensor> value(new NoAllBinarySensor()); return value.get(); }
 NoAllBinarySensor* NoAllBinarySensor::instance = NoAllBinarySensor::instance_owner();
@@ -65,7 +69,6 @@ NoAllBinarySensor* NoAllBinarySensor::instance = NoAllBinarySensor::instance_own
                         
                         
                         return NoAllBinarySensor::instance;
-    
 }
 
 

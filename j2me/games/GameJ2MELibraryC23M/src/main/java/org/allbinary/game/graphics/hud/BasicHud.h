@@ -46,31 +46,7 @@ typedef struct LogUtil LogUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
-#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
-#include "org/allbinary/graphics/displayable/CanvasStrings.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/game/graphics/hud/HudGraphicsPosition.h")
-#include "org/allbinary/game/graphics/hud/HudGraphicsPosition.h"
-#endif
 
 typedef struct BasicHud BasicHud;
 struct BasicHud {
@@ -156,6 +132,31 @@ void BasicHud_paintString(BasicHud* this, Graphics* graphics, const char* string
 void BasicHud_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicHud_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
+#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
+#include "org/allbinary/graphics/displayable/CanvasStrings.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/HudGraphicsPosition.h")
+#include "org/allbinary/game/graphics/hud/HudGraphicsPosition.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"

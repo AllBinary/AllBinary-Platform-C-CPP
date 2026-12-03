@@ -65,19 +65,48 @@ class MathUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BuildingLayer;
+        //class BuildingNumberHud;
+#if !__has_include("org/allbinary/game/layer/building/BuildingLayer.h") && __has_include("BuildingLayer.h")
+#include "BuildingLayer.h"
+#else
+class BuildingLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class BuildingInfoHudPaintable: public SelectionHudPaintable {
+private: class BuildingNumberHud;
 
     private: static BuildingInfoHudPaintable* instance_owner();
     private: static BuildingInfoHudPaintable* instance;
 
     public: static BuildingInfoHudPaintable* getInstance();
 
+//inner= member=true isStatic=static
+private: class BuildingNumberHud: public NumberStringHud {
+/*Static stuff is not allowed for CPP inner classes*//**/
+
+
+    public: int32_t baseTextX;
+
+    public: int32_t baseY;
+
+    public: int32_t row;
+
+    public: int32_t prefixLength;
+
+    public: bool positionBeforeMeasurement;
+
+public: BuildingNumberHud(std::string label, int32_t maximum, BasicHudFactory* basicHudFactory, BasicColor* basicColor, int32_t baseTextX, int32_t baseY, int32_t row, int32_t prefixLength, bool positionBeforeMeasurement);
+
+    public: void updateMeasurement(Graphics* graphics);
+
+
+};
+
+            
     /*protected*/ public: LogUtil* logUtil;
 
     private: const std::string HEALTH = "Health:";
@@ -105,6 +134,7 @@ private: BuildingInfoHudPaintable();
     public: void updateSelectionInfo();
 
     public: void setRtsLayer(PathFindingLayerInterface* rtsLayer);
+
 
 };
 

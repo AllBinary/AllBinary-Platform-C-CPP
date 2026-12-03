@@ -27,6 +27,7 @@ void WebappClassLoaderInfo_register(void) {
     }
     registered = true;
     java_register_class("WebappClassLoaderInfo", nullptr);
+    java_register_method("WebappClassLoaderInfo", "<new>", (void*) WebappClassLoaderInfo_new);
 }
 
 

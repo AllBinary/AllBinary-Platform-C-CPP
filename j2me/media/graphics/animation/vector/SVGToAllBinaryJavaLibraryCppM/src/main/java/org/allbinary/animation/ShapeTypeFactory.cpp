@@ -54,12 +54,13 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/ShapeType.h"
+        #if __has_include("org/allbinary/animation/ShapeType.h")
+#include "org/allbinary/animation/ShapeType.h"
+#elif __has_include("ShapeType.h")
+#include "ShapeType.h"
+#endif
 
-
-ShapeTypeFactory::ShapeTypeFactory() : LINE(new ShapeType(KEY_LINE)), CIRCLE(new ShapeType(KEY_CIRCLE)), RECTANGLE(new ShapeType(KEY_RECTANGLE)) {
-        }
-        auto ShapeTypeFactory::instance_owner() -> ShapeTypeFactory* { static std::unique_ptr<ShapeTypeFactory> value(new ShapeTypeFactory()); return value.get(); }
+auto ShapeTypeFactory::instance_owner() -> ShapeTypeFactory* { static std::unique_ptr<ShapeTypeFactory> value(new ShapeTypeFactory()); return value.get(); }
 ShapeTypeFactory* ShapeTypeFactory::instance = ShapeTypeFactory::instance_owner();
 
     auto ShapeTypeFactory::getInstance() -> ShapeTypeFactory*{
@@ -70,6 +71,15 @@ ShapeTypeFactory* ShapeTypeFactory::instance = ShapeTypeFactory::instance_owner(
                         
                         
                         return ShapeTypeFactory::instance;
+}
+
+
+ShapeTypeFactory::ShapeTypeFactory(){
+this->LINE= new ShapeType(this->KEY_LINE);
+    
+this->CIRCLE= new ShapeType(this->KEY_CIRCLE);
+    
+this->RECTANGLE= new ShapeType(this->KEY_RECTANGLE);
     
 }
 

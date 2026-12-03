@@ -41,7 +41,7 @@ void J2MEGameKey_register(void) {
 void J2MEGameKey_init(J2MEGameKey* this, int32_t key, const char* keyName) {
     J2MEGameKey_register();
         Input_init(&this->base, key, keyName);
-        int32_t id = Input_getId(this);
+        int32_t id = Input_getId((void*) this);
         if (id >= 0) {
             InputFactory* inputFactory = InputFactory_getInstance();
             InputFactory_add(inputFactory, id, this);

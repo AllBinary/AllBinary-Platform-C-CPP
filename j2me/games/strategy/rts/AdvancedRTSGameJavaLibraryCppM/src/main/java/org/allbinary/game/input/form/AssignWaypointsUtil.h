@@ -64,7 +64,11 @@ class LogUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PrimaryWaypointHelper;
+        #if !__has_include("org/allbinary/game/input/form/PrimaryWaypointHelper.h") && __has_include("PrimaryWaypointHelper.h")
+#include "PrimaryWaypointHelper.h"
+#else
+class PrimaryWaypointHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

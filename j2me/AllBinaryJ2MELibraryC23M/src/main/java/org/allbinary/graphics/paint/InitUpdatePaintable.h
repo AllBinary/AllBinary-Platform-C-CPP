@@ -61,4 +61,5 @@ void InitUpdatePaintable_staticInit(void);
 void InitUpdatePaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_INITUPDATEPAINTABLE_H

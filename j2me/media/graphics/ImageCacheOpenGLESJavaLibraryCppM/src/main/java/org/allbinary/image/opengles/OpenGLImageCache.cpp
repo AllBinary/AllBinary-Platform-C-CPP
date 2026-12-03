@@ -94,7 +94,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLESImage.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
+#elif __has_include("OpenGLESImage.h")
+#include "OpenGLESImage.h"
+#endif
 //ImageCacheOpenGLESJavaLibrary
 
 OpenGLImageCache::OpenGLImageCache() : imageCache(ImageCacheFactory::getInstance()), preResourceImageUtil(PreResourceImageUtil::getInstance()), gl(NullGL10::NULL_GL10), lock(new SynchObject()), list(new BasicArrayListD()), renderer(new AllBinaryRendererBase3()){
@@ -122,7 +126,7 @@ this->gl= gl;
 
 
 
-
+        
                         for (
     int32_t index = this->list->size() -1;index >= 0; index--)
         {
@@ -130,7 +134,7 @@ this->gl= gl;
     OpenGLESImage* openGLESImage = (dynamic_cast<OpenGLESImage*>(this->list->objectArray[index]));;
     
 
-                        if(openGLESImage != OpenGLESImage::NULL_OPENGL_IMAGE)
+                        if((dynamic_cast<const void*>(openGLESImage) != dynamic_cast<const void*>(OpenGLESImage::NULL_OPENGL_IMAGE)))
                         
                                     {
                                     openGLESImage->set(gl);
@@ -185,7 +189,7 @@ height= textureSize;
         //mutex.withLock
         
 
-                        if(image != NullImage::NULL_IMAGE)
+                        if((dynamic_cast<const void*>(image) != dynamic_cast<const void*>(NullImage::NULL_IMAGE)))
                         
                                     {
                                     this->list->add(image);
@@ -202,7 +206,6 @@ height= textureSize;
                         
                         
                         return image;
-    
 }
 
 
@@ -223,7 +226,7 @@ height= textureSize;
         //mutex.withLock
         
 
-                        if(image != NullImage::NULL_IMAGE)
+                        if((dynamic_cast<const void*>(image) != dynamic_cast<const void*>(NullImage::NULL_IMAGE)))
                         
                                     {
                                     this->list->add(image);
@@ -240,7 +243,6 @@ height= textureSize;
                         
                         
                         return image;
-    
 }
 
 
@@ -252,7 +254,6 @@ height= textureSize;
                         
                         
                         return this->gl;
-    
 }
 
 

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/LayerManagerLoggingBase.h"
+        #if __has_include("org/allbinary/layer/LayerManagerLoggingBase.h")
+#include "org/allbinary/layer/LayerManagerLoggingBase.h"
+#elif __has_include("LayerManagerLoggingBase.h")
+#include "LayerManagerLoggingBase.h"
+#endif
 
 
 LayerManagerNoDebug::LayerManagerNoDebug() {
@@ -68,7 +72,6 @@ LayerManagerNoDebug* LayerManagerNoDebug::instance = LayerManagerNoDebug::instan
                         
                         
                         return LayerManagerNoDebug::instance;
-    
 }
 
 

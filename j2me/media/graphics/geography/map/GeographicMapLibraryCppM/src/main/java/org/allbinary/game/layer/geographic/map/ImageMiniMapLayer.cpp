@@ -75,7 +75,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/geographic/map/MiniMapLayer.h"
+        #if __has_include("org/allbinary/game/layer/geographic/map/MiniMapLayer.h")
+#include "org/allbinary/game/layer/geographic/map/MiniMapLayer.h"
+#elif __has_include("MiniMapLayer.h")
+#include "MiniMapLayer.h"
+#endif
 
 
 ImageMiniMapLayer::ImageMiniMapLayer(BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition) : MiniMapLayer(geographicMapInterface, viewPosition), image(NullImage::NULL_IMAGE), anchor(Anchor::TOP_LEFT){

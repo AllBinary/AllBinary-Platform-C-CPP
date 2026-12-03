@@ -81,54 +81,16 @@ typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
-#include "org/allbinary/game/input/form/RTSFormInput.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/animation/IndexedAnimation.h")
-#include "org/allbinary/animation/IndexedAnimation.h"
-#endif
-#if __has_include("org/allbinary/game/health/Health.h")
-#include "org/allbinary/game/health/Health.h"
-#endif
 #include "org/allbinary/game/input/GameInputInterface.h"
-#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
-#include "org/allbinary/game/input/GameInputProcessor.h"
-#endif
 #include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
-#if __has_include("org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h")
-#include "org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h"
-#endif
-#if __has_include("org/allbinary/game/layer/waypoint/WaypointLogHelper.h")
-#include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
-#endif
-#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
-#include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
-#endif
 #include "org/allbinary/game/tick/TickableInterface.h"
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/math/LayerDistanceUtil.h")
-#include "org/allbinary/math/LayerDistanceUtil.h"
-#endif
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 #include "org/allbinary/game/layer/RTSInterface.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
-#if __has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h")
-#include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
-#endif
-#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
-#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
-#include "org/allbinary/game/layer/RTSLayerUtil.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSLayer RTSLayer;
 struct RTSLayer {
@@ -350,6 +312,62 @@ void RTSLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RTSLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_RTSLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_RTSLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
+#include "org/allbinary/game/input/GameInputInterface.h"
+#include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
+#include "org/allbinary/game/tick/TickableInterface.h"
+#include "org/allbinary/game/layer/RTSInterface.h"
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+
+#if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
+#include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h")
+#include "org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/math/LayerDistanceUtil.h")
+#include "org/allbinary/math/LayerDistanceUtil.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h")
+#include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
+#include "org/allbinary/game/layer/RTSLayerUtil.h"
+#endif
+
 #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
 #endif
@@ -387,4 +405,5 @@ void RTSLayer_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

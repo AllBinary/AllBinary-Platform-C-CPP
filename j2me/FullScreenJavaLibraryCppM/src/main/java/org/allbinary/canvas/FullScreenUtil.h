@@ -58,7 +58,11 @@ class CommandListener;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RunnableCanvas;
+        #if !__has_include("org/allbinary/canvas/RunnableCanvas.h") && __has_include("RunnableCanvas.h")
+#include "RunnableCanvas.h"
+#else
+class RunnableCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

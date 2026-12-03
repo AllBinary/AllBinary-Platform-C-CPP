@@ -40,4 +40,5 @@ void VectorExplosionType_staticInit(void);
 void VectorExplosionType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTOREXPLOSIONTYPE_H

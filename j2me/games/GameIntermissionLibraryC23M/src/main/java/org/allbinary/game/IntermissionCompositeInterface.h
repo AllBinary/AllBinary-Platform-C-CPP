@@ -45,4 +45,5 @@ static inline IntermissionInterface* IntermissionCompositeInterface_getEndLevelI
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_INTERMISSIONCOMPOSITEINTERFACE_H

@@ -80,7 +80,6 @@ this->setPoint(point);
                         
                         
                         return this->anchor;
-    
 }
 
 
@@ -98,7 +97,6 @@ this->anchor= anchor;
                         
                         
                         return this->point;
-    
 }
 
 

@@ -36,6 +36,7 @@ void LicenseInitInfo_register(void) {
     }
     registered = true;
     java_register_class("LicenseInitInfo", nullptr);
+    java_register_method("LicenseInitInfo", "<new>", (void*) LicenseInitInfo_new);
     java_register_method("LicenseInitInfo", "getLicenseId", (void*) LicenseInitInfo_getLicenseId);
     java_register_method("LicenseInitInfo", "getServer", (void*) LicenseInitInfo_getServer);
     java_register_method("LicenseInitInfo", "getNumberOfServers", (void*) LicenseInitInfo_getNumberOfServers);

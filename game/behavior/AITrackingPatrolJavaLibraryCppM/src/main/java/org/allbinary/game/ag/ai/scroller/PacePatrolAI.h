@@ -105,6 +105,7 @@ public: PacePatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* o
 
     public: void setFiringDistance(int32_t firingDistance);
 
+
 };
 
             

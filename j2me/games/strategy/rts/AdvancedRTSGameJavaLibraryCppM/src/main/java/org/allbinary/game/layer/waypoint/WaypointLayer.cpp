@@ -101,9 +101,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.h")
+#include "org/allbinary/game/layer/waypoint/CollidableWaypointBehavior.h"
+#elif __has_include("CollidableWaypointBehavior.h")
+#include "CollidableWaypointBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Waypoint.h")
 #include "org/allbinary/game/layer/waypoint/Waypoint.h"
+#elif __has_include("Waypoint.h")
+#include "Waypoint.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h")
 #include "org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h"
+#elif __has_include("WaypointCellPositionHistory.h")
+#include "WaypointCellPositionHistory.h"
+#endif
 
 
 WaypointLayer::WaypointLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, std::vector<Group*> groupInterface, std::string rootName, std::string name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y) : AdvancedRTSGameLayer(remoteInfo, parentLayer, AdvancedRTSProperties::createProperties(), groupInterface, rootName, name, new Health(1000), NullRTSFormInputFactory::getInstance(), animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, new TileLayerPositionIntoViewPosition()){
@@ -173,7 +185,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "processTick", &e);
                         
                         
                         return 0;
-    
 }
 
 
@@ -202,7 +213,6 @@ AdvancedRTSGameLayer::setDestroyed(destroyed);
                         
                         
                         return WaypointLayer::getStaticType();;
-    
 }
 
 
@@ -214,7 +224,6 @@ AdvancedRTSGameLayer::setDestroyed(destroyed);
                         
                         
                         return 4;
-    
 }
 
 
@@ -226,7 +235,6 @@ AdvancedRTSGameLayer::setDestroyed(destroyed);
                         
                         
                         return false;
-    
 }
 
 

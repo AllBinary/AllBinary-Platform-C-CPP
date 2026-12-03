@@ -44,4 +44,5 @@ void ResizableEmptyListener_staticInit(void);
 void ResizableEmptyListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_RESIZABLEEMPTYLISTENER_H

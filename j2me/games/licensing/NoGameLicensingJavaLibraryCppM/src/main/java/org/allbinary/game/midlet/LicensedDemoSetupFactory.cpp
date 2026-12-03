@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/DemoSetup.h"
+        #if __has_include("org/allbinary/game/midlet/DemoSetup.h")
+#include "org/allbinary/game/midlet/DemoSetup.h"
+#elif __has_include("DemoSetup.h")
+#include "DemoSetup.h"
+#endif
 
 
 LicensedDemoSetupFactory::LicensedDemoSetupFactory() {
@@ -68,7 +72,6 @@ LicensedDemoSetupFactory::LicensedDemoSetupFactory() {
                         
                         
                         return new DemoSetup();
-    
 }
 
 

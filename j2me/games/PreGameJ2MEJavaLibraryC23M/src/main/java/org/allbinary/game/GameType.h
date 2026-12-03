@@ -45,4 +45,5 @@ void GameType_staticInit(void);
 void GameType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_GAMETYPE_H

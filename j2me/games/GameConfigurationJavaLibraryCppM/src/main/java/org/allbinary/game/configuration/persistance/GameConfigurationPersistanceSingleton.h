@@ -51,7 +51,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/configuration/persistance/KeyValuePersistance.h"
+#if !__has_include("org/allbinary/game/configuration/persistance/GamePersistanceStrings.h") && __has_include("GamePersistanceStrings.h")
+#include "GamePersistanceStrings.h"
+#else
 class GamePersistanceStrings;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -65,6 +69,7 @@ class GameConfigurationPersistanceSingleton: public KeyValuePersistance {
     public: static GameConfigurationPersistanceSingleton* getInstance();
 
 private: GameConfigurationPersistanceSingleton();
+
 
 };
 

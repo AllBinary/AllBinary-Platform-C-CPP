@@ -35,6 +35,7 @@ void AllBinaryLayerManager_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryLayerManager", "LayerManager");
+    java_register_method("AllBinaryLayerManager", "<new>", (void*) AllBinaryLayerManager_new);
     java_register_method("AllBinaryLayerManager", "getLayerProcessorArray", (void*) AllBinaryLayerManager_getLayerProcessorArray);
     java_register_method("AllBinaryLayerManager", "setLayerProcessorArray", (void*) AllBinaryLayerManager_setLayerProcessorArray);
     java_register_method("AllBinaryLayerManager", "log", (void*) AllBinaryLayerManager_log);
@@ -87,7 +88,7 @@ void AllBinaryLayerManager_log(AllBinaryLayerManager* this) {
 
 // throws Exception
 void AllBinaryLayerManager_append(AllBinaryLayerManager* this, AllBinaryLayer* layerInterface) {
-        if (!LayerManager_contains(this, layerInterface)) {
+        if (!LayerManager_contains((void*) this, layerInterface)) {
             AllBinaryLayerManager_appendProcessors(this, layerInterface);
             LayerManager_append((&this->base), layerInterface);
         }
@@ -96,7 +97,7 @@ void AllBinaryLayerManager_append(AllBinaryLayerManager* this, AllBinaryLayer* l
 
 // throws Exception
 void AllBinaryLayerManager_appendAt(AllBinaryLayerManager* this, AllBinaryLayer* layerInterface, int32_t index) {
-        if (!LayerManager_contains(this, layerInterface)) {
+        if (!LayerManager_contains((void*) this, layerInterface)) {
             AllBinaryLayerManager_appendProcessors(this, layerInterface);
             LayerManager_appendAt((&this->base), layerInterface, index);
         }

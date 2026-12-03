@@ -49,8 +49,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/RotationAnimation.h"
+        #if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
+#elif __has_include("RotationAnimation.h")
+#include "RotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
     auto NullRotationAnimation::createTotalAngle(AngleInfo* angleInfo, int16_t totalAngle, AnimationBehavior* animationBehavior) -> NullRotationAnimation*{
@@ -61,7 +69,6 @@
                         
                         
                         return new NullRotationAnimation(angleInfo, CircularIndexUtil::createInstance(totalAngle /angleInfo->getAngleIncrementInfo()->getAngleIncrement()), animationBehavior);
-    
 }
 
 
@@ -73,7 +80,6 @@
                         
                         
                         return new NullRotationAnimation(AngleInfo::getInstance(AngleFactory::getInstance()->QUARTER_TOTAL_ANGLE), CircularIndexUtil::createInstance(4), animationBehavior);
-    
 }
 
 
@@ -97,7 +103,6 @@ NullRotationAnimation::NullRotationAnimation(AngleInfo* angleInfo, CircularIndex
                         
                         
                         return 0;
-    
 }
 
 

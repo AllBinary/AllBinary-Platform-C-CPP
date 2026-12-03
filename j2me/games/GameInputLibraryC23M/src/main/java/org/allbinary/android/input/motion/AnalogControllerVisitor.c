@@ -21,6 +21,7 @@ void AnalogControllerVisitor_register(void) {
     }
     registered = true;
     java_register_class("AnalogControllerVisitor", nullptr);
+    java_register_method("AnalogControllerVisitor", "<new>", (void*) AnalogControllerVisitor_new);
     java_register_method("AnalogControllerVisitor", "process", (void*) AnalogControllerVisitor_process);
 }
 

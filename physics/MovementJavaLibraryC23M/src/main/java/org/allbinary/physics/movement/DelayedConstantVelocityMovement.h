@@ -31,9 +31,6 @@ typedef struct BasicVelocityProperties BasicVelocityProperties;
 typedef struct BasicDecimal BasicDecimal;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
 
 typedef struct DelayedConstantVelocityMovement DelayedConstantVelocityMovement;
@@ -80,6 +77,10 @@ void DelayedConstantVelocityMovement_process(DelayedConstantVelocityMovement* th
 void DelayedConstantVelocityMovement_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DelayedConstantVelocityMovement_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_DELAYEDCONSTANTVELOCITYMOVEMENT_H

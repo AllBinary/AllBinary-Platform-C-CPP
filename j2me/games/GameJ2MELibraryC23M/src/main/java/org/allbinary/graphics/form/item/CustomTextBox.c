@@ -86,7 +86,7 @@ void CustomTextBox_init(CustomTextBox* this, CommandListener* cmdListener, const
         ABTextFieldItem* textFieldItem = ABTextFieldItem_new(this, TextItemVisitor_new(), stringUtil->EMPTY_STRING, stringUtil->EMPTY_STRING, maxSize, 0, stringUtil->EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor);
         ABTextFieldItem_setString(textFieldItem, text);
         this->textFieldItem = textFieldItem;
-        Displayable_setTitle(this, label);
+        Displayable_setTitle((void*) this, label);
 }
 
 CustomTextBox* CustomTextBox_new(CommandListener* cmdListener, const char* label, const char* text, int32_t maxSize, int32_t constraints, Font* font, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) {
@@ -117,7 +117,7 @@ void CustomTextBox_keyReleased(CustomTextBox* this, int32_t keyCode) {
 
 
 void CustomTextBox_keyRepeated(CustomTextBox* this, int32_t keyCode) {
-        GameCommandCanvas_keyRepeatedByDevice(this, keyCode, 0);
+        GameCommandCanvas_keyRepeatedByDevice((void*) this, keyCode, 0);
 }
 
 
@@ -146,7 +146,7 @@ void CustomTextBox_paint(CustomTextBox* this, Graphics* graphics) {
         Graphics_fillRect(graphics, 0, 0, DisplayInfoSingleton_getLastWidth(this->base.base.displayInfo), DisplayInfoSingleton_getLastHeight(this->base.base.displayInfo));
         Graphics_setColor(graphics, this->base.foregroundColor);
         if (!J2MEUtil_isJ2ME()) {
-            Graphics_drawString(graphics, Displayable_getTitle(this), 8, 1, 0);
+            Graphics_drawString(graphics, Displayable_getTitle((void*) this), 8, 1, 0);
         }
         CustomTextBox_paintXY(this, graphics, 8, Font_getHeight(Graphics_getFont(graphics)) + 2);
         GameCommandCanvas_paint((&this->base), graphics);

@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameInputStrings.h"
+        #if __has_include("org/allbinary/game/input/GameInputStrings.h")
+#include "org/allbinary/game/input/GameInputStrings.h"
+#elif __has_include("GameInputStrings.h")
+#include "GameInputStrings.h"
+#endif
 
 
 InputProcessor::InputProcessor() : gameInputStrings(GameInputStrings::getInstance()) {

@@ -29,7 +29,11 @@ typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellT
 typedef struct RaceTrackGeographicMapCellType RaceTrackGeographicMapCellType;
 typedef struct CommonStrings CommonStrings;
 typedef struct PathFindingNodeCostInfoData PathFindingNodeCostInfoData;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct EmptyRaceRaceTrackGeographicMapCellTypeFactory EmptyRaceRaceTrackGeographicMapCellTypeFactory;
 struct EmptyRaceRaceTrackGeographicMapCellTypeFactory {
@@ -81,3 +85,13 @@ void EmptyRaceRaceTrackGeographicMapCellTypeFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_EMPTYRACERACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_EMPTYRACERACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_EMPTYRACERACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_EMPTYRACERACETRACKGEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

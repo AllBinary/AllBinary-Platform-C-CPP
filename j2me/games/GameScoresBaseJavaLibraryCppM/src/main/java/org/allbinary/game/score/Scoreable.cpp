@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/ScoreableInterface.h"
+        #if __has_include("org/allbinary/game/score/ScoreableInterface.h")
+#include "org/allbinary/game/score/ScoreableInterface.h"
+#elif __has_include("ScoreableInterface.h")
+#include "ScoreableInterface.h"
+#endif
 
 int32_t Scoreable::ID = SmallIntegerSingletonFactory::getInstance()->getAt(3);
 
@@ -95,7 +99,6 @@ this->points= points;
                         
                         
                         return this->points;
-    
 }
 
 

@@ -50,4 +50,5 @@ void Paintable_staticInit(void);
 void Paintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLE_H

@@ -39,9 +39,6 @@ typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/Thread.h"
 #include "java/lang/Runnable.h"
 
@@ -66,6 +63,10 @@ void ThreadFactoryUtil_start(ThreadFactoryUtil* this, Thread* thread);
 void ThreadFactoryUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ThreadFactoryUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_THREAD_THREADFACTORYUTIL_H

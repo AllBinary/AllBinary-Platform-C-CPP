@@ -25,6 +25,7 @@ void CommandUriAction_register(void) {
     }
     registered = true;
     java_register_class("CommandUriAction", nullptr);
+    java_register_method("CommandUriAction", "<new>", (void*) CommandUriAction_new);
     java_register_method("CommandUriAction", "add", (void*) CommandUriAction_add);
     java_register_method("CommandUriAction", "process", (void*) CommandUriAction_process);
 }

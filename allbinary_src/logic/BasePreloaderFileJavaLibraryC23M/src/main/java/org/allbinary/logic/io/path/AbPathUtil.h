@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AbPath AbPath;
-#if __has_include("org/allbinary/logic/io/path/AbPath.h")
-#include "org/allbinary/logic/io/path/AbPath.h"
-#endif
 
 typedef struct AbPathUtil AbPathUtil;
 struct AbPathUtil {
@@ -44,6 +41,10 @@ AbPathUtil* AbPathUtil_getInstance(void);
 void AbPathUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbPathUtil_register(void);
+
+#if __has_include("org/allbinary/logic/io/path/AbPath.h")
+#include "org/allbinary/logic/io/path/AbPath.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_PATH_ABPATHUTIL_H

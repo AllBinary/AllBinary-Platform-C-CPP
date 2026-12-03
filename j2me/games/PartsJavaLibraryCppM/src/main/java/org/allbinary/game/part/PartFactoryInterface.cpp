@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/part/PartInterface.h"
+        #if __has_include("org/allbinary/game/part/PartInterface.h")
+#include "org/allbinary/game/part/PartInterface.h"
+#elif __has_include("PartInterface.h")
+#include "PartInterface.h"
+#endif
 
 //Interface - declared in the header
 

@@ -21,6 +21,7 @@ void GraphicsStrings_register(void) {
     }
     registered = true;
     java_register_class("GraphicsStrings", nullptr);
+    java_register_method("GraphicsStrings", "<new>", (void*) GraphicsStrings_new);
 }
 
 static void GraphicsStrings_initFields(GraphicsStrings* this) {

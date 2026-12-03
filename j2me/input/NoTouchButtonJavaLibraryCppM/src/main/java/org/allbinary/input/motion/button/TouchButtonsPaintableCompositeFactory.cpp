@@ -76,7 +76,6 @@ TouchButtonsPaintableCompositeFactory::TouchButtonsPaintableCompositeFactory() {
                         
                         
                         return new ProcessPaintable();
-    
 }
 
 

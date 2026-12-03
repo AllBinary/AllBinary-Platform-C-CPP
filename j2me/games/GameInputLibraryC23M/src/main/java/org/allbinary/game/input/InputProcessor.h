@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GameInputStrings GameInputStrings;
 typedef struct Canvas Canvas;
-#if __has_include("org/allbinary/game/input/GameInputStrings.h")
-#include "org/allbinary/game/input/GameInputStrings.h"
-#endif
 
 typedef struct InputProcessor InputProcessor;
 struct InputProcessor {
@@ -47,6 +44,10 @@ void InputProcessor_keyReleasedByDevice(InputProcessor* this, Canvas* canvas, in
 void InputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputProcessor_register(void);
+
+#if __has_include("org/allbinary/game/input/GameInputStrings.h")
+#include "org/allbinary/game/input/GameInputStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_INPUTPROCESSOR_H

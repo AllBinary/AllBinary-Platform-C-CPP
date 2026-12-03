@@ -53,4 +53,5 @@ void AnimationFactoryInitializationVisitor_staticInit(void);
 void AnimationFactoryInitializationVisitor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_ANIMATIONFACTORYINITIALIZATIONVISITOR_H

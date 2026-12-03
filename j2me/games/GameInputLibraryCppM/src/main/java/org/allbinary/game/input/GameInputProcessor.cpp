@@ -76,7 +76,6 @@ GameInputProcessor* GameInputProcessor::instance = GameInputProcessor::instance_
                         
                         
                         return GameInputProcessor::instance;
-    
 }
 
 

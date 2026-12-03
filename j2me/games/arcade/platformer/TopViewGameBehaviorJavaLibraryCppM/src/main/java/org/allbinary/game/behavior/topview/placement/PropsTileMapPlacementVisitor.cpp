@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+        #if __has_include("org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h")
+#include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+#elif __has_include("TileMapPlacementVisitor.h")
+#include "TileMapPlacementVisitor.h"
+#endif
 
 
 PropsTileMapPlacementVisitor::PropsTileMapPlacementVisitor() : logUtil(LogUtil::getInstance()), randomFactory(MyRandomFactory::getInstance()) {
@@ -94,14 +98,14 @@ PropsTileMapPlacementVisitor::PropsTileMapPlacementVisitor() : logUtil(LogUtil::
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {
@@ -275,7 +279,7 @@ PropsTileMapPlacementVisitor::PropsTileMapPlacementVisitor() : logUtil(LogUtil::
 
 
 
-
+        
                         for (
     int32_t index4 = index2 -1;index4 > 0; index4--)
         {
@@ -292,7 +296,6 @@ index3--;
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -307,14 +310,14 @@ index3--;
                                     
 
 
-
+        
                         for (
     int32_t index5 = index3 +1;index5 < index -1; index5++)
         {
 
 
 
-
+        
                         for (
     int32_t index6 = index4 +1;index6 < index2 -1; index6++)
         {
@@ -329,7 +332,6 @@ index3--;
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -360,7 +362,6 @@ index3--;
                         
                         
                         return ;
-    
 
                                     }
                                 

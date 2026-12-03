@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/VectorAnimation.h"
+        #if __has_include("org/allbinary/animation/VectorAnimation.h")
+#include "org/allbinary/animation/VectorAnimation.h"
+#elif __has_include("VectorAnimation.h")
+#include "VectorAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
 TimedVectorAnimation::TimedVectorAnimation(std::vector<std::vector<std::vector<int32_t>>> currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) : VectorAnimation(currentPoints, basicColor, animationBehavior), timeElapsedHelper(new TimeDelayHelper(200)){

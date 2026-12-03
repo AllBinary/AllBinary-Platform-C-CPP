@@ -74,10 +74,26 @@ class BasicArrayListUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCost.h") && __has_include("PathFindingNodeCost.h")
+#include "PathFindingNodeCost.h"
+#else
 class PathFindingNodeCost;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h") && __has_include("PathFindingNodeCostInfo.h")
+#include "PathFindingNodeCostInfo.h"
+#else
 class PathFindingNodeCostInfo;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h") && __has_include("PathFindingNode.h")
+#include "PathFindingNode.h"
+#else
 class PathFindingNode;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h") && __has_include("MultipassState.h")
+#include "MultipassState.h"
+#else
 class MultipassState;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -138,6 +154,7 @@ class PathFinder: public GeographicPathFinderBase {
     public: BasicArrayList* findPathEnd(GeographicMapCellPosition* start, GeographicMapCellPosition* target, MultipassState* multipassState);
 
     private: BasicArrayList* extractPath(GeographicMapCellPosition* start, PathFindingNodeCost* current);
+
 
 };
 

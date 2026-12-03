@@ -69,4 +69,5 @@ void OpenGLCapabilities_staticInit(void);
 void OpenGLCapabilities_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCAPABILITIES_H

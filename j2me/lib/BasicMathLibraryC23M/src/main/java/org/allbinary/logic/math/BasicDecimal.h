@@ -92,4 +92,5 @@ void BasicDecimal_staticInit(void);
 void BasicDecimal_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_BASICDECIMAL_H

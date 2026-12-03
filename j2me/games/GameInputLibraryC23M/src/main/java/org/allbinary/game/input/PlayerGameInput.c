@@ -81,21 +81,21 @@ PlayerGameInput* PlayerGameInput_new(BasicArrayList* gameKeyEventList, BasicArra
 
 // synchronized
 void PlayerGameInput_onPressGameKeyEvent(PlayerGameInput* this, GameKeyEvent* gameKeyEvent) {
-        GameInput_add(this, gameKeyEvent);
-        GameInput_addForRemoval(this, gameKeyEvent);
+        GameInput_add((void*) this, gameKeyEvent);
+        GameInput_addForRemoval((void*) this, gameKeyEvent);
 }
 
 
 // synchronized
 void PlayerGameInput_onDownGameKeyEvent(PlayerGameInput* this, GameKeyEvent* gameKeyEvent) {
-        GameInput_add(this, gameKeyEvent);
+        GameInput_add((void*) this, gameKeyEvent);
 }
 
 
 // synchronized
 void PlayerGameInput_onDownKeyEvent(PlayerGameInput* this, GameKeyEvent* gameKeyEvent) {
-        GameInput_add(this, gameKeyEvent);
-        GameInput_addForRemoval(this, gameKeyEvent);
+        GameInput_add((void*) this, gameKeyEvent);
+        GameInput_addForRemoval((void*) this, gameKeyEvent);
 }
 
 
@@ -107,7 +107,7 @@ void PlayerGameInput_onDownKey(PlayerGameInput* this, int32_t gameKeyEvent) {
 
 // synchronized
 void PlayerGameInput_onUpGameKeyEvent(PlayerGameInput* this, GameKeyEvent* gameKeyEvent) {
-        GameInput_addForRemoval(this, gameKeyEvent);
+        GameInput_addForRemoval((void*) this, gameKeyEvent);
 }
 
 

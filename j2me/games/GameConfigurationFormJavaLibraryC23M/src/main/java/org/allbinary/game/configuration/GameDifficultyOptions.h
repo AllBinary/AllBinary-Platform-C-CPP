@@ -37,13 +37,7 @@ typedef struct CommandForm CommandForm;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/MIDPUtil.h")
-#include "org/allbinary/MIDPUtil.h"
-#endif
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct GameDifficultyOptions GameDifficultyOptions;
@@ -288,6 +282,13 @@ int32_t GameDifficultyOptions_getSelectedText(GameDifficultyOptions* this);
 void GameDifficultyOptions_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameDifficultyOptions_register(void);
+
+#if __has_include("org/allbinary/MIDPUtil.h")
+#include "org/allbinary/MIDPUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMEDIFFICULTYOPTIONS_H

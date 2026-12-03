@@ -74,6 +74,7 @@ void OperatingSystemFactory_register(void) {
     }
     registered = true;
     java_register_class("OperatingSystemFactory", nullptr);
+    java_register_method("OperatingSystemFactory", "<new>", (void*) OperatingSystemFactory_new);
     java_register_method("OperatingSystemFactory", "getOperatingSystemInstance", (void*) OperatingSystemFactory_getOperatingSystemInstance);
 }
 

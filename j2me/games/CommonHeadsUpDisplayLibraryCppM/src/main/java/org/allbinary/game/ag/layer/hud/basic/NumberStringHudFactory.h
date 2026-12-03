@@ -62,7 +62,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NumberStringHud;
+        #if !__has_include("org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h") && __has_include("NumberStringHud.h")
+#include "NumberStringHud.h"
+#else
+class NumberStringHud;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

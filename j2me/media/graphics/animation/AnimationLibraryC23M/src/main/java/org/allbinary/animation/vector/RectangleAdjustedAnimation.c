@@ -70,7 +70,7 @@ void RectangleAdjustedAnimation_nextFrame(RectangleAdjustedAnimation* this) {
 
 
 void RectangleAdjustedAnimation_paintXY(RectangleAdjustedAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, RectangleAdjustedAnimation_getBasicColorP(this), Animation_getColor(this));
+        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, RectangleAdjustedAnimation_getBasicColorP(this), Animation_getColor((void*) this));
         Graphics_drawRect(graphics, x + this->offsetX, y + this->offsetY, this->width, this->height);
 }
 

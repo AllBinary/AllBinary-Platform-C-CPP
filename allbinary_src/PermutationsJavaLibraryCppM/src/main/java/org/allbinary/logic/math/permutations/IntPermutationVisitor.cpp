@@ -76,7 +76,6 @@ this->print(this->data, stringBuilder);
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 
@@ -99,7 +98,7 @@ this->print(data, stringBuilder);
 
 
 
-
+        
                         for (
     int32_t i = 0;i < size; i++)
         {

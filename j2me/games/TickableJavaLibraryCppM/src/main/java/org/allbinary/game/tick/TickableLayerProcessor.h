@@ -55,8 +55,16 @@ class AllBinaryLayerManager;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TickableLayerManager;
+        #if !__has_include("org/allbinary/game/tick/TickableLayerManager.h") && __has_include("TickableLayerManager.h")
+#include "TickableLayerManager.h"
+#else
+class TickableLayerManager;
+#endif
+#if !__has_include("org/allbinary/game/tick/TickableInterface.h") && __has_include("TickableInterface.h")
+#include "TickableInterface.h"
+#else
 class TickableInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +79,7 @@ public: TickableLayerProcessor();
     public: void processAt(AllBinaryLayerManager* allBinaryLayerManager, AllBinaryLayer* layerInterface, int32_t index);
 
     public: bool isProcessorLayer(AllBinaryLayer* layerInterface);
+
 
 };
 

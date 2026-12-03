@@ -44,6 +44,7 @@ void RawKeyEventHandler_register(void) {
     }
     registered = true;
     java_register_class("RawKeyEventHandler", nullptr);
+    java_register_method("RawKeyEventHandler", "<new>", (void*) RawKeyEventHandler_new);
     java_register_method("RawKeyEventHandler", "removeAllListeners", (void*) RawKeyEventHandler_removeAllListeners);
     java_register_method("RawKeyEventHandler", "addListeners", (void*) RawKeyEventHandler_addListeners);
     java_register_method("RawKeyEventHandler", "addListenerSingleThreaded", (void*) RawKeyEventHandler_addListenerSingleThreaded);

@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h")
+#include "org/allbinary/game/layer/waypoint/event/WaypointEventHandler.h"
+#elif __has_include("WaypointEventHandler.h")
+#include "WaypointEventHandler.h"
+#endif
 
 
 WaypointEventHandlerFactory::WaypointEventHandlerFactory() {
@@ -80,7 +84,6 @@ WaypointEventHandlerFactory::WaypointEventHandlerFactory() {
                         
                         
                         return WaypointEventHandlerFactory::eventHandlerArray[groupId];
-    
 }
 
 
@@ -88,7 +91,7 @@ WaypointEventHandlerFactory::WaypointEventHandlerFactory() {
 
 
 
-
+        
                         for (
     int32_t index = WaypointEventHandlerFactory::eventHandlerArray.size() -1;index >= 0; index--)
         {

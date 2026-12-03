@@ -65,4 +65,5 @@ void Special1GameInputProcessor_staticInit(void);
 void Special1GameInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIAL1GAMEINPUTPROCESSOR_H

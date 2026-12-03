@@ -29,9 +29,6 @@ typedef struct AllBinaryObjectFactoryInterface AllBinaryObjectFactoryInterface;
 typedef struct NullUtil NullUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsProperty.h"
 
@@ -54,6 +51,10 @@ void* BaseCircularPool_getInstance(BaseCircularPool* this, int32_t index);
 void BaseCircularPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseCircularPool_register(void);
+
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_BASECIRCULARPOOL_H

@@ -68,7 +68,11 @@ class SynchObject;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLESImage;
+        #if !__has_include("org/allbinary/image/opengles/OpenGLESImage.h") && __has_include("OpenGLESImage.h")
+#include "OpenGLESImage.h"
+#else
+class OpenGLESImage;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -113,6 +117,7 @@ public: OpenGLImageCache();
     public: GL10* getGlP();
 
     public: void init(Image* image);
+
 
 };
 

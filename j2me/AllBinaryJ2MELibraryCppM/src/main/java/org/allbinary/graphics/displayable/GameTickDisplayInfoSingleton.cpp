@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+        #if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#elif __has_include("DisplayInfoSingleton.h")
+#include "DisplayInfoSingleton.h"
+#endif
 
 
 GameTickDisplayInfoSingleton::GameTickDisplayInfoSingleton() : displayInfoSingleton(DisplayInfoSingleton::getInstance()), lastWidth(this->displayInfoSingleton->getLastWidth()), lastHeight(this->displayInfoSingleton->getLastHeight()), lastHalfWidth(this->displayInfoSingleton->getLastHalfWidth()), lastHalfHeight(this->displayInfoSingleton->getLastHalfHeight()) {
@@ -70,7 +74,6 @@ GameTickDisplayInfoSingleton* GameTickDisplayInfoSingleton::instance = GameTickD
                         
                         
                         return GameTickDisplayInfoSingleton::instance;
-    
 }
 
 
@@ -94,7 +97,6 @@ this->lastHalfHeight= this->displayInfoSingleton->getLastHalfHeight();
                         
                         
                         return this->lastWidth;
-    
 }
 
 
@@ -106,7 +108,6 @@ this->lastHalfHeight= this->displayInfoSingleton->getLastHalfHeight();
                         
                         
                         return this->lastHeight;
-    
 }
 
 
@@ -118,7 +119,6 @@ this->lastHalfHeight= this->displayInfoSingleton->getLastHalfHeight();
                         
                         
                         return this->lastHalfWidth;
-    
 }
 
 
@@ -130,7 +130,6 @@ this->lastHalfHeight= this->displayInfoSingleton->getLastHalfHeight();
                         
                         
                         return this->lastHalfHeight;
-    
 }
 
 

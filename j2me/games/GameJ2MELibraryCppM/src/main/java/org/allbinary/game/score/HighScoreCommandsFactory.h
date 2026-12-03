@@ -52,7 +52,11 @@ class Command;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/score/HighScoreCommandsBaseFactory.h"
+#if !__has_include("org/allbinary/game/score/HighScoreCommands.h") && __has_include("HighScoreCommands.h")
+#include "HighScoreCommands.h"
+#else
 class HighScoreCommands;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -66,6 +70,7 @@ class HighScoreCommandsFactory: public HighScoreCommandsBaseFactory {
     public: static HighScoreCommandsFactory* getInstance();
 
 private: HighScoreCommandsFactory();
+
 
 };
 

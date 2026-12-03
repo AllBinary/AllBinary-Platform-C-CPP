@@ -76,9 +76,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/WaypointLayer.h")
+#include "org/allbinary/game/layer/waypoint/WaypointLayer.h"
+#elif __has_include("WaypointLayer.h")
+#include "WaypointLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintableSingleton.h"
+#elif __has_include("WaypointInfoHudPaintableSingleton.h")
+#include "WaypointInfoHudPaintableSingleton.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#elif __has_include("WaypointInfoHudPaintable.h")
+#include "WaypointInfoHudPaintable.h"
+#endif
 
 
 VisualWaypointLayer::VisualWaypointLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, std::vector<Group*> groupInterface, std::string rootName, std::string name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y) : WaypointLayer(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y){
@@ -106,7 +118,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return rtsLayerHudPaintable;
-    
 }
 
 
@@ -121,7 +132,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return rtsLayerHudPaintable;
-    
 }
 
 

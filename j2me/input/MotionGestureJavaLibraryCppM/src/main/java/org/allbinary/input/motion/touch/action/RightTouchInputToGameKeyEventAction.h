@@ -69,6 +69,7 @@ class RightTouchInputToGameKeyEventAction: public GameKeyCompleteMotionGestureIn
 
 private: RightTouchInputToGameKeyEventAction();
 
+
 };
 
             

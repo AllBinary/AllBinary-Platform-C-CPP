@@ -43,4 +43,5 @@ static inline Set* J2SECacheInterface_keySet(void* this) {
 #define J2SECacheInterface_get AutomaticCacheInterface_get
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_J2SECACHEINTERFACE_H

@@ -26,6 +26,7 @@ void PickupLayerCircularStaticPool_register(void) {
     }
     registered = true;
     java_register_class("PickupLayerCircularStaticPool", "AllBinaryLayerCircularPool");
+    java_register_method("PickupLayerCircularStaticPool", "<new>", (void*) PickupLayerCircularStaticPool_new);
     java_register_method("PickupLayerCircularStaticPool", "getInstanceXYZ", (void*) PickupLayerCircularStaticPool_getInstanceXYZ);
 }
 
@@ -49,7 +50,7 @@ PickupLayerCircularStaticPool* PickupLayerCircularStaticPool_getInstance(void) {
 
 // throws Exception
 PickedUpLayerInterface* PickupLayerCircularStaticPool_getInstanceXYZ(PickupLayerCircularStaticPool* this, PickedUpLayerInterfaceFactoryInterface* pickedUpLayerInterfaceFactoryInterface, int32_t x, int32_t y, int32_t z) {
-        PickupLayer* pickupLayer = ((PickupLayer*) BaseCircularPool_getNextInstance(this));
+        PickupLayer* pickupLayer = ((PickupLayer*) BaseCircularPool_getNextInstance((void*) this));
         PickupLayer_initXYZ(pickupLayer, x, y, z);
         PickupLayer_initMethod(pickupLayer, pickedUpLayerInterfaceFactoryInterface, PickedUpLayerInterfaceFactoryInterface_getAnimationInterface(pickedUpLayerInterfaceFactoryInterface));
         return pickupLayer;

@@ -63,7 +63,7 @@ void VectorRotationAnimation_register(void) {
 void VectorRotationAnimation_init(VectorRotationAnimation* this, int32_t*** currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) {
     VectorRotationAnimation_register();
         VectorBaseRotationAnimation_init(&this->base, AngleInfo_getInstance(((int16_t) (((int32_t) AngleFactory_getInstance()->TOTAL_ANGLE) / java_array_length(currentPoints)))), currentPoints, basicColor, animationBehavior);
-        AngleInfo_adjustAngle(this->base.base.angleInfo, VectorBaseRotationAnimation_getFrame(this));
+        AngleInfo_adjustAngle(this->base.base.angleInfo, VectorBaseRotationAnimation_getFrame((void*) this));
 }
 
 VectorRotationAnimation* VectorRotationAnimation_new(int32_t*** currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) {
@@ -86,7 +86,7 @@ void VectorRotationAnimation_setFrameToAngle(VectorRotationAnimation* this, Angl
 
 void VectorRotationAnimation_setFrame(VectorRotationAnimation* this, int32_t index) {
         VectorBaseRotationAnimation_setFrame((&this->base), index);
-        AngleInfo_adjustAngle(this->base.base.angleInfo, VectorBaseRotationAnimation_getFrame(this));
+        AngleInfo_adjustAngle(this->base.base.angleInfo, VectorBaseRotationAnimation_getFrame((void*) this));
 }
 
 

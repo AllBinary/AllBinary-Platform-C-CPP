@@ -57,8 +57,16 @@ class LogUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/input/motion/button/TouchButtonsListBuilder.h"
+#if !__has_include("org/allbinary/input/motion/button/BasicTouchButtonsBuilder.h") && __has_include("BasicTouchButtonsBuilder.h")
+#include "BasicTouchButtonsBuilder.h"
+#else
 class BasicTouchButtonsBuilder;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder.h") && __has_include("BuildingScrollTouchButtonsBuilder.h")
+#include "BuildingScrollTouchButtonsBuilder.h"
+#else
 class BuildingScrollTouchButtonsBuilder;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +81,7 @@ class EndLevelNoBuildingSelectedTouchButtonsBuilder: public TouchButtonsListBuil
     /*protected*/ public: LogUtil* logUtil;
 
     public: BasicArrayList* getList();
+
 
 };
 

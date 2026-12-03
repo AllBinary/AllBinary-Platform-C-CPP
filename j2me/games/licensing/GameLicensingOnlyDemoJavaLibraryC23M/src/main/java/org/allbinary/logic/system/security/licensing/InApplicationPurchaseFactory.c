@@ -39,6 +39,7 @@ void InApplicationPurchaseFactory_register(void) {
     }
     registered = true;
     java_register_class("InApplicationPurchaseFactory", nullptr);
+    java_register_method("InApplicationPurchaseFactory", "<new>", (void*) InApplicationPurchaseFactory_new);
     java_register_method("InApplicationPurchaseFactory", "init", (void*) InApplicationPurchaseFactory_initMethod);
     java_register_method("InApplicationPurchaseFactory", "onCreate", (void*) InApplicationPurchaseFactory_onCreate);
     java_register_method("InApplicationPurchaseFactory", "onStart", (void*) InApplicationPurchaseFactory_onStart);

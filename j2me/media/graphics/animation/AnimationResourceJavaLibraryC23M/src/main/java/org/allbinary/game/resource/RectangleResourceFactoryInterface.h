@@ -44,6 +44,7 @@ static inline Rectangle*** RectangleResourceFactoryInterface_getRectangleArrayOf
     return ((__typeof__(((RectangleResourceFactoryInterface*) nullptr)->getRectangleArrayOfArrays)) java_method_of(this, "getRectangleArrayOfArrays"))(this, resource);
 }
 
+
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"
 #endif

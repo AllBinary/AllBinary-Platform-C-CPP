@@ -22,6 +22,7 @@ void FallingPickupLayerFactory_register(void) {
     }
     registered = true;
     java_register_class("FallingPickupLayerFactory", nullptr);
+    java_register_method("FallingPickupLayerFactory", "<new>", (void*) FallingPickupLayerFactory_new);
     java_register_method("FallingPickupLayerFactory", "getInstance", (void*) FallingPickupLayerFactory_getInstance);
 }
 

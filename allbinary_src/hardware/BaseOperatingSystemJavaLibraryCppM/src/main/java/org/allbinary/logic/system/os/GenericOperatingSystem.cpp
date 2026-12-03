@@ -69,8 +69,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
+        #if __has_include("org/allbinary/logic/system/os/OperatingSystemInterface.h")
+#include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
+#elif __has_include("OperatingSystemInterface.h")
+#include "OperatingSystemInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/SystemProperties.h")
 #include "org/allbinary/logic/system/os/SystemProperties.h"
+#elif __has_include("SystemProperties.h")
+#include "SystemProperties.h"
+#endif
 
 
 GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet()){
@@ -84,7 +92,7 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
     std::string EMPTY_STRING = StringUtil::getInstance()->EMPTY_STRING;;
     
 
-                        if(stringValidationUtil->isEmpty(systemProperties->getName()))
+                        if(JavaString::isEmpty(stringValidationUtil, systemProperties->getName()))
                         
                                     {
                                     this->osName= EMPTY_STRING;
@@ -99,7 +107,7 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         }
                             
 
-                        if(stringValidationUtil->isEmpty(systemProperties->getArch()))
+                        if(JavaString::isEmpty(stringValidationUtil, systemProperties->getArch()))
                         
                                     {
                                     this->osArch= EMPTY_STRING;
@@ -114,7 +122,7 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         }
                             
 
-                        if(stringValidationUtil->isEmpty(systemProperties->getVersion()))
+                        if(JavaString::isEmpty(stringValidationUtil, systemProperties->getVersion()))
                         
                                     {
                                     this->osVersion= EMPTY_STRING;
@@ -139,7 +147,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return this->osName;
-    
 }
 
 
@@ -151,7 +158,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return this->osVersion;
-    
 }
 
 
@@ -163,7 +169,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return this->osArch;
-    
 }
 
 
@@ -175,7 +180,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return this->characterSet;
-    
 }
 
 
@@ -187,7 +191,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return false;
-    
 }
 
 
@@ -199,7 +202,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return 100;
-    
 }
 
 
@@ -211,7 +213,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return 100;
-    
 }
 
 
@@ -223,7 +224,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return this->scalable;
-    
 }
 
 
@@ -235,7 +235,6 @@ GenericOperatingSystem::GenericOperatingSystem() : characterSet(new CharacterSet
                         
                         
                         return false;
-    
 }
 
 
@@ -271,7 +270,6 @@ osBuffer->append(NEW_LINE);
                         
                         
                         return JavaString::valueOf(osBuffer);;
-    
 }
 
 

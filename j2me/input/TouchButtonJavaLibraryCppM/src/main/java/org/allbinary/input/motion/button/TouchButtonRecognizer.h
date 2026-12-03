@@ -62,15 +62,46 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicTouchInputFactory;
+        #if !__has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h") && __has_include("BasicTouchInputFactory.h")
+#include "BasicTouchInputFactory.h"
+#else
+class BasicTouchInputFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonInput.h") && __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#else
 class TouchButtonInput;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h") && __has_include("CurrentlyPressedTouchButtonSingleton.h")
+#include "CurrentlyPressedTouchButtonSingleton.h"
+#else
 class CurrentlyPressedTouchButtonSingleton;
-//#include "org/allbinary/input/motion/button/ReleaseHelper.h"
-class CancelTouchButtonInputFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/ReleaseHelper.h") && __has_include("ReleaseHelper.h")
+#include "ReleaseHelper.h"
+#else
+class ReleaseHelper;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchScreenFactory.h") && __has_include("TouchScreenFactory.h")
+#include "TouchScreenFactory.h"
+#else
 class TouchScreenFactory;
-//class MultitouchReleaseHelper;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/MultitouchReleaseHelper.h") && __has_include("MultitouchReleaseHelper.h")
+#include "MultitouchReleaseHelper.h"
+#else
+class MultitouchReleaseHelper;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonFactory.h") && __has_include("TouchButtonFactory.h")
+#include "TouchButtonFactory.h"
+#else
 class TouchButtonFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButton.h") && __has_include("TouchButton.h")
+#include "TouchButton.h"
+#else
 class TouchButton;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -79,53 +110,19 @@ class TouchButton;
 class TouchButtonRecognizer
             : public virtual Object
          {
-public: class ReleaseHelper;
-public: class MultitouchReleaseHelper;
 
     /*protected*/ public: LogUtil* logUtil;
 
     private: RectangleCollisionUtil* rectangleCollisionUtil;
 
-    private: UpGameKeyEventHandler* upGameKeyEventHandler;
+    public: UpGameKeyEventHandler* upGameKeyEventHandler;
 
     private: DownGameKeyEventHandler* downGameKeyEventHandler;
 
     private: TouchButtonInput* lastPressedTouchButtonInput;
 
-    private: CurrentlyPressedTouchButtonSingleton* currentlyPressedTouchButtonSingleton;
-//CurrentlyPressedTouchButtonSingletonDebug.getInstance();
-//inner= member=true isStatic=
-public: class ReleaseHelper
-            : public virtual Object
-         {
+    public: CurrentlyPressedTouchButtonSingleton* currentlyPressedTouchButtonSingleton;
 
-    public: TouchButtonRecognizer* outer = nullptr;
-
-    /*protected*/ public: TouchButtonRecognizer* touchButtonRecognizer;
-
-public: ReleaseHelper(TouchButtonRecognizer* touchButtonRecognizer);
-
-                //@Throws(Exception.constructor)
-            
-    public: void release(TouchButtonInput* touchButtonInput, int32_t deviceId);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class MultitouchReleaseHelper: public ReleaseHelper {
-
-    public: TouchButtonRecognizer* outer = nullptr;
-
-public: MultitouchReleaseHelper(TouchButtonRecognizer* touchButtonRecognizer);
-
-                //@Throws(Exception.constructor)
-            
-    public: void release(TouchButtonInput* touchButtonInput, int32_t deviceId);
-
-};
-
-            
     private: ReleaseHelper* releaseHelper;
 
 public: TouchButtonRecognizer();
@@ -187,11 +184,14 @@ public: TouchButtonRecognizer();
 #if __has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h")
 #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
 #endif
-#if __has_include("org/allbinary/input/motion/button/CancelTouchButtonInputFactory.h")
-#include "org/allbinary/input/motion/button/CancelTouchButtonInputFactory.h"
+#if __has_include("org/allbinary/input/motion/button/ReleaseHelper.h")
+#include "org/allbinary/input/motion/button/ReleaseHelper.h"
 #endif
 #if __has_include("org/allbinary/input/motion/button/TouchScreenFactory.h")
 #include "org/allbinary/input/motion/button/TouchScreenFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/MultitouchReleaseHelper.h")
+#include "org/allbinary/input/motion/button/MultitouchReleaseHelper.h"
 #endif
 #if __has_include("org/allbinary/input/motion/button/TouchButtonFactory.h")
 #include "org/allbinary/input/motion/button/TouchButtonFactory.h"

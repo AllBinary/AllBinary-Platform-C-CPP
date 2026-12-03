@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/midlet/MidletExitProcessor.h"
+        #if __has_include("org/allbinary/midlet/MidletExitProcessor.h")
+#include "org/allbinary/midlet/MidletExitProcessor.h"
+#elif __has_include("MidletExitProcessor.h")
+#include "MidletExitProcessor.h"
+#endif
 
 
 MidletExitProcessorFactory::MidletExitProcessorFactory() {
@@ -82,7 +86,6 @@ MidletExitProcessorFactory* MidletExitProcessorFactory::instance = MidletExitPro
                         
                         
                         return MidletExitProcessorFactory::instance;
-    
 }
 
 
@@ -98,7 +101,6 @@ MidletExitProcessorFactory* MidletExitProcessorFactory::instance = MidletExitPro
                         
                         
                         return Processor::getInstance();;
-    
 
                                     }
                                 
@@ -110,7 +112,6 @@ MidletExitProcessorFactory* MidletExitProcessorFactory::instance = MidletExitPro
                         
                         
                         return new MidletExitProcessor(midlet);
-    
 
                         }
                             

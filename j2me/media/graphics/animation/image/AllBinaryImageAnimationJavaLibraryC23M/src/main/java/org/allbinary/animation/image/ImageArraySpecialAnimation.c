@@ -102,16 +102,16 @@ void ImageArraySpecialAnimation_setLastFrame(ImageArraySpecialAnimation* this) {
 
 
 void ImageArraySpecialAnimation_reset(ImageArraySpecialAnimation* this) {
-        ImageArrayAnimation_setFrame(this, ImageArrayAnimation_getSize(this) - 1);
+        ImageArrayAnimation_setFrame((void*) this, ImageArrayAnimation_getSize((void*) this) - 1);
         this->loopCount = 0;
 }
 
 
 void ImageArraySpecialAnimation_nextFrame(ImageArraySpecialAnimation* this) {
-        if (ImageArrayAnimation_getFrame(this) > 0) {
+        if (ImageArrayAnimation_getFrame((void*) this) > 0) {
             if (TimeDelayHelper_isTime(this->timeDelayHelper, GameTickTimeDelayHelperFactory_getInstance()->startTime)) {
-                ImageArrayAnimation_previousFrame(this);
-                if (ImageArrayAnimation_getFrame(this) == 0) {
+                ImageArrayAnimation_previousFrame((void*) this);
+                if (ImageArrayAnimation_getFrame((void*) this) == 0) {
                     this->loopCount++;
                 }
             }
@@ -120,7 +120,7 @@ void ImageArraySpecialAnimation_nextFrame(ImageArraySpecialAnimation* this) {
 
 
 bool ImageArraySpecialAnimation_isComplete(ImageArraySpecialAnimation* this) {
-        if (this->loopCount < this->loopCountTotal || ImageArrayAnimation_getFrame(this) != 0) {
+        if (this->loopCount < this->loopCountTotal || ImageArrayAnimation_getFrame((void*) this) != 0) {
             return false;
         } else {
             return true;
@@ -129,7 +129,7 @@ bool ImageArraySpecialAnimation_isComplete(ImageArraySpecialAnimation* this) {
 
 
 void ImageArraySpecialAnimation_paintXY(ImageArraySpecialAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        x = DisplayInfoSingleton_getLastHalfWidth(DisplayInfoSingleton_getInstance()) - (Image_getWidth(ImageArrayAnimation_getImage(this, CircularIndexUtil_getIndex(this->base.circularIndexUtil))) >> 1);
+        x = DisplayInfoSingleton_getLastHalfWidth(DisplayInfoSingleton_getInstance()) - (Image_getWidth(ImageArrayAnimation_getImage((void*) this, CircularIndexUtil_getIndex(this->base.circularIndexUtil))) >> 1);
         y = 5;
         ImageArrayAnimation_paintXY((&this->base), graphics, x, y);
 }

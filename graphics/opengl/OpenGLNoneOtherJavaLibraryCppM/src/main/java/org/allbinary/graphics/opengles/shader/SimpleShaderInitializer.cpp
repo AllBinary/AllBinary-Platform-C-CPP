@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
+        #if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
+#include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
+#elif __has_include("ShaderInitializer.h")
+#include "ShaderInitializer.h"
+#endif
 
 
 SimpleShaderInitializer::SimpleShaderInitializer() {
@@ -68,7 +72,6 @@ SimpleShaderInitializer* SimpleShaderInitializer::instanceC = SimpleShaderInitia
                         
                         
                         return SimpleShaderInitializer::instanceC;
-    
 }
 
 

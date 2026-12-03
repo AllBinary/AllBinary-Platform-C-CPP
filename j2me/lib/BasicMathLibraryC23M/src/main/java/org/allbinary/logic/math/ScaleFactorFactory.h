@@ -43,4 +43,5 @@ void ScaleFactorFactory_staticInit(void);
 void ScaleFactorFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_SCALEFACTORFACTORY_H

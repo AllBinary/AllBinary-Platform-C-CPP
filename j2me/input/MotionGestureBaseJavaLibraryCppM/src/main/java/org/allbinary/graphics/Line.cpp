@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/GPoint.h"
+        #if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#elif __has_include("GPoint.h")
+#include "GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"
+#elif __has_include("PointFactory.h")
+#include "PointFactory.h"
+#endif
 
 
 Line::Line(GPoint* p1, GPoint* p2){
@@ -78,7 +86,6 @@ this->setP2(p2);
                         
                         
                         return this->getDeltaY() /this->getDeltaX();
-    
 }
 
 
@@ -98,7 +105,6 @@ this->deltaY= this->getP1()->getY() -this->getP2()->getY();
                         
                         
                         return this->deltaX;
-    
 }
 
 
@@ -110,7 +116,6 @@ this->deltaY= this->getP1()->getY() -this->getP2()->getY();
                         
                         
                         return this->deltaY;
-    
 }
 
 
@@ -122,7 +127,6 @@ this->deltaY= this->getP1()->getY() -this->getP2()->getY();
                         
                         
                         return this->p1;
-    
 }
 
 
@@ -134,7 +138,6 @@ this->deltaY= this->getP1()->getY() -this->getP2()->getY();
                         
                         
                         return this->p2;
-    
 }
 
 

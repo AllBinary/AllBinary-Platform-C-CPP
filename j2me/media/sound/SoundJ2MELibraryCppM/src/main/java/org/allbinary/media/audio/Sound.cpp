@@ -67,8 +67,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/SoundInterface.h"
+        #if __has_include("org/allbinary/media/audio/SoundInterface.h")
+#include "org/allbinary/media/audio/SoundInterface.h"
+#elif __has_include("SoundInterface.h")
+#include "SoundInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#elif __has_include("NoPlayer.h")
+#include "NoPlayer.h"
+#endif
 
 
 Sound::Sound(std::string resource) : player(NoPlayer::NO_PLAYER){
@@ -85,7 +93,6 @@ this->resource= resource;
                         
                         
                         return this->resource;
-    
 }
 
 
@@ -97,7 +104,6 @@ this->resource= resource;
                         
                         
                         return this->player;
-    
 }
 
 
@@ -121,7 +127,6 @@ this->player= player;
                         
                         
                         return  -1;
-    
 }
 
 

@@ -61,12 +61,36 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameTypeFactory;
+        #if !__has_include("org/allbinary/game/GameTypeFactory.h") && __has_include("GameTypeFactory.h")
+#include "GameTypeFactory.h"
+#else
+class GameTypeFactory;
+#endif
+#if !__has_include("org/allbinary/game/GameMode.h") && __has_include("GameMode.h")
+#include "GameMode.h"
+#else
 class GameMode;
+#endif
+#if !__has_include("org/allbinary/game/PlayerTypesFactory.h") && __has_include("PlayerTypesFactory.h")
+#include "PlayerTypesFactory.h"
+#else
 class PlayerTypesFactory;
+#endif
+#if !__has_include("org/allbinary/game/GameInfoData.h") && __has_include("GameInfoData.h")
+#include "GameInfoData.h"
+#else
 class GameInfoData;
+#endif
+#if !__has_include("org/allbinary/game/GameType.h") && __has_include("GameType.h")
+#include "GameType.h"
+#else
 class GameType;
+#endif
+#if !__has_include("org/allbinary/game/PlayerType.h") && __has_include("PlayerType.h")
+#include "PlayerType.h"
+#else
 class PlayerType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

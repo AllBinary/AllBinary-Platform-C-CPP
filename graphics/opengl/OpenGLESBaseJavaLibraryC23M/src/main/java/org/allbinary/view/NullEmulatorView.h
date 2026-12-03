@@ -51,4 +51,5 @@ void NullEmulatorView_staticInit(void);
 void NullEmulatorView_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VIEW_NULLEMULATORVIEW_H

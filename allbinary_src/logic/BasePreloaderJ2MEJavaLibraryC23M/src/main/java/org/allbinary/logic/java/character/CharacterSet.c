@@ -20,6 +20,7 @@ void CharacterSet_register(void) {
     }
     registered = true;
     java_register_class("CharacterSet", nullptr);
+    java_register_method("CharacterSet", "<new>", (void*) CharacterSet_new);
     java_register_method("CharacterSet", "toString", (void*) CharacterSet_toString);
 }
 

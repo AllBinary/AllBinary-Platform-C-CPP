@@ -68,7 +68,6 @@ J2MEUtil::J2MEUtil(){
                         
                         
                         return true;
-    
 }
 
 
@@ -80,7 +79,6 @@ J2MEUtil::J2MEUtil(){
                         
                         
                         return false;
-    
 }
 
 
@@ -92,7 +90,6 @@ J2MEUtil::J2MEUtil(){
                         
                         
                         return false;
-    
 }
 
 

@@ -74,7 +74,6 @@ AllCommandsVisitor::AllCommandsVisitor(){
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->TRUE);
-    
 }
 
 

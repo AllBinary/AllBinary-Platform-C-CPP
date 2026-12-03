@@ -109,7 +109,6 @@ this->image= image;
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -125,7 +124,6 @@ this->image= image;
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -143,7 +141,6 @@ graphics->drawImage(this->image, x, y, this->anchor);
                         
                         
                         return this->image;
-    
 }
 
 
@@ -155,7 +152,6 @@ graphics->drawImage(this->image, x, y, this->anchor);
                         
                         
                         return this->image->getWidth();;
-    
 }
 
 
@@ -167,7 +163,6 @@ graphics->drawImage(this->image, x, y, this->anchor);
                         
                         
                         return this->image->getHeight();;
-    
 }
 
 

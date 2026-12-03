@@ -40,13 +40,11 @@ typedef struct BasicGeographicMapCellPositionFactory BasicGeographicMapCellPosit
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCellType GeographicMapCellType;
 typedef struct SimpleGeographicMapCellPositionFactory SimpleGeographicMapCellPositionFactory;
-#if __has_include("org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h")
-#include "org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h"
-#endif
-#if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
-#include "org/allbinary/game/terrain/BasicTerrainInfo.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NonPlayerTopViewCharacterBehavior NonPlayerTopViewCharacterBehavior;
 struct NonPlayerTopViewCharacterBehavior {
@@ -72,3 +70,19 @@ void NonPlayerTopViewCharacterBehavior_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_NONPLAYERTOPVIEWCHARACTERBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_NONPLAYERTOPVIEWCHARACTERBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_NONPLAYERTOPVIEWCHARACTERBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+
+#if __has_include("org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h")
+#include "org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
+#include "org/allbinary/game/terrain/BasicTerrainInfo.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_NONPLAYERTOPVIEWCHARACTERBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

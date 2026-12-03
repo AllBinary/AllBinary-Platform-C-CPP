@@ -230,9 +230,9 @@ HighScoresCanvas* HighScoresCanvas_new(CommandListener* commandListener, AllBina
 
 
 void HighScoresCanvas_initCommands(HighScoresCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
-        MyCanvas_addCommand(this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_removeAllCommands((void*) this);
+        MyCanvas_addCommand((void*) this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 
@@ -307,9 +307,9 @@ void HighScoresCanvas_updateCommand(HighScoresCanvas* this, Command* command) {
                 HighScoresPaintable_setHighScores(HighScoresCanvas_getHighScoresPaintable(this), NullHighScoresSingletonFactory_getInstance());
             }
             if (index != nextIndex) {
-                MyCanvas_removeAllCommands(this);
-                MyCanvas_addCommand(this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
-                MyCanvas_addCommand(this, this->highScoreCommandsFactory->base.HIGH_SCORE_COMMANDS[nextIndex]);
+                MyCanvas_removeAllCommands((void*) this);
+                MyCanvas_addCommand((void*) this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
+                MyCanvas_addCommand((void*) this, this->highScoreCommandsFactory->base.HIGH_SCORE_COMMANDS[nextIndex]);
             }
         }
         this->currentCommand = command;

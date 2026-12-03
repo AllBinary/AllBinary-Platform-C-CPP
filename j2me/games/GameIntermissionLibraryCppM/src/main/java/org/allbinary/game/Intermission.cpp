@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/IntermissionInterface.h"
+        #if __has_include("org/allbinary/game/IntermissionInterface.h")
+#include "org/allbinary/game/IntermissionInterface.h"
+#elif __has_include("IntermissionInterface.h")
+#include "IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/game/NullIntermissionEnableListener.h")
 #include "org/allbinary/game/NullIntermissionEnableListener.h"
+#elif __has_include("NullIntermissionEnableListener.h")
+#include "NullIntermissionEnableListener.h"
+#endif
+#if __has_include("org/allbinary/game/IntermissionEnableListenerInterface.h")
 #include "org/allbinary/game/IntermissionEnableListenerInterface.h"
+#elif __has_include("IntermissionEnableListenerInterface.h")
+#include "IntermissionEnableListenerInterface.h"
+#endif
 
 
 Intermission::Intermission() : timeElapsedHelper(new TimeDelayHelper(0)), intermissionEnableListener(NullIntermissionEnableListener::getInstance()){
@@ -80,7 +92,6 @@ this->intermissionEnableListener= enableListener;
                         
                         
                         return this->timeElapsedHelper;
-    
 }
 
 
@@ -109,7 +120,6 @@ this->intermissionEnableListener->notifyIntermission(enabled);
                         
                         
                         return this->enabled;
-    
 }
 
 

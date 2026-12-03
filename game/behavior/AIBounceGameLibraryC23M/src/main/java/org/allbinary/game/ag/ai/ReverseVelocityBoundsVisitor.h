@@ -31,15 +31,6 @@ typedef struct VelocityInterfaceCompositeInterface VelocityInterfaceCompositeInt
 typedef struct LayerInterface LayerInterface;
 typedef struct LogUtil LogUtil;
 #include "org/allbinary/bounds/BoundsVisitorInterface.h"
-#if __has_include("org/allbinary/game/physics/velocity/VelocityInterface.h")
-#include "org/allbinary/game/physics/velocity/VelocityInterface.h"
-#endif
-#if __has_include("org/allbinary/layer/LayerInterface.h")
-#include "org/allbinary/layer/LayerInterface.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct ReverseVelocityBoundsVisitor ReverseVelocityBoundsVisitor;
 struct ReverseVelocityBoundsVisitor {
@@ -71,6 +62,16 @@ void ReverseVelocityBoundsVisitor_maxY(ReverseVelocityBoundsVisitor* this);
 void ReverseVelocityBoundsVisitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ReverseVelocityBoundsVisitor_register(void);
+
+#if __has_include("org/allbinary/game/physics/velocity/VelocityInterface.h")
+#include "org/allbinary/game/physics/velocity/VelocityInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterface.h")
+#include "org/allbinary/layer/LayerInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_REVERSEVELOCITYBOUNDSVISITOR_H

@@ -74,6 +74,7 @@ void TopUBoundBounceAIFactory_register(void) {
     }
     registered = true;
     java_register_class("TopUBoundBounceAIFactory", nullptr);
+    java_register_method("TopUBoundBounceAIFactory", "<new>", (void*) TopUBoundBounceAIFactory_new);
     java_register_method("TopUBoundBounceAIFactory", "getInstance", (void*) TopUBoundBounceAIFactory_getInstance);
 }
 

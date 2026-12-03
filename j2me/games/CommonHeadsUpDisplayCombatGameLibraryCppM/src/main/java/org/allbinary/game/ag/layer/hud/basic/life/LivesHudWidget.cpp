@@ -111,7 +111,7 @@ BasicHud::updateMeasurement(graphics);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < maxLives; index++)
         {
@@ -144,7 +144,7 @@ this->myFontProcessor->process(graphics);
 
 
 
-
+        
                         for (
     int32_t index = static_cast<int32_t>(this->getLifeInterface()->get());--index >= 0; )
         {
@@ -167,7 +167,6 @@ this->animationInterface->paintXY(graphics, this->xArray[index], this->getY());
                         
                         
                         return this->lifeInterface;
-    
 }
 
 

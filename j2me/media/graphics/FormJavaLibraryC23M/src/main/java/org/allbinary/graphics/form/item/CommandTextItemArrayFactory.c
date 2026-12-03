@@ -78,7 +78,7 @@ ABCustomItem** CommandTextItemArrayFactory_getInstance(CommandTextItemArrayFacto
         for (int32_t index = 0; index < size; index++) {
             command = ((Command*) VectorUtil_elementAt(vectorUtil, vector, index));
             if (Command_getPriority(command) < priorityLimit) {
-                bool aBoolean = ((bool) Visitor_visit(this->visitorInterface, command));
+                bool aBoolean = ((bool) java_unbox_int64(Visitor_visit(this->visitorInterface, command)));
                 if (Boolean_booleanValue(aBoolean)) {
                     textItem = CommandTextItem_new(command, (ImageItem_staticInit(), ImageItem_LAYOUT_DEFAULT), StringUtil_getInstance()->EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
                     BasicArrayList_add(this->list, textItem);

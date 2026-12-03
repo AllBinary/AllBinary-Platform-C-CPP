@@ -62,8 +62,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLCapabilities;
+        #if !__has_include("org/allbinary/graphics/opengles/OpenGLCapabilities.h") && __has_include("OpenGLCapabilities.h")
+#include "OpenGLCapabilities.h"
+#else
+class OpenGLCapabilities;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/OpenGLLogUtil.h") && __has_include("OpenGLLogUtil.h")
+#include "OpenGLLogUtil.h"
+#else
 class OpenGLLogUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

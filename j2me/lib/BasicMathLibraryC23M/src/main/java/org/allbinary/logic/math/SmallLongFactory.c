@@ -26,6 +26,7 @@ void SmallLongFactory_register(void) {
     }
     registered = true;
     java_register_class("SmallLongFactory", nullptr);
+    java_register_method("SmallLongFactory", "<new>", (void*) SmallLongFactory_new);
     java_register_method("SmallLongFactory", "initWithRange", (void*) SmallLongFactory_initWithRange);
     java_register_method("SmallLongFactory", "init", (void*) SmallLongFactory_initMethod);
     java_register_method("SmallLongFactory", "getInstanceNoThrow", (void*) SmallLongFactory_getInstanceNoThrow);

@@ -66,15 +66,51 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+        #if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
+#include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#elif __has_include("BaseTouchInput.h")
+#include "BaseTouchInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#elif __has_include("TouchButtonLocationHelper.h")
+#include "TouchButtonLocationHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
 #include "org/allbinary/input/motion/button/CommonButtons.h"
+#elif __has_include("CommonButtons.h")
+#include "CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h"
+#elif __has_include("BasicTouchButtonCellPositionFactory.h")
+#include "BasicTouchButtonCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#elif __has_include("TouchButton.h")
+#include "TouchButton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#elif __has_include("BasicTouchInputFactory.h")
+#include "BasicTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h"
+#elif __has_include("TouchButtonStrafeLeftResource.h")
+#include "TouchButtonStrafeLeftResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h"
+#elif __has_include("TouchButtonStrafeRightResource.h")
+#include "TouchButtonStrafeRightResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStartResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStartResource.h"
+#elif __has_include("TouchButtonStartResource.h")
+#include "TouchButtonStartResource.h"
+#endif
 
 
 PreGameScrollSelectionTouchButtonsBuilder::PreGameScrollSelectionTouchButtonsBuilder() : logUtil(LogUtil::getInstance()) {
@@ -119,7 +155,6 @@ list->add(START);
                         
                         
                         return list;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -133,7 +168,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->GE
                         
                         
                         return BasicArrayListUtil::getInstance()->getImmutableInstance();;
-    
 }
 
 }

@@ -37,15 +37,6 @@ typedef struct Angle Angle;
 typedef struct AngleFactory AngleFactory;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
-#include "org/allbinary/game/terrain/BasicTerrainInfo.h"
-#endif
-#if __has_include("org/allbinary/game/terrain/TerrainEventListener.h")
-#include "org/allbinary/game/terrain/TerrainEventListener.h"
-#endif
-#if __has_include("org/allbinary/math/Angle.h")
-#include "org/allbinary/math/Angle.h"
-#endif
 #include "org/allbinary/game/ag/ai/scroller/PacePatrolAI.h"
 
 typedef struct TerrainPatrolAI TerrainPatrolAI;
@@ -138,6 +129,16 @@ void TerrainPatrolAI_update(TerrainPatrolAI* this);
 void TerrainPatrolAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TerrainPatrolAI_register(void);
+
+#if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
+#include "org/allbinary/game/terrain/BasicTerrainInfo.h"
+#endif
+#if __has_include("org/allbinary/game/terrain/TerrainEventListener.h")
+#include "org/allbinary/game/terrain/TerrainEventListener.h"
+#endif
+#if __has_include("org/allbinary/math/Angle.h")
+#include "org/allbinary/math/Angle.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_TERRAINPATROLAI_H

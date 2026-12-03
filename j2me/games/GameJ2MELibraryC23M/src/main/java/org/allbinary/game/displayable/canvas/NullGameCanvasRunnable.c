@@ -61,6 +61,7 @@ void NullGameCanvasRunnable_register(void) {
     }
     registered = true;
     java_register_class("NullGameCanvasRunnable", nullptr);
+    java_register_method("NullGameCanvasRunnable", "<new>", (void*) NullGameCanvasRunnable_new);
     java_register_method("NullGameCanvasRunnable", "getTitle", (void*) NullGameCanvasRunnable_getTitle);
     java_register_method("NullGameCanvasRunnable", "isInitialized", (void*) NullGameCanvasRunnable_isInitialized);
     java_register_method("NullGameCanvasRunnable", "isPaused", (void*) NullGameCanvasRunnable_isPaused);

@@ -41,4 +41,5 @@ static inline void* CacheableInterface_getKey(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEABLEINTERFACE_H

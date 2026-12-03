@@ -76,7 +76,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/crypt/DatabaseEncoder.h"
+        #if __has_include("org/allbinary/logic/system/security/crypt/DatabaseEncoder.h")
+#include "org/allbinary/logic/system/security/crypt/DatabaseEncoder.h"
+#elif __has_include("DatabaseEncoder.h")
+#include "DatabaseEncoder.h"
+#endif
 
 std::vector<std::string> WeakCrypt::keys = 
                                                         {
@@ -116,7 +120,6 @@ PreLogUtil::putOE(commonStrings->EXCEPTION, this, "SuperCrypt(key)", &e);
                         
                         
                         return DatabaseEncoder::encode(crypted);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -130,7 +133,6 @@ PreLogUtil::putOE("Encrypt Failed", this, "encrypt", &e);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 }
@@ -149,7 +151,6 @@ PreLogUtil::putOE("Encrypt Failed", this, "encrypt", &e);
                         
                         
                         return JavaString::fromChars(decrypted);
-    
 
                 //: 
 } catch(Exception& e) 
@@ -163,7 +164,6 @@ PreLogUtil::putOE("decrypt Failed", this, "decrypt", &e);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 }

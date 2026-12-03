@@ -45,6 +45,7 @@ void BasicGameResources_register(void) {
     }
     registered = true;
     java_register_class("BasicGameResources", nullptr);
+    java_register_method("BasicGameResources", "<new>", (void*) BasicGameResources_new);
     java_register_method("BasicGameResources", "init", (void*) BasicGameResources_initMethod);
     java_register_method("BasicGameResources", "append", (void*) BasicGameResources_append);
     java_register_method("BasicGameResources", "getString", (void*) BasicGameResources_getString);

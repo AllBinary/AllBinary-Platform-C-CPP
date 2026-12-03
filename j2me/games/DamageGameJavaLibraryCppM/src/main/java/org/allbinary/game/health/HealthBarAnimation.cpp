@@ -180,7 +180,6 @@ this->colorP= JavaBoxes::value<int32_t>(this->basicColor);
                         
                         
                         return this->allbinaryLayer->getViewPosition()->getY() -4;
-    
 
                                     }
                                 
@@ -195,7 +194,6 @@ this->colorP= JavaBoxes::value<int32_t>(this->basicColor);
                         
                         
                         return this->allbinaryLayer->getViewPosition()->getY2() +4;
-    
 
                                     }
                                 
@@ -206,7 +204,6 @@ this->colorP= JavaBoxes::value<int32_t>(this->basicColor);
                         
                         
                         return  -1;
-    
 }
 
 

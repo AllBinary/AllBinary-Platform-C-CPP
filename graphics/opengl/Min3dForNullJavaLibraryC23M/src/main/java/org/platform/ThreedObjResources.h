@@ -27,9 +27,10 @@
 #include "allbinary_java.h"
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ThreedObjResources ThreedObjResources;
 struct ThreedObjResources {
@@ -50,3 +51,15 @@ void ThreedObjResources_register(void);
 
 
 #endif // ORG_PLATFORM_THREEDOBJRESOURCES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_PLATFORM_THREEDOBJRESOURCES_H_AFTER_STRUCT
+#define ORG_PLATFORM_THREEDOBJRESOURCES_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+
+
+#endif // ORG_PLATFORM_THREEDOBJRESOURCES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

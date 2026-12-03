@@ -44,4 +44,5 @@ void ShakeAnimationListenerFactory_staticInit(void);
 void ShakeAnimationListenerFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_SHAKEANIMATIONLISTENERFACTORY_H

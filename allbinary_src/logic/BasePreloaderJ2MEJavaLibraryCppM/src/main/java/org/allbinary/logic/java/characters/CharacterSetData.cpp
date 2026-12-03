@@ -66,7 +66,6 @@ CharacterSetData* CharacterSetData::instance = CharacterSetData::instance_owner(
                         
                         
                         return CharacterSetData::instance;
-    
 }
 
 

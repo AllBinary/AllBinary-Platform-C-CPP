@@ -141,9 +141,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/RTSFormInput.h"
+        #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#elif __has_include("RTSFormInput.h")
+#include "RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/AssignWaypointsUtil.h")
 #include "org/allbinary/game/input/form/AssignWaypointsUtil.h"
+#elif __has_include("AssignWaypointsUtil.h")
+#include "AssignWaypointsUtil.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/PlayersSingletonFactory.h")
 #include "org/allbinary/game/input/form/PlayersSingletonFactory.h"
+#elif __has_include("PlayersSingletonFactory.h")
+#include "PlayersSingletonFactory.h"
+#endif
 
 int32_t UnitRTSFormInput::DECAL_ID = SmallIntegerSingletonFactory::getInstance()->getAt(23);
 
@@ -216,20 +228,20 @@ this->getHashtable()->put(UnitRTSFormInput::DECAL_ID, (dynamic_cast<AdvancedRTSP
                                 
                         else {
                             
-    GPoint* cellPoint = geographicMapCellPosition->getPoint();;
+    GPoint* selectedCellPoint = geographicMapCellPosition->getPoint();;
     
 
-    RTSLayer* rtsLayer = dynamic_cast<RTSLayer*>(this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);;
+    RTSLayer* positionedLayer = dynamic_cast<RTSLayer*>(this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);;
     
-rtsLayer->setPosition(cellPoint->getX(), cellPoint->getY(), rtsLayer->getZP());
+positionedLayer->setPosition(selectedCellPoint->getX(), selectedCellPoint->getY(), positionedLayer->getZP());
     
 
-    GeographicMapCompositeInterface* geographicMapCompositeInterface = dynamic_cast<GeographicMapCompositeInterface*>(rtsLayer->allBinaryGameLayerManagerP);;
+    GeographicMapCompositeInterface* geographicMapCompositeInterface = dynamic_cast<GeographicMapCompositeInterface*>(positionedLayer->allBinaryGameLayerManagerP);;
     
 
     BasicGeographicMap* geographicMapInterface = geographicMapCompositeInterface->getGeographicMapInterface()[0];;
     
-rtsLayer->geographicMapCellPositionAreaBase->update(geographicMapInterface);
+positionedLayer->geographicMapCellPositionAreaBase->update(geographicMapInterface);
     
 
                         }

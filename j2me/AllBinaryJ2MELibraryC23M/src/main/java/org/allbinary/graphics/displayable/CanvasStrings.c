@@ -26,6 +26,7 @@ void CanvasStrings_register(void) {
     }
     registered = true;
     java_register_class("CanvasStrings", nullptr);
+    java_register_method("CanvasStrings", "<new>", (void*) CanvasStrings_new);
 }
 
 static void CanvasStrings_initFields(CanvasStrings* this) {

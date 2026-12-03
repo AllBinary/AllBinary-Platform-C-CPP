@@ -21,6 +21,7 @@ void AnalogLocationInputProcessor_register(void) {
     }
     registered = true;
     java_register_class("AnalogLocationInputProcessor", nullptr);
+    java_register_method("AnalogLocationInputProcessor", "<new>", (void*) AnalogLocationInputProcessor_new);
     java_register_method("AnalogLocationInputProcessor", "process", (void*) AnalogLocationInputProcessor_process);
 }
 

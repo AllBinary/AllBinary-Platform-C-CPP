@@ -199,7 +199,6 @@ InGameFeatureChoiceGroups::getExclusiveInstance()->add(orientationData->ORIENTAT
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -219,7 +218,6 @@ InGameFeatureChoiceGroups::getExclusiveInstance()->add(orientationData->ORIENTAT
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -230,7 +228,6 @@ InGameFeatureChoiceGroups::getExclusiveInstance()->add(orientationData->ORIENTAT
                         
                         
                         return false;
-    
 }
 
 

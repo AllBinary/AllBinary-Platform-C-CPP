@@ -65,6 +65,7 @@ class TouchButtonDowngradeResource: public TouchButtonResource {
 
 private: TouchButtonDowngradeResource();
 
+
 };
 
             

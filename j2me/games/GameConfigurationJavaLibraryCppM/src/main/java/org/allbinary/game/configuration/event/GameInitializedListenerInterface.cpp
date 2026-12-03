@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/event/GameInitializedEvent.h"
+        #if __has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h")
+#include "org/allbinary/game/configuration/event/GameInitializedEvent.h"
+#elif __has_include("GameInitializedEvent.h")
+#include "GameInitializedEvent.h"
+#endif
 
 //Interface - declared in the header
 

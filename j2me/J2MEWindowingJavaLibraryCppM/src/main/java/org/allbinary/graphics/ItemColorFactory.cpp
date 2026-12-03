@@ -69,7 +69,6 @@ ItemColorFactory* ItemColorFactory::instance = ItemColorFactory::instance_owner(
                         
                         
                         return ItemColorFactory::instance;
-    
 }
 
 

@@ -47,7 +47,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
+#include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#elif __has_include("ABCustomItem.h")
+#include "ABCustomItem.h"
+#endif
 
 auto ABCustomGaugeItem::NULL_GAUGE_ITEM_owner() -> ABCustomGaugeItem* { static std::unique_ptr<ABCustomGaugeItem> value(new ABCustomGaugeItem(StringUtil::getInstance()->EMPTY_STRING, 1, 0, BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE)); return value.get(); }
 ABCustomGaugeItem* ABCustomGaugeItem::NULL_GAUGE_ITEM = ABCustomGaugeItem::NULL_GAUGE_ITEM_owner();

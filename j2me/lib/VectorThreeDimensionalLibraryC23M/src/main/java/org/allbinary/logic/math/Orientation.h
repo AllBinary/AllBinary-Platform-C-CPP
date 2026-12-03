@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct BasicDecimal BasicDecimal;
 typedef struct StringMaker StringMaker;
-#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
-#include "org/allbinary/logic/math/BasicDecimal.h"
-#endif
 
 typedef struct Orientation Orientation;
 struct Orientation {
@@ -53,6 +50,10 @@ const char* Orientation_toString(Orientation* this);
 void Orientation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Orientation_register(void);
+
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_MATH_ORIENTATION_H

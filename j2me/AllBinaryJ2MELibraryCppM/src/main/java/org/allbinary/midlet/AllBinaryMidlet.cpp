@@ -133,7 +133,6 @@ Object* AllBinaryMidlet::NULL_ALLBINARY_MIDLET = NullUtil::getInstance()->NULL_O
                         
                         
                         return dynamic_cast<AllBinaryMidlet*>(AllBinaryMidlet::NULL_ALLBINARY_MIDLET);
-    
 }
 
 
@@ -148,26 +147,13 @@ this->logUtil->putF(this->commonStrings->CONSTRUCTOR, this, "AllBinaryMidlet::Al
     std::string title = StringUtil::getInstance()->EMPTY_STRING;;
     
 
-                        if(newDisplay != NullCanvas::NULL_CANVAS)
+                        if((dynamic_cast<const void*>(newDisplay) != dynamic_cast<const void*>(NullCanvas::NULL_CANVAS)))
                         
                                     {
                                     title= newDisplay->getTitle();
     
-
-                        if(true)
-                        
-                                    {
-                                    this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->SETTING_)->append(title)->append(this->_DISPLAY_)->append(StringUtil::getInstance()->toString(newDisplay))), this, this->SET_DISPLAY);
+this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->SETTING_)->append(title)->append(this->_DISPLAY_)->append(StringUtil::getInstance()->toString(newDisplay))), this, this->SET_DISPLAY);
     
-
-                                    }
-                                
-                        else {
-                            this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->SETTING_NO_TITLE)->append(StringUtil::getInstance()->toString(newDisplay))), this, this->SET_DISPLAY);
-    
-
-                        }
-                            
 
                                     }
                                 
@@ -187,7 +173,6 @@ display->setCurrent(newDisplay);
                         
                         
                         return Display::getDisplay(this);;
-    
 }
 
 
@@ -199,7 +184,6 @@ display->setCurrent(newDisplay);
                         
                         
                         return Display::getDisplay(this)->getCurrent();;
-    
 }
 
 
@@ -217,7 +201,6 @@ this->midletDestroyed= destroyed;
                         
                         
                         return this->midletDestroyed;
-    
 }
 
 
@@ -284,7 +267,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(CommonLabels
                         
                         
                         return this->hashtable;
-    
 }
 
 
@@ -300,7 +282,6 @@ this->logUtil->putF(this->commonStrings->START, this, "getStateHashtable");
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 

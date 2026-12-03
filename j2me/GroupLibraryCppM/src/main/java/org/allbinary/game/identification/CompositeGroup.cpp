@@ -72,8 +72,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/identification/Group.h"
+        #if __has_include("org/allbinary/game/identification/Group.h")
+#include "org/allbinary/game/identification/Group.h"
+#elif __has_include("Group.h")
+#include "Group.h"
+#endif
+#if __has_include("org/allbinary/game/identification/GroupCommonFactory.h")
 #include "org/allbinary/game/identification/GroupCommonFactory.h"
+#elif __has_include("GroupCommonFactory.h")
+#include "GroupCommonFactory.h"
+#endif
 
 
 CompositeGroup::CompositeGroup(Group* groupInterface) : logUtil(LogUtil::getInstance()), list(new BasicArrayListD()){
@@ -125,7 +133,6 @@ this->list->add(groupInterface);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -137,7 +144,6 @@ this->list->add(groupInterface);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -152,7 +158,6 @@ this->list->add(groupInterface);
                         
                         
                         return this->groupInterface;
-    
 }
 
 

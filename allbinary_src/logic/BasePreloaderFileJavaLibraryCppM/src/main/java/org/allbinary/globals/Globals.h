@@ -60,8 +60,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AppUrlGlobals;
+        #if !__has_include("org/allbinary/globals/AppUrlGlobals.h") && __has_include("AppUrlGlobals.h")
+#include "AppUrlGlobals.h"
+#else
+class AppUrlGlobals;
+#endif
+#if !__has_include("org/allbinary/globals/URLGLOBALS.h") && __has_include("URLGLOBALS.h")
+#include "URLGLOBALS.h"
+#else
 class URLGLOBALS;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

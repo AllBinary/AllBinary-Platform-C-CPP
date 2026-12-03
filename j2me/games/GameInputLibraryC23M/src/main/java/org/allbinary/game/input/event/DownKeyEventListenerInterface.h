@@ -49,4 +49,5 @@ static inline void DownKeyEventListenerInterface_onDownKey(void* this, int32_t k
 #define DownKeyEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_DOWNKEYEVENTLISTENERINTERFACE_H

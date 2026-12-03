@@ -46,6 +46,7 @@ void InputMapping_register(void) {
     }
     registered = true;
     java_register_class("InputMapping", nullptr);
+    java_register_method("InputMapping", "<new>", (void*) InputMapping_new);
     java_register_method("InputMapping", "getTotalMapped", (void*) InputMapping_getTotalMapped);
     java_register_method("InputMapping", "isDefaultNew", (void*) InputMapping_isDefaultNew);
     java_register_method("InputMapping", "getDefault", (void*) InputMapping_getDefault);

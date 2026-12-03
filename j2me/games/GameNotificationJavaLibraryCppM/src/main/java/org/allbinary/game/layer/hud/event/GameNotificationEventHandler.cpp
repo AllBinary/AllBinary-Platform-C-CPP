@@ -69,8 +69,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.h"
+        #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.h"
+#elif __has_include("GameNotificationListenerInterface.h")
+#include "GameNotificationListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#elif __has_include("GameNotificationEvent.h")
+#include "GameNotificationEvent.h"
+#endif
 
 auto GameNotificationEventHandler::instance_owner() -> GameNotificationEventHandler* { static std::unique_ptr<GameNotificationEventHandler> value(new GameNotificationEventHandler()); return value.get(); }
 GameNotificationEventHandler* GameNotificationEventHandler::instance = GameNotificationEventHandler::instance_owner();
@@ -99,7 +107,7 @@ GameNotificationEventHandler::GameNotificationEventHandler(){
 BasicEventHandler::removeAllListeners();
     
 
-                        if(eventListenerInterface != NullEventListener::NULL_EVENT_LISTENER)
+                        if((dynamic_cast<const void*>(eventListenerInterface) != dynamic_cast<const void*>(NullEventListener::NULL_EVENT_LISTENER)))
                         
                                     {
                                     this->addListenerInterface(eventListenerInterface);
@@ -118,7 +126,6 @@ BasicEventHandler::removeAllListeners();
                         
                         
                         return GameNotificationEventHandler::instance;
-    
 }
 
 
@@ -136,7 +143,6 @@ BasicEventHandler::removeAllListeners();
                         
                         
                         return ;
-    
 
                                     }
                                 

@@ -36,6 +36,7 @@ void ImageFactory_register(void) {
     }
     registered = true;
     java_register_class("ImageFactory", nullptr);
+    java_register_method("ImageFactory", "<new>", (void*) ImageFactory_new);
     java_register_method("ImageFactory", "createImageUrl", (void*) ImageFactory_createImageUrl);
     java_register_method("ImageFactory", "createImage", (void*) ImageFactory_createImage);
     java_register_method("ImageFactory", "createImageFromInputStream", (void*) ImageFactory_createImageFromInputStream3);

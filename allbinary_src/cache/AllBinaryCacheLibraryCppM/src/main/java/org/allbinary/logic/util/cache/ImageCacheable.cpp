@@ -71,7 +71,6 @@ ImageCacheable::ImageCacheable(std::string name, Object* anyType) : name(StringU
                         
                         
                         return JavaBoxes::toObject(this->name);
-    
 }
 
 
@@ -83,7 +82,6 @@ ImageCacheable::ImageCacheable(std::string name, Object* anyType) : name(StringU
                         
                         
                         return this->name;
-    
 }
 
 

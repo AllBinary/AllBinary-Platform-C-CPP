@@ -107,4 +107,5 @@ void BasePatrolAI_staticInit(void);
 void BasePatrolAI_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_BASEPATROLAI_H

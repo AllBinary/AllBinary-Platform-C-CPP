@@ -40,4 +40,5 @@ static inline void LocationPaintableInterface_paintXY(void* this, Graphics* grap
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_LOCATIONPAINTABLEINTERFACE_H

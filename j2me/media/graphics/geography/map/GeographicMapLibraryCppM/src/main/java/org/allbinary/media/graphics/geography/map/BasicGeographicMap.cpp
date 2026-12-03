@@ -73,15 +73,51 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMap.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/SimpleGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/SimpleGeographicMap.h"
+#elif __has_include("SimpleGeographicMap.h")
+#include "SimpleGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapInterface.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapInterface.h"
+#elif __has_include("GeographicMapInterface.h")
+#include "GeographicMapInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#elif __has_include("BasicGeographicMapCellPositionFactory.h")
+#include "BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#elif __has_include("GeographicMapCellPositionFactoryInterface.h")
+#include "GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#elif __has_include("GeographicMapCellTypeFactory.h")
+#include "GeographicMapCellTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionBaseFactory.h"
+#elif __has_include("GeographicMapCellPositionBaseFactory.h")
+#include "GeographicMapCellPositionBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h"
+#elif __has_include("SimpleGeographicMapCellPositionFactory.h")
+#include "SimpleGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#elif __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#endif
 
 std::vector<BasicGeographicMap*> BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = {};
 
@@ -115,7 +151,6 @@ this->geographicMapCellTypeFactory= geographicMapCellTypeFactory;
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn() -1, oldGeographicMapCellPosition->getRow());;
-    
 }
 case 1: {
 
@@ -124,7 +159,6 @@ case 1: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn() +1, oldGeographicMapCellPosition->getRow());;
-    
 }
 case 2: {
 
@@ -133,7 +167,6 @@ case 2: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn(), oldGeographicMapCellPosition->getRow() -1);;
-    
 }
 case 3: {
 
@@ -142,7 +175,6 @@ case 3: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn(), oldGeographicMapCellPosition->getRow() +1);;
-    
 }
 default: {
 
@@ -175,7 +207,6 @@ default: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn() -1, oldGeographicMapCellPosition->getRow());;
-    
 
                                     }
                                 
@@ -187,7 +218,6 @@ default: {
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                         }
                             
@@ -203,7 +233,6 @@ case 1: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn() +1, oldGeographicMapCellPosition->getRow());;
-    
 
                                     }
                                 
@@ -215,7 +244,6 @@ case 1: {
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                         }
                             
@@ -231,7 +259,6 @@ case 2: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn(), oldGeographicMapCellPosition->getRow() -1);;
-    
 
                                     }
                                 
@@ -243,7 +270,6 @@ case 2: {
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                         }
                             
@@ -259,7 +285,6 @@ case 3: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(oldGeographicMapCellPosition->getColumn(), oldGeographicMapCellPosition->getRow() +1);;
-    
 
                                     }
                                 
@@ -271,7 +296,6 @@ case 3: {
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                         }
                             
@@ -283,7 +307,6 @@ default: {
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 }
 
         }       
@@ -298,7 +321,7 @@ default: {
 
 
 
-
+        
                         for (
     int32_t index = 0;index < 4; index++)
         {
@@ -313,7 +336,6 @@ default: {
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -326,7 +348,6 @@ default: {
                         
                         
                         return false;
-    
 }
 
 
@@ -349,7 +370,6 @@ default: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(i_column, i_row);;
-    
 }
 
 
@@ -376,7 +396,6 @@ default: {
                         
                         
                         return this->geographicMapCellPositionFactory->getAt(i_column, i_row);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -388,7 +407,6 @@ default: {
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 }
 
 
@@ -402,7 +420,6 @@ default: {
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 
                         }
                             
@@ -432,7 +449,6 @@ default: {
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -444,7 +460,6 @@ default: {
                         
                         
                         return false;
-    
 
                         }
                             
@@ -474,14 +489,14 @@ geographicMapCellPositionList->clear();
 
 
 
-
+        
                         for (
     int32_t columnIndex = i_columnMin;columnIndex < i_columnMax; columnIndex++)
         {
 
 
 
-
+        
                         for (
     int32_t rowIndex = i_rowMin;rowIndex < i_rowMax; rowIndex++)
         {
@@ -505,7 +520,6 @@ geographicMapCellPositionList->clear();
                         
                         
                         return geographicMapCellPositionList;
-    
 }
 
 
@@ -530,14 +544,14 @@ geographicMapCellPositionList->clear();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {
@@ -569,7 +583,6 @@ cellPositionArray[index][index2]= this->getCellPositionAtXY(x, y);
                         
                         
                         return hasChanged;
-    
 }
 
 
@@ -586,7 +599,6 @@ cellPositionArray[index][index2]= this->getCellPositionAtXY(x, y);
                         
                         
                         return this->getCellTypeAt(cellPosition);;
-    
 }
 
 
@@ -598,7 +610,6 @@ cellPositionArray[index][index2]= this->getCellPositionAtXY(x, y);
                         
                         
                         return this->geographicMapCellPositionFactory;
-    
 }
 
 
@@ -610,7 +621,6 @@ cellPositionArray[index][index2]= this->getCellPositionAtXY(x, y);
                         
                         
                         return this->geographicMapCellPositionFactoryInterface;
-    
 }
 
 
@@ -622,7 +632,6 @@ cellPositionArray[index][index2]= this->getCellPositionAtXY(x, y);
                         
                         
                         return this->geographicMapCellTypeFactory;
-    
 }
 
 
@@ -634,7 +643,6 @@ cellPositionArray[index][index2]= this->getCellPositionAtXY(x, y);
                         
                         
                         return SimpleGeographicMap::getId();;
-    
 }
 
 
@@ -646,7 +654,6 @@ cellPositionArray[index][index2]= this->getCellPositionAtXY(x, y);
                         
                         
                         return SimpleGeographicMap::getName();;
-    
 }
 
 
@@ -664,7 +671,6 @@ SimpleGeographicMap::reset();
                         
                         
                         return SimpleGeographicMap::getAllBinaryTiledLayer();;
-    
 }
 
 
@@ -676,7 +682,6 @@ SimpleGeographicMap::reset();
                         
                         
                         return SimpleGeographicMap::getCellTypeFromMapCellTypeInt(cellTypeId);;
-    
 }
 
 
@@ -690,7 +695,6 @@ SimpleGeographicMap::reset();
                         
                         
                         return SimpleGeographicMap::getCellTypeAt(cellPosition);;
-    
 }
 
 
@@ -702,7 +706,6 @@ SimpleGeographicMap::reset();
                         
                         
                         return SimpleGeographicMap::getForegroundBasicColor();;
-    
 }
 
 
@@ -714,7 +717,6 @@ SimpleGeographicMap::reset();
                         
                         
                         return SimpleGeographicMap::getBackgroundBasicColor();;
-    
 }
 
 

@@ -89,8 +89,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/text/CustomTextBox2.h"
+        #if __has_include("org/allbinary/animation/text/CustomTextBox2.h")
+#include "org/allbinary/animation/text/CustomTextBox2.h"
+#elif __has_include("CustomTextBox2.h")
+#include "CustomTextBox2.h"
+#endif
+#if __has_include("org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h")
 #include "org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h"
+#elif __has_include("CustomTextBoxIndexedAnimation.h")
+#include "CustomTextBoxIndexedAnimation.h"
+#endif
 
 
 CustomTextBoxIndexedAnimationFactory::CustomTextBoxIndexedAnimationFactory(int32_t fontSize, int32_t maxLength) : logUtil(LogUtil::getInstance()){
@@ -125,7 +133,6 @@ this->maxLength= maxLength;
                         
                         
                         return new CustomTextBoxIndexedAnimation(customTextBox);
-    
 }
 
 

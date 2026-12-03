@@ -23,6 +23,7 @@ void TouchButtonFireResource_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonFireResource", "TouchButtonResource");
+    java_register_method("TouchButtonFireResource", "<new>", (void*) TouchButtonFireResource_new);
 }
 
 

@@ -75,9 +75,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+        #if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#elif __has_include("BaseImageAnimationFactory.h")
+#include "BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageBaseRotationAnimation.h")
 #include "org/allbinary/animation/image/ImageBaseRotationAnimation.h"
+#elif __has_include("ImageBaseRotationAnimation.h")
+#include "ImageBaseRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageBaseRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageBaseRotationAnimation.h"
+#elif __has_include("AdjustedImageBaseRotationAnimation.h")
+#include "AdjustedImageBaseRotationAnimation.h"
+#endif
 
 
 ImageRotationAnimationFactory::ImageRotationAnimationFactory(Image* image, int32_t width, int32_t height, int32_t dx, int32_t dy, int16_t angleIncrement, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory){
@@ -112,7 +124,6 @@ this->animationFactoryInitializationVisitor->dy= dy;
                         
                         
                         return new AdjustedImageBaseRotationAnimation(this->getImage(), AngleInfo::getInstance(this->angleIncrement), AngleFactory::getInstance()->TOTAL_ANGLE, this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -124,7 +135,6 @@ this->animationFactoryInitializationVisitor->dy= dy;
                         
                         
                         return new ImageBaseRotationAnimation(this->getImage(), AngleInfo::getInstance(this->angleIncrement), AngleFactory::getInstance()->TOTAL_ANGLE, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                         }
                             
@@ -139,7 +149,6 @@ this->animationFactoryInitializationVisitor->dy= dy;
                         
                         
                         return this->angleIncrement;
-    
 }
 
 

@@ -21,6 +21,7 @@ void LifeLayerFactory_register(void) {
     }
     registered = true;
     java_register_class("LifeLayerFactory", nullptr);
+    java_register_method("LifeLayerFactory", "<new>", (void*) LifeLayerFactory_new);
     java_register_method("LifeLayerFactory", "getInstance", (void*) LifeLayerFactory_getInstance);
 }
 

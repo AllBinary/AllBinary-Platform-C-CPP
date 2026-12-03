@@ -54,4 +54,5 @@ void BasicHudFactory_staticInit(void);
 void BasicHudFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_GRAPHICS_HUD_BASICHUDFACTORY_H

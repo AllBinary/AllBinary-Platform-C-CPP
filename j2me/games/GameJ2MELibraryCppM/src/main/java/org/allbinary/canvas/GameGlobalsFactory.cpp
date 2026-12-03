@@ -77,7 +77,6 @@ GameGlobalsFactory* GameGlobalsFactory::instance = GameGlobalsFactory::instance_
                         
                         
                         return GameGlobalsFactory::instance;
-    
 }
 
 

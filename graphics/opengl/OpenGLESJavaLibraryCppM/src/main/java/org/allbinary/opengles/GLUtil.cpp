@@ -85,7 +85,6 @@ GLUtil* GLUtil::instance = GLUtil::instance_owner();
                         
                         
                         return GLUtil::instance;
-    
 }
 
 
@@ -113,7 +112,6 @@ this->position(buffer, 0);
                         
                         
                         return buffer;
-    
 }
 
 
@@ -143,7 +141,6 @@ this->position(buffer, 0);
                         
                         
                         return buffer;
-    
 }
 
 
@@ -182,7 +179,6 @@ this->position(buffer, 0);
                         
                         
                         return buffer;
-    
 }
 
 
@@ -194,7 +190,6 @@ this->position(buffer, 0);
                         
                         
                         return buffer->position(newPosition);;
-    
 }
 
 
@@ -211,9 +206,9 @@ this->position(buffer, 0);
 
 
 
-
+        
                         for (
-    int32_t i = 0;i < uvs.size(); )
+    int32_t i = 0;i < uvs.size(); i += 2)
         {
 
     float u = uvs[i];;

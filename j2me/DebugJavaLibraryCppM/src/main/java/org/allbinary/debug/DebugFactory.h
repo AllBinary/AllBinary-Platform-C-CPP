@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NoDebug;
+        #if !__has_include("org/allbinary/debug/NoDebug.h") && __has_include("NoDebug.h")
+#include "NoDebug.h"
+#else
+class NoDebug;
+#endif
+#if !__has_include("org/allbinary/debug/DebugInterface.h") && __has_include("DebugInterface.h")
+#include "DebugInterface.h"
+#else
 class DebugInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

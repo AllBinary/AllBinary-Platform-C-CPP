@@ -55,6 +55,7 @@ void WindowsHardware_register(void) {
     }
     registered = true;
     java_register_class("WindowsHardware", nullptr);
+    java_register_method("WindowsHardware", "<new>", (void*) WindowsHardware_new);
     java_register_method("WindowsHardware", "getMultimedia", (void*) WindowsHardware_getMultimedia);
     java_register_method("WindowsHardware", "getBridge", (void*) WindowsHardware_getBridge);
     java_register_method("WindowsHardware", "getCpu", (void*) WindowsHardware_getCpu);

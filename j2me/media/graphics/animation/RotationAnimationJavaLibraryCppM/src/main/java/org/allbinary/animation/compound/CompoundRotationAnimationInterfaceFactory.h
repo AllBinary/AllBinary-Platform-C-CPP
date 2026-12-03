@@ -58,7 +58,11 @@ class ForcedLogUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#if !__has_include("org/allbinary/animation/compound/CompoundRotationAnimation.h") && __has_include("CompoundRotationAnimation.h")
+#include "CompoundRotationAnimation.h"
+#else
 class CompoundRotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +75,7 @@ public: CompoundRotationAnimationInterfaceFactory(std::vector<AnimationInterface
     /*protected*/ public: std::vector<Animation*> createArray(int32_t size);
 
     /*protected*/ public: Animation* createAnimation(std::vector<Animation*> animationInterfaceArray);
+
 
 };
 

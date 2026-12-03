@@ -83,9 +83,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/LayerPlacementInterface.h"
+        #if __has_include("org/allbinary/game/layer/LayerPlacementInterface.h")
+#include "org/allbinary/game/layer/LayerPlacementInterface.h"
+#elif __has_include("LayerPlacementInterface.h")
+#include "LayerPlacementInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
 #include "org/allbinary/game/layer/LayerPlacementType.h"
+#elif __has_include("LayerPlacementType.h")
+#include "LayerPlacementType.h"
+#endif
+#if __has_include("org/allbinary/game/layer/LayerPlacementTypeFactory.h")
 #include "org/allbinary/game/layer/LayerPlacementTypeFactory.h"
+#elif __has_include("LayerPlacementTypeFactory.h")
+#include "LayerPlacementTypeFactory.h"
+#endif
 
 
 LayerPlacer::LayerPlacer(LayerInterfaceVisitor* layerInterfaceVisitor, GPoint* dimension) : enumerationUtil(EnumerationUtil::getInstance()){
@@ -108,7 +120,7 @@ this->dimension= dimension;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -186,7 +198,7 @@ this->layerInterfaceVisitor->visit(layerInterface);
     LayerPlacementType* layerPlacementType = layerPlacementInterface->getLayerType();;
     
 
-                        if(layerPlacementType == LayerPlacementTypeFactory::getInstance()->MAP)
+                        if((dynamic_cast<const void*>(layerPlacementType) == dynamic_cast<const void*>(LayerPlacementTypeFactory::getInstance()->MAP)))
                         
                                     {
                                     
@@ -208,12 +220,11 @@ this->layerInterfaceVisitor->visit(layerInterface);
                         
                         
                         return pointFactory->createXY(x, y);;
-    
 
                                     }
                                 
                              else 
-                        if(layerPlacementType == LayerPlacementTypeFactory::getInstance()->UP)
+                        if((dynamic_cast<const void*>(layerPlacementType) == dynamic_cast<const void*>(LayerPlacementTypeFactory::getInstance()->UP)))
                         
                                     {
                                     
@@ -235,7 +246,6 @@ this->layerInterfaceVisitor->visit(layerInterface);
                         
                         
                         return pointFactory->createXY(x, y);;
-    
 
                                     }
                                 

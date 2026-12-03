@@ -45,4 +45,5 @@ void AppletUtil_staticInit(void);
 void AppletUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_APPLETUTIL_H

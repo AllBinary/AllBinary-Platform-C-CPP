@@ -19,6 +19,7 @@ void V_register(void) {
     }
     registered = true;
     java_register_class("V", nullptr);
+    java_register_method("V", "<new>", (void*) V_new);
     java_register_method("V", "getId", (void*) V_getId);
 }
 

@@ -60,4 +60,5 @@ static inline int32_t TextInterface_getWidth(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_TEXTINTERFACE_H

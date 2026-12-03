@@ -33,10 +33,11 @@ typedef struct Anchor Anchor;
 typedef struct PaintableToImageUtil PaintableToImageUtil;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/geographic/map/MiniMapLayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageMiniMapLayer ImageMiniMapLayer;
 struct ImageMiniMapLayer {
@@ -74,3 +75,16 @@ void ImageMiniMapLayer_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_IMAGEMINIMAPLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_IMAGEMINIMAPLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_IMAGEMINIMAPLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/geographic/map/MiniMapLayer.h"
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHIC_MAP_IMAGEMINIMAPLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

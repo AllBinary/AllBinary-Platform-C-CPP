@@ -57,8 +57,16 @@ class JsMethod;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicArrayListD;
+        #if !__has_include("org/allbinary/util/BasicArrayListD.h") && __has_include("BasicArrayListD.h")
+#include "BasicArrayListD.h"
+#else
+class BasicArrayListD;
+#endif
+#if !__has_include("org/allbinary/util/BasicArrayList.h") && __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#else
 class BasicArrayList;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

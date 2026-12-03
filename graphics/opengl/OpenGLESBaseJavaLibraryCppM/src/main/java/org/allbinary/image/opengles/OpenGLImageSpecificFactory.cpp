@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLImageFactory.h")
+#include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+#elif __has_include("OpenGLImageFactory.h")
+#include "OpenGLImageFactory.h"
+#endif
 
 
 OpenGLImageSpecificFactory::OpenGLImageSpecificFactory() : imageFactory(OpenGLImageFactory::NULL_OPENGL_IMAGE_FACTORY) {
@@ -79,7 +83,6 @@ OpenGLImageSpecificFactory* OpenGLImageSpecificFactory::instance = OpenGLImageSp
                         
                         
                         return OpenGLImageSpecificFactory::instance;
-    
 }
 
 
@@ -99,7 +102,6 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Selected Image 
                         
                         
                         return this->imageFactory;
-    
 }
 
 

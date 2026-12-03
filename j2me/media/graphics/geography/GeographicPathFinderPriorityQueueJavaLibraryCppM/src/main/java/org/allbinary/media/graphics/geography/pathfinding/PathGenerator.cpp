@@ -67,10 +67,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h"
+#elif __has_include("PathGeneratorInterface.h")
+#include "PathGeneratorInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h"
+#elif __has_include("PathFindingInfo.h")
+#include "PathFindingInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#elif __has_include("GeographicPathFinderBase.h")
+#include "GeographicPathFinderBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#elif __has_include("MultipassState.h")
+#include "MultipassState.h"
+#endif
 
 auto PathGenerator::SINGLETON_owner() -> PathGenerator* { static std::unique_ptr<PathGenerator> value(new PathGenerator()); return value.get(); }
 PathGenerator* PathGenerator::SINGLETON = PathGenerator::SINGLETON_owner();
@@ -83,7 +99,6 @@ PathGenerator* PathGenerator::SINGLETON = PathGenerator::SINGLETON_owner();
                         
                         
                         return PathGenerator::SINGLETON;
-    
 }
 
 
@@ -110,7 +125,6 @@ PathGenerator::PathGenerator(){
                         
                         
                         return geographicMapCellPositionBasicArrayList;
-    
 }
 
 
@@ -147,7 +161,6 @@ PathGenerator::PathGenerator(){
                         
                         
                         return geographicMapCellPositionBasicArrayList;
-    
 }
 
 
@@ -173,7 +186,6 @@ PathGenerator::PathGenerator(){
                         
                         
                         return geographicMapCellPositionBasicArrayList;
-    
 }
 
 

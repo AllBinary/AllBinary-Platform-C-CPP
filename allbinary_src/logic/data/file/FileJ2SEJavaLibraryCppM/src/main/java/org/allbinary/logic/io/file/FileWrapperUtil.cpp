@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/file/AbFile.h"
+        #if __has_include("org/allbinary/logic/io/file/AbFile.h")
+#include "org/allbinary/logic/io/file/AbFile.h"
+#elif __has_include("AbFile.h")
+#include "AbFile.h"
+#endif
 
 
 FileWrapperUtil::FileWrapperUtil() {
@@ -79,7 +83,7 @@ FileWrapperUtil::FileWrapperUtil() {
 
 
 
-
+        
                         for (
     int32_t index = files.size() -1;index >= 0; index--)
         {
@@ -94,7 +98,6 @@ abFileArray[index]= new AbFile(dynamic_cast<File*>(files[index]));
                         
                         
                         return abFileArray;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -108,7 +111,6 @@ PreLogUtil::putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", &e
                         
                         
                         return {};
-    
 }
 
 }
@@ -124,7 +126,6 @@ PreLogUtil::putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", &e
                         
                         
                         return new AbFile(file);
-    
 
                 //: 
 } catch(Exception& e) 
@@ -138,7 +139,6 @@ PreLogUtil::putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", &e);
                         
                         
                         return AbFile::NULL_FILE;
-    
 }
 
 }

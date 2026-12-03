@@ -104,7 +104,6 @@ RaceTrackStartPointUtil::RaceTrackStartPointUtil() {
                         
                         
                         return PointFactory::getInstance()->createXY(point->getX(), point->getY() +geographicMapInterface->getAllBinaryTiledLayer()->getHalfCellHeight());;
-    
 }
 
 

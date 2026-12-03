@@ -69,7 +69,6 @@ ABCharacter::ABCharacter() {
                         
                         
                         return Character::toString(ch);;
-    
 }
 
 

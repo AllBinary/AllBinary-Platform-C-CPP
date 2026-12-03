@@ -84,7 +84,6 @@ GameLevelDisplayChangeEventListenersFactory* GameLevelDisplayChangeEventListener
                         
                         
                         return GameLevelDisplayChangeEventListenersFactory::instance;
-    
 }
 
 
@@ -106,7 +105,7 @@ DisplayChangeEventHandler::getInstance()->addListenerInterface(displayChangeEven
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

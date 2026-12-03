@@ -36,9 +36,6 @@ typedef struct PrimitiveLongSingleton PrimitiveLongSingleton;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
-#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
-#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-#endif
 
 typedef struct NumberStringHud NumberStringHud;
 struct NumberStringHud {
@@ -152,6 +149,10 @@ void NumberStringHud_paintThreed(NumberStringHud* this, Graphics* graphics);
 void NumberStringHud_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NumberStringHud_register(void);
+
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NUMBERSTRINGHUD_H

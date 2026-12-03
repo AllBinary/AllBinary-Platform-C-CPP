@@ -43,4 +43,5 @@ static inline void DisplayChangeEventListener_onDisplayChangeEvent(void* this, D
 #define DisplayChangeEventListener_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_EVENT_DISPLAYCHANGEEVENTLISTENER_H

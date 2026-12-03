@@ -28,10 +28,11 @@
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct Visitor Visitor;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/visitor/Visitor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SteeringVisitor SteeringVisitor;
 struct SteeringVisitor {
@@ -44,13 +45,32 @@ SteeringVisitor* SteeringVisitor_new(void);
 void SteeringVisitor_init(SteeringVisitor* this);
 
 BasicArrayList* SteeringVisitor_getList(SteeringVisitor* this);
+#ifndef SteeringVisitor_getInstance
+#define SteeringVisitor_getInstance Visitor_getInstance
+#endif
+#ifndef SteeringVisitor_visit
+#define SteeringVisitor_visit Visitor_visit
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SteeringVisitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SteeringVisitor_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_STEERINGVISITOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_STEERINGVISITOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_STEERINGVISITOR_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/visitor/Visitor.h"
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_STEERINGVISITOR_H
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_LAYER_STEERINGVISITOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

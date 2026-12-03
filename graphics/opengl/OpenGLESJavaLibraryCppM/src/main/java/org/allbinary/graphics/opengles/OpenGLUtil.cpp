@@ -104,8 +104,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLCapabilities.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLCapabilities.h")
+#include "org/allbinary/graphics/opengles/OpenGLCapabilities.h"
+#elif __has_include("OpenGLCapabilities.h")
+#include "OpenGLCapabilities.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLLogUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLLogUtil.h"
+#elif __has_include("OpenGLLogUtil.h")
+#include "OpenGLLogUtil.h"
+#endif
 
 
 OpenGLUtil::OpenGLUtil() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), renderStrings(RendererStrings::getInstance()), canvasStrings(CanvasStrings::getInstance()), displayInfoSingleton(DisplayInfoSingleton::getInstance()), preResourceImageUtil(PreResourceImageUtil::getInstance()), lockObject(new SynchObject()), anyType(new SynchObject()), list(new BasicArrayListD()), runnableList(new BasicArrayListD()) {
@@ -121,7 +129,6 @@ OpenGLUtil* OpenGLUtil::instance = OpenGLUtil::instance_owner();
                         
                         
                         return OpenGLUtil::instance;
-    
 }
 
 
@@ -224,7 +231,6 @@ this->list->add(encapsulateImage);
                         
                         
                         return encapsulateImage;
-    
 
                                     }
                                 
@@ -235,7 +241,6 @@ this->list->add(encapsulateImage);
                         
                         
                         return image;
-    
 }
 
 
@@ -295,7 +300,7 @@ this->displayInfoSingleton->add(this->canvasStrings->SCALED_IMAGES);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -324,7 +329,7 @@ this->runnableList->clear();
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size; index2++)
         {

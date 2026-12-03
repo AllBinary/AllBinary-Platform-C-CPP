@@ -43,4 +43,5 @@ static inline void AnalogControllerConfigurationEventListenerInterface_onAnalogC
 #define AnalogControllerConfigurationEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_EVENT_ANALOGCONTROLLERCONFIGURATIONEVENTLISTENERINTERFACE_H

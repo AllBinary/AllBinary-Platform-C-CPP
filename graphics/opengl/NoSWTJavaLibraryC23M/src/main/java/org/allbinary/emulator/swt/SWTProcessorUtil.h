@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct SWTProcessor SWTProcessor;
-#if __has_include("org/allbinary/emulator/swt/SWTProcessor.h")
-#include "org/allbinary/emulator/swt/SWTProcessor.h"
-#endif
 
 typedef struct SWTProcessorUtil SWTProcessorUtil;
 struct SWTProcessorUtil {
@@ -44,6 +41,10 @@ SWTProcessorUtil* SWTProcessorUtil_getInstance(void);
 void SWTProcessorUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SWTProcessorUtil_register(void);
+
+#if __has_include("org/allbinary/emulator/swt/SWTProcessor.h")
+#include "org/allbinary/emulator/swt/SWTProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_EMULATOR_SWT_SWTPROCESSORUTIL_H

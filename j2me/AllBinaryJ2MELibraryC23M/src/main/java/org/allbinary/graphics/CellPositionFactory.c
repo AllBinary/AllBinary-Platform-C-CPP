@@ -55,6 +55,7 @@ void CellPositionFactory_register(void) {
     }
     registered = true;
     java_register_class("CellPositionFactory", nullptr);
+    java_register_method("CellPositionFactory", "<new>", (void*) CellPositionFactory_new);
     java_register_method("CellPositionFactory", "init", (void*) CellPositionFactory_initMethod);
     java_register_method("CellPositionFactory", "getInstanceColRow", (void*) CellPositionFactory_getInstanceColRow);
     java_register_method("CellPositionFactory", "createInstance", (void*) CellPositionFactory_createInstance);

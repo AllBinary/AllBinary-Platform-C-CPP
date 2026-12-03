@@ -40,7 +40,7 @@ static void BasicPlatormGeographicMapCellType_initFields(BasicPlatormGeographicM
 
 BasicPlatormGeographicMapCellType* BasicPlatormGeographicMapCellType_createType(int32_t type) {
         BasicArrayList* types = BasicArrayListS_new(1);
-        BasicArrayList_add(types, SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), type));
+        BasicArrayList_add(types, JAVA_BOX(SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), type)));
         BasicPlatormGeographicMapCellType* basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType_new(types);
         return basicPlatormGeographicMapCellType;
 }
@@ -54,7 +54,7 @@ void BasicPlatormGeographicMapCellType_init(BasicPlatormGeographicMapCellType* t
         int32_t typeAsInteger = 0;
         int32_t type = 0;
         for (int32_t index = 0; index < size; index++) {
-            typeAsInteger = (((int32_t) BasicArrayList_get(types, index)));
+            typeAsInteger = (((int32_t) java_unbox_int64_nullable(BasicArrayList_get(types, index))));
             type = Integer_intValue(typeAsInteger);
             GeographicMapCellType_new(type, 0);
             typeArray[index] = type;

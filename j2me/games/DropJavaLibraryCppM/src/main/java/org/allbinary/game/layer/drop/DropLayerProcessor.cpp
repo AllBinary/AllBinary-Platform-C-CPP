@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/drop/DropLayerInterface.h"
+        #if __has_include("org/allbinary/game/layer/drop/DropLayerInterface.h")
+#include "org/allbinary/game/layer/drop/DropLayerInterface.h"
+#elif __has_include("DropLayerInterface.h")
+#include "DropLayerInterface.h"
+#endif
 
 BasicLayerProcessor* DropLayerProcessor::LAYER_PROCESSOR = new DropLayerProcessor();
 
@@ -82,7 +86,6 @@ DropLayerProcessor::DropLayerProcessor(){
                         
                         
                         return DropLayerProcessor::LAYER_PROCESSOR;
-    
 }
 
 
@@ -104,7 +107,7 @@ DropLayerProcessor::DropLayerProcessor(){
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

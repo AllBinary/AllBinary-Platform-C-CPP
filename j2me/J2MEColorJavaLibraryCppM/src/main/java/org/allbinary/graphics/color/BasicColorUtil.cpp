@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColor.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#elif __has_include("BasicColor.h")
+#include "BasicColor.h"
+#endif
 
 
 BasicColorUtil::BasicColorUtil() : ZERO_ARRAY({}), ALPHA(static_cast<int32_t>(0xFF000000)) {
@@ -72,7 +76,6 @@ BasicColorUtil* BasicColorUtil::instance = BasicColorUtil::instance_owner();
                         
                         
                         return BasicColorUtil::instance;
-    
 }
 
 
@@ -109,7 +112,6 @@ value= blue | value;
                         
                         
                         return value;
-    
 }
 
 
@@ -121,7 +123,6 @@ value= blue | value;
                         
                         
                         return ((alphaValue<<24)&this->ALPHA) +((r<<16)&0x00FF0000) +((g<<8)&0x0000FF00) +(b&0x000000FF);
-    
 }
 
 
@@ -133,7 +134,6 @@ value= blue | value;
                         
                         
                         return ((alphaValue<<24)&this->ALPHA) +color;
-    
 }
 
 
@@ -145,7 +145,6 @@ value= blue | value;
                         
                         
                         return (0xFFFFFF -color) | this->ALPHA;
-    
 }
 
 

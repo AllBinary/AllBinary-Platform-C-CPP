@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/Paintable.h"
+        #if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#elif __has_include("Paintable.h")
+#include "Paintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#elif __has_include("PaintableInterface.h")
+#include "PaintableInterface.h"
+#endif
 
 
 PaintableComposite::PaintableComposite(std::vector<PaintableInterface*> paintableArray){
@@ -71,7 +79,7 @@ this->paintableArray= paintableArray;
 
 
 
-
+        
                         for (
     int32_t index = this->paintableArray.size() -1;index >= 0; index--)
         {
@@ -86,7 +94,7 @@ this->paintableArray[index]->paint(graphics);
 
 
 
-
+        
                         for (
     int32_t index = this->paintableArray.size() -1;index >= 0; index--)
         {

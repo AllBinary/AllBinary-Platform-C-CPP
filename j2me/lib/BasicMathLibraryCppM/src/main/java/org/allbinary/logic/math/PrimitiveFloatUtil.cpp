@@ -70,7 +70,6 @@ PrimitiveFloatUtil::PrimitiveFloatUtil(){
                         
                         
                         return std::vector<float>(0);
-    
 }
 
 

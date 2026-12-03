@@ -34,6 +34,7 @@ void TouchButtonFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonFactory", nullptr);
+    java_register_method("TouchButtonFactory", "<new>", (void*) TouchButtonFactory_new);
     java_register_method("TouchButtonFactory", "defaultList", (void*) TouchButtonFactory_defaultList);
     java_register_method("TouchButtonFactory", "toggle", (void*) TouchButtonFactory_toggle);
     java_register_method("TouchButtonFactory", "setList", (void*) TouchButtonFactory_setList);

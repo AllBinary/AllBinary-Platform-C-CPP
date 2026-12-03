@@ -28,9 +28,6 @@
 typedef struct DemoGameMidletState DemoGameMidletState;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
-#if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
-#include "org/allbinary/game/midlet/DemoGameMidletState.h"
-#endif
 
 typedef struct DemoGameMidletEvent DemoGameMidletEvent;
 struct DemoGameMidletEvent {
@@ -60,6 +57,10 @@ DemoGameMidletState* DemoGameMidletEvent_getDemoGameMidletState(DemoGameMidletEv
 void DemoGameMidletEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DemoGameMidletEvent_register(void);
+
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
+#include "org/allbinary/game/midlet/DemoGameMidletState.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETEVENT_H

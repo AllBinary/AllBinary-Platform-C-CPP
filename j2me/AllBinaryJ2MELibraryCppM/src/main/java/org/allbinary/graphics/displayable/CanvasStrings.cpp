@@ -75,7 +75,6 @@ CanvasStrings* CanvasStrings::instance = CanvasStrings::instance_owner();
                         
                         
                         return CanvasStrings::instance;
-    
 }
 
 

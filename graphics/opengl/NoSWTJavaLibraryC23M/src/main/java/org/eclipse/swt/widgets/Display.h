@@ -42,4 +42,5 @@ void Display_staticInit(void);
 void Display_register(void);
 
 
+
 #endif // ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_H

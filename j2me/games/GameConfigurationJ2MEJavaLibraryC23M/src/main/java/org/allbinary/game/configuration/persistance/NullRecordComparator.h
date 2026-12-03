@@ -45,4 +45,5 @@ void NullRecordComparator_staticInit(void);
 void NullRecordComparator_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_NULLRECORDCOMPARATOR_H

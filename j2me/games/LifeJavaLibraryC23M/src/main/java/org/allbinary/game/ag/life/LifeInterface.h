@@ -69,4 +69,5 @@ static inline bool LifeInterface_isAlive(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LIFE_LIFEINTERFACE_H

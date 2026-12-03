@@ -93,7 +93,6 @@ ResourceUtil* ResourceUtil::instance = ResourceUtil::instance_owner();
                         
                         
                         return ResourceUtil::instance;
-    
 }
 
 
@@ -153,7 +152,6 @@ ResourceUtil::classLoader= classLoader;
                         
                         
                         return inputStream;
-    
 }
 
 
@@ -185,7 +183,6 @@ ResourceUtil::classLoader= classLoader;
                         
                         
                         return inputStream;
-    
 
                                     }
                                 
@@ -207,7 +204,6 @@ inputStream= classLoader->getResourceAsStream(resourcePath);
                         
                         
                         return inputStream;
-    
 
                                     }
                                 
@@ -226,7 +222,6 @@ inputStream= Thread::currentThread()->getContextClassLoader()->getResourceAsStre
                         
                         
                         return inputStream;
-    
 
                                     }
                                 
@@ -237,7 +232,6 @@ inputStream= Thread::currentThread()->getContextClassLoader()->getResourceAsStre
                         
                         
                         return inputStream;
-    
 }
 
 

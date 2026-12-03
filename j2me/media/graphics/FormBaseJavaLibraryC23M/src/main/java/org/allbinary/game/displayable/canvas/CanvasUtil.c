@@ -22,6 +22,7 @@ void CanvasUtil_register(void) {
     }
     registered = true;
     java_register_class("CanvasUtil", nullptr);
+    java_register_method("CanvasUtil", "<new>", (void*) CanvasUtil_new);
 }
 
 

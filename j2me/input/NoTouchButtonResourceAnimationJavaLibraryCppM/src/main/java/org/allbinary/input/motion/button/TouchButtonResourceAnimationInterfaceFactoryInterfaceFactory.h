@@ -82,6 +82,7 @@ public: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(std::string
 
     public: bool isFeature();
 
+
 };
 
             

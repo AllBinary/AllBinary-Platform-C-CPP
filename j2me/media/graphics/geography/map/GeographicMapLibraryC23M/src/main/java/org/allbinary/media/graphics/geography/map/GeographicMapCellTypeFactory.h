@@ -27,12 +27,10 @@
 #include "allbinary_java.h"
 typedef struct GeographicMapCellType GeographicMapCellType;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapCellTypeFactory GeographicMapCellTypeFactory;
 struct GeographicMapCellTypeFactory {
@@ -64,3 +62,18 @@ void GeographicMapCellTypeFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLTYPEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLTYPEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

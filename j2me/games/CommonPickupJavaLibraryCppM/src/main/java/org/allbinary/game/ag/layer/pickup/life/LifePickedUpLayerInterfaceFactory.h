@@ -60,9 +60,21 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LifeLayerCircularStaticPool;
+        #if !__has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h") && __has_include("LifeLayerCircularStaticPool.h")
+#include "LifeLayerCircularStaticPool.h"
+#else
+class LifeLayerCircularStaticPool;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayerFactory.h") && __has_include("LifeLayerFactory.h")
+#include "LifeLayerFactory.h"
+#else
 class LifeLayerFactory;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/pickup/life/LifeResources.h") && __has_include("LifeResources.h")
+#include "LifeResources.h"
+#else
 class LifeResources;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -87,6 +99,7 @@ private: LifePickedUpLayerInterfaceFactory();
                 //@Throws(Exception.constructor)
             
     public: void process(AllBinaryLayer* sourceLayerInterface);
+
 
 };
 

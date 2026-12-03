@@ -21,6 +21,7 @@ void NumberInSameGroupSequence_register(void) {
     }
     registered = true;
     java_register_class("NumberInSameGroupSequence", nullptr);
+    java_register_method("NumberInSameGroupSequence", "<new>", (void*) NumberInSameGroupSequence_new);
 }
 
 static void NumberInSameGroupSequence_initFields(NumberInSameGroupSequence* this) {

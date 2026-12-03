@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/direction/Direction.h"
+        #if __has_include("org/allbinary/direction/Direction.h")
+#include "org/allbinary/direction/Direction.h"
+#elif __has_include("Direction.h")
+#include "Direction.h"
+#endif
 
 //Interface - declared in the header
 

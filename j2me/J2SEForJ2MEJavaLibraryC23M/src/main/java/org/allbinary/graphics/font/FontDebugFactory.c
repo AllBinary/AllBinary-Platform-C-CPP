@@ -24,6 +24,7 @@ void FontDebugFactory_register(void) {
     }
     registered = true;
     java_register_class("FontDebugFactory", nullptr);
+    java_register_method("FontDebugFactory", "<new>", (void*) FontDebugFactory_new);
     java_register_method("FontDebugFactory", "setFont", (void*) FontDebugFactory_setFont);
 }
 

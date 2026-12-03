@@ -23,17 +23,7 @@ void TouchScreenTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchScreenTypeFactory", nullptr);
-    java_register_method("TouchScreenTypeFactory", "TouchScreenTypeFactory", (void*) TouchScreenTypeFactory_TouchScreenTypeFactory);
-}
-
-void TouchScreenTypeFactory_init(TouchScreenTypeFactory* this) {
-    TouchScreenTypeFactory_register();
-}
-
-TouchScreenTypeFactory* TouchScreenTypeFactory_new(void) {
-    TouchScreenTypeFactory* this = java_object_alloc(sizeof(TouchScreenTypeFactory), "TouchScreenTypeFactory");
-    TouchScreenTypeFactory_init(this);
-    return this;
+    java_register_method("TouchScreenTypeFactory", "<new>", (void*) TouchScreenTypeFactory_new);
 }
 
 
@@ -42,8 +32,15 @@ TouchScreenTypeFactory* TouchScreenTypeFactory_getInstance(void) {
 }
 
 
-void TouchScreenTypeFactory_TouchScreenTypeFactory(TouchScreenTypeFactory* this) {
+void TouchScreenTypeFactory_init(TouchScreenTypeFactory* this) {
+    TouchScreenTypeFactory_register();
         TouchScreenFactory* touchScreenFactory = TouchScreenFactory_getInstance();
         TouchScreenFactory_setTouch(touchScreenFactory, true);
+}
+
+TouchScreenTypeFactory* TouchScreenTypeFactory_new(void) {
+    TouchScreenTypeFactory* this = java_object_alloc(sizeof(TouchScreenTypeFactory), "TouchScreenTypeFactory");
+    TouchScreenTypeFactory_init(this);
+    return this;
 }
 

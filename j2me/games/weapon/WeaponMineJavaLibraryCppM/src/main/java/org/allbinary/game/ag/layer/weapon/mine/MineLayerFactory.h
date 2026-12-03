@@ -57,7 +57,11 @@ class ViewPositionFactoryInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class MineLayer;
+        #if !__has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayer.h") && __has_include("MineLayer.h")
+#include "MineLayer.h"
+#else
+class MineLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

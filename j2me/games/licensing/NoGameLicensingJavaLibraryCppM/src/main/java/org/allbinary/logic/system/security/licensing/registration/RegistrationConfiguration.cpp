@@ -75,7 +75,6 @@ RegistrationConfiguration::RegistrationConfiguration(){
                         
                         
                         return RegistrationConfiguration::SINGLETON;
-    
 }
 
 
@@ -99,7 +98,6 @@ RegistrationConfiguration::RegistrationConfiguration(){
                         
                         
                         return JavaString::valueOf((new StringMaker())->append("Registration Code: ")->append(this->getRegistrationCode()));;
-    
 }
 
 
@@ -117,7 +115,6 @@ this->registrationCode= registrationCode;
                         
                         
                         return this->registrationCode;
-    
 }
 
 

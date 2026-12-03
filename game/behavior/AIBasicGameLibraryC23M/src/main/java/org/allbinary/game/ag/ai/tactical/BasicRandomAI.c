@@ -121,7 +121,7 @@ void BasicRandomAI_processAI(BasicRandomAI* this, AllBinaryLayerManager* allBina
             this->i_random = MyRandomFactory_getAbsoluteNextInt(this->myRandomFactory, InputProbability_getMax(this->inputProbability));
             bool repeat = false;
             int32_t* repeatLikelyhoodIntegerArray = InputProbability_getRepeatLikelyhoodIntegerArray(this->inputProbability);
-            if (BasicAI_getLastKey(this) != -1 && Integer_intValue(repeatLikelyhoodIntegerArray[BasicAI_getLastKey(this)]) >= this->i_random) {
+            if (BasicAI_getLastKey((void*) this) != -1 && Integer_intValue(repeatLikelyhoodIntegerArray[BasicAI_getLastKey((void*) this)]) >= this->i_random) {
                 repeat = true;
             }
             if (!repeat) {
@@ -134,7 +134,7 @@ void BasicRandomAI_processAI(BasicRandomAI* this, AllBinaryLayerManager* allBina
                     likelyhoodIntegerKeyArray = likelyhoodIntegerArray[key];
                     if (java_array_length(likelyhoodIntegerArray) >= key && likelyhoodIntegerKeyArray[0] != 0) {
                         if (this->i_random >= Integer_intValue(likelyhoodIntegerKeyArray[0]) && this->i_random < Integer_intValue(likelyhoodIntegerKeyArray[1])) {
-                            BasicAI_setLastKey(this, key);
+                            BasicAI_setLastKey((void*) this, key);
                             break;
                         }
                     }

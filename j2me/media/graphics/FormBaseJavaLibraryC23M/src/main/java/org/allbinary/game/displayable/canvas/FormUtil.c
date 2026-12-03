@@ -25,6 +25,7 @@ void FormUtil_register(void) {
     }
     registered = true;
     java_register_class("FormUtil", nullptr);
+    java_register_method("FormUtil", "<new>", (void*) FormUtil_new);
     java_register_method("FormUtil", "createFormRectangle", (void*) FormUtil_createFormRectangle);
 }
 

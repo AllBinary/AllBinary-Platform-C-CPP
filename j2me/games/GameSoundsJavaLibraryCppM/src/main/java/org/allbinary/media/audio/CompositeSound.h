@@ -53,8 +53,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/audio/Sound.h"
+#if !__has_include("org/allbinary/media/audio/PlayerComposite.h") && __has_include("PlayerComposite.h")
+#include "PlayerComposite.h"
+#else
 class PlayerComposite;
+#endif
+#if !__has_include("org/allbinary/media/audio/AllBinaryMediaManager.h") && __has_include("AllBinaryMediaManager.h")
+#include "AllBinaryMediaManager.h"
+#else
 class AllBinaryMediaManager;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +75,7 @@ class CompositeSound: public Sound {
                 //@Throws(Exception.constructor)
             
     public: void init();
+
 
 };
 

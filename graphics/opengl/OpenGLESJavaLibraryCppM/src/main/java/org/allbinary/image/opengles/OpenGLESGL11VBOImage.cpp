@@ -87,7 +87,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLESImage.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
+#elif __has_include("OpenGLESImage.h")
+#include "OpenGLESImage.h"
+#endif
 //This is not actually VBO impl
 
 OpenGLESGL11VBOImage::OpenGLESGL11VBOImage(Image* image, PlatformBitmapBaseFactory* bitmapFactory, PlatformTextureBaseFactory* textureFactory) : OpenGLESImage(image, bitmapFactory, textureFactory), glUtil(GLUtil::getInstance()), textureVertexFloatBuffer(ByteBuffer::allocateDirect(4 *4 *2)->order(ByteOrder::nativeOrder())->asFloatBuffer()), regionRectangleFloatArray({

@@ -63,7 +63,11 @@ class ViewPositionEventHandler;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/pickup/PickupLayer.h"
+#if !__has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h") && __has_include("CountedPickedUpLayerInterfaceFactory.h")
+#include "CountedPickedUpLayerInterfaceFactory.h"
+#else
 class CountedPickedUpLayerInterfaceFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -80,6 +84,7 @@ public: RaceTrackPickupLayer();
     public: void setTiledLayer(AllBinaryTiledLayer* tiledLayer);
 
     public: void setDestroyed(bool destroyed);
+
 
 };
 

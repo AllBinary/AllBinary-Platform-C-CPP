@@ -28,12 +28,6 @@
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
-#include "org/allbinary/util/BasicArrayListUtil.h"
-#endif
 
 typedef struct BaseTouchInput BaseTouchInput;
 struct BaseTouchInput {
@@ -55,6 +49,13 @@ const char* BaseTouchInput_toString(BaseTouchInput* this);
 void BaseTouchInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseTouchInput_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

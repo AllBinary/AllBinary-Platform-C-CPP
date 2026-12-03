@@ -36,9 +36,6 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct StaticViewPosition StaticViewPosition;
-#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
-#include "org/allbinary/game/input/PlayerGameInput.h"
-#endif
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
 
@@ -256,6 +253,10 @@ void PlayerGameInputGameLayer_paint(PlayerGameInputGameLayer* this, Graphics* gr
 void PlayerGameInputGameLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlayerGameInputGameLayer_register(void);
+
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"

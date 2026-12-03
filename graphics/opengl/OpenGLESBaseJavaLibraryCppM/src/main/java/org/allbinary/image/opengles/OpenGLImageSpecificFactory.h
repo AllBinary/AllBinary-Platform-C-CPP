@@ -55,7 +55,11 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLImageFactory;
+        #if !__has_include("org/allbinary/image/opengles/OpenGLImageFactory.h") && __has_include("OpenGLImageFactory.h")
+#include "OpenGLImageFactory.h"
+#else
+class OpenGLImageFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

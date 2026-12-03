@@ -65,8 +65,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+        #if __has_include("org/allbinary/game/layer/WaypointPathRunnableBase.h")
+#include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#elif __has_include("WaypointPathRunnableBase.h")
+#include "WaypointPathRunnableBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#elif __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#endif
 
 
 WaypointPathRunnable::WaypointPathRunnable() : logUtil(LogUtil::getInstance()){
@@ -128,7 +136,6 @@ this->setRunning(false);
                         
                         
                         return true;
-    
 }
 
 

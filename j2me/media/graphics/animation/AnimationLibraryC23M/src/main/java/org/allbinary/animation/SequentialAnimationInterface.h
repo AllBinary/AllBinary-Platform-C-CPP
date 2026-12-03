@@ -52,4 +52,5 @@ static inline void SequentialAnimationInterface_previousFrame(void* this) {
 #define SequentialAnimationInterface_getSequence SequenceInterface_getSequence
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_SEQUENTIALANIMATIONINTERFACE_H

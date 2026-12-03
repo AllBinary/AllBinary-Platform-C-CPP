@@ -31,13 +31,11 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct CanvasDrawLineString CanvasDrawLineString;
 typedef struct InitUpdatePaintable InitUpdatePaintable;
-#if __has_include("org/allbinary/graphics/draw/CanvasDrawLineString.h")
-#include "org/allbinary/graphics/draw/CanvasDrawLineString.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
-#if __has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h")
-#include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PreGameSelectorPaintable PreGameSelectorPaintable;
 struct PreGameSelectorPaintable {
@@ -66,3 +64,19 @@ void PreGameSelectorPaintable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMESELECTORPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMESELECTORPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMESELECTORPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+
+#if __has_include("org/allbinary/graphics/draw/CanvasDrawLineString.h")
+#include "org/allbinary/graphics/draw/CanvasDrawLineString.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h")
+#include "org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_PREGAMESELECTORPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

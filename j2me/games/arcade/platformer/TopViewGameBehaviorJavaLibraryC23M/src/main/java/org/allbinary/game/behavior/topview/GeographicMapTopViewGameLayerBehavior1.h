@@ -37,19 +37,11 @@ typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCellType GeographicMapCellType;
 typedef struct SimpleGeographicMapCellPositionFactory SimpleGeographicMapCellPositionFactory;
-#if __has_include("org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h")
-#include "org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h"
-#endif
-#if __has_include("org/allbinary/game/physics/acceleration/GravityUtil.h")
-#include "org/allbinary/game/physics/acceleration/GravityUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapTopViewGameLayerBehavior1 GeographicMapTopViewGameLayerBehavior1;
 struct GeographicMapTopViewGameLayerBehavior1 {
@@ -73,15 +65,20 @@ GeographicMapCellPosition* GeographicMapTopViewGameLayerBehavior1_getPosition(Ge
 
 
 
-GeographicMapCellPosition* GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+GeographicMapCellPosition* (GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
 
-void GeographicMapTopViewGameLayerBehavior1_moveAndLand(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+void (GeographicMapTopViewGameLayerBehavior1_moveAndLand)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
 
-bool GeographicMapTopViewGameLayerBehavior1_move(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
+bool (GeographicMapTopViewGameLayerBehavior1_move)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y);
 
-void GeographicMapTopViewGameLayerBehavior1_left(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+void (GeographicMapTopViewGameLayerBehavior1_left)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
 
-void GeographicMapTopViewGameLayerBehavior1_right(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+void (GeographicMapTopViewGameLayerBehavior1_right)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
+#define GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(java_this, a1, a2, a3, a4, a5, a6) _Generic((a1), BasicGeographicMap**: (GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation)((java_this), _Generic((a1), BasicGeographicMap**: (a1), default: (BasicGeographicMap**) 0), a2, a3, a4, a5, a6), default: GeographicMapTopViewLayerBehavior_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation((void*) (java_this), _Generic((a1), BasicGeographicMap**: 0, default: (a1)), a2, a3, a4, a5, a6))
+#define GeographicMapTopViewGameLayerBehavior1_moveAndLand(java_this, a1, a2, a3, a4, a5, a6, a7) _Generic((a1), BasicGeographicMap**: (GeographicMapTopViewGameLayerBehavior1_moveAndLand)((java_this), _Generic((a1), BasicGeographicMap**: (a1), default: (BasicGeographicMap**) 0), a2, a3, a4, a5, a6, a7), default: GeographicMapTopViewLayerBehavior_moveAndLand((void*) (java_this), _Generic((a1), BasicGeographicMap**: 0, default: (a1)), a2, a3, a4, a5, a6, a7))
+#define GeographicMapTopViewGameLayerBehavior1_move(java_this, a1, a2, a3, a4, a5, a6) _Generic((a1), BasicGeographicMap**: (GeographicMapTopViewGameLayerBehavior1_move)((java_this), _Generic((a1), BasicGeographicMap**: (a1), default: (BasicGeographicMap**) 0), a2, a3, a4, a5, a6), default: GeographicMapTopViewLayerBehavior_move((void*) (java_this), _Generic((a1), BasicGeographicMap**: 0, default: (a1)), a2, a3, a4, a5, a6))
+#define GeographicMapTopViewGameLayerBehavior1_left(java_this, a1, a2, a3, a4) _Generic((a1), BasicGeographicMap**: (GeographicMapTopViewGameLayerBehavior1_left)((java_this), _Generic((a1), BasicGeographicMap**: (a1), default: (BasicGeographicMap**) 0), a2, a3, a4), default: GeographicMapTopViewLayerBehavior_left((void*) (java_this), _Generic((a1), BasicGeographicMap**: 0, default: (a1)), a2, a3, a4))
+#define GeographicMapTopViewGameLayerBehavior1_right(java_this, a1, a2, a3, a4) _Generic((a1), BasicGeographicMap**: (GeographicMapTopViewGameLayerBehavior1_right)((java_this), _Generic((a1), BasicGeographicMap**: (a1), default: (BasicGeographicMap**) 0), a2, a3, a4), default: GeographicMapTopViewLayerBehavior_right((void*) (java_this), _Generic((a1), BasicGeographicMap**: 0, default: (a1)), a2, a3, a4))
 #define GeographicMapTopViewGameLayerBehavior1_new3 GeographicMapTopViewGameLayerBehavior1_new
 #define GeographicMapTopViewGameLayerBehavior1_init3 GeographicMapTopViewGameLayerBehavior1_init
 #ifndef GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMap
@@ -113,8 +110,30 @@ void GeographicMapTopViewGameLayerBehavior1_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GeographicMapTopViewGameLayerBehavior1_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_GEOGRAPHICMAPTOPVIEWGAMELAYERBEHAVIOR1_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_GEOGRAPHICMAPTOPVIEWGAMELAYERBEHAVIOR1_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_GEOGRAPHICMAPTOPVIEWGAMELAYERBEHAVIOR1_H_AFTER_STRUCT
+
+#include "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h"
+
+#if __has_include("org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h")
+#include "org/allbinary/media/graphics/geography/map/MultiGeographicMapBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/physics/acceleration/GravityUtil.h")
+#include "org/allbinary/game/physics/acceleration/GravityUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_GEOGRAPHICMAPTOPVIEWGAMELAYERBEHAVIOR1_H
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_BEHAVIOR_TOPVIEW_GEOGRAPHICMAPTOPVIEWGAMELAYERBEHAVIOR1_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

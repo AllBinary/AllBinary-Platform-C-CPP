@@ -34,15 +34,6 @@ typedef struct RandomTranslation RandomTranslation;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListS BasicArrayListS;
-#if __has_include("org/allbinary/graphics/pipeline/RandomRotationFactory.h")
-#include "org/allbinary/graphics/pipeline/RandomRotationFactory.h"
-#endif
-#if __has_include("org/allbinary/animation/VectorExplosionType.h")
-#include "org/allbinary/animation/VectorExplosionType.h"
-#endif
-#if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
-#include "org/allbinary/animation/VectorAnimationUtil.h"
-#endif
 
 typedef struct VectorExplosionGenerator VectorExplosionGenerator;
 struct VectorExplosionGenerator {
@@ -73,6 +64,16 @@ BasicArrayList* VectorExplosionGenerator_getInstanceStartFrame(VectorExplosionGe
 void VectorExplosionGenerator_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VectorExplosionGenerator_register(void);
+
+#if __has_include("org/allbinary/graphics/pipeline/RandomRotationFactory.h")
+#include "org/allbinary/graphics/pipeline/RandomRotationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorExplosionType.h")
+#include "org/allbinary/animation/VectorExplosionType.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
+#include "org/allbinary/animation/VectorAnimationUtil.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

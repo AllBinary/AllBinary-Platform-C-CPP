@@ -59,7 +59,11 @@ class StringUtil;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/text/TextAnimation.h"
 #include "org/allbinary/animation/text/TextInterface.h"
+#if !__has_include("org/allbinary/animation/text/TextChangeListener.h") && __has_include("TextChangeListener.h")
+#include "TextChangeListener.h"
+#else
 class TextChangeListener;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -94,6 +98,7 @@ public: CustomTextAnimation(std::string text, int32_t fontSize, AnimationBehavio
     public: int32_t getWidth();
 
     public: int32_t getFontHeight();
+
 
 };
 

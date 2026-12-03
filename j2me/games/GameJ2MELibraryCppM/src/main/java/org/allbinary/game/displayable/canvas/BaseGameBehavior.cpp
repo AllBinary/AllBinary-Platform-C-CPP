@@ -72,8 +72,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/DemoGameBehavior.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/DemoGameBehavior.h")
+#include "org/allbinary/game/displayable/canvas/DemoGameBehavior.h"
+#elif __has_include("DemoGameBehavior.h")
+#include "DemoGameBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
 
 
 BaseGameBehavior::BaseGameBehavior() {
@@ -89,7 +97,6 @@ BaseGameBehavior* BaseGameBehavior::instanceC = BaseGameBehavior::instanceC_owne
                         
                         
                         return BaseGameBehavior::instanceC;
-    
 }
 
 

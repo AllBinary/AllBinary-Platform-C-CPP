@@ -22,6 +22,7 @@ void LicenseStupidTimerFactory_register(void) {
     }
     registered = true;
     java_register_class("LicenseStupidTimerFactory", nullptr);
+    java_register_method("LicenseStupidTimerFactory", "<new>", (void*) LicenseStupidTimerFactory_new);
 }
 
 void LicenseStupidTimerFactory_init(LicenseStupidTimerFactory* this) {

@@ -82,6 +82,7 @@ private: GeologicalGameResources();
             
     /*protected*/ public: std::string getString();
 
+
 };
 
             

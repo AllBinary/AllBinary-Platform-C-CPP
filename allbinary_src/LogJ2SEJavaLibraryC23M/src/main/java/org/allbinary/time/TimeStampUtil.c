@@ -23,6 +23,7 @@ void TimeStampUtil_register(void) {
     }
     registered = true;
     java_register_class("TimeStampUtil", nullptr);
+    java_register_method("TimeStampUtil", "<new>", (void*) TimeStampUtil_new);
     java_register_method("TimeStampUtil", "getAsString", (void*) TimeStampUtil_getAsString);
 }
 

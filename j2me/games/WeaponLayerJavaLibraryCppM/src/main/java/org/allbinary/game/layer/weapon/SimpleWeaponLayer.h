@@ -61,7 +61,11 @@ class ViewPositionBase;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#if !__has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h") && __has_include("CollidableWeaponBehavior.h")
+#include "CollidableWeaponBehavior.h"
+#else
 class CollidableWeaponBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +78,7 @@ class SimpleWeaponLayer: public WeaponLayer {
     public: static Animation* createDestroyed();
 
 public: SimpleWeaponLayer(std::string name, RemoteInfo* remoteInfo, int32_t multiPlayerType, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition);
+
 
 };
 

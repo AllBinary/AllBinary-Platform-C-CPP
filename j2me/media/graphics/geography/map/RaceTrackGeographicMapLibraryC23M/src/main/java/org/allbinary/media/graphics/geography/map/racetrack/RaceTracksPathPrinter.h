@@ -29,7 +29,11 @@ typedef struct StringMaker StringMaker;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct CommonLabels CommonLabels;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/System.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTracksPathPrinter RaceTracksPathPrinter;
 struct RaceTracksPathPrinter {
@@ -49,3 +53,13 @@ void RaceTracksPathPrinter_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKSPATHPRINTER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKSPATHPRINTER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKSPATHPRINTER_H_AFTER_STRUCT
+
+#include "java/lang/System.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKSPATHPRINTER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

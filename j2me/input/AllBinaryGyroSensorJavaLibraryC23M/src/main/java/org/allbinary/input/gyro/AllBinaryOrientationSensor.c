@@ -27,6 +27,7 @@ void AllBinaryOrientationSensor_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryOrientationSensor", "AllBinarySensor");
+    java_register_method("AllBinaryOrientationSensor", "<new>", (void*) AllBinaryOrientationSensor_new);
     java_register_method("AllBinaryOrientationSensor", "setCompleteMotionGestureInputEventListener", (void*) AllBinaryOrientationSensor_setCompleteMotionGestureInputEventListener);
     java_register_method("AllBinaryOrientationSensor", "getOrientation", (void*) AllBinaryOrientationSensor_getOrientation);
 }

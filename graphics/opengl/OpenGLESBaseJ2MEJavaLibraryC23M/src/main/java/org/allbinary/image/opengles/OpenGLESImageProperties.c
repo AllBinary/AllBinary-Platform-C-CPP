@@ -18,6 +18,7 @@ void OpenGLESImageProperties_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESImageProperties", nullptr);
+    java_register_method("OpenGLESImageProperties", "<new>", (void*) OpenGLESImageProperties_new);
 }
 
 static void OpenGLESImageProperties_initFields(OpenGLESImageProperties* this) {

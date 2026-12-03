@@ -80,7 +80,7 @@ mediaFileType= JavaString::toLowerCase(mediaFileType);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size() -1;index >= 0; index--)
         {
@@ -98,7 +98,6 @@ mediaFileType= JavaString::toLowerCase(mediaFileType);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -111,7 +110,6 @@ mediaFileType= JavaString::toLowerCase(mediaFileType);
                         
                         
                         return false;
-    
 }
 
 
@@ -123,7 +121,6 @@ mediaFileType= JavaString::toLowerCase(mediaFileType);
                         
                         
                         return ImageTypeUtil::SINGLETON;
-    
 }
 
 

@@ -65,4 +65,5 @@ void SpecialAnalogUpGameInputProcessor_staticInit(void);
 void SpecialAnalogUpGameInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGUPGAMEINPUTPROCESSOR_H

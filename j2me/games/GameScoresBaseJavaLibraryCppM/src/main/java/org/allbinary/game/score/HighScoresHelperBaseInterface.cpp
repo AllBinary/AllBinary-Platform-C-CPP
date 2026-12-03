@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresResultsListener.h"
+        #if __has_include("org/allbinary/game/score/HighScoresResultsListener.h")
+#include "org/allbinary/game/score/HighScoresResultsListener.h"
+#elif __has_include("HighScoresResultsListener.h")
+#include "HighScoresResultsListener.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
 
 //Interface - declared in the header
 

@@ -24,6 +24,7 @@ void NullCompleteMotionGestureReceiver_register(void) {
     }
     registered = true;
     java_register_class("NullCompleteMotionGestureReceiver", nullptr);
+    java_register_method("NullCompleteMotionGestureReceiver", "<new>", (void*) NullCompleteMotionGestureReceiver_new);
     java_register_method("NullCompleteMotionGestureReceiver", "onMotionGestureCompleted", (void*) NullCompleteMotionGestureReceiver_onMotionGestureCompleted);
 }
 

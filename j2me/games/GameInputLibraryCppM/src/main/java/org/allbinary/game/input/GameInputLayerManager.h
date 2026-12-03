@@ -61,6 +61,7 @@ class GameInputLayerManager: public LayerManager {
 
 public: GameInputLayerManager();
 
+
 };
 
             

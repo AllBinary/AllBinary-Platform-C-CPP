@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/RTSPlayerGameInputProcessor.h"
+        #if __has_include("org/allbinary/game/input/RTSPlayerGameInputProcessor.h")
+#include "org/allbinary/game/input/RTSPlayerGameInputProcessor.h"
+#elif __has_include("RTSPlayerGameInputProcessor.h")
+#include "RTSPlayerGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#elif __has_include("RTSPlayerGameInput.h")
+#include "RTSPlayerGameInput.h"
+#endif
 
 
 RTSPlayerFireGameInputProcessor::RTSPlayerFireGameInputProcessor(RTSPlayerGameInput* rtsPlayerGameInput) : RTSPlayerGameInputProcessor(rtsPlayerGameInput){

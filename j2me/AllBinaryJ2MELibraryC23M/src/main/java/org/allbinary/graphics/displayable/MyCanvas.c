@@ -142,12 +142,12 @@ MyCanvas* MyCanvas_new(const char* name, BasicArrayList* childNameList) {
 
 
 int32_t MyCanvas_getWidth(MyCanvas* this) {
-        return Displayable_getWidth((&this->base));
+        return Displayable_getWidth((void*) (&this->base));
 }
 
 
 int32_t MyCanvas_getHeight(MyCanvas* this) {
-        return Displayable_getHeight((&this->base));
+        return Displayable_getHeight((void*) (&this->base));
 }
 
 
@@ -177,7 +177,7 @@ bool MyCanvas_isCommand(MyCanvas* this, Command* command) {
 void MyCanvas_addCommand(MyCanvas* this, Command* command) {
         if (!Stack_contains(this->commandStack, command)) {
             Stack_push(this->commandStack, command);
-            Displayable_addCommand((&this->base), command);
+            Displayable_addCommand((void*) (&this->base), command);
         }
 }
 
@@ -185,7 +185,7 @@ void MyCanvas_addCommand(MyCanvas* this, Command* command) {
 // synchronized
 void MyCanvas_removeCommand(MyCanvas* this, Command* command) {
         Stack_removeElement(this->commandStack, command);
-        Displayable_removeCommand((&this->base), command);
+        Displayable_removeCommand((void*) (&this->base), command);
 }
 
 
@@ -193,13 +193,13 @@ void MyCanvas_removeCommand(MyCanvas* this, Command* command) {
 void MyCanvas_removeAllCommands(MyCanvas* this) {
         int32_t size = Stack_size(this->commandStack);
         for (int32_t index = 0; index < size; index++) {
-            Displayable_removeCommand((&this->base), ((Command*) Stack_pop(this->commandStack)));
+            Displayable_removeCommand((void*) (&this->base), ((Command*) Stack_pop(this->commandStack)));
         }
 }
 
 
 void MyCanvas_setCommandListener(MyCanvas* this, CommandListener* l) {
-        Displayable_setCommandListener((&this->base), l);
+        Displayable_setCommandListener((void*) (&this->base), l);
         this->commandListener = l;
 }
 

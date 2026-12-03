@@ -23,6 +23,7 @@ void FrictionProperties_register(void) {
     }
     registered = true;
     java_register_class("FrictionProperties", nullptr);
+    java_register_method("FrictionProperties", "<new>", (void*) FrictionProperties_new);
     java_register_method("FrictionProperties", "friction", (void*) FrictionProperties_friction);
 }
 

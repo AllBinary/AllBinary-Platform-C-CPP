@@ -88,6 +88,7 @@ class PlayerTopViewCharacterBehavior: public TopViewCharacterBehavior {
 
     private: bool isTiledLayerMoveable(AllBinaryTiledLayer* terrainTiledLayer, int32_t x, int32_t y);
 
+
 };
 
             

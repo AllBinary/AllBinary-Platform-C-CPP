@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
-#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
-#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
-#endif
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 
 typedef struct InputMappingEvent InputMappingEvent;
@@ -58,6 +55,10 @@ InputToGameKeyMapping* InputMappingEvent_getInputToGameKeyMapping(InputMappingEv
 void InputMappingEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputMappingEvent_register(void);
+
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"

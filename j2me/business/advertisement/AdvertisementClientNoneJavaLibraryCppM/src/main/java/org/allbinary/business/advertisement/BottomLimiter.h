@@ -54,7 +54,11 @@ class DisplayInfoSingleton;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameAdStateFactory;
+        #if !__has_include("org/allbinary/business/advertisement/GameAdStateFactory.h") && __has_include("GameAdStateFactory.h")
+#include "GameAdStateFactory.h"
+#else
+class GameAdStateFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

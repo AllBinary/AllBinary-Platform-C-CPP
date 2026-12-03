@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct BasicColor BasicColor;
-#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
-#include "org/allbinary/graphics/color/BasicColorFactory.h"
-#endif
 
 typedef struct ColorTemperatureUtil ColorTemperatureUtil;
 struct ColorTemperatureUtil {
@@ -47,6 +44,10 @@ BasicColor* ColorTemperatureUtil_getBasicColor(ColorTemperatureUtil* this, int32
 void ColorTemperatureUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ColorTemperatureUtil_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_COLORTEMPERATUREUTIL_H

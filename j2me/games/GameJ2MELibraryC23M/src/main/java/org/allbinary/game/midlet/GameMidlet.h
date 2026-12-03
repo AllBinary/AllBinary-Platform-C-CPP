@@ -119,59 +119,8 @@ typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
 #include "java/util/Enumeration.h"
 #include "javax/microedition/lcdui/CommandListener.h"
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
-#if __has_include("org/allbinary/business/advertisement/GameAdStateFactory.h")
-#include "org/allbinary/business/advertisement/GameAdStateFactory.h"
-#endif
-#if __has_include("org/allbinary/canvas/FullScreenUtil.h")
-#include "org/allbinary/canvas/FullScreenUtil.h"
-#endif
-#if __has_include("org/allbinary/debug/DebugInterface.h")
-#include "org/allbinary/debug/DebugInterface.h"
-#endif
-#if __has_include("org/allbinary/game/GameStrings.h")
-#include "org/allbinary/game/GameStrings.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/Features.h")
-#include "org/allbinary/game/configuration/feature/Features.h"
-#endif
-#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
-#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
-#endif
-#if __has_include("org/allbinary/game/state/GameStateFactory.h")
-#include "org/allbinary/game/state/GameStateFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
-#include "org/allbinary/graphics/color/BasicColorFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/command/MyCommandsFactory.h")
-#include "org/allbinary/graphics/displayable/command/MyCommandsFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h")
-#include "org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/screen/CommandForm.h")
-#include "org/allbinary/graphics/displayable/screen/CommandForm.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/screen/WebCommandProcessor.h")
-#include "org/allbinary/graphics/displayable/screen/WebCommandProcessor.h"
-#endif
-#if __has_include("org/allbinary/midlet/MidletStrings.h")
-#include "org/allbinary/midlet/MidletStrings.h"
-#endif
 #include "org/allbinary/midlet/ProgressMidlet.h"
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/util/EnumerationUtil.h")
-#include "org/allbinary/util/EnumerationUtil.h"
-#endif
 #include "java/lang/Thread.h"
-#if __has_include("org/allbinary/game/midlet/GameMidletStateFactory.h")
-#include "org/allbinary/game/midlet/GameMidletStateFactory.h"
-#endif
 
 typedef struct GameMidlet GameMidlet;
 struct GameMidlet {
@@ -330,6 +279,58 @@ bool GameMidlet_isDemoLoading(GameMidlet* this);
 void GameMidlet_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameMidlet_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/GameAdStateFactory.h")
+#include "org/allbinary/business/advertisement/GameAdStateFactory.h"
+#endif
+#if __has_include("org/allbinary/canvas/FullScreenUtil.h")
+#include "org/allbinary/canvas/FullScreenUtil.h"
+#endif
+#if __has_include("org/allbinary/debug/DebugInterface.h")
+#include "org/allbinary/debug/DebugInterface.h"
+#endif
+#if __has_include("org/allbinary/game/GameStrings.h")
+#include "org/allbinary/game/GameStrings.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
+#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/state/GameStateFactory.h")
+#include "org/allbinary/game/state/GameStateFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/command/MyCommandsFactory.h")
+#include "org/allbinary/graphics/displayable/command/MyCommandsFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h")
+#include "org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/screen/CommandForm.h")
+#include "org/allbinary/graphics/displayable/screen/CommandForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/screen/WebCommandProcessor.h")
+#include "org/allbinary/graphics/displayable/screen/WebCommandProcessor.h"
+#endif
+#if __has_include("org/allbinary/midlet/MidletStrings.h")
+#include "org/allbinary/midlet/MidletStrings.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/EnumerationUtil.h")
+#include "org/allbinary/util/EnumerationUtil.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/GameMidletStateFactory.h")
+#include "org/allbinary/game/midlet/GameMidletStateFactory.h"
+#endif
 
 #if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"

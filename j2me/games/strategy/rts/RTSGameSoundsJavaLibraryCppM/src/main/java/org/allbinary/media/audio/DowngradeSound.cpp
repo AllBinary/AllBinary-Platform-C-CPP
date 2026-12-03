@@ -78,7 +78,6 @@ DowngradeSound::DowngradeSound() : CompositeSound("resource:/wav/downgrade.wav")
                         
                         
                         return DowngradeSound::soundInterface;
-    
 }
 
 

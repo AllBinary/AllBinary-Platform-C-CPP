@@ -97,6 +97,7 @@ void ResourceUtil_register(void) {
     }
     registered = true;
     java_register_class("ResourceUtil", nullptr);
+    java_register_method("ResourceUtil", "<new>", (void*) ResourceUtil_new);
     java_register_method("ResourceUtil", "setLoadingPaths", (void*) ResourceUtil_setLoadingPaths);
     java_register_method("ResourceUtil", "getResourceAsStream", (void*) ResourceUtil_getResourceAsStream);
     java_register_method("ResourceUtil", "getResourceAsStreamAtStart", (void*) ResourceUtil_getResourceAsStreamAtStart);

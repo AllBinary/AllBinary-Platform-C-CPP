@@ -36,21 +36,9 @@ typedef struct GameTickTimeDelayHelper GameTickTimeDelayHelper;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct NoTimeDelayHelper NoTimeDelayHelper;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
-#if __has_include("org/allbinary/game/health/Health.h")
-#include "org/allbinary/game/health/Health.h"
-#endif
 #include "org/allbinary/game/health/HealthListenerInterface.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
-#include "org/allbinary/time/GameTickTimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 
 typedef struct HealthHudWidget HealthHudWidget;
 struct HealthHudWidget {
@@ -160,6 +148,19 @@ void HealthHudWidget_paintThreed(HealthHudWidget* this, Graphics* graphics);
 void HealthHudWidget_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HealthHudWidget_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_HEALTH_HEALTHHUDWIDGET_H

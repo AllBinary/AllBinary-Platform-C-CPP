@@ -67,8 +67,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonFactory.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonFactory.h")
+#include "org/allbinary/input/motion/button/TouchButtonFactory.h"
+#elif __has_include("TouchButtonFactory.h")
+#include "TouchButtonFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#elif __has_include("TouchButton.h")
+#include "TouchButton.h"
+#endif
 
 
 TouchButtonsPaintable::TouchButtonsPaintable(BasicColor* basicColor) : basicSetColorUtil(BasicColorSetUtil::getInstance()), touchButtonFactory(TouchButtonFactory::getInstance()){
@@ -91,7 +99,7 @@ this->basicSetColorUtil->setBasicColorP3(graphics, this->foregroundBasicColor, t
 
 
 
-
+        
                         for (
     int32_t index = list->size();--index >= 0; )
         {
@@ -104,7 +112,7 @@ touchButton->paint(graphics);
 
 
 
-
+        
                         for (
     int32_t index = list->size();--index >= 0; )
         {

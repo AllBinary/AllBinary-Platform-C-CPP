@@ -198,4 +198,5 @@ void GameFeatureCanvas_staticInit(void);
 void GameFeatureCanvas_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATURECANVAS_H

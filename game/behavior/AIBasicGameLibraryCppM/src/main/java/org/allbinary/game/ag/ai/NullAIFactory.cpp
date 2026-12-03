@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/NullAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/NullAI.h")
+#include "org/allbinary/game/ag/ai/NullAI.h"
+#elif __has_include("NullAI.h")
+#include "NullAI.h"
+#endif
 
 
 NullAIFactory::NullAIFactory() {
@@ -85,7 +89,6 @@ NullAI* NullAIFactory::NULL_AI = NullAIFactory::NULL_AI_owner();
                         
                         
                         return NullAIFactory::NULL_AI;
-    
 }
 
 
@@ -97,7 +100,6 @@ NullAI* NullAIFactory::NULL_AI = NullAIFactory::NULL_AI_owner();
                         
                         
                         return NullAIFactory::NULL_AI;
-    
 }
 
 

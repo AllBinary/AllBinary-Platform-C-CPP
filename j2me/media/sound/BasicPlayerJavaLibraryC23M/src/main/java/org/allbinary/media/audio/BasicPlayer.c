@@ -51,6 +51,7 @@ void BasicPlayer_register(void) {
     }
     registered = true;
     java_register_class("BasicPlayer", nullptr);
+    java_register_method("BasicPlayer", "<new>", (void*) BasicPlayer_new);
     java_register_method("BasicPlayer", "getContentType", (void*) BasicPlayer_getContentType);
     java_register_method("BasicPlayer", "getControl", (void*) BasicPlayer_getControl);
     java_register_method("BasicPlayer", "getControls", (void*) BasicPlayer_getControls);

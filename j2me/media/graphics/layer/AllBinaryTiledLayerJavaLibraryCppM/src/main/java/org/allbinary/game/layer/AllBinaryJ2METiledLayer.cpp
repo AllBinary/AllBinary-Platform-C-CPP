@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+        #if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#elif __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#endif
 
 
 AllBinaryJ2METiledLayer::AllBinaryJ2METiledLayer(int32_t dataId, TiledLayer* tiledLayer, std::vector<std::vector<int32_t>> mapTwoDArray, int32_t debugColor) : AllBinaryTiledLayer(dataId, tiledLayer->getWidth(), tiledLayer->getHeight(), tiledLayer->getCellWidth(), tiledLayer->getCellHeight()), font2(Font::getFont(Font::FACE_SYSTEM, Font::STYLE_PLAIN, 4)){
@@ -143,18 +147,18 @@ graphics->setColor(this->debugColor);
 
 
 
-
+        
                         for (
-    int32_t rowIndex = firstRow;rowIndex < totalRows; rowIndex++)
+    int32_t rowIndex = firstRow;rowIndex < totalRows; rowIndex++, y += tileHeight)
         {
 x= x0;
     
 
 
 
-
+        
                         for (
-    int32_t columnIndex = firstColumn;columnIndex < totalColumns; columnIndex++)
+    int32_t columnIndex = firstColumn;columnIndex < totalColumns; columnIndex++, x += tileWidth)
         {
 tile= this->tiledLayerP->getCell(columnIndex, rowIndex);
     
@@ -217,7 +221,6 @@ AllBinaryTiledLayer::setPosition( -x,  -y, z);
                         
                         
                         return this->tiledLayerP;
-    
 }
 
 
@@ -229,7 +232,6 @@ AllBinaryTiledLayer::setPosition( -x,  -y, z);
                         
                         
                         return this->tiledLayerP->getCellWidth();;
-    
 }
 
 
@@ -241,7 +243,6 @@ AllBinaryTiledLayer::setPosition( -x,  -y, z);
                         
                         
                         return this->tiledLayerP->getCellHeight();;
-    
 }
 
 
@@ -253,7 +254,6 @@ AllBinaryTiledLayer::setPosition( -x,  -y, z);
                         
                         
                         return this->tiledLayerP->getCell(col, row);;
-    
 }
 
 
@@ -265,7 +265,6 @@ AllBinaryTiledLayer::setPosition( -x,  -y, z);
                         
                         
                         return this->tiledLayerP->getColumns();;
-    
 }
 
 
@@ -277,7 +276,6 @@ AllBinaryTiledLayer::setPosition( -x,  -y, z);
                         
                         
                         return this->tiledLayerP->getRows();;
-    
 }
 
 
@@ -295,7 +293,6 @@ this->tiledLayerP->setCell(col, row, index);
                         
                         
                         return this->tiledLayerP->getAnimatedTile(animationTileIndex);;
-    
 }
 
 

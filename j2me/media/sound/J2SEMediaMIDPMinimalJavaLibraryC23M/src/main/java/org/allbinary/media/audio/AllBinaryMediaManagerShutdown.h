@@ -29,6 +29,10 @@ typedef struct AllBinaryMediaManager AllBinaryMediaManager;
 typedef struct SoundsFactoryInterface SoundsFactoryInterface;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryMediaManagerShutdown AllBinaryMediaManagerShutdown;
 struct AllBinaryMediaManagerShutdown {
@@ -47,3 +51,12 @@ void AllBinaryMediaManagerShutdown_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_ALLBINARYMEDIAMANAGERSHUTDOWN_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_ALLBINARYMEDIAMANAGERSHUTDOWN_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_ALLBINARYMEDIAMANAGERSHUTDOWN_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_ALLBINARYMEDIAMANAGERSHUTDOWN_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

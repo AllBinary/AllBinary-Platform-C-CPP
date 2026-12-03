@@ -22,6 +22,7 @@ void ColorChangeEventHandler_register(void) {
     }
     registered = true;
     java_register_class("ColorChangeEventHandler", "BasicEventHandler");
+    java_register_method("ColorChangeEventHandler", "<new>", (void*) ColorChangeEventHandler_new);
 }
 
 

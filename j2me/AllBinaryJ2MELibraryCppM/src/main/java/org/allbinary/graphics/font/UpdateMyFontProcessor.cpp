@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/font/MyFontProcessor.h"
+        #if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#elif __has_include("MyFontProcessor.h")
+#include "MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/UpdateMyFontInterface.h")
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#elif __has_include("UpdateMyFontInterface.h")
+#include "UpdateMyFontInterface.h"
+#endif
 
 
 UpdateMyFontProcessor::UpdateMyFontProcessor(UpdateMyFontInterface* keyValueDrawCharArray){

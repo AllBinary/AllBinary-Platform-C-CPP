@@ -67,9 +67,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/PoolInterface.h"
+        #if __has_include("org/allbinary/logic/util/cache/PoolInterface.h")
+#include "org/allbinary/logic/util/cache/PoolInterface.h"
+#elif __has_include("PoolInterface.h")
+#include "PoolInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#elif __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#elif __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#endif
 
 
 AbstractArrayListPool::AbstractArrayListPool(CacheableInterfaceFactoryInterface* cacheableInterfaceFactoryInterface) : commonStrings(CommonStrings::getInstance()), buffers(new BasicArrayListD()){
@@ -114,7 +126,7 @@ this->buffers->add(cacheableInterface);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < cacheableInterfaces.size(); index++)
         {

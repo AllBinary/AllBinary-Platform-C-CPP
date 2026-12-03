@@ -81,7 +81,6 @@
                         
                         
                         return new ScoreHudWidget(maxscore, location, direction, 2, BasicColorFactory::getInstance()->GREY);
-    
 }
 
 

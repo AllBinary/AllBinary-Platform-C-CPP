@@ -92,12 +92,36 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/Feature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/Feature.h")
+#include "org/allbinary/game/configuration/feature/Feature.h"
+#elif __has_include("Feature.h")
+#include "Feature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#elif __has_include("GameFeatureFactory.h")
+#include "GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/InputFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/InputFeatureFactory.h"
+#elif __has_include("InputFeatureFactory.h")
+#include "InputFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/SensorFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/SensorFeatureFactory.h"
+#elif __has_include("SensorFeatureFactory.h")
+#include "SensorFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/TouchFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/TouchFeatureFactory.h"
+#elif __has_include("TouchFeatureFactory.h")
+#include "TouchFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/MainFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/MainFeatureFactory.h"
+#elif __has_include("MainFeatureFactory.h")
+#include "MainFeatureFactory.h"
+#endif
 
 Object* Features::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -118,7 +142,6 @@ Object* Features::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<Features*>(Features::SINGLETON);
-    
 }
 
 
@@ -277,7 +300,6 @@ PreLogUtil::putOE(this->commonStrings->EXCEPTION, this, this->commonStrings->INI
                         
                         
                         return this->defaultList->contains(gameFeature);;
-    
 }
 
 
@@ -289,7 +311,6 @@ PreLogUtil::putOE(this->commonStrings->EXCEPTION, this, this->commonStrings->INI
                         
                         
                         return this->list->contains(gameFeature);;
-    
 }
 
 

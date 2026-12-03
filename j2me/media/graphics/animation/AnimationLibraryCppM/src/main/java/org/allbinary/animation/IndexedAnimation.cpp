@@ -65,9 +65,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/Animation.h"
+        #if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimationInterface.h")
 #include "org/allbinary/animation/IndexedAnimationInterface.h"
+#elif __has_include("IndexedAnimationInterface.h")
+#include "IndexedAnimationInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
 IndexedAnimation::IndexedAnimation(AnimationBehavior* animationBehavior) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){
@@ -84,7 +96,6 @@ this->animationBehaviorP= animationBehavior;
                         
                         
                         return this->animationBehaviorP;
-    
 }
 
 
@@ -108,7 +119,6 @@ this->setFrame(0);
                         
                         
                         return 0;
-    
 }
 
 
@@ -131,7 +141,6 @@ this->setFrame(0);
                         
                         
                         return 0;
-    
 }
 
 
@@ -151,7 +160,6 @@ this->setFrame(0);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -163,7 +171,6 @@ this->setFrame(0);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -182,7 +189,6 @@ this->setFrame(0);
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -204,7 +210,6 @@ this->setDy(indexedAnimation->getDy());
                         
                         
                         return 0;
-    
 }
 
 
@@ -216,7 +221,6 @@ this->setDy(indexedAnimation->getDy());
                         
                         
                         return 0;
-    
 }
 
 

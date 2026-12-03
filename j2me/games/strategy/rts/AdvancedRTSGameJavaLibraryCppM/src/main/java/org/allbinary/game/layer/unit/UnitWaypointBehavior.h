@@ -78,8 +78,16 @@ class BasicArrayListUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class UnitWaypointStrings;
+        #if !__has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h") && __has_include("UnitWaypointStrings.h")
+#include "UnitWaypointStrings.h"
+#else
+class UnitWaypointStrings;
+#endif
+#if !__has_include("org/allbinary/game/layer/unit/UnitLayer.h") && __has_include("UnitLayer.h")
+#include "UnitLayer.h"
+#else
 class UnitLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -214,6 +222,7 @@ class UnitWaypointBehavior: public WaypointBehaviorBase, public virtual Waypoint
     public: GeographicMapCellHistory* getCurrentGeographicMapCellHistory();
 
     /*protected*/ public: void setTrackingWaypoint(bool trackingWaypoint);
+
 
 };
 

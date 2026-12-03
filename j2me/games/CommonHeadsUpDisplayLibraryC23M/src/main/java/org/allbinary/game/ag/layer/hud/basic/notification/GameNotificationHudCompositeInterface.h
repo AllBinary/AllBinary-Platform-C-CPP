@@ -40,4 +40,5 @@ static inline GameNotificationHud* GameNotificationHudCompositeInterface_getGame
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATIONHUDCOMPOSITEINTERFACE_H

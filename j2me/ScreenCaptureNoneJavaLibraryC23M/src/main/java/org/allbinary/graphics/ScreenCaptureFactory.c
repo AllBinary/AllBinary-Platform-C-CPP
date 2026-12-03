@@ -23,6 +23,7 @@ void ScreenCaptureFactory_register(void) {
     }
     registered = true;
     java_register_class("ScreenCaptureFactory", nullptr);
+    java_register_method("ScreenCaptureFactory", "<new>", (void*) ScreenCaptureFactory_new);
 }
 
 void ScreenCaptureFactory_init(ScreenCaptureFactory* this) {

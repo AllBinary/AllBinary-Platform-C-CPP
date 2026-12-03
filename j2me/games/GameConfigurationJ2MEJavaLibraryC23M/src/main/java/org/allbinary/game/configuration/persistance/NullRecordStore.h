@@ -103,4 +103,5 @@ void NullRecordStore_staticInit(void);
 void NullRecordStore_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_NULLRECORDSTORE_H

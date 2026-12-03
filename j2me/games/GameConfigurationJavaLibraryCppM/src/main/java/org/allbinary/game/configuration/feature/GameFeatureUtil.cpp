@@ -88,9 +88,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/Features.h"
+        #if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#elif __has_include("Features.h")
+#include "Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
 #include "org/allbinary/game/configuration/feature/Feature.h"
+#elif __has_include("Feature.h")
+#include "Feature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h"
+#elif __has_include("GameFeatureChoiceGroups.h")
+#include "GameFeatureChoiceGroups.h"
+#endif
 
 
 GameFeatureUtil::GameFeatureUtil() : logUtil(LogUtil::getInstance()), tsUtil(TsUtil::getInstance()), enumerationUtil(EnumerationUtil::getInstance()) {
@@ -106,7 +118,6 @@ GameFeatureUtil* GameFeatureUtil::instance = GameFeatureUtil::instance_owner();
                         
                         
                         return GameFeatureUtil::instance;
-    
 }
 
 
@@ -143,7 +154,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, METHOD_NAME);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < selectedArray_return.size(); index++)
         {
@@ -225,7 +236,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, METHOD_NAME);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < selectedArray_return.size(); index++)
         {
@@ -303,7 +314,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, METHOD_NAME);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < selectedArray_return.size(); index++)
         {
@@ -362,7 +373,6 @@ name= JavaBoxes::unbox<std::string>(this->enumerationUtil->nextElement(enumerati
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -375,7 +385,6 @@ name= JavaBoxes::unbox<std::string>(this->enumerationUtil->nextElement(enumerati
                         
                         
                         return false;
-    
 }
 
 
@@ -405,11 +414,11 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(CommonLabels
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
-anyType= objectArray[index];
+anyType= JavaBoxes::toObject(objectArray[index]);
     
 basicArrayList= dynamic_cast<BasicArrayList*>(hashtable->get(anyType));
     
@@ -439,7 +448,7 @@ this->updateExclusiveList(gameFeature, basicArrayList);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

@@ -58,7 +58,11 @@ class CommonSeps;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
+#if !__has_include("org/allbinary/logic/system/os/SystemProperties.h") && __has_include("SystemProperties.h")
+#include "SystemProperties.h"
+#else
 class SystemProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

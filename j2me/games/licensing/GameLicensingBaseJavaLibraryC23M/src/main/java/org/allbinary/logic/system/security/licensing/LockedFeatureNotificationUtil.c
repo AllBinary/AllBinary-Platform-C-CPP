@@ -101,6 +101,7 @@ void LockedFeatureNotificationUtil_register(void) {
     }
     registered = true;
     java_register_class("LockedFeatureNotificationUtil", nullptr);
+    java_register_method("LockedFeatureNotificationUtil", "<new>", (void*) LockedFeatureNotificationUtil_new);
     java_register_method("LockedFeatureNotificationUtil", "fire", (void*) LockedFeatureNotificationUtil_fire);
     java_register_method("LockedFeatureNotificationUtil", "fireWithColor", (void*) LockedFeatureNotificationUtil_fireWithColor);
 }

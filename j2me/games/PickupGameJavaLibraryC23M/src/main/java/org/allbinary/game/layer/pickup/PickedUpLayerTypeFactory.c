@@ -26,6 +26,7 @@ void PickedUpLayerTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("PickedUpLayerTypeFactory", nullptr);
+    java_register_method("PickedUpLayerTypeFactory", "<new>", (void*) PickedUpLayerTypeFactory_new);
 }
 
 static void PickedUpLayerTypeFactory_initFields(PickedUpLayerTypeFactory* this) {

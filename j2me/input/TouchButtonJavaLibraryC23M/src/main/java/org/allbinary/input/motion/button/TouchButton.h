@@ -40,25 +40,7 @@ typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/graphics/CellPosition.h")
-#include "org/allbinary/graphics/CellPosition.h"
-#endif
-#if __has_include("org/allbinary/graphics/Rectangle.h")
-#include "org/allbinary/graphics/Rectangle.h"
-#endif
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
-#include "org/allbinary/input/motion/button/TouchButtonInput.h"
-#endif
 
 typedef struct TouchButton TouchButton;
 struct TouchButton {
@@ -110,6 +92,25 @@ const char* TouchButton_toString(TouchButton* this);
 void TouchButton_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchButton_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/graphics/CellPosition.h")
+#include "org/allbinary/graphics/CellPosition.h"
+#endif
+#if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/CellPosition.h")
 #include "org/allbinary/graphics/CellPosition.h"

@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h"
+        #if __has_include("org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h")
+#include "org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h"
+#elif __has_include("BasicGraphicsPipeline.h")
+#include "BasicGraphicsPipeline.h"
+#endif
 
 
 RandomTranslation::RandomTranslation() {
@@ -94,7 +98,6 @@ graphicsPipe->translate(x, y);
                         
                         
                         return graphicsPipe->getMatrix();;
-    
 }
 
 

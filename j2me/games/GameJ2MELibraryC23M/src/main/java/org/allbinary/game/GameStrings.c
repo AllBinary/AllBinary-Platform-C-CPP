@@ -21,6 +21,7 @@ void GameStrings_register(void) {
     }
     registered = true;
     java_register_class("GameStrings", nullptr);
+    java_register_method("GameStrings", "<new>", (void*) GameStrings_new);
 }
 
 static void GameStrings_initFields(GameStrings* this) {

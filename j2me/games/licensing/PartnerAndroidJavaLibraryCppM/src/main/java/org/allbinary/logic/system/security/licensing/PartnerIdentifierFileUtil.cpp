@@ -91,7 +91,6 @@ PartnerIdentifierFileUtil* PartnerIdentifierFileUtil::instance = PartnerIdentifi
                         
                         
                         return PartnerIdentifierFileUtil::instance;
-    
 }
 
 
@@ -134,7 +133,6 @@ inputStreamReader->close();
                         
                         
                         return partnerString;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -151,7 +149,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET, &e);
                         
                         
                         return StringUtil::getInstance()->NULL_STRING;
-    
 }
 
 }

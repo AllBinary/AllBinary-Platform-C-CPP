@@ -35,9 +35,6 @@ typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 #include "org/allbinary/game/ai/BasicAI.h"
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct TimedFireAI TimedFireAI;
@@ -90,6 +87,10 @@ void TimedFireAI_processAI(TimedFireAI* this, AllBinaryLayerManager* allBinaryLa
 void TimedFireAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TimedFireAI_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_TIMEDFIREAI_H

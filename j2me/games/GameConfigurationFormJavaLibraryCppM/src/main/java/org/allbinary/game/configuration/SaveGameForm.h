@@ -38,11 +38,11 @@
         
 class CommandListener;
 class TextField;
+class MIDPUtil;
 class GameCommandsFactory;
 class BasicColor;
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
 class ABSystemWrapper;
-class MEUtil;
 
 
 
@@ -76,11 +76,12 @@ class SaveGameForm: public CommandForm {
 
     public: static CommandForm* getInstance();
 
-    private: MEUtil* meUtil;
+    private: MIDPUtil* meUtil;
 
 private: SaveGameForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor);
 
     public: void initCommands(CommandListener* cmdListener);
+
 
 };
 
@@ -98,6 +99,9 @@ private: SaveGameForm(CommandListener* commandListener, std::string title, Basic
 #if __has_include(<javax/microedition/lcdui/TextField.h>)
 #include <javax/microedition/lcdui/TextField.h>
 #endif
+#if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
+#endif
 #if __has_include(<org/allbinary/game/commands/GameCommandsFactory.h>)
 #include <org/allbinary/game/commands/GameCommandsFactory.h>
 #endif
@@ -109,9 +113,6 @@ private: SaveGameForm(CommandListener* commandListener, std::string title, Basic
 #endif
 #if __has_include(<org/allbinary/logic/ABSystemWrapper.h>)
 #include <org/allbinary/logic/ABSystemWrapper.h>
-#endif
-#if __has_include(<org/allbinary/logic/MEUtil.h>)
-#include <org/allbinary/logic/MEUtil.h>
 #endif
 
         #endif

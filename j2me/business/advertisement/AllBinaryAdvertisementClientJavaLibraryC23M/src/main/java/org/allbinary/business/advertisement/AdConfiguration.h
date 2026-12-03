@@ -59,4 +59,5 @@ void AdConfiguration_staticInit(void);
 void AdConfiguration_register(void);
 
 
+
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_ADCONFIGURATION_H

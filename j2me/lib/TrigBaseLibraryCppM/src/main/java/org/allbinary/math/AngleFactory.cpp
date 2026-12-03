@@ -85,9 +85,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/Angle.h"
+        #if __has_include("org/allbinary/math/Angle.h")
+#include "org/allbinary/math/Angle.h"
+#elif __has_include("Angle.h")
+#include "Angle.h"
+#endif
+#if __has_include("org/allbinary/math/NamedAngle.h")
 #include "org/allbinary/math/NamedAngle.h"
+#elif __has_include("NamedAngle.h")
+#include "NamedAngle.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
+#elif __has_include("FrameUtil.h")
+#include "FrameUtil.h"
+#endif
 
 auto AngleFactory::instance_owner() -> AngleFactory* { static std::unique_ptr<AngleFactory> value(new AngleFactory()); return value.get(); }
 AngleFactory* AngleFactory::instance = AngleFactory::instance_owner();
@@ -100,7 +112,6 @@ AngleFactory* AngleFactory::instance = AngleFactory::instance_owner();
                         
                         
                         return AngleFactory::instance;
-    
 }
 
 
@@ -118,7 +129,7 @@ this->angleArray[0]= this->UP;
 
 
 
-
+        
                         for (
     int32_t index = 1;index < 90; index++)
         {
@@ -133,7 +144,7 @@ this->angleArray[90]= this->RIGHT;
 
 
 
-
+        
                         for (
     int32_t index = 91;index < 180; index++)
         {
@@ -148,7 +159,7 @@ this->angleArray[180]= this->DOWN;
 
 
 
-
+        
                         for (
     int32_t index = 181;index < 270; index++)
         {
@@ -163,7 +174,7 @@ this->angleArray[270]= this->LEFT;
 
 
 
-
+        
                         for (
     int32_t index = 271;index < total; index++)
         {
@@ -185,7 +196,6 @@ this->angleArray[index]= new Angle(index);
                         
                         
                         return this->angleArray[adjustedIndex];
-    
 }
 
 
@@ -201,7 +211,6 @@ this->angleArray[index]= new Angle(index);
                         
                         
                         return this->UP;
-    
 
                                     }
                                 
@@ -216,7 +225,6 @@ this->angleArray[index]= new Angle(index);
                         
                         
                         return this->RIGHT;
-    
 
                                     }
                                 
@@ -231,7 +239,6 @@ this->angleArray[index]= new Angle(index);
                         
                         
                         return this->DOWN;
-    
 
                                     }
                                 
@@ -246,7 +253,6 @@ this->angleArray[index]= new Angle(index);
                         
                         
                         return this->LEFT;
-    
 
                                     }
                                 
@@ -266,7 +272,6 @@ this->angleArray[index]= new Angle(index);
                         
                         
                         return this->NOT_ANGLE;
-    
 }
 
 
@@ -280,7 +285,7 @@ this->angleArray[index]= new Angle(index);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < 360; index++)
         {

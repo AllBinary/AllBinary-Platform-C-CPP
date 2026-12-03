@@ -70,7 +70,6 @@ SmallLongFactory* SmallLongFactory::instance = SmallLongFactory::instance_owner(
                         
                         
                         return SmallLongFactory::instance;
-    
 }
 
 
@@ -78,7 +77,7 @@ SmallLongFactory* SmallLongFactory::instance = SmallLongFactory::instance_owner(
 
 
 
-
+        
                         for (
     int32_t index = value -1;index >= this->lastMin; index--)
         {
@@ -89,7 +88,7 @@ this->INTEGER_ARRAY[index +this->NEGATIVE_MAX]= int64_t(index);
 
 
 
-
+        
                         for (
     int32_t index = negativeValue -1;index >= this->lastNegativeMin; index--)
         {
@@ -132,7 +131,7 @@ this->MIN= value;
                                     
 
 
-
+        
                         for (
     int32_t index = this->POSITIVE_MAX -1;index >= this->lastMin; index--)
         {
@@ -143,7 +142,7 @@ this->INTEGER_ARRAY[index +this->NEGATIVE_MAX]= int64_t(index);
 
 
 
-
+        
                         for (
     int32_t index = this->NEGATIVE_MAX -1;index >= this->lastNegativeMin; index--)
         {
@@ -180,7 +179,6 @@ SmallLongFactory::SmallLongFactory() : INTEGER_ARRAY(std::vector<int64_t>(this->
                         
                         
                         return this->INTEGER_ARRAY[ -1 +this->NEGATIVE_MAX];
-    
 
                                     }
                                 
@@ -191,7 +189,6 @@ SmallLongFactory::SmallLongFactory() : INTEGER_ARRAY(std::vector<int64_t>(this->
                         
                         
                         return this->INTEGER_ARRAY[(static_cast<int32_t>(index)) +this->NEGATIVE_MAX];
-    
 }
 
 
@@ -215,7 +212,6 @@ SmallLongFactory::SmallLongFactory() : INTEGER_ARRAY(std::vector<int64_t>(this->
                         
                         
                         return this->STRING_ARRAY[i];
-    
 }
 
 

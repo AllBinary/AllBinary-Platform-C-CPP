@@ -145,9 +145,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
+        #if __has_include("org/allbinary/game/layer/unit/UnitWaypointBehavior.h")
+#include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
+#elif __has_include("UnitWaypointBehavior.h")
+#include "UnitWaypointBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h")
 #include "org/allbinary/game/layer/unit/UnitWaypointStrings.h"
+#elif __has_include("UnitWaypointStrings.h")
+#include "UnitWaypointStrings.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
 #include "org/allbinary/game/layer/unit/UnitLayer.h"
+#elif __has_include("UnitLayer.h")
+#include "UnitLayer.h"
+#endif
 //#include "org/allbinary/game/layer/unit/BuildingSteeringVisitor.h"
 
 
@@ -166,7 +178,7 @@ this->wanderPathsList= new BasicArrayListD();
     Features* features = Features::getInstance();;
     
 this->waypointPathRunnable= J2MEUtil::isHTML()
-                        ?       
+                        ?
                                 new MultipassWaypointPathRunnable()
                                 :
 
@@ -195,7 +207,6 @@ this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->initRange(this->assoc
                         
                         
                         return this->nextUnvisitedPathGeographicMapCellPosition;
-    
 }
 
 
@@ -211,7 +222,6 @@ this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->initRange(this->assoc
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -223,7 +233,6 @@ this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->initRange(this->assoc
                         
                         
                         return false;
-    
 
                         }
                             
@@ -281,7 +290,6 @@ this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->initRange(this->assoc
                         
                         
                         return ;
-    
 
                         }
                             
@@ -307,7 +315,6 @@ this->processTargetList();
                         
                         
                         return ;
-    
 
                         }
                             
@@ -328,7 +335,6 @@ this->processTargetList();
                         
                         
                         return ;
-    
 
                         }
                             
@@ -349,7 +355,6 @@ this->processTargetList();
                         
                         
                         return ;
-    
 
                         }
                             
@@ -535,7 +540,6 @@ this->clearTarget();
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -664,7 +668,6 @@ this->runWaypointPathTask(targetLayer);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -716,7 +719,7 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
     UnitLayer* unitLayer = this->associatedAdvancedRTSGameLayer;;
     
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION && this->nextUnvisitedPathGeographicMapCellPosition == geographicMapCellPosition)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)) && this->nextUnvisitedPathGeographicMapCellPosition == geographicMapCellPosition)
                         
                                     {
                                     
@@ -811,7 +814,6 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
                         
                         
                         return this->currentGeographicMapCellHistoryP->visit(geographicMapCellPosition);;
-    
 
                                     }
                                 
@@ -825,7 +827,6 @@ this->associatedAdvancedRTSGameLayer->trackTo(this->unitWaypointStrings->NEXT_PA
                         
                         
                         return false;
-    
 }
 
 
@@ -837,7 +838,7 @@ this->targetWithoutCachedPathLayerInterface= CollidableDestroyableDamageableLaye
 
 
 
-
+        
                         for (
     int32_t index = this->getPossibleTargetList()->size() -1;index >= 0; index--)
         {
@@ -903,7 +904,6 @@ this->clearTarget();
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -1116,14 +1116,13 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
                         
                         
                         return true;
-    
 
                                     }
                                 
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -1141,7 +1140,6 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -1154,7 +1152,6 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
                         
                         
                         return true;
-    
 }
 
 
@@ -1166,7 +1163,6 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
                         
                         
                         return targetDistance < this->closeRange +layerInterface->getHalfHeight();
-    
 }
 
 
@@ -1178,7 +1174,6 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
                         
                         
                         return targetDistance < this->sensorRange +layerInterface->getHalfHeight();
-    
 }
 
 
@@ -1214,7 +1209,6 @@ stringBuffer->appendint(this->getCurrentTargetDistance());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -1281,7 +1275,6 @@ this->positionList->clear();
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 
                                     }
                                 
@@ -1292,7 +1285,6 @@ this->positionList->clear();
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->FALSE);
-    
 
                                     }
                                 
@@ -1303,7 +1295,6 @@ this->positionList->clear();
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 
                 //: 
 } catch(Exception& e) 
@@ -1320,7 +1311,6 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 }
@@ -1334,7 +1324,6 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
                         
                         
                         return this->positionList;
-    
 }
 
 
@@ -1374,7 +1363,6 @@ this->buildingSteeringVisitor->getPositionList()->add(cellPosition);
                         
                         
                         return this->associatedAdvancedRTSGameLayer->buildingChase(allbinaryLayer, cellPosition);;
-    
 }
 
 

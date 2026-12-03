@@ -55,8 +55,16 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchButtonFactory;
+        #if !__has_include("org/allbinary/input/motion/button/TouchButtonFactory.h") && __has_include("TouchButtonFactory.h")
+#include "TouchButtonFactory.h"
+#else
+class TouchButtonFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButton.h") && __has_include("TouchButton.h")
+#include "TouchButton.h"
+#else
 class TouchButton;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +83,7 @@ class TouchButtonsPaintable: public Paintable {
 public: TouchButtonsPaintable(BasicColor* basicColor);
 
     public: void paint(Graphics* graphics);
+
 
 };
 

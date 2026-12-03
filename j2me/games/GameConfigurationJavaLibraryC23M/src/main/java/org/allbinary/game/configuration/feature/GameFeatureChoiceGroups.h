@@ -28,9 +28,6 @@
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 
 typedef struct GameFeatureChoiceGroups GameFeatureChoiceGroups;
 struct GameFeatureChoiceGroups {
@@ -55,6 +52,10 @@ void GameFeatureChoiceGroups_add(GameFeatureChoiceGroups* this, const char* name
 void GameFeatureChoiceGroups_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameFeatureChoiceGroups_register(void);
+
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
 
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"

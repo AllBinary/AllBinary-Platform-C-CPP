@@ -83,6 +83,7 @@ public: AdjustedImageAnimation(Image* image, int32_t dx, int32_t dy, AnimationBe
 
     public: int32_t getDy();
 
+
 };
 
             

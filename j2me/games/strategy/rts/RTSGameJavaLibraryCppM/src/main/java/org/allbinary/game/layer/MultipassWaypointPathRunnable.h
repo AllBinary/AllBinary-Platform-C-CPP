@@ -71,7 +71,11 @@ class BasicArrayListUtil;
 //class FirstRunnable;
 //class SecondRunnable;
 //class EndRunnable;
+#if !__has_include("org/allbinary/game/layer/WaypointBehaviorBase.h") && __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#else
 class WaypointBehaviorBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -99,11 +103,12 @@ private: class FirstRunnable: public ARunnable {
 
     public: MultipassWaypointPathRunnable* outer = nullptr;
 
-    private: MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
+    public: MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
 
 public: FirstRunnable(MultipassWaypointPathRunnable* multipassWaypointPathRunnable);
 
     public: void run();
+
 
 };
 
@@ -115,11 +120,12 @@ private: class SecondRunnable: public ARunnable {
 
     public: MultipassWaypointPathRunnable* outer = nullptr;
 
-    private: MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
+    public: MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
 
 public: SecondRunnable(MultipassWaypointPathRunnable* multipassWaypointPathRunnable);
 
     public: void run();
+
 
 };
 
@@ -131,11 +137,12 @@ private: class EndRunnable: public ARunnable {
 
     public: MultipassWaypointPathRunnable* outer = nullptr;
 
-    private: MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
+    public: MultipassWaypointPathRunnable* multipassWaypointPathRunnable;
 
 public: EndRunnable(MultipassWaypointPathRunnable* multipassWaypointPathRunnable);
 
     public: void run();
+
 
 };
 
@@ -165,6 +172,7 @@ public: MultipassWaypointPathRunnable();
     private: void processSecondRunnable();
 
     private: void processEndRunnable();
+
 
 };
 

@@ -190,6 +190,14 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- javax/microedition/media/Player.h for the BasicPlayer.h dependency header (optional dependencies are not transitive; RTSGameSoundsJavaLibraryCpp precedent) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxCpp</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+
 
         <!-- GL.h: optional dependencies are not transitive, so AnimationLibraryCpp does not bring it -->
         <dependency>

@@ -88,7 +88,7 @@ void AdjustedImageArrayRotationAnimation_initMethod(AdjustedImageArrayRotationAn
 
 
 void AdjustedImageArrayRotationAnimation_paintXY(AdjustedImageArrayRotationAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        ImageArrayBaseRotationAnimation_paintXY((&this->base), graphics, x + this->dx, y + this->dy);
+        ImageArrayBaseRotationAnimation_paintXY((void*) (&this->base), graphics, x + this->dx, y + this->dy);
 }
 
 

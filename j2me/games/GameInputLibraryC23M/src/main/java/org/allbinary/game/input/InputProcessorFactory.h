@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct InputProcessor InputProcessor;
-#if __has_include("org/allbinary/game/input/InputProcessor.h")
-#include "org/allbinary/game/input/InputProcessor.h"
-#endif
 
 typedef struct InputProcessorFactory InputProcessorFactory;
 struct InputProcessorFactory {
@@ -46,6 +43,10 @@ InputProcessor* InputProcessorFactory_getInputProcessor(InputProcessorFactory* t
 void InputProcessorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputProcessorFactory_register(void);
+
+#if __has_include("org/allbinary/game/input/InputProcessor.h")
+#include "org/allbinary/game/input/InputProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_INPUTPROCESSORFACTORY_H

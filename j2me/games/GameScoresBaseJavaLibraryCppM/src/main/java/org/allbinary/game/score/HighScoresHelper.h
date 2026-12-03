@@ -54,7 +54,11 @@ class CircularIndexUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/score/HighScoresHelperBase.h"
+#if !__has_include("org/allbinary/game/score/HighScores.h") && __has_include("HighScores.h")
+#include "HighScores.h"
+#else
 class HighScores;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +79,7 @@ class HighScoresHelper: public HighScoresHelperBase {
     public: HighScores* getNextHighScores();
 
     public: bool isAnyHighScores();
+
 
 };
 

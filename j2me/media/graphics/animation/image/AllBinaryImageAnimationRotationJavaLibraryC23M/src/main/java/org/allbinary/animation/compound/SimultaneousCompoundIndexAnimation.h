@@ -139,4 +139,5 @@ void SimultaneousCompoundIndexAnimation_staticInit(void);
 void SimultaneousCompoundIndexAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXANIMATION_H

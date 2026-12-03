@@ -68,6 +68,7 @@ class FixedPoint
 
     public: int32_t toInt(int32_t fixed);
 
+    public: template<typename JavaIntegral, typename std::enable_if<std::is_integral<JavaIntegral>::value, int>::type = 0> int32_t toFixed(JavaIntegral value) { return toFixed(static_cast<float>(value)); }
 };
 
             

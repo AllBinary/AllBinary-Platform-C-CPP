@@ -29,6 +29,7 @@ void BottomLimiter_register(void) {
     }
     registered = true;
     java_register_class("BottomLimiter", nullptr);
+    java_register_method("BottomLimiter", "<new>", (void*) BottomLimiter_new);
     java_register_method("BottomLimiter", "init", (void*) BottomLimiter_initMethod);
     java_register_method("BottomLimiter", "update", (void*) BottomLimiter_update);
     java_register_method("BottomLimiter", "getDeltaY", (void*) BottomLimiter_getDeltaY);

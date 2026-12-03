@@ -49,4 +49,5 @@ static inline bool GameFeatureControlledInterface_isLoadingLevel(void* this, int
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATURECONTROLLEDINTERFACE_H

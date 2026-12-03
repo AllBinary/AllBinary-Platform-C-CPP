@@ -24,6 +24,7 @@ void LogConfigTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("LogConfigTypeFactory", nullptr);
+    java_register_method("LogConfigTypeFactory", "<new>", (void*) LogConfigTypeFactory_new);
 }
 
 static void LogConfigTypeFactory_initFields(LogConfigTypeFactory* this) {

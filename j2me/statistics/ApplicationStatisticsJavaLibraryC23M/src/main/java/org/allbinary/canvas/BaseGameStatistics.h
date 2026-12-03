@@ -33,15 +33,6 @@ typedef struct CommonSeps CommonSeps;
 typedef struct GameTickTimeDelayHelper GameTickTimeDelayHelper;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h")
-#include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
-#endif
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
-#include "org/allbinary/time/GameTickTimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "java/lang/Integer.h"
 #include "java/lang/Long.h"
 
@@ -95,6 +86,16 @@ const char* BaseGameStatistics_toString(BaseGameStatistics* this);
 void BaseGameStatistics_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseGameStatistics_register(void);
+
+#if __has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h")
+#include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"

@@ -30,15 +30,6 @@ typedef struct CellPosition CellPosition;
 typedef struct CellPositionFactory CellPositionFactory;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/graphics/CellPosition.h")
-#include "org/allbinary/graphics/CellPosition.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct BasicTouchButtonCellPositionFactory BasicTouchButtonCellPositionFactory;
 struct BasicTouchButtonCellPositionFactory {
@@ -77,6 +68,16 @@ void BasicTouchButtonCellPositionFactory_init(BasicTouchButtonCellPositionFactor
 void BasicTouchButtonCellPositionFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicTouchButtonCellPositionFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/CellPosition.h")
+#include "org/allbinary/graphics/CellPosition.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_BASICTOUCHBUTTONCELLPOSITIONFACTORY_H

@@ -110,7 +110,7 @@ void GameOptionsForm_init(GameOptionsForm* this, CommandListener* commandListene
         GameFeatureFormUtil_addChoiceGroup(gameFeatureFormUtil, this, GameFeatureChoiceGroups_get(GameFeatureChoiceGroups_getExclusiveInstance()), (Choice_staticInit(), Choice_EXCLUSIVE));
         GameFeatureFormUtil_addChoiceGroup(gameFeatureFormUtil, this, GameFeatureChoiceGroups_get(GameFeatureChoiceGroups_getMultipleInstance()), (Choice_staticInit(), Choice_MULTIPLE));
         GameOptionsForm_initCommands(this, commandListener);
-        Form_setItemStateListener(this, GameFeatureItemStateListener_new(this));
+        Form_setItemStateListener((void*) this, GameFeatureItemStateListener_new(this));
         GameOptionsForm_addTextFieldsIfSimulated(this);
 }
 
@@ -180,19 +180,19 @@ static void GameOptionsForm_addConfiguration(GameOptionsForm* this) {
 
 void GameOptionsForm_initCommands(GameOptionsForm* this, CommandListener* cmdListener) {
         GameCommandsFactory* gameCommandsFactory = GameCommandsFactory_getInstance();
-        CommandForm_removeAllCommands(this);
-        CommandForm_addCommand(this, gameCommandsFactory->CLOSE_OPTIONS);
-        CommandForm_addCommand(this, gameCommandsFactory->DEFAULT_OPTIONS);
-        Displayable_setCommandListener(this, cmdListener);
+        CommandForm_removeAllCommands((void*) this);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->CLOSE_OPTIONS);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->DEFAULT_OPTIONS);
+        Displayable_setCommandListener((void*) this, cmdListener);
 }
 
 
 // throws Exception
 void GameOptionsForm_save(GameOptionsForm* this, AbeClientInformationInterface* abeClientInformation) {
-        int32_t size = Form_size(this);
+        int32_t size = Form_size((void*) this);
         Item* item = nullptr;
         for (int32_t index = 0; index < size; index++) {
-            item = Form_get(this, index);
+            item = Form_get((void*) this, index);
             if (java_instanceof(item, "GameConfigurationGauge")) {
                 GameConfigurationUtil_update(GameConfigurationUtil_getInstance(), ((GameConfigurationGauge*) item));
             } else if (java_instanceof(item, "TextField")) {
@@ -211,7 +211,7 @@ void GameOptionsForm_save(GameOptionsForm* this, AbeClientInformationInterface* 
         int32_t size2 = BasicArrayList_size(list);
         int32_t integer = 0;
         for (int32_t index = 0; index < size2; index++) {
-            integer = ((int32_t) list->objectArray[index]);
+            integer = ((int32_t) java_unbox_int64(list->objectArray[index]));
             BasicPersitance_delete(keyValuePersistance, abeClientInformation, Integer_intValue(integer));
         }
 }

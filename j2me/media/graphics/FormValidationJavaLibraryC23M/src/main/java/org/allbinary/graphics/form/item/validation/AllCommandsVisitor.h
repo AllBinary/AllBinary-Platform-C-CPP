@@ -51,4 +51,5 @@ void AllCommandsVisitor_staticInit(void);
 void AllCommandsVisitor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_ALLCOMMANDSVISITOR_H

@@ -65,8 +65,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/destroy/event/DestroyEventFactory.h"
+        #if __has_include("org/allbinary/game/combat/destroy/event/DestroyEventFactory.h")
+#include "org/allbinary/game/combat/destroy/event/DestroyEventFactory.h"
+#elif __has_include("DestroyEventFactory.h")
+#include "DestroyEventFactory.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEvent.h")
 #include "org/allbinary/game/combat/destroy/event/DestroyedEvent.h"
+#elif __has_include("DestroyedEvent.h")
+#include "DestroyedEvent.h"
+#endif
 
 auto DestroyEventCircularStaticPool::instance_owner() -> DestroyEventCircularStaticPool* { static std::unique_ptr<DestroyEventCircularStaticPool> value(new DestroyEventCircularStaticPool()); return value.get(); }
 DestroyEventCircularStaticPool* DestroyEventCircularStaticPool::instance = DestroyEventCircularStaticPool::instance_owner();
@@ -79,7 +87,6 @@ DestroyEventCircularStaticPool* DestroyEventCircularStaticPool::instance = Destr
                         
                         
                         return DestroyEventCircularStaticPool::instance;
-    
 }
 
 
@@ -108,7 +115,6 @@ destroyedEvent->setLayerInterfaceForCircularStaticPool(layerInterface);
                         
                         
                         return destroyedEvent;
-    
 }
 
 

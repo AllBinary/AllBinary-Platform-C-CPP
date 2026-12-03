@@ -58,8 +58,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class VirtualKeyboardEvent;
+        #if !__has_include("org/allbinary/input/event/VirtualKeyboardEvent.h") && __has_include("VirtualKeyboardEvent.h")
+#include "VirtualKeyboardEvent.h"
+#else
+class VirtualKeyboardEvent;
+#endif
+#if !__has_include("org/allbinary/input/event/VirtualKeyboardEventListenerInterface.h") && __has_include("VirtualKeyboardEventListenerInterface.h")
+#include "VirtualKeyboardEventListenerInterface.h"
+#else
 class VirtualKeyboardEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -85,6 +93,7 @@ private: VirtualKeyboardEventHandler();
     public: void open();
 
     public: void close();
+
 
 };
 

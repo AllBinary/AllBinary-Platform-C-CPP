@@ -57,7 +57,11 @@ class Memory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameStatisticsFactory;
+        #if !__has_include("org/allbinary/canvas/GameStatisticsFactory.h") && __has_include("GameStatisticsFactory.h")
+#include "GameStatisticsFactory.h"
+#else
+class GameStatisticsFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

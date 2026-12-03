@@ -31,6 +31,7 @@ void NoGameGameNotificationHud_register(void) {
     }
     registered = true;
     java_register_class("NoGameGameNotificationHud", "GameNotificationHud");
+    java_register_method("NoGameGameNotificationHud", "<new>", (void*) NoGameGameNotificationHud_new);
 }
 
 

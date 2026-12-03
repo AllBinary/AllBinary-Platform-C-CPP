@@ -36,15 +36,6 @@ typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListS BasicArrayListS;
 typedef struct VectorInfo VectorInfo;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/math/AngleFactory.h")
-#include "org/allbinary/math/AngleFactory.h"
-#endif
-#if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
-#include "org/allbinary/animation/VectorAnimationUtil.h"
-#endif
 
 typedef struct VectorRotationGenerator VectorRotationGenerator;
 struct VectorRotationGenerator {
@@ -72,6 +63,16 @@ BasicArrayList* VectorRotationGenerator_getListAtAngle(VectorRotationGenerator* 
 void VectorRotationGenerator_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VectorRotationGenerator_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
+#include "org/allbinary/animation/VectorAnimationUtil.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

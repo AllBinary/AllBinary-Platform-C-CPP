@@ -38,15 +38,6 @@ typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h")
-#include "org/allbinary/game/configuration/feature/GameFeatureUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
 
 typedef struct BaseChangedGameFeatureListener BaseChangedGameFeatureListener;
@@ -79,6 +70,16 @@ bool BaseChangedGameFeatureListener_isChanged(BaseChangedGameFeatureListener* th
 void BaseChangedGameFeatureListener_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseChangedGameFeatureListener_register(void);
+
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_BASECHANGEDGAMEFEATURELISTENER_H

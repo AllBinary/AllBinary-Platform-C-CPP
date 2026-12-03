@@ -45,4 +45,5 @@ void ShaderManagerFactory_staticInit(void);
 void ShaderManagerFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERMANAGERFACTORY_H

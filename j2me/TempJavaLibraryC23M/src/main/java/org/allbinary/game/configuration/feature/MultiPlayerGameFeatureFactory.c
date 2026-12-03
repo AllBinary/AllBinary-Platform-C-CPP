@@ -23,6 +23,7 @@ void MultiPlayerGameFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("MultiPlayerGameFeatureFactory", nullptr);
+    java_register_method("MultiPlayerGameFeatureFactory", "<new>", (void*) MultiPlayerGameFeatureFactory_new);
     java_register_method("MultiPlayerGameFeatureFactory", "addCommands", (void*) MultiPlayerGameFeatureFactory_addCommands);
 }
 

@@ -98,7 +98,7 @@ this->animationBehaviorFactory= animationBehaviorFactory;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -113,7 +113,6 @@ animationInterfaceArray[index]= this->basicAnimationInterfaceFactoryInterfaceArr
                         
                         
                         return this->createAnimation(animationInterfaceArray);;
-    
 }
 
 
@@ -125,7 +124,6 @@ animationInterfaceArray[index]= this->basicAnimationInterfaceFactoryInterfaceArr
                         
                         
                         return NullAnimationFactory::getFactoryInstance()->EMPTY_ARRAY;
-    
 }
 
 
@@ -137,7 +135,6 @@ animationInterfaceArray[index]= this->basicAnimationInterfaceFactoryInterfaceArr
                         
                         
                         return NullAnimationFactory::getFactoryInstance()->getInstance(0);;
-    
 }
 
 
@@ -149,7 +146,6 @@ animationInterfaceArray[index]= this->basicAnimationInterfaceFactoryInterfaceArr
                         
                         
                         return this->basicAnimationInterfaceFactoryInterfaceArrayP;
-    
 }
 
 
@@ -160,7 +156,7 @@ animationInterfaceArray[index]= this->basicAnimationInterfaceFactoryInterfaceArr
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

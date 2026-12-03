@@ -90,7 +90,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+        #if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
+#include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#elif __has_include("HighScoresCanvasInputProcessor.h")
+#include "HighScoresCanvasInputProcessor.h"
+#endif
 
 
 HighScoresCanvasLevelChangeInputProcessor::HighScoresCanvasLevelChangeInputProcessor(HighScoresCanvas* highScoresCanvas) : HighScoresCanvasInputProcessor(highScoresCanvas), displayInfoSingleton(DisplayInfoSingleton::getInstance()), myFontProcessor(new UpdateMyFontProcessor(this)), anchor(Anchor::TOP_LEFT){
@@ -137,7 +141,7 @@ GameKeyEventHandler::getInstance()->removeListener(this);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

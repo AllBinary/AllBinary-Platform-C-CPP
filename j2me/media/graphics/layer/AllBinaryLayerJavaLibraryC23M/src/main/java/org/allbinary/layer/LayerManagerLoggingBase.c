@@ -25,6 +25,7 @@ void LayerManagerLoggingBase_register(void) {
     }
     registered = true;
     java_register_class("LayerManagerLoggingBase", nullptr);
+    java_register_method("LayerManagerLoggingBase", "<new>", (void*) LayerManagerLoggingBase_new);
     java_register_method("LayerManagerLoggingBase", "append", (void*) LayerManagerLoggingBase_append);
     java_register_method("LayerManagerLoggingBase", "appendAt", (void*) LayerManagerLoggingBase_appendAt);
     java_register_method("LayerManagerLoggingBase", "remove", (void*) LayerManagerLoggingBase_remove);

@@ -106,7 +106,6 @@ this->geographicMapCellPosition= geographicMapCellPosition;
                         
                         
                         return dynamic_cast<GeographicMapCellPosition*>(this->geographicMapCellPosition);
-    
 }
 
 
@@ -127,7 +126,6 @@ stringBuffer->append(StringUtil::getInstance()->toString(this->getGeographicMapC
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

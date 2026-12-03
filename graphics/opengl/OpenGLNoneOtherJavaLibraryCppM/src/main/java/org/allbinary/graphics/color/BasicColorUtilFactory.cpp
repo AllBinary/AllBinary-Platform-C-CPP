@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColorUtil.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColorUtil.h")
+#include "org/allbinary/graphics/color/BasicColorUtil.h"
+#elif __has_include("BasicColorUtil.h")
+#include "BasicColorUtil.h"
+#endif
 
 
 BasicColorUtilFactory::BasicColorUtilFactory() {
@@ -68,7 +72,6 @@ BasicColorUtilFactory::BasicColorUtilFactory() {
                         
                         
                         return BasicColorUtil::getInstance();;
-    
 }
 
 

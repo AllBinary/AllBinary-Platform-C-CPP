@@ -48,4 +48,5 @@ void OpenGLESImageTranslate_staticInit(void);
 void OpenGLESImageTranslate_register(void);
 
 
+
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESIMAGETRANSLATE_H

@@ -67,7 +67,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
+        #if __has_include("org/allbinary/game/layer/weapon/SimpleWeaponLayer.h")
+#include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
+#elif __has_include("SimpleWeaponLayer.h")
+#include "SimpleWeaponLayer.h"
+#endif
 
 
 TempExplosionWeaponLayer::TempExplosionWeaponLayer(std::string name, Movement* movement, Animation* animationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition, int32_t timeDelay) : SimpleWeaponLayer(name, RemoteInfo::REMOTE_INFO,  -1, movement, animationInterface, SimpleWeaponLayer::createDestroyed(), rectangle, viewPosition), weaponProperties(new WeaponProperties( -1,  -1, 0, 1000, 0)), timeDelayHelper(new TimeDelayHelper(0)){

@@ -68,10 +68,14 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+        #if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#elif __has_include("AllBinaryGameLayerManager.h")
+#include "AllBinaryGameLayerManager.h"
+#endif
 
 
-FakeLayerManager::FakeLayerManager(GameInfo* gameInfo) : AllBinaryGameLayerManager(BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE, gameInfo), geographicMapInterfaceArray(BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY), geographicMapCellTypeArray_(GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY){
+FakeLayerManager::FakeLayerManager(GameInfo* gameInfo) : AllBinaryGameLayerManager(BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE, gameInfo), geographicMapInterfaceArray(BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY), cachedGeographicMapCellTypes(GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -89,14 +93,13 @@ FakeLayerManager::FakeLayerManager(GameInfo* gameInfo) : AllBinaryGameLayerManag
                         
                         
                         return this->geographicMapInterfaceArray;
-    
 }
 
 
     auto FakeLayerManager::setGeographicMapInterface(std::vector<BasicGeographicMap*> geographicMapInterfaceArray) -> void{
 this->geographicMapInterfaceArray= geographicMapInterfaceArray;
     
-this->geographicMapCellTypeArray_= std::vector<GeographicMapCellType*>(this->geographicMapInterfaceArray.size());
+this->cachedGeographicMapCellTypes= std::vector<GeographicMapCellType*>(this->geographicMapInterfaceArray.size());
     
 }
 
@@ -108,8 +111,7 @@ this->geographicMapCellTypeArray_= std::vector<GeographicMapCellType*>(this->geo
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->geographicMapCellTypeArray_;
-    
+                        return this->cachedGeographicMapCellTypes;
 }
 
 

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/Driver.h"
+        #if __has_include("org/allbinary/game/layer/Driver.h")
+#include "org/allbinary/game/layer/Driver.h"
+#elif __has_include("Driver.h")
+#include "Driver.h"
+#endif
 
 //Interface - declared in the header
 

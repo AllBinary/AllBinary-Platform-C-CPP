@@ -52,4 +52,5 @@ void StringLocationPaintable_staticInit(void);
 void StringLocationPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_STRINGLOCATIONPAINTABLE_H

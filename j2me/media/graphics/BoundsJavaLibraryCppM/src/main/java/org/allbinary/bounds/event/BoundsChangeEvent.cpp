@@ -78,7 +78,6 @@ BoundsChangeEvent::BoundsChangeEvent(Rectangle* rectangle) : AllBinaryEventObjec
                         
                         
                         return dynamic_cast<Rectangle*>(this->getSource());
-    
 }
 
 

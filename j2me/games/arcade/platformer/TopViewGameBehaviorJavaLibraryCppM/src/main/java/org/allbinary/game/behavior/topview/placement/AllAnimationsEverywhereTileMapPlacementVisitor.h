@@ -67,6 +67,7 @@ class AllAnimationsEverywhereTileMapPlacementVisitor: public TileMapPlacementVis
         
     public: void visit(TiledMap* lastMap, std::vector<std::vector<int32_t>> mapData);
 
+
 };
 
             

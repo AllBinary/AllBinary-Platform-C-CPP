@@ -28,9 +28,6 @@
 typedef struct MotionGestureInput MotionGestureInput;
 typedef struct InputFactory InputFactory;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
-#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
-#endif
 
 typedef struct TouchMotionGestureFactory TouchMotionGestureFactory;
 struct TouchMotionGestureFactory {
@@ -62,6 +59,10 @@ void TouchMotionGestureFactory_init(TouchMotionGestureFactory* this);
 void TouchMotionGestureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchMotionGestureFactory_register(void);
+
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_TOUCHMOTIONGESTUREFACTORY_H

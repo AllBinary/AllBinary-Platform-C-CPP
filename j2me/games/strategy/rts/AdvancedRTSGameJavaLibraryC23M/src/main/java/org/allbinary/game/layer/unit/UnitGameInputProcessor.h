@@ -27,10 +27,11 @@
 #include "allbinary_java.h"
 typedef struct UnitLayer UnitLayer;
 typedef struct GameInputProcessor GameInputProcessor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/GameInputProcessor.h"
-#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
-#include "org/allbinary/game/layer/unit/UnitLayer.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UnitGameInputProcessor UnitGameInputProcessor;
 struct UnitGameInputProcessor {
@@ -51,3 +52,16 @@ void UnitGameInputProcessor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITGAMEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_UNIT_UNITGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_UNIT_UNITGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/GameInputProcessor.h"
+
+#if __has_include("org/allbinary/game/layer/unit/UnitLayer.h")
+#include "org/allbinary/game/layer/unit/UnitLayer.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

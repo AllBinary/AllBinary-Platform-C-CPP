@@ -38,10 +38,11 @@ typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
 typedef struct LogUtil LogUtil;
 typedef struct CellPositionFactory CellPositionFactory;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UpgradeDowngradeTouchButtonsBuilder UpgradeDowngradeTouchButtonsBuilder;
 struct UpgradeDowngradeTouchButtonsBuilder {
@@ -59,8 +60,21 @@ void UpgradeDowngradeTouchButtonsBuilder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UpgradeDowngradeTouchButtonsBuilder_register(void);
 
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_UPGRADEDOWNGRADETOUCHBUTTONSBUILDER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_BUTTON_UPGRADEDOWNGRADETOUCHBUTTONSBUILDER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_BUTTON_UPGRADEDOWNGRADETOUCHBUTTONSBUILDER_H_AFTER_STRUCT
+
+#include "org/allbinary/input/motion/button/BaseTouchInput.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_UPGRADEDOWNGRADETOUCHBUTTONSBUILDER_H
+#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_UPGRADEDOWNGRADETOUCHBUTTONSBUILDER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

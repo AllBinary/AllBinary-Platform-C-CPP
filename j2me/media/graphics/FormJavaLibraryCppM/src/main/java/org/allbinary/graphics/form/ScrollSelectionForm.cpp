@@ -103,19 +103,71 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/PaintableForm.h"
+        #if __has_include("org/allbinary/graphics/form/PaintableForm.h")
+#include "org/allbinary/graphics/form/PaintableForm.h"
+#elif __has_include("PaintableForm.h")
+#include "PaintableForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#elif __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
 #include "org/allbinary/graphics/form/ItemIndexPaintable.h"
+#elif __has_include("ItemIndexPaintable.h")
+#include "ItemIndexPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
 #include "org/allbinary/graphics/form/ItemIndexDx.h"
+#elif __has_include("ItemIndexDx.h")
+#include "ItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
 #include "org/allbinary/graphics/form/ItemPaintable.h"
+#elif __has_include("ItemPaintable.h")
+#include "ItemPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
-//#include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h"
-//#include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h"
-//#include "org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h"
-//#include "org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h"
-//#include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h"
-//#include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h"
+#elif __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h"
+#elif __has_include("ScrollSelectionFormTempHorizontalPaintable.h")
+#include "ScrollSelectionFormTempHorizontalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h"
+#elif __has_include("ScrollSelectionFormTempHorizontalDx.h")
+#include "ScrollSelectionFormTempHorizontalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h"
+#elif __has_include("ScrollSelectionFormVerticalPaintable.h")
+#include "ScrollSelectionFormVerticalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h"
+#elif __has_include("ScrollSelectionFormVericalDx.h")
+#include "ScrollSelectionFormVericalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h"
+#elif __has_include("ScrollSelectionFormHorizontalPaintable.h")
+#include "ScrollSelectionFormHorizontalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h"
+#elif __has_include("ScrollSelectionFormHorizontalDx.h")
+#include "ScrollSelectionFormHorizontalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#elif __has_include("FormType.h")
+#include "FormType.h"
+#endif
 
 
     auto ScrollSelectionForm::createForm(std::string title, std::vector<ABCustomItem*> items, ItemPaintableFactory* formPaintableFactory, int32_t border, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) -> PaintableForm*{
@@ -132,7 +184,6 @@
                         
                         
                         return new ScrollSelectionForm(title, items, formPaintableFactory, border,  -3, backgroundBasicColor, foregroundBasicColor);
-    
 
                                     }
                                 
@@ -152,7 +203,6 @@ logUtil->putF(commonStrings->EXCEPTION, logUtil, commonStrings->EXCEPTION);
                         
                         
                         return PaintableForm::getNullPaintableForm();;
-    
 
                         }
                             
@@ -175,7 +225,6 @@ logUtil->put(commonStrings->EXCEPTION, logUtil, commonStrings->EXCEPTION, &e);
                         
                         
                         return PaintableForm::getNullPaintableForm();;
-    
 }
 
 }
@@ -199,7 +248,6 @@ Object* ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM = NullUtil::getInstance(
                         
                         
                         return dynamic_cast<ScrollSelectionForm*>(ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM);
-    
 }
 
 Object* ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil::getInstance()->NULL_OBJECT;
@@ -221,127 +269,6 @@ Object* ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil::g
                         
                         
                         return dynamic_cast<ScrollSelectionForm*>(ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM);
-    
-}
-
-
-ScrollSelectionForm::ScrollSelectionFormHorizontalPaintable::ScrollSelectionFormHorizontalPaintable(ScrollSelectionForm* scrollSelectionForm){
-this->scrollSelectionForm= scrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollSelectionForm::ScrollSelectionFormHorizontalPaintable::paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollSelectionForm->paintItemHorizontal(graphics, index, item, dx, dy);;
-    
-}
-
-
-ScrollSelectionForm::ScrollSelectionFormVerticalPaintable::ScrollSelectionFormVerticalPaintable(ScrollSelectionForm* scrollSelectionForm){
-this->scrollSelectionForm= scrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollSelectionForm::ScrollSelectionFormVerticalPaintable::paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollSelectionForm->paintItemVertical(graphics, index, item, dx, dy);;
-    
-}
-
-
-ScrollSelectionForm::ScrollSelectionFormTempHorizontalPaintable::ScrollSelectionFormTempHorizontalPaintable(ScrollSelectionForm* scrollSelectionForm){
-this->scrollSelectionForm= scrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollSelectionForm::ScrollSelectionFormTempHorizontalPaintable::paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollSelectionForm->paintItemTempHorizontal(graphics, index, item, dx, dy);;
-    
-}
-
-
-ScrollSelectionForm::ScrollSelectionFormHorizontalDx::ScrollSelectionFormHorizontalDx(ScrollSelectionForm* multipleScrollSelectionForm){
-this->scrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollSelectionForm::ScrollSelectionFormHorizontalDx::getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollSelectionForm->getSelectedIndexForPointHorizontalDx(index, item, dx, dy);;
-    
-}
-
-
-ScrollSelectionForm::ScrollSelectionFormVericalDx::ScrollSelectionFormVericalDx(ScrollSelectionForm* multipleScrollSelectionForm){
-this->scrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollSelectionForm::ScrollSelectionFormVericalDx::getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollSelectionForm->getSelectedIndexForPointVerticalDx(index, item, dx, dy);;
-    
-}
-
-
-ScrollSelectionForm::ScrollSelectionFormTempHorizontalDx::ScrollSelectionFormTempHorizontalDx(ScrollSelectionForm* multipleScrollSelectionForm){
-this->scrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollSelectionForm::ScrollSelectionFormTempHorizontalDx::getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollSelectionForm->getSelectedIndexForPointTempHorizontalDx(index, item, dx, dy);;
-    
 }
 
 
@@ -374,40 +301,40 @@ PaintableForm::init(rectangle, formType);
     FormTypeFactory* formTypeFactory = FormTypeFactory::getInstance();;
     
 
-                        if(formType == formTypeFactory->HORIZONTAL_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->HORIZONTAL_FORM)))
                         
                                     {
-                                    this->scrollSelectionFormFormTypeItemIndexPaintable= javaInner(new ScrollSelectionFormHorizontalPaintable(this), this);
+                                    this->scrollSelectionFormFormTypeItemIndexPaintable= new ScrollSelectionFormHorizontalPaintable(this);
     
-this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormHorizontalDx(this), this);
+this->formTypeItemIndexDx= new ScrollSelectionFormHorizontalDx(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->VERTICAL_CENTER_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->VERTICAL_CENTER_FORM)))
                         
                                     {
-                                    this->scrollSelectionFormFormTypeItemIndexPaintable= javaInner(new ScrollSelectionFormVerticalPaintable(this), this);
+                                    this->scrollSelectionFormFormTypeItemIndexPaintable= new ScrollSelectionFormVerticalPaintable(this);
     
-this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormVericalDx(this), this);
+this->formTypeItemIndexDx= new ScrollSelectionFormVericalDx(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->TEMP_HORIZONTAL_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->TEMP_HORIZONTAL_FORM)))
                         
                                     {
-                                    this->scrollSelectionFormFormTypeItemIndexPaintable= javaInner(new ScrollSelectionFormTempHorizontalPaintable(this), this);
+                                    this->scrollSelectionFormFormTypeItemIndexPaintable= new ScrollSelectionFormTempHorizontalPaintable(this);
     
-this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(this), this);
+this->formTypeItemIndexDx= new ScrollSelectionFormTempHorizontalDx(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->NULL_FORM_TYPE)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->NULL_FORM_TYPE)))
                         
                                     {
                                     
@@ -436,7 +363,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return x +width +this->border;
-    
 }
 
 
@@ -451,7 +377,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return y +height +this->border;
-    
 }
 
 
@@ -463,7 +388,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return 0;
-    
 }
 
 
@@ -475,7 +399,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return dx -this->halfBorder;
-    
 }
 
 
@@ -487,7 +410,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return dx +this->getDiffX(item);
-    
 }
 
 
@@ -499,7 +421,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return dx +this->getDiffX(item);
-    
 }
 
 
@@ -511,7 +432,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return PaintableForm::append(item);;
-    
 }
 
 
@@ -532,7 +452,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return this->get(index);;
-    
 
                                     }
                                 
@@ -544,7 +463,6 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
                         
                         
                         return ABCustomItem::getNullInstance();;
-    
 
                         }
                             
@@ -563,7 +481,7 @@ this->formTypeItemIndexDx= javaInner(new ScrollSelectionFormTempHorizontalDx(thi
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -580,7 +498,6 @@ nextItem= dynamic_cast<ABCustomItem*>(this->get(index));
                         
                         
                         return index;
-    
 
                                     }
                                 
@@ -593,7 +510,6 @@ nextItem= dynamic_cast<ABCustomItem*>(this->get(index));
                         
                         
                         return  -1;
-    
 }
 
 
@@ -605,7 +521,6 @@ nextItem= dynamic_cast<ABCustomItem*>(this->get(index));
                         
                         
                         return 0;
-    
 }
 
 
@@ -660,7 +575,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
 
 
 
-
+        
                         for (
     int32_t index = start;index < size; index++)
         {
@@ -697,7 +612,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
                         
                         
                         return index;
-    
 
                                     }
                                 
@@ -764,7 +678,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
                         
                         
                         return  -1;
-    
 }
 
 
@@ -785,7 +698,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
                         
                         
                         return  -1;
-    
 
                                     }
                                 
@@ -892,7 +804,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
                         
                         
                         return  -1;
-    
 }
 
 
@@ -910,7 +821,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -921,7 +831,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
                         
                         
                         return false;
-    
 }
 
 
@@ -950,7 +859,6 @@ graphics->drawRect(x -this->halfBorder -adjustedBorder, y -this->halfBorder -adj
                         
                         
                         return this->scrollSelectionFormFormTypeItemIndexPaintable->paint(graphics, index, item, x, y);;
-    
 }
 
 
@@ -968,7 +876,6 @@ item->paintUnselected(graphics, x, y);
                         
                         
                         return this->scrollSelectionFormFormTypeItemIndexPaintable->paint(graphics, index, item, x, y);;
-    
 }
 
 
@@ -980,7 +887,6 @@ item->paintUnselected(graphics, x, y);
                         
                         
                         return 0;
-    
 }
 
 
@@ -992,7 +898,6 @@ item->paintUnselected(graphics, x, y);
                         
                         
                         return this->x;
-    
 }
 
 
@@ -1004,7 +909,6 @@ item->paintUnselected(graphics, x, y);
                         
                         
                         return this->y;
-    
 }
 
 
@@ -1022,7 +926,6 @@ this->buttonBasicColor= buttonBasicColor;
                         
                         
                         return this->buttonBasicColor;
-    
 }
 
 

@@ -44,6 +44,7 @@ void CacheTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("CacheTypeFactory", nullptr);
+    java_register_method("CacheTypeFactory", "<new>", (void*) CacheTypeFactory_new);
 }
 
 static void CacheTypeFactory_initFields(CacheTypeFactory* this) {

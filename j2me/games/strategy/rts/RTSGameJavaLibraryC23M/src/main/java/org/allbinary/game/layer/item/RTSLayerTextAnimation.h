@@ -32,14 +32,12 @@ typedef struct Animation Animation;
 typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/Animation.h"
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSLayerTextAnimation RTSLayerTextAnimation;
 struct RTSLayerTextAnimation {
@@ -68,3 +66,20 @@ void RTSLayerTextAnimation_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERTEXTANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERTEXTANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERTEXTANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/Animation.h"
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ITEM_RTSLAYERTEXTANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

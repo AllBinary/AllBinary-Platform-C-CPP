@@ -87,16 +87,56 @@ class CommonLabels;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/PlayerGameInput.h"
+#if !__has_include("org/allbinary/game/input/InputFactory.h") && __has_include("InputFactory.h")
+#include "InputFactory.h"
+#else
 class InputFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessor.h") && __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#else
 class GameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h") && __has_include("ScrollMapPlayerGameInput.h")
+#include "ScrollMapPlayerGameInput.h"
+#else
 class ScrollMapPlayerGameInput;
+#endif
+#if !__has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h") && __has_include("SelectedRTSLayersPlayerGameInput.h")
+#include "SelectedRTSLayersPlayerGameInput.h"
+#else
 class SelectedRTSLayersPlayerGameInput;
+#endif
+#if !__has_include("org/allbinary/game/input/LayerPositionFinderInterface.h") && __has_include("LayerPositionFinderInterface.h")
+#include "LayerPositionFinderInterface.h"
+#else
 class LayerPositionFinderInterface;
+#endif
+#if !__has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h") && __has_include("SelectRTSLayerVisitorFactoryInterface.h")
+#include "SelectRTSLayerVisitorFactoryInterface.h"
+#else
 class SelectRTSLayerVisitorFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/game/input/RTSPlayerLeftGameInputProcessor.h") && __has_include("RTSPlayerLeftGameInputProcessor.h")
+#include "RTSPlayerLeftGameInputProcessor.h"
+#else
 class RTSPlayerLeftGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/RTSPlayerRightGameInputProcessor.h") && __has_include("RTSPlayerRightGameInputProcessor.h")
+#include "RTSPlayerRightGameInputProcessor.h"
+#else
 class RTSPlayerRightGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/RTSPlayerFireGameInputProcessor.h") && __has_include("RTSPlayerFireGameInputProcessor.h")
+#include "RTSPlayerFireGameInputProcessor.h"
+#else
 class RTSPlayerFireGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessorUtil.h") && __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#else
 class GameInputProcessorUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -183,6 +223,7 @@ public: RTSPlayerGameInput(AllBinaryGameCanvas* gameCanvas, BasicArrayList* inpu
     public: bool isIsSingleKeyProcessing();
 
     public: ScrollMapPlayerGameInput* getScrollPlayerGameInput();
+
 
 };
 

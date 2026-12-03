@@ -67,9 +67,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMapCellPositionFactory.h"
+#elif __has_include("BasicGeographicMapCellPositionFactory.h")
+#include "BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#elif __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#endif
 
 
 CellPositionsUtil::CellPositionsUtil() : reusableSingleThreadedSurroundingList(new BasicArrayListS(8)), surroundArray(
@@ -88,7 +100,6 @@ CellPositionsUtil* CellPositionsUtil::instance = CellPositionsUtil::instance_own
                         
                         
                         return CellPositionsUtil::instance;
-    
 }
 
 
@@ -117,21 +128,20 @@ reusableList->clear();
                         
                         
                         return reusableList;
-    
 
                                     }
                                 
 
 
 
-
+        
                         for (
     int32_t rowIndex = 0;rowIndex < rows; rowIndex++)
         {
 
 
 
-
+        
                         for (
     int32_t columnIndex = 0;columnIndex < columns; columnIndex++)
         {
@@ -151,7 +161,6 @@ reusableList->add(geographicMapCellPosition);
                         
                         
                         return reusableList;
-    
 }
 
 
@@ -163,7 +172,7 @@ reusableList->clear();
 
 
 
-
+        
                         for (
     int32_t index = occupyList->size() -1;index >= 0; index--)
         {
@@ -176,7 +185,7 @@ reusableList->clear();
 
 
 
-
+        
                         for (
     int32_t index2 = surroundingGeographicMapCellPositionList->size() -1;index2 >= 0; index2--)
         {
@@ -203,7 +212,6 @@ reusableList->clear();
                         
                         
                         return reusableList;
-    
 }
 
 
@@ -227,7 +235,7 @@ reusableSurroundingList->clear();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < 8; index++)
         {
@@ -256,7 +264,6 @@ reusableSurroundingList->add(geographicMapCellPosition);
                         
                         
                         return reusableSurroundingList;
-    
 }
 
 

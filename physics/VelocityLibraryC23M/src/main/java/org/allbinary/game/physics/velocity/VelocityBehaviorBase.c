@@ -22,6 +22,7 @@ void VelocityBehaviorBase_register(void) {
     }
     registered = true;
     java_register_class("VelocityBehaviorBase", nullptr);
+    java_register_method("VelocityBehaviorBase", "<new>", (void*) VelocityBehaviorBase_new);
     java_register_method("VelocityBehaviorBase", "reduce", (void*) VelocityBehaviorBase_reduce);
     java_register_method("VelocityBehaviorBase", "reduceX", (void*) VelocityBehaviorBase_reduceX);
     java_register_method("VelocityBehaviorBase", "reduceY", (void*) VelocityBehaviorBase_reduceY);

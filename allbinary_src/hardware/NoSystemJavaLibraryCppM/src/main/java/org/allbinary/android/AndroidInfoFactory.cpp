@@ -69,7 +69,6 @@ AndroidInfoFactory* AndroidInfoFactory::instance = AndroidInfoFactory::instance_
                         
                         
                         return AndroidInfoFactory::instance;
-    
 }
 
 
@@ -81,7 +80,6 @@ AndroidInfoFactory* AndroidInfoFactory::instance = AndroidInfoFactory::instance_
                         
                         
                         return this->version;
-    
 }
 
 

@@ -111,7 +111,6 @@ Object* AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER = NullUtil::getI
                         
                         
                         return dynamic_cast<AllBinaryGameLayerManager*>(AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER);
-    
 }
 
 int32_t AllBinaryGameLayerManager::ID = SmallIntegerSingletonFactory::getInstance()->getAt(22);
@@ -141,7 +140,6 @@ this->gameInfo= gameInfo;
                         
                         
                         return this;
-    
 }
 
 
@@ -157,7 +155,6 @@ this->gameInfo= gameInfo;
                         
                         
                         return this->backgroundBasicColor;
-    
 }
 
 
@@ -177,7 +174,6 @@ ItemColorFactory::getInstance()->INVERT_PAINT= this->backgroundBasicColor->intVa
                         
                         
                         return this->foregroundBasicColor;
-    
 }
 
 
@@ -197,7 +193,6 @@ ItemColorFactory::getInstance()->PAINT= this->foregroundBasicColor->intValue();
                         
                         
                         return this->gameInfo;
-    
 }
 
 
@@ -217,7 +212,7 @@ this->gameInfo= gameInfo;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -244,7 +239,6 @@ this->playerGameInputCompositeInterface= playerGameInputCompositeInterface;
                         
                         
                         return this->playerGameInputCompositeInterface;
-    
 }
 
 

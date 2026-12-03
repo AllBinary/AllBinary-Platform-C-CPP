@@ -34,13 +34,14 @@ typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct GLUtil GLUtil;
 typedef struct PlatformBitmapBaseFactory PlatformBitmapBaseFactory;
 typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/nio/ByteBuffer.h"
 #include "java/nio/ByteOrder.h"
 #include "java/nio/FloatBuffer.h"
-#if __has_include("org/allbinary/opengles/GLUtil.h")
-#include "org/allbinary/opengles/GLUtil.h"
-#endif
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //This is not actually VBO impl
 typedef struct OpenGLESGL11VBOImage OpenGLESGL11VBOImage;
@@ -75,3 +76,19 @@ void OpenGLESGL11VBOImage_register(void);
 
 
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11VBOIMAGE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11VBOIMAGE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11VBOIMAGE_H_AFTER_STRUCT
+
+#include "java/nio/ByteBuffer.h"
+#include "java/nio/ByteOrder.h"
+#include "java/nio/FloatBuffer.h"
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
+
+#if __has_include("org/allbinary/opengles/GLUtil.h")
+#include "org/allbinary/opengles/GLUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11VBOIMAGE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

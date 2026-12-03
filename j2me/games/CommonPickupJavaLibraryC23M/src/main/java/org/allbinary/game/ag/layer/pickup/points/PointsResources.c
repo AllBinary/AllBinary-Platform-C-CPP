@@ -22,6 +22,7 @@ void PointsResources_register(void) {
     }
     registered = true;
     java_register_class("PointsResources", nullptr);
+    java_register_method("PointsResources", "<new>", (void*) PointsResources_new);
 }
 
 static void PointsResources_initFields(PointsResources* this) {

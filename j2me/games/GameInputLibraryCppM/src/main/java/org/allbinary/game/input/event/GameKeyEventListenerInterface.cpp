@@ -52,9 +52,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/DownGameKeyEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/input/event/DownGameKeyEventListenerInterface.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventListenerInterface.h"
+#elif __has_include("DownGameKeyEventListenerInterface.h")
+#include "DownGameKeyEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventListenerInterface.h")
 #include "org/allbinary/game/input/event/UpGameKeyEventListenerInterface.h"
+#elif __has_include("UpGameKeyEventListenerInterface.h")
+#include "UpGameKeyEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/PressGameKeyEventListenerInterface.h")
 #include "org/allbinary/game/input/event/PressGameKeyEventListenerInterface.h"
+#elif __has_include("PressGameKeyEventListenerInterface.h")
+#include "PressGameKeyEventListenerInterface.h"
+#endif
 
 //Interface - declared in the header
 

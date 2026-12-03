@@ -47,4 +47,5 @@ void TouchButtonGenericActionResource_staticInit(void);
 void TouchButtonGenericActionResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONGENERICACTIONRESOURCE_H

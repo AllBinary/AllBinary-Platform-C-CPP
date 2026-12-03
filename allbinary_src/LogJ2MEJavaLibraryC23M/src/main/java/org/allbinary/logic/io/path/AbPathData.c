@@ -29,6 +29,7 @@ void AbPathData_register(void) {
     }
     registered = true;
     java_register_class("AbPathData", nullptr);
+    java_register_method("AbPathData", "<new>", (void*) AbPathData_new);
 }
 
 static void AbPathData_initFields(AbPathData* this) {

@@ -41,10 +41,10 @@
 class ChoiceGroup;
 class Item;
 class NullImage;
+class MIDPUtil;
 class GameConfigurationGauge;
 class GameConfigurationUtil;
 class CommandForm;
-class MEUtil;
 class LogUtil;
 class StringMaker;
 class StringUtil;
@@ -69,9 +69,21 @@ class HashtableUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Features;
+        #if !__has_include("org/allbinary/game/configuration/feature/Features.h") && __has_include("Features.h")
+#include "Features.h"
+#else
+class Features;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/Feature.h") && __has_include("Feature.h")
+#include "Feature.h"
+#else
 class Feature;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h") && __has_include("GameFeatureUtil.h")
+#include "GameFeatureUtil.h"
+#else
 class GameFeatureUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -92,7 +104,7 @@ class GameFeatureFormUtil
         
     /*protected*/ public: LogUtil* logUtil;
 
-    private: MEUtil* meUtil;
+    private: MIDPUtil* meUtil;
 
     public: ChoiceGroup* getChoiceGroup(ABHashtable<Object*, Object*>* hashtable, std::string name, int32_t option);
 
@@ -121,6 +133,9 @@ class GameFeatureFormUtil
 #if __has_include(<javax/microedition/lcdui/NullImage.h>)
 #include <javax/microedition/lcdui/NullImage.h>
 #endif
+#if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
+#endif
 #if __has_include(<org/allbinary/game/configuration/GameConfigurationGauge.h>)
 #include <org/allbinary/game/configuration/GameConfigurationGauge.h>
 #endif
@@ -129,9 +144,6 @@ class GameFeatureFormUtil
 #endif
 #if __has_include(<org/allbinary/graphics/displayable/screen/CommandForm.h>)
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
-#endif
-#if __has_include(<org/allbinary/logic/MEUtil.h>)
-#include <org/allbinary/logic/MEUtil.h>
 #endif
 #if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
 #include <org/allbinary/logic/communication/log/LogUtil.h>

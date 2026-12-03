@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/ScreenListenerInterface.h"
+        #if __has_include("org/allbinary/graphics/ScreenListenerInterface.h")
+#include "org/allbinary/graphics/ScreenListenerInterface.h"
+#elif __has_include("ScreenListenerInterface.h")
+#include "ScreenListenerInterface.h"
+#endif
 
 
 ScreenEmptyListener::ScreenEmptyListener() {

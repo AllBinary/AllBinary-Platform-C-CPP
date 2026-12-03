@@ -77,7 +77,6 @@ NullReader* NullReader::NULL_READER = NullReader::NULL_READER_owner();
                         
                         
                         return  -1;
-    
 }
 
 
@@ -91,7 +90,6 @@ NullReader* NullReader::NULL_READER = NullReader::NULL_READER_owner();
                         
                         
                         return  -1;
-    
 }
 
 
@@ -105,7 +103,6 @@ NullReader* NullReader::NULL_READER = NullReader::NULL_READER_owner();
                         
                         
                         return false;
-    
 }
 
 
@@ -119,7 +116,6 @@ NullReader* NullReader::NULL_READER = NullReader::NULL_READER_owner();
                         
                         
                         return 0;
-    
 }
 
 

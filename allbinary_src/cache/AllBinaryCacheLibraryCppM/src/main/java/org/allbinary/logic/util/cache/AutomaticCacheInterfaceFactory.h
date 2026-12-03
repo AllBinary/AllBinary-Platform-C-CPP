@@ -54,10 +54,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AutomaticCacheInterface;
+        #if !__has_include("org/allbinary/logic/util/cache/AutomaticCacheInterface.h") && __has_include("AutomaticCacheInterface.h")
+#include "AutomaticCacheInterface.h"
+#else
+class AutomaticCacheInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h") && __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#else
 class CacheableInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheType.h") && __has_include("CacheType.h")
+#include "CacheType.h"
+#else
 class CacheType;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CachePolicy.h") && __has_include("CachePolicy.h")
+#include "CachePolicy.h"
+#else
 class CachePolicy;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

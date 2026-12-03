@@ -51,22 +51,11 @@ typedef struct BaseRaceTrackGeographicMap BaseRaceTrackGeographicMap;
 typedef struct RaceTrackGeographicMapCellType RaceTrackGeographicMapCellType;
 typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellTypeFactory;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/game/identification/GroupCommonFactory.h")
-#include "org/allbinary/game/identification/GroupCommonFactory.h"
-#endif
-#if __has_include("org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil.h")
-#include "org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.h"
-#endif
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackAdjacentDropCellPositionGenerator RaceTrackAdjacentDropCellPositionGenerator;
 struct RaceTrackAdjacentDropCellPositionGenerator {
@@ -111,8 +100,33 @@ void RaceTrackAdjacentDropCellPositionGenerator_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RaceTrackAdjacentDropCellPositionGenerator_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKADJACENTDROPCELLPOSITIONGENERATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKADJACENTDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKADJACENTDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+
+#if __has_include("org/allbinary/game/identification/GroupCommonFactory.h")
+#include "org/allbinary/game/identification/GroupCommonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil.h")
+#include "org/allbinary/game/layer/geographic/map/LayerCoveringCellPositionsUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapDirectionUtil.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+
 #if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h")
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKADJACENTDROPCELLPOSITIONGENERATOR_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKADJACENTDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

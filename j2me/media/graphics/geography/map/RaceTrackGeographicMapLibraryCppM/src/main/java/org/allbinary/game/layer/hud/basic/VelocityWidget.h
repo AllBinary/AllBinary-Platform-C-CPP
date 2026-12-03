@@ -104,6 +104,7 @@ public: VelocityWidget(int32_t powerOfTenVelocity, int32_t location, int32_t dir
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

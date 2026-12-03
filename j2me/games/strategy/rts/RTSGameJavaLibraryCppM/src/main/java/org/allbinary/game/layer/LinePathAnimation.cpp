@@ -78,7 +78,6 @@ LinePathAnimation* LinePathAnimation::instance = LinePathAnimation::instance_own
                         
                         
                         return LinePathAnimation::instance;
-    
 }
 
 

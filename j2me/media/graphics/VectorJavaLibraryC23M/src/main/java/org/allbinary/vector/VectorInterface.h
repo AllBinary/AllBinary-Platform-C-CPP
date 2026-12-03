@@ -44,4 +44,5 @@ static inline void VectorInterface_setPoints(void* this, int32_t*** currentPoint
 }
 
 
+
 #endif // ORG_ALLBINARY_VECTOR_VECTORINTERFACE_H

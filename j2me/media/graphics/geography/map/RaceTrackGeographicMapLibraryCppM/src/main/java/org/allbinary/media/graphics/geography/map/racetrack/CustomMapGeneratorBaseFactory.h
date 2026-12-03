@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CustomMapGeneratorBase;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h") && __has_include("CustomMapGeneratorBase.h")
+#include "CustomMapGeneratorBase.h"
+#else
+class CustomMapGeneratorBase;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h") && __has_include("RaceTrackGeographicMap.h")
+#include "RaceTrackGeographicMap.h"
+#else
 class RaceTrackGeographicMap;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

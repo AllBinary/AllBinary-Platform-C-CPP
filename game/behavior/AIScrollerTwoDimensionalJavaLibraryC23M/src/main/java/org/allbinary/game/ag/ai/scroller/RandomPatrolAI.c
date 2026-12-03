@@ -65,9 +65,9 @@ static void RandomPatrolAI_updateRandomDistance(RandomPatrolAI* this) {
 // throws Exception
 void RandomPatrolAI_processAI(RandomPatrolAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
         BasePatrolAI_update((&this->base));
-        BasicAI_processKeyAI((&this->base), this->base.keyDirection);
+        BasicAI_processKeyAI((void*) (&this->base), this->base.keyDirection);
         if (this->changedDirection) {
-            BasicAI_processKeyAI((&this->base), (Canvas_staticInit(), Canvas_KEY_NUM1));
+            BasicAI_processKeyAI((void*) (&this->base), (Canvas_staticInit(), Canvas_KEY_NUM1));
             RandomPatrolAI_updateRandomDistance(this);
             this->changedDirection = false;
         }

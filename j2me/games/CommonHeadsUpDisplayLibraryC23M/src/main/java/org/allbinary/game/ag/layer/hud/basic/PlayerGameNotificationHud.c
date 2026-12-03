@@ -117,7 +117,7 @@ PlayerGameNotificationHud* PlayerGameNotificationHud_new(int32_t location, int32
 
 void PlayerGameNotificationHud_updateMeasurement(PlayerGameNotificationHud* this, Graphics* graphics) {
         JAVA_TRY {
-            BasicHud_updateMeasurement((&this->base), graphics);
+            BasicHud_updateMeasurement((void*) (&this->base), graphics);
             Font* font = Graphics_getFont(graphics);
             this->width = Font_stringWidth(font, this->string);
             Processor_process(this->processor);
@@ -156,7 +156,7 @@ void PlayerGameNotificationHud_add(PlayerGameNotificationHud* this, const char* 
 void PlayerGameNotificationHud_processTick(PlayerGameNotificationHud* this) {
         if (TimeDelayHelper_isTime(this->timeDelayHelper, this->gameTickTimeDelayHelper->startTime)) {
             GameAdState* gameAdState = GameAdStateFactory_getCurrentInstance(GameAdStateFactory_getInstance());
-            if (GameAdStateBase_isShowingAtLocation(gameAdState, BasicHud_getLocation(this))) {
+            if (GameAdStateBase_isShowingAtLocation(gameAdState, BasicHud_getLocation((void*) this))) {
                 this->base.base.offsetY = -54;
             } else {
                 this->base.base.offsetY = 0;
@@ -181,16 +181,16 @@ static void PlayerGameNotificationHud_setAndRemove(PlayerGameNotificationHud* th
 
 // throws Exception
 void PlayerGameNotificationHud_setAndRemoveProcess(PlayerGameNotificationHud* this) {
-        BasicHud_setX(this, (DisplayInfoSingleton_getLastWidth(this->displayInfo) - this->width) >> 1);
-        CustomGPoint_setX(this->point, BasicHud_getX(this));
-        CustomGPoint_setY(this->point, BasicHud_getY(this));
-        int32_t time = ((int32_t) BasicArrayList_removeAt(this->gameNotification->timeList, 0));
+        BasicHud_setX((void*) this, (DisplayInfoSingleton_getLastWidth(this->displayInfo) - this->width) >> 1);
+        CustomGPoint_setX(this->point, BasicHud_getX((void*) this));
+        CustomGPoint_setY(this->point, BasicHud_getY((void*) this));
+        int32_t time = ((int32_t) java_unbox_int64(BasicArrayList_removeAt(this->gameNotification->timeList, 0)));
         int32_t iTime = Integer_intValue(time) * 1000;
         if (iTime == 0) {
             iTime = 500;
         }
         this->timeDelayHelper->delay = iTime;
-        BasicHud_setBasicColorP(this, ((BasicColor*) BasicArrayList_removeAt(this->gameNotification->colorList, 0)));
+        BasicHud_setBasicColorP((void*) this, ((BasicColor*) BasicArrayList_removeAt(this->gameNotification->colorList, 0)));
 }
 
 
@@ -205,12 +205,12 @@ static void PlayerGameNotificationHud_setNextUnremoveable(PlayerGameNotification
 // throws Exception
 void PlayerGameNotificationHud_setNextUnremoveableProcess(PlayerGameNotificationHud* this) {
         int32_t index = CircularIndexUtil_getIndex(this->circularIndexUtil);
-        BasicHud_setX(this, (DisplayInfoSingleton_getLastWidth(this->displayInfo) - this->width) >> 1);
-        CustomGPoint_setX(this->point, BasicHud_getX(this));
-        CustomGPoint_setY(this->point, BasicHud_getY(this));
-        int32_t time = ((int32_t) this->permanentGameNotification->timeList->objectArray[index]);
+        BasicHud_setX((void*) this, (DisplayInfoSingleton_getLastWidth(this->displayInfo) - this->width) >> 1);
+        CustomGPoint_setX(this->point, BasicHud_getX((void*) this));
+        CustomGPoint_setY(this->point, BasicHud_getY((void*) this));
+        int32_t time = ((int32_t) java_unbox_int64(this->permanentGameNotification->timeList->objectArray[index]));
         this->timeDelayHelper->delay = Integer_intValue(time) * 1000;
-        BasicHud_setBasicColorP(this, ((BasicColor*) this->permanentGameNotification->colorList->objectArray[index]));
+        BasicHud_setBasicColorP((void*) this, ((BasicColor*) this->permanentGameNotification->colorList->objectArray[index]));
         CircularIndexUtil_next(this->circularIndexUtil);
 }
 
@@ -223,6 +223,6 @@ void PlayerGameNotificationHud_clear(PlayerGameNotificationHud* this) {
 
 void PlayerGameNotificationHud_paint(PlayerGameNotificationHud* this, Graphics* graphics) {
         MyFontProcessor_process(this->base.base.myFontProcessor, graphics);
-        BasicHud_paintString((&this->base), graphics, this->string);
+        BasicHud_paintString((void*) (&this->base), graphics, this->string);
 }
 

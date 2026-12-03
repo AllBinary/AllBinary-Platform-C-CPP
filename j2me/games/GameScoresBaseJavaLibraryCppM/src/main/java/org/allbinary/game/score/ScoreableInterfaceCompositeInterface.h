@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Scoreable;
+        #if !__has_include("org/allbinary/game/score/Scoreable.h") && __has_include("Scoreable.h")
+#include "Scoreable.h"
+#else
+class Scoreable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

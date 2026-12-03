@@ -24,8 +24,65 @@
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
-#if __has_include("org/allbinary/logic/io/file/FileFactory.h")
-#include "org/allbinary/logic/io/file/FileFactory.h"
+#if __has_include("org/allbinary/graphics/opengles/AbFile.h")
+#include "org/allbinary/graphics/opengles/AbFile.h"
+#endif
+#if __has_include("org/allbinary/AbFile.h")
+#include "org/allbinary/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbFile.h")
+#include "org/allbinary/logic/io/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbFile.h")
+#include "org/allbinary/logic/io/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbFile.h")
+#include "org/allbinary/logic/io/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/io/file/AbFile.h")
+#include "org/allbinary/logic/io/file/AbFile.h"
+#endif
+#if __has_include("org/allbinary/string/AbFile.h")
+#include "org/allbinary/string/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/string/AbFile.h")
+#include "org/allbinary/logic/string/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/string/AbFile.h")
+#include "org/allbinary/logic/string/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AbFile.h")
+#include "org/allbinary/logic/communication/log/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/AbFile.h")
+#include "org/allbinary/logic/communication/log/AbFile.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/AbFile.h")
+#include "org/allbinary/game/configuration/event/AbFile.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/AbFile.h")
+#include "org/allbinary/game/configuration/feature/AbFile.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/AbFile.h")
+#include "org/allbinary/game/configuration/feature/AbFile.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/AbFile.h")
+#include "org/allbinary/game/configuration/feature/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/AbFile.h")
+#include "org/allbinary/logic/AbFile.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbFile.h")
+#include "org/allbinary/logic/io/AbFile.h"
+#endif
+#if __has_include("java/util/AbFile.h")
+#include "java/util/AbFile.h"
+#elif __has_include("java/io/AbFile.h")
+#include "java/io/AbFile.h"
+#elif __has_include("java/lang/reflect/AbFile.h")
+#include "java/lang/reflect/AbFile.h"
+#elif __has_include("java/net/AbFile.h")
+#include "java/net/AbFile.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
@@ -123,7 +180,7 @@ void OpenGLConfiguration_init(OpenGLConfiguration* this) {
     OpenGLConfiguration_register();
     OpenGLConfiguration_initFields(this);
         JAVA_TRY {
-            if (FileFactory_isFile(FileFactory_getInstance(), this->FILE)) {
+            if (AbFile_isFile(FileFactory_getInstance(), this->FILE)) {
                 OpenGLConfiguration_read(this);
             } else {
                 OpenGLConfiguration_write(this);
@@ -204,15 +261,15 @@ void OpenGLConfiguration_write(OpenGLConfiguration* this) {
             AbDataOutputStream* dataOutputStream = AbDataOutputStream_new(fileOutputStream);
             closeable = dataOutputStream;
             if (OpenGLConfiguration_isOpenGL(this)) {
-                AbDataOutputStream_writeInt(dataOutputStream, 1);
+                DataOutputStream_writeInt(dataOutputStream, 1);
             } else {
-                AbDataOutputStream_writeInt(dataOutputStream, 0);
+                DataOutputStream_writeInt(dataOutputStream, 0);
             }
-            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getVersionSelector(this)));
-            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getType(this)));
-            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getImageColor(this)));
-            AbDataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getColor(this)));
-            AbDataOutputStream_flush(dataOutputStream);
+            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getVersionSelector(this)));
+            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getType(this)));
+            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getImageColor(this)));
+            DataOutputStream_writeUTF(dataOutputStream, OpenGLFeature_getName(OpenGLConfiguration_getColor(this)));
+            DataOutputStream_flush(dataOutputStream);
         } JAVA_CATCH(Exception, e) {
             java_throw(e);
         } JAVA_FINALLY {
@@ -224,7 +281,7 @@ void OpenGLConfiguration_write(OpenGLConfiguration* this) {
 // throws Exception
 void OpenGLConfiguration_initMethod(OpenGLConfiguration* this) {
         Features* features = Features_getInstance();
-        if (ChangedGameFeatureListener_isChangedFeature(ChangedGameFeatureListener_getInstance(), MainFeatureFactory_getInstance()->STATIC)) {
+        if (BaseChangedGameFeatureListener_isChangedFeature(ChangedGameFeatureListener_getInstance(), MainFeatureFactory_getInstance()->STATIC)) {
             OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
             if (OpenGLConfiguration_isOpenGL(this)) {
                 if (Features_isFeature(features, openGLFeatureFactory->OPENGL_2D) || Features_isFeature(features, openGLFeatureFactory->OPENGL_3D) || Features_isFeature(features, openGLFeatureFactory->OPENGL_2D_AND_3D)) {

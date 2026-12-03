@@ -32,6 +32,7 @@ void ComparableObject_register(void) {
     }
     registered = true;
     java_register_class("ComparableObject", nullptr);
+    java_register_method("ComparableObject", "<new>", (void*) ComparableObject_new);
     java_register_method("ComparableObject", "compareTo", (void*) ComparableObject_compareTo);
 }
 

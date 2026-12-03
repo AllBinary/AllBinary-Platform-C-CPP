@@ -22,6 +22,7 @@ void TouchScreenTypesFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchScreenTypesFactory", nullptr);
+    java_register_method("TouchScreenTypesFactory", "<new>", (void*) TouchScreenTypesFactory_new);
 }
 
 static void TouchScreenTypesFactory_initFields(TouchScreenTypesFactory* this) {

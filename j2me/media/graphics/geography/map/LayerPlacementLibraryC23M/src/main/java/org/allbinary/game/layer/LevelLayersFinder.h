@@ -32,9 +32,6 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct EnumerationUtil EnumerationUtil;
 #include "java/util/Enumeration.h"
-#if __has_include("org/allbinary/util/EnumerationUtil.h")
-#include "org/allbinary/util/EnumerationUtil.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct LevelLayersFinder LevelLayersFinder;
@@ -53,6 +50,10 @@ BasicArrayList* LevelLayersFinder_get(LevelLayersFinder* this, ABHashtable* hash
 void LevelLayersFinder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LevelLayersFinder_register(void);
+
+#if __has_include("org/allbinary/util/EnumerationUtil.h")
+#include "org/allbinary/util/EnumerationUtil.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

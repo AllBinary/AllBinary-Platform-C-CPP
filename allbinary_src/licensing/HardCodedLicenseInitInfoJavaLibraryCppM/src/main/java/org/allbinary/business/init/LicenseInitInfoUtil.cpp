@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/init/LicenseInitInfo.h"
+        #if __has_include("org/allbinary/business/init/LicenseInitInfo.h")
+#include "org/allbinary/business/init/LicenseInitInfo.h"
+#elif __has_include("LicenseInitInfo.h")
+#include "LicenseInitInfo.h"
+#endif
 
 auto LicenseInitInfoUtil::instance_owner() -> LicenseInitInfoUtil* { static std::unique_ptr<LicenseInitInfoUtil> value(new LicenseInitInfoUtil()); return value.get(); }
 LicenseInitInfoUtil* LicenseInitInfoUtil::instance = LicenseInitInfoUtil::instance_owner();
@@ -69,7 +73,6 @@ LicenseInitInfoUtil* LicenseInitInfoUtil::instance = LicenseInitInfoUtil::instan
                         
                         
                         return LicenseInitInfoUtil::instance;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -100,7 +103,6 @@ LicenseInitInfoUtil::LicenseInitInfoUtil(){
                         
                         
                         return this->readAgain(0);;
-    
 }
 
 
@@ -122,7 +124,6 @@ licenseInitInfo->addServer(this->OFFICIAL_ALLBINARY_SERVICES_SERVER);
                         
                         
                         return licenseInitInfo;
-    
 }
 
 

@@ -23,6 +23,7 @@ void DemoGameMidletStateFactory_register(void) {
     }
     registered = true;
     java_register_class("DemoGameMidletStateFactory", nullptr);
+    java_register_method("DemoGameMidletStateFactory", "<new>", (void*) DemoGameMidletStateFactory_new);
 }
 
 static void DemoGameMidletStateFactory_initFields(DemoGameMidletStateFactory* this) {

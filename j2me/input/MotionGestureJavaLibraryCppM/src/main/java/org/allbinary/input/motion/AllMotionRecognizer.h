@@ -108,6 +108,7 @@ public: AllMotionRecognizer();
 
     public: MotionGestureRecognizer* getMotionGestureRecognizer();
 
+
 };
 
             

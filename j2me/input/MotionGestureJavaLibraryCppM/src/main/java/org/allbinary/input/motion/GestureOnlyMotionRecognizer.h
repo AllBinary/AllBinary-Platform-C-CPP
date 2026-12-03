@@ -86,6 +86,7 @@ public: GestureOnlyMotionRecognizer();
             
     public: void processDraggedMotionEvent(int32_t x, int32_t y, int32_t deviceId, int32_t modifiers);
 
+
 };
 
             

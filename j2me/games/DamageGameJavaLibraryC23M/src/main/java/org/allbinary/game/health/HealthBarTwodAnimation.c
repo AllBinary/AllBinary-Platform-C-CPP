@@ -51,6 +51,6 @@ HealthBarTwodAnimation* HealthBarTwodAnimation_new(AllBinaryLayer* layerInterfac
 void HealthBarTwodAnimation_paintXY(HealthBarTwodAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
         int32_t ax = GPoint_getX(AllBinaryLayer_getViewPosition(this->base.allbinaryLayer));
         BasicColorSetUtil_setBasicColorP3(this->base.base.basicSetColorUtil, graphics, this->base.base.basicColor, this->base.base.colorP);
-        Graphics_fillRect(graphics, ax, HealthBarAnimation_getY(this) - 1, this->base.x2, this->base.thickness);
+        Graphics_fillRect(graphics, ax, HealthBarAnimation_getY((void*) this) - 1, this->base.x2, this->base.thickness);
 }
 

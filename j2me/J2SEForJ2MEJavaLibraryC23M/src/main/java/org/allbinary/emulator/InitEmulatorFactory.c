@@ -23,6 +23,7 @@ void InitEmulatorFactory_register(void) {
     }
     registered = true;
     java_register_class("InitEmulatorFactory", nullptr);
+    java_register_method("InitEmulatorFactory", "<new>", (void*) InitEmulatorFactory_new);
     java_register_method("InitEmulatorFactory", "setInitEmulator", (void*) InitEmulatorFactory_setInitEmulator);
     java_register_method("InitEmulatorFactory", "isInitEmulator", (void*) InitEmulatorFactory_isInitEmulator);
 }

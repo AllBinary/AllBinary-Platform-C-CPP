@@ -27,10 +27,368 @@ void BouncyCastleProvider_init(BouncyCastleProvider* this);
 void BouncyCastleProvider_setParameter(BouncyCastleProvider* this, const char* parameterName, void* parameter);
 #define BouncyCastleProvider_new0 BouncyCastleProvider_new
 #define BouncyCastleProvider_init0 BouncyCastleProvider_init
+#ifndef BouncyCastleProvider_getName
+#define BouncyCastleProvider_getName Provider_getName
+#endif
+#ifndef BouncyCastleProvider_remove
+#define BouncyCastleProvider_remove Provider_remove
+#endif
+#ifndef BouncyCastleProvider_remove
+#define BouncyCastleProvider_remove Provider_remove
+#endif
+#ifndef BouncyCastleProvider_put
+#define BouncyCastleProvider_put Provider_put
+#endif
+#ifndef BouncyCastleProvider_getProperty
+#define BouncyCastleProvider_getProperty Provider_getProperty
+#endif
+#ifndef BouncyCastleProvider_toString
+#define BouncyCastleProvider_toString Provider_toString
+#endif
+#ifndef BouncyCastleProvider_values
+#define BouncyCastleProvider_values Provider_values
+#endif
+#ifndef BouncyCastleProvider_load
+#define BouncyCastleProvider_load Provider_load
+#endif
+#ifndef BouncyCastleProvider_clear
+#define BouncyCastleProvider_clear Provider_clear
+#endif
+#ifndef BouncyCastleProvider_replace
+#define BouncyCastleProvider_replace Provider_replace
+#endif
+#ifndef BouncyCastleProvider_replace
+#define BouncyCastleProvider_replace Provider_replace
+#endif
+#ifndef BouncyCastleProvider_replaceAll
+#define BouncyCastleProvider_replaceAll Provider_replaceAll
+#endif
+#ifndef BouncyCastleProvider_get
+#define BouncyCastleProvider_get Provider_get
+#endif
+#ifndef BouncyCastleProvider_elements
+#define BouncyCastleProvider_elements Provider_elements
+#endif
+#ifndef BouncyCastleProvider_merge
+#define BouncyCastleProvider_merge Provider_merge
+#endif
+#ifndef BouncyCastleProvider_entrySet
+#define BouncyCastleProvider_entrySet Provider_entrySet
+#endif
+#ifndef BouncyCastleProvider_putAll
+#define BouncyCastleProvider_putAll Provider_putAll
+#endif
+#ifndef BouncyCastleProvider_putIfAbsent
+#define BouncyCastleProvider_putIfAbsent Provider_putIfAbsent
+#endif
+#ifndef BouncyCastleProvider_compute
+#define BouncyCastleProvider_compute Provider_compute
+#endif
+#ifndef BouncyCastleProvider_computeIfAbsent
+#define BouncyCastleProvider_computeIfAbsent Provider_computeIfAbsent
+#endif
+#ifndef BouncyCastleProvider_keySet
+#define BouncyCastleProvider_keySet Provider_keySet
+#endif
+#ifndef BouncyCastleProvider_forEach
+#define BouncyCastleProvider_forEach Provider_forEach
+#endif
+#ifndef BouncyCastleProvider_keys
+#define BouncyCastleProvider_keys Provider_keys
+#endif
+#ifndef BouncyCastleProvider_getOrDefault
+#define BouncyCastleProvider_getOrDefault Provider_getOrDefault
+#endif
+#ifndef BouncyCastleProvider_computeIfPresent
+#define BouncyCastleProvider_computeIfPresent Provider_computeIfPresent
+#endif
+#ifndef BouncyCastleProvider_getVersion
+#define BouncyCastleProvider_getVersion Provider_getVersion
+#endif
+#ifndef BouncyCastleProvider_getService
+#define BouncyCastleProvider_getService Provider_getService
+#endif
+#ifndef BouncyCastleProvider_configure
+#define BouncyCastleProvider_configure Provider_configure
+#endif
+#ifndef BouncyCastleProvider_isConfigured
+#define BouncyCastleProvider_isConfigured Provider_isConfigured
+#endif
+#ifndef BouncyCastleProvider_getVersionStr
+#define BouncyCastleProvider_getVersionStr Provider_getVersionStr
+#endif
+#ifndef BouncyCastleProvider_getInfo
+#define BouncyCastleProvider_getInfo Provider_getInfo
+#endif
+#ifndef BouncyCastleProvider_getServices
+#define BouncyCastleProvider_getServices Provider_getServices
+#endif
+#ifndef BouncyCastleProvider_putService
+#define BouncyCastleProvider_putService Provider_putService
+#endif
+#ifndef BouncyCastleProvider_removeService
+#define BouncyCastleProvider_removeService Provider_removeService
+#endif
+#ifndef BouncyCastleProvider_remove
+#define BouncyCastleProvider_remove Properties_remove
+#endif
+#ifndef BouncyCastleProvider_remove
+#define BouncyCastleProvider_remove Properties_remove
+#endif
+#ifndef BouncyCastleProvider_size
+#define BouncyCastleProvider_size Properties_size
+#endif
+#ifndef BouncyCastleProvider_put
+#define BouncyCastleProvider_put Properties_put
+#endif
+#ifndef BouncyCastleProvider_getProperty
+#define BouncyCastleProvider_getProperty Properties_getProperty
+#endif
+#ifndef BouncyCastleProvider_getProperty
+#define BouncyCastleProvider_getProperty Properties_getProperty
+#endif
+#ifndef BouncyCastleProvider_equals
+#define BouncyCastleProvider_equals Properties_equals
+#endif
+#ifndef BouncyCastleProvider_toString
+#define BouncyCastleProvider_toString Properties_toString
+#endif
+#ifndef BouncyCastleProvider_values
+#define BouncyCastleProvider_values Properties_values
+#endif
+#ifndef BouncyCastleProvider_hashCode
+#define BouncyCastleProvider_hashCode Properties_hashCode
+#endif
+#ifndef BouncyCastleProvider_clone
+#define BouncyCastleProvider_clone Properties_clone
+#endif
+#ifndef BouncyCastleProvider_load
+#define BouncyCastleProvider_load Properties_load
+#endif
+#ifndef BouncyCastleProvider_load
+#define BouncyCastleProvider_load Properties_load
+#endif
+#ifndef BouncyCastleProvider_store
+#define BouncyCastleProvider_store Properties_store
+#endif
+#ifndef BouncyCastleProvider_store
+#define BouncyCastleProvider_store Properties_store
+#endif
+#ifndef BouncyCastleProvider_clear
+#define BouncyCastleProvider_clear Properties_clear
+#endif
+#ifndef BouncyCastleProvider_isEmpty
+#define BouncyCastleProvider_isEmpty Properties_isEmpty
+#endif
+#ifndef BouncyCastleProvider_replace
+#define BouncyCastleProvider_replace Properties_replace
+#endif
+#ifndef BouncyCastleProvider_replace
+#define BouncyCastleProvider_replace Properties_replace
+#endif
+#ifndef BouncyCastleProvider_replaceAll
+#define BouncyCastleProvider_replaceAll Properties_replaceAll
+#endif
+#ifndef BouncyCastleProvider_get
+#define BouncyCastleProvider_get Properties_get
+#endif
+#ifndef BouncyCastleProvider_contains
+#define BouncyCastleProvider_contains Properties_contains
+#endif
+#ifndef BouncyCastleProvider_list
+#define BouncyCastleProvider_list Properties_list
+#endif
+#ifndef BouncyCastleProvider_list
+#define BouncyCastleProvider_list Properties_list
+#endif
+#ifndef BouncyCastleProvider_elements
+#define BouncyCastleProvider_elements Properties_elements
+#endif
+#ifndef BouncyCastleProvider_merge
+#define BouncyCastleProvider_merge Properties_merge
+#endif
+#ifndef BouncyCastleProvider_entrySet
+#define BouncyCastleProvider_entrySet Properties_entrySet
+#endif
+#ifndef BouncyCastleProvider_putAll
+#define BouncyCastleProvider_putAll Properties_putAll
+#endif
+#ifndef BouncyCastleProvider_putIfAbsent
+#define BouncyCastleProvider_putIfAbsent Properties_putIfAbsent
+#endif
+#ifndef BouncyCastleProvider_compute
+#define BouncyCastleProvider_compute Properties_compute
+#endif
+#ifndef BouncyCastleProvider_setProperty
+#define BouncyCastleProvider_setProperty Properties_setProperty
+#endif
+#ifndef BouncyCastleProvider_computeIfAbsent
+#define BouncyCastleProvider_computeIfAbsent Properties_computeIfAbsent
+#endif
+#ifndef BouncyCastleProvider_keySet
+#define BouncyCastleProvider_keySet Properties_keySet
+#endif
+#ifndef BouncyCastleProvider_forEach
+#define BouncyCastleProvider_forEach Properties_forEach
+#endif
+#ifndef BouncyCastleProvider_storeToXML
+#define BouncyCastleProvider_storeToXML Properties_storeToXML
+#endif
+#ifndef BouncyCastleProvider_storeToXML
+#define BouncyCastleProvider_storeToXML Properties_storeToXML
+#endif
+#ifndef BouncyCastleProvider_storeToXML
+#define BouncyCastleProvider_storeToXML Properties_storeToXML
+#endif
+#ifndef BouncyCastleProvider_keys
+#define BouncyCastleProvider_keys Properties_keys
+#endif
+#ifndef BouncyCastleProvider_containsValue
+#define BouncyCastleProvider_containsValue Properties_containsValue
+#endif
+#ifndef BouncyCastleProvider_containsKey
+#define BouncyCastleProvider_containsKey Properties_containsKey
+#endif
+#ifndef BouncyCastleProvider_getOrDefault
+#define BouncyCastleProvider_getOrDefault Properties_getOrDefault
+#endif
+#ifndef BouncyCastleProvider_computeIfPresent
+#define BouncyCastleProvider_computeIfPresent Properties_computeIfPresent
+#endif
+#ifndef BouncyCastleProvider_save
+#define BouncyCastleProvider_save Properties_save
+#endif
+#ifndef BouncyCastleProvider_loadFromXML
+#define BouncyCastleProvider_loadFromXML Properties_loadFromXML
+#endif
+#ifndef BouncyCastleProvider_propertyNames
+#define BouncyCastleProvider_propertyNames Properties_propertyNames
+#endif
+#ifndef BouncyCastleProvider_stringPropertyNames
+#define BouncyCastleProvider_stringPropertyNames Properties_stringPropertyNames
+#endif
+#ifndef BouncyCastleProvider_rehash
+#define BouncyCastleProvider_rehash Properties_rehash
+#endif
+#ifndef BouncyCastleProvider_remove
+#define BouncyCastleProvider_remove Hashtable_remove
+#endif
+#ifndef BouncyCastleProvider_remove
+#define BouncyCastleProvider_remove Hashtable_remove
+#endif
+#ifndef BouncyCastleProvider_size
+#define BouncyCastleProvider_size Hashtable_size
+#endif
+#ifndef BouncyCastleProvider_put
+#define BouncyCastleProvider_put Hashtable_put
+#endif
+#ifndef BouncyCastleProvider_equals
+#define BouncyCastleProvider_equals Hashtable_equals
+#endif
+#ifndef BouncyCastleProvider_toString
+#define BouncyCastleProvider_toString Hashtable_toString
+#endif
+#ifndef BouncyCastleProvider_values
+#define BouncyCastleProvider_values Hashtable_values
+#endif
+#ifndef BouncyCastleProvider_hashCode
+#define BouncyCastleProvider_hashCode Hashtable_hashCode
+#endif
+#ifndef BouncyCastleProvider_clone
+#define BouncyCastleProvider_clone Hashtable_clone
+#endif
+#ifndef BouncyCastleProvider_clear
+#define BouncyCastleProvider_clear Hashtable_clear
+#endif
+#ifndef BouncyCastleProvider_isEmpty
+#define BouncyCastleProvider_isEmpty Hashtable_isEmpty
+#endif
+#ifndef BouncyCastleProvider_replace
+#define BouncyCastleProvider_replace Hashtable_replace
+#endif
+#ifndef BouncyCastleProvider_replace
+#define BouncyCastleProvider_replace Hashtable_replace
+#endif
+#ifndef BouncyCastleProvider_replaceAll
+#define BouncyCastleProvider_replaceAll Hashtable_replaceAll
+#endif
+#ifndef BouncyCastleProvider_get
+#define BouncyCastleProvider_get Hashtable_get
+#endif
+#ifndef BouncyCastleProvider_contains
+#define BouncyCastleProvider_contains Hashtable_contains
+#endif
+#ifndef BouncyCastleProvider_elements
+#define BouncyCastleProvider_elements Hashtable_elements
+#endif
+#ifndef BouncyCastleProvider_merge
+#define BouncyCastleProvider_merge Hashtable_merge
+#endif
+#ifndef BouncyCastleProvider_entrySet
+#define BouncyCastleProvider_entrySet Hashtable_entrySet
+#endif
+#ifndef BouncyCastleProvider_putAll
+#define BouncyCastleProvider_putAll Hashtable_putAll
+#endif
+#ifndef BouncyCastleProvider_putIfAbsent
+#define BouncyCastleProvider_putIfAbsent Hashtable_putIfAbsent
+#endif
+#ifndef BouncyCastleProvider_compute
+#define BouncyCastleProvider_compute Hashtable_compute
+#endif
+#ifndef BouncyCastleProvider_computeIfAbsent
+#define BouncyCastleProvider_computeIfAbsent Hashtable_computeIfAbsent
+#endif
+#ifndef BouncyCastleProvider_keySet
+#define BouncyCastleProvider_keySet Hashtable_keySet
+#endif
+#ifndef BouncyCastleProvider_forEach
+#define BouncyCastleProvider_forEach Hashtable_forEach
+#endif
+#ifndef BouncyCastleProvider_keys
+#define BouncyCastleProvider_keys Hashtable_keys
+#endif
+#ifndef BouncyCastleProvider_containsValue
+#define BouncyCastleProvider_containsValue Hashtable_containsValue
+#endif
+#ifndef BouncyCastleProvider_containsKey
+#define BouncyCastleProvider_containsKey Hashtable_containsKey
+#endif
+#ifndef BouncyCastleProvider_getOrDefault
+#define BouncyCastleProvider_getOrDefault Hashtable_getOrDefault
+#endif
+#ifndef BouncyCastleProvider_computeIfPresent
+#define BouncyCastleProvider_computeIfPresent Hashtable_computeIfPresent
+#endif
+#ifndef BouncyCastleProvider_rehash
+#define BouncyCastleProvider_rehash Hashtable_rehash
+#endif
+#ifndef BouncyCastleProvider_remove
+#define BouncyCastleProvider_remove Dictionary_remove
+#endif
+#ifndef BouncyCastleProvider_size
+#define BouncyCastleProvider_size Dictionary_size
+#endif
+#ifndef BouncyCastleProvider_put
+#define BouncyCastleProvider_put Dictionary_put
+#endif
+#ifndef BouncyCastleProvider_isEmpty
+#define BouncyCastleProvider_isEmpty Dictionary_isEmpty
+#endif
+#ifndef BouncyCastleProvider_get
+#define BouncyCastleProvider_get Dictionary_get
+#endif
+#ifndef BouncyCastleProvider_elements
+#define BouncyCastleProvider_elements Dictionary_elements
+#endif
+#ifndef BouncyCastleProvider_keys
+#define BouncyCastleProvider_keys Dictionary_keys
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void BouncyCastleProvider_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BouncyCastleProvider_register(void);
+
 
 
 #endif // ORG_BOUNCYCASTLE_JCE_PROVIDER_BOUNCYCASTLEPROVIDER_H

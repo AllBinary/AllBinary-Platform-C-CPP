@@ -37,6 +37,7 @@ void ThirdPartyInApplicationPurchase_register(void) {
     }
     registered = true;
     java_register_class("ThirdPartyInApplicationPurchase", nullptr);
+    java_register_method("ThirdPartyInApplicationPurchase", "<new>", (void*) ThirdPartyInApplicationPurchase_new);
     java_register_method("ThirdPartyInApplicationPurchase", "isPurchased", (void*) ThirdPartyInApplicationPurchase_isPurchased);
     java_register_method("ThirdPartyInApplicationPurchase", "onCreate", (void*) ThirdPartyInApplicationPurchase_onCreate);
     java_register_method("ThirdPartyInApplicationPurchase", "onDestroy", (void*) ThirdPartyInApplicationPurchase_onDestroy);

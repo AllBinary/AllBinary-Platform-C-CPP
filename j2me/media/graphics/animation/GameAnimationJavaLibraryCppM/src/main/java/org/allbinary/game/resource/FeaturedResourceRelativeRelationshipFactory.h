@@ -61,7 +61,11 @@ class BasicArrayListUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+#if !__has_include("org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h") && __has_include("ResourceRelativeRelationshipFactoryInterface.h")
+#include "ResourceRelativeRelationshipFactoryInterface.h"
+#else
 class ResourceRelativeRelationshipFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -85,6 +89,7 @@ private: FeaturedResourceRelativeRelationshipFactory();
                 //@Throws(Exception.constructor)
             
     private: BasicArrayList* duplicate(BasicArrayList* list, AllBinaryLayer* layer);
+
 
 };
 

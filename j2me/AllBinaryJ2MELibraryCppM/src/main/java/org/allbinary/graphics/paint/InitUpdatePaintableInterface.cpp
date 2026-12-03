@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/PaintableInterface.h"
+        #if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+#elif __has_include("PaintableInterface.h")
+#include "PaintableInterface.h"
+#endif
 
 //Interface - declared in the header
 

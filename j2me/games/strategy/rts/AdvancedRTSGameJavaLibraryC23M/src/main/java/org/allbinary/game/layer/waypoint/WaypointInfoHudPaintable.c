@@ -33,6 +33,15 @@
 #if __has_include("org/allbinary/graphics/draw/Animation.h")
 #include "org/allbinary/graphics/draw/Animation.h"
 #endif
+#if __has_include("java/util/Animation.h")
+#include "java/util/Animation.h"
+#elif __has_include("java/io/Animation.h")
+#include "java/io/Animation.h"
+#elif __has_include("java/lang/reflect/Animation.h")
+#include "java/lang/reflect/Animation.h"
+#elif __has_include("java/net/Animation.h")
+#include "java/net/Animation.h"
+#endif
 
 
 

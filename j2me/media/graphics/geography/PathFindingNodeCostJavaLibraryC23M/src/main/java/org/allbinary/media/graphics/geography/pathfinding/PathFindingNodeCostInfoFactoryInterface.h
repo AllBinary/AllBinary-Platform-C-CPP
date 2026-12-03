@@ -28,7 +28,11 @@
 typedef struct PathFindingNodeCostInfoFactoryBaseInterface PathFindingNodeCostInfoFactoryBaseInterface;
 typedef struct PathFindingNodeCostInfo PathFindingNodeCostInfo;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathFindingNodeCostInfoFactoryInterface PathFindingNodeCostInfoFactoryInterface;
 struct PathFindingNodeCostInfoFactoryInterface {
@@ -48,6 +52,12 @@ static inline int64_t PathFindingNodeCostInfoFactoryInterface_getTotalCost(void*
 }
 #define PathFindingNodeCostInfoFactoryInterface_create PathFindingNodeCostInfoFactoryBaseInterface_create
 
+static inline int64_t PathFindingNodeCostInfoFactoryInterface_getTotalCost3(void* this, GeographicMapCellPosition* comingFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition) {
+    return ((int64_t (*)(void* this, GeographicMapCellPosition* comingFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition)) java_method_of(this, "getTotalCost@3"))(this, comingFromGeographicMapCellPosition, geographicMapCellPosition);
+}
+#define PathFindingNodeCostInfoFactoryInterface_getTotalCost4(...) PathFindingNodeCostInfoFactoryBaseInterface_getTotalCost(__VA_ARGS__)
+#define PathFindingNodeCostInfoFactoryInterface_getTotalCost(...) JAVA_OVERLOADED(PathFindingNodeCostInfoFactoryInterface_getTotalCost, __VA_ARGS__)
+
 static inline PathFindingNodeCostInfo* PathFindingNodeCostInfoFactoryInterface_getInstance5(void* this, GeographicMapCellPosition* comingFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition, int64_t costFromStart, int64_t costToEnd) {
     return ((PathFindingNodeCostInfo* (*)(void* this, GeographicMapCellPosition* comingFromGeographicMapCellPosition, GeographicMapCellPosition* geographicMapCellPosition, int64_t costFromStart, int64_t costToEnd)) java_method_of(this, "getInstance@5"))(this, comingFromGeographicMapCellPosition, geographicMapCellPosition, costFromStart, costToEnd);
 }
@@ -59,3 +69,13 @@ static inline PathFindingNodeCostInfo* PathFindingNodeCostInfoFactoryInterface_g
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORYINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

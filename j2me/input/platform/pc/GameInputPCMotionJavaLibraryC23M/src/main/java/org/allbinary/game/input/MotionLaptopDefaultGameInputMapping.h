@@ -87,4 +87,5 @@ void MotionLaptopDefaultGameInputMapping_staticInit(void);
 void MotionLaptopDefaultGameInputMapping_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_MOTIONLAPTOPDEFAULTGAMEINPUTMAPPING_H

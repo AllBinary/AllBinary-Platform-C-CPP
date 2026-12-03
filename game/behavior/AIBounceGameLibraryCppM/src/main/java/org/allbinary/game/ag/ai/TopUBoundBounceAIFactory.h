@@ -66,8 +66,16 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BoundBounceAI;
+        #if !__has_include("org/allbinary/game/ag/ai/BoundBounceAI.h") && __has_include("BoundBounceAI.h")
+#include "BoundBounceAI.h"
+#else
+class BoundBounceAI;
+#endif
+#if !__has_include("org/allbinary/game/ag/ai/ReverseVelocityBoundsVisitor.h") && __has_include("ReverseVelocityBoundsVisitor.h")
+#include "ReverseVelocityBoundsVisitor.h"
+#else
 class ReverseVelocityBoundsVisitor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

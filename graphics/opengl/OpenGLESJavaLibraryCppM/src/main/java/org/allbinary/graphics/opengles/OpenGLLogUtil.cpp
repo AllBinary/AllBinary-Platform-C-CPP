@@ -75,7 +75,6 @@ OpenGLLogUtil* OpenGLLogUtil::instance = OpenGLLogUtil::instance_owner();
                         
                         
                         return OpenGLLogUtil::instance;
-    
 }
 
 

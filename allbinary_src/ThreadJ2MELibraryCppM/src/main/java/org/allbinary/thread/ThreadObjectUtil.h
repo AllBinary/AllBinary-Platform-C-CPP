@@ -45,8 +45,16 @@ class TsUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NullPriorityRunnable;
+        #if !__has_include("org/allbinary/thread/NullPriorityRunnable.h") && __has_include("NullPriorityRunnable.h")
+#include "NullPriorityRunnable.h"
+#else
+class NullPriorityRunnable;
+#endif
+#if !__has_include("org/allbinary/thread/PriorityRunnable.h") && __has_include("PriorityRunnable.h")
+#include "PriorityRunnable.h"
+#else
 class PriorityRunnable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

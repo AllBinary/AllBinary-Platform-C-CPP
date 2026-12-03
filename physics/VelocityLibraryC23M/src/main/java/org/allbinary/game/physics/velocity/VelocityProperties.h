@@ -132,4 +132,5 @@ void VelocityProperties_staticInit(void);
 void VelocityProperties_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_VELOCITYPROPERTIES_H

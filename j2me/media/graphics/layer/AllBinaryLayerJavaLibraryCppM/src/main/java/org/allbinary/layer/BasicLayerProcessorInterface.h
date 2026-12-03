@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryLayerManager;
+        #if !__has_include("org/allbinary/layer/AllBinaryLayerManager.h") && __has_include("AllBinaryLayerManager.h")
+#include "AllBinaryLayerManager.h"
+#else
+class AllBinaryLayerManager;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

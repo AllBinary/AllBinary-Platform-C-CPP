@@ -47,4 +47,5 @@ void PlatformRecordIdUtil_staticInit(void);
 void PlatformRecordIdUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_PERSISTANCE_PLATFORMRECORDIDUTIL_H

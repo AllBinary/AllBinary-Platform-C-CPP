@@ -43,4 +43,5 @@ void TouchButtonVisitor_staticInit(void);
 void TouchButtonVisitor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONVISITOR_H

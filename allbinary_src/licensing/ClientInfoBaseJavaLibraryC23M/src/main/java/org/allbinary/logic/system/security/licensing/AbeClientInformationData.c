@@ -22,6 +22,7 @@ void AbeClientInformationData_register(void) {
     }
     registered = true;
     java_register_class("AbeClientInformationData", nullptr);
+    java_register_method("AbeClientInformationData", "<new>", (void*) AbeClientInformationData_new);
 }
 
 static void AbeClientInformationData_initFields(AbeClientInformationData* this) {

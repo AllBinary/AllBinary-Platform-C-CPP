@@ -100,8 +100,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
+        #if __has_include("org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h")
+#include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
+#elif __has_include("TouchMotionGestureFactory.h")
+#include "TouchMotionGestureFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#elif __has_include("MotionGestureInput.h")
+#include "MotionGestureInput.h"
+#endif
 
 
 MotionGestureRecognizer::MotionGestureRecognizer(int32_t id) : logUtil(LogUtil::getInstance()), j2seMath(J2SEMath::getInstance()), origin(PointFactory::getInstance()->ZERO_ZERO), previous(this->origin), intermediate(this->origin), line(new Line(this->origin, this->origin)){
@@ -167,7 +175,6 @@ this->motionGesturesHandler->fireEvent(event);
                         
                         
                         return true;
-    
 }
 
 
@@ -190,7 +197,6 @@ this->motionGesturesHandler->fireEvent(event);
                         
                         
                         return true;
-    
 }
 
 
@@ -212,7 +218,6 @@ this->intermediate= current;
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -236,7 +241,6 @@ this->line->setP2(current);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -385,7 +389,6 @@ this->motionGesturesHandler->fireEvent(event);
                         
                         
                         return ;
-    
 }
 
 
@@ -408,7 +411,6 @@ this->movedMotionGesturesHandler->fireEvent(event);
                         
                         
                         return true;
-    
 }
 
 
@@ -455,7 +457,6 @@ this->scrolledMotionGesturesHandler->fireEvent(event);
                         
                         
                         return true;
-    
 }
 
 
@@ -467,7 +468,6 @@ this->scrolledMotionGesturesHandler->fireEvent(event);
                         
                         
                         return this->motionGesturesHandler;
-    
 }
 
 

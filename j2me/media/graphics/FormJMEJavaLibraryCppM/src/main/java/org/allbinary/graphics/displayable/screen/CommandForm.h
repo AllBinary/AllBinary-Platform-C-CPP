@@ -69,7 +69,11 @@ template<typename T1> class ABStack;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScreenRepaintProcessorFactory;
+        #if !__has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h") && __has_include("ScreenRepaintProcessorFactory.h")
+#include "ScreenRepaintProcessorFactory.h"
+#else
+class ScreenRepaintProcessorFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -106,6 +110,7 @@ public: CommandForm(CommandListener* commandListener, std::string formTitle, Bas
     public: void addCommand(Command* command);
 
     public: void removeAllCommands();
+
 
 };
 

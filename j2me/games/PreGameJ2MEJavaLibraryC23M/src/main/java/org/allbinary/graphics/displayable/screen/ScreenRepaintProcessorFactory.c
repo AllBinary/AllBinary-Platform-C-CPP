@@ -27,6 +27,7 @@ void ScreenRepaintProcessorFactory_register(void) {
     }
     registered = true;
     java_register_class("ScreenRepaintProcessorFactory", nullptr);
+    java_register_method("ScreenRepaintProcessorFactory", "<new>", (void*) ScreenRepaintProcessorFactory_new);
     java_register_method("ScreenRepaintProcessorFactory", "create", (void*) ScreenRepaintProcessorFactory_create);
 }
 

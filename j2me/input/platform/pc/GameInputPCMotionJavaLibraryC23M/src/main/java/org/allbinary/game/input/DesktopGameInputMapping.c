@@ -22,6 +22,7 @@ void DesktopGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("DesktopGameInputMapping", "PCGameInputMapping");
+    java_register_method("DesktopGameInputMapping", "<new>", (void*) DesktopGameInputMapping_new);
     java_register_method("DesktopGameInputMapping", "getDefault", (void*) DesktopGameInputMapping_getDefault);
 }
 

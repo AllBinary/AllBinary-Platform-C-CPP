@@ -51,6 +51,7 @@ class Collision2DProcessor: public CollisionProcessor {
         
     public: bool isCollision(AllBinaryLayer* myLayer, AllBinaryLayer* myLayer2);
 
+
 };
 
             

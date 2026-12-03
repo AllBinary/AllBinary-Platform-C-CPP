@@ -38,7 +38,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLProcessor;
+        #if !__has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h") && __has_include("OpenGLProcessor.h")
+#include "OpenGLProcessor.h"
+#else
+class OpenGLProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

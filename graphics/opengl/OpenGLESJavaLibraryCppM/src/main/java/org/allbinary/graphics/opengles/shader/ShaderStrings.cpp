@@ -69,7 +69,6 @@ ShaderStrings* ShaderStrings::instance = ShaderStrings::instance_owner();
                         
                         
                         return ShaderStrings::instance;
-    
 }
 
 

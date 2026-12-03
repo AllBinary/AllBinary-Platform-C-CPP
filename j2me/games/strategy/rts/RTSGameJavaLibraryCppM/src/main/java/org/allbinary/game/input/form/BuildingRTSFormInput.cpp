@@ -160,7 +160,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/RTSFormInput.h"
+        #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#elif __has_include("RTSFormInput.h")
+#include "RTSFormInput.h"
+#endif
 
 
 BuildingRTSFormInput::BuildingRTSFormInput(std::vector<Group*> groupInterface, bool isUnitProducer) : RTSFormInput(groupInterface), dropCellPositionHistory(DropCellPositionHistory::getInstance()){
@@ -249,7 +253,6 @@ this->buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemInde
                         
                         
                         return this->dropCellPositionHistory->isCellPositionWithDrop(this->getSelectedGeographicCellPosition());;
-    
 }
 
 
@@ -271,7 +274,6 @@ this->buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemInde
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -283,7 +285,6 @@ this->buildFromMotionInput(rtsPlayerLayerInterface, layerManager, item, itemInde
                         
                         
                         return false;
-    
 
                         }
                             
@@ -333,7 +334,6 @@ LockedFeatureNotificationUtil::getInstance()->fireWithColor(geographicMapInterfa
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -341,7 +341,7 @@ LockedFeatureNotificationUtil::getInstance()->fireWithColor(geographicMapInterfa
     GeographicMapCellPosition* geographicMapCellPosition = this->getSelectedGeographicCellPosition();;
     
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -369,14 +369,14 @@ LockedFeatureNotificationUtil::getInstance()->fireWithColor(geographicMapInterfa
                                 
                         else {
                             
-    RTSLayer* rtsLayer = dynamic_cast<RTSLayer*>(this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);;
+    RTSLayer* positionedLayer = dynamic_cast<RTSLayer*>(this->newUnconstructedRTSLayerInterfaceArray[itemIndex]);;
     
 
     GPoint* cellPoint = geographicMapCellPosition->getPoint();;
     
-rtsLayer->setPosition(cellPoint->getX(), cellPoint->getY(), cellPoint->getZ());
+positionedLayer->setPosition(cellPoint->getX(), cellPoint->getY(), cellPoint->getZ());
     
-rtsLayer->geographicMapCellPositionAreaBase->update(geographicMapInterface);
+positionedLayer->geographicMapCellPositionAreaBase->update(geographicMapInterface);
     
 
                         }
@@ -465,7 +465,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Layer: ")->
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -475,7 +474,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Layer: ")->
 
 
 
-
+        
                         for (
     int32_t index = occupyList->size() -1;index >= 0; index--)
         {
@@ -512,7 +511,6 @@ geographicMapCellType= geographicMapInterface->getCellTypeAt(dynamic_cast<Geogra
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -560,7 +558,6 @@ this->add(rtsPlayerLayerInterface, layerManager, layerInterface);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -583,7 +580,6 @@ this->add(rtsPlayerLayerInterface, layerManager, layerInterface);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -621,7 +617,6 @@ this->add(rtsPlayerLayerInterface, layerManager, layerInterface);
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -647,7 +642,6 @@ this->add(rtsPlayerLayerInterface, layerManager, layerInterface);
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -674,7 +668,6 @@ this->add(rtsPlayerLayerInterface, layerManager, layerInterface);
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -688,7 +681,6 @@ this->add(rtsPlayerLayerInterface, layerManager, layerInterface);
                         
                         
                         return true;
-    
 }
 
 
@@ -789,7 +781,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "isSurroundingCells
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -801,7 +792,6 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "isSurroundingCells
                         
                         
                         return false;
-    
 
                         }
                             

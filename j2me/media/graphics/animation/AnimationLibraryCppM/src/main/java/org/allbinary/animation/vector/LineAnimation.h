@@ -85,6 +85,7 @@ public: LineAnimation(BasicColor* basicColor);
 
     public: void setBasicColorP(BasicColor* basicColor);
 
+
 };
 
             

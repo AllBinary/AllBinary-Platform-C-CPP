@@ -76,7 +76,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
+#elif __has_include("NumberStringHud.h")
+#include "NumberStringHud.h"
+#endif
 
 
 NumberStringHudFactory::NumberStringHudFactory() : NULL_NUMBER_STRING_HUD(this->createHud()) {
@@ -100,7 +104,6 @@ NumberStringHudFactory::NumberStringHudFactory() : NULL_NUMBER_STRING_HUD(this->
                         
                         
                         return dynamic_cast<NumberStringHudFactory*>(NumberStringHudFactory::instance);
-    
 }
 
 
@@ -114,7 +117,6 @@ NumberStringHudFactory::NumberStringHudFactory() : NULL_NUMBER_STRING_HUD(this->
                         
                         
                         return new NumberStringHud(StringUtil::getInstance()->EMPTY_STRING, 9, BasicHudFactory::getInstance()->ABSOLUTE, 1, 0, BasicColorFactory::getInstance()->NULL_COLOR);
-    
 
                 //: 
 } catch(Exception& e) 

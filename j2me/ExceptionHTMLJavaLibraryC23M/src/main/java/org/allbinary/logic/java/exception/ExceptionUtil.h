@@ -50,4 +50,5 @@ void ExceptionUtil_staticInit(void);
 void ExceptionUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_JAVA_EXCEPTION_EXCEPTIONUTIL_H

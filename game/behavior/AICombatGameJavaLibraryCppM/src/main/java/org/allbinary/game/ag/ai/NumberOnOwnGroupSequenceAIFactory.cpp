@@ -87,8 +87,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/NumberInSameGroupSequence.h"
+        #if __has_include("org/allbinary/game/ag/ai/NumberInSameGroupSequence.h")
+#include "org/allbinary/game/ag/ai/NumberInSameGroupSequence.h"
+#elif __has_include("NumberInSameGroupSequence.h")
+#include "NumberInSameGroupSequence.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/NumberOnOwnGroupSequenceAI.h")
 #include "org/allbinary/game/ag/ai/NumberOnOwnGroupSequenceAI.h"
+#elif __has_include("NumberOnOwnGroupSequenceAI.h")
+#include "NumberOnOwnGroupSequenceAI.h"
+#endif
 
 
 NumberOnOwnGroupSequenceAIFactory::NumberOnOwnGroupSequenceAIFactory() : logUtil(LogUtil::getInstance()) {
@@ -106,7 +114,7 @@ NumberOnOwnGroupSequenceAIFactory::NumberOnOwnGroupSequenceAIFactory() : logUtil
 
 
 
-
+        
                         for (
     int32_t index = 0;index < integerArray.size(); index++)
         {
@@ -177,7 +185,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, commonStrings->GET_
 
 
 
-
+        
                         for (
     int32_t index = 0;index < numberOnSameTeam.size(); index++)
         {
@@ -192,7 +200,6 @@ numberOnSameTeam[index]= JavaBoxes::unbox<int32_t>(list->objectArray[index]);
                         
                         
                         return new NumberOnOwnGroupSequenceAI(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
-    
 }
 
 

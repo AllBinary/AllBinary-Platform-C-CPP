@@ -89,7 +89,6 @@ Object* GameCommandsFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<GameCommandsFactory*>(GameCommandsFactory::instance);
-    
 }
 
 

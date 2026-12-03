@@ -80,8 +80,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h"
+#elif __has_include("BasicTopViewGeographicMapCellType.h")
+#include "BasicTopViewGeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapStrings.h")
 #include "org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapStrings.h"
+#elif __has_include("BasicTopViewGeographicMapStrings.h")
+#include "BasicTopViewGeographicMapStrings.h"
+#endif
 
 
 BasicTopViewGeographicMapCellTypeFactory::BasicTopViewGeographicMapCellTypeFactory(ABHashtable<Object*, Object*>* tileTypeToTileIdsMap, int32_t maxTileId){
@@ -158,7 +166,7 @@ this->maxTileId= maxTileId;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -304,7 +312,6 @@ type= this->maxTileId -2;
                         
                         
                         return this->maxTileId -1;
-    
 }
 
 
@@ -316,7 +323,6 @@ type= this->maxTileId -2;
                         
                         
                         return this->maxTileId -2;
-    
 }
 
 
@@ -328,7 +334,6 @@ type= this->maxTileId -2;
                         
                         
                         return this->FLOOR_CELL_TYPE->getTypes()[0];
-    
 }
 
 
@@ -344,7 +349,6 @@ type= this->maxTileId -2;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -355,7 +359,6 @@ type= this->maxTileId -2;
                         
                         
                         return false;
-    
 }
 
 
@@ -367,7 +370,6 @@ type= this->maxTileId -2;
                         
                         
                         return JavaString::valueOf((new StringMaker())->append("key: WALL/BLOCK_CELL_TYPE: ")->append(JavaString::valueOf(this->BLOCK_CELL_TYPE))->append("key: FLOOR_CELL_TYPE: ")->append(JavaString::valueOf(this->FLOOR_CELL_TYPE))->append("key: OTHER_CELL_TYPE: ")->append(JavaString::valueOf(this->OTHER_CELL_TYPE))->append("key: OFF_MAP_CELL_TYPE: ")->append(JavaString::valueOf(this->OFF_MAP_CELL_TYPE))->append("key: DOOR_CELL_TYPE: ")->append(JavaString::valueOf(this->DOOR_CELL_TYPE))->append("key: STAIRS_DOWN_CELL_TYPE: ")->append(JavaString::valueOf(this->STAIRS_DOWN_CELL_TYPE))->append("key: STAIRS_UP_CELL_TYPE: ")->append(JavaString::valueOf(this->STAIRS_UP_CELL_TYPE)));;
-    
 }
 
 

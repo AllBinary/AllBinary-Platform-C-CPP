@@ -98,7 +98,6 @@ this->removeable= permanent;
                         
                         
                         return this->string;
-    
 }
 
 
@@ -110,7 +109,6 @@ this->removeable= permanent;
                         
                         
                         return this->seconds;
-    
 }
 
 
@@ -122,7 +120,6 @@ this->removeable= permanent;
                         
                         
                         return this->basicColor;
-    
 }
 
 
@@ -134,7 +131,6 @@ this->removeable= permanent;
                         
                         
                         return this->removeable;
-    
 }
 
 

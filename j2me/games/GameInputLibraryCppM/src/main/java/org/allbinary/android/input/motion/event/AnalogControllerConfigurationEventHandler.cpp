@@ -72,8 +72,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventListenerInterface.h"
+        #if __has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventListenerInterface.h")
+#include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventListenerInterface.h"
+#elif __has_include("AnalogControllerConfigurationEventListenerInterface.h")
+#include "AnalogControllerConfigurationEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h")
 #include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h"
+#elif __has_include("AnalogControllerConfigurationEvent.h")
+#include "AnalogControllerConfigurationEvent.h"
+#endif
 
 auto AnalogControllerConfigurationEventHandler::instance_owner() -> AnalogControllerConfigurationEventHandler* { static std::unique_ptr<AnalogControllerConfigurationEventHandler> value(new AnalogControllerConfigurationEventHandler()); return value.get(); }
 AnalogControllerConfigurationEventHandler* AnalogControllerConfigurationEventHandler::instance = AnalogControllerConfigurationEventHandler::instance_owner();
@@ -86,7 +94,6 @@ AnalogControllerConfigurationEventHandler* AnalogControllerConfigurationEventHan
                         
                         
                         return AnalogControllerConfigurationEventHandler::instance;
-    
 }
 
 
@@ -129,7 +136,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

@@ -4,14 +4,14 @@
 
 
 
-        #ifndef ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_CPP
-        #define ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_CPP
+        #ifndef ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_CPP
+        #define ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_CPP
 
         #ifndef JAVA_COMPLETE_TYPES
         #define JAVA_COMPLETE_TYPES
         #endif
         
-        #include "org/eclipse/swt/graphics/Resource.h"
+        #include "org/eclipse/swt/graphics/EclipseResource.h"
         
 
             #include <cstdint>
@@ -42,14 +42,14 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-Resource::Resource() {
+EclipseResource::EclipseResource() {
         }
         
-    auto Resource::dispose() -> void{
+    auto EclipseResource::dispose() -> void{
 }
 
 
-    auto Resource::isDisposed() -> bool{
+    auto EclipseResource::isDisposed() -> bool{
 
 
 
@@ -57,10 +57,9 @@ Resource::Resource() {
                         
                         
                         return false;
-    
 }
 
 
 
 
-        #endif //ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_CPP
+        #endif //ORG_ECLIPSE_SWT_GRAPHICS_ECLIPSERESOURCE_CPP

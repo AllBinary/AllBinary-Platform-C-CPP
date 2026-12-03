@@ -52,7 +52,11 @@ class GameConfigurationCentral;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/AllBinaryVibrationME.h"
+#if !__has_include("org/allbinary/media/AllBinaryNoVibration.h") && __has_include("AllBinaryNoVibration.h")
+#include "AllBinaryNoVibration.h"
+#else
 class AllBinaryNoVibration;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,7 @@ class AllBinaryVibration: public AllBinaryVibrationME {
 private: AllBinaryVibration();
 
     public: void vibrate(int32_t duration, int32_t type, int32_t volume);
+
 
 };
 

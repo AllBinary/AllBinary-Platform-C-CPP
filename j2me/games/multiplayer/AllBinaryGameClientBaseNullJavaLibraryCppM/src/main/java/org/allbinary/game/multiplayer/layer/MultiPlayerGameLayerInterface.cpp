@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h"
+        #if __has_include("org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h")
+#include "org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h"
+#elif __has_include("MultiplayerBehavior.h")
+#include "MultiplayerBehavior.h"
+#endif
 
 //Interface - declared in the header
 

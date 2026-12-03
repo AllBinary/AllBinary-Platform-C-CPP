@@ -32,17 +32,14 @@
             #include "java/lang/String.h"
 
         
-            #include "java/lang/Exception.h"
-        
             #include "java/lang/Thread.h"
         
-class ARunnable;
 class Canvas;
 class Features;
 class DisplayInfoSingleton;
 class OpenGLFeatureFactory;
-class LogUtil;
-class CommonStrings;
+
+
 
 
 
@@ -63,6 +60,11 @@ class CommonStrings;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/RepaintBehavior.h"
+#if !__has_include("org/allbinary/game/displayable/RepaintRunnable.h") && __has_include("RepaintRunnable.h")
+#include "RepaintRunnable.h"
+#else
+class RepaintRunnable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -85,6 +87,7 @@ class AlwaysRepaintBehavior: public RepaintBehavior {
 
     public: void onChangeRepaint(Canvas* canvas);
 
+
 };
 
             
@@ -95,10 +98,7 @@ class AlwaysRepaintBehavior: public RepaintBehavior {
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_GAME_DISPLAYABLE_ALWAYSREPAINTBEHAVIOR_H_COMPLETE)
         #define ORG_ALLBINARY_GAME_DISPLAYABLE_ALWAYSREPAINTBEHAVIOR_H_COMPLETE
-        #if __has_include(<org/allbinary/thread/ARunnable.h>)
-#include <org/allbinary/thread/ARunnable.h>
-#endif
-#if __has_include(<javax/microedition/lcdui/Canvas.h>)
+        #if __has_include(<javax/microedition/lcdui/Canvas.h>)
 #include <javax/microedition/lcdui/Canvas.h>
 #endif
 #if __has_include(<org/allbinary/game/configuration/feature/Features.h>)
@@ -110,15 +110,14 @@ class AlwaysRepaintBehavior: public RepaintBehavior {
 #if __has_include(<org/allbinary/graphics/opengles/OpenGLFeatureFactory.h>)
 #include <org/allbinary/graphics/opengles/OpenGLFeatureFactory.h>
 #endif
-#if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
-#include <org/allbinary/logic/communication/log/LogUtil.h>
-#endif
-#if __has_include(<org/allbinary/string/CommonStrings.h>)
-#include <org/allbinary/string/CommonStrings.h>
-#endif
+
+
 
 #if __has_include("org/allbinary/game/displayable/RepaintBehavior.h")
 #include "org/allbinary/game/displayable/RepaintBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/RepaintRunnable.h")
+#include "org/allbinary/game/displayable/RepaintRunnable.h"
 #endif
 
         #endif

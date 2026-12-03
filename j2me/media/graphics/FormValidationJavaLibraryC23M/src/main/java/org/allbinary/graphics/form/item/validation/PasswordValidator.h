@@ -67,4 +67,5 @@ void PasswordValidator_staticInit(void);
 void PasswordValidator_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_PASSWORDVALIDATOR_H

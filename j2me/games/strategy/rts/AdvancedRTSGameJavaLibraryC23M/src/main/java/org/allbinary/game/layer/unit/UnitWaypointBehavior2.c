@@ -131,6 +131,15 @@
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
 #endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -314,188 +323,14 @@
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
 #endif
-#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
-#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/unit/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/unit/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/WaypointBehaviorBase.h")
-#include "org/allbinary/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/WaypointBehaviorBase.h")
-#include "org/allbinary/game/configuration/feature/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/util/WaypointBehaviorBase.h")
-#include "org/allbinary/util/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/util/WaypointBehaviorBase.h")
-#include "org/allbinary/util/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/string/WaypointBehaviorBase.h")
-#include "org/allbinary/string/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/logic/string/WaypointBehaviorBase.h")
-#include "org/allbinary/logic/string/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/WaypointBehaviorBase.h")
-#include "org/allbinary/logic/communication/log/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/special/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/waypoint/WaypointBehaviorBase.h")
-#include "org/allbinary/game/layer/waypoint/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/tracking/WaypointBehaviorBase.h")
-#include "org/allbinary/game/tracking/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/graphics/WaypointBehaviorBase.h")
-#include "org/allbinary/graphics/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/WaypointBehaviorBase.h")
-#include "org/allbinary/graphics/color/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/layer/WaypointBehaviorBase.h")
-#include "org/allbinary/layer/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/logic/WaypointBehaviorBase.h")
-#include "org/allbinary/logic/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/logic/java/bool/WaypointBehaviorBase.h")
-#include "org/allbinary/logic/java/bool/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/math/WaypointBehaviorBase.h")
-#include "org/allbinary/math/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h")
-#include "org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h")
-#include "org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/thread/WaypointBehaviorBase.h")
-#include "org/allbinary/thread/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/thread/WaypointBehaviorBase.h")
-#include "org/allbinary/thread/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/time/WaypointBehaviorBase.h")
-#include "org/allbinary/time/WaypointBehaviorBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/CaptionAnimationHelperBase.h")
-#include "org/allbinary/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/configuration/feature/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/util/CaptionAnimationHelperBase.h")
-#include "org/allbinary/util/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/util/CaptionAnimationHelperBase.h")
-#include "org/allbinary/util/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/string/CaptionAnimationHelperBase.h")
-#include "org/allbinary/string/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/logic/string/CaptionAnimationHelperBase.h")
-#include "org/allbinary/logic/string/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/CaptionAnimationHelperBase.h")
-#include "org/allbinary/logic/communication/log/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/special/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/layer/waypoint/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/layer/waypoint/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/tracking/CaptionAnimationHelperBase.h")
-#include "org/allbinary/game/tracking/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/graphics/CaptionAnimationHelperBase.h")
-#include "org/allbinary/graphics/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/CaptionAnimationHelperBase.h")
-#include "org/allbinary/graphics/color/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/layer/CaptionAnimationHelperBase.h")
-#include "org/allbinary/layer/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/logic/CaptionAnimationHelperBase.h")
-#include "org/allbinary/logic/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/logic/java/bool/CaptionAnimationHelperBase.h")
-#include "org/allbinary/logic/java/bool/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/math/CaptionAnimationHelperBase.h")
-#include "org/allbinary/math/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h")
-#include "org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h")
-#include "org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/thread/CaptionAnimationHelperBase.h")
-#include "org/allbinary/thread/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/thread/CaptionAnimationHelperBase.h")
-#include "org/allbinary/thread/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
-#include "org/allbinary/time/CaptionAnimationHelperBase.h"
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
 #endif
 #if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
 #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
@@ -680,6 +515,108 @@
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
 #endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/unit/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/WaypointBehaviorBase.h")
+#include "org/allbinary/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/WaypointBehaviorBase.h")
+#include "org/allbinary/game/configuration/feature/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointBehaviorBase.h")
+#include "org/allbinary/util/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/util/WaypointBehaviorBase.h")
+#include "org/allbinary/util/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/string/WaypointBehaviorBase.h")
+#include "org/allbinary/string/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/logic/string/WaypointBehaviorBase.h")
+#include "org/allbinary/logic/string/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/WaypointBehaviorBase.h")
+#include "org/allbinary/logic/communication/log/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/special/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/WaypointBehaviorBase.h")
+#include "org/allbinary/game/tracking/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/graphics/WaypointBehaviorBase.h")
+#include "org/allbinary/graphics/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/WaypointBehaviorBase.h")
+#include "org/allbinary/graphics/color/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/layer/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/logic/WaypointBehaviorBase.h")
+#include "org/allbinary/logic/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/WaypointBehaviorBase.h")
+#include "org/allbinary/logic/java/bool/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/math/WaypointBehaviorBase.h")
+#include "org/allbinary/math/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h")
+#include "org/allbinary/media/graphics/geography/map/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/thread/WaypointBehaviorBase.h")
+#include "org/allbinary/thread/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/thread/WaypointBehaviorBase.h")
+#include "org/allbinary/thread/WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/time/WaypointBehaviorBase.h")
+#include "org/allbinary/time/WaypointBehaviorBase.h"
+#endif
 #if __has_include("org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h")
 #include "org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h"
 #endif
@@ -770,6 +707,15 @@
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
 #endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
+#endif
 #if __has_include("org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h")
 #include "org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h"
 #endif
@@ -859,6 +805,114 @@
 #endif
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/CaptionAnimationHelperBase.h")
+#include "org/allbinary/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/configuration/feature/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/util/CaptionAnimationHelperBase.h")
+#include "org/allbinary/util/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/util/CaptionAnimationHelperBase.h")
+#include "org/allbinary/util/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/string/CaptionAnimationHelperBase.h")
+#include "org/allbinary/string/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/logic/string/CaptionAnimationHelperBase.h")
+#include "org/allbinary/logic/string/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/CaptionAnimationHelperBase.h")
+#include "org/allbinary/logic/communication/log/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/special/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/waypoint/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/tracking/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/graphics/CaptionAnimationHelperBase.h")
+#include "org/allbinary/graphics/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/CaptionAnimationHelperBase.h")
+#include "org/allbinary/graphics/color/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/layer/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/logic/CaptionAnimationHelperBase.h")
+#include "org/allbinary/logic/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/CaptionAnimationHelperBase.h")
+#include "org/allbinary/logic/java/bool/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/math/CaptionAnimationHelperBase.h")
+#include "org/allbinary/math/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h")
+#include "org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h")
+#include "org/allbinary/media/graphics/geography/map/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/thread/CaptionAnimationHelperBase.h")
+#include "org/allbinary/thread/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/thread/CaptionAnimationHelperBase.h")
+#include "org/allbinary/thread/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
+#include "org/allbinary/time/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
 #endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
@@ -958,6 +1012,15 @@
 #endif
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
 #endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
@@ -1055,6 +1118,15 @@
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
 #endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
+#endif
 #if __has_include("org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h")
 #include "org/allbinary/game/layer/unit/CaptionAnimationHelperBase.h"
 #endif
@@ -1144,6 +1216,15 @@
 #endif
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
 #endif
 #if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
 #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
@@ -1328,6 +1409,15 @@
 #if __has_include("org/allbinary/time/CaptionAnimationHelperBase.h")
 #include "org/allbinary/time/CaptionAnimationHelperBase.h"
 #endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
+#endif
 #if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
 #endif
@@ -1376,6 +1466,7 @@ typedef struct BuildingSteeringVisitor BuildingSteeringVisitor;
 struct BuildingSteeringVisitor {
     SteeringVisitor base;
     BasicArrayList* positionList;
+    void* outer_this;
 };
 
 
@@ -1502,7 +1593,7 @@ static void UnitWaypointBehavior2_initFields(UnitWaypointBehavior2* this) {
     this->waitingOnTargetPath = false;
     this->waitingOnWaypointPath = false;
     this->targetWithoutCachedPathLayerInterface = CollidableDestroyableDamageableLayer_getNullInstance();
-    this->buildingSteeringVisitor = BuildingSteeringVisitor_new();
+    this->buildingSteeringVisitor = JAVA_WITH_OUTER(this, BuildingSteeringVisitor_new);
 }
 
 
@@ -1974,6 +2065,7 @@ static void BuildingSteeringVisitor_initFields(BuildingSteeringVisitor* this) {
 
 void BuildingSteeringVisitor_init(BuildingSteeringVisitor* this) {
     BuildingSteeringVisitor_register();
+    this->outer_this = java_outer_take();
     SteeringVisitor_init(&this->base);
     BuildingSteeringVisitor_initFields(this);
 }
@@ -1991,19 +2083,19 @@ BuildingSteeringVisitor* BuildingSteeringVisitor_new(void) {
                 if (BasicArrayList_size(SteeringVisitor_getList((void*) this)) > 0) {
                     AllBinaryLayer* allbinaryLayer = ((AllBinaryLayer*) BasicArrayList_get(SteeringVisitor_getList((void*) this), 0));
                     GeographicMapCellPosition* cellPosition = ((GeographicMapCellPosition*) BasicArrayList_get(BuildingSteeringVisitor_getPositionList(this), 0));
-                    bool clear = Visitor_buildingChase((void*) this, allbinaryLayer, cellPosition);
+                    bool clear = UnitWaypointBehavior2_buildingChase(((UnitWaypointBehavior2*) this->outer_this), allbinaryLayer, cellPosition);
                     if (clear) {
                         BasicArrayList_clear(SteeringVisitor_getList((void*) this));
                         BasicArrayList_clear(this->positionList);
-                        return NullUtil_getInstance()->NULL_OBJECT;
+                        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
                     }
-                    return BooleanFactory_getInstance()->FALSE;
+                    return JAVA_BOX(BooleanFactory_getInstance()->FALSE);
                 }
-                return NullUtil_getInstance()->NULL_OBJECT;
+                return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
             } JAVA_CATCH(Exception, e) {
                 CommonStrings* commonStrings = CommonStrings_getInstance();
                 LogUtil_put(logUtil, commonStrings->EXCEPTION, this, "visit", e);
-                return NullUtil_getInstance()->NULL_OBJECT;
+                return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
             } JAVA_END_TRY;
     }
     

@@ -67,7 +67,7 @@ const char* Log_getSpecialMessage(Log* this) {
 
 
 void* Log_getObject(Log* this) {
-        return this->anyType;
+        return JAVA_BOX(this->anyType);
 }
 
 
@@ -77,7 +77,7 @@ const char* Log_getFunctionName(Log* this) {
 
 
 void* Log_getThrowable(Log* this) {
-        return this->exception;
+        return JAVA_BOX(this->exception);
 }
 
 

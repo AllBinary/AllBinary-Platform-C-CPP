@@ -33,6 +33,7 @@ void LayerCollisionUtil_register(void) {
     }
     registered = true;
     java_register_class("LayerCollisionUtil", nullptr);
+    java_register_method("LayerCollisionUtil", "<new>", (void*) LayerCollisionUtil_new);
     java_register_method("LayerCollisionUtil", "isCollision", (void*) LayerCollisionUtil_isCollision);
 }
 

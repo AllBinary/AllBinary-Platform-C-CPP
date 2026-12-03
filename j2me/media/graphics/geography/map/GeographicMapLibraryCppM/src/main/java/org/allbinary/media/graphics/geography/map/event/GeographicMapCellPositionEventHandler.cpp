@@ -75,8 +75,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h")
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+#elif __has_include("GeographicMapCellPositionEvent.h")
+#include "GeographicMapCellPositionEvent.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.h")
 #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.h"
+#elif __has_include("GeographicMapCellPositionEventListenerInterface.h")
+#include "GeographicMapCellPositionEventListenerInterface.h"
+#endif
 
 auto GeographicMapCellPositionEventHandler::instance_owner() -> GeographicMapCellPositionEventHandler* { static std::unique_ptr<GeographicMapCellPositionEventHandler> value(new GeographicMapCellPositionEventHandler()); return value.get(); }
 GeographicMapCellPositionEventHandler* GeographicMapCellPositionEventHandler::instance = GeographicMapCellPositionEventHandler::instance_owner();
@@ -89,7 +97,6 @@ GeographicMapCellPositionEventHandler* GeographicMapCellPositionEventHandler::in
                         
                         
                         return GeographicMapCellPositionEventHandler::instance;
-    
 }
 
 
@@ -132,7 +139,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {
@@ -168,7 +175,7 @@ BasicEventHandler::fireEvent(eventObject);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {
@@ -201,7 +208,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, EventStrings::getInstan
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

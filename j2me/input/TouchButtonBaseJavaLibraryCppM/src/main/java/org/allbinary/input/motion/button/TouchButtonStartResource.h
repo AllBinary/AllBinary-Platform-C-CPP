@@ -64,6 +64,7 @@ class TouchButtonStartResource: public TouchButtonResource {
 
 private: TouchButtonStartResource();
 
+
 };
 
             

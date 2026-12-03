@@ -35,6 +35,10 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct GeographicMapCellHistory GeographicMapCellHistory;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WaypointLayerInterface WaypointLayerInterface;
 struct WaypointLayerInterface {
@@ -153,6 +157,14 @@ static inline WaypointRunnableLogHelper* WaypointLayerInterface_getWaypointRunna
     return ((__typeof__(((WaypointLayerInterface*) nullptr)->getWaypointRunnableLogHelper)) java_method_of(this, "getWaypointRunnableLogHelper"))(this);
 }
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYERINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/animation/caption/CaptionAnimationHelperBase.h")
 #include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
 #endif
@@ -169,4 +181,5 @@ static inline WaypointRunnableLogHelper* WaypointLayerInterface_getWaypointRunna
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYERINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTLAYERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

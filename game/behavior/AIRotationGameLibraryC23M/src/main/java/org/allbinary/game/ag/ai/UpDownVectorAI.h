@@ -33,9 +33,6 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct BasicDecimal BasicDecimal;
 #include "org/allbinary/game/ai/BasicAI.h"
-#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
-#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
-#endif
 
 typedef struct UpDownVectorAI UpDownVectorAI;
 struct UpDownVectorAI {
@@ -86,6 +83,10 @@ void UpDownVectorAI_processAI(UpDownVectorAI* this, AllBinaryLayerManager* allBi
 void UpDownVectorAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UpDownVectorAI_register(void);
+
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_UPDOWNVECTORAI_H

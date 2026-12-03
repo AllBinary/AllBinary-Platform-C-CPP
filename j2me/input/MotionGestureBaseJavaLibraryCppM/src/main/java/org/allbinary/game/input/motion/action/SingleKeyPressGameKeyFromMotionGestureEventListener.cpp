@@ -81,7 +81,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h"
+        #if __has_include("org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h")
+#include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h"
+#elif __has_include("GameKeyCompleteMotionGestureInputEvent.h")
+#include "GameKeyCompleteMotionGestureInputEvent.h"
+#endif
 
 
 SingleKeyPressGameKeyFromMotionGestureEventListener::SingleKeyPressGameKeyFromMotionGestureEventListener() : logUtil(LogUtil::getInstance()) {

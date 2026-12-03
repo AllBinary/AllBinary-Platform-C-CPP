@@ -240,6 +240,7 @@ void DemoGameMidlet_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DemoGameMidlet_register(void);
 
+
 #if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #endif

@@ -103,6 +103,7 @@ void InputToGameKeyMapping_register(void) {
     }
     registered = true;
     java_register_class("InputToGameKeyMapping", "InputMapping");
+    java_register_method("InputToGameKeyMapping", "<new>", (void*) InputToGameKeyMapping_new);
     java_register_method("InputToGameKeyMapping", "clear", (void*) InputToGameKeyMapping_clear);
     java_register_method("InputToGameKeyMapping", "removeAll", (void*) InputToGameKeyMapping_removeAll);
     java_register_method("InputToGameKeyMapping", "addMapping", (void*) InputToGameKeyMapping_addMapping);

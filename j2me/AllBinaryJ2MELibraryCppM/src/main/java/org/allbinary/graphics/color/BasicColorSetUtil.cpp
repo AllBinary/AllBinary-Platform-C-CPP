@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColor.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#elif __has_include("BasicColor.h")
+#include "BasicColor.h"
+#endif
 
 auto BasicColorSetUtil::instance_owner() -> BasicColorSetUtil* { static std::unique_ptr<BasicColorSetUtil> value(new BasicColorSetUtil()); return value.get(); }
 BasicColorSetUtil* BasicColorSetUtil::instance = BasicColorSetUtil::instance_owner();
@@ -70,7 +74,6 @@ BasicColorSetUtil* BasicColorSetUtil::instance = BasicColorSetUtil::instance_own
                         
                         
                         return BasicColorSetUtil::instance;
-    
 }
 
 

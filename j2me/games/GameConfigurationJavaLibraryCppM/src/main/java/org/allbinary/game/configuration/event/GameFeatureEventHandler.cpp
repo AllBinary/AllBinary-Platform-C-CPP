@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+        #if __has_include("org/allbinary/game/configuration/event/GameFeatureListenerInterface.h")
+#include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+#elif __has_include("GameFeatureListenerInterface.h")
+#include "GameFeatureListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/GameFeatureEvent.h")
 #include "org/allbinary/game/configuration/event/GameFeatureEvent.h"
+#elif __has_include("GameFeatureEvent.h")
+#include "GameFeatureEvent.h"
+#endif
 
 auto GameFeatureEventHandler::gameKeyEventHandler_owner() -> GameFeatureEventHandler* { static std::unique_ptr<GameFeatureEventHandler> value(new GameFeatureEventHandler()); return value.get(); }
 GameFeatureEventHandler* GameFeatureEventHandler::gameKeyEventHandler = GameFeatureEventHandler::gameKeyEventHandler_owner();
@@ -81,7 +89,6 @@ GameFeatureEventHandler::GameFeatureEventHandler(){
                         
                         
                         return GameFeatureEventHandler::gameKeyEventHandler;
-    
 }
 
 

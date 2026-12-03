@@ -29,9 +29,6 @@ typedef struct BaseTouchInput BaseTouchInput;
 typedef struct LogUtil LogUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
 
 typedef struct NoButtonsBuilder NoButtonsBuilder;
@@ -52,6 +49,10 @@ BasicArrayList* NoButtonsBuilder_getList(NoButtonsBuilder* this);
 void NoButtonsBuilder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoButtonsBuilder_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

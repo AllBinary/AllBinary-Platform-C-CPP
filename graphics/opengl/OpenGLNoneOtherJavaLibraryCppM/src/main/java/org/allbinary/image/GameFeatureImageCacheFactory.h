@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageCacheFactory;
+        #if !__has_include("org/allbinary/image/ImageCacheFactory.h") && __has_include("ImageCacheFactory.h")
+#include "ImageCacheFactory.h"
+#else
+class ImageCacheFactory;
+#endif
+#if !__has_include("org/allbinary/image/ImageCache.h") && __has_include("ImageCache.h")
+#include "ImageCache.h"
+#else
 class ImageCache;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

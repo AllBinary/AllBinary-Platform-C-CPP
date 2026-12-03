@@ -43,7 +43,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/advertisement/AdConfiguration.h"
+        #if __has_include("org/allbinary/business/advertisement/AdConfiguration.h")
+#include "org/allbinary/business/advertisement/AdConfiguration.h"
+#elif __has_include("AdConfiguration.h")
+#include "AdConfiguration.h"
+#endif
 
 
 AppNameLicensingAdConfiguration::AppNameLicensingAdConfiguration() : AdConfiguration(std::vector<Object*>

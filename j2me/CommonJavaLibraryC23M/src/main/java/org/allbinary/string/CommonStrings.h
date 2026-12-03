@@ -96,4 +96,5 @@ void CommonStrings_staticInit(void);
 void CommonStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_STRING_COMMONSTRINGS_H

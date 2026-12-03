@@ -39,4 +39,5 @@ void ColorChangeListener_staticInit(void);
 #define ColorChangeListener_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_COLORCHANGELISTENER_H

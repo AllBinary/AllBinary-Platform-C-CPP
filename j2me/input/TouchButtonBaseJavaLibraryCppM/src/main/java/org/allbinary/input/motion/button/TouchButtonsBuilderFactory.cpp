@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/NoButtonsTouchInputFactory.h"
+        #if __has_include("org/allbinary/input/motion/button/NoButtonsTouchInputFactory.h")
+#include "org/allbinary/input/motion/button/NoButtonsTouchInputFactory.h"
+#elif __has_include("NoButtonsTouchInputFactory.h")
+#include "NoButtonsTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#elif __has_include("BaseTouchInput.h")
+#include "BaseTouchInput.h"
+#endif
 
 
 TouchButtonsBuilderFactory::TouchButtonsBuilderFactory() {
@@ -71,7 +79,6 @@ TouchButtonsBuilderFactory* TouchButtonsBuilderFactory::NO_TOUCH_BUTTON_BUILDER_
                         
                         
                         return NoButtonsTouchInputFactory::getInstance();;
-    
 }
 
 

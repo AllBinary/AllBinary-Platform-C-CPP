@@ -78,4 +78,5 @@ void PreLoadPlatformImage_staticInit(void);
 void PreLoadPlatformImage_register(void);
 
 
+
 #endif // JAVAX_MICROEDITION_LCDUI_PRELOADPLATFORMIMAGE_H

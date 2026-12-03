@@ -53,9 +53,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/StringBuffer.h"
+        #if __has_include("org/allbinary/animation/StringBuffer.h")
+#include "org/allbinary/animation/StringBuffer.h"
+#elif __has_include("StringBuffer.h")
+#include "StringBuffer.h"
+#endif
+#if __has_include("org/allbinary/animation/FixedPoint.h")
 #include "org/allbinary/animation/FixedPoint.h"
+#elif __has_include("FixedPoint.h")
+#include "FixedPoint.h"
+#endif
+#if __has_include("org/allbinary/animation/PGUtil.h")
 #include "org/allbinary/animation/PGUtil.h"
+#elif __has_include("PGUtil.h")
+#include "PGUtil.h"
+#endif
 
 
 PathParser::PathParser() {
@@ -71,7 +83,7 @@ PathParser::PathParser() {
 
 
 
-
+        
                         for (
     int32_t i = 0;i < d.size(); i++)
         {
@@ -86,7 +98,7 @@ PathParser::PathParser() {
                         if(sb->length() > 0)
                         
                                     {
-                                    tokens.add(JavaString::valueOf(sb));
+                                    tokens->add(JavaString::valueOf(sb));
     
 sb->setLength(0);
     
@@ -104,14 +116,14 @@ sb->setLength(0);
                         if(sb->length() > 0)
                         
                                     {
-                                    tokens.add(JavaString::valueOf(sb));
+                                    tokens->add(JavaString::valueOf(sb));
     
 sb->setLength(0);
     
 
                                     }
                                 
-tokens.add(c.slice(, ).join(''));
+tokens->add(JavaString::valueOf(c));
     
 
                                     }
@@ -126,12 +138,12 @@ tokens.add(c.slice(, ).join(''));
 
 
                         if(sb->length() > 0)
-                        tokens.add(JavaString::valueOf(sb));
+                        tokens->add(JavaString::valueOf(sb));
                                 
 
-    std::vector<std::string> res = std::vector<std::string>(tokens.size());;
+    std::vector<std::string> res = std::vector<std::string>(tokens->size());;
     
-tokens.toArrayType(res);
+(res = JavaBoxes::unbox<std::vector<std::string>>(tokens->toArrayType(std::vector<Object*>(res.size()))));
     
 
 
@@ -140,7 +152,6 @@ tokens.toArrayType(res);
                         
                         
                         return res;
-    
 }
 
 
@@ -413,7 +424,6 @@ count[0]++;
                         
                         
                         return count[0];
-    
 }
 
 
@@ -427,8 +437,7 @@ count[0]++;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return "MmLlVvCcZz".indexOf(c) >= 0;
-    
+                        return JavaString::indexOf("MmLlVvCcZz", c) >= 0;
 }
 
 

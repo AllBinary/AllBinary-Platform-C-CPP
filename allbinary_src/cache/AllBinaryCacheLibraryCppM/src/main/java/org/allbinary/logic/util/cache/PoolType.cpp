@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/CacheType.h"
+        #if __has_include("org/allbinary/logic/util/cache/CacheType.h")
+#include "org/allbinary/logic/util/cache/CacheType.h"
+#elif __has_include("CacheType.h")
+#include "CacheType.h"
+#endif
 
 
 PoolType::PoolType(CacheType* cacheType){
@@ -71,7 +75,6 @@ this->cacheType= cacheType;
                         
                         
                         return this->cacheType;
-    
 }
 
 
@@ -86,7 +89,6 @@ this->cacheType= cacheType;
                         
                         
                         return JavaString::valueOf(POOL_TYPE) +JavaString::valueOf(JavaString::valueOf(this->getCacheType()));
-    
 }
 
 

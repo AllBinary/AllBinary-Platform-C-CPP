@@ -75,9 +75,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/WaypointLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
+#elif __has_include("WaypointLogHelper.h")
+#include "WaypointLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h")
 #include "org/allbinary/game/layer/waypoint/Waypoint2LogHelper.h"
+#elif __has_include("Waypoint2LogHelper.h")
+#include "Waypoint2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
 #include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
+#elif __has_include("WaypointRunnableLogHelper.h")
+#include "WaypointRunnableLogHelper.h"
+#endif
 
 //Interface - declared in the header
 

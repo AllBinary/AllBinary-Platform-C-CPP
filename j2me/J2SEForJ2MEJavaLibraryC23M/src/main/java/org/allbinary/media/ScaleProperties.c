@@ -56,6 +56,7 @@ void ScaleProperties_register(void) {
     }
     registered = true;
     java_register_class("ScaleProperties", nullptr);
+    java_register_method("ScaleProperties", "<new>", (void*) ScaleProperties_new);
     java_register_method("ScaleProperties", "toString", (void*) ScaleProperties_toString);
 }
 

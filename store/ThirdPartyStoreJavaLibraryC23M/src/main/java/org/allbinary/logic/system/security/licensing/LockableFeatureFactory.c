@@ -24,6 +24,7 @@ void LockableFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("LockableFeatureFactory", nullptr);
+    java_register_method("LockableFeatureFactory", "<new>", (void*) LockableFeatureFactory_new);
     java_register_method("LockableFeatureFactory", "getList", (void*) LockableFeatureFactory_getList);
 }
 

@@ -80,125 +80,61 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+        #if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#elif __has_include("ScrollSelectionForm.h")
+#include "ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
 #include "org/allbinary/graphics/form/ItemIndexDx.h"
+#elif __has_include("ItemIndexDx.h")
+#include "ItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#elif __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
-//#include "org/allbinary/graphics/form/VerticalFormProcessor.h"
-//#include "org/allbinary/graphics/form/VerticalItemIndexDx.h"
-//#include "org/allbinary/graphics/form/HorizontalFormProcessor.h"
-//#include "org/allbinary/graphics/form/HorizontalItemIndexDx.h"
-//#include "org/allbinary/graphics/form/TempHorizontalFormProcessor.h"
-//#include "org/allbinary/graphics/form/TempHorizontalItemIndexDx.h"
+#elif __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/VerticalFormProcessor.h")
+#include "org/allbinary/graphics/form/VerticalFormProcessor.h"
+#elif __has_include("VerticalFormProcessor.h")
+#include "VerticalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/VerticalItemIndexDx.h")
+#include "org/allbinary/graphics/form/VerticalItemIndexDx.h"
+#elif __has_include("VerticalItemIndexDx.h")
+#include "VerticalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/HorizontalFormProcessor.h")
+#include "org/allbinary/graphics/form/HorizontalFormProcessor.h"
+#elif __has_include("HorizontalFormProcessor.h")
+#include "HorizontalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/HorizontalItemIndexDx.h")
+#include "org/allbinary/graphics/form/HorizontalItemIndexDx.h"
+#elif __has_include("HorizontalItemIndexDx.h")
+#include "HorizontalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/TempHorizontalFormProcessor.h")
+#include "org/allbinary/graphics/form/TempHorizontalFormProcessor.h"
+#elif __has_include("TempHorizontalFormProcessor.h")
+#include "TempHorizontalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/TempHorizontalItemIndexDx.h")
+#include "org/allbinary/graphics/form/TempHorizontalItemIndexDx.h"
+#elif __has_include("TempHorizontalItemIndexDx.h")
+#include "TempHorizontalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
-
-
-ScrollCurrentSelectionForm::TempHorizontalFormProcessor::TempHorizontalFormProcessor(ScrollCurrentSelectionForm* scrollCurrentSelectionForm){
-this->scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollCurrentSelectionForm::TempHorizontalFormProcessor::process() -> void{
-this->scrollCurrentSelectionForm->processTempHorizontalForm();
-    
-this->scrollCurrentSelectionForm->processor= Processor::getInstance();
-    
-}
-
-
-ScrollCurrentSelectionForm::HorizontalFormProcessor::HorizontalFormProcessor(ScrollCurrentSelectionForm* scrollCurrentSelectionForm){
-this->scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollCurrentSelectionForm::HorizontalFormProcessor::process() -> void{
-this->scrollCurrentSelectionForm->processHorizontalForm();
-    
-this->scrollCurrentSelectionForm->processor= Processor::getInstance();
-    
-}
-
-
-ScrollCurrentSelectionForm::VerticalFormProcessor::VerticalFormProcessor(ScrollCurrentSelectionForm* scrollCurrentSelectionForm){
-this->scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollCurrentSelectionForm::VerticalFormProcessor::process() -> void{
-this->scrollCurrentSelectionForm->processVerticalForm();
-    
-this->scrollCurrentSelectionForm->processor= Processor::getInstance();
-    
-}
-
-
-ScrollCurrentSelectionForm::TempHorizontalItemIndexDx::TempHorizontalItemIndexDx(ScrollCurrentSelectionForm* scrollCurrentSelectionForm){
-this->scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollCurrentSelectionForm::TempHorizontalItemIndexDx::getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollCurrentSelectionForm->getXTempHorizontalForm(index, item, dx, dy);;
-    
-}
-
-
-ScrollCurrentSelectionForm::HorizontalItemIndexDx::HorizontalItemIndexDx(ScrollCurrentSelectionForm* scrollCurrentSelectionForm){
-this->scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollCurrentSelectionForm::HorizontalItemIndexDx::getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollCurrentSelectionForm->getXHorizontalForm(index, item, dx, dy);;
-    
-}
-
-
-ScrollCurrentSelectionForm::VerticalItemIndexDx::VerticalItemIndexDx(ScrollCurrentSelectionForm* scrollCurrentSelectionForm){
-this->scrollCurrentSelectionForm= scrollCurrentSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto ScrollCurrentSelectionForm::VerticalItemIndexDx::getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->scrollCurrentSelectionForm->getXVerticalForm(index, item, dx, dy);;
-    
-}
+#elif __has_include("FormType.h")
+#include "FormType.h"
+#endif
 
 
 ScrollCurrentSelectionForm::ScrollCurrentSelectionForm(std::string title, std::vector<ABCustomItem*> items, ItemPaintableFactory* formPaintableFactory, int32_t border, int32_t adjustedExtraBorder, bool moveForSmallScreen, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : ScrollSelectionForm(title, items, formPaintableFactory, border, adjustedExtraBorder, backgroundBasicColor, foregroundBasicColor), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), processor(Processor::getInstance()), preItemIndexDx(ItemIndexDx::getInstance()){
@@ -222,40 +158,40 @@ ScrollSelectionForm::init(rectangle, formType);
     FormTypeFactory* formTypeFactory = FormTypeFactory::getInstance();;
     
 
-                        if(formType == formTypeFactory->TEMP_HORIZONTAL_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->TEMP_HORIZONTAL_FORM)))
                         
                                     {
-                                    this->processor= javaInner(new TempHorizontalFormProcessor(this), this);
+                                    this->processor= new TempHorizontalFormProcessor(this);
     
-this->preItemIndexDx= javaInner(new TempHorizontalItemIndexDx(this), this);
+this->preItemIndexDx= new TempHorizontalItemIndexDx(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->HORIZONTAL_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->HORIZONTAL_FORM)))
                         
                                     {
-                                    this->processor= javaInner(new HorizontalFormProcessor(this), this);
+                                    this->processor= new HorizontalFormProcessor(this);
     
-this->preItemIndexDx= javaInner(new HorizontalItemIndexDx(this), this);
+this->preItemIndexDx= new HorizontalItemIndexDx(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->VERTICAL_CENTER_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->VERTICAL_CENTER_FORM)))
                         
                                     {
-                                    this->processor= javaInner(new VerticalFormProcessor(this), this);
+                                    this->processor= new VerticalFormProcessor(this);
     
-this->preItemIndexDx= javaInner(new VerticalItemIndexDx(this), this);
+this->preItemIndexDx= new VerticalItemIndexDx(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->NULL_FORM_TYPE)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->NULL_FORM_TYPE)))
                         
                                     {
                                     
@@ -299,7 +235,7 @@ this->dy= this->y;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -348,7 +284,7 @@ this->dy= this->y +(this->rectangle->getHeight()>>1);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -414,7 +350,6 @@ this->dx= ((this->rectangle->getWidth() -this->maxWidth) /2);
                         
                         
                         return this->getDiffX(item);;
-    
 }
 
 
@@ -426,7 +361,6 @@ this->dx= ((this->rectangle->getWidth() -this->maxWidth) /2);
                         
                         
                         return 0;
-    
 }
 
 
@@ -438,7 +372,6 @@ this->dx= ((this->rectangle->getWidth() -this->maxWidth) /2);
                         
                         
                         return this->getDiffX(item) +this->halfBorder;
-    
 }
 
 
@@ -450,7 +383,6 @@ this->dx= ((this->rectangle->getWidth() -this->maxWidth) /2);
                         
                         
                         return ((this->maxWidth -item->getMinimumWidth())>>1);
-    
 }
 
 
@@ -462,7 +394,6 @@ this->dx= ((this->rectangle->getWidth() -this->maxWidth) /2);
                         
                         
                         return this->dx;
-    
 }
 
 
@@ -474,7 +405,6 @@ this->dx= ((this->rectangle->getWidth() -this->maxWidth) /2);
                         
                         
                         return this->dy;
-    
 }
 
 
@@ -504,7 +434,7 @@ this->dx= ((this->rectangle->getWidth() -this->maxWidth) /2);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

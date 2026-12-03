@@ -62,10 +62,26 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DemoGameMidlet;
+        #if !__has_include("org/allbinary/game/midlet/DemoGameMidlet.h") && __has_include("DemoGameMidlet.h")
+#include "DemoGameMidlet.h"
+#else
+class DemoGameMidlet;
+#endif
+#if !__has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h") && __has_include("DemoGameMidletEvent.h")
+#include "DemoGameMidletEvent.h"
+#else
 class DemoGameMidletEvent;
+#endif
+#if !__has_include("org/allbinary/game/midlet/DemoGameMidletStateFactory.h") && __has_include("DemoGameMidletStateFactory.h")
+#include "DemoGameMidletStateFactory.h"
+#else
 class DemoGameMidletStateFactory;
+#endif
+#if !__has_include("org/allbinary/game/midlet/DemoGameMidletEventHandler.h") && __has_include("DemoGameMidletEventHandler.h")
+#include "DemoGameMidletEventHandler.h"
+#else
 class DemoGameMidletEventHandler;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

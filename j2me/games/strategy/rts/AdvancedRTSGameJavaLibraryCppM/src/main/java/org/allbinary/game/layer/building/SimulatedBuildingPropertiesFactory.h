@@ -62,7 +62,11 @@ template<typename T1, typename T2> class ABHashtable;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+#if !__has_include("org/allbinary/game/layer/building/BuildingLayer.h") && __has_include("BuildingLayer.h")
+#include "BuildingLayer.h"
+#else
 class BuildingLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -90,6 +94,7 @@ class SimulatedBuildingPropertiesFactory: public BuildingPropertiesFactory {
     public: ABHashtable<Object*, Object*>* getHashtable();
 
     public: TrackingEvent* getTrackingEvent(BuildingLayer* buildingLayer);
+
 
 };
 

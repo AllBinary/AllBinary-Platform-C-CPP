@@ -31,12 +31,6 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct GameKeyCompleteMotionGestureInputEventFactory GameKeyCompleteMotionGestureInputEventFactory;
 struct GameKeyCompleteMotionGestureInputEventFactory {
@@ -57,6 +51,13 @@ void GameKeyCompleteMotionGestureInputEventFactory_updateAll(GameKeyCompleteMoti
 void GameKeyCompleteMotionGestureInputEventFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyCompleteMotionGestureInputEventFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_MOTION_ACTION_GAMEKEYCOMPLETEMOTIONGESTUREINPUTEVENTFACTORY_H

@@ -44,4 +44,5 @@ void AbFileNativeUtil_staticInit(void);
 void AbFileNativeUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILENATIVEUTIL_H

@@ -39,4 +39,5 @@ static inline void AllBinarySensorListener_onSensorChange(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_INPUT_ALLBINARYSENSORLISTENER_H

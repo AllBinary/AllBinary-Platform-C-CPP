@@ -73,11 +73,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+        #if __has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h")
+#include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+#elif __has_include("GameConfigurationSingleton.h")
+#include "GameConfigurationSingleton.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#elif __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameOptionsForm.h")
 #include "org/allbinary/game/configuration/GameOptionsForm.h"
+#elif __has_include("GameOptionsForm.h")
+#include "GameOptionsForm.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationGauge.h")
 #include "org/allbinary/game/configuration/GameConfigurationGauge.h"
+#elif __has_include("GameConfigurationGauge.h")
+#include "GameConfigurationGauge.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+#elif __has_include("GameConfigurationCentral.h")
+#include "GameConfigurationCentral.h"
+#endif
 
 
 GameConfigurationUtil::GameConfigurationUtil() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()) {
@@ -93,7 +113,6 @@ GameConfigurationUtil* GameConfigurationUtil::instance = GameConfigurationUtil::
                         
                         
                         return GameConfigurationUtil::instance;
-    
 }
 
 
@@ -189,7 +208,7 @@ gameConfiguration->setValue(gameConfiguration->getDefaultValue());
     GameConfigurationCentral* gameConfigurationCentral = GameConfigurationCentral::getInstance();;
     
 
-                        if(gameConfiguration == gameConfigurationCentral->CHALLENGE_LEVEL)
+                        if((dynamic_cast<const void*>(gameConfiguration) == dynamic_cast<const void*>(gameConfigurationCentral->CHALLENGE_LEVEL)))
                         
                                     {
                                     this->logUtil->putF(this->commonStrings->START, this, "updateChallange");
@@ -208,7 +227,7 @@ gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->setValue(gameConfiguration->get
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -231,7 +250,7 @@ gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->setValue(gameConfiguration->get
     GameConfiguration* nextGameConfiguration = gameConfigurationSingleton->getInstanceByName(name);;
     
 
-                        if(nextGameConfiguration == gameConfigurationCentral->COLLIDE_DAMAGE)
+                        if((dynamic_cast<const void*>(nextGameConfiguration) == dynamic_cast<const void*>(gameConfigurationCentral->COLLIDE_DAMAGE)))
                         
                                     {
                                     gauge->setValue(JavaBoxes::value<int32_t>(gameConfigurationCentral->COLLIDE_DAMAGE->getValue()) -JavaBoxes::value<int32_t>(gameConfiguration->getMinValue()));
@@ -240,7 +259,7 @@ gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->setValue(gameConfiguration->get
                                     }
                                 
                              else 
-                        if(nextGameConfiguration == gameConfigurationCentral->DURABILITY_CHALLENGE_LEVEL)
+                        if((dynamic_cast<const void*>(nextGameConfiguration) == dynamic_cast<const void*>(gameConfigurationCentral->DURABILITY_CHALLENGE_LEVEL)))
                         
                                     {
                                     gauge->setValue(JavaBoxes::value<int32_t>(gameConfigurationCentral->DURABILITY_CHALLENGE_LEVEL->getValue()) -JavaBoxes::value<int32_t>(gameConfiguration->getMinValue()));
@@ -249,7 +268,7 @@ gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->setValue(gameConfiguration->get
                                     }
                                 
                              else 
-                        if(nextGameConfiguration == gameConfigurationCentral->ATTACK_CHALLENGE_LEVEL)
+                        if((dynamic_cast<const void*>(nextGameConfiguration) == dynamic_cast<const void*>(gameConfigurationCentral->ATTACK_CHALLENGE_LEVEL)))
                         
                                     {
                                     gauge->setValue(JavaBoxes::value<int32_t>(gameConfigurationCentral->ATTACK_CHALLENGE_LEVEL->getValue()) -JavaBoxes::value<int32_t>(gameConfiguration->getMinValue()));
@@ -258,7 +277,7 @@ gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->setValue(gameConfiguration->get
                                     }
                                 
                              else 
-                        if(nextGameConfiguration == gameConfigurationCentral->SPEED_CHALLENGE_LEVEL)
+                        if((dynamic_cast<const void*>(nextGameConfiguration) == dynamic_cast<const void*>(gameConfigurationCentral->SPEED_CHALLENGE_LEVEL)))
                         
                                     {
                                     gauge->setValue(JavaBoxes::value<int32_t>(gameConfigurationCentral->SPEED_CHALLENGE_LEVEL->getValue()) -JavaBoxes::value<int32_t>(gameConfiguration->getMinValue()));
@@ -298,7 +317,6 @@ this->COMPETITION_VALUE= (this->COMPETITION_VALUE>>2);
                         
                         
                         return this->COMPETITION_VALUE;
-    
 }
 
 

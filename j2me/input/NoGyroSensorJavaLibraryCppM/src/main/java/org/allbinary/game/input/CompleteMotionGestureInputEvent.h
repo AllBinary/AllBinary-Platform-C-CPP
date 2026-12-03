@@ -82,6 +82,7 @@ public: CompleteMotionGestureInputEvent(std::string name, MotionGestureInput* mo
 
     public: MotionGestureInput* getMotionGestureInput();
 
+
 };
 
             

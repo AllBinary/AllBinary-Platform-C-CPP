@@ -101,7 +101,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h"
+        #if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h")
+#include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h"
+#elif __has_include("ScreenRepaintProcessorFactory.h")
+#include "ScreenRepaintProcessorFactory.h"
+#endif
 
 Object* CommandForm::NULL_COMMAND_FORM = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -122,7 +126,6 @@ Object* CommandForm::NULL_COMMAND_FORM = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<CommandForm*>(CommandForm::NULL_COMMAND_FORM);
-    
 }
 
 
@@ -182,7 +185,6 @@ this->repaintProcessor->process();
                         
                         
                         return 0;
-    
 }
 
 
@@ -201,7 +203,7 @@ Form::addCommand(command);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

@@ -57,7 +57,11 @@ class AllBinaryLayerFactoryInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class HealLayer;
+        #if !__has_include("org/allbinary/game/ag/layer/pickup/health/HealLayer.h") && __has_include("HealLayer.h")
+#include "HealLayer.h"
+#else
+class HealLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,6 +74,7 @@ public: HealLayerCircularStaticPool(AllBinaryLayerFactoryInterface* allbinaryLay
                 //@Throws(Exception.constructor)
             
     public: void visit(AllBinaryLayer* sourceLayerInterface);
+
 
 };
 

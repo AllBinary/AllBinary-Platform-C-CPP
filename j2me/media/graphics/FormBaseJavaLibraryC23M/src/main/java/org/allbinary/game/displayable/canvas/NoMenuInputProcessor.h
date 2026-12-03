@@ -111,4 +111,5 @@ void NoMenuInputProcessor_staticInit(void);
 void NoMenuInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NOMENUINPUTPROCESSOR_H

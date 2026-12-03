@@ -22,6 +22,7 @@ void NullWaitGameRunnable_register(void) {
     }
     registered = true;
     java_register_class("NullWaitGameRunnable", "GameRunnable");
+    java_register_method("NullWaitGameRunnable", "<new>", (void*) NullWaitGameRunnable_new);
 }
 
 void NullWaitGameRunnable_init(NullWaitGameRunnable* this) {

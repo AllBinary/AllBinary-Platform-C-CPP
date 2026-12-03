@@ -55,7 +55,11 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameType;
+        #if !__has_include("org/allbinary/game/GameType.h") && __has_include("GameType.h")
+#include "GameType.h"
+#else
+class GameType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

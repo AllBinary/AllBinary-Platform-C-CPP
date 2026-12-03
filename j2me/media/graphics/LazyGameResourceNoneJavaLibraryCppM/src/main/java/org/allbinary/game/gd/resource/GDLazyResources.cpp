@@ -74,7 +74,6 @@ GDLazyResources* GDLazyResources::instance = GDLazyResources::instance_owner();
                         
                         
                         return GDLazyResources::instance;
-    
 }
 
 

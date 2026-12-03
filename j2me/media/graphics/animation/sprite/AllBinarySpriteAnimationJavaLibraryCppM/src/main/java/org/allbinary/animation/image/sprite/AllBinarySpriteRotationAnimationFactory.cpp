@@ -83,8 +83,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h"
+        #if __has_include("org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h")
+#include "org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h"
+#elif __has_include("AllBinarySpriteRotationAnimation.h")
+#include "AllBinarySpriteRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/sprite/AllBinaryAdjustedSpriteRotationAnimation.h")
 #include "org/allbinary/animation/image/sprite/AllBinaryAdjustedSpriteRotationAnimation.h"
+#elif __has_include("AllBinaryAdjustedSpriteRotationAnimation.h")
+#include "AllBinaryAdjustedSpriteRotationAnimation.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -102,7 +110,6 @@ spriteRotationAnimationFactory->initWH(dx, dy);
                         
                         
                         return spriteRotationAnimationFactory;
-    
 }
 
 
@@ -116,7 +123,6 @@ spriteRotationAnimationFactory->initWH(dx, dy);
                         
                         
                         return AllBinarySpriteRotationAnimationFactory::createWHDY(image, 0, 0, animationBehaviorFactory);;
-    
 }
 
 
@@ -135,7 +141,6 @@ spriteRotationAnimationFactory->init(dx, dy);
                         
                         
                         return spriteRotationAnimationFactory;
-    
 }
 
 
@@ -154,7 +159,6 @@ spriteRotationAnimationFactory->init(dx, dy);
                         
                         
                         return spriteRotationAnimationFactory;
-    
 }
 
 
@@ -168,7 +172,6 @@ spriteRotationAnimationFactory->init(dx, dy);
                         
                         
                         return new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), (image->getHeight()>>2), (image->getHeight()>>2), 0, 0, animationBehaviorFactory);
-    
 }
 
 
@@ -182,7 +185,6 @@ spriteRotationAnimationFactory->init(dx, dy);
                         
                         
                         return new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), 0, 0, animationBehaviorFactory);
-    
 }
 
 
@@ -240,7 +242,6 @@ this->animationFactoryInitializationVisitor->dy +=  -this->animationFactoryIniti
                         
                         
                         return new AllBinaryAdjustedSpriteRotationAnimation(sprite, this->getImage(), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -252,7 +253,6 @@ this->animationFactoryInitializationVisitor->dy +=  -this->animationFactoryIniti
                         
                         
                         return new AllBinarySpriteRotationAnimation(sprite, this->getImage(), this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                         }
                             
@@ -269,7 +269,6 @@ this->animationFactoryInitializationVisitor->dy +=  -this->animationFactoryIniti
                         
                         
                         return this->getInstance(0);;
-    
 }
 
 

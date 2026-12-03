@@ -28,6 +28,7 @@ void BasicWeaponPartCircularPool_register(void) {
     }
     registered = true;
     java_register_class("BasicWeaponPartCircularPool", nullptr);
+    java_register_method("BasicWeaponPartCircularPool", "<new>", (void*) BasicWeaponPartCircularPool_new);
     java_register_method("BasicWeaponPartCircularPool", "init", (void*) BasicWeaponPartCircularPool_initMethod);
     java_register_method("BasicWeaponPartCircularPool", "getInstance", (void*) BasicWeaponPartCircularPool_getInstance);
 }

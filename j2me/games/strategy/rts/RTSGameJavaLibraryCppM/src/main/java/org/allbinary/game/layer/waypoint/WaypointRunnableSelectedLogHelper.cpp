@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/waypoint/WaypointRunnableLogHelper.h"
+#elif __has_include("WaypointRunnableLogHelper.h")
+#include "WaypointRunnableLogHelper.h"
+#endif
 
 
 WaypointRunnableSelectedLogHelper::WaypointRunnableSelectedLogHelper() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()) {
@@ -80,7 +84,6 @@ WaypointRunnableSelectedLogHelper* WaypointRunnableSelectedLogHelper::instanceC 
                         
                         
                         return WaypointRunnableSelectedLogHelper::instanceC;
-    
 }
 
 

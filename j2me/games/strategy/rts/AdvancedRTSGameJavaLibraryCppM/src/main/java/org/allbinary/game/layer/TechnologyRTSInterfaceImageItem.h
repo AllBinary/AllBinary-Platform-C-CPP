@@ -65,7 +65,11 @@ class PrimitiveLongUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RTSInterface;
+        #if !__has_include("org/allbinary/game/layer/RTSInterface.h") && __has_include("RTSInterface.h")
+#include "RTSInterface.h"
+#else
+class RTSInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -112,6 +116,7 @@ public: TechnologyRTSInterfaceImageItem(std::string label, Image* img, int32_t l
     public: void update();
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+
 
 };
 

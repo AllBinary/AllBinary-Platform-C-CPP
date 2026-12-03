@@ -25,6 +25,7 @@ void BasicCryptUtil_register(void) {
     }
     registered = true;
     java_register_class("BasicCryptUtil", nullptr);
+    java_register_method("BasicCryptUtil", "<new>", (void*) BasicCryptUtil_new);
     java_register_method("BasicCryptUtil", "getDecryptedInputStream", (void*) BasicCryptUtil_getDecryptedInputStream);
 }
 

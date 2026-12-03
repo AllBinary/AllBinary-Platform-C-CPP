@@ -97,6 +97,7 @@ public: BasePathFinderGraphVisitor(BasicGeographicMap* geographicMapInterface, i
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> std::string getInvalidReason(BoxValue graphPath) { return getInvalidReason(JavaBoxes::toObject(graphPath)); }
     public: template<typename BoxElement> std::string getInvalidReason(const std::vector<BoxElement>& graphPath) { return getInvalidReason(JavaBoxes::toObject(graphPath)); }
 
+
 };
 
             

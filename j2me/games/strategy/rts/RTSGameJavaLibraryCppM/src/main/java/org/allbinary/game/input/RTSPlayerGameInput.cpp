@@ -152,17 +152,61 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PlayerGameInput.h"
+        #if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#elif __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h")
 #include "org/allbinary/game/input/ScrollMapPlayerGameInput.h"
+#elif __has_include("ScrollMapPlayerGameInput.h")
+#include "ScrollMapPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#elif __has_include("SelectedRTSLayersPlayerGameInput.h")
+#include "SelectedRTSLayersPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/LayerPositionFinderInterface.h")
 #include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#elif __has_include("LayerPositionFinderInterface.h")
+#include "LayerPositionFinderInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#elif __has_include("SelectRTSLayerVisitorFactoryInterface.h")
+#include "SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerLeftGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerLeftGameInputProcessor.h"
+#elif __has_include("RTSPlayerLeftGameInputProcessor.h")
+#include "RTSPlayerLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerRightGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerRightGameInputProcessor.h"
+#elif __has_include("RTSPlayerRightGameInputProcessor.h")
+#include "RTSPlayerRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerFireGameInputProcessor.h")
 #include "org/allbinary/game/input/RTSPlayerFireGameInputProcessor.h"
+#elif __has_include("RTSPlayerFireGameInputProcessor.h")
+#include "RTSPlayerFireGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorUtil.h")
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#elif __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#endif
 
 
 RTSPlayerGameInput::RTSPlayerGameInput(AllBinaryGameCanvas* gameCanvas, BasicArrayList* inputList, int32_t playerInputId, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, LayerPositionFinderInterface* layerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface) : PlayerGameInput(inputList, new BasicArrayListD(), playerInputId), inputProcessorArray(std::vector<GameInputProcessor*>(InputFactory::getInstance()->MAX)), removeInputProcessorArray(std::vector<GameInputProcessor*>(InputFactory::getInstance()->MAX)), isSingleKeyProcessing(Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_REPEAT_PRESS) || Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_PRESS)), motionGestureInputList(new BasicArrayListD()), selectedRtsFormInput(NullRTSFormInputFactory::getInstance()){
@@ -303,7 +347,7 @@ GameInputProcessorUtil::init(this->removeInputProcessorArray);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -379,7 +423,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
     GeographicMapCellPosition* geographicMapCellPosition = geographicMapInterface->getCellPositionAtXYNoThrow(x, y);;
     
 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     SecondaryPlayerQueueFactory::getInstance()->add(SelectSound::getInstance());
@@ -388,7 +432,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
     AllBinaryLayer* layer = this->layerPositionFinderInterface->getLayerInterface(geographicMapCellPosition);;
     
 
-                        if(layer == AllBinaryLayer::NULL_ALLBINARY_LAYER)
+                        if((dynamic_cast<const void*>(layer) == dynamic_cast<const void*>(AllBinaryLayer::NULL_ALLBINARY_LAYER)))
                         
                                     {
                                     layer= CollidableDestroyableDamageableLayer::getNullInstance();
@@ -461,7 +505,7 @@ graphics->setColor(BasicColorFactory::getInstance()->GREEN->intValue());
                                     
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -480,7 +524,7 @@ graphics->drawRect(rtsLayer->getXP() -allBinaryTiledLayer->getXP(), rtsLayer->ge
                                     }
                                 
                              else 
-                        if(geographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(geographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -510,7 +554,6 @@ graphics->drawRect(point->getX() -allBinaryTiledLayer->getXP(), point->getY() -a
                         
                         
                         return this->selectedRTSLayerPlayerGameInput;
-    
 }
 
 
@@ -522,7 +565,6 @@ graphics->drawRect(point->getX() -allBinaryTiledLayer->getXP(), point->getY() -a
                         
                         
                         return this->selectedRtsFormInput;
-    
 }
 
 
@@ -542,7 +584,6 @@ this->selectedRtsFormInput= selectedRtsFormInput;
                         
                         
                         return this->rtsPlayerLayerInterface;
-    
 }
 
 
@@ -554,7 +595,6 @@ this->selectedRtsFormInput= selectedRtsFormInput;
                         
                         
                         return this->towerInfoPaintable;
-    
 }
 
 
@@ -566,7 +606,6 @@ this->selectedRtsFormInput= selectedRtsFormInput;
                         
                         
                         return this->motionGestureInputList;
-    
 }
 
 
@@ -578,7 +617,6 @@ this->selectedRtsFormInput= selectedRtsFormInput;
                         
                         
                         return this->gameCanvas;
-    
 }
 
 
@@ -590,7 +628,6 @@ this->selectedRtsFormInput= selectedRtsFormInput;
                         
                         
                         return this->isSingleKeyProcessing;
-    
 }
 
 
@@ -602,7 +639,6 @@ this->selectedRtsFormInput= selectedRtsFormInput;
                         
                         
                         return this->scrollPlayerGameInput;
-    
 }
 
 

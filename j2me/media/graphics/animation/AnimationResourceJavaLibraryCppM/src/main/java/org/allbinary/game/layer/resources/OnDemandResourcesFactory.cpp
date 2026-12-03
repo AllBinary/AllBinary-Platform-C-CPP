@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/resources/OnDemandResources.h"
+        #if __has_include("org/allbinary/game/layer/resources/OnDemandResources.h")
+#include "org/allbinary/game/layer/resources/OnDemandResources.h"
+#elif __has_include("OnDemandResources.h")
+#include "OnDemandResources.h"
+#endif
 
 
 OnDemandResourcesFactory::OnDemandResourcesFactory() {
@@ -68,7 +72,6 @@ OnDemandResourcesFactory::OnDemandResourcesFactory() {
                         
                         
                         return 0;
-    
 }
 
 
@@ -80,7 +83,6 @@ OnDemandResourcesFactory::OnDemandResourcesFactory() {
                         
                         
                         return OnDemandResources::NULL_ON_DEMAND_RESOURCES;
-    
 }
 
 

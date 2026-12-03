@@ -25,6 +25,7 @@ void FileFactory_register(void) {
     }
     registered = true;
     java_register_class("FileFactory", nullptr);
+    java_register_method("FileFactory", "<new>", (void*) FileFactory_new);
     java_register_method("FileFactory", "getInstance@2", (void*) FileFactory_getInstance2);
     java_register_method("FileFactory", "getInstance@3", (void*) FileFactory_getInstance3);
     java_register_method("FileFactory", "isFile", (void*) FileFactory_isFile);

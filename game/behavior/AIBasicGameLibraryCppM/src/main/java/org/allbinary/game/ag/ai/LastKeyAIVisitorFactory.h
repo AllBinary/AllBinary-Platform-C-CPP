@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LastKeyAIVisitor;
+        #if !__has_include("org/allbinary/game/ag/ai/LastKeyAIVisitor.h") && __has_include("LastKeyAIVisitor.h")
+#include "LastKeyAIVisitor.h"
+#else
+class LastKeyAIVisitor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

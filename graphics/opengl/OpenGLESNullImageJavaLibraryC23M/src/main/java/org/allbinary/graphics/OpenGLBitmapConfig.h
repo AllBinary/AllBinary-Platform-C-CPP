@@ -43,4 +43,5 @@ void OpenGLBitmapConfig_staticInit(void);
 void OpenGLBitmapConfig_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPCONFIG_H

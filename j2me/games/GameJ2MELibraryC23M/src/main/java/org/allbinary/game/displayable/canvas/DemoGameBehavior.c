@@ -41,6 +41,7 @@ void DemoGameBehavior_register(void) {
     }
     registered = true;
     java_register_class("DemoGameBehavior", nullptr);
+    java_register_method("DemoGameBehavior", "<new>", (void*) DemoGameBehavior_new);
     java_register_method("DemoGameBehavior", "init", (void*) DemoGameBehavior_initMethod);
     java_register_method("DemoGameBehavior", "pause", (void*) DemoGameBehavior_pause);
     java_register_method("DemoGameBehavior", "unPause", (void*) DemoGameBehavior_unPause);

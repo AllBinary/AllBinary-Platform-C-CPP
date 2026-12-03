@@ -32,12 +32,6 @@ typedef struct MotionGestureToMotionGestureActionAssociation MotionGestureToMoti
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct MotionGestureConfiguration MotionGestureConfiguration;
 struct MotionGestureConfiguration {
@@ -95,6 +89,13 @@ void MotionGestureConfiguration_setMouseButtonMask(MotionGestureConfiguration* t
 void MotionGestureConfiguration_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionGestureConfiguration_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"

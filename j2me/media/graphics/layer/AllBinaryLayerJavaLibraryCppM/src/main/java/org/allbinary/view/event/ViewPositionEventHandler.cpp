@@ -75,8 +75,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/event/ViewPositionEvent.h"
+        #if __has_include("org/allbinary/view/event/ViewPositionEvent.h")
+#include "org/allbinary/view/event/ViewPositionEvent.h"
+#elif __has_include("ViewPositionEvent.h")
+#include "ViewPositionEvent.h"
+#endif
+#if __has_include("org/allbinary/view/event/ViewPositionEventListenerInterface.h")
 #include "org/allbinary/view/event/ViewPositionEventListenerInterface.h"
+#elif __has_include("ViewPositionEventListenerInterface.h")
+#include "ViewPositionEventListenerInterface.h"
+#endif
 
 auto ViewPositionEventHandler::SINGLETON_owner() -> ViewPositionEventHandler* { static std::unique_ptr<ViewPositionEventHandler> value(new ViewPositionEventHandler()); return value.get(); }
 ViewPositionEventHandler* ViewPositionEventHandler::SINGLETON = ViewPositionEventHandler::SINGLETON_owner();
@@ -89,7 +97,6 @@ ViewPositionEventHandler* ViewPositionEventHandler::SINGLETON = ViewPositionEven
                         
                         
                         return ViewPositionEventHandler::SINGLETON;
-    
 }
 
 
@@ -132,7 +139,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

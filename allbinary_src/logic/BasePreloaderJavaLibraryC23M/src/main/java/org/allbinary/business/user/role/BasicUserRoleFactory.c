@@ -22,6 +22,7 @@ void BasicUserRoleFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicUserRoleFactory", nullptr);
+    java_register_method("BasicUserRoleFactory", "<new>", (void*) BasicUserRoleFactory_new);
 }
 
 static void BasicUserRoleFactory_initFields(BasicUserRoleFactory* this) {

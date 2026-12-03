@@ -103,6 +103,7 @@ public: template<typename BoxElement> MotionGestureEvent(const std::vector<BoxEl
 
     public: int32_t getId();
 
+
 };
 
             

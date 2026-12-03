@@ -116,8 +116,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#elif __has_include("OpenGLFeatureFactory.h")
+#include "OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#elif __has_include("OpenGLFeature.h")
+#include "OpenGLFeature.h"
+#endif
 
 Object* OpenGLConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -138,7 +146,6 @@ Object* OpenGLConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<OpenGLConfiguration*>(OpenGLConfiguration::instance);
-    
 }
 
 
@@ -531,7 +538,7 @@ PreLogUtil::put(JavaString::valueOf(this), this, this->commonStrings->INIT);
     bool modified = false;;
     
 
-                        if(gameFeature == openGLFeatureFactory->OPENGL)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL)))
                         
                                     {
                                     
@@ -571,7 +578,7 @@ modified= true;
                                     }
                                 
 
-                        if(gameFeature == openGLFeatureFactory->OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS || gameFeature == openGLFeatureFactory->OPENGL_AS_GAME_THREAD)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) || (dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL_AS_GAME_THREAD)))
                         
                                     {
                                     
@@ -596,7 +603,7 @@ modified= true;
                                     }
                                 
 
-                        if(gameFeature == openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory->IMAGE_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory->IMAGE_COLOR_DEPTH_8888)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444)) || (dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->IMAGE_COLOR_DEPTH_565)) || (dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->IMAGE_COLOR_DEPTH_8888)))
                         
                                     {
                                     
@@ -614,7 +621,7 @@ modified= true;
                         
                                     {
                                     
-                        if(gameFeature == openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->IMAGE_COLOR_DEPTH_4444)))
                         
                                     {
                                     this->setColor(openGLFeatureFactory->OPENGL_COLOR_DEPTH_4444);
@@ -623,7 +630,7 @@ modified= true;
                                     }
                                 
                              else 
-                        if(gameFeature == openGLFeatureFactory->IMAGE_COLOR_DEPTH_565)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->IMAGE_COLOR_DEPTH_565)))
                         
                                     {
                                     this->setColor(openGLFeatureFactory->OPENGL_COLOR_DEPTH_565);
@@ -632,7 +639,7 @@ modified= true;
                                     }
                                 
                              else 
-                        if(gameFeature == openGLFeatureFactory->IMAGE_COLOR_DEPTH_8888)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->IMAGE_COLOR_DEPTH_8888)))
                         
                                     {
                                     this->setColor(openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888);
@@ -655,7 +662,7 @@ modified= true;
                                     }
                                 
 
-                        if(gameFeature == openGLFeatureFactory->OPENGL_COLOR_DEPTH_4444 || gameFeature == openGLFeatureFactory->OPENGL_COLOR_DEPTH_565 || gameFeature == openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL_COLOR_DEPTH_4444)) || (dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL_COLOR_DEPTH_565)) || (dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL_COLOR_DEPTH_8888)))
                         
                                     {
                                     
@@ -680,7 +687,7 @@ modified= true;
                                     }
                                 
 
-                        if(gameFeature == openGLFeatureFactory->OPENGL_AUTO_SELECT || gameFeature == openGLFeatureFactory->OPENGL_MINIMUM)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL_AUTO_SELECT)) || (dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(openGLFeatureFactory->OPENGL_MINIMUM)))
                         
                                     {
                                     
@@ -723,7 +730,6 @@ this->opengl= opengl;
                         
                         
                         return this->opengl;
-    
 }
 
 
@@ -741,7 +747,6 @@ this->imageColor= imageColor;
                         
                         
                         return this->imageColor;
-    
 }
 
 
@@ -759,7 +764,6 @@ this->color= color;
                         
                         
                         return this->color;
-    
 }
 
 
@@ -777,7 +781,6 @@ this->versionSelector= versionSelector;
                         
                         
                         return this->versionSelector;
-    
 }
 
 
@@ -795,7 +798,6 @@ this->type= type;
                         
                         
                         return this->type;
-    
 }
 
 
@@ -833,7 +835,6 @@ stringBuffer->append(stringUtil->toString(this->getColor()));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

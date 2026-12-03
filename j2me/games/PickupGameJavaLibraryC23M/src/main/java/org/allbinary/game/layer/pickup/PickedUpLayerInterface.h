@@ -65,4 +65,5 @@ static inline void PickedUpLayerInterface_setPickedUp(void* this) {
 #define PickedUpLayerInterface_getType LayerInterface_getType
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACE_H

@@ -84,7 +84,6 @@ TileLayerPositionIntoViewPosition::TileLayerPositionIntoViewPosition() : ViewPos
                         
                         
                         return ViewPosition::getX() -this->tiledLayer->getXP();
-    
 }
 
 
@@ -96,7 +95,6 @@ TileLayerPositionIntoViewPosition::TileLayerPositionIntoViewPosition() : ViewPos
                         
                         
                         return ViewPosition::getY() -this->tiledLayer->getYP();
-    
 }
 
 
@@ -108,7 +106,6 @@ TileLayerPositionIntoViewPosition::TileLayerPositionIntoViewPosition() : ViewPos
                         
                         
                         return ViewPosition::getZ() -this->tiledLayer->getZP();
-    
 }
 
 

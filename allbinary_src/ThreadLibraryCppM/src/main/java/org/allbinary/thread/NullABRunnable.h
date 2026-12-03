@@ -70,6 +70,7 @@ class NullABRunnable: public ABRunnable {
 
     public: bool isRunning();
 
+
 };
 
             

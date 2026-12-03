@@ -81,7 +81,6 @@ ShaderUpdater* ShaderUpdater::instance = ShaderUpdater::instance_owner();
                         
                         
                         return ShaderUpdater::instance;
-    
 }
 
 

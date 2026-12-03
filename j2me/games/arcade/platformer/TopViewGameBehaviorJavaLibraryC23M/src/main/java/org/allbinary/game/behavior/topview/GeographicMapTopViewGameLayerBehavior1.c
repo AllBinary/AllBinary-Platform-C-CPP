@@ -170,7 +170,7 @@ void GeographicMapTopViewGameLayerBehavior1_gravity(GeographicMapTopViewGameLaye
             if (!hasSolidBlock) {
                 GravityUtil_process(this->gravityUtil, velocityProperties, this->gravityUtil->GAME_GRAVITY_VELOCITY);
                 VelocityProperties_limitXYToForwardAndReverseMaxVelocity(velocityProperties);
-                GeographicMapTopViewGameLayerBehavior1_gravity(this);
+                TopViewGameLayerBehavior_gravity((void*) this);
             } else {
             }
         }
@@ -202,7 +202,7 @@ static GeographicMapCellPosition* GeographicMapTopViewGameLayerBehavior1_getRigh
 
 
 // throws Exception
-GeographicMapCellPosition* GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) {
+GeographicMapCellPosition* (GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) {
         GeographicMapCellPosition* geographicMapCellPosition = GeographicMapTopViewGameLayerBehavior1_getPosition(this, geographicMapInterfaceArray, layer, x, y);
         if (this->previousGeographicMapCellPosition != geographicMapCellPosition && geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             GeographicMapCellPosition* possibleStepGeographicMapCellPosition = geographicMapCellPosition;
@@ -226,7 +226,7 @@ GeographicMapCellPosition* GeographicMapTopViewGameLayerBehavior1_getGeographicM
 
 
 // throws Exception
-void GeographicMapTopViewGameLayerBehavior1_moveAndLand(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) {
+void (GeographicMapTopViewGameLayerBehavior1_moveAndLand)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, GeographicMapCellPosition* geographicMapCellPosition, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) {
         if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             TopViewCharacterInterface* topViewCharacterInterface = (((TopViewCharacterInterface*) layer));
             TopViewCharacterInterface_terrainMove(topViewCharacterInterface, geographicMapInterfaceArray, geographicMapCellTypeArray, x, y);
@@ -236,7 +236,7 @@ void GeographicMapTopViewGameLayerBehavior1_moveAndLand(GeographicMapTopViewGame
 
 
 // throws Exception
-bool GeographicMapTopViewGameLayerBehavior1_move(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) {
+bool (GeographicMapTopViewGameLayerBehavior1_move)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer, int32_t x, int32_t y) {
         GeographicMapCellPosition* geographicMapCellPosition = GeographicMapTopViewGameLayerBehavior1_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation(this, geographicMapInterfaceArray, geographicMapCellTypeArray, velocityProperties, layer, x, y);
         GeographicMapTopViewGameLayerBehavior1_moveAndLand(this, geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition, velocityProperties, layer, x, y);
         if (geographicMapCellPosition == (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
@@ -248,7 +248,7 @@ bool GeographicMapTopViewGameLayerBehavior1_move(GeographicMapTopViewGameLayerBe
 
 
 // throws Exception
-void GeographicMapTopViewGameLayerBehavior1_left(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) {
+void (GeographicMapTopViewGameLayerBehavior1_left)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) {
         GeographicMapCellPosition* geographicMapCellPosition = GeographicMapTopViewGameLayerBehavior1_getLeftPosition(this, geographicMapInterfaceArray, layer);
         if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             GeographicMapCellPosition* possibleStepGeographicMapCellPosition = BasicGeographicMapCellPositionFactory_getAt(BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterfaceArray[0]), CellPosition_getColumn(geographicMapCellPosition), CellPosition_getRow(geographicMapCellPosition) - 1);
@@ -270,7 +270,7 @@ void GeographicMapTopViewGameLayerBehavior1_left(GeographicMapTopViewGameLayerBe
 
 
 // throws Exception
-void GeographicMapTopViewGameLayerBehavior1_right(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) {
+void (GeographicMapTopViewGameLayerBehavior1_right)(GeographicMapTopViewGameLayerBehavior1* this, BasicGeographicMap** geographicMapInterfaceArray, GeographicMapCellType** geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer) {
         GeographicMapCellPosition* geographicMapCellPosition = GeographicMapTopViewGameLayerBehavior1_getRightPosition(this, geographicMapInterfaceArray, layer);
         if (geographicMapCellPosition != (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION)) {
             GeographicMapCellPosition* possibleStepGeographicMapCellPosition = BasicGeographicMapCellPositionFactory_getAt(BasicGeographicMap_getGeographicMapCellPositionFactory(geographicMapInterfaceArray[0]), CellPosition_getColumn(geographicMapCellPosition), CellPosition_getRow(geographicMapCellPosition) - 1);

@@ -52,8 +52,16 @@ class AllBinaryLayer;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+#if !__has_include("org/allbinary/game/collision/CollisionTypeFactory.h") && __has_include("CollisionTypeFactory.h")
+#include "CollisionTypeFactory.h"
+#else
 class CollisionTypeFactory;
+#endif
+#if !__has_include("org/allbinary/game/collision/CollisionType.h") && __has_include("CollisionType.h")
+#include "CollisionType.h"
+#else
 class CollisionType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -64,6 +72,7 @@ class CollidableAlwaysPickupNeverCollideBehavior: public CollidableNeverCollideB
 public: CollidableAlwaysPickupNeverCollideBehavior();
 
     public: CollisionType* getCollisionTypeWith(AllBinaryLayer* layerInterface);
+
 
 };
 

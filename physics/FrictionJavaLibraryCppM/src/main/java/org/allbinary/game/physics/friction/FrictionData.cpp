@@ -68,7 +68,6 @@ FrictionData::FrictionData(){
                         
                         
                         return FrictionData::FRICTION_DENOMINATOR;
-    
 }
 
 

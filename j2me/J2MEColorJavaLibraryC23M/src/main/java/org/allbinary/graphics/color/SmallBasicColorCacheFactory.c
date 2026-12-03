@@ -30,6 +30,7 @@ void SmallBasicColorCacheFactory_register(void) {
     }
     registered = true;
     java_register_class("SmallBasicColorCacheFactory", nullptr);
+    java_register_method("SmallBasicColorCacheFactory", "<new>", (void*) SmallBasicColorCacheFactory_new);
     java_register_method("SmallBasicColorCacheFactory", "add", (void*) SmallBasicColorCacheFactory_add);
     java_register_method("SmallBasicColorCacheFactory", "getAndOrCreate", (void*) SmallBasicColorCacheFactory_getAndOrCreate);
 }
@@ -73,7 +74,7 @@ BasicColor* SmallBasicColorCacheFactory_getAndOrCreate(SmallBasicColorCacheFacto
                 return this->BASIC_COLOR_ARRAY[index];
             }
         }
-        int32_t ALPHA_MASK = 0xFF000000;
+        int32_t ALPHA_MASK = ((int32_t) 0xFF000000u);
         basicColor = BasicColorFactory_createInstanceAN(BasicColorFactory_getInstance(), colorAsInt & ALPHA_MASK, colorAsInt & 0x00FFFFFF, StringUtil_getInstance()->EMPTY_STRING);
         SmallBasicColorCacheFactory_add(this, basicColor);
         return basicColor;

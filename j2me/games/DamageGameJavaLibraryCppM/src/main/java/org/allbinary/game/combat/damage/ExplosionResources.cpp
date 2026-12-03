@@ -66,7 +66,6 @@ ExplosionResources* ExplosionResources::instance = ExplosionResources::instance_
                         
                         
                         return ExplosionResources::instance;
-    
 }
 
 

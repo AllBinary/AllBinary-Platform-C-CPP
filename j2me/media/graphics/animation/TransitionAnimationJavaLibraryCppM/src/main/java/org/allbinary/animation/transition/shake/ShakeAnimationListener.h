@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ShakeEvent;
+        #if !__has_include("org/allbinary/animation/transition/shake/ShakeEvent.h") && __has_include("ShakeEvent.h")
+#include "ShakeEvent.h"
+#else
+class ShakeEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -91,10 +91,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/os/NoOperatingSystem.h"
+        #if __has_include("org/allbinary/logic/system/os/NoOperatingSystem.h")
+#include "org/allbinary/logic/system/os/NoOperatingSystem.h"
+#elif __has_include("NoOperatingSystem.h")
+#include "NoOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+#elif __has_include("GenericOperatingSystem.h")
+#include "GenericOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/OperatingSystems.h")
 #include "org/allbinary/logic/system/os/OperatingSystems.h"
+#elif __has_include("OperatingSystems.h")
+#include "OperatingSystems.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/SystemProperties.h")
 #include "org/allbinary/logic/system/os/SystemProperties.h"
+#elif __has_include("SystemProperties.h")
+#include "SystemProperties.h"
+#endif
 
 auto OperatingSystemFactory::instance_owner() -> OperatingSystemFactory* { static std::unique_ptr<OperatingSystemFactory> value(new OperatingSystemFactory()); return value.get(); }
 OperatingSystemFactory* OperatingSystemFactory::instance = OperatingSystemFactory::instance_owner();
@@ -107,7 +123,6 @@ OperatingSystemFactory* OperatingSystemFactory::instance = OperatingSystemFactor
                         
                         
                         return OperatingSystemFactory::instance;
-    
 }
 
 
@@ -222,7 +237,6 @@ this->logUtil->putL(log);
                         
                         
                         return this->genericOperatingSystem;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -243,7 +257,6 @@ this->logUtil->putL(log);
                         
                         
                         return NoOperatingSystem::NO_OPERATING_SYSTEM;
-    
 }
 
 }

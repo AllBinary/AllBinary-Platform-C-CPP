@@ -27,6 +27,7 @@ void BasicMotionGesturesHandler_register(void) {
     }
     registered = true;
     java_register_class("BasicMotionGesturesHandler", "BasicEventHandler");
+    java_register_method("BasicMotionGesturesHandler", "<new>", (void*) BasicMotionGesturesHandler_new);
     java_register_method("BasicMotionGesturesHandler", "process", (void*) BasicMotionGesturesHandler_process);
 }
 

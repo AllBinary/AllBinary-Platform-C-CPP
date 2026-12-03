@@ -18,6 +18,7 @@ void ResourceInitialization_register(void) {
     }
     registered = true;
     java_register_class("ResourceInitialization", "Init");
+    java_register_method("ResourceInitialization", "<new>", (void*) ResourceInitialization_new);
 }
 
 void ResourceInitialization_init(ResourceInitialization* this) {

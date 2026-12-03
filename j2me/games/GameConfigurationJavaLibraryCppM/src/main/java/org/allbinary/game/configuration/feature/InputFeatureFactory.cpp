@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/InputFeature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/InputFeature.h")
+#include "org/allbinary/game/configuration/feature/InputFeature.h"
+#elif __has_include("InputFeature.h")
+#include "InputFeature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
+#elif __has_include("Features.h")
+#include "Features.h"
+#endif
 
 auto InputFeatureFactory::instance_owner() -> InputFeatureFactory* { static std::unique_ptr<InputFeatureFactory> value(new InputFeatureFactory()); return value.get(); }
 InputFeatureFactory* InputFeatureFactory::instance = InputFeatureFactory::instance_owner();
@@ -68,7 +76,6 @@ InputFeatureFactory* InputFeatureFactory::instance = InputFeatureFactory::instan
                         
                         
                         return InputFeatureFactory::instance;
-    
 }
 
 
@@ -91,7 +98,6 @@ InputFeatureFactory::InputFeatureFactory() : REMOVE_DUPLICATE_KEY_PRESSES(new In
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -103,7 +109,6 @@ InputFeatureFactory::InputFeatureFactory() : REMOVE_DUPLICATE_KEY_PRESSES(new In
                         
                         
                         return false;
-    
 
                         }
                             

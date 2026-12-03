@@ -37,7 +37,7 @@
             #include "java/lang/Exception.h"
         
 class BasicHudFactory;
-class BasicColorFactory;
+
 class LogUtil;
 class CommonStrings;
 
@@ -58,7 +58,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+        #if !__has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h") && __has_include("GameNotificationHud.h")
+#include "GameNotificationHud.h"
+#else
+class GameNotificationHud;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/hud/basic/notification/NoGameGameNotificationHud.h") && __has_include("NoGameGameNotificationHud.h")
+#include "NoGameGameNotificationHud.h"
+#else
+class NoGameGameNotificationHud;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -94,9 +103,7 @@ private: NoGameNotificationHudSingleton();
         #if __has_include(<org/allbinary/game/graphics/hud/BasicHudFactory.h>)
 #include <org/allbinary/game/graphics/hud/BasicHudFactory.h>
 #endif
-#if __has_include(<org/allbinary/graphics/color/BasicColorFactory.h>)
-#include <org/allbinary/graphics/color/BasicColorFactory.h>
-#endif
+
 #if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
 #include <org/allbinary/logic/communication/log/LogUtil.h>
 #endif
@@ -105,6 +112,9 @@ private: NoGameNotificationHudSingleton();
 #endif
 #if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h")
 #include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/NoGameGameNotificationHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/notification/NoGameGameNotificationHud.h"
 #endif
 
         #endif

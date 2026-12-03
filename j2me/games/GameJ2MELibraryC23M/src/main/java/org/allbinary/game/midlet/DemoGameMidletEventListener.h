@@ -53,4 +53,5 @@ static inline void DemoGameMidletEventListener_onDemoGameMidletEvent(void* this,
 #define DemoGameMidletEventListener_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETEVENTLISTENER_H

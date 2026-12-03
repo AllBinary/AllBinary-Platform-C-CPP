@@ -72,11 +72,15 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+        #if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
+#include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+#elif __has_include("MotionGestureEvent.h")
+#include "MotionGestureEvent.h"
+#endif
 
 
 MotionEventFactory::MotionEventFactory(Object* source, int32_t id){
-this->source= source;
+this->source= JavaBoxes::toObject(source);
     
 this->id= id;
     
@@ -93,7 +97,7 @@ MotionEventFactory::index= TouchMotionGestureFactory::getInstance()->LAST_MOTION
     Input* input = inputFactory->getInstanceById(MotionEventFactory::index++);;
     
 
-                        if(input == inputFactory->NO_INPUT)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(inputFactory->NO_INPUT)))
                         
                                     {
                                     
@@ -103,7 +107,6 @@ MotionEventFactory::index= TouchMotionGestureFactory::getInstance()->LAST_MOTION
                         
                         
                         return new MotionGestureEvent(this->source, this->id, dynamic_cast<MotionGestureInput*>(TouchMotionGestureFactory::getInstance()->NO_MOTION));
-    
 
                                     }
                                 
@@ -115,7 +118,6 @@ MotionEventFactory::index= TouchMotionGestureFactory::getInstance()->LAST_MOTION
                         
                         
                         return new MotionGestureEvent(this->source, this->id, dynamic_cast<MotionGestureInput*>(input));
-    
 
                         }
                             

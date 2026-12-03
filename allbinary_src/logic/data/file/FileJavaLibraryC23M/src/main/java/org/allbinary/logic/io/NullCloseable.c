@@ -21,6 +21,7 @@ void NullCloseable_register(void) {
     }
     registered = true;
     java_register_class("NullCloseable", nullptr);
+    java_register_method("NullCloseable", "<new>", (void*) NullCloseable_new);
     java_register_method("NullCloseable", "close", (void*) NullCloseable_close);
 }
 

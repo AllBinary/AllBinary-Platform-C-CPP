@@ -27,13 +27,7 @@
 #include "allbinary_java.h"
 typedef struct Command Command;
 typedef struct LogUtil LogUtil;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
 // #include "org/allbinary/J2MEUtil.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct HighScoreCommandsBaseFactory HighScoreCommandsBaseFactory;
 struct HighScoreCommandsBaseFactory {
@@ -55,6 +49,13 @@ int32_t HighScoreCommandsBaseFactory_getIndex(HighScoreCommandsBaseFactory* this
 void HighScoreCommandsBaseFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoreCommandsBaseFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSBASEFACTORY_H

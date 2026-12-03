@@ -63,9 +63,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/J2MEKeyFactory.h"
+        #if __has_include("org/allbinary/game/input/J2MEKeyFactory.h")
+#include "org/allbinary/game/input/J2MEKeyFactory.h"
+#elif __has_include("J2MEKeyFactory.h")
+#include "J2MEKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
+#elif __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 
 
 J2MEGameInputMapping::J2MEGameInputMapping() : PersistentInputMapping(GamePersistanceStrings::getInstance()->SAVED_INPUT_CONFIGURATION_RECORD_ID){
@@ -103,7 +115,7 @@ this->save(abeClientInformation);
 
     auto J2MEGameInputMapping::isDelete(Input* input) -> bool{
 
-                        if(input == GameKeyFactory::getInstance()->GAME_D)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(GameKeyFactory::getInstance()->GAME_D)))
                         
                                     {
                                     
@@ -113,7 +125,6 @@ this->save(abeClientInformation);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -125,7 +136,6 @@ this->save(abeClientInformation);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -140,7 +150,6 @@ this->save(abeClientInformation);
                         
                         
                         return false;
-    
 }
 
 

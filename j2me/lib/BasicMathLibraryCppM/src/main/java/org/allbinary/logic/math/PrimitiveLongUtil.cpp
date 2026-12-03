@@ -67,8 +67,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
+        #if __has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h")
+#include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
+#elif __has_include("PrimitiveLongSingleton.h")
+#include "PrimitiveLongSingleton.h"
+#endif
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
 #include "org/allbinary/logic/math/MathUtil.h"
+#elif __has_include("MathUtil.h")
+#include "MathUtil.h"
+#endif
 
 
     auto PrimitiveLongUtil::createPowerOfTen(int32_t powerOfTen) -> PrimitiveLongUtil*{
@@ -97,7 +105,6 @@ logUtil->put(commonStrings->EXCEPTION, primitiveLongUtil, commonStrings->CONSTRU
                         
                         
                         return primitiveLongUtil;
-    
 }
 
 
@@ -127,7 +134,6 @@ this->charArray= std::vector<char>(this->maxDigits);
                         
                         
                         return this->primitiveLongSingleton->NUMBER_CHAR_ARRAYS[value];
-    
 
                                     }
                                 
@@ -144,7 +150,6 @@ this->charArray= std::vector<char>(this->maxDigits);
                         
                         
                         return this->primitiveLongSingleton->UNK;
-    
 
                                     }
                                 
@@ -198,7 +203,6 @@ this->setCurrentTotalDigits(index);
                         
                         
                         return this->charArray;
-    
 }
 
 
@@ -216,7 +220,6 @@ this->currentTotalDigits= currentTotalDigits;
                         
                         
                         return this->currentTotalDigits;
-    
 }
 
 
@@ -228,7 +231,6 @@ this->currentTotalDigits= currentTotalDigits;
                         
                         
                         return this->maxDigits;
-    
 }
 
 

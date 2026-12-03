@@ -62,6 +62,7 @@ class CenterViewPositionFactory: public CenterStaticViewPositionFactory {
             
     public: CenterViewPositionFactory();
         
+
 };
 
             

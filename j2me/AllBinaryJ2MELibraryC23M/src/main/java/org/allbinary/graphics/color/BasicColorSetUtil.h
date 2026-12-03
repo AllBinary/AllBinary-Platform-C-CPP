@@ -51,4 +51,5 @@ void BasicColorSetUtil_staticInit(void);
 void BasicColorSetUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLORSETUTIL_H

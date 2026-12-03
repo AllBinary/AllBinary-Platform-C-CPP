@@ -47,9 +47,6 @@
 #include <javax/microedition/lcdui/Graphics.h>
 
       
-#include <org/allbinary/J2MEUtil.h>
-
-      
 #include <org/allbinary/game/GameInfo.h>
 
       
@@ -119,13 +116,7 @@
 #include <org/allbinary/string/CommonStrings.h>
 
       
-#include <org/allbinary/thread/ARunnable.h>
-
-      
 #include <org/allbinary/thread/SecondaryThreadPool.h>
-
-      
-#include <org/allbinary/logic/ABSystemWrapper.h>
 
       
 
@@ -146,7 +137,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/score/displayable/HighScoreRunnable.h")
+#include "org/allbinary/game/score/displayable/HighScoreRunnable.h"
+#elif __has_include("HighScoreRunnable.h")
+#include "HighScoreRunnable.h"
+#endif
+
 
 HighScoresCanvas::HighScoresCanvas(CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager, GameInfo* gameInfo, HighScoresPaintable* paintable, HighScoresFactoryInterface* highScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface* highScoresCanvasInputProcessorFactoryInterface) : GameCommandCanvas(commandListener, HighScoresCanvas::NAME, allBinaryGameLayerManager->getBackgroundBasicColor(), allBinaryGameLayerManager->getForegroundBasicColor()), paintable(NullPaintable::getInstance()), highScoreCommandsFactory(HighScoreCommandsFactory::getInstance()), waitPaintable(new SimpleTextPaintable(this->commonStrings->PLEASE_WAIT_FOR_SERVER, BasicColorFactory::getInstance()->WHITE)), highScoresHelper(new HighScoresHelperBase()), currentCommand(this->highScoreCommandsFactory->HIGH_SCORE_COMMANDS[0]){
 
@@ -172,7 +168,7 @@ this->getHighScoresPaintable()->setBasicColorP(allBinaryGameLayerManager->getFor
 this->colorFillPaintable= ColorFillPaintableFactory::getInstance()->getInstance(allBinaryGameLayerManager->getBackgroundBasicColor(), false);
     
 
-                        if(this->highScoresHelper->getHighScoresArray() == NoHighScoresFactory::getInstance()->NO_HIGH_SCORES)
+                        if(this->highScoresHelper->getHighScoresArray().size() == NoHighScoresFactory::getInstance()->NO_HIGH_SCORES.size())
                         
                                     {
                                     this->setPaintable(this->waitPaintable);
@@ -190,95 +186,6 @@ this->setPaintable(this->getHighScoresPaintable());
 
                         }
                             
-
-//inner=true member= isStatic=
-class HighScoreRunnable: public ARunnable {
-
-    HighScoresCanvas* highScoresCanvas;
-
-public: HighScoreRunnable(HighScoresCanvas* highScoresCanvas){
-this->highScoresCanvas= highScoresCanvas;
-    
-}
-
-
-    public: void run(){
-
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
-    
-
-    LogUtil* logUtil = LogUtil::getInstance();;
-    
-
-    HighScoresCanvas* highScoresCanvas = this->highScoresCanvas;;
-    
-
-        try {
-            
-    bool isHTML = J2MEUtil::isHTML();;
-    
-
-                        if(!isHTML)
-                        
-                                    {
-                                    
-        while(!highScoresCanvas->hasPainted)
-        {
-}
-
-highScoresCanvas->hasPainted= false;
-    
-
-                                    }
-                                
-
-    StringMaker* stringMaker = new StringMaker();;
-    
-
-    ABSystemWrapper* systemWrapper = ABSystemWrapper::getInstance();;
-    
-
-    int64_t currentTimeMillis = systemWrapper->currentTimeMillis();;
-    
-logUtil->putF(JavaString::valueOf(stringMaker->append("HighScoresCanvas - Request repaint to be sure: ")->appendlong(currentTimeMillis)), this, commonStrings->RUN);
-    
-highScoresCanvas->repaintBehavior->onChangeRepaint(highScoresCanvas);
-    
-
-                        if(!isHTML)
-                        
-                                    {
-                                    
-        while(!highScoresCanvas->hasPainted)
-        {
-}
-
-
-                                    }
-                                
-stringMaker->delete_(0, stringMaker->length());
-    
-logUtil->putF(JavaString::valueOf(stringMaker->append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")->appendlong(currentTimeMillis)), this, commonStrings->RUN);
-    
-highScoresCanvas->executeUpdate();
-    
-
-                //: 
-} catch(Exception& e) 
-            {
-logUtil->put(commonStrings->EXCEPTION, this, commonStrings->RUN, &e);
-    
-}
-
-}
-
-
-};
-
-            
-
-                    //Otherwise - statement - EmptyStmt
-
 SecondaryThreadPool::getInstance()->runTask(new HighScoreRunnable(this));
     
 }
@@ -355,7 +262,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->UP
                         
                         
                         return this->highScoresPaintable;
-    
 }
 
 
@@ -476,7 +382,6 @@ this->repaintBehavior->onChangeRepaint(this);
                         
                         
                         return this->gameInfo;
-    
 }
 
 

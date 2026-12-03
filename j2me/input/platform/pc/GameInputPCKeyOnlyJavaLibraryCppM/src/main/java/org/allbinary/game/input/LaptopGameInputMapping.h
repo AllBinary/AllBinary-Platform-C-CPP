@@ -52,7 +52,11 @@ class InputToGameKeyMapping;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/PCGameInputMapping.h"
+#if !__has_include("org/allbinary/game/input/LaptopDefaultGameInputMapping.h") && __has_include("LaptopDefaultGameInputMapping.h")
+#include "LaptopDefaultGameInputMapping.h"
+#else
 class LaptopDefaultGameInputMapping;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -65,6 +69,7 @@ class LaptopGameInputMapping: public PCGameInputMapping {
     public: LaptopGameInputMapping();
         
     /*protected*/ public: InputToGameKeyMapping* getDefault();
+
 
 };
 

@@ -45,6 +45,7 @@ static inline void TimeBaseInterface_setTimeBase(void* this, TimeBase* timeBase)
     ((__typeof__(((TimeBaseInterface*) nullptr)->setTimeBase)) java_method_of(this, "setTimeBase"))(this, timeBase);
 }
 
+
 #if __has_include("javax/microedition/media/TimeBase.h")
 #include "javax/microedition/media/TimeBase.h"
 #endif

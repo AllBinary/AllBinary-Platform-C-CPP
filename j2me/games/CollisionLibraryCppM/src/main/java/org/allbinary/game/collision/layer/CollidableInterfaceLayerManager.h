@@ -61,6 +61,7 @@ class CollidableInterfaceLayerManager: public LayerManager {
 
 public: CollidableInterfaceLayerManager();
 
+
 };
 
             

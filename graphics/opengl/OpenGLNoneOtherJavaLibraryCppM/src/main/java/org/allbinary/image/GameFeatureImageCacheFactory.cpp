@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/ImageCacheFactory.h"
+        #if __has_include("org/allbinary/image/ImageCacheFactory.h")
+#include "org/allbinary/image/ImageCacheFactory.h"
+#elif __has_include("ImageCacheFactory.h")
+#include "ImageCacheFactory.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"
+#elif __has_include("ImageCache.h")
+#include "ImageCache.h"
+#endif
 
 
 GameFeatureImageCacheFactory::GameFeatureImageCacheFactory() {
@@ -69,7 +77,6 @@ GameFeatureImageCacheFactory::GameFeatureImageCacheFactory() {
                         
                         
                         return ImageCacheFactory::getInstance();;
-    
 }
 
 

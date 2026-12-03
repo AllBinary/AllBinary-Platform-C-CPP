@@ -39,4 +39,5 @@ static inline void ResizableListenerInterface_onResizable(void* this, bool isRes
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_RESIZABLELISTENERINTERFACE_H

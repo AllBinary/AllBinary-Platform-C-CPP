@@ -81,8 +81,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+        #if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#elif __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
 
 
 MultiSelectPaintable::MultiSelectPaintable() : rootNameList(new BasicArrayListD()), totalCharArray(NullUtil::getInstance()->NULL_CHAR_ARRAY), rootNamesString(StringUtil::getInstance()->EMPTY_STRING), backgroundColor(BasicColorFactory::getInstance()->GREY->intValue()){
@@ -113,7 +121,7 @@ this->totalCharArray= this->getPrimitiveLongUtil()->getCharArray(size);
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -140,7 +148,7 @@ this->totalCharArray= this->getPrimitiveLongUtil()->getCharArray(size);
 
 
 
-
+        
                         for (
     int32_t index = this->rootNameList->size() -1;index >= 0; index--)
         {

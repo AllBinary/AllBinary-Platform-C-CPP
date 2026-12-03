@@ -136,6 +136,7 @@ public: AllBinaryMidlet();
 
     public: void commandAction(Command* command, Displayable* displayable);
 
+
 };
 
             

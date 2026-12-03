@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/RTSFormInput.h"
+        #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+#elif __has_include("RTSFormInput.h")
+#include "RTSFormInput.h"
+#endif
 
 
 NullRTSFormInputFactory::NullRTSFormInputFactory() {
@@ -73,7 +77,6 @@ RTSFormInput* NullRTSFormInputFactory::SINGLETON = NullRTSFormInputFactory::SING
                         
                         
                         return NullRTSFormInputFactory::SINGLETON;
-    
 }
 
 

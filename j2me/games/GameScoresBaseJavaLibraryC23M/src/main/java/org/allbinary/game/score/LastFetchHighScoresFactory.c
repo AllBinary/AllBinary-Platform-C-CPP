@@ -30,6 +30,7 @@ void LastFetchHighScoresFactory_register(void) {
     }
     registered = true;
     java_register_class("LastFetchHighScoresFactory", nullptr);
+    java_register_method("LastFetchHighScoresFactory", "<new>", (void*) LastFetchHighScoresFactory_new);
 }
 
 static void LastFetchHighScoresFactory_initFields(LastFetchHighScoresFactory* this) {

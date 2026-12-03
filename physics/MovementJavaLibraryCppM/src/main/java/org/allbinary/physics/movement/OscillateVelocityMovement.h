@@ -77,6 +77,7 @@ public: OscillateVelocityMovement(BasicDecimal* speedBasicDecimal, int32_t oscil
             
     public: void process(AllBinaryGameLayer* layer);
 
+
 };
 
             

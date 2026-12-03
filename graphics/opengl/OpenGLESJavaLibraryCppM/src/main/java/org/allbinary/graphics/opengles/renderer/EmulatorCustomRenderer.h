@@ -62,7 +62,11 @@ class PreLogUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RendererStrings;
+        #if !__has_include("org/allbinary/graphics/opengles/renderer/RendererStrings.h") && __has_include("RendererStrings.h")
+#include "RendererStrings.h"
+#else
+class RendererStrings;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

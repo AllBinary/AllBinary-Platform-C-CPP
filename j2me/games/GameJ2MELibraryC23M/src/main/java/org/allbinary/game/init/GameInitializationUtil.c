@@ -54,6 +54,7 @@ void GameInitializationUtil_register(void) {
     }
     registered = true;
     java_register_class("GameInitializationUtil", nullptr);
+    java_register_method("GameInitializationUtil", "<new>", (void*) GameInitializationUtil_new);
     java_register_method("GameInitializationUtil", "initDemo", (void*) GameInitializationUtil_initDemo);
     java_register_method("GameInitializationUtil", "initGame", (void*) GameInitializationUtil_initGame);
 }

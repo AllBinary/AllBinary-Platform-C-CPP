@@ -31,6 +31,7 @@ void IndexedBasicArrayListCache_register(void) {
     }
     registered = true;
     java_register_class("IndexedBasicArrayListCache", "BaseBasicArrayListCache");
+    java_register_method("IndexedBasicArrayListCache", "<new>", (void*) IndexedBasicArrayListCache_new);
     java_register_method("IndexedBasicArrayListCache", "init", (void*) IndexedBasicArrayListCache_initMethod);
     java_register_method("IndexedBasicArrayListCache", "getAt", (void*) IndexedBasicArrayListCache_getAt);
     java_register_method("IndexedBasicArrayListCache", "addDefault", (void*) IndexedBasicArrayListCache_addDefault);
@@ -81,7 +82,7 @@ void IndexedBasicArrayListCache_initMethod(IndexedBasicArrayListCache* this, int
 
 
 void* IndexedBasicArrayListCache_getAt(IndexedBasicArrayListCache* this, int32_t index) {
-        return this->base.list->objectArray[index];
+        return JAVA_BOX(this->base.list->objectArray[index]);
 }
 
 

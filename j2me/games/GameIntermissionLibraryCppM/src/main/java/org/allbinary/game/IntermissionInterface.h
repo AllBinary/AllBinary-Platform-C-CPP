@@ -51,7 +51,11 @@ class TimeDelayHelper;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class IntermissionEnableListenerInterface;
+        #if !__has_include("org/allbinary/game/IntermissionEnableListenerInterface.h") && __has_include("IntermissionEnableListenerInterface.h")
+#include "IntermissionEnableListenerInterface.h"
+#else
+class IntermissionEnableListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

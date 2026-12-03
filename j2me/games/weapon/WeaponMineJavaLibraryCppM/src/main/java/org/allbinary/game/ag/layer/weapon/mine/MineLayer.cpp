@@ -87,7 +87,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h"
+        #if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h")
+#include "org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h"
+#elif __has_include("MineWeaponResources.h")
+#include "MineWeaponResources.h"
+#endif
 
 
 MineLayer::MineLayer(ViewPositionBase* viewPosition) : SimpleWeaponLayer(MineLayer::NAME, RemoteInfo::REMOTE_INFO,  -1, NoMovementFactory::getInstance()->getMovmentInstance(), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(MineWeaponResources::getInstance()->RESOURCE)->getInstance(0), SimpleWeaponLayer::createDestroyed(), new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 10, 10), viewPosition), viewPositionEventHandler(ViewPositionEventHandler::getInstance()){
@@ -126,7 +130,6 @@ SimpleWeaponLayer::getDamage(damageType);
                         
                         
                         return this->getInitDamage();;
-    
 }
 
 

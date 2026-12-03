@@ -62,10 +62,26 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ThrustAIVisitorFactory;
+        #if !__has_include("org/allbinary/game/ag/ai/ThrustAIVisitorFactory.h") && __has_include("ThrustAIVisitorFactory.h")
+#include "ThrustAIVisitorFactory.h"
+#else
+class ThrustAIVisitorFactory;
+#endif
+#if !__has_include("org/allbinary/game/ag/ai/BasicProbabilityAIDataFactory.h") && __has_include("BasicProbabilityAIDataFactory.h")
+#include "BasicProbabilityAIDataFactory.h"
+#else
 class BasicProbabilityAIDataFactory;
+#endif
+#if !__has_include("org/allbinary/game/ag/ai/LastKeyAIVisitorFactory.h") && __has_include("LastKeyAIVisitorFactory.h")
+#include "LastKeyAIVisitorFactory.h"
+#else
 class LastKeyAIVisitorFactory;
+#endif
+#if !__has_include("org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h") && __has_include("DiveAndDirectionalTrackingAI.h")
+#include "DiveAndDirectionalTrackingAI.h"
+#else
 class DiveAndDirectionalTrackingAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

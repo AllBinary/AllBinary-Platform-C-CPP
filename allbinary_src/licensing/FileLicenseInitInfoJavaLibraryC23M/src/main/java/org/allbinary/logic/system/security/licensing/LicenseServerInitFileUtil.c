@@ -51,6 +51,7 @@ void LicenseServerInitFileUtil_register(void) {
     }
     registered = true;
     java_register_class("LicenseServerInitFileUtil", nullptr);
+    java_register_method("LicenseServerInitFileUtil", "<new>", (void*) LicenseServerInitFileUtil_new);
     java_register_method("LicenseServerInitFileUtil", "init", (void*) LicenseServerInitFileUtil_initMethod);
     java_register_method("LicenseServerInitFileUtil", "write", (void*) LicenseServerInitFileUtil_write);
 }

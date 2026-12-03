@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#elif __has_include("GeographicMapCellTypeFactory.h")
+#include "GeographicMapCellTypeFactory.h"
+#endif
 
 std::vector<GeographicMapCellType*> GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = {};
 auto GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_owner() -> GeographicMapCellType* { static std::unique_ptr<GeographicMapCellType> value(new GeographicMapCellType(Integer.MIN_VALUE, 0)); return value.get(); }
@@ -126,7 +130,6 @@ this->type= type;
                         
                         
                         return this->type;
-    
 }
 
 
@@ -138,7 +141,6 @@ this->type= type;
                         
                         
                         return JavaString::valueOf(SmallIntegerSingletonFactory::getInstance()->getAt(this->type));;
-    
 }
 
 

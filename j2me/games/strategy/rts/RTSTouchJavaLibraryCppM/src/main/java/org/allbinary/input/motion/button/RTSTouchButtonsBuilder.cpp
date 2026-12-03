@@ -66,10 +66,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+        #if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
+#include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#elif __has_include("BaseTouchInput.h")
+#include "BaseTouchInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchButtonsBuilder.h")
 #include "org/allbinary/input/motion/button/BasicTouchButtonsBuilder.h"
+#elif __has_include("BasicTouchButtonsBuilder.h")
+#include "BasicTouchButtonsBuilder.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder.h")
 #include "org/allbinary/input/motion/button/BuildingScrollTouchButtonsBuilder.h"
+#elif __has_include("BuildingScrollTouchButtonsBuilder.h")
+#include "BuildingScrollTouchButtonsBuilder.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/UpgradeDowngradeTouchButtonsBuilder.h")
 #include "org/allbinary/input/motion/button/UpgradeDowngradeTouchButtonsBuilder.h"
+#elif __has_include("UpgradeDowngradeTouchButtonsBuilder.h")
+#include "UpgradeDowngradeTouchButtonsBuilder.h"
+#endif
 
 
 RTSTouchButtonsBuilder::RTSTouchButtonsBuilder() : logUtil(LogUtil::getInstance()) {
@@ -96,7 +112,6 @@ list->addAllList((new UpgradeDowngradeTouchButtonsBuilder())->getList());
                         
                         
                         return list;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -110,7 +125,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CO
                         
                         
                         return BasicArrayListUtil::getInstance()->getImmutableInstance();;
-    
 }
 
 }

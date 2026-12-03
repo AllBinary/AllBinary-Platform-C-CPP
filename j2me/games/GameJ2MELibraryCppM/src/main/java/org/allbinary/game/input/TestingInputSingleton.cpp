@@ -89,11 +89,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameInputInterface.h"
+        #if __has_include("org/allbinary/game/input/GameInputInterface.h")
+#include "org/allbinary/game/input/GameInputInterface.h"
+#elif __has_include("GameInputInterface.h")
+#include "GameInputInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#elif __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorUtil.h")
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#elif __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#endif
+#if __has_include("org/allbinary/game/input/TestInputInterface.h")
 #include "org/allbinary/game/input/TestInputInterface.h"
+#elif __has_include("TestInputInterface.h")
+#include "TestInputInterface.h"
+#endif
 
 auto TestingInputSingleton::instance_owner() -> TestingInputSingleton* { static std::unique_ptr<TestingInputSingleton> value(new TestingInputSingleton()); return value.get(); }
 TestingInputSingleton* TestingInputSingleton::instance = TestingInputSingleton::instance_owner();
@@ -106,11 +126,10 @@ TestingInputSingleton* TestingInputSingleton::instance = TestingInputSingleton::
                         
                         
                         return TestingInputSingleton::instance;
-    
 }
 
 
-TestingInputSingleton::TestingInputSingleton() : AllBinaryGameLayer(StringUtil::getInstance()->EMPTY_STRING, RectangleFactory::SINGLETON, ViewPosition::getInstanceD()), inputProcessorArray(std::vector<GameInputProcessor*>(InputFactory::getInstance()->MAX)), paintable(NullPaintable::getInstance()){
+TestingInputSingleton::TestingInputSingleton() : AllBinaryGameLayer(StringUtil::getInstance()->EMPTY_STRING, RectangleFactory::SINGLETON, ViewPosition::getInstanceD()), inputProcessorArray(std::vector<GameInputProcessor*>(InputFactory::getInstance()->MAX)), testInputPaintable(NullPaintable::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -130,7 +149,7 @@ GameInputProcessorUtil::init(this->inputProcessorArray);
 
     TestInputInterface* testInputInterface = aTestInputInterface;;
     
-this->paintable= testInputInterface;
+this->testInputPaintable= testInputInterface;
     
 this->inputProcessorArray[Canvas::UP]= [&]() {
     static thread_local TestingInputSingleton* anonymousOuter0 = nullptr;
@@ -285,7 +304,7 @@ GameInputProcessorUtil::init(this->inputProcessorArray);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -312,7 +331,7 @@ this->getGameKeyEventList()->clear();
 
 
     auto TestingInputSingleton::paint(Graphics* graphics) -> void{
-this->paintable->paint(graphics);
+this->testInputPaintable->paint(graphics);
     
 }
 
@@ -325,7 +344,6 @@ this->paintable->paint(graphics);
                         
                         
                         return true;
-    
 }
 
 

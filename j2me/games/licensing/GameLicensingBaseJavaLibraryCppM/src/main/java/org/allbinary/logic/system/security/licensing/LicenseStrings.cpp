@@ -69,7 +69,6 @@ LicenseStrings* LicenseStrings::instance = LicenseStrings::instance_owner();
                         
                         
                         return LicenseStrings::instance;
-    
 }
 
 

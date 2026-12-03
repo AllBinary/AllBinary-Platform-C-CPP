@@ -34,9 +34,6 @@ typedef struct NoOperatingSystem NoOperatingSystem;
 typedef struct OperatingSystems OperatingSystems;
 typedef struct SystemProperties SystemProperties;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct LinuxOperatingSystemFactory LinuxOperatingSystemFactory;
 struct LinuxOperatingSystemFactory {
@@ -57,6 +54,10 @@ GenericOperatingSystem* LinuxOperatingSystemFactory_getOperatingSystemInstance(L
 void LinuxOperatingSystemFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LinuxOperatingSystemFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"

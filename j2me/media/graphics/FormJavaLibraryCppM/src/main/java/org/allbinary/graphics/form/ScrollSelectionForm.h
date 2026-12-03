@@ -72,30 +72,72 @@ class CommonStrings;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/PaintableForm.h"
+#if !__has_include("org/allbinary/graphics/form/ItemPaintableFactory.h") && __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#else
 class ItemPaintableFactory;
-#include "org/allbinary/graphics/form/ItemIndexPaintable.h"
-#include "org/allbinary/graphics/form/ItemIndexDx.h"
+#endif
+#if !__has_include("org/allbinary/graphics/form/ItemIndexPaintable.h") && __has_include("ItemIndexPaintable.h")
+#include "ItemIndexPaintable.h"
+#else
+class ItemIndexPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ItemIndexDx.h") && __has_include("ItemIndexDx.h")
+#include "ItemIndexDx.h"
+#else
+class ItemIndexDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ItemPaintable.h") && __has_include("ItemPaintable.h")
+#include "ItemPaintable.h"
+#else
 class ItemPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormTypeFactory.h") && __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#else
 class FormTypeFactory;
-//class ScrollSelectionFormTempHorizontalPaintable;
-//class ScrollSelectionFormTempHorizontalDx;
-//class ScrollSelectionFormVerticalPaintable;
-//class ScrollSelectionFormVericalDx;
-//class ScrollSelectionFormHorizontalPaintable;
-//class ScrollSelectionFormHorizontalDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h") && __has_include("ScrollSelectionFormTempHorizontalPaintable.h")
+#include "ScrollSelectionFormTempHorizontalPaintable.h"
+#else
+class ScrollSelectionFormTempHorizontalPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h") && __has_include("ScrollSelectionFormTempHorizontalDx.h")
+#include "ScrollSelectionFormTempHorizontalDx.h"
+#else
+class ScrollSelectionFormTempHorizontalDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h") && __has_include("ScrollSelectionFormVerticalPaintable.h")
+#include "ScrollSelectionFormVerticalPaintable.h"
+#else
+class ScrollSelectionFormVerticalPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h") && __has_include("ScrollSelectionFormVericalDx.h")
+#include "ScrollSelectionFormVericalDx.h"
+#else
+class ScrollSelectionFormVericalDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h") && __has_include("ScrollSelectionFormHorizontalPaintable.h")
+#include "ScrollSelectionFormHorizontalPaintable.h"
+#else
+class ScrollSelectionFormHorizontalPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h") && __has_include("ScrollSelectionFormHorizontalDx.h")
+#include "ScrollSelectionFormHorizontalDx.h"
+#else
+class ScrollSelectionFormHorizontalDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormType.h") && __has_include("FormType.h")
+#include "FormType.h"
+#else
 class FormType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class ScrollSelectionForm: public PaintableForm {
-public: class ScrollSelectionFormHorizontalPaintable;
-public: class ScrollSelectionFormVerticalPaintable;
-public: class ScrollSelectionFormTempHorizontalPaintable;
-public: class ScrollSelectionFormHorizontalDx;
-public: class ScrollSelectionFormVericalDx;
-public: class ScrollSelectionFormTempHorizontalDx;
 
     private: static PaintableForm* createForm(std::string title, std::vector<ABCustomItem*> items, ItemPaintableFactory* formPaintableFactory, int32_t border, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor);
 
@@ -113,114 +155,6 @@ public: class ScrollSelectionFormTempHorizontalDx;
 
     private: static inline const std::string GET_SELECTED_INDEX = "getSelectedIndexForPoint";
 
-//inner= member=true isStatic=
-public: class ScrollSelectionFormHorizontalPaintable: public ItemIndexPaintable {
-
-    public: ScrollSelectionForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: ScrollSelectionForm* scrollSelectionForm;
-
-public: ScrollSelectionFormHorizontalPaintable(ScrollSelectionForm* scrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class ScrollSelectionFormVerticalPaintable: public ItemIndexPaintable {
-
-    public: ScrollSelectionForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: ScrollSelectionForm* scrollSelectionForm;
-
-public: ScrollSelectionFormVerticalPaintable(ScrollSelectionForm* scrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class ScrollSelectionFormTempHorizontalPaintable: public ItemIndexPaintable {
-
-    public: ScrollSelectionForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: ScrollSelectionForm* scrollSelectionForm;
-
-public: ScrollSelectionFormTempHorizontalPaintable(ScrollSelectionForm* scrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class ScrollSelectionFormHorizontalDx: public ItemIndexDx {
-
-    public: ScrollSelectionForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: ScrollSelectionForm* scrollSelectionForm;
-
-public: ScrollSelectionFormHorizontalDx(ScrollSelectionForm* multipleScrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class ScrollSelectionFormVericalDx: public ItemIndexDx {
-
-    public: ScrollSelectionForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: ScrollSelectionForm* scrollSelectionForm;
-
-public: ScrollSelectionFormVericalDx(ScrollSelectionForm* multipleScrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class ScrollSelectionFormTempHorizontalDx: public ItemIndexDx {
-
-    public: ScrollSelectionForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: ScrollSelectionForm* scrollSelectionForm;
-
-public: ScrollSelectionFormTempHorizontalDx(ScrollSelectionForm* multipleScrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
     private: RectangleCollisionUtil* rectangleCollisionUtil;
 
     /*protected*/ public: int32_t border;
@@ -295,6 +229,7 @@ public: ScrollSelectionForm(std::string title, std::vector<ABCustomItem*> items,
 
     private: BasicColor* getButtonBasicColor();
 
+
 };
 
             
@@ -367,6 +302,24 @@ public: ScrollSelectionForm(std::string title, std::vector<ABCustomItem*> items,
 #endif
 #if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h"
 #endif
 #if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"

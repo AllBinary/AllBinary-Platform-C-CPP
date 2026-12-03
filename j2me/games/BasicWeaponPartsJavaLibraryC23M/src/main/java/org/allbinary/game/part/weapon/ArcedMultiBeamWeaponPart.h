@@ -35,9 +35,6 @@ typedef struct RelativeRelationship RelativeRelationship;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct AngleFactory AngleFactory;
-#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
-#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
-#endif
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
 
 typedef struct ArcedMultiBeamWeaponPart ArcedMultiBeamWeaponPart;
@@ -90,6 +87,10 @@ void ArcedMultiBeamWeaponPart_processScore(ArcedMultiBeamWeaponPart* this, AllBi
 void ArcedMultiBeamWeaponPart_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ArcedMultiBeamWeaponPart_register(void);
+
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
+#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PART_WEAPON_ARCEDMULTIBEAMWEAPONPART_H

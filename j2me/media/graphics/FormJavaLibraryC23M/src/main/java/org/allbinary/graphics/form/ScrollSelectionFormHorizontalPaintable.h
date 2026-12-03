@@ -30,9 +30,6 @@ typedef struct ScrollSelectionForm ScrollSelectionForm;
 typedef struct Graphics Graphics;
 typedef struct ABCustomItem ABCustomItem;
 #include "org/allbinary/graphics/form/ItemIndexPaintable.h"
-#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
-#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
-#endif
 
 typedef struct ScrollSelectionFormHorizontalPaintable ScrollSelectionFormHorizontalPaintable;
 struct ScrollSelectionFormHorizontalPaintable {
@@ -55,6 +52,10 @@ int32_t ScrollSelectionFormHorizontalPaintable_paint(ScrollSelectionFormHorizont
 void ScrollSelectionFormHorizontalPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScrollSelectionFormHorizontalPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_SCROLLSELECTIONFORMHORIZONTALPAINTABLE_H

@@ -60,7 +60,7 @@ BasicProjectileWeaponPart* BasicProjectileWeaponPart_new(Animation* animationInt
 
 // throws Exception
 void BasicProjectileWeaponPart_processScore(BasicProjectileWeaponPart* this, AllBinaryLayerManager* allbinaryLayerManager, int16_t angle, int16_t otherAngle, WeaponProperties* weaponProperties, ScoreableInterface* scoreableInterface) {
-        WeaponLayer* weaponLayer = WeaponLayerCircularPool_getInstanceWeaponLayer(this->weaponLayerCircularStaticPool, BasicWeaponPart_getOwnerLayerInterface(this), RelativeRelationship_getX(this->base.relativeRelationship), RelativeRelationship_getY(this->base.relativeRelationship), RelativeRelationship_getZ(this->base.relativeRelationship), ((int32_t) angle), ((int32_t) otherAngle), weaponProperties, scoreableInterface);
+        WeaponLayer* weaponLayer = WeaponLayerCircularPool_getInstanceWeaponLayer(this->weaponLayerCircularStaticPool, BasicWeaponPart_getOwnerLayerInterface((void*) this), RelativeRelationship_getX(this->base.relativeRelationship), RelativeRelationship_getY(this->base.relativeRelationship), RelativeRelationship_getZ(this->base.relativeRelationship), ((int32_t) angle), ((int32_t) otherAngle), weaponProperties, scoreableInterface);
         AllBinaryLayerManager_append(allbinaryLayerManager, weaponLayer);
 }
 

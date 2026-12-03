@@ -22,6 +22,7 @@ void NullOpenGLProcessorFactory_register(void) {
     }
     registered = true;
     java_register_class("NullOpenGLProcessorFactory", nullptr);
+    java_register_method("NullOpenGLProcessorFactory", "<new>", (void*) NullOpenGLProcessorFactory_new);
 }
 
 void NullOpenGLProcessorFactory_init(NullOpenGLProcessorFactory* this) {

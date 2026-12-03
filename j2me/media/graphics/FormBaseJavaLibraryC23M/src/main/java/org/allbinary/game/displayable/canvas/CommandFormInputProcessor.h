@@ -49,12 +49,6 @@ typedef struct SelectSound SelectSound;
 typedef struct PrimaryThreadPool PrimaryThreadPool;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
-#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
 
 //In general allow scrolling of the menu and selection the center item
@@ -154,6 +148,13 @@ const char* CommandFormInputProcessor_toString(CommandFormInputProcessor* this);
 void CommandFormInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandFormInputProcessor_register(void);
+
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_COMMANDFORMINPUTPROCESSOR_H

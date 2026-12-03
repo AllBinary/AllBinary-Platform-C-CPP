@@ -23,6 +23,7 @@ void ShaderManagerFactory_register(void) {
     }
     registered = true;
     java_register_class("ShaderManagerFactory", nullptr);
+    java_register_method("ShaderManagerFactory", "<new>", (void*) ShaderManagerFactory_new);
     java_register_method("ShaderManagerFactory", "create", (void*) ShaderManagerFactory_create);
 }
 

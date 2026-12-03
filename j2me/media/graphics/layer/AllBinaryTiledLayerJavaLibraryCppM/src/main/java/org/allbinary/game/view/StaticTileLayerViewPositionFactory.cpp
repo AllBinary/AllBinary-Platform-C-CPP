@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h"
+        #if __has_include("org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h")
+#include "org/allbinary/game/view/StaticTileLayerIntoPositionViewPosition.h"
+#elif __has_include("StaticTileLayerIntoPositionViewPosition.h")
+#include "StaticTileLayerIntoPositionViewPosition.h"
+#endif
 
 
 StaticTileLayerViewPositionFactory::StaticTileLayerViewPositionFactory() {
@@ -78,7 +82,6 @@ StaticTileLayerViewPositionFactory::StaticTileLayerViewPositionFactory() {
                         
                         
                         return new StaticTileLayerIntoPositionViewPosition();
-    
 }
 
 

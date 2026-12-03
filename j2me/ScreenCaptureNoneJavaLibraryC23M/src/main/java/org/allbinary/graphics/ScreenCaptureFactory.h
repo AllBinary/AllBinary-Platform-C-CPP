@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct ScreenCaptureNoneFactory ScreenCaptureNoneFactory;
 typedef struct ScreenCapture ScreenCapture;
-#if __has_include("org/allbinary/graphics/ScreenCapture.h")
-#include "org/allbinary/graphics/ScreenCapture.h"
-#endif
 
 typedef struct ScreenCaptureFactory ScreenCaptureFactory;
 struct ScreenCaptureFactory {
@@ -45,6 +42,10 @@ ScreenCapture* ScreenCaptureFactory_getInstance(void);
 void ScreenCaptureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScreenCaptureFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/ScreenCapture.h")
+#include "org/allbinary/graphics/ScreenCapture.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_SCREENCAPTUREFACTORY_H

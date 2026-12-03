@@ -32,21 +32,10 @@ typedef struct GameFeatureFactory GameFeatureFactory;
 typedef struct ImageCache ImageCache;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/configuration/feature/Features.h")
-#include "org/allbinary/game/configuration/feature/Features.h"
-#endif
-#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
-#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
-#include "org/allbinary/media/image/ImageCopyUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageScaleUtil ImageScaleUtil;
 struct ImageScaleUtil {
@@ -79,8 +68,32 @@ void ImageScaleUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageScaleUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGESCALEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_IMAGE_IMAGESCALEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_IMAGE_IMAGESCALEUTIL_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
+#include "org/allbinary/media/image/ImageCopyUtil.h"
+#endif
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGESCALEUTIL_H
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGESCALEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

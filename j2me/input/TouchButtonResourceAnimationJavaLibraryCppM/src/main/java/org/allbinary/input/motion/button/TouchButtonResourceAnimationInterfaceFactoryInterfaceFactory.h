@@ -68,16 +68,56 @@ class ImageCompleteUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchButtonBlankResource;
+        #if !__has_include("org/allbinary/input/motion/button/TouchButtonBlankResource.h") && __has_include("TouchButtonBlankResource.h")
+#include "TouchButtonBlankResource.h"
+#else
+class TouchButtonBlankResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonResource.h") && __has_include("TouchButtonResource.h")
+#include "TouchButtonResource.h"
+#else
 class TouchButtonResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonGenericActionResource.h") && __has_include("TouchButtonGenericActionResource.h")
+#include "TouchButtonGenericActionResource.h"
+#else
 class TouchButtonGenericActionResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonStartResource.h") && __has_include("TouchButtonStartResource.h")
+#include "TouchButtonStartResource.h"
+#else
 class TouchButtonStartResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonUpResource.h") && __has_include("TouchButtonUpResource.h")
+#include "TouchButtonUpResource.h"
+#else
 class TouchButtonUpResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonDownResource.h") && __has_include("TouchButtonDownResource.h")
+#include "TouchButtonDownResource.h"
+#else
 class TouchButtonDownResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonTurnLeftResource.h") && __has_include("TouchButtonTurnLeftResource.h")
+#include "TouchButtonTurnLeftResource.h"
+#else
 class TouchButtonTurnLeftResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonTurnRightResource.h") && __has_include("TouchButtonTurnRightResource.h")
+#include "TouchButtonTurnRightResource.h"
+#else
 class TouchButtonTurnRightResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h") && __has_include("TouchButtonStrafeLeftResource.h")
+#include "TouchButtonStrafeLeftResource.h"
+#else
 class TouchButtonStrafeLeftResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h") && __has_include("TouchButtonStrafeRightResource.h")
+#include "TouchButtonStrafeRightResource.h"
+#else
 class TouchButtonStrafeRightResource;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -100,6 +140,7 @@ public: TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory(std::string
     public: bool isLoadingLevel(int32_t level);
 
     public: bool isFeature();
+
 
 };
 

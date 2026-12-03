@@ -62,9 +62,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresFactoryInterface.h"
+        #if __has_include("org/allbinary/game/score/HighScoresFactoryInterface.h")
+#include "org/allbinary/game/score/HighScoresFactoryInterface.h"
+#elif __has_include("HighScoresFactoryInterface.h")
+#include "HighScoresFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresResultsListener.h")
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
+#elif __has_include("HighScoresResultsListener.h")
+#include "HighScoresResultsListener.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#elif __has_include("HighScoresHelperBaseInterface.h")
+#include "HighScoresHelperBaseInterface.h"
+#endif
 
 
 HighScoresBase::HighScoresBase() : commonStrings(CommonStrings::getInstance()){

@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchaseInterface.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchaseInterface.h")
+#include "org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchaseInterface.h"
+#elif __has_include("ThirdPartyInApplicationPurchaseInterface.h")
+#include "ThirdPartyInApplicationPurchaseInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h")
 #include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+#elif __has_include("LockableFeature.h")
+#include "LockableFeature.h"
+#endif
 
 
 ThirdPartyInApplicationPurchase::ThirdPartyInApplicationPurchase() {
@@ -72,7 +80,6 @@ ThirdPartyInApplicationPurchase::ThirdPartyInApplicationPurchase() {
                         
                         
                         return false;
-    
 }
 
 
@@ -120,7 +127,6 @@ ThirdPartyInApplicationPurchase::ThirdPartyInApplicationPurchase() {
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -132,7 +138,6 @@ ThirdPartyInApplicationPurchase::ThirdPartyInApplicationPurchase() {
                         
                         
                         return false;
-    
 }
 
 

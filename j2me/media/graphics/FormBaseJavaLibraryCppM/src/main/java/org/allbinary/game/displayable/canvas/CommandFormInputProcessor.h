@@ -75,7 +75,11 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/CommandRunnable.h") && __has_include("CommandRunnable.h")
+#include "CommandRunnable.h"
+#else
 class CommandRunnable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -124,6 +128,7 @@ public: CommandFormInputProcessor(BasicArrayList* gameKeyEventList, int32_t play
     private: const std::string NAME_LABEL = " ScrollSelectionForm: ";
 
     public: std::string toString();
+
 
 };
 

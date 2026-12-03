@@ -99,7 +99,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
 
 
 StartIntermissionPaintable::StartIntermissionPaintable(AllBinaryGameCanvas* gameCanvas, std::vector<std::string> stringArray, BasicColor* basicColor, Font* font) : fontDebugFactory(FontDebugFactory::getInstance()), basicSetColorUtil(BasicColorSetUtil::getInstance()), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), basicColor(BasicColorFactory::getInstance()->BLACK), lineYOffsetArray(NullUtil::getInstance()->NULL_INT_ARRAY), anchor(Anchor::TOP_LEFT), EMPTY_STRING(StringUtil::getInstance()->EMPTY_STRING){
@@ -150,7 +154,7 @@ this->basicSetColorUtil->setBasicColorP3(graphics, this->basicColor, this->color
 
 
 
-
+        
                         for (
     int32_t index = this->lineYOffsetArray.size() -1;index >= 0; index--)
         {
@@ -185,7 +189,7 @@ this->stringArray[0]= JavaString::valueOf((new StringMaker())->append(this->BEGI
 
 
 
-
+        
                         for (
     int32_t index = this->stringArray.size() -1;index >= 1; index--)
         {
@@ -210,7 +214,6 @@ this->basicColor= basicColor;
                         
                         
                         return this->basicColor;
-    
 }
 
 

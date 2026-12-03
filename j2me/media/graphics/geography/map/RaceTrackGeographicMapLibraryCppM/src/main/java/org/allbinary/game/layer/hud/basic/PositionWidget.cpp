@@ -95,7 +95,6 @@ this->updateMaxWidth= 40;
                         
                         
                         return this->position;
-    
 }
 
 
@@ -159,7 +158,6 @@ stringBuffer->append(std::to_string(position));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

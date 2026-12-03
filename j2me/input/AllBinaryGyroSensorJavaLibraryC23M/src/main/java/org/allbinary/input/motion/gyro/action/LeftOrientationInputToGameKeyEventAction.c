@@ -52,6 +52,7 @@ void LeftOrientationInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("LeftOrientationInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("LeftOrientationInputToGameKeyEventAction", "<new>", (void*) LeftOrientationInputToGameKeyEventAction_new);
 }
 
 

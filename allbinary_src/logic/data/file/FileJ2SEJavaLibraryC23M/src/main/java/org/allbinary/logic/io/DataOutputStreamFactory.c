@@ -27,6 +27,7 @@ void DataOutputStreamFactory_register(void) {
     }
     registered = true;
     java_register_class("DataOutputStreamFactory", nullptr);
+    java_register_method("DataOutputStreamFactory", "<new>", (void*) DataOutputStreamFactory_new);
     java_register_method("DataOutputStreamFactory", "getInstanceForAbFile", (void*) DataOutputStreamFactory_getInstanceForAbFile);
     java_register_method("DataOutputStreamFactory", "getInstance@3", (void*) DataOutputStreamFactory_getInstance3);
 }

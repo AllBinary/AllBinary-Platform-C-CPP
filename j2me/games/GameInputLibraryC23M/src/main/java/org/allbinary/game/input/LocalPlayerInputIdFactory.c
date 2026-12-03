@@ -74,6 +74,7 @@ void LocalPlayerInputIdFactory_register(void) {
     }
     registered = true;
     java_register_class("LocalPlayerInputIdFactory", nullptr);
+    java_register_method("LocalPlayerInputIdFactory", "<new>", (void*) LocalPlayerInputIdFactory_new);
     java_register_method("LocalPlayerInputIdFactory", "getDeviceId", (void*) LocalPlayerInputIdFactory_getDeviceId);
     java_register_method("LocalPlayerInputIdFactory", "getPlayerForDevice", (void*) LocalPlayerInputIdFactory_getPlayerForDevice);
     java_register_method("LocalPlayerInputIdFactory", "getTotalDevicesInPlay", (void*) LocalPlayerInputIdFactory_getTotalDevicesInPlay);

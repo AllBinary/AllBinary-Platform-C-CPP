@@ -28,9 +28,6 @@
 typedef struct Shader Shader;
 typedef struct GL10 GL10;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct ShaderInitializer ShaderInitializer;
 struct ShaderInitializer {
@@ -48,6 +45,10 @@ int32_t ShaderInitializer_initMethod(ShaderInitializer* this, GL10* gl, Shader**
 void ShaderInitializer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ShaderInitializer_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERINITIALIZER_H

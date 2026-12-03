@@ -58,4 +58,5 @@ void GameInputProcessor_staticInit(void);
 void GameInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_GAMEINPUTPROCESSOR_H

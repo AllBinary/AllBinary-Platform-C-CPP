@@ -114,7 +114,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/displayable/HighScoreUtil.h"
+        #if __has_include("org/allbinary/game/score/displayable/HighScoreUtil.h")
+#include "org/allbinary/game/score/displayable/HighScoreUtil.h"
+#elif __has_include("HighScoreUtil.h")
+#include "HighScoreUtil.h"
+#endif
 
 
 HighScoreTextBox::HighScoreTextBox(HighScoresFactoryInterface* highScoresFactoryInterface, HighScoresHelperBaseInterface* highScoresHelper, AbeClientInformationInterface* abeClientInformation, GameInfo* gameInfo, CommandListener* cmdListener, std::string name, HighScore* highScore, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CustomTextBox(cmdListener, "New High Score Enter Name:", name, 12, TextField::ANY, Font::getDefaultFont(), backgrounBasicColor, foregroundBasicColor), virtualKeyboardEventHandler(VirtualKeyboardEventHandler::getInstance()), pleaseWait(new SimpleTextPaintable(this->commonStrings->PLEASE_WAIT, BasicColorFactory::getInstance()->WHITE)), paintable(NullPaintable::getInstance()){
@@ -136,21 +140,8 @@ this->highScoreUtil= new HighScoreUtil(highScoresFactoryInterface, highScoresHel
                                     
     std::string username = InApplicationPurchaseFactory::getInstance()->getUserName();;
     
-
-                        if(true)
-                        
-                                    {
-                                    this->getTextFieldItem()->setString(username);
+this->getTextFieldItem()->setString(username);
     
-
-                                    }
-                                
-                        else {
-                            this->getTextFieldItem()->setString("NoGamerInfo");
-    
-
-                        }
-                            
 
                                     }
                                 

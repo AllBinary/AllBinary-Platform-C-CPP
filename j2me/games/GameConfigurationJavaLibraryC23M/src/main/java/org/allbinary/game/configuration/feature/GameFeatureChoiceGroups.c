@@ -33,6 +33,7 @@ void GameFeatureChoiceGroups_register(void) {
     }
     registered = true;
     java_register_class("GameFeatureChoiceGroups", nullptr);
+    java_register_method("GameFeatureChoiceGroups", "<new>", (void*) GameFeatureChoiceGroups_new);
     java_register_method("GameFeatureChoiceGroups", "get", (void*) GameFeatureChoiceGroups_get);
     java_register_method("GameFeatureChoiceGroups", "add", (void*) GameFeatureChoiceGroups_add);
 }

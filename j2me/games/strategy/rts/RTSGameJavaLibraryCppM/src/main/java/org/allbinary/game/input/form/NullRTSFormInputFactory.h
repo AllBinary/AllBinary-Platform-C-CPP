@@ -53,7 +53,11 @@ class BasicGroupFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RTSFormInput;
+        #if !__has_include("org/allbinary/game/input/form/RTSFormInput.h") && __has_include("RTSFormInput.h")
+#include "RTSFormInput.h"
+#else
+class RTSFormInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

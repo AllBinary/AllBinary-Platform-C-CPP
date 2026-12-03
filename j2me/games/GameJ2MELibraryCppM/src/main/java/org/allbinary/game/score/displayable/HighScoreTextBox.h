@@ -72,7 +72,11 @@ class InApplicationPurchaseFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class HighScoreUtil;
+        #if !__has_include("org/allbinary/game/score/displayable/HighScoreUtil.h") && __has_include("HighScoreUtil.h")
+#include "HighScoreUtil.h"
+#else
+class HighScoreUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -107,6 +111,7 @@ public: HighScoreTextBox(HighScoresFactoryInterface* highScoresFactoryInterface,
     public: void saveHighScore();
 
     public: void submit();
+
 
 };
 

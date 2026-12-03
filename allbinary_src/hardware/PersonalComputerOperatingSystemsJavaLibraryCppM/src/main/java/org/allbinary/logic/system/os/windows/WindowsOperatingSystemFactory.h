@@ -62,7 +62,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class WindowsOS;
+        #if !__has_include("org/allbinary/logic/system/os/windows/WindowsOS.h") && __has_include("WindowsOS.h")
+#include "WindowsOS.h"
+#else
+class WindowsOS;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

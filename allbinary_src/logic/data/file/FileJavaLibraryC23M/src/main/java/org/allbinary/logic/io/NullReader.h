@@ -48,10 +48,35 @@ int64_t NullReader_skip(NullReader* this, int64_t n);
 
 void NullReader_close(NullReader* this);
 #define NullReader_read(...) JAVA_OVERLOADED(NullReader_read, __VA_ARGS__)
+#ifndef NullReader_reset
+#define NullReader_reset Reader_reset
+#endif
+#ifndef NullReader_of
+#define NullReader_of Reader_of
+#endif
+#ifndef NullReader_mark
+#define NullReader_mark Reader_mark
+#endif
+#ifndef NullReader_transferTo
+#define NullReader_transferTo Reader_transferTo
+#endif
+#ifndef NullReader_markSupported
+#define NullReader_markSupported Reader_markSupported
+#endif
+#ifndef NullReader_readAllLines
+#define NullReader_readAllLines Reader_readAllLines
+#endif
+#ifndef NullReader_nullReader
+#define NullReader_nullReader Reader_nullReader
+#endif
+#ifndef NullReader_readAllAsString
+#define NullReader_readAllAsString Reader_readAllAsString
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void NullReader_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullReader_register(void);
+
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_NULLREADER_H

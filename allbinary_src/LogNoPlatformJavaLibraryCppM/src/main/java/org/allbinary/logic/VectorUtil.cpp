@@ -72,7 +72,6 @@ VectorUtil* VectorUtil::instance = VectorUtil::instance_owner();
                         
                         
                         return VectorUtil::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ VectorUtil* VectorUtil::instance = VectorUtil::instance_owner();
                         
                         
                         return vector->size();;
-    
 }
 
 
@@ -101,8 +99,7 @@ VectorUtil* VectorUtil::instance = VectorUtil::instance_owner();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return vector->elementAt(index);;
-    
+                        return JavaBoxes::toObject(vector->elementAt(index));
 }
 
 

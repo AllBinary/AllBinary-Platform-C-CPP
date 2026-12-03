@@ -76,7 +76,6 @@ NoAccelerometerSensor::NoAccelerometerSensor(){
                         
                         
                         return Orientation::NONE;
-    
 }
 
 

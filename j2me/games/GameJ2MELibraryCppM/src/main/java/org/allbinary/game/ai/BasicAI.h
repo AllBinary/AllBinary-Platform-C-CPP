@@ -113,6 +113,7 @@ public: BasicAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameInput);
 
     public: int32_t getSourceId();
 
+
 };
 
             

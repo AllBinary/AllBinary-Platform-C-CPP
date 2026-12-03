@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+        #if __has_include("org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h")
+#include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+#elif __has_include("AllBinaryEventObjectFactoryInterface.h")
+#include "AllBinaryEventObjectFactoryInterface.h"
+#endif
 
 
 AllBinaryEventCircularPool::AllBinaryEventCircularPool(int32_t max){
@@ -80,7 +84,7 @@ this->circularIndexUtil->setIndex(0);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

@@ -78,7 +78,6 @@ Object* ABCustomItem::NULL_CUSTOM_ITEM = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<ABCustomItem*>(ABCustomItem::NULL_CUSTOM_ITEM);
-    
 }
 
 
@@ -106,7 +105,6 @@ ABCustomItem::ABCustomItem(std::string label, BasicColor* backgroundBasicColor, 
                         
                         
                         return false;
-    
 }
 
 
@@ -118,7 +116,6 @@ ABCustomItem::ABCustomItem(std::string label, BasicColor* backgroundBasicColor, 
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -134,7 +131,6 @@ ABCustomItem::ABCustomItem(std::string label, BasicColor* backgroundBasicColor, 
                         
                         
                         return 0;
-    
 }
 
 
@@ -150,7 +146,6 @@ ABCustomItem::ABCustomItem(std::string label, BasicColor* backgroundBasicColor, 
                         
                         
                         return 0.0;
-    
 }
 
 
@@ -166,7 +161,6 @@ ABCustomItem::ABCustomItem(std::string label, BasicColor* backgroundBasicColor, 
                         
                         
                         return 0;
-    
 }
 
 
@@ -178,7 +172,6 @@ ABCustomItem::ABCustomItem(std::string label, BasicColor* backgroundBasicColor, 
                         
                         
                         return 0;
-    
 }
 
 

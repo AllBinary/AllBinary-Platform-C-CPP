@@ -89,7 +89,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSInterface.h"
+        #if __has_include("org/allbinary/game/layer/RTSInterface.h")
+#include "org/allbinary/game/layer/RTSInterface.h"
+#elif __has_include("RTSInterface.h")
+#include "RTSInterface.h"
+#endif
 
 
 TechnologyRTSInterfaceImageItem::TechnologyRTSInterfaceImageItem(std::string label, Image* img, int32_t layout, std::string altText, BasicColor* basicColor, RTSInterface* rtsInterface) : ABCustomImageItem(label, img, layout, altText, basicColor, 0), primitiveLongUtil(PrimitiveLongUtil::createPowerOfTen(10000)), myFontProcessor(new UpdateMyFontProcessor(this)), costString(CharArrayFactory::getInstance()->getZeroCharArray()), levelString(CharArrayFactory::getInstance()->getZeroCharArray()){
@@ -120,7 +124,7 @@ this->update();
     Image* image = this->getImage();;
     
 
-                        if(image != NullImage::NULL_IMAGE)
+                        if((dynamic_cast<const void*>(image) != dynamic_cast<const void*>(NullImage::NULL_IMAGE)))
                         
                                     {
                                     imageHeight= image->getHeight();
@@ -151,7 +155,6 @@ this->myFontProcessor= MyFontProcessor::getInstance();
                         
                         
                         return this->rtsInterface;
-    
 }
 
 

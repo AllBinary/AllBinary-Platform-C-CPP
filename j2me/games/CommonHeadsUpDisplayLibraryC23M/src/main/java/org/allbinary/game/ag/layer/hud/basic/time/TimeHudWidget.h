@@ -33,9 +33,6 @@ typedef struct BasicColor BasicColor;
 typedef struct MyFontProcessor MyFontProcessor;
 typedef struct PrimitiveLongSingleton PrimitiveLongSingleton;
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h")
-#include "org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h"
-#endif
 
 typedef struct TimeHudWidget TimeHudWidget;
 struct TimeHudWidget {
@@ -141,6 +138,10 @@ void TimeHudWidget_paint(TimeHudWidget* this, Graphics* graphics);
 void TimeHudWidget_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TimeHudWidget_register(void);
+
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h")
+#include "org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_TIME_TIMEHUDWIDGET_H

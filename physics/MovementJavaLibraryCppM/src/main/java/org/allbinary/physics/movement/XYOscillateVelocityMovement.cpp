@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
+        #if __has_include("org/allbinary/physics/movement/BasicConstantVelocityMovement.h")
+#include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
+#elif __has_include("BasicConstantVelocityMovement.h")
+#include "BasicConstantVelocityMovement.h"
+#endif
 
 
 XYOscillateVelocityMovement::XYOscillateVelocityMovement(BasicDecimal* speedBasicDecimal, int32_t oscillateMin, int32_t oscillateMax) : BasicConstantVelocityMovement(speedBasicDecimal, new VelocityProperties(static_cast<int32_t>(speedBasicDecimal->getUnscaled()), static_cast<int32_t>(speedBasicDecimal->getUnscaled()))){

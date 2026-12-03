@@ -55,7 +55,11 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BuildingEventListenerInterface;
+        #if !__has_include("org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h") && __has_include("BuildingEventListenerInterface.h")
+#include "BuildingEventListenerInterface.h"
+#else
+class BuildingEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +77,7 @@ private: LocalPlayerBuildingEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

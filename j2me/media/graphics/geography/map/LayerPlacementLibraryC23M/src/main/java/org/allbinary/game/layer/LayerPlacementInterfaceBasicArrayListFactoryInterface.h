@@ -44,6 +44,7 @@ static inline int32_t* LayerPlacementInterfaceBasicArrayListFactoryInterface_get
     return ((__typeof__(((LayerPlacementInterfaceBasicArrayListFactoryInterface*) nullptr)->getOnDemandResources)) java_method_of(this, "getOnDemandResources"))(this);
 }
 
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif

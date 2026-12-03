@@ -50,4 +50,5 @@ void ItemPaintableFactory_staticInit(void);
 void ItemPaintableFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEMPAINTABLEFACTORY_H

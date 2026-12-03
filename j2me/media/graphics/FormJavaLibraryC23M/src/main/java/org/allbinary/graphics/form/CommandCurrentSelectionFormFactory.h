@@ -51,4 +51,5 @@ void CommandCurrentSelectionFormFactory_staticInit(void);
 void CommandCurrentSelectionFormFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_COMMANDCURRENTSELECTIONFORMFACTORY_H

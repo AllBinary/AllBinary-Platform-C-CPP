@@ -32,9 +32,6 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/game/score/HighScoresInterface.h"
 
 typedef struct HighScores HighScores;
@@ -77,6 +74,10 @@ const char* HighScores_toString(HighScores* this);
 void HighScores_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScores_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

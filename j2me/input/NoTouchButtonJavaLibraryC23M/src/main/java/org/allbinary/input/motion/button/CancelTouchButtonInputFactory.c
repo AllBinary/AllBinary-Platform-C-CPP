@@ -36,6 +36,7 @@ void CancelTouchButtonInputFactory_register(void) {
     }
     registered = true;
     java_register_class("CancelTouchButtonInputFactory", nullptr);
+    java_register_method("CancelTouchButtonInputFactory", "<new>", (void*) CancelTouchButtonInputFactory_new);
     java_register_method("CancelTouchButtonInputFactory", "getCancel", (void*) CancelTouchButtonInputFactory_getCancel);
 }
 

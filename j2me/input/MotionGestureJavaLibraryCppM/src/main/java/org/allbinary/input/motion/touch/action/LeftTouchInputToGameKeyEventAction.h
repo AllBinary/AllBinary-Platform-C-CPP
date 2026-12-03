@@ -69,6 +69,7 @@ class LeftTouchInputToGameKeyEventAction: public GameKeyCompleteMotionGestureInp
 
 private: LeftTouchInputToGameKeyEventAction();
 
+
 };
 
             

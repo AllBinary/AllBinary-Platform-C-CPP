@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LogConfigType;
+        #if !__has_include("org/allbinary/logic/communication/log/config/type/LogConfigType.h") && __has_include("LogConfigType.h")
+#include "LogConfigType.h"
+#else
+class LogConfigType;
+#endif
+#if !__has_include("org/allbinary/logic/communication/log/config/type/LogConfigTypes.h") && __has_include("LogConfigTypes.h")
+#include "LogConfigTypes.h"
+#else
 class LogConfigTypes;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -29,6 +29,7 @@ void DestroyEventCircularStaticPool_register(void) {
     }
     registered = true;
     java_register_class("DestroyEventCircularStaticPool", nullptr);
+    java_register_method("DestroyEventCircularStaticPool", "<new>", (void*) DestroyEventCircularStaticPool_new);
     java_register_method("DestroyEventCircularStaticPool", "init", (void*) DestroyEventCircularStaticPool_initMethod);
     java_register_method("DestroyEventCircularStaticPool", "getInstanceForLayer", (void*) DestroyEventCircularStaticPool_getInstanceForLayer);
 }

@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/bounds/event/BoundsChangeEventListener.h"
+        #if __has_include("org/allbinary/bounds/event/BoundsChangeEventListener.h")
+#include "org/allbinary/bounds/event/BoundsChangeEventListener.h"
+#elif __has_include("BoundsChangeEventListener.h")
+#include "BoundsChangeEventListener.h"
+#endif
+#if __has_include("org/allbinary/bounds/event/BoundsChangeEvent.h")
 #include "org/allbinary/bounds/event/BoundsChangeEvent.h"
+#elif __has_include("BoundsChangeEvent.h")
+#include "BoundsChangeEvent.h"
+#endif
 
 BasicEventHandler* BoundsChangeEventHandler::SINGLETON = new BoundsChangeEventHandler();
 
@@ -80,7 +88,6 @@ BoundsChangeEventHandler::BoundsChangeEventHandler(){
                         
                         
                         return BoundsChangeEventHandler::SINGLETON;
-    
 }
 
 

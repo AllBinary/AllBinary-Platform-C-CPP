@@ -62,7 +62,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageCopyUtil;
+        #if !__has_include("org/allbinary/media/image/ImageCopyUtil.h") && __has_include("ImageCopyUtil.h")
+#include "ImageCopyUtil.h"
+#else
+class ImageCopyUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

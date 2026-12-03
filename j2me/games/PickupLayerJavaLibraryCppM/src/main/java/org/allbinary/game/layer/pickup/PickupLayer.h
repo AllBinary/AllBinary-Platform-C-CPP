@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -66,8 +68,21 @@ class ViewPositionBase;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
 #include "org/allbinary/game/layer/pickup/PickupableInterface.h"
+#if !__has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h") && __has_include("CountedPickedUpLayerInterfaceFactory.h")
+#include "CountedPickedUpLayerInterfaceFactory.h"
+#else
 class CountedPickedUpLayerInterfaceFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h") && __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#else
 class PickedUpLayerInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/Group.h") && __has_include("Group.h")
+#include "Group.h"
+#else
+class Group;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -106,6 +121,49 @@ public: PickupLayer(std::string name, RemoteInfo* remoteInfo, int32_t total, Pic
                 //@Throws(Exception.constructor)
             
     public: void set(GL* gl);
+
+    public: using MultiPlayerGameLayer::getHeight;
+    public: int32_t getHeight() override { return MultiPlayerGameLayer::getHeight(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getWidth;
+    public: int32_t getWidth() override { return MultiPlayerGameLayer::getWidth(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getHalfHeight;
+    public: int32_t getHalfHeight() override { return MultiPlayerGameLayer::getHalfHeight(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getHalfWidth;
+    public: int32_t getHalfWidth() override { return MultiPlayerGameLayer::getHalfWidth(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getXP;
+    public: int32_t getXP() override { return MultiPlayerGameLayer::getXP(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getYP;
+    public: int32_t getYP() override { return MultiPlayerGameLayer::getYP(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getZP;
+    public: int32_t getZP() override { return MultiPlayerGameLayer::getZP(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getX2;
+    public: int32_t getX2() override { return MultiPlayerGameLayer::getX2(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getY2;
+    public: int32_t getY2() override { return MultiPlayerGameLayer::getY2(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getZ2;
+    public: int32_t getZ2() override { return MultiPlayerGameLayer::getZ2(); } //inherited interface method
+    public: using MultiPlayerGameLayer::isVisible;
+    public: bool isVisible() override { return MultiPlayerGameLayer::isVisible(); } //inherited interface method
+    public: using MultiPlayerGameLayer::moveDXYZ;
+    public: void moveDXYZ(int32_t dx, int32_t dy, int32_t dz) override { return MultiPlayerGameLayer::moveDXYZ(dx, dy, dz); } //inherited interface method
+    public: using MultiPlayerGameLayer::setVisible;
+    public: void setVisible(bool visible) override { return MultiPlayerGameLayer::setVisible(visible); } //inherited interface method
+    public: using MultiPlayerGameLayer::implmentsTickableInterface;
+    public: bool implmentsTickableInterface() override { return MultiPlayerGameLayer::implmentsTickableInterface(); } //inherited interface method
+    public: using MultiPlayerGameLayer::implmentsCollidableInterface;
+    public: bool implmentsCollidableInterface() override { return MultiPlayerGameLayer::implmentsCollidableInterface(); } //inherited interface method
+    public: using MultiPlayerGameLayer::implmentsGameInputInterface;
+    public: bool implmentsGameInputInterface() override { return MultiPlayerGameLayer::implmentsGameInputInterface(); } //inherited interface method
+    public: using MultiPlayerGameLayer::implmentsArtificialIntelligenceCompositeInterface;
+    public: bool implmentsArtificialIntelligenceCompositeInterface() override { return MultiPlayerGameLayer::implmentsArtificialIntelligenceCompositeInterface(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getType;
+    public: int32_t getType() override { return MultiPlayerGameLayer::getType(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getName;
+    public: std::string getName() override { return MultiPlayerGameLayer::getName(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getGroupInterface;
+    public: std::vector<Group*> getGroupInterface() override { return MultiPlayerGameLayer::getGroupInterface(); } //inherited interface method
+    public: using MultiPlayerGameLayer::setPosition;
+    public: void setPosition(int32_t x, int32_t y, int32_t z) override { return MultiPlayerGameLayer::setPosition(x, y, z); } //inherited interface method
 
 };
 
@@ -164,6 +222,9 @@ public: PickupLayer(std::string name, RemoteInfo* remoteInfo, int32_t total, Pic
 #endif
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/Group.h")
+#include "org/allbinary/game/layer/pickup/Group.h"
 #endif
 
         #endif

@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/tracking/TrackingEvent.h"
+        #if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
+#include "org/allbinary/game/tracking/TrackingEvent.h"
+#elif __has_include("TrackingEvent.h")
+#include "TrackingEvent.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
+#elif __has_include("TrackingEventHandler.h")
+#include "TrackingEventHandler.h"
+#endif
 
 
 TrackingEventFactory::TrackingEventFactory(){
@@ -76,7 +84,6 @@ TrackingEventFactory::TrackingEventFactory(){
                         
                         
                         return new TrackingEvent(TrackingEventHandler::getInstance());
-    
 }
 
 

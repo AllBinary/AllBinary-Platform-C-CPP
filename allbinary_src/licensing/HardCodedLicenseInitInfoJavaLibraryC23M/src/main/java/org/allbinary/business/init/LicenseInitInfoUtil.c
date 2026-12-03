@@ -27,6 +27,7 @@ void LicenseInitInfoUtil_register(void) {
     }
     registered = true;
     java_register_class("LicenseInitInfoUtil", nullptr);
+    java_register_method("LicenseInitInfoUtil", "<new>", (void*) LicenseInitInfoUtil_new);
     java_register_method("LicenseInitInfoUtil", "setFilePath", (void*) LicenseInitInfoUtil_setFilePath);
     java_register_method("LicenseInitInfoUtil", "write", (void*) LicenseInitInfoUtil_write);
     java_register_method("LicenseInitInfoUtil", "read", (void*) LicenseInitInfoUtil_read);

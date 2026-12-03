@@ -21,6 +21,7 @@ void DebugFactory_register(void) {
     }
     registered = true;
     java_register_class("DebugFactory", nullptr);
+    java_register_method("DebugFactory", "<new>", (void*) DebugFactory_new);
 }
 
 void DebugFactory_init(DebugFactory* this) {

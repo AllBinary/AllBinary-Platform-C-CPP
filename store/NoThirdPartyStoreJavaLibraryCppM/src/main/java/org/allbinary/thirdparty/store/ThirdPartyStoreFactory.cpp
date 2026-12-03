@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thirdparty/store/NoThirdPartyStore.h"
+        #if __has_include("org/allbinary/thirdparty/store/NoThirdPartyStore.h")
+#include "org/allbinary/thirdparty/store/NoThirdPartyStore.h"
+#elif __has_include("NoThirdPartyStore.h")
+#include "NoThirdPartyStore.h"
+#endif
+#if __has_include("org/allbinary/thirdparty/store/ThirdPartyStore.h")
 #include "org/allbinary/thirdparty/store/ThirdPartyStore.h"
+#elif __has_include("ThirdPartyStore.h")
+#include "ThirdPartyStore.h"
+#endif
 
 auto ThirdPartyStoreFactory::instance_owner() -> NoThirdPartyStore* { static std::unique_ptr<NoThirdPartyStore> value(new NoThirdPartyStore()); return value.get(); }
 NoThirdPartyStore* ThirdPartyStoreFactory::instance = ThirdPartyStoreFactory::instance_owner();
@@ -68,7 +76,6 @@ NoThirdPartyStore* ThirdPartyStoreFactory::instance = ThirdPartyStoreFactory::in
                         
                         
                         return ThirdPartyStoreFactory::instance;
-    
 }
 
 

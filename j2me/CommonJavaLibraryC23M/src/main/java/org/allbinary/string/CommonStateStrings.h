@@ -53,4 +53,5 @@ void CommonStateStrings_staticInit(void);
 void CommonStateStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_STRING_COMMONSTATESTRINGS_H

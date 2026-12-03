@@ -116,6 +116,7 @@ public: MiniMapLayer(BasicGeographicMap* geographicMapInterface, ViewPositionBas
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

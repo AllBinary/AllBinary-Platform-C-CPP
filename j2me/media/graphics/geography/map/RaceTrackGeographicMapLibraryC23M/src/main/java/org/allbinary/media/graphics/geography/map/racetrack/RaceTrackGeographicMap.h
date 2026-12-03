@@ -37,10 +37,11 @@ typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCellPositionBaseFactory GeographicMapCellPositionBaseFactory;
 typedef struct GeographicMapCellPositionFactoryInterface GeographicMapCellPositionFactoryInterface;
 typedef struct GeographicMapCellTypeFactory GeographicMapCellTypeFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
-#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackGeographicMap RaceTrackGeographicMap;
 struct RaceTrackGeographicMap {
@@ -197,3 +198,16 @@ void RaceTrackGeographicMap_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAP_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAP_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAP_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
+
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAP_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

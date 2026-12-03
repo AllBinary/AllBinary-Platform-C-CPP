@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/identification/Group.h"
+        #if __has_include("org/allbinary/game/identification/Group.h")
+#include "org/allbinary/game/identification/Group.h"
+#elif __has_include("Group.h")
+#include "Group.h"
+#endif
 
 
 GroupFactory::GroupFactory() : logUtil(LogUtil::getInstance()), NULL_GROUP_ARRAY({}), list(new BasicArrayListD()) {
@@ -87,7 +91,6 @@ GroupFactory* GroupFactory::instance = GroupFactory::instance_owner();
                         
                         
                         return GroupFactory::instance;
-    
 }
 
 
@@ -104,7 +107,6 @@ this->index++;
                         
                         
                         return group;
-    
 }
 
 
@@ -121,7 +123,6 @@ group->setName(name);
                         
                         
                         return group;
-    
 }
 
 

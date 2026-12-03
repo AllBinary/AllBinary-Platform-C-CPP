@@ -75,7 +75,6 @@ CommandUriAction* CommandUriAction::instance = CommandUriAction::instance_owner(
                         
                         
                         return CommandUriAction::instance;
-    
 }
 
 

@@ -57,7 +57,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NormalJ2MEGameInputMapping;
+        #if !__has_include("org/allbinary/game/input/NormalJ2MEGameInputMapping.h") && __has_include("NormalJ2MEGameInputMapping.h")
+#include "NormalJ2MEGameInputMapping.h"
+#else
+class NormalJ2MEGameInputMapping;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -33,6 +33,7 @@ void TrueTypeFontUtil_register(void) {
     }
     registered = true;
     java_register_class("TrueTypeFontUtil", "TrueTypeFontUtilBase");
+    java_register_method("TrueTypeFontUtil", "<new>", (void*) TrueTypeFontUtil_new);
     java_register_method("TrueTypeFontUtil", "getAsTextureSize", (void*) TrueTypeFontUtil_getAsTextureSize);
     java_register_method("TrueTypeFontUtil", "getCellSize", (void*) TrueTypeFontUtil_getCellSize);
     java_register_method("TrueTypeFontUtil", "getFontBitmap", (void*) TrueTypeFontUtil_getFontBitmap);

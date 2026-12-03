@@ -87,11 +87,19 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+        #if __has_include("org/allbinary/game/layer/WaypointPathRunnableBase.h")
+#include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#elif __has_include("WaypointPathRunnableBase.h")
+#include "WaypointPathRunnableBase.h"
+#endif
 //#include "org/allbinary/game/layer/FirstRunnable.h"
 //#include "org/allbinary/game/layer/SecondRunnable.h"
 //#include "org/allbinary/game/layer/EndRunnable.h"
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#elif __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#endif
 
 
 MultipassWaypointPathRunnable::FirstRunnable::FirstRunnable(MultipassWaypointPathRunnable* multipassWaypointPathRunnable){
@@ -200,7 +208,7 @@ this->multipassState->iteration= 0;
     
 this->multipassState->iteration2= 0;
     
-this->pathFindingInfo= NullUtil::getInstance()->NULL_OBJECT;
+this->pathFindingInfo= JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
     
 }
 
@@ -223,7 +231,6 @@ this->done= true;
                         
                         
                         return this->done;
-    
 }
 
 
@@ -261,7 +268,7 @@ this->reset2();
 
                                     }
                                 
-this->pathFindingInfo= this->targetPathFindingLayer->getWaypointBehavior()->getWaypoint()->getPathFindingInfo(geographicMapCellPosition);
+this->pathFindingInfo= JavaBoxes::toObject(this->targetPathFindingLayer->getWaypointBehavior()->getWaypoint()->getPathFindingInfo(geographicMapCellPosition));
     
 
     PathFindingInfo* localPathFindingInfo = dynamic_cast<PathFindingInfo*>(this->pathFindingInfo);;

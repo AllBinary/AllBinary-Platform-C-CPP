@@ -55,8 +55,8 @@ ColorCompositeSpriteIndexedAnimationFactory* ColorCompositeSpriteIndexedAnimatio
 
 // throws Exception
 Animation* ColorCompositeSpriteIndexedAnimationFactory_getInstance(ColorCompositeSpriteIndexedAnimationFactory* this, int32_t instanceId) {
-        Sprite* sprite = AnimationFactorySpriteScaleUtil_createImage(this->animationFactorySpriteScaleUtil, BaseImageAnimationFactory_getImage(this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
-        return SpriteIndexedAnimation_new(sprite, BaseImageAnimationFactory_getImage(this), this->basicColorArray, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
+        Sprite* sprite = AnimationFactorySpriteScaleUtil_createImage(this->animationFactorySpriteScaleUtil, BaseImageAnimationFactory_getImage((void*) this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
+        return SpriteIndexedAnimation_new(sprite, BaseImageAnimationFactory_getImage((void*) this), this->basicColorArray, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
 }
 
 

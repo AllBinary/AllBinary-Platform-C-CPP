@@ -27,6 +27,7 @@ void TerrainEventCircularStaticPool_register(void) {
     }
     registered = true;
     java_register_class("TerrainEventCircularStaticPool", nullptr);
+    java_register_method("TerrainEventCircularStaticPool", "<new>", (void*) TerrainEventCircularStaticPool_new);
     java_register_method("TerrainEventCircularStaticPool", "init", (void*) TerrainEventCircularStaticPool_initMethod);
     java_register_method("TerrainEventCircularStaticPool", "getNext", (void*) TerrainEventCircularStaticPool_getNext);
 }

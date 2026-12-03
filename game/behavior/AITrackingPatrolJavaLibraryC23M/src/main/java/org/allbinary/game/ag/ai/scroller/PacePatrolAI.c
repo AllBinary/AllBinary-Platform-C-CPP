@@ -83,34 +83,34 @@ PacePatrolAI* PacePatrolAI_new(ABHashtable* hashtable, AllBinaryLayer* ownerLaye
 
 // throws Exception
 void PacePatrolAI_processAI(PacePatrolAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        BasePatrolAI_update(this);
+        BasePatrolAI_update((void*) this);
         Direction* direction = PacePatrolAI_setFiringDirectionForTargetIfInRange(this);
         DirectionFactory* directionFactory = DirectionFactory_getInstance();
         if (direction == directionFactory->LEFT) {
             if (this->base.lastKeyDirection != this->base.keyDirection || !this->isFollowLimitedByTerrain) {
-                BasicAI_processKeyAI((&this->base), (Canvas_staticInit(), Canvas_LEFT));
+                BasicAI_processKeyAI((void*) (&this->base), (Canvas_staticInit(), Canvas_LEFT));
             }
             this->base.keyDirection = (Canvas_staticInit(), Canvas_LEFT);
             this->base.lastKeyDirection = this->base.keyDirection;
             this->base.xTotalDistance = 0;
-            BasicAI_processKeyAI((&this->base), (Canvas_staticInit(), Canvas_KEY_NUM1));
+            BasicAI_processKeyAI((void*) (&this->base), (Canvas_staticInit(), Canvas_KEY_NUM1));
         } else if (direction == directionFactory->RIGHT) {
             if (this->base.lastKeyDirection != this->base.keyDirection || !this->isFollowLimitedByTerrain) {
-                BasicAI_processKeyAI((&this->base), (Canvas_staticInit(), Canvas_RIGHT));
+                BasicAI_processKeyAI((void*) (&this->base), (Canvas_staticInit(), Canvas_RIGHT));
             }
             this->base.keyDirection = (Canvas_staticInit(), Canvas_RIGHT);
             this->base.lastKeyDirection = this->base.keyDirection;
             this->base.xTotalDistance = 0;
-            BasicAI_processKeyAI((&this->base), (Canvas_staticInit(), Canvas_KEY_NUM1));
+            BasicAI_processKeyAI((void*) (&this->base), (Canvas_staticInit(), Canvas_KEY_NUM1));
         } else {
-            BasicAI_processKeyAI((&this->base), this->base.keyDirection);
+            BasicAI_processKeyAI((void*) (&this->base), this->base.keyDirection);
         }
 }
 
 
 static Direction* PacePatrolAI_setFiringDirectionForTargetIfInRange(PacePatrolAI* this) {
         DirectionFactory* directionFactory = DirectionFactory_getInstance();
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         Direction* direction = directionFactory->NOT_BORDERED_WITH;
         TrackingEvent* lastTrackingEvent = nullptr;
         LayerInterface* lastTrackingLayerInterface = nullptr;
@@ -127,7 +127,7 @@ static Direction* PacePatrolAI_setFiringDirectionForTargetIfInRange(PacePatrolAI
             int32_t absYDistance = ((yDistance) < 0 ? -(yDistance) : (yDistance));
             if (absYDistance <= 100) {
                 if (absXDistance < PacePatrolAI_getFiringDistance(this) / 2) {
-                    directionCompositeInterface = ((DirectionCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+                    directionCompositeInterface = ((DirectionCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
                     if (xDistance < 0 && DirectionCompositeInterface_getDirection(directionCompositeInterface) == directionFactory->RIGHT) {
                         direction = directionFactory->RIGHT;
                     } else if (xDistance > 0 && DirectionCompositeInterface_getDirection(directionCompositeInterface) == directionFactory->LEFT) {

@@ -80,6 +80,7 @@ public: PositionWidget(int32_t position, int32_t location, int32_t direction, Ba
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScreenCapture;
+        #if !__has_include("org/allbinary/graphics/ScreenCapture.h") && __has_include("ScreenCapture.h")
+#include "ScreenCapture.h"
+#else
+class ScreenCapture;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

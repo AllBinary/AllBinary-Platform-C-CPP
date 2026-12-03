@@ -61,6 +61,7 @@ class OptimizedGameInputLayerManager: public LayerManager {
 
 public: OptimizedGameInputLayerManager();
 
+
 };
 
             

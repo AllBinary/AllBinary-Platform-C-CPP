@@ -29,6 +29,7 @@ void TouchButtonLocationHelper_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonLocationHelper", nullptr);
+    java_register_method("TouchButtonLocationHelper", "<new>", (void*) TouchButtonLocationHelper_new);
     java_register_method("TouchButtonLocationHelper", "getTotalColumns", (void*) TouchButtonLocationHelper_getTotalColumns);
     java_register_method("TouchButtonLocationHelper", "getTotalRows", (void*) TouchButtonLocationHelper_getTotalRows);
     java_register_method("TouchButtonLocationHelper", "getColumnsRemainder", (void*) TouchButtonLocationHelper_getColumnsRemainder);

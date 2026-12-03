@@ -45,12 +45,36 @@ class AbeClientInformationInterface;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/score/HighScoresBase.h"
+#if !__has_include("org/allbinary/game/score/HighScores.h") && __has_include("HighScores.h")
+#include "HighScores.h"
+#else
 class HighScores;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScoresResultsListener.h") && __has_include("HighScoresResultsListener.h")
+#include "HighScoresResultsListener.h"
+#else
 class HighScoresResultsListener;
+#endif
+#if !__has_include("org/allbinary/game/score/RecordStoreHighScores.h") && __has_include("RecordStoreHighScores.h")
+#include "RecordStoreHighScores.h"
+#else
 class RecordStoreHighScores;
+#endif
+#if !__has_include("org/allbinary/game/score/ScoreComparator.h") && __has_include("ScoreComparator.h")
+#include "ScoreComparator.h"
+#else
 class ScoreComparator;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScoresHelper2.h") && __has_include("HighScoresHelper2.h")
+#include "HighScoresHelper2.h"
+#else
 class HighScoresHelper2;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h") && __has_include("HighScoresHelperBaseInterface.h")
+#include "HighScoresHelperBaseInterface.h"
+#else
 class HighScoresHelperBaseInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -81,6 +105,7 @@ public: BasicHighScoresFactory(AbeClientInformationInterface* abeClientInformati
     public: void fetchHighScoresPreload(GameInfo* gameInfo, HighScoresResultsListener* highScoresResultsListener, bool preload);
 
     public: HighScoresHelperBaseInterface* createHighScoresHelper();
+
 
 };
 

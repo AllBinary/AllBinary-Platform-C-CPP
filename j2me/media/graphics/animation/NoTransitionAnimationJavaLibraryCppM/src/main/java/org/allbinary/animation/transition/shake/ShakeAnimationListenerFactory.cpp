@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/transition/shake/NoShakeAnimationListener.h"
+        #if __has_include("org/allbinary/animation/transition/shake/NoShakeAnimationListener.h")
+#include "org/allbinary/animation/transition/shake/NoShakeAnimationListener.h"
+#elif __has_include("NoShakeAnimationListener.h")
+#include "NoShakeAnimationListener.h"
+#endif
+#if __has_include("org/allbinary/animation/transition/shake/ShakeAnimationListener.h")
 #include "org/allbinary/animation/transition/shake/ShakeAnimationListener.h"
+#elif __has_include("ShakeAnimationListener.h")
+#include "ShakeAnimationListener.h"
+#endif
 
 
 ShakeAnimationListenerFactory::ShakeAnimationListenerFactory() {
@@ -69,7 +77,6 @@ ShakeAnimationListenerFactory::ShakeAnimationListenerFactory() {
                         
                         
                         return new NoShakeAnimationListener();
-    
 }
 
 

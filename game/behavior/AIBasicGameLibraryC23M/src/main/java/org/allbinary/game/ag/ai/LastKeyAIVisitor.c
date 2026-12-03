@@ -27,6 +27,7 @@ void LastKeyAIVisitor_register(void) {
     }
     registered = true;
     java_register_class("LastKeyAIVisitor", "Visitor");
+    java_register_method("LastKeyAIVisitor", "<new>", (void*) LastKeyAIVisitor_new);
     java_register_method("LastKeyAIVisitor", "visit", (void*) LastKeyAIVisitor_visit);
 }
 

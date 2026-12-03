@@ -62,10 +62,26 @@ class CommonStrings;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/collision/CollidableInterface.h"
+#if !__has_include("org/allbinary/game/collision/LayerCollisionUtil.h") && __has_include("LayerCollisionUtil.h")
+#include "LayerCollisionUtil.h"
+#else
 class LayerCollisionUtil;
+#endif
+#if !__has_include("org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h") && __has_include("CollidableInterfaceCompositeInterface.h")
+#include "CollidableInterfaceCompositeInterface.h"
+#else
 class CollidableInterfaceCompositeInterface;
+#endif
+#if !__has_include("org/allbinary/game/collision/CollisionTypeFactory.h") && __has_include("CollisionTypeFactory.h")
+#include "CollisionTypeFactory.h"
+#else
 class CollisionTypeFactory;
+#endif
+#if !__has_include("org/allbinary/game/collision/CollisionType.h") && __has_include("CollisionType.h")
+#include "CollisionType.h"
+#else
 class CollisionType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

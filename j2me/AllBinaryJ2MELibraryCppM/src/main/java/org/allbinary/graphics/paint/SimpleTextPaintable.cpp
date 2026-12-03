@@ -76,7 +76,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/Paintable.h"
+        #if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#elif __has_include("Paintable.h")
+#include "Paintable.h"
+#endif
 
 
 SimpleTextPaintable::SimpleTextPaintable(std::string text, BasicColor* basicColor) : displayInfoSingleton(DisplayInfoSingleton::getInstance()), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), anchor(Anchor::TOP_LEFT){
@@ -127,7 +131,6 @@ this->basicColor= basicColor;
                         
                         
                         return this->basicColor;
-    
 }
 
 
@@ -147,7 +150,6 @@ this->myFontProcessor= this->updateMyFontProcessor;
                         
                         
                         return this->text;
-    
 }
 
 

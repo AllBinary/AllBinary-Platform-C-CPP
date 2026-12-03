@@ -70,22 +70,11 @@ void CollidableInterfaceLayerManager_init(CollidableInterfaceLayerManager* this)
 #ifndef CollidableInterfaceLayerManager_paint
 #define CollidableInterfaceLayerManager_paint LayerManager_paint
 #endif
-#ifndef CollidableInterfaceLayerManager_append
-#define CollidableInterfaceLayerManager_append LayerManager_append
-#endif
-#ifndef CollidableInterfaceLayerManager_insert
-#define CollidableInterfaceLayerManager_insert LayerManager_insert
-#endif
-#ifndef CollidableInterfaceLayerManager_remove
-#define CollidableInterfaceLayerManager_remove LayerManager_remove
-#endif
-#ifndef CollidableInterfaceLayerManager_setViewWindow
-#define CollidableInterfaceLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void CollidableInterfaceLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollidableInterfaceLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_GAME_COLLISION_LAYER_COLLIDABLEINTERFACELAYERMANAGER_H

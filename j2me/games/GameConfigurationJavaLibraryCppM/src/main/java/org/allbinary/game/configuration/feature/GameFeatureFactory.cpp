@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/GameFeature.h"
+        #if __has_include("org/allbinary/game/configuration/feature/GameFeature.h")
+#include "org/allbinary/game/configuration/feature/GameFeature.h"
+#elif __has_include("GameFeature.h")
+#include "GameFeature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
 #include "org/allbinary/game/configuration/feature/Feature.h"
+#elif __has_include("Feature.h")
+#include "Feature.h"
+#endif
 
 auto GameFeatureFactory::instance_owner() -> GameFeatureFactory* { static std::unique_ptr<GameFeatureFactory> value(new GameFeatureFactory()); return value.get(); }
 GameFeatureFactory* GameFeatureFactory::instance = GameFeatureFactory::instance_owner();
@@ -68,7 +76,6 @@ GameFeatureFactory* GameFeatureFactory::instance = GameFeatureFactory::instance_
                         
                         
                         return GameFeatureFactory::instance;
-    
 }
 
 

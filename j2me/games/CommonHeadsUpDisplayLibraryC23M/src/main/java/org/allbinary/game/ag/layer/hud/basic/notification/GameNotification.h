@@ -33,12 +33,6 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct GameNotification GameNotification;
@@ -62,6 +56,13 @@ int32_t GameNotification_getSize(GameNotification* this);
 void GameNotification_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameNotification_register(void);
+
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATION_H

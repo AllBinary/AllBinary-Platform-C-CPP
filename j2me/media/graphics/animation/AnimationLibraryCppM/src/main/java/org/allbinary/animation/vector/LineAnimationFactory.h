@@ -58,7 +58,11 @@ class ScaleProperties;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LineAnimation;
+        #if !__has_include("org/allbinary/animation/vector/LineAnimation.h") && __has_include("LineAnimation.h")
+#include "LineAnimation.h"
+#else
+class LineAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/Aggression.h"
+        #if __has_include("org/allbinary/game/layer/Aggression.h")
+#include "org/allbinary/game/layer/Aggression.h"
+#elif __has_include("Aggression.h")
+#include "Aggression.h"
+#endif
 
 auto Driver::NULL_DRIVER_owner() -> Driver* { static std::unique_ptr<Driver> value(new Driver(SmallIntegerSingletonFactory::getInstance()->getAt(0), SmallIntegerSingletonFactory::getInstance()->getAt(0), new Aggression(SmallIntegerSingletonFactory::getInstance()->getAt(0), SmallIntegerSingletonFactory::getInstance()->getAt(0), SmallIntegerSingletonFactory::getInstance()->getAt(0)))); return value.get(); }
 Driver* Driver::NULL_DRIVER = Driver::NULL_DRIVER_owner();
@@ -82,7 +86,6 @@ this->aggression= aggression;
                         
                         
                         return this->turnSpeed;
-    
 }
 
 
@@ -100,7 +103,6 @@ this->turnSpeed= turnSpeed;
                         
                         
                         return this->trackPathSelectionSkill;
-    
 }
 
 
@@ -118,7 +120,6 @@ this->trackPathSelectionSkill= trackPathSelectionSkill;
                         
                         
                         return this->aggression;
-    
 }
 
 

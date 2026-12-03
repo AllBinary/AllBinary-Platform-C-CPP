@@ -23,6 +23,7 @@ void AbIOSystem_register(void) {
     }
     registered = true;
     java_register_class("AbIOSystem", nullptr);
+    java_register_method("AbIOSystem", "<new>", (void*) AbIOSystem_new);
     java_register_method("AbIOSystem", "getType", (void*) AbIOSystem_getType);
     java_register_method("AbIOSystem", "isType", (void*) AbIOSystem_isType);
 }

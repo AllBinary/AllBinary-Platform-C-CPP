@@ -29,6 +29,7 @@ void RemoteErrorHighScoresSingletonFactory_register(void) {
     }
     registered = true;
     java_register_class("RemoteErrorHighScoresSingletonFactory", nullptr);
+    java_register_method("RemoteErrorHighScoresSingletonFactory", "<new>", (void*) RemoteErrorHighScoresSingletonFactory_new);
 }
 
 void RemoteErrorHighScoresSingletonFactory_init(RemoteErrorHighScoresSingletonFactory* this) {

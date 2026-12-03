@@ -69,7 +69,6 @@ TouchButtonResource* TouchButtonDowngradeResource::instance = new TouchButtonDow
                         
                         
                         return TouchButtonDowngradeResource::instance;
-    
 }
 
 

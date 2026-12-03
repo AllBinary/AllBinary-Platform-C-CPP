@@ -42,4 +42,5 @@ void PartInterface_staticInit(void);
 #define PartInterface_getAnimationInterface AnimationInterfaceCompositeInterface_getAnimationInterface
 
 
+
 #endif // ORG_ALLBINARY_GAME_PART_PARTINTERFACE_H

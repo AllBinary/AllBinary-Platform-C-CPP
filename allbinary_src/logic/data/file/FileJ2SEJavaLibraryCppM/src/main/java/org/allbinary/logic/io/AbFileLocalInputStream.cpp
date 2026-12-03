@@ -61,10 +61,14 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/AbFileInputStream.h"
+        #if __has_include("org/allbinary/logic/io/AbFileInputStream.h")
+#include "org/allbinary/logic/io/AbFileInputStream.h"
+#elif __has_include("AbFileInputStream.h")
+#include "AbFileInputStream.h"
+#endif
 
 
-AbFileLocalInputStream::AbFileLocalInputStream(AbFile* file) : AbFileInputStream(AbFileNativeUtil::get(file)){
+AbFileLocalInputStream::AbFileLocalInputStream(AbFile* file) : AbFileInputStream(AbFileNativeUtil::get(file)->getPath()){
 
                         //super/this constructor call is in the constructor initializer list.
                     

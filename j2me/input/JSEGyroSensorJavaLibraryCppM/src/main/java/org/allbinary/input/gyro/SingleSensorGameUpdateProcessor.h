@@ -56,8 +56,16 @@ class Processor;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+#if !__has_include("org/allbinary/input/gyro/AccelerometerSensorUpdateProcessor.h") && __has_include("AccelerometerSensorUpdateProcessor.h")
+#include "AccelerometerSensorUpdateProcessor.h"
+#else
 class AccelerometerSensorUpdateProcessor;
+#endif
+#if !__has_include("org/allbinary/input/gyro/GyroSensorUpdateProcessor.h") && __has_include("GyroSensorUpdateProcessor.h")
+#include "GyroSensorUpdateProcessor.h"
+#else
 class GyroSensorUpdateProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -86,6 +94,7 @@ class SingleSensorGameUpdateProcessor: public SensorGameUpdateProcessor {
     public: void sendNotifications(const std::string& anyType) { return sendNotifications(JavaString::box(anyType)); }
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void sendNotifications(BoxValue anyType) { return sendNotifications(JavaBoxes::toObject(anyType)); }
     public: template<typename BoxElement> void sendNotifications(const std::vector<BoxElement>& anyType) { return sendNotifications(JavaBoxes::toObject(anyType)); }
+
 
 };
 

@@ -126,23 +126,19 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //#include "org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h"
+        #if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h"
+#elif __has_include("ProgressPaintable.h")
+#include "ProgressPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h")
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h"
+#elif __has_include("ProgressEndListener.h")
+#include "ProgressEndListener.h"
+#endif
 
 
-ProgressCanvas::ProgressPaintable::ProgressPaintable(ProgressCanvas* progressCanvas){
-this->progressCanvas= progressCanvas;
-    
-}
-
-
-    auto ProgressCanvas::ProgressPaintable::paint(Graphics* graphics) -> void{
-this->progressCanvas->paint2(graphics);
-    
-}
-
-
-ProgressCanvas::ProgressCanvas(std::string title, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : RunnableCanvas(NullCommandListener::NULL_COMMAND_LISTENER, CanvasStrings::getInstance()->EMPTY_CHILD_NAME_LIST, false), GAUGE_PAINTABLE(javaInner(new ProgressPaintable(this), this)), TEXT(this->commonStrings->LOADING), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), allbinaryMidlet(AllBinaryMidlet::getNullInstance()), text(this->TEXT), paintable(this->GAUGE_PAINTABLE), IN_GAME_PROCESSOR([&]() {
+ProgressCanvas::ProgressCanvas(std::string title, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : RunnableCanvas(NullCommandListener::NULL_COMMAND_LISTENER, CanvasStrings::getInstance()->EMPTY_CHILD_NAME_LIST, false), GAUGE_PAINTABLE(new ProgressPaintable(this)), TEXT(this->commonStrings->LOADING), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), allbinaryMidlet(AllBinaryMidlet::getNullInstance()), text(this->TEXT), paintable(this->GAUGE_PAINTABLE), IN_GAME_PROCESSOR([&]() {
     static thread_local ProgressCanvas* anonymousOuter0 = nullptr;
     anonymousOuter0 = this;
     class Anonymous0 : public Processor {
@@ -209,7 +205,6 @@ this->allbinaryMidlet= gameMidlet;
                         
                         
                         return this->maxValue;
-    
 }
 
 
@@ -307,7 +302,6 @@ this->inGameProcessor= this->IN_GAME_PROCESSOR;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -318,7 +312,6 @@ this->inGameProcessor= this->IN_GAME_PROCESSOR;
                         
                         
                         return false;
-    
 }
 
 
@@ -401,7 +394,6 @@ this->hasPainted= true;
                         
                         
                         return this->value;
-    
 }
 
 
@@ -419,7 +411,6 @@ this->text= text;
                         
                         
                         return this->text;
-    
 }
 
 
@@ -437,7 +428,6 @@ this->background= background;
                         
                         
                         return this->background;
-    
 }
 
 

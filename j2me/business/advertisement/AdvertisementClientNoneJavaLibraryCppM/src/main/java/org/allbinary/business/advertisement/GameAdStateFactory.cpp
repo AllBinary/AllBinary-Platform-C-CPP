@@ -50,9 +50,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/advertisement/GameAdStateFactoryInterface.h"
+        #if __has_include("org/allbinary/business/advertisement/GameAdStateFactoryInterface.h")
+#include "org/allbinary/business/advertisement/GameAdStateFactoryInterface.h"
+#elif __has_include("GameAdStateFactoryInterface.h")
+#include "GameAdStateFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/AppNameLicensingAdConfiguration.h")
 #include "org/allbinary/business/advertisement/AppNameLicensingAdConfiguration.h"
+#elif __has_include("AppNameLicensingAdConfiguration.h")
+#include "AppNameLicensingAdConfiguration.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/GameAdStateBase.h")
 #include "org/allbinary/business/advertisement/GameAdStateBase.h"
+#elif __has_include("GameAdStateBase.h")
+#include "GameAdStateBase.h"
+#endif
 
 
 GameAdStateFactory::GameAdStateFactory() : gameAdStateArray(
@@ -71,7 +83,6 @@ GameAdStateFactory* GameAdStateFactory::instance = GameAdStateFactory::instance_
                         
                         
                         return GameAdStateFactory::instance;
-    
 }
 
 
@@ -83,7 +94,6 @@ GameAdStateFactory* GameAdStateFactory::instance = GameAdStateFactory::instance_
                         
                         
                         return this->gameAdState;
-    
 }
 
 
@@ -99,7 +109,6 @@ this->gameAdState= this->gameAdStateArray[0];
                         
                         
                         return this->gameAdStateArray[0];
-    
 }
 
 
@@ -111,7 +120,6 @@ this->gameAdState= this->gameAdStateArray[0];
                         
                         
                         return false;
-    
 }
 
 

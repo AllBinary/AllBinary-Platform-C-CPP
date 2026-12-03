@@ -35,19 +35,7 @@ typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/Runnable.h"
-#if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
-#include "org/allbinary/game/midlet/DemoGameMidlet.h"
-#endif
-#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
-#include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
-#endif
 
 typedef struct DemoRunnable DemoRunnable;
 struct DemoRunnable {
@@ -70,6 +58,19 @@ void DemoRunnable_run(DemoRunnable* this);
 void DemoRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DemoRunnable_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
+#include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
+#include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_MIDLET_DEMORUNNABLE_H

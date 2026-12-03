@@ -41,26 +41,8 @@ typedef struct InitUpdatePaintable InitUpdatePaintable;
 typedef struct NullUtil NullUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
-#if __has_include("javax/microedition/lcdui/Font.h")
-#include "javax/microedition/lcdui/Font.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
-#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/FontDebugFactory.h")
-#include "org/allbinary/graphics/font/FontDebugFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct StartIntermissionPaintable StartIntermissionPaintable;
 struct StartIntermissionPaintable {
@@ -108,6 +90,25 @@ BasicColor* StartIntermissionPaintable_getBasicColorP(StartIntermissionPaintable
 void StartIntermissionPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void StartIntermissionPaintable_register(void);
+
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
+#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/FontDebugFactory.h")
+#include "org/allbinary/graphics/font/FontDebugFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"

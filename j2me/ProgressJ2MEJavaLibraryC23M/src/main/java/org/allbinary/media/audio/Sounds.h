@@ -36,19 +36,7 @@ typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/media/audio/SoundStrings.h")
-#include "org/allbinary/media/audio/SoundStrings.h"
-#endif
-#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
-#include "org/allbinary/media/audio/SoundsFactoryInterface.h"
-#endif
 
 typedef struct Sounds Sounds;
 struct Sounds {
@@ -74,6 +62,19 @@ void Sounds_closeAll(Sounds* this);
 void Sounds_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Sounds_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundStrings.h")
+#include "org/allbinary/media/audio/SoundStrings.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
+#include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_SOUNDS_H

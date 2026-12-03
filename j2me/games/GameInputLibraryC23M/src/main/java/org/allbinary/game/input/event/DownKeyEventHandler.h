@@ -28,9 +28,6 @@
 typedef struct DownKeyEventHandlerBase DownKeyEventHandlerBase;
 typedef struct LocalPlayerInputIdFactory LocalPlayerInputIdFactory;
 typedef struct EventListenerInterface EventListenerInterface;
-#if __has_include("org/allbinary/game/input/LocalPlayerInputIdFactory.h")
-#include "org/allbinary/game/input/LocalPlayerInputIdFactory.h"
-#endif
 #include "org/allbinary/game/input/event/DownKeyEventHandlerBase.h"
 
 typedef struct DownKeyEventHandler DownKeyEventHandler;
@@ -103,6 +100,10 @@ void DownKeyEventHandler_removeListener(DownKeyEventHandler* this, EventListener
 void DownKeyEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DownKeyEventHandler_register(void);
+
+#if __has_include("org/allbinary/game/input/LocalPlayerInputIdFactory.h")
+#include "org/allbinary/game/input/LocalPlayerInputIdFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_DOWNKEYEVENTHANDLER_H

@@ -56,7 +56,11 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RaceTrackPickupLayer;
+        #if !__has_include("org/allbinary/game/layer/pickup/RaceTrackPickupLayer.h") && __has_include("RaceTrackPickupLayer.h")
+#include "RaceTrackPickupLayer.h"
+#else
+class RaceTrackPickupLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

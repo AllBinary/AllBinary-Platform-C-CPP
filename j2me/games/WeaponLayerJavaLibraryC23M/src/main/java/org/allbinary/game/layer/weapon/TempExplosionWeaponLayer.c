@@ -116,9 +116,9 @@ TempExplosionWeaponLayer* TempExplosionWeaponLayer_new(const char* name, Movemen
 // throws Exception
 void TempExplosionWeaponLayer_processTick(TempExplosionWeaponLayer* this, AllBinaryLayerManager* allBinaryLayerManager) {
         if (TimeDelayHelper_isTime(this->timeDelayHelper, GameTickTimeDelayHelperFactory_getInstance()->startTime)) {
-            CollidableBaseBehavior_collide(CollidableCompositeLayer_getCollidableInferface(this), this, this);
-            this->base.base.totalDamage = WeaponLayer_getInitDamage(this) + 1;
+            CollidableBaseBehavior_collide(CollidableCompositeLayer_getCollidableInferface((void*) this), this, this);
+            this->base.base.totalDamage = WeaponLayer_getInitDamage((void*) this) + 1;
         }
-        WeaponLayer_processTick((&this->base), allBinaryLayerManager);
+        WeaponLayer_processTick((void*) (&this->base), allBinaryLayerManager);
 }
 

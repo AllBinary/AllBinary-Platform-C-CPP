@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/init/GameInitializationInterface.h"
+        #if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
+#include "org/allbinary/game/init/GameInitializationInterface.h"
+#elif __has_include("GameInitializationInterface.h")
+#include "GameInitializationInterface.h"
+#endif
 
 //Interface - declared in the header
 

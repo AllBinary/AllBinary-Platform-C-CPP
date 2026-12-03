@@ -77,6 +77,7 @@ public: LapWidget(int32_t location, int32_t direction, BasicColor* basicColor);
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

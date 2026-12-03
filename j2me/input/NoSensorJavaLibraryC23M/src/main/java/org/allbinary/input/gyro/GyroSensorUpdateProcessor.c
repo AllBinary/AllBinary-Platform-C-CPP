@@ -19,6 +19,7 @@ void GyroSensorUpdateProcessor_register(void) {
     }
     registered = true;
     java_register_class("GyroSensorUpdateProcessor", "Processor");
+    java_register_method("GyroSensorUpdateProcessor", "<new>", (void*) GyroSensorUpdateProcessor_new);
     java_register_method("GyroSensorUpdateProcessor", "process", (void*) GyroSensorUpdateProcessor_process);
 }
 

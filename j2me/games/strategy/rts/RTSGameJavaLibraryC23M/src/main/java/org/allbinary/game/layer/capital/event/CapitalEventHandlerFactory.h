@@ -27,9 +27,10 @@
 #include "allbinary_java.h"
 typedef struct CapitalEventHandler CapitalEventHandler;
 typedef struct Group Group;
-#if __has_include("org/allbinary/game/layer/capital/event/CapitalEventHandler.h")
-#include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CapitalEventHandlerFactory CapitalEventHandlerFactory;
 struct CapitalEventHandlerFactory {
@@ -50,3 +51,15 @@ void CapitalEventHandlerFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_CAPITAL_EVENT_CAPITALEVENTHANDLERFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_CAPITAL_EVENT_CAPITALEVENTHANDLERFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_CAPITAL_EVENT_CAPITALEVENTHANDLERFACTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_CAPITAL_EVENT_CAPITALEVENTHANDLERFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

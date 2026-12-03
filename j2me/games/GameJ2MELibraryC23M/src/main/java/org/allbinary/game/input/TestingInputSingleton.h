@@ -42,13 +42,7 @@ typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct ViewPosition ViewPosition;
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
-#if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
-#include "org/allbinary/graphics/paint/PaintableInterface.h"
-#endif
 #include "org/allbinary/game/input/GameInputInterface.h"
-#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
-#include "org/allbinary/game/input/GameInputProcessor.h"
-#endif
 
 typedef struct TestingInputSingleton TestingInputSingleton;
 struct TestingInputSingleton {
@@ -268,6 +262,13 @@ bool TestingInputSingleton_implmentsGameInputInterface(TestingInputSingleton* th
 void TestingInputSingleton_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TestingInputSingleton_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
+#include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_TESTINGINPUTSINGLETON_H

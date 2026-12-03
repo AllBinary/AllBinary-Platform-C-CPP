@@ -137,14 +137,46 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PlayerGameInput.h"
+        #if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#elif __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#elif __has_include("SelectRTSLayerVisitorFactoryInterface.h")
+#include "SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#elif __has_include("RTSPlayerGameInput.h")
+#include "RTSPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerUpgradeGameInputProcessor.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerUpgradeGameInputProcessor.h"
+#elif __has_include("SelectedRTSLayersPlayerUpgradeGameInputProcessor.h")
+#include "SelectedRTSLayersPlayerUpgradeGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.h"
+#elif __has_include("SelectedRTSLayersPlayerDowngradeGameInputProcessor.h")
+#include "SelectedRTSLayersPlayerDowngradeGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorUtil.h")
 #include "org/allbinary/game/input/GameInputProcessorUtil.h"
+#elif __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#endif
 
 
 SelectedRTSLayersPlayerGameInput::SelectedRTSLayersPlayerGameInput(RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, BasicArrayList* list, int32_t playerInputId, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface) : PlayerGameInput(list, new BasicArrayListD(), playerInputId), inputProcessorArray(std::vector<GameInputProcessor*>(InputFactory::getInstance()->MAX)), isSingleKeyProcessing(Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_REPEAT_PRESS) || Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_PRESS)), selectedRTSLayersList(new BasicArrayListD()), preSelectedRTSLayersList(new BasicArrayListD()), paintSelectedRTSLayersList(BasicArrayListUtil::getInstance()->getImmutableInstance()){
@@ -207,7 +239,6 @@ this->downgradeGameNotificationEvent->setBasicColorP(geographicMapInterface->get
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -219,7 +250,6 @@ this->downgradeGameNotificationEvent->setBasicColorP(geographicMapInterface->get
                         
                         
                         return false;
-    
 
                         }
                             
@@ -235,7 +265,7 @@ this->downgradeGameNotificationEvent->setBasicColorP(geographicMapInterface->get
 
 
 
-
+        
                         for (
     int32_t index = this->selectedRTSLayersList->size() -1;index >= 0; index--)
         {
@@ -320,7 +350,7 @@ rtsPlayerGameInput->updatePaintable();
 
 
 
-
+        
                         for (
     int32_t index = this->selectedRTSLayersList->size();--index >= 0; )
         {
@@ -415,7 +445,7 @@ GameInputProcessorUtil::init(this->inputProcessorArray);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -462,7 +492,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
                         
                         
                         return this->selectedRTSLayersList;
-    
 }
 
 
@@ -567,7 +596,6 @@ this->paintSelectedRTSLayersList= this->selectedRTSLayersList;
                         
                         
                         return dynamic_cast<CollidableDestroyableDamageableLayer*>(this->selectedRTSLayersList->get(this->selectedRTSLayersList->size() -1));
-    
 
                                     }
                                 
@@ -579,7 +607,6 @@ this->paintSelectedRTSLayersList= this->selectedRTSLayersList;
                         
                         
                         return CollidableDestroyableDamageableLayer::getNullInstance();;
-    
 
                         }
                             
@@ -599,7 +626,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "selectAllPreselect
 
 
 
-
+        
                         for (
     int32_t index = this->preSelectedRTSLayersList->size() -1;index >= 0; index--)
         {
@@ -626,7 +653,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "deselectAllPresele
 
 
 
-
+        
                         for (
     int32_t index = this->preSelectedRTSLayersList->size() -1;index >= 0; index--)
         {
@@ -646,7 +673,7 @@ this->preSelectedRTSLayersList->clear();
 
 
 
-
+        
                         for (
     int32_t index = this->selectedRTSLayersList->size() -1;index >= 0; index--)
         {
@@ -672,7 +699,6 @@ rtsLayer->deselect();
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -683,7 +709,6 @@ rtsLayer->deselect();
                         
                         
                         return true;
-    
 }
 
 
@@ -695,7 +720,6 @@ rtsLayer->deselect();
                         
                         
                         return this->paintSelectedRTSLayersList;
-    
 }
 
 
@@ -707,7 +731,6 @@ rtsLayer->deselect();
                         
                         
                         return this->preSelectedRTSLayersList;
-    
 }
 
 

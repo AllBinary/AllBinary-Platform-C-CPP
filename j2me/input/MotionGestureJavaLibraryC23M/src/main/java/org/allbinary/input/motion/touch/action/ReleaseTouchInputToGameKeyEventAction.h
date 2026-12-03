@@ -33,9 +33,6 @@ typedef struct GameKeyCompleteMotionGestureInputEvent GameKeyCompleteMotionGestu
 typedef struct TouchMotionGestureFactory TouchMotionGestureFactory;
 typedef struct NullUtil NullUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
 #include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h"
 
 typedef struct ReleaseTouchInputToGameKeyEventAction ReleaseTouchInputToGameKeyEventAction;
@@ -91,6 +88,10 @@ void ReleaseTouchInputToGameKeyEventAction_update(ReleaseTouchInputToGameKeyEven
 void ReleaseTouchInputToGameKeyEventAction_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ReleaseTouchInputToGameKeyEventAction_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h")
 #include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h"

@@ -56,4 +56,5 @@ void AppUrlGlobals_staticInit(void);
 void AppUrlGlobals_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GLOBALS_APPURLGLOBALS_H

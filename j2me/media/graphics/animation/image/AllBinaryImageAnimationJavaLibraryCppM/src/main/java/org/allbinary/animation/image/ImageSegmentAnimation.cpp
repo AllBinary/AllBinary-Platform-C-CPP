@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageAnimation.h")
+#include "org/allbinary/animation/image/ImageAnimation.h"
+#elif __has_include("ImageAnimation.h")
+#include "ImageAnimation.h"
+#endif
 
 
 ImageSegmentAnimation::ImageSegmentAnimation(Image* image, std::vector<int32_t> sequenceArray, AnimationBehavior* animationBehavior) : ImageAnimation(image, animationBehavior){
@@ -119,7 +123,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->circularIndexUtil->getIndex();;
-    
 }
 
 
@@ -131,7 +134,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->circularIndexUtil->getSize();;
-    
 }
 
 
@@ -149,7 +151,6 @@ this->sequenceArray= sequenceArray;
                         
                         
                         return this->sequenceArray;
-    
 }
 
 
@@ -165,7 +166,6 @@ this->sequenceArray= sequenceArray;
                         
                         
                         return this->startX;
-    
 }
 
 
@@ -183,7 +183,6 @@ this->startX= startX;
                         
                         
                         return this->startY;
-    
 }
 
 
@@ -201,7 +200,6 @@ this->startY= startY;
                         
                         
                         return this->drawWidth;
-    
 }
 
 
@@ -219,7 +217,6 @@ this->drawWidth= drawWidth;
                         
                         
                         return this->drawHeight;
-    
 }
 
 

@@ -34,24 +34,10 @@ typedef struct OpenGLObject3dProcessor OpenGLObject3dProcessor;
 typedef struct GL10 GL10;
 typedef struct OpenGLProcessor OpenGLProcessor;
 typedef struct NullOpenGLProcessorFactory NullOpenGLProcessorFactory;
-#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
-#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
-#include "org/allbinary/graphics/opengles/shader/Shader.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
-#include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
-#include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h")
-#include "org/allbinary/graphics/opengles/shader/ModelViewProjection.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
-#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ShaderComposite ShaderComposite;
 struct ShaderComposite {
@@ -95,3 +81,30 @@ void ShaderComposite_register(void);
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
+#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
+#include "org/allbinary/graphics/opengles/shader/Shader.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
+#include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
+#include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h")
+#include "org/allbinary/graphics/opengles/shader/ModelViewProjection.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
+#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

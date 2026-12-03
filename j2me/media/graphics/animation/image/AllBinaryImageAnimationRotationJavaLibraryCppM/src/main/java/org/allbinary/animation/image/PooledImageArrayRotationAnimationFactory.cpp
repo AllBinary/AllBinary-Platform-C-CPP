@@ -85,8 +85,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
+#include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#elif __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#elif __has_include("AdjustedImageArrayRotationAnimation.h")
+#include "AdjustedImageArrayRotationAnimation.h"
+#endif
 //TWB - Adjustments should be done in the resource creation and not at the animation level
 
                 //@Throws(Exception.constructor)
@@ -105,7 +113,6 @@
                         
                         
                         return new PooledImageArrayRotationAnimationFactory(image, image->getWidth(), image->getHeight(),  -(image->getWidth()>>2),  -(image->getHeight()>>2), angleIncrement, animationBehaviorFactory);
-    
 }
 
 
@@ -125,7 +132,6 @@
                         
                         
                         return new PooledImageArrayRotationAnimationFactory(image, image->getWidth(), image->getHeight(), dx, dy, angleIncrement, animationBehaviorFactory);
-    
 }
 
 
@@ -153,7 +159,6 @@ this->allBinaryImageRotationAnimationInfo= new ImageArrayRotationAnimationInfo(i
                         
                         
                         return AdjustedImageArrayRotationAnimation::createAdjustedImageArrayRotationAnimationInfo(this->allBinaryImageRotationAnimationInfo, this->animationBehaviorFactory->getOrCreateInstance());;
-    
 }
 
 

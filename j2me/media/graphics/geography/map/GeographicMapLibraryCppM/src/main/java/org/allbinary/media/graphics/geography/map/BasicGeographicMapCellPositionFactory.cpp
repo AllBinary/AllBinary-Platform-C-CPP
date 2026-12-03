@@ -70,10 +70,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#elif __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#elif __has_include("GeographicMapCellPositionFactoryInterface.h")
+#include "GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInitVisitorInterface.h"
+#elif __has_include("GeographicMapCellPositionFactoryInitVisitorInterface.h")
+#include "GeographicMapCellPositionFactoryInitVisitorInterface.h"
+#endif
 
 
 BasicGeographicMapCellPositionFactory::BasicGeographicMapCellPositionFactory(BasicGeographicMap* geographicMapInterface) : logUtil(LogUtil::getInstance()){
@@ -115,14 +131,14 @@ this->init();
 
 
 
-
+        
                         for (
     int32_t column = 0;column < columns; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < rows; row++)
         {
@@ -155,14 +171,14 @@ this->createInstance(column, row, width, height);
 
 
 
-
+        
                         for (
     int32_t column = 0;column < columns; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < rows; row++)
         {
@@ -203,7 +219,6 @@ this->logUtil->put(JavaString::valueOf((new StringMaker())->append(commonSeps->B
                         
                         
                         return this->geographicMapCellPositionArray[i_row][i_column];
-    
 }
 
 
@@ -217,7 +232,6 @@ this->logUtil->put(JavaString::valueOf((new StringMaker())->append(commonSeps->B
                         
                         
                         return this->getAt(anotherMapGeographicMapCellPosition->getColumn(), anotherMapGeographicMapCellPosition->getRow());;
-    
 }
 
 
@@ -233,7 +247,7 @@ this->logUtil->put(JavaString::valueOf((new StringMaker())->append(commonSeps->B
                                 )
                         
                                     {
-                                    cellPositionCanBeNull= this->geographicMapCellPositionFactoryInterface->getInstance(this->geographicMapInterface, i_column, i_row, this->columns, this->rows, width, height);
+                                    cellPositionCanBeNull= JavaBoxes::toObject(this->geographicMapCellPositionFactoryInterface->getInstance(this->geographicMapInterface, i_column, i_row, this->columns, this->rows, width, height));
     
 this->geographicMapCellPositionArray[i_row][i_column]= dynamic_cast<GeographicMapCellPosition*>(cellPositionCanBeNull);
     
@@ -247,7 +261,6 @@ this->geographicMapCellPositionArray[i_row][i_column]= dynamic_cast<GeographicMa
                         
                         
                         return dynamic_cast<GeographicMapCellPosition*>(cellPositionCanBeNull);
-    
 }
 
 
@@ -259,7 +272,6 @@ this->geographicMapCellPositionArray[i_row][i_column]= dynamic_cast<GeographicMa
                         
                         
                         return this->columns;
-    
 }
 
 
@@ -271,7 +283,6 @@ this->geographicMapCellPositionArray[i_row][i_column]= dynamic_cast<GeographicMa
                         
                         
                         return this->rows;
-    
 }
 
 

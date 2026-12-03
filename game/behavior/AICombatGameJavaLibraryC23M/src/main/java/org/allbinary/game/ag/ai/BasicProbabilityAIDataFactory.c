@@ -24,6 +24,7 @@ void BasicProbabilityAIDataFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicProbabilityAIDataFactory", nullptr);
+    java_register_method("BasicProbabilityAIDataFactory", "<new>", (void*) BasicProbabilityAIDataFactory_new);
     java_register_method("BasicProbabilityAIDataFactory", "getInstance", (void*) BasicProbabilityAIDataFactory_getInstance);
 }
 

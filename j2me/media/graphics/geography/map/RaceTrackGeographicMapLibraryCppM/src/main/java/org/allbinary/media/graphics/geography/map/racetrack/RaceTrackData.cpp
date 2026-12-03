@@ -104,7 +104,6 @@ this->mapArray= mapArray;
                         
                         
                         return this->mapArray;
-    
 }
 
 
@@ -122,7 +121,6 @@ this->cellTypeIdToGeographicMapCellTypeArray= cellTypeIdToGeographicMapCellTypeA
                         
                         
                         return this->cellTypeIdToGeographicMapCellTypeArray;
-    
 }
 
 
@@ -140,7 +138,6 @@ this->cellWidth= cellWidth;
                         
                         
                         return this->cellWidth;
-    
 }
 
 
@@ -158,7 +155,6 @@ this->cellHeight= cellHeight;
                         
                         
                         return this->cellHeight;
-    
 }
 
 
@@ -170,7 +166,6 @@ this->cellHeight= cellHeight;
                         
                         
                         return this->overPassGeographicMapCellPositionArray;
-    
 }
 
 
@@ -188,7 +183,6 @@ this->overPassGeographicMapCellPositionArray= overPassGeographicMapCellPositionA
                         
                         
                         return this->tileSetImage;
-    
 }
 
 
@@ -206,7 +200,6 @@ this->tileSetImage= tileSetImage;
                         
                         
                         return this->miniTileSetImage;
-    
 }
 
 
@@ -224,7 +217,6 @@ this->miniTileSetImage= miniTileSetImage;
                         
                         
                         return this->miniCellWidth;
-    
 }
 
 
@@ -242,7 +234,6 @@ this->miniCellWidth= miniCellWidth;
                         
                         
                         return this->miniCellHeight;
-    
 }
 
 
@@ -266,7 +257,6 @@ this->id= id;
                         
                         
                         return this->id;
-    
 }
 
 

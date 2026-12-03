@@ -72,9 +72,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/AngleIncrementInfo.h"
+        #if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#elif __has_include("AngleIncrementInfo.h")
+#include "AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfoFactory.h")
 #include "org/allbinary/math/AngleIncrementInfoFactory.h"
+#elif __has_include("AngleIncrementInfoFactory.h")
+#include "AngleIncrementInfoFactory.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
+#elif __has_include("FrameUtil.h")
+#include "FrameUtil.h"
+#endif
 
 
     auto AngleInfo::getInstance(int16_t angleIncrement) -> AngleInfo*{
@@ -85,7 +97,6 @@
                         
                         
                         return new AngleInfo(AngleIncrementInfoFactory::getInstance()->getAt(angleIncrement));
-    
 }
 
 
@@ -112,7 +123,6 @@ this->setAngle(this->frameUtil->adjustAngleToFrameAngle(newAngle));
                         
                         
                         return this->angle;
-    
 }
 
 
@@ -130,7 +140,6 @@ this->angle= angle;
                         
                         
                         return this->angleIncrementInfo;
-    
 }
 
 
@@ -153,7 +162,6 @@ stringBuffer->append(StringUtil::getInstance()->toString(this->getAngleIncrement
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

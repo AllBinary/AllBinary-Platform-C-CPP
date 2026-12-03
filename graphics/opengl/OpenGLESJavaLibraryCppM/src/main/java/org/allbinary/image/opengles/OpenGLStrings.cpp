@@ -55,7 +55,6 @@ OpenGLStrings* OpenGLStrings::instance = OpenGLStrings::instance_owner();
                         
                         
                         return OpenGLStrings::instance;
-    
 }
 
 

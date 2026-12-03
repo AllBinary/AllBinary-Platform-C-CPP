@@ -53,8 +53,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicColorFactory;
+        #if !__has_include("org/allbinary/graphics/color/BasicColorFactory.h") && __has_include("BasicColorFactory.h")
+#include "BasicColorFactory.h"
+#else
+class BasicColorFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/color/BasicColor.h") && __has_include("BasicColor.h")
+#include "BasicColor.h"
+#else
 class BasicColor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -72,6 +80,7 @@ public: template<typename BoxElement> ColorChangeEvent(const std::vector<BoxElem
     public: void setBasicColorP(BasicColor* basicColor);
 
     public: BasicColor* getBasicColorP();
+
 
 };
 

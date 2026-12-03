@@ -78,6 +78,7 @@ class BasicTouchButtonsBuilder: public BaseTouchInput {
 
     public: BasicArrayList* getList();
 
+
 };
 
             

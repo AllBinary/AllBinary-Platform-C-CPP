@@ -28,9 +28,6 @@
 typedef struct TouchButtonInput TouchButtonInput;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct CurrentlyPressedTouchButtonSingleton CurrentlyPressedTouchButtonSingleton;
 struct CurrentlyPressedTouchButtonSingleton {
@@ -61,6 +58,10 @@ void CurrentlyPressedTouchButtonSingleton_add(CurrentlyPressedTouchButtonSinglet
 void CurrentlyPressedTouchButtonSingleton_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CurrentlyPressedTouchButtonSingleton_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_CURRENTLYPRESSEDTOUCHBUTTONSINGLETON_H

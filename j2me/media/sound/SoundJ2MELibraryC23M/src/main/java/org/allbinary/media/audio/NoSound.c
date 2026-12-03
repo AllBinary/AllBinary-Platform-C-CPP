@@ -28,6 +28,7 @@ void NoSound_register(void) {
     }
     registered = true;
     java_register_class("NoSound", "Sound");
+    java_register_method("NoSound", "<new>", (void*) NoSound_new);
 }
 
 
@@ -39,7 +40,7 @@ NoSound* NoSound_getInstance(void) {
 void NoSound_init(NoSound* this) {
     NoSound_register();
         Sound_init(&this->base, StringUtil_getInstance()->EMPTY_STRING);
-        Sound_setPlayerP(this, (NoPlayer_staticInit(), NoPlayer_NO_PLAYER));
+        Sound_setPlayerP((void*) this, (NoPlayer_staticInit(), NoPlayer_NO_PLAYER));
 }
 
 NoSound* NoSound_new(void) {

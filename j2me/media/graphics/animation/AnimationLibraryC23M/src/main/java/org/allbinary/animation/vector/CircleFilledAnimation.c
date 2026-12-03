@@ -58,7 +58,7 @@ void CircleFilledAnimation_nextFrame(CircleFilledAnimation* this) {
 
 
 void CircleFilledAnimation_paintXY(CircleFilledAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, CircleFilledAnimation_getBasicColorP(this), Animation_getColor(this));
+        BasicColorSetUtil_setBasicColorP3(this->base.basicSetColorUtil, graphics, CircleFilledAnimation_getBasicColorP(this), Animation_getColor((void*) this));
         Graphics_fillRect(graphics, x, y, this->width, this->height);
 }
 

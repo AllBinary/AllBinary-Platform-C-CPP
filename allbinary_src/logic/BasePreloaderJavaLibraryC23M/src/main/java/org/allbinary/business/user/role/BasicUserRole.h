@@ -62,4 +62,5 @@ void BasicUserRole_staticInit(void);
 void BasicUserRole_register(void);
 
 
+
 #endif // ORG_ALLBINARY_BUSINESS_USER_ROLE_BASICUSERROLE_H

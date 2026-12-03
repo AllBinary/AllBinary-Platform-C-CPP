@@ -25,6 +25,7 @@ void HighScoreCommandsFactory_register(void) {
     }
     registered = true;
     java_register_class("HighScoreCommandsFactory", "HighScoreCommandsBaseFactory");
+    java_register_method("HighScoreCommandsFactory", "<new>", (void*) HighScoreCommandsFactory_new);
 }
 
 

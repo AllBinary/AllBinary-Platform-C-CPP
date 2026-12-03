@@ -77,6 +77,7 @@ public: NumberOnOwnGroupSequenceAI(std::vector<int32_t> numberOnSameTeam, std::v
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

@@ -43,6 +43,7 @@ void DiveAndDirectionalTrackingAICompositeVisitorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DiveAndDirectionalTrackingAICompositeVisitorFactory_register(void);
 
+
 #if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #endif

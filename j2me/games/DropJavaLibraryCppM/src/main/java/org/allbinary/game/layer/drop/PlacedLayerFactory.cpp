@@ -74,7 +74,6 @@ this->list->clear();
                         
                         
                         return PlacedLayerFactory::instance;
-    
 }
 
 
@@ -86,7 +85,6 @@ this->list->clear();
                         
                         
                         return this->list->size();;
-    
 }
 
 
@@ -98,7 +96,6 @@ this->list->clear();
                         
                         
                         return dynamic_cast<AllBinaryLayerFactoryInterface*>(this->basicArrayListUtil->getRandom(this->list));
-    
 }
 
 

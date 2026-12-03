@@ -45,4 +45,5 @@ void InitUpdatePaintableInterface_staticInit(void);
 #define InitUpdatePaintableInterface_paintThreed PaintableInterface_paintThreed
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_INITUPDATEPAINTABLEINTERFACE_H

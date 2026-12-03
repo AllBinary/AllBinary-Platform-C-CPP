@@ -36,15 +36,6 @@ typedef struct BasicColor BasicColor;
 typedef struct StringUtil StringUtil;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/animation/text/TextAnimation.h")
-#include "org/allbinary/animation/text/TextAnimation.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
 
 typedef struct CaptionAnimationHelper CaptionAnimationHelper;
@@ -128,6 +119,16 @@ void CaptionAnimationHelper_paintXY(CaptionAnimationHelper* this, Graphics* grap
 void CaptionAnimationHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CaptionAnimationHelper_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextAnimation.h")
+#include "org/allbinary/animation/text/TextAnimation.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONANIMATIONHELPER_H

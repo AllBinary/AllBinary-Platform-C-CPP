@@ -69,6 +69,7 @@ class UpOrientationInputToGameKeyEventAction: public GameKeyCompleteMotionGestur
 
 private: UpOrientationInputToGameKeyEventAction();
 
+
 };
 
             

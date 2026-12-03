@@ -64,6 +64,7 @@ public: NoThirdPartyStore();
 
     public: void authorize(AbeClientInformationInterface* clientInformationInterface);
 
+
 };
 
             

@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSLayerUtil.h"
+        #if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
+#include "org/allbinary/game/layer/RTSLayerUtil.h"
+#elif __has_include("RTSLayerUtil.h")
+#include "RTSLayerUtil.h"
+#endif
 
 
 AdvancedRTSLayerUtil::AdvancedRTSLayerUtil() {
@@ -81,7 +85,6 @@ AdvancedRTSLayerUtil* AdvancedRTSLayerUtil::instance = AdvancedRTSLayerUtil::ins
                         
                         
                         return AdvancedRTSLayerUtil::instance;
-    
 }
 
 
@@ -98,7 +101,6 @@ hashtable->put(WorkWaypoint::ID, SmallIntegerSingletonFactory::getInstance()->ge
                         
                         
                         return hashtable;
-    
 }
 
 

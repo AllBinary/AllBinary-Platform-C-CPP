@@ -54,7 +54,11 @@ class PlatformTextureBaseFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+#if !__has_include("org/allbinary/image/opengles/OpenGLESGL10Image.h") && __has_include("OpenGLESGL10Image.h")
+#include "OpenGLESGL10Image.h"
+#else
 class OpenGLESGL10Image;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +71,7 @@ class OpenGLESGL11VBOImageFactory: public OpenGLImageFactory {
     public: OpenGLESGL11VBOImageFactory();
         
     public: Image* getInstance(Image* image, PlatformBitmapBaseFactory* bitmapFactory, PlatformTextureBaseFactory* textureFactory);
+
 
 };
 

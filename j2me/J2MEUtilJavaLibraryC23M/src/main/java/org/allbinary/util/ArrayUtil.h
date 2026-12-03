@@ -16,9 +16,6 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonSeps CommonSeps;
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/logic/math/MathUtil.h")
-#include "org/allbinary/logic/math/MathUtil.h"
-#endif
 // #include "jsinterop/annotations/JsMethod.h"
 #include "java/lang/System.h"
 
@@ -66,6 +63,10 @@ const char* ArrayUtil_toStringFromByteArray(ArrayUtil* this, int8_t* byteArray);
 void ArrayUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ArrayUtil_register(void);
+
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
+#include "org/allbinary/logic/math/MathUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_UTIL_ARRAYUTIL_H

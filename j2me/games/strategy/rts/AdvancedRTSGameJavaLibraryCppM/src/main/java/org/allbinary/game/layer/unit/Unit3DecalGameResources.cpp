@@ -93,7 +93,6 @@ Object* Unit3DecalGameResources::instance = NullUtil::getInstance()->NULL_OBJECT
                         
                         
                         return dynamic_cast<Unit3DecalGameResources*>(Unit3DecalGameResources::instance);
-    
 }
 
 
@@ -149,7 +148,6 @@ BasicGameResources::append(ROOT, sizeString);
                         
                         
                         return GameGraphicsResourceUtil::getInstance()->getStringForFeature(GraphicsFeatureFactory::getInstance()->SPRITE_QUARTER_ROTATION_GRAPHICS);;
-    
 
                                     }
                                 
@@ -161,7 +159,6 @@ BasicGameResources::append(ROOT, sizeString);
                         
                         
                         return BasicGameResources::getString();;
-    
 
                         }
                             

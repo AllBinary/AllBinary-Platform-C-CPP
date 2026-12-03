@@ -76,7 +76,6 @@ NullUtil* NullUtil::instance = NullUtil::instance_owner();
                         
                         
                         return NullUtil::instance;
-    
 }
 
 

@@ -55,8 +55,16 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SourceCollisionHelper;
+        #if !__has_include("org/allbinary/game/collision/SourceCollisionHelper.h") && __has_include("SourceCollisionHelper.h")
+#include "SourceCollisionHelper.h"
+#else
+class SourceCollisionHelper;
+#endif
+#if !__has_include("org/allbinary/game/collision/CollisionHelper.h") && __has_include("CollisionHelper.h")
+#include "CollisionHelper.h"
+#else
 class CollisionHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

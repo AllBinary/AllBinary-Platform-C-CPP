@@ -30,6 +30,7 @@ void WebCommandProcessor_register(void) {
     }
     registered = true;
     java_register_class("WebCommandProcessor", nullptr);
+    java_register_method("WebCommandProcessor", "<new>", (void*) WebCommandProcessor_new);
     java_register_method("WebCommandProcessor", "process", (void*) WebCommandProcessor_process);
 }
 

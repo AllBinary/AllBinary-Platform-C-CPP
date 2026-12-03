@@ -31,19 +31,7 @@ typedef struct CommandListener CommandListener;
 typedef struct MyCanvas MyCanvas;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/Runnable.h"
-#if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
-#include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
-#endif
 
 typedef struct CommandRunnable CommandRunnable;
 struct CommandRunnable {
@@ -66,6 +54,19 @@ void CommandRunnable_run(CommandRunnable* this);
 void CommandRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandRunnable_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_COMMANDRUNNABLE_H

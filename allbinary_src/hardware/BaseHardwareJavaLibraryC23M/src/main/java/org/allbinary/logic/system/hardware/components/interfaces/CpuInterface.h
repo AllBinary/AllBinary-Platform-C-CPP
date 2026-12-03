@@ -79,4 +79,5 @@ static inline bool CpuInterface_compareTo(void* this, CpuInterface* cpuInterface
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_CPUINTERFACE_H

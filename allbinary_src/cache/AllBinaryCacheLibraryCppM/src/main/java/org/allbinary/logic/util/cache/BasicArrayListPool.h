@@ -56,9 +56,21 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/util/cache/AbstractArrayListPool.h"
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h") && __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#else
 class CacheableInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterface.h") && __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#else
 class CacheableInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/BasicArrayListCacheable.h") && __has_include("BasicArrayListCacheable.h")
+#include "BasicArrayListCacheable.h"
+#else
 class BasicArrayListCacheable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -84,6 +96,7 @@ public: BasicArrayListPool(CacheableInterfaceFactoryInterface* cacheableInterfac
                 //@Throws(Exception.constructor)
             
     public: void releaseUsedBackToPool(BasicArrayList* usedList);
+
 
 };
 

@@ -74,9 +74,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/IndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#elif __has_include("IndexedAnimation.h")
+#include "IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationInterface.h")
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#elif __has_include("VectorAnimationInterface.h")
+#include "VectorAnimationInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
     auto VectorAnimation::createVectorAnimation(std::vector<std::vector<int32_t>> currentPoints2, BasicColor* basicColor, AnimationBehavior* animationBehavior) -> VectorAnimation*{
@@ -89,7 +101,7 @@
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -106,7 +118,6 @@ currentPoints[0][index][1]= currentPoints2[index][1];
                         
                         
                         return new VectorAnimation(currentPoints, basicColor, animationBehavior);
-    
 }
 
 
@@ -231,7 +242,6 @@ IndexedAnimation::setAlpha(alpha);
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -243,7 +253,6 @@ IndexedAnimation::setAlpha(alpha);
                         
                         
                         return this->currentPoints.size();
-    
 }
 
 
@@ -259,7 +268,6 @@ IndexedAnimation::setAlpha(alpha);
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -354,7 +362,6 @@ this->paintVectors(graphics, x, y);
                         
                         
                         return this->circularIndexUtil->getIndex();;
-    
 }
 
 
@@ -372,7 +379,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->currentPoints[frame];
-    
 }
 
 
@@ -392,7 +398,6 @@ this->circularIndexUtil= CircularIndexUtil::createInstance(currentPoints.size())
                         
                         
                         return IndexedAnimation::getBasicColorP();;
-    
 }
 
 

@@ -20,6 +20,7 @@ void DemoSetup_register(void) {
     }
     registered = true;
     java_register_class("DemoSetup", nullptr);
+    java_register_method("DemoSetup", "<new>", (void*) DemoSetup_new);
     java_register_method("DemoSetup", "init", (void*) DemoSetup_initMethod);
 }
 

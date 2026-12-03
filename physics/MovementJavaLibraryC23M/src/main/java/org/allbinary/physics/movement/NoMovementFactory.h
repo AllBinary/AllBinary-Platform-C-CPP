@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Movement Movement;
-#if __has_include("org/allbinary/physics/movement/Movement.h")
-#include "org/allbinary/physics/movement/Movement.h"
-#endif
 
 typedef struct NoMovementFactory NoMovementFactory;
 struct NoMovementFactory {
@@ -46,6 +43,10 @@ Movement* NoMovementFactory_getMovmentInstance(NoMovementFactory* this);
 void NoMovementFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoMovementFactory_register(void);
+
+#if __has_include("org/allbinary/physics/movement/Movement.h")
+#include "org/allbinary/physics/movement/Movement.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_NOMOVEMENTFACTORY_H

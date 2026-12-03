@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/event/ScrollMapEvent.h"
+        #if __has_include("org/allbinary/layer/event/ScrollMapEvent.h")
+#include "org/allbinary/layer/event/ScrollMapEvent.h"
+#elif __has_include("ScrollMapEvent.h")
+#include "ScrollMapEvent.h"
+#endif
 
 //Interface - declared in the header
 

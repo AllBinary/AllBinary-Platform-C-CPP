@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/math/BasicDecimal.h"
+        #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#elif __has_include("BasicDecimal.h")
+#include "BasicDecimal.h"
+#endif
 
 auto Orientation::NONE_owner() -> Orientation* { static std::unique_ptr<Orientation> value(new Orientation(0, 0, 0)); return value.get(); }
 Orientation* Orientation::NONE = Orientation::NONE_owner();
@@ -78,7 +82,6 @@ Orientation::SINGLETON->roll->setint(roll);
                         
                         
                         return Orientation::SINGLETON;
-    
 }
 
 
@@ -115,7 +118,6 @@ stringBuffer->append(JavaString::valueOf(this->roll));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

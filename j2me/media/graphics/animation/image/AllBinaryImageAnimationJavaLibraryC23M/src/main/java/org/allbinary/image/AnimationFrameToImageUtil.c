@@ -51,6 +51,7 @@ void AnimationFrameToImageUtil_register(void) {
     }
     registered = true;
     java_register_class("AnimationFrameToImageUtil", nullptr);
+    java_register_method("AnimationFrameToImageUtil", "<new>", (void*) AnimationFrameToImageUtil_new);
     java_register_method("AnimationFrameToImageUtil", "getInstanceTranslate", (void*) AnimationFrameToImageUtil_getInstanceTranslate);
     java_register_method("AnimationFrameToImageUtil", "getInstanceWH", (void*) AnimationFrameToImageUtil_getInstanceWH);
 }

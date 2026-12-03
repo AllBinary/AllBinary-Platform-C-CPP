@@ -74,7 +74,6 @@ GameMidletStateFactory::GameMidletStateFactory() : logUtil(LogUtil::getInstance(
                         
                         
                         return GameMidletStateFactory::INSTANCE;
-    
 }
 
 
@@ -86,7 +85,6 @@ GameMidletStateFactory::GameMidletStateFactory() : logUtil(LogUtil::getInstance(
                         
                         
                         return this->currentGameState;
-    
 }
 
 

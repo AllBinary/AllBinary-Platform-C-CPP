@@ -22,6 +22,7 @@ void GenericTrackingLayerCircularStaticPool_register(void) {
     }
     registered = true;
     java_register_class("GenericTrackingLayerCircularStaticPool", "AllBinaryLayerCircularPool");
+    java_register_method("GenericTrackingLayerCircularStaticPool", "<new>", (void*) GenericTrackingLayerCircularStaticPool_new);
 }
 
 

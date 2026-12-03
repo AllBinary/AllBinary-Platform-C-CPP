@@ -516,4 +516,5 @@ static inline void GL11_glTexParameteriv4(void* this, int32_t target, int32_t pn
 }
 
 
+
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11_H

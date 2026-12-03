@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Command Command;
 typedef struct StringUtil StringUtil;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
 
 typedef struct MyCommandsFactory MyCommandsFactory;
 struct MyCommandsFactory {
@@ -52,6 +49,10 @@ void MyCommandsFactory_init(MyCommandsFactory* this);
 void MyCommandsFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MyCommandsFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_COMMAND_MYCOMMANDSFACTORY_H

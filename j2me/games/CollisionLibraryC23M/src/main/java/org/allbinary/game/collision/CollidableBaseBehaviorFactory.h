@@ -45,4 +45,5 @@ void CollidableBaseBehaviorFactory_staticInit(void);
 void CollidableBaseBehaviorFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEBASEBEHAVIORFACTORY_H

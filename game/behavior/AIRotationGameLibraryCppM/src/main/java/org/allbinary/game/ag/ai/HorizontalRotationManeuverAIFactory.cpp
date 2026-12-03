@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/HorizontaRotationManeuverAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/HorizontaRotationManeuverAI.h")
+#include "org/allbinary/game/ag/ai/HorizontaRotationManeuverAI.h"
+#elif __has_include("HorizontaRotationManeuverAI.h")
+#include "HorizontaRotationManeuverAI.h"
+#endif
 
 
 HorizontalRotationManeuverAIFactory::HorizontalRotationManeuverAIFactory() {
@@ -83,7 +87,6 @@ HorizontalRotationManeuverAIFactory::HorizontalRotationManeuverAIFactory() {
                         
                         
                         return new HorizontaRotationManeuverAI(ownerLayerInterface, gameInput);
-    
 }
 
 

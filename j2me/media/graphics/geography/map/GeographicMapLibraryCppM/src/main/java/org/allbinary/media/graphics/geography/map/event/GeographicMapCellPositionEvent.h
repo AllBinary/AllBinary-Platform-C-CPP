@@ -83,6 +83,7 @@ public: template<typename BoxElement> GeographicMapCellPositionEvent(const std::
 
     public: std::string toString();
 
+
 };
 
             

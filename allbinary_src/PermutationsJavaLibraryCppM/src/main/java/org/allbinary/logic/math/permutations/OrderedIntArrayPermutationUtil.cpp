@@ -43,6 +43,9 @@
 #include <org/allbinary/logic/util/visitor/Visitor.h>
 
       
+#include <org/allbinary/logic/string/StringMaker.h>
+
+      
 
 
 
@@ -61,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/math/permutations/IntPermutationVisitor.h"
+        #if __has_include("org/allbinary/logic/math/permutations/IntPermutationVisitor.h")
+#include "org/allbinary/logic/math/permutations/IntPermutationVisitor.h"
+#elif __has_include("IntPermutationVisitor.h")
+#include "IntPermutationVisitor.h"
+#endif
 
 auto OrderedIntArrayPermutationUtil::instance_owner() -> OrderedIntArrayPermutationUtil* { static std::unique_ptr<OrderedIntArrayPermutationUtil> value(new OrderedIntArrayPermutationUtil()); return value.get(); }
 OrderedIntArrayPermutationUtil* OrderedIntArrayPermutationUtil::instance = OrderedIntArrayPermutationUtil::instance_owner();
@@ -74,7 +81,6 @@ OrderedIntArrayPermutationUtil* OrderedIntArrayPermutationUtil::instance = Order
                         
                         
                         return OrderedIntArrayPermutationUtil::instance;
-    
 }
 
 
@@ -148,7 +154,7 @@ data[b]= temp;
                                     
 
 
-
+        
                         for (
     int32_t i = 1;i <= dataLength; i++)
         {
@@ -166,7 +172,6 @@ temp *= i;
                         
                         
                         return temp;
-    
 }
 
 
@@ -181,7 +186,7 @@ System.out.println(iterations);
 
 
 
-
+        
                         for (
     int64_t count = 0;count < iterations -1; count++)
         {
@@ -206,7 +211,7 @@ System.out.println(this->FINISHED);
 
 
 
-
+        
                         for (
     int32_t i = 0;i < TOTAL; i++)
         {
@@ -222,7 +227,7 @@ data[i]= i;
     
 System.out.print(ORIGINAL_DATA_LABEL);
     
-permutationVisitor->print(data);
+permutationVisitor->print(data, new StringMaker());
     
 OrderedIntArrayPermutationUtil::getInstance()->generate(data, permutationVisitor);
     

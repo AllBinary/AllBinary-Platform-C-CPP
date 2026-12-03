@@ -49,6 +49,8 @@ static inline void RunnableInterface_setRunning(void* this, bool isRunning) {
 static inline void RunnableInterface_setThread(void* this, Thread* thread) {
     ((__typeof__(((RunnableInterface*) nullptr)->setThread)) java_method_of(this, "setThread"))(this, thread);
 }
+#define RunnableInterface_run Runnable_run
+
 
 
 #endif // ORG_ALLBINARY_THREAD_RUNNABLEINTERFACE_H

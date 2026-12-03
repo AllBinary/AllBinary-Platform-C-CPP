@@ -34,6 +34,7 @@ void OpenGLESGraphics_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESGraphics", nullptr);
+    java_register_method("OpenGLESGraphics", "<new>", (void*) OpenGLESGraphics_new);
     java_register_method("OpenGLESGraphics", "updateGL", (void*) OpenGLESGraphics_updateGL);
     java_register_method("OpenGLESGraphics", "set", (void*) OpenGLESGraphics_set);
     java_register_method("OpenGLESGraphics", "init", (void*) OpenGLESGraphics_initMethod);

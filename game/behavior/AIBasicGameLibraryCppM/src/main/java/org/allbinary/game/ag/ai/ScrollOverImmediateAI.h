@@ -70,6 +70,7 @@ public: ScrollOverImmediateAI(AllBinaryLayer* ownerLayerInterface, GameInput* ga
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

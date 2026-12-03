@@ -56,8 +56,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/Rectangle.h"
+        #if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#elif __has_include("Rectangle.h")
+#include "Rectangle.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"
+#elif __has_include("PointFactory.h")
+#include "PointFactory.h"
+#endif
 
 
 RectangleFactory::RectangleFactory() {

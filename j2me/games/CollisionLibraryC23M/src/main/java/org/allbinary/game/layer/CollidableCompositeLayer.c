@@ -117,7 +117,7 @@ bool CollidableCompositeLayer_implmentsCollidableInterface(CollidableCompositeLa
 
 void CollidableCompositeLayer_toStringAppend(CollidableCompositeLayer* this, StringMaker* stringBuffer) {
         CommonSeps* commonSeps = CommonSeps_getInstance();
-        AllBinaryLayer_toStringAppend((&this->base), stringBuffer);
+        AllBinaryLayer_toStringAppend((void*) (&this->base), stringBuffer);
         StringMaker_append(stringBuffer, commonSeps->NEW_LINE);
         StringMaker_append(stringBuffer, java_string_of(CollidableCompositeLayer_getCollidableInferface(this)));
 }

@@ -70,6 +70,7 @@ public: AllBinaryAdjustedSpriteRotationAnimation(Sprite* sprite, Image* image, i
 
     public: void paintXY(Graphics* g, int32_t x, int32_t y);
 
+
 };
 
             

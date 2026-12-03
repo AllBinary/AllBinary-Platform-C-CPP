@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageAnimation.h")
+#include "org/allbinary/animation/image/ImageAnimation.h"
+#elif __has_include("ImageAnimation.h")
+#include "ImageAnimation.h"
+#endif
 
 
 ImageAnimationSingletonInterfaceFactory::ImageAnimationSingletonInterfaceFactory(Animation* animationInterface, int32_t width, int32_t height) : SingletonAnimationInterfaceFactory(new ImageAnimation(AnimationFrameToImageUtil::getInstance()->getInstanceWH(width, height, animationInterface), AnimationBehavior::getInstance())){

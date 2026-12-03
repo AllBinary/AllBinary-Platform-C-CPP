@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoreCommandsBaseFactory.h"
+        #if __has_include("org/allbinary/game/score/HighScoreCommandsBaseFactory.h")
+#include "org/allbinary/game/score/HighScoreCommandsBaseFactory.h"
+#elif __has_include("HighScoreCommandsBaseFactory.h")
+#include "HighScoreCommandsBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoreCommands.h")
 #include "org/allbinary/game/score/HighScoreCommands.h"
+#elif __has_include("HighScoreCommands.h")
+#include "HighScoreCommands.h"
+#endif
 
 auto HighScoreCommandsFactory::instance_owner() -> HighScoreCommandsFactory* { static std::unique_ptr<HighScoreCommandsFactory> value(new HighScoreCommandsFactory()); return value.get(); }
 HighScoreCommandsFactory* HighScoreCommandsFactory::instance = HighScoreCommandsFactory::instance_owner();
@@ -69,7 +77,6 @@ HighScoreCommandsFactory* HighScoreCommandsFactory::instance = HighScoreCommands
                         
                         
                         return HighScoreCommandsFactory::instance;
-    
 }
 
 

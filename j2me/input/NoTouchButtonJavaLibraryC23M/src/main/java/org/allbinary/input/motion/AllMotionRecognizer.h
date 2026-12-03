@@ -55,4 +55,5 @@ void AllMotionRecognizer_staticInit(void);
 void AllMotionRecognizer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_ALLMOTIONRECOGNIZER_H

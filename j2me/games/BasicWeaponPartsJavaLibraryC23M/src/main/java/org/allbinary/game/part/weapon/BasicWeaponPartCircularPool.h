@@ -31,9 +31,6 @@ typedef struct WeaponProperties WeaponProperties;
 typedef struct ScoreableInterface ScoreableInterface;
 typedef struct RelativeRelationship RelativeRelationship;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
-#include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
-#endif
 
 typedef struct BasicWeaponPartCircularPool BasicWeaponPartCircularPool;
 struct BasicWeaponPartCircularPool {
@@ -52,6 +49,10 @@ BasicWeaponPart* BasicWeaponPartCircularPool_getInstance(BasicWeaponPartCircular
 void BasicWeaponPartCircularPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicWeaponPartCircularPool_register(void);
+
+#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
+#include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PART_WEAPON_BASICWEAPONPARTCIRCULARPOOL_H

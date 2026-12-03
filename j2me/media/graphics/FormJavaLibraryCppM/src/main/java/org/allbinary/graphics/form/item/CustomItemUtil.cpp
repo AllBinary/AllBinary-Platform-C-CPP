@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
+#include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#elif __has_include("ABCustomItem.h")
+#include "ABCustomItem.h"
+#endif
 
 
 CustomItemUtil::CustomItemUtil() : CUSTOM_ITEM_ARRAY({}) {
@@ -72,7 +76,6 @@ CustomItemUtil* CustomItemUtil::instance = CustomItemUtil::instance_owner();
                         
                         
                         return CustomItemUtil::instance;
-    
 }
 
 

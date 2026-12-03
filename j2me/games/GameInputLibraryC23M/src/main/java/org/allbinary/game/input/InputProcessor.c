@@ -22,6 +22,7 @@ void InputProcessor_register(void) {
     }
     registered = true;
     java_register_class("InputProcessor", nullptr);
+    java_register_method("InputProcessor", "<new>", (void*) InputProcessor_new);
     java_register_method("InputProcessor", "keyPressedByDevice", (void*) InputProcessor_keyPressedByDevice);
     java_register_method("InputProcessor", "keyReleasedByDevice", (void*) InputProcessor_keyReleasedByDevice);
 }

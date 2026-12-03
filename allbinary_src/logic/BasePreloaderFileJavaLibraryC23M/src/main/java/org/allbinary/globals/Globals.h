@@ -33,9 +33,6 @@ typedef struct StringValidationUtil StringValidationUtil;
 typedef struct WebappClassLoaderInfo WebappClassLoaderInfo;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/ClassLoader.h"
 
 typedef struct Globals Globals;
@@ -57,6 +54,10 @@ void Globals_initMethod(Globals* this, ClassLoader* classLoader, const char* pat
 void Globals_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Globals_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GLOBALS_GLOBALS_H

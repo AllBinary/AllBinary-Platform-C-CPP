@@ -90,10 +90,10 @@ void OscillateVelocityMovement_process(OscillateVelocityMovement* this, AllBinar
         }
         if (this->oscillatePositive) {
             this->oscillate++;
-            BasicDecimal_addint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties(this)), 2000);
+            BasicDecimal_addint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties((void*) this)), 2000);
         } else {
             this->oscillate--;
-            BasicDecimal_subtractint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties(this)), 2000);
+            BasicDecimal_subtractint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties((void*) this)), 2000);
         }
 }
 

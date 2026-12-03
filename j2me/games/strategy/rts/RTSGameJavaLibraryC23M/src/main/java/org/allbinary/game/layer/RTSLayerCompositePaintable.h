@@ -31,10 +31,11 @@ typedef struct Graphics Graphics;
 typedef struct StringUtil StringUtil;
 typedef struct Paintable Paintable;
 typedef struct StringMaker StringMaker;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h")
-#include "org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSLayerCompositePaintable RTSLayerCompositePaintable;
 struct RTSLayerCompositePaintable {
@@ -71,3 +72,16 @@ void RTSLayerCompositePaintable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYERCOMPOSITEPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_RTSLAYERCOMPOSITEPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_RTSLAYERCOMPOSITEPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/Paintable.h"
+
+#if __has_include("org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h")
+#include "org/allbinary/game/layer/UpgradableRTSLayerHudPaintable.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_RTSLAYERCOMPOSITEPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

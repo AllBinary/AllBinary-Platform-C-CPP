@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/UpKeyEventHandlerBase.h"
+        #if __has_include("org/allbinary/game/input/event/UpKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/UpKeyEventHandlerBase.h"
+#elif __has_include("UpKeyEventHandlerBase.h")
+#include "UpKeyEventHandlerBase.h"
+#endif
 
 auto UpKeyEventHandler::instance_owner() -> UpKeyEventHandler* { static std::unique_ptr<UpKeyEventHandler> value(new UpKeyEventHandler()); return value.get(); }
 UpKeyEventHandler* UpKeyEventHandler::instance = UpKeyEventHandler::instance_owner();
@@ -77,7 +81,6 @@ std::vector<UpKeyEventHandlerBase*> UpKeyEventHandler::instanceArray =
                         
                         
                         return UpKeyEventHandler::instance;
-    
 }
 
 
@@ -92,7 +95,6 @@ std::vector<UpKeyEventHandlerBase*> UpKeyEventHandler::instanceArray =
                         
                         
                         return UpKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -104,7 +106,6 @@ std::vector<UpKeyEventHandlerBase*> UpKeyEventHandler::instanceArray =
                         
                         
                         return UpKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -118,7 +119,7 @@ UpKeyEventHandlerBase::removeAllListeners();
 
 
 
-
+        
                         for (
     int32_t index = UpKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -135,7 +136,7 @@ UpKeyEventHandlerBase::removeListenerSingleThreaded(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = UpKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -152,7 +153,7 @@ UpKeyEventHandlerBase::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = UpKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {

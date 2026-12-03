@@ -44,7 +44,7 @@
 #include <org/allbinary/string/CommonStrings.h>
 
       
-#include <org/eclipse/swt/graphics/Resource.h>
+#include <org/eclipse/swt/graphics/EclipseResource.h>
 
       
 #include <org/microemu/device/swt/SwtMutableImage.h>
@@ -83,7 +83,6 @@ DisposalUtil* DisposalUtil::instance = DisposalUtil::instance_owner();
                         
                         
                         return DisposalUtil::instance;
-    
 }
 
 
@@ -101,7 +100,6 @@ DisposalUtil* DisposalUtil::instance = DisposalUtil::instance_owner();
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -112,7 +110,7 @@ DisposalUtil* DisposalUtil::instance = DisposalUtil::instance_owner();
                                     
     SwtMutableImage* mutableImage = dynamic_cast<SwtMutableImage*>(image);;
     
-this->disposeResource(dynamic_cast<Resource*>(mutableImage->getImage()));
+this->disposeResource(dynamic_cast<EclipseResource*>(mutableImage->getImage()));
     
 
                                     }
@@ -124,7 +122,7 @@ this->disposeResource(dynamic_cast<Resource*>(mutableImage->getImage()));
 }
 
 
-    auto DisposalUtil::disposeResource(Resource* resource) -> void{
+    auto DisposalUtil::disposeResource(EclipseResource* resource) -> void{
 
                         if(!resource->isDisposed())
                         

@@ -37,6 +37,7 @@ void TextItemNumberVisitor_register(void) {
     }
     registered = true;
     java_register_class("TextItemNumberVisitor", "Visitor");
+    java_register_method("TextItemNumberVisitor", "<new>", (void*) TextItemNumberVisitor_new);
     java_register_method("TextItemNumberVisitor", "visit", (void*) TextItemNumberVisitor_visit);
 }
 

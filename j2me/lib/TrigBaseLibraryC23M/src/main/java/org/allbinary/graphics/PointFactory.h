@@ -30,9 +30,6 @@ typedef struct GPoint GPoint;
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 // #include "jsinterop/annotations/JsProperty.h"
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
 
 typedef struct PointFactory PointFactory;
 struct PointFactory {
@@ -57,6 +54,10 @@ GPoint* PointFactory_createXYZ(PointFactory* this, int32_t x, int32_t y, int32_t
 void PointFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PointFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_POINTFACTORY_H

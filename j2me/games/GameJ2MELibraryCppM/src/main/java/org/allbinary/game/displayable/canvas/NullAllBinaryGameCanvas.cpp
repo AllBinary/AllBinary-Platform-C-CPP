@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
+#elif __has_include("AllBinaryGameCanvasInterface.h")
+#include "AllBinaryGameCanvasInterface.h"
+#endif
 
 
 NullAllBinaryGameCanvas::NullAllBinaryGameCanvas() {

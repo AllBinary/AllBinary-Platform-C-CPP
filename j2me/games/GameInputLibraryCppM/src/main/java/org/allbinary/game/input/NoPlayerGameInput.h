@@ -73,6 +73,7 @@ private: NoPlayerGameInput();
 
     public: void onUpGameKeyEvent(GameKeyEvent* gameKeyEvent);
 
+
 };
 
             

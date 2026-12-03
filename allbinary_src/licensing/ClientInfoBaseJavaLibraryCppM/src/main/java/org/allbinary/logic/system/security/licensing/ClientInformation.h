@@ -65,7 +65,11 @@ template<typename T1, typename T2> class ABHashtable;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if !__has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationData.h") && __has_include("AbeClientInformationData.h")
+#include "AbeClientInformationData.h"
+#else
 class AbeClientInformationData;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

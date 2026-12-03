@@ -59,4 +59,5 @@ static inline bool DebugInterface_isRunning(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_DEBUG_DEBUGINTERFACE_H

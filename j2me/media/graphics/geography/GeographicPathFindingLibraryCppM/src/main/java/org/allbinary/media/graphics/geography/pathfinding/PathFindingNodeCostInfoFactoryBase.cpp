@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h"
+#elif __has_include("PathFindingNodeCostInfoFactoryBaseInterface.h")
+#include "PathFindingNodeCostInfoFactoryBaseInterface.h"
+#endif
 
 
 PathFindingNodeCostInfoFactoryBase::PathFindingNodeCostInfoFactoryBase() {

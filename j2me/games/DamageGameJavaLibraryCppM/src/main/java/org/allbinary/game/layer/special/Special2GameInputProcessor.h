@@ -55,7 +55,11 @@ class AllBinaryLayerManager;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/special/SpecialGameInputProcessor.h"
+#if !__has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h") && __has_include("CollidableDestroyableDamageableLayer.h")
+#include "CollidableDestroyableDamageableLayer.h"
+#else
 class CollidableDestroyableDamageableLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +72,7 @@ public: Special2GameInputProcessor(CollidableDestroyableDamageableLayer* collida
                 //@Throws(Exception.constructor)
             
     public: void processEvent(AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
 
 };
 

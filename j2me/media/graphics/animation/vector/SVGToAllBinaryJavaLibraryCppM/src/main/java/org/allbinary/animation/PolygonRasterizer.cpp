@@ -42,8 +42,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/PathParser.h"
+        #if __has_include("org/allbinary/animation/PathParser.h")
+#include "org/allbinary/animation/PathParser.h"
+#elif __has_include("PathParser.h")
+#include "PathParser.h"
+#endif
+#if __has_include("org/allbinary/animation/FixedPoint.h")
 #include "org/allbinary/animation/FixedPoint.h"
+#elif __has_include("FixedPoint.h")
+#include "FixedPoint.h"
+#endif
 
 
 PolygonRasterizer::PolygonRasterizer() {
@@ -59,7 +67,6 @@ PolygonRasterizer* PolygonRasterizer::instance = PolygonRasterizer::instance_own
                         
                         
                         return PolygonRasterizer::instance;
-    
 }
 
 
@@ -70,7 +77,7 @@ PolygonRasterizer* PolygonRasterizer::instance = PolygonRasterizer::instance_own
 
 
 
-
+        
                         for (
     int32_t i = 0;i < pixelBuffer.size(); i++)
         {
@@ -87,7 +94,6 @@ PolygonRasterizer::getInstance()->fillPolygon(pathX, pathY, pointCount, pixelBuf
                         
                         
                         return pixelBuffer;
-    
 }
 
 
@@ -101,7 +107,6 @@ PolygonRasterizer::getInstance()->fillPolygon(pathX, pathY, pointCount, pixelBuf
                         
                         
                         return ;
-    
 
     FixedPoint* fixedPoint = FixedPoint::getInstance();;
     
@@ -117,7 +122,7 @@ PolygonRasterizer::getInstance()->fillPolygon(pathX, pathY, pointCount, pixelBuf
 
 
 
-
+        
                         for (
     int32_t i = 0;i < numPoints; i++)
         {
@@ -149,7 +154,7 @@ y[i]= fixedPoint->toInt(polyY[i]);
 
 
 
-
+        
                         for (
     int32_t scanY = minY;scanY <= maxY; scanY++)
         {
@@ -159,7 +164,7 @@ y[i]= fixedPoint->toInt(polyY[i]);
 
 
 
-
+        
                         for (
     int32_t i = 0;i < numPoints; i++)
         {
@@ -196,14 +201,14 @@ scanlineX[intersectCount++]= interX;
 
 
 
-
+        
                         for (
     int32_t i = 0;i < intersectCount -1; i++)
         {
 
 
 
-
+        
                         for (
     int32_t j = i +1;j < intersectCount; j++)
         {
@@ -228,15 +233,15 @@ scanlineX[j]= temp;
 
 
 
-
+        
                         for (
-    int32_t i = 0;i < intersectCount; )
+    int32_t i = 0;i < intersectCount; i += 2)
         {
 
                         if(i +1 >= intersectCount)
                         
-                                    //Otherwise - thenStmt - BreakStmt
-
+                                    break;
+                                
 
     int32_t startX = scanlineX[i];;
     
@@ -257,7 +262,7 @@ scanlineX[j]= temp;
 
 
 
-
+        
                         for (
     int32_t pixelX = startX;pixelX <= endX; pixelX++)
         {

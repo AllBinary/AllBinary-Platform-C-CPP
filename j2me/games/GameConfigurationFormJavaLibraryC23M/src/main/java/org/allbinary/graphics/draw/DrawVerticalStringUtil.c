@@ -65,6 +65,7 @@ void DrawVerticalStringUtil_register(void) {
     }
     registered = true;
     java_register_class("DrawVerticalStringUtil", nullptr);
+    java_register_method("DrawVerticalStringUtil", "<new>", (void*) DrawVerticalStringUtil_new);
     java_register_method("DrawVerticalStringUtil", "updateMeasurement", (void*) DrawVerticalStringUtil_updateMeasurement);
     java_register_method("DrawVerticalStringUtil", "paintVerticle", (void*) DrawVerticalStringUtil_paintVerticle);
     java_register_method("DrawVerticalStringUtil", "drawCenterString", (void*) DrawVerticalStringUtil_drawCenterString);
@@ -162,7 +163,7 @@ void DrawVerticalStringUtil_drawCenterStrings(DrawVerticalStringUtil* this, Grap
                         currentLength = size - offset;
                     }
                     if (offset + currentLength != size) {
-                        while (currentLength > 0 && JAVA_CALL(stringArray[index], charAt, offset + currentLength) != u' ') {
+                        while (currentLength > 0 && ((uint16_t (*)(const void*, ...)) java_method_of((stringArray[index]), "charAt"))((stringArray[index]), offset + currentLength) != u' ') {
                             currentLength--;
                         }
                         if (currentLength <= 4) {

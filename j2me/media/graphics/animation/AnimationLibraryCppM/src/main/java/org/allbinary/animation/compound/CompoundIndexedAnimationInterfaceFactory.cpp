@@ -66,8 +66,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+        #if __has_include("org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h")
+#include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#elif __has_include("CompoundAnimationInterfaceFactory.h")
+#include "CompoundAnimationInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/CompoundIndexedAnimation.h")
 #include "org/allbinary/animation/compound/CompoundIndexedAnimation.h"
+#elif __has_include("CompoundIndexedAnimation.h")
+#include "CompoundIndexedAnimation.h"
+#endif
 
 
 CompoundIndexedAnimationInterfaceFactory::CompoundIndexedAnimationInterfaceFactory(std::vector<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory* animationBehaviorFactory) : CompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory){
@@ -88,7 +96,6 @@ CompoundIndexedAnimationInterfaceFactory::CompoundIndexedAnimationInterfaceFacto
                         
                         
                         return std::vector<Animation*>(size);
-    
 }
 
 
@@ -100,7 +107,6 @@ CompoundIndexedAnimationInterfaceFactory::CompoundIndexedAnimationInterfaceFacto
                         
                         
                         return new CompoundIndexedAnimation(animationArray, this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 

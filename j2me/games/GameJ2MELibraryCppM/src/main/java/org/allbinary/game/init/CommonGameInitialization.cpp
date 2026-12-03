@@ -86,7 +86,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/init/BaseGameInitialization.h"
+        #if __has_include("org/allbinary/game/init/BaseGameInitialization.h")
+#include "org/allbinary/game/init/BaseGameInitialization.h"
+#elif __has_include("BaseGameInitialization.h")
+#include "BaseGameInitialization.h"
+#endif
 
 
 CommonGameInitialization::CommonGameInitialization(std::vector<ResourceInitialization*> resourceInitializationArray, int32_t portion) : BaseGameInitialization(resourceInitializationArray, portion), commonStrings(CommonStrings::getInstance()){

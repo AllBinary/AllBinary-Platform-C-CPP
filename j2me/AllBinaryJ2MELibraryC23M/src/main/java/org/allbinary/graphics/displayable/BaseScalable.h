@@ -50,4 +50,5 @@ void BaseScalable_staticInit(void);
 void BaseScalable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_BASESCALABLE_H

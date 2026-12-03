@@ -67,12 +67,36 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationFactoryInterface.h")
 #include "org/allbinary/animation/VectorAnimationFactoryInterface.h"
+#elif __has_include("VectorAnimationFactoryInterface.h")
+#include "VectorAnimationFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorRotationGenerator.h")
 #include "org/allbinary/animation/VectorRotationGenerator.h"
+#elif __has_include("VectorRotationGenerator.h")
+#include "VectorRotationGenerator.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorExplosionGenerator.h")
 #include "org/allbinary/animation/VectorExplosionGenerator.h"
+#elif __has_include("VectorExplosionGenerator.h")
+#include "VectorExplosionGenerator.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
+#elif __has_include("IndexedAnimation.h")
+#include "IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 
 IndependentVectorExplosionRotationAnimationFactory::IndependentVectorExplosionRotationAnimationFactory(VectorInfo* vectorInfo, BasicColor* basicColor, VectorAnimationFactoryInterface* vectorAnimationFactoryInterface) : framePoints(NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY_ARRAY), vectorExplosionGenerator(VectorExplosionGenerator::getInstance()){
@@ -125,7 +149,6 @@ frame= rotationAnimationInterface->getFrame();
                         
                         
                         return this->vectorAnimationFactoryInterface->getInstance(points, this->basicColor);;
-    
 }
 
 

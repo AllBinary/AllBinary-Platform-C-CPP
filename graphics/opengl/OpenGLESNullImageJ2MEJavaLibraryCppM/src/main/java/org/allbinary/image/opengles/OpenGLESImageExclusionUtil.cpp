@@ -78,7 +78,6 @@ OpenGLESImageExclusionUtil* OpenGLESImageExclusionUtil::instance = OpenGLESImage
                         
                         
                         return OpenGLESImageExclusionUtil::instance;
-    
 }
 
 
@@ -90,7 +89,6 @@ OpenGLESImageExclusionUtil* OpenGLESImageExclusionUtil::instance = OpenGLESImage
                         
                         
                         return false;
-    
 }
 
 

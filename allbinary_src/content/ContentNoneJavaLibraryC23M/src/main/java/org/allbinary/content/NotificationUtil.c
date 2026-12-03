@@ -23,6 +23,7 @@ void NotificationUtil_register(void) {
     }
     registered = true;
     java_register_class("NotificationUtil", nullptr);
+    java_register_method("NotificationUtil", "<new>", (void*) NotificationUtil_new);
     java_register_method("NotificationUtil", "notify", (void*) NotificationUtil_notify);
 }
 

@@ -27,10 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Capital Capital;
 typedef struct NumberStringHud NumberStringHud;
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h")
-#include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/capital/Capital.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HudCapital HudCapital;
 struct HudCapital {
@@ -57,3 +58,16 @@ void HudCapital_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_CAPITAL_HUDCAPITAL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_CAPITAL_HUDCAPITAL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_CAPITAL_HUDCAPITAL_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/capital/Capital.h"
+
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_CAPITAL_HUDCAPITAL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

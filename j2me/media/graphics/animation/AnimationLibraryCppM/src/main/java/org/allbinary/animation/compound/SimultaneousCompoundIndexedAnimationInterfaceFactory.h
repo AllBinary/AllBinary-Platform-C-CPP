@@ -57,7 +57,11 @@ class AnimationInterfaceFactoryInterface;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#if !__has_include("org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h") && __has_include("SimultaneousCompoundIndexedAnimation.h")
+#include "SimultaneousCompoundIndexedAnimation.h"
+#else
 class SimultaneousCompoundIndexedAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,6 +74,7 @@ public: SimultaneousCompoundIndexedAnimationInterfaceFactory(std::vector<Animati
     /*protected*/ public: std::vector<Animation*> createArray(int32_t size);
 
     /*protected*/ public: Animation* createAnimation(std::vector<Animation*> animationArray);
+
 
 };
 

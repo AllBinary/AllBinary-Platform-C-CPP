@@ -55,7 +55,11 @@ class Animation;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class IconLayer;
+        #if !__has_include("org/allbinary/game/layer/pickup/IconLayer.h") && __has_include("IconLayer.h")
+#include "IconLayer.h"
+#else
+class IconLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

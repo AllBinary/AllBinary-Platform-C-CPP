@@ -22,6 +22,7 @@ void CustomItemUtil_register(void) {
     }
     registered = true;
     java_register_class("CustomItemUtil", nullptr);
+    java_register_method("CustomItemUtil", "<new>", (void*) CustomItemUtil_new);
 }
 
 static void CustomItemUtil_initFields(CustomItemUtil* this) {

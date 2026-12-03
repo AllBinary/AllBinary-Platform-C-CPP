@@ -26,6 +26,7 @@ void AccelerometerSensorFactory_register(void) {
     }
     registered = true;
     java_register_class("AccelerometerSensorFactory", nullptr);
+    java_register_method("AccelerometerSensorFactory", "<new>", (void*) AccelerometerSensorFactory_new);
 }
 
 void AccelerometerSensorFactory_init(AccelerometerSensorFactory* this) {

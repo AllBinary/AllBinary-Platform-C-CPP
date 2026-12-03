@@ -65,9 +65,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/path/AbPathData.h"
+        #if __has_include("org/allbinary/logic/io/path/AbPathData.h")
+#include "org/allbinary/logic/io/path/AbPathData.h"
+#elif __has_include("AbPathData.h")
+#include "AbPathData.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/AbFilePath.h")
 #include "org/allbinary/logic/io/path/AbFilePath.h"
+#elif __has_include("AbFilePath.h")
+#include "AbFilePath.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/AbPath.h")
 #include "org/allbinary/logic/io/path/AbPath.h"
+#elif __has_include("AbPath.h")
+#include "AbPath.h"
+#endif
 //Used to correct user input for paths
 auto PathUtil::instance_owner() -> PathUtil* { static std::unique_ptr<PathUtil> value(new PathUtil()); return value.get(); }
 PathUtil* PathUtil::instance = PathUtil::instance_owner();
@@ -80,7 +92,6 @@ PathUtil* PathUtil::instance = PathUtil::instance_owner();
                         
                         
                         return PathUtil::instance;
-    
 }
 
 
@@ -96,7 +107,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return this->abPathData->getExtension(JavaString::valueOf(abFilePath));;
-    
 }
 
 
@@ -108,7 +118,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return this->abPathData->getExtension(JavaString::valueOf(abPath));;
-    
 }
 
 
@@ -122,7 +131,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return this->getWithoutExtension(JavaString::valueOf(abFilePath));;
-    
 }
 
 
@@ -136,7 +144,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return this->getWithoutExtension(JavaString::valueOf(abPath));;
-    
 }
 
 
@@ -165,7 +172,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return pathWithoutExtension;
-    
 }
 
 
@@ -185,7 +191,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -199,7 +204,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return false;
-    
 }
 
 
@@ -215,7 +219,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -227,7 +230,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return false;
-    
 
                         }
                             
@@ -239,7 +241,7 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;
     
 
-                        if(stringValidationUtil->isEmpty(path))
+                        if(JavaString::isEmpty(stringValidationUtil, path))
                         
                                     {
                                     
@@ -249,7 +251,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -264,7 +265,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -276,7 +276,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return false;
-    
 
                         }
                             
@@ -300,7 +299,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return path;
-    
 }
 
 
@@ -321,7 +319,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return path;
-    
 }
 
 
@@ -330,7 +327,7 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;
     
 
-                        if(stringValidationUtil->isEmpty(path))
+                        if(JavaString::isEmpty(stringValidationUtil, path))
                         
                                     {
                                     
@@ -340,7 +337,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return this->abPathData->SEPARATOR;
-    
 
                                     }
                                 
@@ -360,7 +356,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return path;
-    
 }
 
 
@@ -390,7 +385,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return AbPath::createAbPath();;
-    
 
                                     }
                                 
@@ -405,7 +399,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return this->removeNameFromPath(JavaString::substring(path, 0, endIndex -1));;
-    
 
                                     }
                                 
@@ -420,7 +413,6 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         
                         
                         return new AbPath(pathWithoutName, StringUtil::getInstance()->EMPTY_STRING);
-    
 
                         }
                             

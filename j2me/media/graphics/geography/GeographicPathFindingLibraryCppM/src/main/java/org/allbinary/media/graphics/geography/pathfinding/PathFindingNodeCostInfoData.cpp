@@ -68,7 +68,6 @@ PathFindingNodeCostInfoData* PathFindingNodeCostInfoData::instance = PathFinding
                         
                         
                         return PathFindingNodeCostInfoData::instance;
-    
 }
 
 

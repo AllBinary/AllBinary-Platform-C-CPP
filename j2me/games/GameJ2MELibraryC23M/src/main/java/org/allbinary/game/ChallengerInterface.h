@@ -31,4 +31,5 @@ static inline void ChallengerInterface_setWinner(void* this, bool isWinner) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_CHALLENGERINTERFACE_H

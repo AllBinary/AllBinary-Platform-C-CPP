@@ -22,6 +22,7 @@ void RendererInitializedStupidTimerFactory_register(void) {
     }
     registered = true;
     java_register_class("RendererInitializedStupidTimerFactory", nullptr);
+    java_register_method("RendererInitializedStupidTimerFactory", "<new>", (void*) RendererInitializedStupidTimerFactory_new);
 }
 
 void RendererInitializedStupidTimerFactory_init(RendererInitializedStupidTimerFactory* this) {

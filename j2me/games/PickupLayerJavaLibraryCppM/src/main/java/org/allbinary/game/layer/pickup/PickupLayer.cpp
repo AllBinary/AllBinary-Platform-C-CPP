@@ -90,10 +90,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#elif __has_include("PickedUpLayerInterface.h")
+#include "PickedUpLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickupableInterface.h")
 #include "org/allbinary/game/layer/pickup/PickupableInterface.h"
+#elif __has_include("PickupableInterface.h")
+#include "PickupableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#elif __has_include("CountedPickedUpLayerInterfaceFactory.h")
+#include "CountedPickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#elif __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#endif
 
 
 PickupLayer::PickupLayer(std::string name, RemoteInfo* remoteInfo, int32_t total, PickedUpLayerInterfaceFactoryInterface* pickedUpLayerInterfaceFactoryInterface, Animation* animationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) : MultiPlayerGameLayer(remoteInfo, BasicGroupFactory::getInstance()->NONE_ARRAY, name, rectangle, viewPosition), pickedUpLayerInterfaceFactoryInterface(CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(0)){
@@ -168,7 +184,6 @@ this->animationInterface->paintThreedXYZ(graphics, viewX, viewY, 3);
                         
                         
                         return this->pickedUpLayerInterfaceFactoryInterface;
-    
 }
 
 
@@ -186,7 +201,6 @@ this->setDestroyed(true);
                         
                         
                         return this->destroyed;
-    
 }
 
 
@@ -217,7 +231,6 @@ this->destroyed= destroyed;
                         
                         
                         return 0;
-    
 }
 
 

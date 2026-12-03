@@ -63,9 +63,21 @@ class JsProperty;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImmutableBasicArrayList;
+        #if !__has_include("org/allbinary/util/ImmutableBasicArrayList.h") && __has_include("ImmutableBasicArrayList.h")
+#include "ImmutableBasicArrayList.h"
+#else
+class ImmutableBasicArrayList;
+#endif
+#if !__has_include("org/allbinary/util/BasicArrayList.h") && __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#else
 class BasicArrayList;
+#endif
+#if !__has_include("org/allbinary/util/BasicArrayListD.h") && __has_include("BasicArrayListD.h")
+#include "BasicArrayListD.h"
+#else
 class BasicArrayListD;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

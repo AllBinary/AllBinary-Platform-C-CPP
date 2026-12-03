@@ -23,6 +23,7 @@ void AllBinaryRenderer_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryRenderer", nullptr);
+    java_register_method("AllBinaryRenderer", "<new>", (void*) AllBinaryRenderer_new);
     java_register_method("AllBinaryRenderer", "setRunnable", (void*) AllBinaryRenderer_setRunnable);
     java_register_method("AllBinaryRenderer", "clearRunnable", (void*) AllBinaryRenderer_clearRunnable);
 }

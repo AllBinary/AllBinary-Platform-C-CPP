@@ -22,6 +22,7 @@ void HealthResources_register(void) {
     }
     registered = true;
     java_register_class("HealthResources", nullptr);
+    java_register_method("HealthResources", "<new>", (void*) HealthResources_new);
 }
 
 static void HealthResources_initFields(HealthResources* this) {

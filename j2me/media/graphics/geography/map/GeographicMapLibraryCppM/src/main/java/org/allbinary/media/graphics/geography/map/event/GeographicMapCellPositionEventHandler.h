@@ -59,8 +59,16 @@ class EventStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCellPositionEvent;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h") && __has_include("GeographicMapCellPositionEvent.h")
+#include "GeographicMapCellPositionEvent.h"
+#else
+class GeographicMapCellPositionEvent;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventListenerInterface.h") && __has_include("GeographicMapCellPositionEventListenerInterface.h")
+#include "GeographicMapCellPositionEventListenerInterface.h"
+#else
 class GeographicMapCellPositionEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -95,6 +103,7 @@ private: GeographicMapCellPositionEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

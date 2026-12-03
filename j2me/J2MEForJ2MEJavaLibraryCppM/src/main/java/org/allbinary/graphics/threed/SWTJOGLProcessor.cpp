@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/threed/RatioProcessor.h"
+        #if __has_include("org/allbinary/graphics/threed/RatioProcessor.h")
+#include "org/allbinary/graphics/threed/RatioProcessor.h"
+#elif __has_include("RatioProcessor.h")
+#include "RatioProcessor.h"
+#endif
 //OpenGLNone
 
 SWTJOGLProcessor::SWTJOGLProcessor() {
@@ -82,7 +86,6 @@ SWTJOGLProcessor* SWTJOGLProcessor::instance = SWTJOGLProcessor::instance_owner(
                         
                         
                         return SWTJOGLProcessor::instance;
-    
 }
 
 
@@ -98,7 +101,6 @@ SWTJOGLProcessor* SWTJOGLProcessor::instance = SWTJOGLProcessor::instance_owner(
                         
                         
                         return true;
-    
 }
 
 
@@ -114,7 +116,6 @@ SWTJOGLProcessor* SWTJOGLProcessor::instance = SWTJOGLProcessor::instance_owner(
                         
                         
                         return false;
-    
 }
 
 
@@ -170,7 +171,6 @@ SWTJOGLProcessor* SWTJOGLProcessor::instance = SWTJOGLProcessor::instance_owner(
                         
                         
                         return true;
-    
 }
 
 

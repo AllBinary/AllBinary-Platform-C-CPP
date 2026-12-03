@@ -23,16 +23,7 @@ typedef struct CanvasStrings CanvasStrings;
 typedef struct ABCustomItem ABCustomItem;
 typedef struct NullUtil NullUtil;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/graphics/Rectangle.h")
-#include "org/allbinary/graphics/Rectangle.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
-#include "org/allbinary/graphics/displayable/CanvasStrings.h"
-#endif
 #include "org/allbinary/graphics/form/ABCustomForm.h"
-#if __has_include("org/allbinary/graphics/form/FormType.h")
-#include "org/allbinary/graphics/form/FormType.h"
-#endif
 
 typedef struct PaintableForm PaintableForm;
 struct PaintableForm {
@@ -99,6 +90,16 @@ int32_t PaintableForm_getWidth(PaintableForm* this);
 void PaintableForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PaintableForm_register(void);
+
+#if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
+#include "org/allbinary/graphics/displayable/CanvasStrings.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
+#include "org/allbinary/graphics/form/FormType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_PAINTABLEFORM_H

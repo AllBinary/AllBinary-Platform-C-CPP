@@ -31,6 +31,7 @@ void BasicColorCacheFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicColorCacheFactory", nullptr);
+    java_register_method("BasicColorCacheFactory", "<new>", (void*) BasicColorCacheFactory_new);
     java_register_method("BasicColorCacheFactory", "add", (void*) BasicColorCacheFactory_add);
     java_register_method("BasicColorCacheFactory", "getAndOrCreate", (void*) BasicColorCacheFactory_getAndOrCreate);
 }

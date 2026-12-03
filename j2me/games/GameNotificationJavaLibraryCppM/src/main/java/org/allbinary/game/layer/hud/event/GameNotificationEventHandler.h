@@ -57,8 +57,16 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameNotificationListenerInterface;
+        #if !__has_include("org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.h") && __has_include("GameNotificationListenerInterface.h")
+#include "GameNotificationListenerInterface.h"
+#else
+class GameNotificationListenerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h") && __has_include("GameNotificationEvent.h")
+#include "GameNotificationEvent.h"
+#else
 class GameNotificationEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -81,6 +89,7 @@ private: GameNotificationEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

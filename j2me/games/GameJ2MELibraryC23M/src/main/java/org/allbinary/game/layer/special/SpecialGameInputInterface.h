@@ -100,4 +100,5 @@ static inline void SpecialGameInputInterface_special5(void* this, AllBinaryLayer
 #define SpecialGameInputInterface_paintThreed PaintableInterface_paintThreed
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALGAMEINPUTINTERFACE_H

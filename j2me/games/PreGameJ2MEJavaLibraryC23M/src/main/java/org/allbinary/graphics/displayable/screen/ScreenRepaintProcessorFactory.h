@@ -50,6 +50,7 @@ void ScreenRepaintProcessorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScreenRepaintProcessorFactory_register(void);
 
+
 #if __has_include("org/allbinary/canvas/Processor.h")
 #include "org/allbinary/canvas/Processor.h"
 #endif

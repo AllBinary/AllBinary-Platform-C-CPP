@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h"
+        #if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h")
+#include "org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h"
+#elif __has_include("HighScoresCanvasInputProcessorFactoryInterface.h")
+#include "HighScoresCanvasInputProcessorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#elif __has_include("HighScoresCanvasInputProcessor.h")
+#include "HighScoresCanvasInputProcessor.h"
+#endif
 
 
 HighScoresCanvasNoInputProcessorFactory::HighScoresCanvasNoInputProcessorFactory() {
@@ -72,7 +80,6 @@ HighScoresCanvasNoInputProcessorFactory::HighScoresCanvasNoInputProcessorFactory
                         
                         
                         return new HighScoresCanvasInputProcessor(highScoresCanvas);
-    
 }
 
 

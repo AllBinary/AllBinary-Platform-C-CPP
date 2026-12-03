@@ -24,6 +24,7 @@ void GameLayerUtil_register(void) {
     }
     registered = true;
     java_register_class("GameLayerUtil", nullptr);
+    java_register_method("GameLayerUtil", "<new>", (void*) GameLayerUtil_new);
 }
 
 

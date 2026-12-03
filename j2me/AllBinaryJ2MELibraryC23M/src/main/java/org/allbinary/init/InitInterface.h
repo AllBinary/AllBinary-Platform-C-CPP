@@ -39,4 +39,5 @@ static inline void InitInterface_initMethod(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_INIT_INITINTERFACE_H

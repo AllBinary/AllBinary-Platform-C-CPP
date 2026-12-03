@@ -84,7 +84,6 @@ Direction::directionArray[value]= this;
                         
                         
                         return Direction::directionArray[direction];
-    
 }
 
 
@@ -96,7 +95,6 @@ Direction::directionArray[value]= this;
                         
                         
                         return this->value;
-    
 }
 
 
@@ -108,7 +106,6 @@ Direction::directionArray[value]= this;
                         
                         
                         return this->frameFactor;
-    
 }
 
 
@@ -120,7 +117,6 @@ Direction::directionArray[value]= this;
                         
                         
                         return this->otherName;
-    
 }
 
 
@@ -132,7 +128,6 @@ Direction::directionArray[value]= this;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -159,7 +154,6 @@ stringBuffer->appendint(this->value);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

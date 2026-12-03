@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/IndexedAnimationInterface.h"
+        #if __has_include("org/allbinary/animation/IndexedAnimationInterface.h")
+#include "org/allbinary/animation/IndexedAnimationInterface.h"
+#elif __has_include("IndexedAnimationInterface.h")
+#include "IndexedAnimationInterface.h"
+#endif
 
 //Interface - declared in the header
 

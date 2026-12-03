@@ -89,7 +89,6 @@ DecalAnimationInterfaceFactory* DecalAnimationInterfaceFactory::instance = Decal
                         
                         
                         return DecalAnimationInterfaceFactory::instance;
-    
 }
 
 
@@ -100,7 +99,7 @@ DecalAnimationInterfaceFactory* DecalAnimationInterfaceFactory::instance = Decal
     AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface;;
     
 
-                        if(basicColor == BasicColorFactory::getInstance()->RED)
+                        if((dynamic_cast<const void*>(basicColor) == dynamic_cast<const void*>(BasicColorFactory::getInstance()->RED)))
                         
                                     {
                                     animationInterfaceFactoryInterface= FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(basicGameResources->RESOURCE);
@@ -121,7 +120,6 @@ DecalAnimationInterfaceFactory* DecalAnimationInterfaceFactory::instance = Decal
                         
                         
                         return animationInterfaceFactoryInterface;
-    
 }
 
 

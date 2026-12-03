@@ -83,8 +83,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/part/PartInterface.h"
+        #if __has_include("org/allbinary/game/part/PartInterface.h")
+#include "org/allbinary/game/part/PartInterface.h"
+#elif __has_include("PartInterface.h")
+#include "PartInterface.h"
+#endif
+#if __has_include("org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h")
 #include "org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h"
+#elif __has_include("CountedLayerInterfaceFactoryPart.h")
+#include "CountedLayerInterfaceFactoryPart.h"
+#endif
 
 
 CountedLayersHudPaintable::CountedLayersHudPaintable(std::vector<PartInterface*> partInterfaceArray, int32_t dropSize, int32_t startIndex, int32_t countedTotalStringColor, int32_t countedPartsBorder) : displayInfoSingleton(DisplayInfoSingleton::getInstance()), myFontProcessor(new UpdateMyFontProcessor(this)){
@@ -166,7 +174,7 @@ this->myFontProcessor->process(graphics);
 
 
 
-
+        
                         for (
     int32_t index = this->startIndex;index < size; index++)
         {

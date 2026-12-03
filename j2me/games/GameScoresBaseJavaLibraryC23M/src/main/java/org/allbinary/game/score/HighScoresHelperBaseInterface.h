@@ -53,4 +53,5 @@ static inline HighScores* HighScoresHelperBaseInterface_getSelectedHighScores(vo
 #define HighScoresHelperBaseInterface_setHighScoresArray HighScoresResultsListener_setHighScoresArray
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPERBASEINTERFACE_H

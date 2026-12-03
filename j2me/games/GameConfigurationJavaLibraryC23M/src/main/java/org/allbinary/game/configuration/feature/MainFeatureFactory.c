@@ -22,6 +22,7 @@ void MainFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("MainFeatureFactory", nullptr);
+    java_register_method("MainFeatureFactory", "<new>", (void*) MainFeatureFactory_new);
 }
 
 static void MainFeatureFactory_initFields(MainFeatureFactory* this) {

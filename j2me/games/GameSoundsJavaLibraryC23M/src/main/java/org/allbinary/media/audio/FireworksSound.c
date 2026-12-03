@@ -24,6 +24,7 @@ void FireworksSound_register(void) {
     }
     registered = true;
     java_register_class("FireworksSound", "CompositeSound");
+    java_register_method("FireworksSound", "<new>", (void*) FireworksSound_new);
 }
 
 

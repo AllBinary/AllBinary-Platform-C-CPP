@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h")
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h"
+#elif __has_include("DropCellPositionGeneratorInterface.h")
+#include "DropCellPositionGeneratorInterface.h"
+#endif
 
 
 BaseDropCellPositionGenerator::BaseDropCellPositionGenerator() {
@@ -82,7 +86,6 @@ BaseDropCellPositionGenerator::BaseDropCellPositionGenerator() {
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 
@@ -102,7 +105,6 @@ BaseDropCellPositionGenerator::BaseDropCellPositionGenerator() {
                         
                         
                         return true;
-    
 }
 
 

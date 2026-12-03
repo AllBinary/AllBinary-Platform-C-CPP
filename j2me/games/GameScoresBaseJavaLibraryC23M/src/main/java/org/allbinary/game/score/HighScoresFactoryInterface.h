@@ -52,4 +52,5 @@ static inline HighScoresHelperBaseInterface* HighScoresFactoryInterface_createHi
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESFACTORYINTERFACE_H

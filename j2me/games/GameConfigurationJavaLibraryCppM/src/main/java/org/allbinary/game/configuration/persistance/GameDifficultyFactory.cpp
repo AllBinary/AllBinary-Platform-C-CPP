@@ -69,7 +69,6 @@ GameDifficultyFactory* GameDifficultyFactory::instance = GameDifficultyFactory::
                         
                         
                         return GameDifficultyFactory::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ this->level= level;
                         
                         
                         return this->level;
-    
 }
 
 

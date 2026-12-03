@@ -36,13 +36,8 @@
         
             #include "java/lang/Object.h"
         
-            #include "java/lang/Exception.h"
-        
             #include "java/lang/Thread.h"
         
-#include <org/allbinary/thread/ARunnable.h>
-
-      
 #include <javax/microedition/lcdui/Canvas.h>
 
       
@@ -82,7 +77,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/displayable/RepaintRunnable.h")
+#include "org/allbinary/game/displayable/RepaintRunnable.h"
+#elif __has_include("RepaintRunnable.h")
+#include "RepaintRunnable.h"
+#endif
+
 
 RepaintBehavior::RepaintBehavior() : logUtil(LogUtil::getInstance()) {
         }
@@ -97,7 +97,6 @@ RepaintBehavior* RepaintBehavior::instance = RepaintBehavior::instance_owner();
                         
                         
                         return RepaintBehavior::instance;
-    
 }
 
 
@@ -123,43 +122,7 @@ RepaintBehavior* RepaintBehavior::instance = RepaintBehavior::instance_owner();
                                 
                         else {
                             
-    Thread* thread = new Thread([&]() {
-    static thread_local RepaintBehavior* anonymousOuter0 = nullptr;
-    anonymousOuter0 = this;
-    static thread_local Canvas* anonymous0_canvas{};
-    anonymous0_canvas = canvas;
-    class Anonymous0 : public ARunnable {
-    public:
-    using ARunnable::ARunnable;
-    RepaintBehavior* outer = anonymousOuter0;
-    Canvas* canvas = anonymous0_canvas;
-
-    public: void run(){
-
-        try {
-            canvas->repaint();
-    
-DisplayInfoSingleton::getInstance()->process();
-    
-
-                //: 
-} catch(Exception& e) 
-            {
-
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
-    
-
-    LogUtil* logUtil = LogUtil::getInstance();;
-    
-logUtil->put(commonStrings->EXCEPTION, this, commonStrings->RUN, &e);
-    
-}
-
-}
-
-    };
-    return new Anonymous0();
-}(), this->NAME);;
+    Thread* thread = new Thread(new RepaintRunnable(canvas), this->NAME);;
     
 thread->start();
     

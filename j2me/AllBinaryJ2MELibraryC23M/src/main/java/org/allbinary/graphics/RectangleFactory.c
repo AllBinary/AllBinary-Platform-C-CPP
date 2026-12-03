@@ -24,6 +24,7 @@ void RectangleFactory_register(void) {
     }
     registered = true;
     java_register_class("RectangleFactory", nullptr);
+    java_register_method("RectangleFactory", "<new>", (void*) RectangleFactory_new);
 }
 
 void RectangleFactory_init(RectangleFactory* this) {

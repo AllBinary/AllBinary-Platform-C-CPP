@@ -92,9 +92,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+        #if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
+#include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#elif __has_include("GameFeatureFactory.h")
+#include "GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeature.h")
 #include "org/allbinary/game/configuration/feature/GameFeature.h"
+#elif __has_include("GameFeature.h")
+#include "GameFeature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureUtil.h"
+#elif __has_include("GameFeatureUtil.h")
+#include "GameFeatureUtil.h"
+#endif
 
 BasicArrayList* GameFeatureItemStateListener::toggleList = new BasicArrayListD();
 

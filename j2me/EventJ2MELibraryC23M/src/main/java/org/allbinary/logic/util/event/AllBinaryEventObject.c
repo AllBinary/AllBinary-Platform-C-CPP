@@ -50,7 +50,7 @@ AllBinaryEventObject* AllBinaryEventObject_new(void* anyType) {
 
 
 void* AllBinaryEventObject_getSource(AllBinaryEventObject* this) {
-        return this->source;
+        return JAVA_BOX(this->source);
 }
 
 

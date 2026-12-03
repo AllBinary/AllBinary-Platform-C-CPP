@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/weapon/SimpleWeaponProperties.h"
+        #if __has_include("org/allbinary/game/combat/weapon/SimpleWeaponProperties.h")
+#include "org/allbinary/game/combat/weapon/SimpleWeaponProperties.h"
+#elif __has_include("SimpleWeaponProperties.h")
+#include "SimpleWeaponProperties.h"
+#endif
 
 auto WeaponProperties::NULL_WEAPON_PROPERTIES_owner() -> WeaponProperties* { static std::unique_ptr<WeaponProperties> value(new WeaponProperties(0, 0, 0, 0, 0)); return value.get(); }
 WeaponProperties* WeaponProperties::NULL_WEAPON_PROPERTIES = WeaponProperties::NULL_WEAPON_PROPERTIES_owner();
@@ -137,7 +141,6 @@ this->reloadTime= reloadTime;
                         
                         
                         return this->reloadTime;
-    
 }
 
 
@@ -155,7 +158,6 @@ this->targetingTime= targetingTime;
                         
                         
                         return this->targetingTime;
-    
 }
 
 
@@ -167,7 +169,6 @@ this->targetingTime= targetingTime;
                         
                         
                         return this->speed;
-    
 }
 
 
@@ -185,7 +186,6 @@ this->speed= speed;
                         
                         
                         return this->getDamage() -((this->getDissipation() *range) /this->speed->getScaled());
-    
 }
 
 
@@ -216,7 +216,6 @@ stringArray[index++]= JavaString::valueOf(stringBuffer->append(WeaponProperties:
                         
                         
                         return stringArray;
-    
 }
 
 
@@ -241,7 +240,6 @@ stringBuffer->append(WeaponProperties::RELOAD)->appendlong(this->getReloadTime()
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

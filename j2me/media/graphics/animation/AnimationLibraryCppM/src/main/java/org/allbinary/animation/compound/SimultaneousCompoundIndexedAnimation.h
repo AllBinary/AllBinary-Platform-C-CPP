@@ -94,6 +94,7 @@ public: SimultaneousCompoundIndexedAnimation(std::vector<Animation*> animationIn
 
     public: void setAnimationInterfaceArray(std::vector<Animation*> animationInterfaceArray);
 
+
 };
 
             

@@ -28,9 +28,6 @@
 typedef struct Font Font;
 typedef struct AvianUtil AvianUtil;
 typedef struct StringUtil StringUtil;
-#if __has_include("javax/microedition/lcdui/Font.h")
-#include "javax/microedition/lcdui/Font.h"
-#endif
 
 typedef struct TrueTypeFontUtilBase TrueTypeFontUtilBase;
 struct TrueTypeFontUtilBase {
@@ -68,6 +65,10 @@ int32_t TrueTypeFontUtilBase_getYOffset(TrueTypeFontUtilBase* this);
 void TrueTypeFontUtilBase_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TrueTypeFontUtilBase_register(void);
+
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_EMULATOR_DEVICE_TRUETYPEFONTUTILBASE_H

@@ -92,6 +92,7 @@ class GamePerformanceInitUpdatePaintable: public InitUpdatePaintable, public vir
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

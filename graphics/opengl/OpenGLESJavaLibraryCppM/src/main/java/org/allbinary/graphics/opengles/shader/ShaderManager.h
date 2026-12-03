@@ -75,7 +75,7 @@ class ShaderManager
 
     /*protected*/ public: const std::string LOAD_SHADER = "loadShader";
 
-    /*protected*/ public: const std::string __VERSION__ = "__VERSION__";
+    /*protected*/ public: const std::string __VERSION___ = "__VERSION__";
 
     public: int32_t GL_VERTEX_SHADER;
 

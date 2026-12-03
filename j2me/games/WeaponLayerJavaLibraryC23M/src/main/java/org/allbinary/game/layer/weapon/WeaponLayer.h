@@ -46,27 +46,9 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct Movement Movement;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
-#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
-#endif
 #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
-#if __has_include("org/allbinary/game/score/ScoreableInterface.h")
-#include "org/allbinary/game/score/ScoreableInterface.h"
-#endif
 #include "org/allbinary/game/tick/TickableInterface.h"
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
-#if __has_include("org/allbinary/physics/movement/Movement.h")
-#include "org/allbinary/physics/movement/Movement.h"
-#endif
 // #include "org/allbinary/view/ViewPosition.h"
-#if __has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h")
-#include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
-#endif
 
 typedef struct WeaponLayer WeaponLayer;
 struct WeaponLayer {
@@ -474,6 +456,25 @@ void WeaponLayer_set(WeaponLayer* this, GL* gl);
 void WeaponLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void WeaponLayer_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
+#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/game/score/ScoreableInterface.h")
+#include "org/allbinary/game/score/ScoreableInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/physics/movement/Movement.h")
+#include "org/allbinary/physics/movement/Movement.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h")
+#include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

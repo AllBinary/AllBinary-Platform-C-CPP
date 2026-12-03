@@ -104,6 +104,7 @@ public: ImageAnimation(Image* image, AnimationBehavior* animationBehavior);
             
     /*protected*/ public: void finalize();
 
+
 };
 
             

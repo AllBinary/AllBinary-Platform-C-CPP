@@ -69,6 +69,7 @@ class DamageFloaters: public Paintable {
         
     public: void add(int32_t damage);
 
+
 };
 
             

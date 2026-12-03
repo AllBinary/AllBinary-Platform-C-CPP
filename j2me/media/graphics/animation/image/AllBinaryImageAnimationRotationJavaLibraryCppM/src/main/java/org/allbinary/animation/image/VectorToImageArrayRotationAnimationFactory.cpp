@@ -98,8 +98,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+        #if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#elif __has_include("BaseImageAnimationFactory.h")
+#include "BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#elif __has_include("AdjustedImageArrayRotationAnimation.h")
+#include "AdjustedImageArrayRotationAnimation.h"
+#endif
 
 
 VectorToImageArrayRotationAnimationFactory::VectorToImageArrayRotationAnimationFactory(VectorInfo* vectorInfo, BasicColor* basicColor, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(AnimationFrameToImageUtil::getInstance()->getInstanceTranslate(vectorInfo->getWidth(), vectorInfo->getHeight(), VectorAnimation::createVectorAnimation(vectorInfo->getPoints(), basicColor, animationBehaviorFactory->getOrCreateInstance())), PrimitiveIntUtil::getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory), imageArray(NullImage::NULL_IMAGE_ARRAY){
@@ -141,7 +149,6 @@ this->imageArray= ImageToRotationImageArrayUtil::getInstance()->generate(this->g
                         
                         
                         return new AdjustedImageArrayRotationAnimation(this->imageArray, AngleInfo::getInstance(this->getAngleIncrement()), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -153,7 +160,6 @@ this->imageArray= ImageToRotationImageArrayUtil::getInstance()->generate(this->g
                         
                         
                         return AdjustedImageArrayRotationAnimation::createAnimation(this->imageArray, AngleInfo::getInstance(this->angleIncrement), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationBehaviorFactory->getOrCreateInstance());;
-    
 
                         }
                             
@@ -168,7 +174,6 @@ this->imageArray= ImageToRotationImageArrayUtil::getInstance()->generate(this->g
                         
                         
                         return this->angleIncrement;
-    
 }
 
 

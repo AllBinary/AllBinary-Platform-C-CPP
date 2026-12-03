@@ -75,4 +75,5 @@ static inline void HealthInterface_addListener(void* this, HealthListenerInterfa
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHINTERFACE_H

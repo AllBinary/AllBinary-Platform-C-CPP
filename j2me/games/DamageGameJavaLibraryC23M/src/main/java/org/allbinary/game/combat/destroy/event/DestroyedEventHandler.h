@@ -35,9 +35,6 @@ typedef struct BasicEventHandler BasicEventHandler;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct DestroyedEventHandler DestroyedEventHandler;
 struct DestroyedEventHandler {
@@ -88,6 +85,10 @@ void DestroyedEventHandler_process(DestroyedEventHandler* this, AllBinaryEventOb
 void DestroyedEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DestroyedEventHandler_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEDEVENTHANDLER_H

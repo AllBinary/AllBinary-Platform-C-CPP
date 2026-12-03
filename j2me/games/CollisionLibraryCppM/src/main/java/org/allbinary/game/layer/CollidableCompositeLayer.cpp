@@ -96,7 +96,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+        #if __has_include("org/allbinary/game/layer/AllBinaryGameLayer.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#elif __has_include("AllBinaryGameLayer.h")
+#include "AllBinaryGameLayer.h"
+#endif
 
 Object* CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -117,7 +121,6 @@ Object* CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil::ge
                         
                         
                         return dynamic_cast<CollidableCompositeLayer*>(CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER);
-    
 }
 
 
@@ -150,7 +153,6 @@ ForcedLogUtil::log(this->commonStrings->NOT_IMPLEMENTED, this);
                         
                         
                         return ArtificialIntelligence::getInstance();;
-    
 }
 
 
@@ -162,7 +164,6 @@ ForcedLogUtil::log(this->commonStrings->NOT_IMPLEMENTED, this);
                         
                         
                         return this->collidableInferface;
-    
 }
 
 
@@ -180,7 +181,6 @@ this->collidableInferface= collidableInferface;
                         
                         
                         return true;
-    
 }
 
 
@@ -210,7 +210,6 @@ this->toStringAppend(stringBuffer);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

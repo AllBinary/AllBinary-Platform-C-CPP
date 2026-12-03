@@ -55,7 +55,11 @@ class CanvasDrawLineString;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PreGameScrollSelectionForm;
+        #if !__has_include("org/allbinary/game/displayable/canvas/PreGameScrollSelectionForm.h") && __has_include("PreGameScrollSelectionForm.h")
+#include "PreGameScrollSelectionForm.h"
+#else
+class PreGameScrollSelectionForm;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -76,6 +80,7 @@ public: PreGameSelectorPaintable(std::string title, PreGameScrollSelectionForm* 
     public: void paint(Graphics* graphics);
 
     public: PreGameScrollSelectionForm* getPreGameSelectionForm();
+
 
 };
 

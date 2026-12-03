@@ -103,7 +103,6 @@ DrawVerticalStringUtil* DrawVerticalStringUtil::instance = DrawVerticalStringUti
                         
                         
                         return DrawVerticalStringUtil::instance;
-    
 }
 
 
@@ -161,7 +160,7 @@ this->offsetY= 0;
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -193,7 +192,7 @@ this->offsetXArray= offsetXArray;
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -232,7 +231,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
 
 
 
-
+        
                         for (
     int32_t index = 0;index < stringArray.size(); index++)
         {

@@ -25,6 +25,7 @@ void NoScoreable_register(void) {
     }
     registered = true;
     java_register_class("NoScoreable", "Scoreable");
+    java_register_method("NoScoreable", "<new>", (void*) NoScoreable_new);
     java_register_method("NoScoreable", "addPoints", (void*) NoScoreable_addPoints);
     java_register_method("NoScoreable", "removePoints", (void*) NoScoreable_removePoints);
 }

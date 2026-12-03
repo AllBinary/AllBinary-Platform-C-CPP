@@ -69,7 +69,6 @@ LockedResources* LockedResources::instance = LockedResources::instance_owner();
                         
                         
                         return LockedResources::instance;
-    
 }
 
 

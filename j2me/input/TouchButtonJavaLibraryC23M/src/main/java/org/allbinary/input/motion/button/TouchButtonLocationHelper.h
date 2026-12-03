@@ -65,4 +65,5 @@ void TouchButtonLocationHelper_staticInit(void);
 void TouchButtonLocationHelper_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONLOCATIONHELPER_H

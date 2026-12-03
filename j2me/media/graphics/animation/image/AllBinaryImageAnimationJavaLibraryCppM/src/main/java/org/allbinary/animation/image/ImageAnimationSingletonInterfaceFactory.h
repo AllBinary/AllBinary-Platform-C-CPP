@@ -56,7 +56,11 @@ class AnimationFrameToImageUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageAnimation;
+        #if !__has_include("org/allbinary/animation/image/ImageAnimation.h") && __has_include("ImageAnimation.h")
+#include "ImageAnimation.h"
+#else
+class ImageAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -65,6 +69,7 @@ class AnimationFrameToImageUtil;
 class ImageAnimationSingletonInterfaceFactory: public SingletonAnimationInterfaceFactory {
 
 public: ImageAnimationSingletonInterfaceFactory(Animation* animationInterface, int32_t width, int32_t height);
+
 
 };
 

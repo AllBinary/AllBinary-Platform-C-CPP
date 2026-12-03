@@ -29,9 +29,6 @@ typedef struct Graphics Graphics;
 typedef struct NullPaintable NullPaintable;
 typedef struct Paintable Paintable;
 typedef struct StatePaintable StatePaintable;
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 #include "org/allbinary/graphics/paint/StatePaintable.h"
 
 typedef struct BasicGameDemoPaintable BasicGameDemoPaintable;
@@ -71,6 +68,10 @@ Paintable* BasicGameDemoPaintable_getMainDemoStatePaintable(BasicGameDemoPaintab
 void BasicGameDemoPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicGameDemoPaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"

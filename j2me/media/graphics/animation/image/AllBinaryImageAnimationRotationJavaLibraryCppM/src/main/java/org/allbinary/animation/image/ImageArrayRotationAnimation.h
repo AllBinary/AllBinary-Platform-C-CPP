@@ -60,7 +60,11 @@ class AngleInfo;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h"
+#if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h") && __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#else
 class ImageArrayRotationAnimationInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -81,9 +85,10 @@ public: ImageArrayRotationAnimation(std::vector<Image*> imageArray, AngleInfo* a
 
                 //@Throws(Exception.constructor)
             
-    private: void init(std::vector<Image*> imageArray, AngleInfo* angleInfo, int32_t totalAngle);
+    private: void initImageArray(std::vector<Image*> imageArray, AngleInfo* angleInfo, int32_t totalAngle);
 
     public: void setImageArray(std::vector<Image*> imageArray);
+
 
 };
 

@@ -25,6 +25,7 @@ void NullReader_register(void) {
     }
     registered = true;
     java_register_class("NullReader", "Reader");
+    java_register_method("NullReader", "<new>", (void*) NullReader_new);
     java_register_method("NullReader", "read", (void*) NullReader_read1);
     java_register_method("NullReader", "read@1", (void*) NullReader_read1);
     java_register_method("NullReader", "read@4", (void*) NullReader_read4);

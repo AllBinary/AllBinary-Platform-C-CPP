@@ -168,7 +168,7 @@ void* BasicArrayList_removeAt(BasicArrayList* this, int32_t index) {
             java_array_copy(this->objectArray, index + 1, this->objectArray, index, numMoved);
         }
         this->objectArray[--this->currentIndex] = nullptr;
-        return oldValue;
+        return JAVA_BOX(oldValue);
 }
 
 
@@ -303,7 +303,7 @@ void* BasicArrayList_get(BasicArrayList* this, int32_t index) {
             StringMaker_appendint(stringBuffer, this->currentIndex);
             java_throw(java_exception_new("IndexOutOfBoundsException", java_string_of(stringBuffer)));
         }
-        return this->objectArray[index];
+        return JAVA_BOX(this->objectArray[index]);
 }
 
 
@@ -318,7 +318,7 @@ void* BasicArrayList_set(BasicArrayList* this, int32_t index, void* element) {
         }
         void* oldValue = this->objectArray[index];
         this->objectArray[index] = element;
-        return oldValue;
+        return JAVA_BOX(oldValue);
 }
 
 
@@ -370,7 +370,7 @@ void* BasicArrayList_clone(BasicArrayList* this) {
             anyType = this->objectArray[index];
             BasicArrayList_add(list, anyType);
         }
-        return list;
+        return JAVA_BOX(list);
 }
 
 

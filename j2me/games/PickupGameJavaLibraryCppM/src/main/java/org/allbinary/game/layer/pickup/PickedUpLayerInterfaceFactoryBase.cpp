@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#elif __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#elif __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#endif
 
 
 PickedUpLayerInterfaceFactoryBase::PickedUpLayerInterfaceFactoryBase() {

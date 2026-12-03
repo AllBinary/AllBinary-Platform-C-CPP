@@ -55,7 +55,7 @@ AdjustedSpriteIndexedAnimation* AdjustedSpriteIndexedAnimation_new(Sprite* sprit
 
 
 void AdjustedSpriteIndexedAnimation_paintFrame(AdjustedSpriteIndexedAnimation* this, Graphics* graphics, int32_t frame, int32_t x, int32_t y) {
-        SpriteIndexedAnimation_setFrame(this, frame);
+        SpriteIndexedAnimation_setFrame((void*) this, frame);
         Layer_setPosition(this->base.sprite, x + this->dx, y + this->dy);
         SpriteIndexedAnimation_paint((&this->base), graphics);
 }

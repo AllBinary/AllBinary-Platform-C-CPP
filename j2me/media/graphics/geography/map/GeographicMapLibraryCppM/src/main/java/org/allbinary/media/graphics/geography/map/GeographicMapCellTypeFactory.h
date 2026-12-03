@@ -57,7 +57,11 @@ class LogUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCellType;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h") && __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#else
+class GeographicMapCellType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

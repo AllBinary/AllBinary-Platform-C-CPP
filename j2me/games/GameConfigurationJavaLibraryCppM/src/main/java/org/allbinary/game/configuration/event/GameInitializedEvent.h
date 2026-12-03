@@ -79,6 +79,7 @@ public: template<typename BoxElement> GameInitializedEvent(const std::vector<Box
 
     public: ResourceLoadingLevel* getResourceLoadingLevel();
 
+
 };
 
             

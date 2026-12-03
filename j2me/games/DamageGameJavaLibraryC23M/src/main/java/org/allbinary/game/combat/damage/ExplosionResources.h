@@ -48,4 +48,5 @@ void ExplosionResources_staticInit(void);
 void ExplosionResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_EXPLOSIONRESOURCES_H

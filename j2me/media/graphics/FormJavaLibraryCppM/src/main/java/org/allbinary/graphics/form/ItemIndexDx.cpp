@@ -74,7 +74,6 @@ ItemIndexDx* ItemIndexDx::instance = ItemIndexDx::instance_owner();
                         
                         
                         return ItemIndexDx::instance;
-    
 }
 
 
@@ -88,7 +87,6 @@ ItemIndexDx* ItemIndexDx::instance = ItemIndexDx::instance_owner();
                         
                         
                         return 0;
-    
 }
 
 

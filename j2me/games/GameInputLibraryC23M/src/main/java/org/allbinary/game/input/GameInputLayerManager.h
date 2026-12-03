@@ -70,22 +70,11 @@ void GameInputLayerManager_init(GameInputLayerManager* this);
 #ifndef GameInputLayerManager_paint
 #define GameInputLayerManager_paint LayerManager_paint
 #endif
-#ifndef GameInputLayerManager_append
-#define GameInputLayerManager_append LayerManager_append
-#endif
-#ifndef GameInputLayerManager_insert
-#define GameInputLayerManager_insert LayerManager_insert
-#endif
-#ifndef GameInputLayerManager_remove
-#define GameInputLayerManager_remove LayerManager_remove
-#endif
-#ifndef GameInputLayerManager_setViewWindow
-#define GameInputLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void GameInputLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInputLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_GAMEINPUTLAYERMANAGER_H

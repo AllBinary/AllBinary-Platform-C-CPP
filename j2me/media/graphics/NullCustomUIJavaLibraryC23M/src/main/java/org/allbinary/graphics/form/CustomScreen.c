@@ -19,6 +19,7 @@ void CustomScreen_register(void) {
     }
     registered = true;
     java_register_class("CustomScreen", "CustomDisplayable");
+    java_register_method("CustomScreen", "<new>", (void*) CustomScreen_new);
 }
 
 void CustomScreen_init(CustomScreen* this) {

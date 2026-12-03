@@ -32,6 +32,7 @@ void NullPlayerGameInputComposite_register(void) {
     }
     registered = true;
     java_register_class("NullPlayerGameInputComposite", nullptr);
+    java_register_method("NullPlayerGameInputComposite", "<new>", (void*) NullPlayerGameInputComposite_new);
     java_register_method("NullPlayerGameInputComposite", "getName", (void*) NullPlayerGameInputComposite_getName);
     java_register_method("NullPlayerGameInputComposite", "processInput", (void*) NullPlayerGameInputComposite_processInput);
     java_register_method("NullPlayerGameInputComposite", "initInputProcessors", (void*) NullPlayerGameInputComposite_initInputProcessors);

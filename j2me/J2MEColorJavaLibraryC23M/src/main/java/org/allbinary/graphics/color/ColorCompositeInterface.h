@@ -45,4 +45,5 @@ static inline BasicColor* ColorCompositeInterface_getBasicColorP(void* this) {
 #define ColorCompositeInterface_setBasicColorP BasicColorCompositeSetterInterface_setBasicColorP
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_COLORCOMPOSITEINTERFACE_H

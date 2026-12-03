@@ -69,7 +69,6 @@ RendererStrings* RendererStrings::instance = RendererStrings::instance_owner();
                         
                         
                         return RendererStrings::instance;
-    
 }
 
 

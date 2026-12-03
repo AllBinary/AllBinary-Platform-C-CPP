@@ -61,7 +61,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class InGameOptionsForm;
+        #if !__has_include("org/allbinary/game/configuration/InGameOptionsForm.h") && __has_include("InGameOptionsForm.h")
+#include "InGameOptionsForm.h"
+#else
+class InGameOptionsForm;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

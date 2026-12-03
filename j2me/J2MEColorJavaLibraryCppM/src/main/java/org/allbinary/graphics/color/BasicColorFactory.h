@@ -56,8 +56,16 @@ class JsProperty;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicColor;
+        #if !__has_include("org/allbinary/graphics/color/BasicColor.h") && __has_include("BasicColor.h")
+#include "BasicColor.h"
+#else
+class BasicColor;
+#endif
+#if !__has_include("org/allbinary/graphics/color/BasicColorUtil.h") && __has_include("BasicColorUtil.h")
+#include "BasicColorUtil.h"
+#else
 class BasicColorUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

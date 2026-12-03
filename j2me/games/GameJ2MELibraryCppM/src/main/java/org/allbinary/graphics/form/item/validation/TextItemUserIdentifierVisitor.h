@@ -78,6 +78,7 @@ public: TextItemUserIdentifierVisitor();
 
     public: bool isLetter(char charValue);
 
+
 };
 
             

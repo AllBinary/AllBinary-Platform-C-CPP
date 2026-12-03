@@ -73,7 +73,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/AllBinaryObjectFactoryInterface.h"
+        #if __has_include("org/allbinary/logic/util/cache/AllBinaryObjectFactoryInterface.h")
+#include "org/allbinary/logic/util/cache/AllBinaryObjectFactoryInterface.h"
+#elif __has_include("AllBinaryObjectFactoryInterface.h")
+#include "AllBinaryObjectFactoryInterface.h"
+#endif
 
 
 BaseCircularPool::BaseCircularPool() : circularIndexUtil(CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL), OBJECT_ARRAY(NullUtil::getInstance()->NULL_OBJECT_ARRAY) {
@@ -95,7 +99,6 @@ this->circularIndexUtil->next();
                         
                         
                         return JavaBoxes::toObject(anyType);
-    
 }
 
 
@@ -108,7 +111,7 @@ this->circularIndexUtil->setIndex(0);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -128,8 +131,7 @@ this->OBJECT_ARRAY[index]= allBinaryObjectFactoryInterface->getInstance();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->OBJECT_ARRAY[index];
-    
+                        return JavaBoxes::toObject(this->OBJECT_ARRAY[index]);
 }
 
 

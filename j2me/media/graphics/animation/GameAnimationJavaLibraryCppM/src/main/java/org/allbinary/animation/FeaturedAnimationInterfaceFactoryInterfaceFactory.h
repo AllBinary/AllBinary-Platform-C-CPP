@@ -63,10 +63,26 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ProceduralAnimationInterfaceFactoryInterface;
+        #if !__has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h") && __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#else
+class ProceduralAnimationInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h") && __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#else
 class AnimationInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h") && __has_include("BasicAnimationInterfaceFactoryInterface.h")
+#include "BasicAnimationInterfaceFactoryInterface.h"
+#else
 class BasicAnimationInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/animation/NullAnimationFactory.h") && __has_include("NullAnimationFactory.h")
+#include "NullAnimationFactory.h"
+#else
 class NullAnimationFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -100,6 +116,7 @@ private: FeaturedAnimationInterfaceFactoryInterfaceFactory();
                 //@Throws(Exception.constructor)
             
     private: BasicAnimationInterfaceFactoryInterface* getBasicAnimationInterfaceFactoryInstance(std::string resource);
+
 
 };
 

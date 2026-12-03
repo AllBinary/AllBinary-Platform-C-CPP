@@ -43,7 +43,7 @@ void CustomTextBox2_register(void) {
 void CustomTextBox2_init(CustomTextBox2* this, CommandListener* cmdListener, const char* label, const char* text, int32_t maxSize, int32_t constraints, Font* font, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) {
     CustomTextBox2_register();
         CustomTextBox_init(&this->base, cmdListener, label, text, maxSize, constraints, font, backgroundBasicColor, foregroundBasicColor);
-        ABTextFieldItem_setFocus(CustomTextBox_getTextFieldItem(this), true);
+        ABTextFieldItem_setFocus(CustomTextBox_getTextFieldItem((void*) this), true);
 }
 
 CustomTextBox2* CustomTextBox2_new(CommandListener* cmdListener, const char* label, const char* text, int32_t maxSize, int32_t constraints, Font* font, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) {

@@ -57,7 +57,11 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NumberLayersSequenceAI;
+        #if !__has_include("org/allbinary/game/ag/ai/sequence/NumberLayersSequenceAI.h") && __has_include("NumberLayersSequenceAI.h")
+#include "NumberLayersSequenceAI.h"
+#else
+class NumberLayersSequenceAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

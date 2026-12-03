@@ -69,6 +69,7 @@ public: HudCapital(NumberStringHud* moneyGraphic);
 
     public: void addMoney(int32_t points);
 
+
 };
 
             

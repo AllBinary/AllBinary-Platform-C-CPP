@@ -41,7 +41,11 @@ class Image;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DisplayInfoSingleton;
+        #if !__has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h") && __has_include("DisplayInfoSingleton.h")
+#include "DisplayInfoSingleton.h"
+#else
+class DisplayInfoSingleton;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

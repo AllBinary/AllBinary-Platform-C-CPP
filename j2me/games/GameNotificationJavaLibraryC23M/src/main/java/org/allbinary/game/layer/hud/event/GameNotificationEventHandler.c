@@ -30,6 +30,7 @@ void GameNotificationEventHandler_register(void) {
     }
     registered = true;
     java_register_class("GameNotificationEventHandler", "BasicEventHandler");
+    java_register_method("GameNotificationEventHandler", "<new>", (void*) GameNotificationEventHandler_new);
     java_register_method("GameNotificationEventHandler", "removeAllListeners", (void*) GameNotificationEventHandler_removeAllListeners);
     java_register_method("GameNotificationEventHandler", "process", (void*) GameNotificationEventHandler_process);
 }
@@ -61,7 +62,7 @@ void GameNotificationEventHandler_removeAllListeners(GameNotificationEventHandle
         }
         BasicEventHandler_removeAllListeners((&this->base));
         if (eventListenerInterface != (NullEventListener_staticInit(), NullEventListener_NULL_EVENT_LISTENER)) {
-            BasicEventHandler_addListenerInterface(this, eventListenerInterface);
+            BasicEventHandler_addListenerInterface((void*) this, eventListenerInterface);
         }
 }
 

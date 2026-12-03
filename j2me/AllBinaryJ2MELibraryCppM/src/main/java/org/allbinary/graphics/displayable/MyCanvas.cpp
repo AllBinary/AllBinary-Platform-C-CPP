@@ -101,9 +101,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+        #if __has_include("org/allbinary/graphics/displayable/DisplayableInterface.h")
+#include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+#elif __has_include("DisplayableInterface.h")
+#include "DisplayableInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
 #include "org/allbinary/graphics/displayable/CanvasStrings.h"
+#elif __has_include("CanvasStrings.h")
+#include "CanvasStrings.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#elif __has_include("DisplayInfoSingleton.h")
+#include "DisplayInfoSingleton.h"
+#endif
 
 
 MyCanvas::MyCanvas(std::string name, BasicArrayList* childNameList) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), canvasStrings(CanvasStrings::getInstance()), stringUtil(StringUtil::getInstance()), displayInfo(DisplayInfoSingleton::getInstance()), commandListener(NullCommandListener::NULL_COMMAND_LISTENER), touchME(new TouchJ2ME()){
@@ -128,7 +140,6 @@ this->commandStack= StdUtil::getInstance()->createStack();
                         
                         
                         return Canvas::getWidth();;
-    
 }
 
 
@@ -140,7 +151,6 @@ this->commandStack= StdUtil::getInstance()->createStack();
                         
                         
                         return Canvas::getHeight();;
-    
 }
 
 
@@ -166,7 +176,6 @@ this->displayInfo->update(this, this->canvasStrings->SIZE_CHANGED);
                         
                         
                         return this->commandStack;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -179,7 +188,6 @@ this->displayInfo->update(this, this->canvasStrings->SIZE_CHANGED);
                         
                         
                         return this->commandStack->contains(command);;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -216,7 +224,7 @@ Canvas::removeCommand(command);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -243,7 +251,6 @@ this->commandListener= l;
                         
                         
                         return this->commandListener;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -256,7 +263,6 @@ this->commandListener= l;
                         
                         
                         return this->paused;
-    
 }
 
 
@@ -316,7 +322,6 @@ this->displayInfo->process();
                         
                         
                         return this->childNameList->contains(displayable->name);;
-    
 }
 
 

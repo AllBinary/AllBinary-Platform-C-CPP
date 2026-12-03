@@ -67,10 +67,26 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NoOperatingSystem;
+        #if !__has_include("org/allbinary/logic/system/os/NoOperatingSystem.h") && __has_include("NoOperatingSystem.h")
+#include "NoOperatingSystem.h"
+#else
+class NoOperatingSystem;
+#endif
+#if !__has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h") && __has_include("GenericOperatingSystem.h")
+#include "GenericOperatingSystem.h"
+#else
 class GenericOperatingSystem;
+#endif
+#if !__has_include("org/allbinary/logic/system/os/OperatingSystems.h") && __has_include("OperatingSystems.h")
+#include "OperatingSystems.h"
+#else
 class OperatingSystems;
+#endif
+#if !__has_include("org/allbinary/logic/system/os/SystemProperties.h") && __has_include("SystemProperties.h")
+#include "SystemProperties.h"
+#else
 class SystemProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

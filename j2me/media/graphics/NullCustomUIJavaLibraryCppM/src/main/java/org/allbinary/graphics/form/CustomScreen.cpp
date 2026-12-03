@@ -38,7 +38,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/CustomDisplayable.h"
+        #if __has_include("org/allbinary/graphics/form/CustomDisplayable.h")
+#include "org/allbinary/graphics/form/CustomDisplayable.h"
+#elif __has_include("CustomDisplayable.h")
+#include "CustomDisplayable.h"
+#endif
 
 
 CustomScreen::CustomScreen() {

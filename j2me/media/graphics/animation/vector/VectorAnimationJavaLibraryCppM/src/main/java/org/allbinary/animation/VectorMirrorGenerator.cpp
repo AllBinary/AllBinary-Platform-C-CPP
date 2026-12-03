@@ -79,7 +79,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/VectorAnimationUtil.h"
+        #if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
+#include "org/allbinary/animation/VectorAnimationUtil.h"
+#elif __has_include("VectorAnimationUtil.h")
+#include "VectorAnimationUtil.h"
+#endif
 
 auto VectorMirrorGenerator::instance_owner() -> VectorMirrorGenerator* { static std::unique_ptr<VectorMirrorGenerator> value(new VectorMirrorGenerator()); return value.get(); }
 VectorMirrorGenerator* VectorMirrorGenerator::instance = VectorMirrorGenerator::instance_owner();
@@ -92,7 +96,6 @@ VectorMirrorGenerator* VectorMirrorGenerator::instance = VectorMirrorGenerator::
                         
                         
                         return VectorMirrorGenerator::instance;
-    
 }
 
 
@@ -124,7 +127,7 @@ VectorMirrorGenerator::VectorMirrorGenerator() : logUtil(LogUtil::getInstance())
 
 
 
-
+        
                         for (
     int32_t frame = 0;frame < size; frame++)
         {
@@ -137,7 +140,7 @@ pointBasicArrayList= new BasicArrayListS(size2);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size2; index++)
         {
@@ -152,7 +155,7 @@ pointsBasicArrayList->add(pointBasicArrayList);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < points.size(); index++)
         {
@@ -170,7 +173,6 @@ pointsBasicArrayList->add(this->getInstance(dynamic_cast<BasicArrayList*>(points
                         
                         
                         return newPoints;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -187,7 +189,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY_ARRAY;
-    
 }
 
 }
@@ -210,7 +211,6 @@ graphicsPipe->mirror(width);
                         
                         
                         return graphicsPipe->getMatrix();;
-    
 }
 
 

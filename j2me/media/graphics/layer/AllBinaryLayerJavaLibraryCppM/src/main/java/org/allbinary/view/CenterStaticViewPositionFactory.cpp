@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/StaticViewPosition.h"
+        #if __has_include("org/allbinary/view/StaticViewPosition.h")
+#include "org/allbinary/view/StaticViewPosition.h"
+#elif __has_include("StaticViewPosition.h")
+#include "StaticViewPosition.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
 #include "org/allbinary/view/ViewPositionBase.h"
+#elif __has_include("ViewPositionBase.h")
+#include "ViewPositionBase.h"
+#endif
 
 
 CenterStaticViewPositionFactory::CenterStaticViewPositionFactory(){
@@ -76,7 +84,6 @@ CenterStaticViewPositionFactory::CenterStaticViewPositionFactory(){
                         
                         
                         return new StaticViewPosition((displayInfoSingleton->getLastWidth()>>1), (displayInfoSingleton->getLastHeight()>>1), z);
-    
 }
 
 

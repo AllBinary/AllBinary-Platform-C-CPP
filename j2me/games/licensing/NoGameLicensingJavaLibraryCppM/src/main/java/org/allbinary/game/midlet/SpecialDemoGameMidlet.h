@@ -53,9 +53,21 @@ class LicenseServerInitFileUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#if !__has_include("org/allbinary/game/midlet/LicenseLoadingType.h") && __has_include("LicenseLoadingType.h")
+#include "LicenseLoadingType.h"
+#else
 class LicenseLoadingType;
+#endif
+#if !__has_include("org/allbinary/game/midlet/LicensedDemoSetupFactory.h") && __has_include("LicensedDemoSetupFactory.h")
+#include "LicensedDemoSetupFactory.h"
+#else
 class LicensedDemoSetupFactory;
+#endif
+#if !__has_include("org/allbinary/game/midlet/LicenseCheckRunnableFactory.h") && __has_include("LicenseCheckRunnableFactory.h")
+#include "LicenseCheckRunnableFactory.h"
+#else
 class LicenseCheckRunnableFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +80,7 @@ public: SpecialDemoGameMidlet(ClientInformationFactory* clientInformationFactory
     public: void initView();
 
     public: void preInit();
+
 
 };
 

@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+        #if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
+#include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#elif __has_include("DemoGameMidletEvent.h")
+#include "DemoGameMidletEvent.h"
+#endif
 
 //Interface - declared in the header
 

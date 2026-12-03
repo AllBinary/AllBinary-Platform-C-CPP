@@ -69,7 +69,6 @@ ThreadPoolStrings* ThreadPoolStrings::instance = ThreadPoolStrings::instance_own
                         
                         
                         return ThreadPoolStrings::instance;
-    
 }
 
 

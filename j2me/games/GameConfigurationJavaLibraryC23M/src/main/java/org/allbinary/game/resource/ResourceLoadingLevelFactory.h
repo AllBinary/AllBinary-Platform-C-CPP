@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct ResourceLoadingLevel ResourceLoadingLevel;
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/game/resource/ResourceLoadingLevel.h")
-#include "org/allbinary/game/resource/ResourceLoadingLevel.h"
-#endif
 
 typedef struct ResourceLoadingLevelFactory ResourceLoadingLevelFactory;
 struct ResourceLoadingLevelFactory {
@@ -53,6 +50,10 @@ const char* ResourceLoadingLevelFactory_getLevelString(ResourceLoadingLevelFacto
 void ResourceLoadingLevelFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ResourceLoadingLevelFactory_register(void);
+
+#if __has_include("org/allbinary/game/resource/ResourceLoadingLevel.h")
+#include "org/allbinary/game/resource/ResourceLoadingLevel.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_RESOURCE_RESOURCELOADINGLEVELFACTORY_H

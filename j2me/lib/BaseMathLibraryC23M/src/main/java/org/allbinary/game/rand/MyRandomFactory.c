@@ -43,6 +43,7 @@ void MyRandomFactory_register(void) {
     }
     registered = true;
     java_register_class("MyRandomFactory", nullptr);
+    java_register_method("MyRandomFactory", "<new>", (void*) MyRandomFactory_new);
     java_register_method("MyRandomFactory", "setSeed", (void*) MyRandomFactory_setSeed);
     java_register_method("MyRandomFactory", "getNextInt", (void*) MyRandomFactory_getNextInt);
     java_register_method("MyRandomFactory", "getAbsoluteNextInt", (void*) MyRandomFactory_getAbsoluteNextInt);

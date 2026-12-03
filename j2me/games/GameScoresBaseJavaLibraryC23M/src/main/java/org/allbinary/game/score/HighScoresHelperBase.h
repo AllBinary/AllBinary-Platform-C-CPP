@@ -32,13 +32,7 @@ typedef struct NullHighScoresSingletonFactory NullHighScoresSingletonFactory;
 typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
-#if __has_include("org/allbinary/game/score/HighScores.h")
-#include "org/allbinary/game/score/HighScores.h"
-#endif
 
 typedef struct HighScoresHelperBase HighScoresHelperBase;
 struct HighScoresHelperBase {
@@ -68,6 +62,13 @@ void HighScoresHelperBase_selectHighScores(HighScoresHelperBase* this);
 void HighScoresHelperBase_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoresHelperBase_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
+#include "org/allbinary/game/score/HighScores.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPERBASE_H

@@ -77,11 +77,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollidableInterface.h"
+        #if __has_include("org/allbinary/game/collision/CollidableInterface.h")
+#include "org/allbinary/game/collision/CollidableInterface.h"
+#elif __has_include("CollidableInterface.h")
+#include "CollidableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/collision/LayerCollisionUtil.h")
 #include "org/allbinary/game/collision/LayerCollisionUtil.h"
+#elif __has_include("LayerCollisionUtil.h")
+#include "LayerCollisionUtil.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h")
 #include "org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h"
+#elif __has_include("CollidableInterfaceCompositeInterface.h")
+#include "CollidableInterfaceCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionTypeFactory.h")
 #include "org/allbinary/game/collision/CollisionTypeFactory.h"
+#elif __has_include("CollisionTypeFactory.h")
+#include "CollisionTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionType.h")
 #include "org/allbinary/game/collision/CollisionType.h"
+#elif __has_include("CollisionType.h")
+#include "CollisionType.h"
+#endif
 
 
 CollidableBaseBehavior::CollidableBaseBehavior(bool collidable) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), layerCollisionUtil(LayerCollisionUtil::getInstance()){
@@ -102,7 +122,6 @@ this->collidable= collidable;
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 
@@ -120,7 +139,6 @@ this->collidable= collidable;
                         
                         
                         return this->collidable;
-    
 }
 
 
@@ -143,7 +161,6 @@ this->collidable= collidable;
                         
                         
                         return this->layerCollisionUtil->isCollision(ownerLayer, collisionLayer);;
-    
 }
 
 
@@ -155,7 +172,6 @@ this->collidable= collidable;
                         
                         
                         return this->layerCollisionUtil->isCollision(ownerLayer, dynamic_cast<AllBinaryLayer*>(collidableInterfaceCompositeInterface));;
-    
 }
 
 
@@ -182,7 +198,6 @@ this->collidable= collidable;
                         
                         
                         return CollisionTypeFactory::getInstance()->NONE;
-    
 }
 
 

@@ -38,6 +38,7 @@ void PressGameKeyEventHandler_register(void) {
     }
     registered = true;
     java_register_class("PressGameKeyEventHandler", "BasicEventHandler");
+    java_register_method("PressGameKeyEventHandler", "<new>", (void*) PressGameKeyEventHandler_new);
     java_register_method("PressGameKeyEventHandler", "addListener", (void*) PressGameKeyEventHandler_addListener);
     java_register_method("PressGameKeyEventHandler", "removeAllListeners", (void*) PressGameKeyEventHandler_removeAllListeners);
     java_register_method("PressGameKeyEventHandler", "removeListener", (void*) PressGameKeyEventHandler_removeListener);

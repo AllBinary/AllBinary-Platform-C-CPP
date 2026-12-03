@@ -23,6 +23,7 @@ void NullImage_register(void) {
     }
     registered = true;
     java_register_class("NullImage", nullptr);
+    java_register_method("NullImage", "<new>", (void*) NullImage_new);
 }
 
 void NullImage_init(NullImage* this) {

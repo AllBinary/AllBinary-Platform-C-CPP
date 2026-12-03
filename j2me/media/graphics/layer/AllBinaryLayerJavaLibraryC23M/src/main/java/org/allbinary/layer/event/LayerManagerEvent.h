@@ -29,9 +29,6 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct LayerManager LayerManager;
 typedef struct StringMaker StringMaker;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 
 typedef struct LayerManagerEvent LayerManagerEvent;
@@ -63,6 +60,10 @@ const char* LayerManagerEvent_toString(LayerManagerEvent* this);
 void LayerManagerEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerManagerEvent_register(void);
+
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"

@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#elif __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#endif
 
 auto CurrentlyPressedTouchButtonSingleton::instance_owner() -> CurrentlyPressedTouchButtonSingleton* { static std::unique_ptr<CurrentlyPressedTouchButtonSingleton> value(new CurrentlyPressedTouchButtonSingleton()); return value.get(); }
 CurrentlyPressedTouchButtonSingleton* CurrentlyPressedTouchButtonSingleton::instance = CurrentlyPressedTouchButtonSingleton::instance_owner();
@@ -73,7 +77,6 @@ CurrentlyPressedTouchButtonSingleton* CurrentlyPressedTouchButtonSingleton::inst
                         
                         
                         return CurrentlyPressedTouchButtonSingleton::instance;
-    
 }
 
 
@@ -89,7 +92,6 @@ CurrentlyPressedTouchButtonSingleton::CurrentlyPressedTouchButtonSingleton() : l
                         
                         
                         return this->list->size();;
-    
 }
 
 
@@ -101,7 +103,6 @@ CurrentlyPressedTouchButtonSingleton::CurrentlyPressedTouchButtonSingleton() : l
                         
                         
                         return dynamic_cast<TouchButtonInput*>(this->list->removeAt(index));
-    
 }
 
 
@@ -113,7 +114,6 @@ CurrentlyPressedTouchButtonSingleton::CurrentlyPressedTouchButtonSingleton() : l
                         
                         
                         return this->list->remove(touchButtonInput);;
-    
 }
 
 
@@ -125,7 +125,6 @@ CurrentlyPressedTouchButtonSingleton::CurrentlyPressedTouchButtonSingleton() : l
                         
                         
                         return dynamic_cast<TouchButtonInput*>(this->list->objectArray[index]);
-    
 }
 
 
@@ -137,7 +136,6 @@ CurrentlyPressedTouchButtonSingleton::CurrentlyPressedTouchButtonSingleton() : l
                         
                         
                         return this->list->contains(touchButtonInput);;
-    
 }
 
 

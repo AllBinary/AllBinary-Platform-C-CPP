@@ -34,9 +34,6 @@ typedef struct StringMaker StringMaker;
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/math/FrameUtil.h")
-#include "org/allbinary/math/FrameUtil.h"
-#endif
 
 typedef struct AngleIncrementInfo AngleIncrementInfo;
 struct AngleIncrementInfo {
@@ -66,6 +63,10 @@ int32_t AngleIncrementInfo_getClosestGeneralDirection(AngleIncrementInfo* this, 
 void AngleIncrementInfo_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AngleIncrementInfo_register(void);
+
+#if __has_include("org/allbinary/math/FrameUtil.h")
+#include "org/allbinary/math/FrameUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MATH_ANGLEINCREMENTINFO_H

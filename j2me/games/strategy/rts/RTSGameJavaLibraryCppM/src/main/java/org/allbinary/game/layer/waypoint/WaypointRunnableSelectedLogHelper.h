@@ -79,6 +79,7 @@ class WaypointRunnableSelectedLogHelper: public WaypointRunnableLogHelper {
 
     public: void end(PathFindingLayerInterface* pathFindingLayerInterface);
 
+
 };
 
             

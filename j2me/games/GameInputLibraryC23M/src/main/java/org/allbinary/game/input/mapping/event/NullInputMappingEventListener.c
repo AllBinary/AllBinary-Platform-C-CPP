@@ -25,6 +25,7 @@ void NullInputMappingEventListener_register(void) {
     }
     registered = true;
     java_register_class("NullInputMappingEventListener", nullptr);
+    java_register_method("NullInputMappingEventListener", "<new>", (void*) NullInputMappingEventListener_new);
     java_register_method("NullInputMappingEventListener", "onInputMappingEvent", (void*) NullInputMappingEventListener_onInputMappingEvent);
     java_register_method("NullInputMappingEventListener", "onEvent", (void*) NullInputMappingEventListener_onEvent);
 }

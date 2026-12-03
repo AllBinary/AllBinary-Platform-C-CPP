@@ -40,6 +40,7 @@
 class Manager;
 class MediaException;
 class Player;
+class MIDPUtil;
 class TsUtil;
 class AudioContentTypeDataFactory;
 class ResourceUtil;
@@ -66,9 +67,21 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Sounds;
+        #if !__has_include("org/allbinary/media/audio/Sounds.h") && __has_include("Sounds.h")
+#include "Sounds.h"
+#else
+class Sounds;
+#endif
+#if !__has_include("org/allbinary/media/audio/SoundsFactoryInterface.h") && __has_include("SoundsFactoryInterface.h")
+#include "SoundsFactoryInterface.h"
+#else
 class SoundsFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/media/audio/NoPlayer.h") && __has_include("NoPlayer.h")
+#include "NoPlayer.h"
+#else
 class NoPlayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -126,6 +139,9 @@ private: AllBinaryMediaManager();
 #endif
 #if __has_include(<javax/microedition/media/Player.h>)
 #include <javax/microedition/media/Player.h>
+#endif
+#if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
 #endif
 #if __has_include(<org/allbinary/TsUtil.h>)
 #include <org/allbinary/TsUtil.h>

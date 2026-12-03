@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Player Player;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct PlayerStateUtil PlayerStateUtil;
 struct PlayerStateUtil {
@@ -52,6 +49,10 @@ const char* PlayerStateUtil_convert(PlayerStateUtil* this, int32_t state);
 void PlayerStateUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlayerStateUtil_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_PLAYERSTATEUTIL_H

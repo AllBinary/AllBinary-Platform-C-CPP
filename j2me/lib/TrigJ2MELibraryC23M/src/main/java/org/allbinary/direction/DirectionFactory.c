@@ -74,6 +74,7 @@ void DirectionFactory_register(void) {
     }
     registered = true;
     java_register_class("DirectionFactory", nullptr);
+    java_register_method("DirectionFactory", "<new>", (void*) DirectionFactory_new);
 }
 
 static void DirectionFactory_initFields(DirectionFactory* this) {

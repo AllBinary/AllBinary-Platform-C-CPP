@@ -33,12 +33,6 @@ typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringMaker.h")
-#include "org/allbinary/logic/string/StringMaker.h"
-#endif
 #include "java/lang/Integer.h"
 #include "org/allbinary/layer/LayerManagerLoggingBase.h"
 
@@ -77,6 +71,13 @@ void LayerManagerLogging_clear(LayerManagerLogging* this);
 void LayerManagerLogging_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerManagerLogging_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LAYER_LAYERMANAGERLOGGING_H

@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct StatePaintable StatePaintable;
-#if __has_include("org/allbinary/graphics/paint/StatePaintable.h")
-#include "org/allbinary/graphics/paint/StatePaintable.h"
-#endif
 
 typedef struct StatePaintableFactory StatePaintableFactory;
 struct StatePaintableFactory {
@@ -44,6 +41,10 @@ StatePaintable* StatePaintableFactory_getInstance(void);
 void StatePaintableFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void StatePaintableFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/StatePaintable.h")
+#include "org/allbinary/graphics/paint/StatePaintable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_STATEPAINTABLEFACTORY_H

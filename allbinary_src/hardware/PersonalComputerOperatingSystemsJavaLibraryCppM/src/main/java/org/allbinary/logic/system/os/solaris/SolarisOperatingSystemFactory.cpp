@@ -80,7 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/os/solaris/SolarisOS.h"
+        #if __has_include("org/allbinary/logic/system/os/solaris/SolarisOS.h")
+#include "org/allbinary/logic/system/os/solaris/SolarisOS.h"
+#elif __has_include("SolarisOS.h")
+#include "SolarisOS.h"
+#endif
 
 auto SolarisOperatingSystemFactory::instance_owner() -> SolarisOperatingSystemFactory* { static std::unique_ptr<SolarisOperatingSystemFactory> value(new SolarisOperatingSystemFactory()); return value.get(); }
 SolarisOperatingSystemFactory* SolarisOperatingSystemFactory::instance = SolarisOperatingSystemFactory::instance_owner();
@@ -93,7 +97,6 @@ SolarisOperatingSystemFactory* SolarisOperatingSystemFactory::instance = Solaris
                         
                         
                         return SolarisOperatingSystemFactory::instance;
-    
 }
 
 
@@ -151,7 +154,6 @@ SolarisOperatingSystemFactory::SolarisOperatingSystemFactory() : logUtil(LogUtil
                         
                         
                         return operatingSystemInterface;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -175,7 +177,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return NoOperatingSystem::NO_OPERATING_SYSTEM;
-    
 }
 
 }

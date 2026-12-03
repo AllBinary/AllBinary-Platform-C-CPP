@@ -12,6 +12,7 @@
 #include <strings.h>
 #include "allbinary_java.h"
 
+
 // Java annotation JsProperty: annotations have no C form
 
 

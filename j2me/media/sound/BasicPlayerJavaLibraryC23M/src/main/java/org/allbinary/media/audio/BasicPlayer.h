@@ -36,12 +36,6 @@ typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "javax/microedition/media/Player.h"
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/media/audio/Controllable2.h"
 
 //BasicPlayerJavaLibrary
@@ -104,6 +98,13 @@ void BasicPlayer_setVolume(BasicPlayer* this, int32_t leftVolume, int32_t rightV
 void BasicPlayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicPlayer_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("javax/microedition/media/Control.h")
 #include "javax/microedition/media/Control.h"

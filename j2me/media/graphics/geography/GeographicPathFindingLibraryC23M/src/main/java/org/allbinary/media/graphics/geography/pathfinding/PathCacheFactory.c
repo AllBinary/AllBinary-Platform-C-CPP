@@ -66,24 +66,24 @@ PathCacheFactory* PathCacheFactory_getInstance(void) {
 
 
 int32_t PathCacheFactory_getSize(PathCacheFactory* this) {
-        return ABHashtable_size(this->hashtable);
+        return Hashtable_size(this->hashtable);
 }
 
 
 void PathCacheFactory_add(PathCacheFactory* this, int32_t pathId, BasicArrayList* list) {
-        ABHashtable_put(this->hashtable, pathId, list);
+        Hashtable_put(this->hashtable, pathId, list);
 }
 
 
 void PathCacheFactory_remove(PathCacheFactory* this, int32_t pathId) {
-        ABHashtable_remove(this->hashtable, pathId);
+        Hashtable_remove(this->hashtable, JAVA_BOX(pathId));
 }
 
 
 // throws Exception
 void PathCacheFactory_removeAll(PathCacheFactory* this) {
-        ABHashtable_clear(this->hashtable);
-        if (ABHashtable_size(this->hashtable) > 0) {
+        Hashtable_clear(this->hashtable);
+        if (Hashtable_size(this->hashtable) > 0) {
             java_throw(java_exception_new("Exception", "Did not clear"));
         }
 }
@@ -91,7 +91,7 @@ void PathCacheFactory_removeAll(PathCacheFactory* this) {
 
 // throws Exception
 BasicArrayList* PathCacheFactory_getOrCreate(PathCacheFactory* this, int32_t pathIdInteger) {
-        void* listCanBeNull = ABHashtable_get(this->hashtable, pathIdInteger);
+        void* listCanBeNull = Hashtable_get(this->hashtable, JAVA_BOX(pathIdInteger));
         if (listCanBeNull == nullptr) {
             listCanBeNull = BasicArrayListUtil_getImmutableInstance(this->basicArrayListUtil);
         }

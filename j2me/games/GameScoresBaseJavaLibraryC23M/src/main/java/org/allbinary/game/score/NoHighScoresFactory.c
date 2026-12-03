@@ -31,6 +31,7 @@ void NoHighScoresFactory_register(void) {
     }
     registered = true;
     java_register_class("NoHighScoresFactory", "HighScoresBase");
+    java_register_method("NoHighScoresFactory", "<new>", (void*) NoHighScoresFactory_new);
     java_register_method("NoHighScoresFactory", "fetchHighScores", (void*) NoHighScoresFactory_fetchHighScores);
     java_register_method("NoHighScoresFactory", "createHighScoresHelper", (void*) NoHighScoresFactory_createHighScoresHelper);
 }

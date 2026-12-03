@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct InitInterface InitInterface;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/init/InitInterface.h"
 
 typedef struct Init Init;
@@ -47,6 +44,10 @@ void Init_initMethod(Init* this);
 void Init_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Init_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INIT_INIT_H

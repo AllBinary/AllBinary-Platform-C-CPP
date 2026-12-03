@@ -21,6 +21,7 @@ void OpenGLESGraphicsFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESGraphicsFactory", nullptr);
+    java_register_method("OpenGLESGraphicsFactory", "<new>", (void*) OpenGLESGraphicsFactory_new);
     java_register_method("OpenGLESGraphicsFactory", "getOpenGLESGraphicsInstance", (void*) OpenGLESGraphicsFactory_getOpenGLESGraphicsInstance);
 }
 

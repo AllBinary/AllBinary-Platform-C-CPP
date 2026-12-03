@@ -72,7 +72,6 @@ GravityUtil* GravityUtil::instance = GravityUtil::instance_owner();
                         
                         
                         return GravityUtil::instance;
-    
 }
 
 

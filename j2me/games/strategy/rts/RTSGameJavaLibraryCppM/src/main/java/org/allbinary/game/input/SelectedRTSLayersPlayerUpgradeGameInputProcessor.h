@@ -55,7 +55,11 @@ class AllBinaryLayerManager;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.h"
+#if !__has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h") && __has_include("SelectedRTSLayersPlayerGameInput.h")
+#include "SelectedRTSLayersPlayerGameInput.h"
+#else
 class SelectedRTSLayersPlayerGameInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +72,7 @@ public: SelectedRTSLayersPlayerUpgradeGameInputProcessor(SelectedRTSLayersPlayer
                 //@Throws(Exception.constructor)
             
     public: void processEvent(AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
 
 };
 

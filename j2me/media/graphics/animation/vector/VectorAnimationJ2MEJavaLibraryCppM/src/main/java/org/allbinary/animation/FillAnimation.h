@@ -41,7 +41,11 @@ class BasicColor;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/IndexedAnimation.h"
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,6 +74,7 @@ public: FillAnimation(std::vector<int32_t> pixelBuffer, int32_t width, int32_t h
     private: void updateModifiers();
 
     /*protected*/ public: void paint(Graphics* g);
+
 
 };
 

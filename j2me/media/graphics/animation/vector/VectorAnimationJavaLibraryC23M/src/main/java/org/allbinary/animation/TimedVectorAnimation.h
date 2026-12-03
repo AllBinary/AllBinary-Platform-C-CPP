@@ -30,9 +30,6 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct BasicColor BasicColor;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/animation/VectorAnimation.h"
 
 typedef struct TimedVectorAnimation TimedVectorAnimation;
@@ -203,6 +200,10 @@ void TimedVectorAnimation_nextFrame(TimedVectorAnimation* this);
 void TimedVectorAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TimedVectorAnimation_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_TIMEDVECTORANIMATION_H

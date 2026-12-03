@@ -111,6 +111,7 @@ public: TweenedImageAnimation(Image* image, int32_t dx, int32_t dy, int32_t tota
             
     /*protected*/ public: void finalize();
 
+
 };
 
             

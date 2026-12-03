@@ -52,7 +52,6 @@ BasicGameInfoFactory* BasicGameInfoFactory::SINGLETON = BasicGameInfoFactory::SI
                         
                         
                         return BasicGameInfoFactory::SINGLETON;
-    
 }
 
 
@@ -82,7 +81,6 @@ this->total= total;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -94,7 +92,6 @@ this->total= total;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -109,7 +106,6 @@ this->total= total;
                         
                         
                         return this->total -this->currentDestroyIndex;
-    
 }
 
 

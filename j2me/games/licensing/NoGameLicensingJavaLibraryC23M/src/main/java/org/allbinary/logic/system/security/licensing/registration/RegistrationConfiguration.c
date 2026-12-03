@@ -35,6 +35,7 @@ void RegistrationConfiguration_register(void) {
     }
     registered = true;
     java_register_class("RegistrationConfiguration", nullptr);
+    java_register_method("RegistrationConfiguration", "<new>", (void*) RegistrationConfiguration_new);
     java_register_method("RegistrationConfiguration", "read", (void*) RegistrationConfiguration_read);
     java_register_method("RegistrationConfiguration", "write", (void*) RegistrationConfiguration_write);
     java_register_method("RegistrationConfiguration", "toString", (void*) RegistrationConfiguration_toString);

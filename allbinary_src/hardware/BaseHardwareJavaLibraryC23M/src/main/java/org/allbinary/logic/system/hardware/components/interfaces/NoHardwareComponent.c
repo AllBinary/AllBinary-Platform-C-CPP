@@ -28,6 +28,7 @@ void NoHardwareComponent_register(void) {
     }
     registered = true;
     java_register_class("NoHardwareComponent", nullptr);
+    java_register_method("NoHardwareComponent", "<new>", (void*) NoHardwareComponent_new);
     java_register_method("NoHardwareComponent", "compareTo", (void*) NoHardwareComponent_compareTo);
     java_register_method("NoHardwareComponent", "toString", (void*) NoHardwareComponent_toString);
 }

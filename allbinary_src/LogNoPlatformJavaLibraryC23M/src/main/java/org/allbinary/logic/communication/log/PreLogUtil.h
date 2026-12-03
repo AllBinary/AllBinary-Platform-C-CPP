@@ -51,4 +51,5 @@ void PreLogUtil_staticInit(void);
 void PreLogUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_PRELOGUTIL_H

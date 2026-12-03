@@ -23,6 +23,7 @@ void AudioContentTypeDataFactory_register(void) {
     }
     registered = true;
     java_register_class("AudioContentTypeDataFactory", nullptr);
+    java_register_method("AudioContentTypeDataFactory", "<new>", (void*) AudioContentTypeDataFactory_new);
 }
 
 static void AudioContentTypeDataFactory_initFields(AudioContentTypeDataFactory* this) {

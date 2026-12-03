@@ -42,4 +42,5 @@ void NullThread_staticInit(void);
 void NullThread_register(void);
 
 
+
 #endif // ORG_ALLBINARY_THREAD_NULLTHREAD_H

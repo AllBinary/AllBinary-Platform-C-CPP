@@ -45,4 +45,5 @@ void BasicTouchButtonCellPositionFactory_staticInit(void);
 void BasicTouchButtonCellPositionFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_BASICTOUCHBUTTONCELLPOSITIONFACTORY_H

@@ -63,9 +63,21 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h") && __has_include("OpenGLESImageProperties.h")
+#include "OpenGLESImageProperties.h"
+#else
 class OpenGLESImageProperties;
+#endif
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImageProcessor.h") && __has_include("OpenGLESImageProcessor.h")
+#include "OpenGLESImageProcessor.h"
+#else
 class OpenGLESImageProcessor;
+#endif
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImageTranslate.h") && __has_include("OpenGLESImageTranslate.h")
+#include "OpenGLESImageTranslate.h"
+#else
 class OpenGLESImageTranslate;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -105,6 +117,7 @@ public: OpenGLESImage(Image* image, PlatformBitmapBaseFactory* bitmapFactory, Pl
     public: void draw(GL10* gl, int32_t x, int32_t y, int32_t z);
 
     public: int32_t getType();
+
 
 };
 

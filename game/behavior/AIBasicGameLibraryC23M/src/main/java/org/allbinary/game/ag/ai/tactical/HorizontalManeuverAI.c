@@ -64,7 +64,7 @@ HorizontalManeuverAI* HorizontalManeuverAI_new(AllBinaryLayer* ownerLayerInterfa
 
 // throws Exception
 void HorizontalManeuverAI_processAI(HorizontalManeuverAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t x = AllBinaryLayer_getXP(ownerLayerInterface);
         if (AllBinaryLayer_getXP(ownerLayerInterface) - this->currentSpeed <= 0) {
             HorizontalManeuverAI_reverse(this);
@@ -106,7 +106,7 @@ static void HorizontalManeuverAI_accelerate(HorizontalManeuverAI* this) {
 
 
 static void HorizontalManeuverAI_drop(HorizontalManeuverAI* this) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t y = AllBinaryLayer_getYP(ownerLayerInterface);
         if (AllBinaryLayer_getY2(ownerLayerInterface) + AllBinaryLayer_getHeight(ownerLayerInterface) > DisplayInfoSingleton_getLastHeight(DisplayInfoSingleton_getInstance())) {
             y = 0;

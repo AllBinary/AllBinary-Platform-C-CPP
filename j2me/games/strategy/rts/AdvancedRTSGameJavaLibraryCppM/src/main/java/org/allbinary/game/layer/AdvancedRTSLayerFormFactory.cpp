@@ -74,8 +74,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSScrollSelectionFormFactory.h"
+        #if __has_include("org/allbinary/game/layer/RTSScrollSelectionFormFactory.h")
+#include "org/allbinary/game/layer/RTSScrollSelectionFormFactory.h"
+#elif __has_include("RTSScrollSelectionFormFactory.h")
+#include "RTSScrollSelectionFormFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer.h")
 #include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
 
 
 AdvancedRTSLayerFormFactory::AdvancedRTSLayerFormFactory(std::string label, ItemArraySingletonFactoryInterface* itemArrayFactoryInterface) : logUtil(LogUtil::getInstance()){
@@ -113,7 +121,6 @@ this->scrollSelectionForm= scrollSelectionForm;
                         
                         
                         return this->scrollSelectionForm;
-    
 }
 
 

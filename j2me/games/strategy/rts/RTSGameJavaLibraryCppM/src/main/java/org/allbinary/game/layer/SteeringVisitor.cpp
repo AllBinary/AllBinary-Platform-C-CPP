@@ -74,7 +74,6 @@ SteeringVisitor::SteeringVisitor() : list(new BasicArrayListD()) {
                         
                         
                         return this->list;
-    
 }
 
 

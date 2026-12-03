@@ -24,6 +24,7 @@ void NullIntermissionEnableListener_register(void) {
     }
     registered = true;
     java_register_class("NullIntermissionEnableListener", nullptr);
+    java_register_method("NullIntermissionEnableListener", "<new>", (void*) NullIntermissionEnableListener_new);
     java_register_method("NullIntermissionEnableListener", "notifyIntermission", (void*) NullIntermissionEnableListener_notifyIntermission);
 }
 

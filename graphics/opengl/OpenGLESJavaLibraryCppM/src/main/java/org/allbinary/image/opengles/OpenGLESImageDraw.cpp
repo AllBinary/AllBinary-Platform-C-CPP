@@ -72,7 +72,6 @@ OpenGLESImageDraw* OpenGLESImageDraw::instance = OpenGLESImageDraw::instance_own
                         
                         
                         return OpenGLESImageDraw::instance;
-    
 }
 
 

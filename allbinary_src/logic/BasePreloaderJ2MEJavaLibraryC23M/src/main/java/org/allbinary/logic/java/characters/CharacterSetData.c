@@ -22,6 +22,7 @@ void CharacterSetData_register(void) {
     }
     registered = true;
     java_register_class("CharacterSetData", nullptr);
+    java_register_method("CharacterSetData", "<new>", (void*) CharacterSetData_new);
 }
 
 static void CharacterSetData_initFields(CharacterSetData* this) {

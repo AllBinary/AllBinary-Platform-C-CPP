@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Rectangle Rectangle;
 typedef struct PointFactory PointFactory;
-#if __has_include("org/allbinary/graphics/Rectangle.h")
-#include "org/allbinary/graphics/Rectangle.h"
-#endif
 
 typedef struct RectangleFactory RectangleFactory;
 struct RectangleFactory {
@@ -45,6 +42,10 @@ void RectangleFactory_init(RectangleFactory* this);
 void RectangleFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RectangleFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_RECTANGLEFACTORY_H

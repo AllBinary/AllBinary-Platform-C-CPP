@@ -40,6 +40,7 @@ void DownGameKeyEventHandlerBase_register(void) {
     }
     registered = true;
     java_register_class("DownGameKeyEventHandlerBase", "BasicEventHandler");
+    java_register_method("DownGameKeyEventHandlerBase", "<new>", (void*) DownGameKeyEventHandlerBase_new);
     java_register_method("DownGameKeyEventHandlerBase", "addListener", (void*) DownGameKeyEventHandlerBase_addListener);
     java_register_method("DownGameKeyEventHandlerBase", "removeAllListeners", (void*) DownGameKeyEventHandlerBase_removeAllListeners);
     java_register_method("DownGameKeyEventHandlerBase", "removeListenerSingleThreaded", (void*) DownGameKeyEventHandlerBase_removeListenerSingleThreaded);

@@ -81,7 +81,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+        #if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#elif __has_include("GeographicMapCellPositionAreaBase.h")
+#include "GeographicMapCellPositionAreaBase.h"
+#endif
 
 
 GeographicMapCellPositionArea::GeographicMapCellPositionArea(AllBinaryLayer* layerInterface) : cellPositionsUtil(CellPositionsUtil::getInstance()), layerCoveringCellPositionsUtil(LayerCoveringCellPositionsUtil::getInstance()), reusableOccupyingGeographicMapCellPositionList(new BasicArrayListS(4)), reusableSurroundingGeographicMapCellPositionList(new BasicArrayListS(12)), surroundingCircularIndexUtil(CircularIndexUtil::createInstance(0)), LIST(BasicArrayListUtil::getInstance()->getImmutableInstance()), occupyingGeographicMapCellPositionList(this->LIST), surroundingGeographicMapCellPositionList(this->LIST){
@@ -110,7 +114,6 @@ this->surroundingCircularIndexUtil->setSize(this->surroundingGeographicMapCellPo
                         
                         
                         return this->occupyingGeographicMapCellPositionList;
-    
 }
 
 
@@ -122,7 +125,6 @@ this->surroundingCircularIndexUtil->setSize(this->surroundingGeographicMapCellPo
                         
                         
                         return this->surroundingGeographicMapCellPositionList;
-    
 }
 
 
@@ -139,7 +141,6 @@ this->surroundingCircularIndexUtil->next();
                         
                         
                         return geographicMapCellPosition;
-    
 }
 
 

@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PlayerGameInput.h"
+        #if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
 
 auto NoPlayerGameInput::SINGLETON_owner() -> NoPlayerGameInput* { static std::unique_ptr<NoPlayerGameInput> value(new NoPlayerGameInput()); return value.get(); }
 NoPlayerGameInput* NoPlayerGameInput::SINGLETON = NoPlayerGameInput::SINGLETON_owner();
@@ -71,7 +75,6 @@ NoPlayerGameInput* NoPlayerGameInput::SINGLETON = NoPlayerGameInput::SINGLETON_o
                         
                         
                         return NoPlayerGameInput::SINGLETON;
-    
 }
 
 

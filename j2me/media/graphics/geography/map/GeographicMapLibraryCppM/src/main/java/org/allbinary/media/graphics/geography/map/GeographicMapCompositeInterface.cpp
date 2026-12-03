@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#elif __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#elif __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#endif
 
 //Interface - declared in the header
 

@@ -72,7 +72,6 @@ LicenseUtil* LicenseUtil::instance = LicenseUtil::instance_owner();
                         
                         
                         return LicenseUtil::instance;
-    
 }
 
 
@@ -89,7 +88,6 @@ LicenseUtil* LicenseUtil::instance = LicenseUtil::instance_owner();
                         
                         
                         return false;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -106,7 +104,6 @@ LicenseUtil* LicenseUtil::instance = LicenseUtil::instance_owner();
                         
                         
                         return this->isRunning();;
-    
 }
 
 

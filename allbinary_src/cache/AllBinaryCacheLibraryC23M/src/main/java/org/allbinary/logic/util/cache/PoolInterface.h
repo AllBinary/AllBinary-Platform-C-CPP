@@ -45,4 +45,5 @@ static inline CacheableInterface* PoolInterface_remove(void* this, void* key) {
 #define PoolInterface_clear CacheInterface_clear
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_POOLINTERFACE_H

@@ -115,4 +115,5 @@ void DemoCanvasBasicStartInputProcessor_staticInit(void);
 void DemoCanvasBasicStartInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOCANVASBASICSTARTINPUTPROCESSOR_H

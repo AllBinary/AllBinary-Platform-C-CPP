@@ -230,4 +230,5 @@ void CommonDataFileStrings_staticInit(void);
 void CommonDataFileStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_COMMONDATAFILESTRINGS_H

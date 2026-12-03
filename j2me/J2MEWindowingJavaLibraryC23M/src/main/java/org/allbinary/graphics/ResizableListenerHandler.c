@@ -25,6 +25,7 @@ void ResizableListenerHandler_register(void) {
     }
     registered = true;
     java_register_class("ResizableListenerHandler", nullptr);
+    java_register_method("ResizableListenerHandler", "<new>", (void*) ResizableListenerHandler_new);
     java_register_method("ResizableListenerHandler", "setListener", (void*) ResizableListenerHandler_setListener);
     java_register_method("ResizableListenerHandler", "fire", (void*) ResizableListenerHandler_fire);
     java_register_method("ResizableListenerHandler", "fireEvent", (void*) ResizableListenerHandler_fireEvent);

@@ -22,6 +22,7 @@ void IndexedAnimationToImageArrayUtil_register(void) {
     }
     registered = true;
     java_register_class("IndexedAnimationToImageArrayUtil", nullptr);
+    java_register_method("IndexedAnimationToImageArrayUtil", "<new>", (void*) IndexedAnimationToImageArrayUtil_new);
 }
 
 void IndexedAnimationToImageArrayUtil_init(IndexedAnimationToImageArrayUtil* this) {

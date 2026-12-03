@@ -40,6 +40,8 @@
         
             #include "java/lang/Exception.h"
         
+            #include "java/lang/RuntimeException.h"
+        
 #include <org/allbinary/util/CircularIndexUtil.h>
 
       
@@ -61,10 +63,14 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+        #if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
+#include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#elif __has_include("WeaponLayer.h")
+#include "WeaponLayer.h"
+#endif
 
 
-WeaponLayerArrayLayerCircularStaticPool::WeaponLayerArrayLayerCircularStaticPool() : circularIndexUtil(CircularIndexUtil::createInstance(this->MAX)), ALL_WEAPONLAYER_ARRAY(std::vector<std::vector<std::vector<Object*>>>(4)) {
+WeaponLayerArrayLayerCircularStaticPool::WeaponLayerArrayLayerCircularStaticPool() : circularIndexUtil(CircularIndexUtil::createInstance(this->MAX)), WEAPONLAYER_ARRAY(std::vector<std::vector<WeaponLayer*>>(this->MAX *2)), TWO_WEAPONLAYER_ARRAY(std::vector<std::vector<WeaponLayer*>>(this->MAX)), THREE_WEAPONLAYER_ARRAY(std::vector<std::vector<WeaponLayer*>>(this->MAX)) {
         }
         auto WeaponLayerArrayLayerCircularStaticPool::instance_owner() -> WeaponLayerArrayLayerCircularStaticPool* { static std::unique_ptr<WeaponLayerArrayLayerCircularStaticPool> value(new WeaponLayerArrayLayerCircularStaticPool()); return value.get(); }
 WeaponLayerArrayLayerCircularStaticPool* WeaponLayerArrayLayerCircularStaticPool::instance = WeaponLayerArrayLayerCircularStaticPool::instance_owner();
@@ -77,50 +83,90 @@ WeaponLayerArrayLayerCircularStaticPool* WeaponLayerArrayLayerCircularStaticPool
                         
                         
                         return WeaponLayerArrayLayerCircularStaticPool::instance;
-    
 }
 
 
     auto WeaponLayerArrayLayerCircularStaticPool::init() -> void{
 
-    std::vector<std::vector<Object*>> WEAPONLAYER_ARRAY = std::vector<std::vector<Object*>>(this->MAX *2);;
-    
-
-    std::vector<std::vector<Object*>> TWO_WEAPONLAYER_ARRAY = std::vector<std::vector<Object*>>(this->MAX);;
-    
-
-    std::vector<std::vector<Object*>> THREE_WEAPONLAYER_ARRAY = std::vector<std::vector<Object*>>(this->MAX);;
-    
 
 
-
-
+        
                         for (
     int32_t index = 0;index < this->MAX; index++)
         {
-WEAPONLAYER_ARRAY[index]= std::vector<Object*>(1);
+this->WEAPONLAYER_ARRAY[index]= std::vector<WeaponLayer*>(1);
     
-TWO_WEAPONLAYER_ARRAY[index]= std::vector<Object*>(2);
+this->TWO_WEAPONLAYER_ARRAY[index]= std::vector<WeaponLayer*>(2);
     
-THREE_WEAPONLAYER_ARRAY[index]= std::vector<Object*>(3);
+this->THREE_WEAPONLAYER_ARRAY[index]= std::vector<WeaponLayer*>(3);
     
 }
 
-this->ALL_WEAPONLAYER_ARRAY[1]= WEAPONLAYER_ARRAY;
+this->WEAPONLAYER_ARRAY= WEAPONLAYER_ARRAY;
     
-this->ALL_WEAPONLAYER_ARRAY[2]= TWO_WEAPONLAYER_ARRAY;
+this->TWO_WEAPONLAYER_ARRAY= TWO_WEAPONLAYER_ARRAY;
     
-this->ALL_WEAPONLAYER_ARRAY[3]= THREE_WEAPONLAYER_ARRAY;
+this->THREE_WEAPONLAYER_ARRAY= THREE_WEAPONLAYER_ARRAY;
     
+}
+
+
+    auto WeaponLayerArrayLayerCircularStaticPool::getWeaponLayerArrays(int32_t size) -> std::vector<std::vector<WeaponLayer*>>{
+
+                        if(size == 1)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->WEAPONLAYER_ARRAY;
+
+                                    }
+                                
+                             else 
+                        if(size == 2)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->TWO_WEAPONLAYER_ARRAY;
+
+                                    }
+                                
+                             else 
+                        if(size == 3)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->THREE_WEAPONLAYER_ARRAY;
+
+                                    }
+                                
+
+
+
+                            throw RuntimeException();
+                    
 }
 
 
                 //@Throws(Exception.constructor)
-            //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
-
+            
     auto WeaponLayerArrayLayerCircularStaticPool::getInstanceArray(int32_t size) -> std::vector<WeaponLayer*>{
 
-    std::vector<WeaponLayer*> weaponLayerArray = JavaBoxes::unbox<std::vector<WeaponLayer*>>(this->ALL_WEAPONLAYER_ARRAY[size][this->circularIndexUtil->getIndex()]);;
+    std::vector<WeaponLayer*> weaponLayerArray = this->getWeaponLayerArrays(size)[this->circularIndexUtil->getIndex()];;
     
 this->circularIndexUtil->next();
     
@@ -131,7 +177,6 @@ this->circularIndexUtil->next();
                         
                         
                         return weaponLayerArray;
-    
 }
 
 

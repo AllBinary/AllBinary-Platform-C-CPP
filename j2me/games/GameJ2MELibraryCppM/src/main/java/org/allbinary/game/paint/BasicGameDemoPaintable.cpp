@@ -120,7 +120,6 @@ this->getCurrentStatePaintable()->paint(graphics);
                         
                         
                         return this->helpPaintableInterface;
-    
 }
 
 
@@ -138,7 +137,6 @@ this->currentStatePaintable= currentStatePaintable;
                         
                         
                         return this->currentStatePaintable;
-    
 }
 
 
@@ -150,7 +148,6 @@ this->currentStatePaintable= currentStatePaintable;
                         
                         
                         return this->mainDemoStatePaintable;
-    
 }
 
 

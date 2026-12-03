@@ -45,6 +45,7 @@ void CollidableInterfaceLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("CollidableInterfaceLayerProcessor", "LayerProcessor");
+    java_register_method("CollidableInterfaceLayerProcessor", "<new>", (void*) CollidableInterfaceLayerProcessor_new);
     java_register_method("CollidableInterfaceLayerProcessor", "processAt", (void*) CollidableInterfaceLayerProcessor_processAt);
     java_register_method("CollidableInterfaceLayerProcessor", "isProcessorLayer", (void*) CollidableInterfaceLayerProcessor_isProcessorLayer);
 }
@@ -66,7 +67,7 @@ CollidableInterfaceLayerProcessor* CollidableInterfaceLayerProcessor_new(void) {
 void CollidableInterfaceLayerProcessor_processAt(CollidableInterfaceLayerProcessor* this, AllBinaryLayerManager* allBinaryLayerManager, AllBinaryLayer* layerInterface, int32_t index) {
         CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface = ((CollidableInterfaceCompositeInterface*) layerInterface);
         if (CollidableBaseBehavior_isCollidable(CollidableInterfaceCompositeInterface_getCollidableInferface(collidableInterfaceCompositeInterface), ((CollidableCompositeLayer*) collidableInterfaceCompositeInterface))) {
-            AllBinaryCollisionManager_process(AllBinaryCollisionManager_getInstance(), LayerProcessor_getLayerManager(this), collidableInterfaceCompositeInterface, index);
+            AllBinaryCollisionManager_process(AllBinaryCollisionManager_getInstance(), LayerProcessor_getLayerManager((void*) this), collidableInterfaceCompositeInterface, index);
         }
 }
 

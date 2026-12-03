@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/tracking/TrackingEvent.h"
+        #if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
+#include "org/allbinary/game/tracking/TrackingEvent.h"
+#elif __has_include("TrackingEvent.h")
+#include "TrackingEvent.h"
+#endif
 
 //Interface - declared in the header
 

@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/event/BaseChangedGameFeatureListener.h"
+        #if __has_include("org/allbinary/game/configuration/event/BaseChangedGameFeatureListener.h")
+#include "org/allbinary/game/configuration/event/BaseChangedGameFeatureListener.h"
+#elif __has_include("BaseChangedGameFeatureListener.h")
+#include "BaseChangedGameFeatureListener.h"
+#endif
 
 
 ChangedGameFeatureListener::ChangedGameFeatureListener() {
@@ -71,7 +75,6 @@ ChangedGameFeatureListener* ChangedGameFeatureListener::gameFeatureListener = Ch
                         
                         
                         return ChangedGameFeatureListener::gameFeatureListener;
-    
 }
 
 
@@ -83,7 +86,6 @@ ChangedGameFeatureListener* ChangedGameFeatureListener::gameFeatureListener = Ch
                         
                         
                         return this->list->contains(gameConfiguration);;
-    
 }
 
 

@@ -46,4 +46,5 @@ void HudResources_staticInit(void);
 void HudResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_HUDRESOURCES_H

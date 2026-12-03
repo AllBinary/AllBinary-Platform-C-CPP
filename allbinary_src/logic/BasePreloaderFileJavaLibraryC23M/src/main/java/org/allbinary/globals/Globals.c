@@ -49,6 +49,7 @@ void Globals_register(void) {
     }
     registered = true;
     java_register_class("Globals", nullptr);
+    java_register_method("Globals", "<new>", (void*) Globals_new);
     java_register_method("Globals", "init", (void*) Globals_initMethod);
 }
 

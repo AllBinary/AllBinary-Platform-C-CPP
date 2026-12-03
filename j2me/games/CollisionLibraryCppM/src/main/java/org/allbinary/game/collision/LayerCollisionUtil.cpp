@@ -66,9 +66,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollisionProcessor.h"
+        #if __has_include("org/allbinary/game/collision/CollisionProcessor.h")
+#include "org/allbinary/game/collision/CollisionProcessor.h"
+#elif __has_include("CollisionProcessor.h")
+#include "CollisionProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/collision/Collision2DProcessor.h")
 #include "org/allbinary/game/collision/Collision2DProcessor.h"
+#elif __has_include("Collision2DProcessor.h")
+#include "Collision2DProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionThreedProcessor.h")
 #include "org/allbinary/game/collision/CollisionThreedProcessor.h"
+#elif __has_include("CollisionThreedProcessor.h")
+#include "CollisionThreedProcessor.h"
+#endif
 
 auto LayerCollisionUtil::instance_owner() -> LayerCollisionUtil* { static std::unique_ptr<LayerCollisionUtil> value(new LayerCollisionUtil()); return value.get(); }
 LayerCollisionUtil* LayerCollisionUtil::instance = LayerCollisionUtil::instance_owner();
@@ -81,7 +93,6 @@ LayerCollisionUtil* LayerCollisionUtil::instance = LayerCollisionUtil::instance_
                         
                         
                         return LayerCollisionUtil::instance;
-    
 }
 
 
@@ -118,7 +129,6 @@ LayerCollisionUtil::LayerCollisionUtil(){
                         
                         
                         return this->collisionProcessor->isCollision(myLayer, myLayer2);;
-    
 }
 
 

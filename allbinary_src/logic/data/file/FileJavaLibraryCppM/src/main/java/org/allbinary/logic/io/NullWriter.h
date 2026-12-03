@@ -90,6 +90,9 @@ class NullWriter: public Writer {
 
     public: void close();
 
+    public: using Writer::write;
+
+
 };
 
             

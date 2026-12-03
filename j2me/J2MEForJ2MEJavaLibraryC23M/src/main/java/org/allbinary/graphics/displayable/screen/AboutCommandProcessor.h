@@ -47,4 +47,5 @@ void AboutCommandProcessor_staticInit(void);
 void AboutCommandProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_ABOUTCOMMANDPROCESSOR_H

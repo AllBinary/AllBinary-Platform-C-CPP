@@ -67,6 +67,7 @@ class ModifierOpenGLESImageProcessor: public OpenGLESImageProcessor {
             
     public: ModifierOpenGLESImageProcessor();
         
+
 };
 
             

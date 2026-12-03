@@ -105,7 +105,7 @@ void TextAnimation_paintXY(TextAnimation* this, Graphics* graphics, int32_t x, i
 
 
 void TextAnimation_paintXYNoUpdate(TextAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        BasicColorSetUtil_setBasicColorP3(this->base.base.basicSetColorUtil, graphics, Animation_getBasicColorP(this), Animation_getColor(this));
+        BasicColorSetUtil_setBasicColorP3(this->base.base.basicSetColorUtil, graphics, Animation_getBasicColorP((void*) this), Animation_getColor((void*) this));
         int32_t size = java_array_length(this->textArrayP);
         for (int32_t index = 0; index < size; index++) {
             Graphics_drawString(graphics, this->textArrayP[index], x, y + this->offsetY + (index * this->fontHeight), this->anchor);

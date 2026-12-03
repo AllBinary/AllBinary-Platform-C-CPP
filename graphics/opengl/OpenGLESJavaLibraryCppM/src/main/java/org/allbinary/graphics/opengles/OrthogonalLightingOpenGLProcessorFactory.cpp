@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h"
+        #if __has_include("org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h")
+#include "org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h"
+#elif __has_include("NullOpenGLProcessorFactory.h")
+#include "NullOpenGLProcessorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
 #include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#elif __has_include("OpenGLProcessor.h")
+#include "OpenGLProcessor.h"
+#endif
 
 
 OrthogonalLightingOpenGLProcessorFactory::OrthogonalLightingOpenGLProcessorFactory() : sceneLightingOrthogonalModeOpenGLProcessor(NullOpenGLProcessorFactory::getInstance()), sceneLightsOrthogonalModeOpenGLProcessor(NullOpenGLProcessorFactory::getInstance()) {
@@ -71,7 +79,6 @@ OrthogonalLightingOpenGLProcessorFactory* OrthogonalLightingOpenGLProcessorFacto
                         
                         
                         return OrthogonalLightingOpenGLProcessorFactory::instance;
-    
 }
 
 

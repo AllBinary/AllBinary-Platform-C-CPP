@@ -63,7 +63,11 @@ class JsProperty;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/util/cache/BaseBasicArrayListCache.h"
 #include "org/allbinary/logic/util/cache/CacheInterface.h"
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterface.h") && __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#else
 class CacheableInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -109,6 +113,7 @@ public: IndexedBasicArrayListCache();
     public: void addArray(std::vector<CacheableInterface*> cacheableInterfaces);
 
     public: void clear();
+
 
 };
 

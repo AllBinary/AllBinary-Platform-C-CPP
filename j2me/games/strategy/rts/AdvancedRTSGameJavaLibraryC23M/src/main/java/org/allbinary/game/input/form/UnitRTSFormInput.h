@@ -55,11 +55,12 @@ typedef struct ErrorSound ErrorSound;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UnitRTSFormInput UnitRTSFormInput;
 struct UnitRTSFormInput {
@@ -135,3 +136,17 @@ void UnitRTSFormInput_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_FORM_UNITRTSFORMINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_FORM_UNITRTSFORMINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_FORM_UNITRTSFORMINPUT_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_UNITRTSFORMINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

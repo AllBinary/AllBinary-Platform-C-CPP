@@ -33,6 +33,7 @@ void NoMenuInputProcessor_register(void) {
     }
     registered = true;
     java_register_class("NoMenuInputProcessor", "BasicMenuInputProcessor");
+    java_register_method("NoMenuInputProcessor", "<new>", (void*) NoMenuInputProcessor_new);
     java_register_method("NoMenuInputProcessor", "onDownGameKeyEvent", (void*) NoMenuInputProcessor_onDownGameKeyEvent);
     java_register_method("NoMenuInputProcessor", "onUpGameKeyEvent", (void*) NoMenuInputProcessor_onUpGameKeyEvent);
     java_register_method("NoMenuInputProcessor", "onMotionGestureEvent", (void*) NoMenuInputProcessor_onMotionGestureEvent);

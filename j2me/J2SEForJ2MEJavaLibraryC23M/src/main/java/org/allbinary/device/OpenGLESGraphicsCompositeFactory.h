@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OpenGLESGraphicsFactory OpenGLESGraphicsFactory;
-#if __has_include("org/allbinary/device/OpenGLESGraphicsFactory.h")
-#include "org/allbinary/device/OpenGLESGraphicsFactory.h"
-#endif
 
 typedef struct OpenGLESGraphicsCompositeFactory OpenGLESGraphicsCompositeFactory;
 struct OpenGLESGraphicsCompositeFactory {
@@ -48,6 +45,10 @@ OpenGLESGraphicsFactory* OpenGLESGraphicsCompositeFactory_get(OpenGLESGraphicsCo
 void OpenGLESGraphicsCompositeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLESGraphicsCompositeFactory_register(void);
+
+#if __has_include("org/allbinary/device/OpenGLESGraphicsFactory.h")
+#include "org/allbinary/device/OpenGLESGraphicsFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICSCOMPOSITEFACTORY_H

@@ -28,9 +28,6 @@
 typedef struct ABTextItem ABTextItem;
 typedef struct Command Command;
 typedef struct BasicColor BasicColor;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
 #include "org/allbinary/graphics/form/item/ABTextItem.h"
 
 typedef struct CommandTextItem CommandTextItem;
@@ -116,6 +113,10 @@ Command* CommandTextItem_getCommand(CommandTextItem* this);
 void CommandTextItem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandTextItem_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"

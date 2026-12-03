@@ -19,6 +19,7 @@ void EGLConfig_register(void) {
     }
     registered = true;
     java_register_class("EGLConfig", nullptr);
+    java_register_method("EGLConfig", "<new>", (void*) EGLConfig_new);
 }
 
 

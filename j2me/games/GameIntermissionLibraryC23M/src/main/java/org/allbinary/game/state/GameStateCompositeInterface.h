@@ -45,4 +45,5 @@ static inline GameState* GameStateCompositeInterface_getGameState(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_STATE_GAMESTATECOMPOSITEINTERFACE_H

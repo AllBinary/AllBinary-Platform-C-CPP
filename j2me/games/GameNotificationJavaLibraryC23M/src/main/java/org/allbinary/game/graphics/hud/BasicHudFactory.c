@@ -22,6 +22,7 @@ void BasicHudFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicHudFactory", nullptr);
+    java_register_method("BasicHudFactory", "<new>", (void*) BasicHudFactory_new);
 }
 
 static void BasicHudFactory_initFields(BasicHudFactory* this) {

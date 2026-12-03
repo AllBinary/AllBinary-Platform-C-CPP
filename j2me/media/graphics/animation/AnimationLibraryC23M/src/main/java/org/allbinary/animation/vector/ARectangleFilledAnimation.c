@@ -27,6 +27,7 @@ void ARectangleFilledAnimation_register(void) {
     }
     registered = true;
     java_register_class("ARectangleFilledAnimation", "RectangleFilledAnimation");
+    java_register_method("ARectangleFilledAnimation", "<new>", (void*) ARectangleFilledAnimation_new);
     java_register_method("ARectangleFilledAnimation", "nextFrame", (void*) ARectangleFilledAnimation_nextFrame);
     java_register_method("ARectangleFilledAnimation", "paintXY", (void*) ARectangleFilledAnimation_paintXY);
 }

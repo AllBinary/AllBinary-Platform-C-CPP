@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface.h")
+#include "org/allbinary/game/layer/waypoint/event/WaypointEventListenerInterface.h"
+#elif __has_include("WaypointEventListenerInterface.h")
+#include "WaypointEventListenerInterface.h"
+#endif
 
 
 WaypointEventHandler::WaypointEventHandler(){

@@ -23,6 +23,7 @@ void HttpData_register(void) {
     }
     registered = true;
     java_register_class("HttpData", nullptr);
+    java_register_method("HttpData", "<new>", (void*) HttpData_new);
 }
 
 static void HttpData_initFields(HttpData* this) {

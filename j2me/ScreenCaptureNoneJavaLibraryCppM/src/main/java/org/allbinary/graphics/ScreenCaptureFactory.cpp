@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/ScreenCaptureNoneFactory.h"
+        #if __has_include("org/allbinary/graphics/ScreenCaptureNoneFactory.h")
+#include "org/allbinary/graphics/ScreenCaptureNoneFactory.h"
+#elif __has_include("ScreenCaptureNoneFactory.h")
+#include "ScreenCaptureNoneFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/ScreenCapture.h")
 #include "org/allbinary/graphics/ScreenCapture.h"
+#elif __has_include("ScreenCapture.h")
+#include "ScreenCapture.h"
+#endif
 
 
 ScreenCaptureFactory::ScreenCaptureFactory() {
@@ -70,7 +78,6 @@ ScreenCaptureFactory::ScreenCaptureFactory() {
                         
                         
                         return ScreenCaptureFactory::instance;
-    
 }
 
 

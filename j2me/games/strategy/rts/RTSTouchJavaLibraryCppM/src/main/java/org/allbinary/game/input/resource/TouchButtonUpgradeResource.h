@@ -64,6 +64,7 @@ class TouchButtonUpgradeResource: public TouchButtonResource {
 
 private: TouchButtonUpgradeResource();
 
+
 };
 
             

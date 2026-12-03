@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/ResizableListenerInterface.h"
+        #if __has_include("org/allbinary/graphics/ResizableListenerInterface.h")
+#include "org/allbinary/graphics/ResizableListenerInterface.h"
+#elif __has_include("ResizableListenerInterface.h")
+#include "ResizableListenerInterface.h"
+#endif
 
 
 ResizableListenerHandler::ResizableListenerHandler() {
@@ -72,7 +76,6 @@ ResizableListenerHandler* ResizableListenerHandler::instance = ResizableListener
                         
                         
                         return ResizableListenerHandler::instance;
-    
 }
 
 

@@ -74,8 +74,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Sound.h"
+        #if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#elif __has_include("Sound.h")
+#include "Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoSound.h")
 #include "org/allbinary/media/audio/NoSound.h"
+#elif __has_include("NoSound.h")
+#include "NoSound.h"
+#endif
 
 
 PlayerQueue::PlayerQueue(int32_t max) : commonStrings(CommonStrings::getInstance()), list(new BasicArrayListD()){
@@ -152,7 +160,6 @@ played= true;
                         
                         
                         return played;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -180,7 +187,6 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append(this->commonStri
                         
                         
                         return false;
-    
 }
 
 }
@@ -200,7 +206,6 @@ this->list->clear();
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(PlayerQueue::TOTAL)->appendint(this->list->size()));;
-    
 }
 
 

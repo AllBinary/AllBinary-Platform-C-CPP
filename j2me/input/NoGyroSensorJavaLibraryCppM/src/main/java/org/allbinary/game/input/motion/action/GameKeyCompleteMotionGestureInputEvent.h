@@ -81,6 +81,7 @@ public: GameKeyCompleteMotionGestureInputEvent(std::string name, MotionGestureIn
 
     public: GameKey* getGameKey();
 
+
 };
 
             

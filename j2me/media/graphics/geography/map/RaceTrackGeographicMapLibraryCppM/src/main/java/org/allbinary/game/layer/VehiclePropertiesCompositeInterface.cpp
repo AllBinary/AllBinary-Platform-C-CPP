@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/VehicleProperties.h"
+        #if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#elif __has_include("VehicleProperties.h")
+#include "VehicleProperties.h"
+#endif
 
 //Interface - declared in the header
 

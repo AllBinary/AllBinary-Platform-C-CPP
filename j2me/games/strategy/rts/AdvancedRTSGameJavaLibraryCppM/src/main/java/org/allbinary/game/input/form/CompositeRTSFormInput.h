@@ -67,8 +67,16 @@ class CommonLabels;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/form/RTSFormInput.h"
+#if !__has_include("org/allbinary/game/input/form/WaypointRTSFormInput.h") && __has_include("WaypointRTSFormInput.h")
+#include "WaypointRTSFormInput.h"
+#else
 class WaypointRTSFormInput;
+#endif
+#if !__has_include("org/allbinary/game/input/form/UnitRTSFormInput.h") && __has_include("UnitRTSFormInput.h")
+#include "UnitRTSFormInput.h"
+#else
 class UnitRTSFormInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -113,6 +121,7 @@ public: CompositeRTSFormInput(std::vector<Group*> groupInterface, bool isPrimary
     public: ABCustomItem* getSelectedStickyItem();
 
     public: void setSelectedStickyItem(ABCustomItem* selectedStickyItem);
+
 
 };
 

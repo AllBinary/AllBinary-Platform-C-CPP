@@ -78,6 +78,7 @@ public: ColorFillBasePaintable(BasicColor* basicColor);
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

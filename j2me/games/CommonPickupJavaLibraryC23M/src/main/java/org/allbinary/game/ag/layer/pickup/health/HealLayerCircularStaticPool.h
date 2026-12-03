@@ -61,4 +61,5 @@ void HealLayerCircularStaticPool_staticInit(void);
 void HealLayerCircularStaticPool_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_HEALTH_HEALLAYERCIRCULARSTATICPOOL_H

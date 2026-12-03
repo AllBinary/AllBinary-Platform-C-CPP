@@ -34,6 +34,7 @@ void PlatformFormInputMappingFactory_register(void) {
     }
     registered = true;
     java_register_class("PlatformFormInputMappingFactory", nullptr);
+    java_register_method("PlatformFormInputMappingFactory", "<new>", (void*) PlatformFormInputMappingFactory_new);
     java_register_method("PlatformFormInputMappingFactory", "getOrCreate", (void*) PlatformFormInputMappingFactory_getOrCreate);
 }
 

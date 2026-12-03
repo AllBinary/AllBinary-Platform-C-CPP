@@ -37,9 +37,9 @@ void AbFilePath_init(AbFilePath* this, const char* aPath) {
         AbPath_init(&this->base, StringUtil_getInstance()->EMPTY_STRING, StringUtil_getInstance()->EMPTY_STRING);
         AbPathData* pathData = AbPathData_getInstance();
         PathUtil* abPathUtil = PathUtil_getInstance();
-        this->base.schema = AbPath_getSchema(this, aPath);
-        AbPath_setName(this, AbPathData_getNameFromPath(pathData, aPath));
-        AbPath_setPath(this, PathUtil_adjust(abPathUtil, AbPath_getPathFromPath(this, java_string_of(PathUtil_removeNameFromPath(abPathUtil, aPath)))));
+        this->base.schema = AbPath_getSchema((void*) this, aPath);
+        AbPath_setName((void*) this, AbPathData_getNameFromPath(pathData, aPath));
+        AbPath_setPath((void*) this, PathUtil_adjust(abPathUtil, AbPath_getPathFromPath((void*) this, java_string_of(PathUtil_removeNameFromPath(abPathUtil, aPath)))));
 }
 
 AbFilePath* AbFilePath_new(const char* aPath) {

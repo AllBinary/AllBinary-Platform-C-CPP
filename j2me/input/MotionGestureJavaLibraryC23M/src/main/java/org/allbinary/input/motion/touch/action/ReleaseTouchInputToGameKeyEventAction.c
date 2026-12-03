@@ -75,6 +75,7 @@ void ReleaseTouchInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("ReleaseTouchInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("ReleaseTouchInputToGameKeyEventAction", "<new>", (void*) ReleaseTouchInputToGameKeyEventAction_new);
     java_register_method("ReleaseTouchInputToGameKeyEventAction", "update", (void*) ReleaseTouchInputToGameKeyEventAction_update);
 }
 
@@ -96,8 +97,8 @@ void ReleaseTouchInputToGameKeyEventAction_init(ReleaseTouchInputToGameKeyEventA
         GameKeyCompleteMotionGestureInputEvent_init(&this->base, "Release Action", TouchMotionGestureFactory_getInstance()->RELEASED, PersistentInputMapping_getInputMapping(PlatformInputMappingFactory_getPersistentInputMappingInstance(PlatformInputMappingFactory_getInstance())));
         ReleaseTouchInputToGameKeyEventAction_initFields(this);
         JAVA_TRY {
-            GameKeyCompleteMotionGestureInputEvent_setGameKey(this, this->NONE);
-            GameKeyCompleteMotionGestureInputEvent_setGameKeyEvent(this, GameKeyEventFactory_getInstanceForInput(GameKeyEventFactory_getInstance(), this, this->NONE));
+            GameKeyCompleteMotionGestureInputEvent_setGameKey((void*) this, this->NONE);
+            GameKeyCompleteMotionGestureInputEvent_setGameKeyEvent((void*) this, GameKeyEventFactory_getInstanceForInput(GameKeyEventFactory_getInstance(), this, this->NONE));
         } JAVA_CATCH(Exception, e) {
             CommonStrings* commonStrings = CommonStrings_getInstance();
             LogUtil_put(this->base.base.logUtil, commonStrings->EXCEPTION, this, commonStrings->CONSTRUCTOR, e);

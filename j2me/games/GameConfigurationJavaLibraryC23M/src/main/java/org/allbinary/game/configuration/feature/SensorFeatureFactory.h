@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct SensorFeature SensorFeature;
-#if __has_include("org/allbinary/game/configuration/feature/SensorFeature.h")
-#include "org/allbinary/game/configuration/feature/SensorFeature.h"
-#endif
 
 typedef struct SensorFeatureFactory SensorFeatureFactory;
 struct SensorFeatureFactory {
@@ -54,6 +51,10 @@ void SensorFeatureFactory_init(SensorFeatureFactory* this);
 void SensorFeatureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SensorFeatureFactory_register(void);
+
+#if __has_include("org/allbinary/game/configuration/feature/SensorFeature.h")
+#include "org/allbinary/game/configuration/feature/SensorFeature.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_SENSORFEATUREFACTORY_H

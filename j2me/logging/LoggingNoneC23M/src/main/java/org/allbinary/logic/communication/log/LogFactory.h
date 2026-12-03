@@ -28,9 +28,6 @@
 typedef struct Log Log;
 typedef struct NullUtil NullUtil;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/logic/communication/log/Log.h")
-#include "org/allbinary/logic/communication/log/Log.h"
-#endif
 
 //ActualPlatform
 typedef struct LogFactory LogFactory;
@@ -52,6 +49,10 @@ Log* LogFactory_getInstanceF(const char* specialMessage, void* anyType, const ch
 void LogFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LogFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/Log.h")
+#include "org/allbinary/logic/communication/log/Log.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFACTORY_H

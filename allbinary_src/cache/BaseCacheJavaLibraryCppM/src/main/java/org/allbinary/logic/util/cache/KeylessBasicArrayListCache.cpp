@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/IndexedBasicArrayListCache.h"
+        #if __has_include("org/allbinary/logic/util/cache/IndexedBasicArrayListCache.h")
+#include "org/allbinary/logic/util/cache/IndexedBasicArrayListCache.h"
+#elif __has_include("IndexedBasicArrayListCache.h")
+#include "IndexedBasicArrayListCache.h"
+#endif
 
 
 KeylessBasicArrayListCache::KeylessBasicArrayListCache() : logUtil(LogUtil::getInstance()), basicArrayListUtil(BasicArrayListUtil::getInstance()){
@@ -95,7 +99,6 @@ KeylessBasicArrayListCache::KeylessBasicArrayListCache() : logUtil(LogUtil::getI
                         
                         
                         return list;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -109,7 +112,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->GE
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 }
 
 }
@@ -124,7 +126,7 @@ IndexedBasicArrayListCache::clear();
 
 
 
-
+        
                         for (
     int32_t index = this->list->size() -1;index >= 0; index--)
         {
@@ -154,7 +156,7 @@ stringBuffer->appendint(this->list->size());
 
 
 
-
+        
                         for (
     int32_t index = this->list->size() -1;index >= 0; index--)
         {
@@ -173,7 +175,6 @@ stringBuffer->appendint(basicArrayList->size());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

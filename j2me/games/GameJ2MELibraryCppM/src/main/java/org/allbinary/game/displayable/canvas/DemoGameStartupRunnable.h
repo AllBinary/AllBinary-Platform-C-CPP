@@ -55,7 +55,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DemoCanvas;
+        #if !__has_include("org/allbinary/game/displayable/canvas/DemoCanvas.h") && __has_include("DemoCanvas.h")
+#include "DemoCanvas.h"
+#else
+class DemoCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +78,7 @@ public: DemoGameStartupRunnable(DemoCanvas* demoCanvas);
     public: void run();
 
     public: int32_t getType();
+
 
 };
 

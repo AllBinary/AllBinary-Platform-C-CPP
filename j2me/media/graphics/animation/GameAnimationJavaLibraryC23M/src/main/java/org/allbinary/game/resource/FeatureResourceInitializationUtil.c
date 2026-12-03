@@ -27,6 +27,7 @@ void FeatureResourceInitializationUtil_register(void) {
     }
     registered = true;
     java_register_class("FeatureResourceInitializationUtil", nullptr);
+    java_register_method("FeatureResourceInitializationUtil", "<new>", (void*) FeatureResourceInitializationUtil_new);
     java_register_method("FeatureResourceInitializationUtil", "init", (void*) FeatureResourceInitializationUtil_initMethod);
 }
 

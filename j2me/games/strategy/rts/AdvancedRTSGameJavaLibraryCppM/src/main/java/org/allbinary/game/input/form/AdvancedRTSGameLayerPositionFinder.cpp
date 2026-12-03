@@ -81,7 +81,6 @@ AdvancedRTSGameLayerPositionFinder* AdvancedRTSGameLayerPositionFinder::instance
                         
                         
                         return AdvancedRTSGameLayerPositionFinder::instance;
-    
 }
 
 
@@ -94,7 +93,7 @@ AdvancedRTSGameLayerPositionFinder::AdvancedRTSGameLayerPositionFinder(){
     AllBinaryLayer* layerInterface = DropCellPositionHistory::getInstance()->getLayerInterface(geographicMapCellPosition);;
     
 
-                        if(layerInterface == AllBinaryLayer::NULL_ALLBINARY_LAYER)
+                        if((dynamic_cast<const void*>(layerInterface) == dynamic_cast<const void*>(AllBinaryLayer::NULL_ALLBINARY_LAYER)))
                         
                                     {
                                     layerInterface= WaypointCellPositionHistory::getInstance()->getLayerInterface(geographicMapCellPosition);
@@ -109,7 +108,6 @@ AdvancedRTSGameLayerPositionFinder::AdvancedRTSGameLayerPositionFinder(){
                         
                         
                         return layerInterface;
-    
 }
 
 

@@ -47,4 +47,5 @@ static inline void RotationAnimationInterfaceCompositeInterface_setFrame(void* t
 }
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACECOMPOSITEINTERFACE_H

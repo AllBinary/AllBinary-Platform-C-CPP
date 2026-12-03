@@ -135,7 +135,7 @@ this->list->clear();
     RaceTrackGeographicMapCellTypeFactory* raceTrackGeographicMapCellTypeFactory = dynamic_cast<RaceTrackGeographicMapCellTypeFactory*>(this->raceTrackGeographicMapCellTypeFactory);;
     
 
-                        if(raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory->HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE || raceTrackGeographicMapCellType == raceTrackGeographicMapCellTypeFactory->VERTICAL_STRAIGHT_ROAD_CELL_TYPE)
+                        if((dynamic_cast<const void*>(raceTrackGeographicMapCellType) == dynamic_cast<const void*>(raceTrackGeographicMapCellTypeFactory->HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE)) || (dynamic_cast<const void*>(raceTrackGeographicMapCellType) == dynamic_cast<const void*>(raceTrackGeographicMapCellTypeFactory->VERTICAL_STRAIGHT_ROAD_CELL_TYPE)))
                         
                                     {
                                     
@@ -145,7 +145,6 @@ this->list->clear();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -156,7 +155,6 @@ this->list->clear();
                         
                         
                         return false;
-    
 }
 
 
@@ -193,7 +191,7 @@ this->raceTrackGeographicMapCellTypeFactory= dynamic_cast<RaceTrackGeographicMap
 
 
 
-
+        
                         for (
     int32_t index = lastIndex;index > 0; index--)
         {
@@ -242,7 +240,7 @@ ahead++;
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {

@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/time/TimeDelayHelper.h"
+        #if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#elif __has_include("TimeDelayHelper.h")
+#include "TimeDelayHelper.h"
+#endif
 
 
 StupidTimer::StupidTimer() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), nullUtil(NullUtil::getInstance()), threadObjectUtil(ThreadObjectUtil::getInstance()) {
@@ -88,7 +92,6 @@ StupidTimer::StupidTimer() : logUtil(LogUtil::getInstance()), commonStrings(Comm
                         
                         
                         return result2;
-    
 }
 
 

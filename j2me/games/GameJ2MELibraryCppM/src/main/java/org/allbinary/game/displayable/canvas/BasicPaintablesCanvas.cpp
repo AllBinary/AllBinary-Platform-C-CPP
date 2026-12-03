@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
+#include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#elif __has_include("GameCommandCanvas.h")
+#include "GameCommandCanvas.h"
+#endif
 
 
 BasicPaintablesCanvas::BasicPaintablesCanvas(CommandListener* cmdListener, std::string name, AllBinaryGameLayerManager* allBinaryGameLayerManager, std::vector<Paintable*> paintableArray) : GameCommandCanvas(cmdListener, name, allBinaryGameLayerManager->getBackgroundBasicColor(), allBinaryGameLayerManager->getForegroundBasicColor()){
@@ -99,7 +103,7 @@ graphics->setColor(this->foregroundColor);
 
 
 
-
+        
                         for (
     int32_t index = this->paintableArray.size() -1;index >= 0; index--)
         {

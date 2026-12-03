@@ -46,4 +46,5 @@ void PlatformAssetManager_staticInit(void);
 void PlatformAssetManager_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_PLATFORMASSETMANAGER_H

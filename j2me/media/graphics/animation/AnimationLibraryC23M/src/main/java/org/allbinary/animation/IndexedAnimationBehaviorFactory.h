@@ -54,4 +54,5 @@ void IndexedAnimationBehaviorFactory_staticInit(void);
 void IndexedAnimationBehaviorFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_INDEXEDANIMATIONBEHAVIORFACTORY_H

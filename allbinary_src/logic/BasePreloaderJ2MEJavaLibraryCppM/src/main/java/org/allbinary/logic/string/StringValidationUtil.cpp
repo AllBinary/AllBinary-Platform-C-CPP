@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/string/StringUtil.h"
+        #if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#elif __has_include("StringUtil.h")
+#include "StringUtil.h"
+#endif
 
 auto StringValidationUtil::instance_owner() -> StringValidationUtil* { static std::unique_ptr<StringValidationUtil> value(new StringValidationUtil()); return value.get(); }
 StringValidationUtil* StringValidationUtil::instance = StringValidationUtil::instance_owner();
@@ -70,7 +74,6 @@ StringValidationUtil* StringValidationUtil::instance = StringValidationUtil::ins
                         
                         
                         return StringValidationUtil::instance;
-    
 }
 
 
@@ -90,7 +93,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -101,7 +103,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 }
 
 
@@ -112,7 +113,7 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
 
 
 
-
+        
                         for (
     int32_t index = 0;index < value.size(); index++)
         {
@@ -130,7 +131,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -151,7 +151,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -167,7 +166,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 }
 
 
@@ -183,7 +181,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -194,13 +191,12 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 }
 
 
     auto StringValidationUtil::isValidRequired(std::string value, int32_t min, int32_t max) -> bool{
 
-                        if(false || value.size() < min || value.size() > max)
+                        if(value.size() < min || value.size() > max)
                         
                                     {
                                     
@@ -210,7 +206,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -221,7 +216,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 }
 
 
@@ -237,7 +231,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -252,7 +245,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -263,13 +255,12 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 }
 
 
     auto StringValidationUtil::isValidNotRequired(std::string value, int32_t min, int32_t max) -> bool{
 
-                        if(true)
+                        if(value.size() > 0)
                         
                                     {
                                     
@@ -283,7 +274,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -297,13 +287,12 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 }
 
 
     auto StringValidationUtil::isValidNotRequiredNumber(std::string value, int32_t min, int32_t max) -> bool{
 
-                        if(true)
+                        if(value.size() > 0)
                         
                                     {
                                     
@@ -317,7 +306,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -332,7 +320,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -346,13 +333,12 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 }
 
 
     auto StringValidationUtil::isEmpty(std::string string) -> bool{
 
-                        if(true && this->tsUtil->compareTo(string, this->stringUtil->NULL_STRING) != 0 && this->tsUtil->compareTo(string, this->stringUtil->EMPTY_STRING) != 0)
+                        if(this->tsUtil->compareTo(string, this->stringUtil->NULL_STRING) != 0 && this->tsUtil->compareTo(string, this->stringUtil->EMPTY_STRING) != 0)
                         
                                     {
                                     
@@ -362,7 +348,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -374,7 +359,6 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
                         
                         
                         return true;
-    
 
                         }
                             

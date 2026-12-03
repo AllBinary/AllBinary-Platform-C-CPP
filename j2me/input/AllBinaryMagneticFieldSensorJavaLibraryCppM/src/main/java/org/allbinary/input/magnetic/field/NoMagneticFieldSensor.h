@@ -72,6 +72,7 @@ class NoMagneticFieldSensor: public AllBinaryMagneticFieldSensor, public virtual
 
     public: void onSensorChange();
 
+
 };
 
             

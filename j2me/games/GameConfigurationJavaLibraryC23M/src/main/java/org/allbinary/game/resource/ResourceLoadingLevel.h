@@ -48,4 +48,5 @@ void ResourceLoadingLevel_staticInit(void);
 void ResourceLoadingLevel_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_RESOURCE_RESOURCELOADINGLEVEL_H

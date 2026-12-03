@@ -41,4 +41,5 @@ static inline HighScoresCanvasInputProcessor* HighScoresCanvasInputProcessorFact
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASINPUTPROCESSORFACTORYINTERFACE_H

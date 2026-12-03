@@ -77,8 +77,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+        #if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#elif __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryJ2METiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryJ2METiledLayer.h"
+#elif __has_include("AllBinaryJ2METiledLayer.h")
+#include "AllBinaryJ2METiledLayer.h"
+#endif
 
 
 AllBinaryTiledLayerFactory::AllBinaryTiledLayerFactory() {
@@ -104,7 +112,6 @@ allbinaryTiledLayer->setCells(raceTrackData->getMapArray());
                         
                         
                         return allbinaryTiledLayer;
-    
 }
 
 
@@ -129,7 +136,6 @@ allbinaryTiledLayer->setCells(raceTrackData->getMapArray());
                         
                         
                         return allbinaryTiledLayer;
-    
 }
 
 

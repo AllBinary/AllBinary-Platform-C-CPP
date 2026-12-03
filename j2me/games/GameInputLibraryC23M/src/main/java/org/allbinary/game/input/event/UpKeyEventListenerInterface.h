@@ -43,4 +43,5 @@ static inline void UpKeyEventListenerInterface_onUpKeyEvent(void* this, int32_t 
 #define UpKeyEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_UPKEYEVENTLISTENERINTERFACE_H

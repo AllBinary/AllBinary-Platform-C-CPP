@@ -93,7 +93,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/building/BuildingLayer.h"
+        //#include "org/allbinary/game/layer/building/BuildingNumberHud.h"
+#if __has_include("org/allbinary/game/layer/building/BuildingLayer.h")
+#include "org/allbinary/game/layer/building/BuildingLayer.h"
+#elif __has_include("BuildingLayer.h")
+#include "BuildingLayer.h"
+#endif
 
 auto BuildingInfoHudPaintable::instance_owner() -> BuildingInfoHudPaintable* { static std::unique_ptr<BuildingInfoHudPaintable> value(new BuildingInfoHudPaintable()); return value.get(); }
 BuildingInfoHudPaintable* BuildingInfoHudPaintable::instance = BuildingInfoHudPaintable::instance_owner();
@@ -106,7 +111,6 @@ BuildingInfoHudPaintable* BuildingInfoHudPaintable::instance = BuildingInfoHudPa
                         
                         
                         return BuildingInfoHudPaintable::instance;
-    
 }
 
 
@@ -129,9 +133,6 @@ BuildingInfoHudPaintable::BuildingInfoHudPaintable() : logUtil(LogUtil::getInsta
 
         try {
             
-    int32_t index = 0;;
-    
-
     BasicHudFactory* basicHudFactory = BasicHudFactory::getInstance();;
     
 
@@ -143,211 +144,13 @@ BuildingInfoHudPaintable::BuildingInfoHudPaintable() : logUtil(LogUtil::getInsta
 
     int32_t y = this->y;;
     
-
-    int32_t firstIndex = index;;
+productivityHud= new BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
     
-
-//inner=true member= isStatic=
-class ProductivityNumberStringHud: public NumberStringHud {
-
-    private: BasicHudFactory* basicHudFactory;
-
-    private: BasicColor* basicColor;
-
-    private: int32_t textX;
-
-    private: int32_t y;
-
-    private: int32_t firstIndex;
-
-public: ProductivityNumberStringHud(BasicHudFactory* captured_basicHudFactory, BasicColor* captured_basicColor, ) : NumberStringHud("Productivity:", 999, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor), basicHudFactory(captured_basicHudFactory), basicColor(captured_basicColor), {
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public: void updateMeasurement(Graphics* graphics){
-
-    Font* font = graphics->getFont();;
+efficiencyHud= new BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
     
-this->updateMaxWidth= textX;
+healthHud= new BuildingNumberHud(this->HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
     
-this->updateMaxHeight= y +((firstIndex +1) *font->getHeight());
-    
-NumberStringHud::updateMeasurement(graphics);
-    
-}
-
-
-};
-
-            
-
-                    //Otherwise - statement - EmptyStmt
-
-productivityHud= new ProductivityNumberStringHud(basicHudFactory, basicColor, textX, y, firstIndex);
-    
-index++;
-    
-
-    int32_t secondIndex = index;;
-    
-
-//inner=true member= isStatic=
-class EfficiencyNumberStringHud: public NumberStringHud {
-
-    private: BasicHudFactory* basicHudFactory;
-
-    private: BasicColor* basicColor;
-
-    private: int32_t textX;
-
-    private: int32_t y;
-
-    private: int32_t secondIndex;
-
-public: EfficiencyNumberStringHud(BasicHudFactory* captured_basicHudFactory, BasicColor* captured_basicColor, ) : NumberStringHud("Efficiency:", 999, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor), basicHudFactory(captured_basicHudFactory), basicColor(captured_basicColor), {
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public: void updateMeasurement(Graphics* graphics){
-NumberStringHud::updateMeasurement(graphics);
-    
-
-    Font* font = graphics->getFont();;
-    
-this->updateMaxWidth= textX;
-    
-this->updateMaxHeight= y +((secondIndex +1) *font->getHeight());
-    
-}
-
-
-};
-
-            
-
-                    //Otherwise - statement - EmptyStmt
-
-efficiencyHud= new EfficiencyNumberStringHud(basicHudFactory, basicColor, textX, y, secondIndex);
-    
-index++;
-    
-
-    std::string HEALTH = this->HEALTH;;
-    
-
-    int32_t thirdIndex = index;;
-    
-
-//inner=true member= isStatic=
-class HealthNumberStringHud: public NumberStringHud {
-
-    private: BasicHudFactory* basicHudFactory;
-
-    private: BasicColor* basicColor;
-
-    private: int32_t textX;
-
-    private: int32_t y;
-
-    private: std::string HEALTH;
-
-    private: int32_t thirdIndex;
-
-public: HealthNumberStringHud(BasicHudFactory* captured_basicHudFactory, BasicColor* captured_basicColor, ) : NumberStringHud(HEALTH, 99999, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor), basicHudFactory(captured_basicHudFactory), basicColor(captured_basicColor), {
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public: void updateMeasurement(Graphics* graphics){
-
-    Font* font = graphics->getFont();;
-    
-this->updateMaxWidth= textX;
-    
-this->updateMaxHeight= y +((thirdIndex +1) *font->getHeight());
-    
-NumberStringHud::updateMeasurement(graphics);
-    
-}
-
-
-};
-
-            
-
-                    //Otherwise - statement - EmptyStmt
-
-
-    int32_t totalLength = HEALTH.size() +1;;
-    
-healthHud= new HealthNumberStringHud(basicHudFactory, basicColor, textX, y, HEALTH, thirdIndex);
-    
-
-    int32_t fourthIndex = index;;
-    
-
-//inner=true member= isStatic=
-class MaxHealthNumberStringHud: public NumberStringHud {
-
-    private: BasicHudFactory* basicHudFactory;
-
-    private: BasicColor* basicColor;
-
-    private: int32_t textX;
-
-    private: int32_t y;
-
-    private: int32_t totalLength;
-
-    private: int32_t fourthIndex;
-
-public: MaxHealthNumberStringHud(BasicHudFactory* captured_basicHudFactory, BasicColor* captured_basicColor, ) : NumberStringHud("/ ", 99999, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor), basicHudFactory(captured_basicHudFactory), basicColor(captured_basicColor), {
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    public: void updateMeasurement(Graphics* graphics){
-NumberStringHud::updateMeasurement(graphics);
-    
-
-    Font* font = graphics->getFont();;
-    
-this->updateMaxWidth= textX +(totalLength *font->getHeight());
-    
-this->updateMaxHeight= y +((fourthIndex +1) *font->getHeight());
-    
-}
-
-
-};
-
-            
-
-                    //Otherwise - statement - EmptyStmt
-
-maxHealthHud= new MaxHealthNumberStringHud(basicHudFactory, basicColor, textX, y, totalLength, fourthIndex);
+maxHealthHud= new BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this->HEALTH.size() +1, false);
     
 
                 //: 
@@ -368,6 +171,55 @@ this->healthHud= healthHud;
     
 this->maxHealthHud= maxHealthHud;
     
+}
+
+
+BuildingInfoHudPaintable::BuildingNumberHud::BuildingNumberHud(std::string label, int32_t maximum, BasicHudFactory* basicHudFactory, BasicColor* basicColor, int32_t baseTextX, int32_t baseY, int32_t row, int32_t prefixLength, bool positionBeforeMeasurement) : NumberStringHud(label, maximum, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor){
+
+                        //super/this constructor call is in the constructor initializer list.
+                    
+
+                            //For kotlin this is before the body of the constructor.
+                    
+this->baseTextX= baseTextX;
+    
+this->baseY= baseY;
+    
+this->row= row;
+    
+this->prefixLength= prefixLength;
+    
+this->positionBeforeMeasurement= positionBeforeMeasurement;
+    
+}
+
+
+    auto BuildingInfoHudPaintable::BuildingNumberHud::updateMeasurement(Graphics* graphics) -> void{
+
+                        if(!this->positionBeforeMeasurement)
+                        
+                                    {
+                                    NumberStringHud::updateMeasurement(graphics);
+    
+
+                                    }
+                                
+
+    Font* font = graphics->getFont();;
+    
+this->updateMaxWidth= this->baseTextX +this->prefixLength *font->getHeight();
+    
+this->updateMaxHeight= this->baseY +this->row *font->getHeight();
+    
+
+                        if(this->positionBeforeMeasurement)
+                        
+                                    {
+                                    NumberStringHud::updateMeasurement(graphics);
+    
+
+                                    }
+                                
 }
 
 

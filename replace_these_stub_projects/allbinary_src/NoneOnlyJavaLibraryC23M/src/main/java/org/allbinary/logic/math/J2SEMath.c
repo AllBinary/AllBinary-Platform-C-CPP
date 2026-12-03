@@ -24,6 +24,7 @@ void J2SEMath_register(void) {
     }
     registered = true;
     java_register_class("J2SEMath", nullptr);
+    java_register_method("J2SEMath", "<new>", (void*) J2SEMath_new);
     java_register_method("J2SEMath", "round", (void*) J2SEMath_round);
     java_register_method("J2SEMath", "abs", (void*) J2SEMath_abs);
     java_register_method("J2SEMath", "absdouble", (void*) J2SEMath_absdouble);

@@ -57,6 +57,7 @@ public: ShaderOpenGLProcessor();
 
     public: void process3(GL10* gl);
 
+
 };
 
             

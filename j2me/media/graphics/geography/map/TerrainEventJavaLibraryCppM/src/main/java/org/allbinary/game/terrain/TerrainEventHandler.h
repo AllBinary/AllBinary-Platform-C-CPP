@@ -62,9 +62,21 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TerrainEventListener;
+        #if !__has_include("org/allbinary/game/terrain/TerrainEventListener.h") && __has_include("TerrainEventListener.h")
+#include "TerrainEventListener.h"
+#else
+class TerrainEventListener;
+#endif
+#if !__has_include("org/allbinary/game/terrain/TerrainEvent.h") && __has_include("TerrainEvent.h")
+#include "TerrainEvent.h"
+#else
 class TerrainEvent;
+#endif
+#if !__has_include("org/allbinary/game/terrain/TerrainEventListenerInterface.h") && __has_include("TerrainEventListenerInterface.h")
+#include "TerrainEventListenerInterface.h"
+#else
 class TerrainEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -98,6 +110,7 @@ private: TerrainEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

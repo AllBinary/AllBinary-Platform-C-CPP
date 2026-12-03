@@ -64,12 +64,36 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorExplosionGenerator.h")
 #include "org/allbinary/animation/VectorExplosionGenerator.h"
+#elif __has_include("VectorExplosionGenerator.h")
+#include "VectorExplosionGenerator.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#elif __has_include("AnimationBehaviorFactory.h")
+#include "AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationInterface.h")
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#elif __has_include("VectorAnimationInterface.h")
+#include "VectorAnimationInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorRotationAnimation.h")
 #include "org/allbinary/animation/VectorRotationAnimation.h"
+#elif __has_include("VectorRotationAnimation.h")
+#include "VectorRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 
 VectorExplosionAnimationFactory::VectorExplosionAnimationFactory(BasicColor* basicColor, AnimationBehaviorFactory* animationBehaviorFactory) : vectorExplosionGenerator(VectorExplosionGenerator::getInstance()), basicColor(BasicColorFactory::getInstance()->WHITE){
@@ -102,7 +126,6 @@ this->setBasicColorP(basicColor);
                         
                         
                         return new VectorRotationAnimation(points, this->getBasicColorP(), this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 
@@ -120,7 +143,6 @@ this->basicColor= basicColor;
                         
                         
                         return this->basicColor;
-    
 }
 
 

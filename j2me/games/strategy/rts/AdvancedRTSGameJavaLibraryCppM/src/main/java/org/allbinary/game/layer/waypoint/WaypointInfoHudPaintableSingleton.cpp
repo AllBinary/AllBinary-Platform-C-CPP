@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h")
+#include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#elif __has_include("WaypointInfoHudPaintable.h")
+#include "WaypointInfoHudPaintable.h"
+#endif
 
 
 WaypointInfoHudPaintableSingleton::WaypointInfoHudPaintableSingleton() {
@@ -70,7 +74,6 @@ WaypointInfoHudPaintable* WaypointInfoHudPaintableSingleton::instance = Waypoint
                         
                         
                         return WaypointInfoHudPaintableSingleton::instance;
-    
 }
 
 

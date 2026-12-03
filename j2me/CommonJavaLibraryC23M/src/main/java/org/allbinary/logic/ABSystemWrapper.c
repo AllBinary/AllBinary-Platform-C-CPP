@@ -23,6 +23,7 @@ void ABSystemWrapper_register(void) {
     }
     registered = true;
     java_register_class("ABSystemWrapper", nullptr);
+    java_register_method("ABSystemWrapper", "<new>", (void*) ABSystemWrapper_new);
     java_register_method("ABSystemWrapper", "arraycopy", (void*) ABSystemWrapper_arraycopy);
     java_register_method("ABSystemWrapper", "currentTimeMillis", (void*) ABSystemWrapper_currentTimeMillis);
 }

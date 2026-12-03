@@ -62,7 +62,11 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicRandomAI;
+        #if !__has_include("org/allbinary/game/ag/ai/tactical/BasicRandomAI.h") && __has_include("BasicRandomAI.h")
+#include "BasicRandomAI.h"
+#else
+class BasicRandomAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

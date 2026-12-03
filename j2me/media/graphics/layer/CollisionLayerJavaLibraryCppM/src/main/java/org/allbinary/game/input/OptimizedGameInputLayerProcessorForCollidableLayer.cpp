@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/OptimizedGameInputLayerManager.h"
+        #if __has_include("org/allbinary/game/input/OptimizedGameInputLayerManager.h")
+#include "org/allbinary/game/input/OptimizedGameInputLayerManager.h"
+#elif __has_include("OptimizedGameInputLayerManager.h")
+#include "OptimizedGameInputLayerManager.h"
+#endif
 
 
 OptimizedGameInputLayerProcessorForCollidableLayer::OptimizedGameInputLayerProcessorForCollidableLayer() : LayerProcessor(new OptimizedGameInputLayerManager()){
@@ -102,7 +106,6 @@ gameInputInterface->processInput(allBinaryLayerManager);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -114,7 +117,6 @@ gameInputInterface->processInput(allBinaryLayerManager);
                         
                         
                         return false;
-    
 
                         }
                             

@@ -128,7 +128,6 @@ this->offset2= this->offset -MyFontProcessor::defaultStringWidth(font, this->tot
                         
                         
                         return this->velocity;
-    
 }
 
 

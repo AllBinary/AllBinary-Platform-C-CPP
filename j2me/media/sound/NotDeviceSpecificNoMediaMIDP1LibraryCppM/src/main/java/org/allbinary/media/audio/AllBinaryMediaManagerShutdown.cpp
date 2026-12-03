@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/AllBinaryMediaManager.h"
+        #if __has_include("org/allbinary/media/audio/AllBinaryMediaManager.h")
+#include "org/allbinary/media/audio/AllBinaryMediaManager.h"
+#elif __has_include("AllBinaryMediaManager.h")
+#include "AllBinaryMediaManager.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
 #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#elif __has_include("SoundsFactoryInterface.h")
+#include "SoundsFactoryInterface.h"
+#endif
 
 
 AllBinaryMediaManagerShutdown::AllBinaryMediaManagerShutdown() {

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "javax/microedition/lcdui/PlatformImage.h"
+        #if __has_include("javax/microedition/lcdui/PlatformImage.h")
+#include "javax/microedition/lcdui/PlatformImage.h"
+#elif __has_include("PlatformImage.h")
+#include "PlatformImage.h"
+#endif
 //PlatformNullImageJavaLibrary
 
 PreLoadPlatformImage::PreLoadPlatformImage() {
@@ -68,7 +72,6 @@ PreLoadPlatformImage* PreLoadPlatformImage::instance = PreLoadPlatformImage::ins
                         
                         
                         return PreLoadPlatformImage::instance;
-    
 }
 
 

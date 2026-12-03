@@ -44,7 +44,7 @@ LifeLayerCircularStaticPool* LifeLayerCircularStaticPool_new(AllBinaryLayerFacto
 
 // throws Exception
 void LifeLayerCircularStaticPool_visit(LifeLayerCircularStaticPool* this, AllBinaryLayer* sourceLayerInterface) {
-        LifeLayer* lifeLayer = ((LifeLayer*) BaseCircularPool_getNextInstance(this));
+        LifeLayer* lifeLayer = ((LifeLayer*) BaseCircularPool_getNextInstance((void*) this));
         LifeInterfaceCompositeInterface* lifeInterfaceCompositeInterface = ((LifeInterfaceCompositeInterface*) sourceLayerInterface);
         Life* lifeInterface = LifeInterfaceCompositeInterface_getLifeInterface(lifeInterfaceCompositeInterface);
         LifeLayer_visit(lifeLayer, lifeInterface);

@@ -78,6 +78,8 @@ class NullOutputStream: public OutputStream {
 
     public: void close();
 
+
+    public: using OutputStream::write;
 };
 
             

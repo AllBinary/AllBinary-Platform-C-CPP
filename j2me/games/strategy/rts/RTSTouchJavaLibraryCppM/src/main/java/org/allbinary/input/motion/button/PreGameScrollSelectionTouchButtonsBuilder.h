@@ -57,14 +57,46 @@ class LogUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h") && __has_include("TouchButtonLocationHelper.h")
+#include "TouchButtonLocationHelper.h"
+#else
 class TouchButtonLocationHelper;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/CommonButtons.h") && __has_include("CommonButtons.h")
+#include "CommonButtons.h"
+#else
 class CommonButtons;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h") && __has_include("BasicTouchButtonCellPositionFactory.h")
+#include "BasicTouchButtonCellPositionFactory.h"
+#else
 class BasicTouchButtonCellPositionFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButton.h") && __has_include("TouchButton.h")
+#include "TouchButton.h"
+#else
 class TouchButton;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h") && __has_include("BasicTouchInputFactory.h")
+#include "BasicTouchInputFactory.h"
+#else
 class BasicTouchInputFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h") && __has_include("TouchButtonStrafeLeftResource.h")
+#include "TouchButtonStrafeLeftResource.h"
+#else
 class TouchButtonStrafeLeftResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h") && __has_include("TouchButtonStrafeRightResource.h")
+#include "TouchButtonStrafeRightResource.h"
+#else
 class TouchButtonStrafeRightResource;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonStartResource.h") && __has_include("TouchButtonStartResource.h")
+#include "TouchButtonStartResource.h"
+#else
 class TouchButtonStartResource;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -79,6 +111,7 @@ class PreGameScrollSelectionTouchButtonsBuilder: public BaseTouchInput {
     /*protected*/ public: LogUtil* logUtil;
 
     public: BasicArrayList* getList();
+
 
 };
 

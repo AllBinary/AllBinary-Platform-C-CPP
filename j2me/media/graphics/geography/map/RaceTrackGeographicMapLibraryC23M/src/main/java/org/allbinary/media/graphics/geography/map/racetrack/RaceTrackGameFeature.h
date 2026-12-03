@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GameFeature GameFeature;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/configuration/feature/GameFeature.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackGameFeature RaceTrackGameFeature;
 struct RaceTrackGameFeature {
@@ -41,6 +45,15 @@ RaceTrackGameFeature* RaceTrackGameFeature_new(const char* name);
 void RaceTrackGameFeature_init(RaceTrackGameFeature* this, const char* name);
 #define RaceTrackGameFeature_new1 RaceTrackGameFeature_new
 #define RaceTrackGameFeature_init1 RaceTrackGameFeature_init
+#ifndef RaceTrackGameFeature_getName
+#define RaceTrackGameFeature_getName Feature_getName
+#endif
+#ifndef RaceTrackGameFeature_toString
+#define RaceTrackGameFeature_toString Feature_toString
+#endif
+#ifndef RaceTrackGameFeature_getInstance
+#define RaceTrackGameFeature_getInstance Feature_getInstance
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void RaceTrackGameFeature_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
@@ -48,3 +61,13 @@ void RaceTrackGameFeature_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGAMEFEATURE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGAMEFEATURE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGAMEFEATURE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/configuration/feature/GameFeature.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGAMEFEATURE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

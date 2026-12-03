@@ -108,7 +108,6 @@ this->heightP= height;
                         
                         
                         return Animation::getBasicColorP();;
-    
 }
 
 

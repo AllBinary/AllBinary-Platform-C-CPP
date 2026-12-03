@@ -28,9 +28,6 @@
 typedef struct CompositeSound CompositeSound;
 typedef struct Sound Sound;
 #include "org/allbinary/media/audio/CompositeSound.h"
-#if __has_include("org/allbinary/media/audio/Sound.h")
-#include "org/allbinary/media/audio/Sound.h"
-#endif
 
 typedef struct DropWeaponSound DropWeaponSound;
 struct DropWeaponSound {
@@ -64,6 +61,10 @@ Sound* DropWeaponSound_getInstance(void);
 void DropWeaponSound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DropWeaponSound_register(void);
+
+#if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#endif
 
 #if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"

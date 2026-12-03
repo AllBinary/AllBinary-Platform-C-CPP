@@ -42,7 +42,7 @@
 #include <java/util/Calendar.h>
 
       
-//#include <java/util/Date.h>
+#include <java/util/Date.h>
 
       
 
@@ -75,7 +75,6 @@ TimeStampUtil* TimeStampUtil::instance = TimeStampUtil::instance_owner();
                         
                         
                         return TimeStampUtil::instance;
-    
 }
 
 
@@ -97,7 +96,6 @@ TimeStampUtil::TimeStampUtil() : simpleDataFormat(new SimpleDateFormat("yyyy-MM-
                         
                         
                         return this->simpleDataFormat->format(date);;
-    
 }
 
 

@@ -68,8 +68,16 @@ class GeographicMapCellType;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h") && __has_include("RaceTrackInfo.h")
+#include "RaceTrackInfo.h"
+#else
 class RaceTrackInfo;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h") && __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#else
 class RaceTrackData;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

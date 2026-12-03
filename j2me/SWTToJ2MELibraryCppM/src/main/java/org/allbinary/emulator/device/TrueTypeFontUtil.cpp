@@ -49,16 +49,16 @@
 #include <javax/microedition/lcdui/Image.h>
 
       
-#include <org/eclipse/swt/SWT.h>
+#include <org/eclipse/swt/EclipseSWT.h>
 
       
-#include <org/eclipse/swt/graphics/ImageData.h>
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
 
       
-#include <org/eclipse/swt/graphics/ImageLoader.h>
+#include <org/eclipse/swt/graphics/EclipseImageLoader.h>
 
       
-#include <org/microemu/device/swt/SwtMutableImage.h>
+#include <org/eclipse/swt/graphics/EclipsePaletteData.h>
 
       
 #include <org/allbinary/AvianUtil.h>
@@ -118,7 +118,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+        #if __has_include("org/allbinary/emulator/device/TrueTypeFontUtilBase.h")
+#include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+#elif __has_include("TrueTypeFontUtilBase.h")
+#include "TrueTypeFontUtilBase.h"
+#endif
 //TTF
 auto TrueTypeFontUtil::instance_owner() -> TrueTypeFontUtil* { static std::unique_ptr<TrueTypeFontUtil> value(new TrueTypeFontUtil()); return value.get(); }
 TrueTypeFontUtil* TrueTypeFontUtil::instance = TrueTypeFontUtil::instance_owner();
@@ -131,7 +135,6 @@ TrueTypeFontUtil* TrueTypeFontUtil::instance = TrueTypeFontUtil::instance_owner(
                         
                         
                         return TrueTypeFontUtil::instance;
-    
 }
 
 
@@ -578,7 +581,7 @@ TrueTypeFontUtil::TrueTypeFontUtil() : TrueTypeFontUtilBase(2), preResourceImage
                         }
                             
 this->widthScale= (this->scale == 2)
-                        ?       
+                        ?
                                 
                                         //Otherwise - thenExpr - DoubleLiteralExpr
 
@@ -612,7 +615,7 @@ this->widthScale= (this->scale == 2)
     std::string FONT_ATLAS_1024 = "/font_1024.png";;
     
 
-    Image* image = Image::createImage(ResourceUtil::getInstance()->getResourceAsStream(FONT_ATLAS_1024));;
+    Image* image = Image::createImageFromInputStream(ResourceUtil::getInstance()->getResourceAsStream(FONT_ATLAS_1024));;
     
 image->setName(canvasStrings->FONT_ATLAS);
     
@@ -629,7 +632,7 @@ this->fontImage= dynamic_cast<OpenGLESImage*>(this->preResourceImageUtil->encaps
     std::string FONT_ATLAS_512 = "/font_512.png";;
     
 
-    Image* image = Image::createImage(ResourceUtil::getInstance()->getResourceAsStream(FONT_ATLAS_512));;
+    Image* image = Image::createImageFromInputStream(ResourceUtil::getInstance()->getResourceAsStream(FONT_ATLAS_512));;
     
 image->setName(canvasStrings->FONT_ATLAS);
     
@@ -643,7 +646,7 @@ this->fontImage= dynamic_cast<OpenGLESImage*>(this->preResourceImageUtil->encaps
     std::string FONT_ATLAS_512 = "/font_512.png";;
     
 
-    Image* image = Image::createImage(ResourceUtil::getInstance()->getResourceAsStream(FONT_ATLAS_512));;
+    Image* image = Image::createImageFromInputStream(ResourceUtil::getInstance()->getResourceAsStream(FONT_ATLAS_512));;
     
 image->setName(canvasStrings->FONT_ATLAS);
     
@@ -659,7 +662,6 @@ this->fontImage= dynamic_cast<OpenGLESImage*>(this->preResourceImageUtil->encaps
                         
                         
                         return this->fontImage;
-    
 
                                     }
                                 
@@ -671,7 +673,6 @@ this->fontImage= dynamic_cast<OpenGLESImage*>(this->preResourceImageUtil->encaps
                         
                         
                         return this->fontImage;
-    
 
                         }
                             
@@ -700,11 +701,44 @@ PreLogUtil::putOE(commonStrings->EXCEPTION, this, commonStrings->EXCEPTION, &e);
                             nullptr, cellSize, BasicColorFactory::getInstance()->WHITE);;
     
 
-    ImageLoader* imageLoader = new ImageLoader();;
+    EclipseImageLoader* imageLoader = new EclipseImageLoader();;
     
 
-    ImageData* imageData = (dynamic_cast<SwtMutableImage*>(image))->image->getImageData();;
+    int32_t width = image->getWidth();;
     
+
+    int32_t height = image->getHeight();;
+    
+
+    std::vector<int32_t> pixels = std::vector<int32_t>(width *height);;
+    
+image->getRGB(pixels, 0, width, 0, 0, width, height);
+    
+
+    EclipseImageData* imageData = new EclipseImageData(width, height, 32, new EclipsePaletteData(0xFF0000, 0xFF00, 0xFF));;
+    
+
+
+
+        
+                        for (
+    int32_t index = 0;index < pixels.size(); index++)
+        {
+pixels[index]= 0xFFFFFF;
+    
+}
+
+
+
+
+        
+                        for (
+    int32_t row = 0;row < height; row++)
+        {
+imageData->setPixels(0, row, width, pixels, row *width);
+    
+}
+
 imageData->transparentPixel= imageData->getPixel(0, 0);
     
 imageLoader->data= 
@@ -712,7 +746,7 @@ imageLoader->data=
                                                     imageData
                                                 };
     
-imageLoader->save(CommonSeps::getInstance()->PERIOD +CanvasStrings::getInstance()->FONT_ATLAS, SWT::IMAGE_PNG);
+imageLoader->save(CommonSeps::getInstance()->PERIOD +CanvasStrings::getInstance()->FONT_ATLAS, EclipseSWT::IMAGE_PNG);
     
 }
 
@@ -759,7 +793,7 @@ graphics->setColor(basicColor->intValue());
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -822,7 +856,6 @@ graphics->drawChar(this->characterArray[0], x, y, 0);
                         
                         
                         return image;
-    
 }
 
 
@@ -833,7 +866,7 @@ graphics->drawChar(this->characterArray[0], x, y, 0);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -884,7 +917,7 @@ _characterWidth[index]= static_cast<int32_t>(w);
 
                         }
                             
-_characterWidth[index] *= this->widthScale;
+_characterWidth[index]= static_cast<int32_t>((_characterWidth[index] *this->widthScale));
     
 }
 
@@ -895,7 +928,6 @@ _characterWidth[index] *= this->widthScale;
                         
                         
                         return _characterWidth;
-    
 }
 
 

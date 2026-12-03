@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/PreResourceImageUtil.h"
+        #if __has_include("org/allbinary/image/PreResourceImageUtil.h")
+#include "org/allbinary/image/PreResourceImageUtil.h"
+#elif __has_include("PreResourceImageUtil.h")
+#include "PreResourceImageUtil.h"
+#endif
 
 
 ChoiceGroupImageUtil::ChoiceGroupImageUtil() {
@@ -90,7 +94,6 @@ ChoiceGroupImageUtil* ChoiceGroupImageUtil::instance = ChoiceGroupImageUtil::ins
                         
                         
                         return ChoiceGroupImageUtil::instance;
-    
 }
 
 
@@ -117,7 +120,7 @@ ChoiceGroupImageUtil* ChoiceGroupImageUtil::instance = ChoiceGroupImageUtil::ins
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -156,7 +159,7 @@ choiceGroupFactory->init(imageArray);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -195,7 +198,7 @@ choiceGroupFactory->init(imageArray);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

@@ -52,20 +52,8 @@ typedef struct CommonSeps CommonSeps;
 typedef struct ViewPositionBase ViewPositionBase;
 #include "org/allbinary/game/combat/damage/DamageableInterface.h"
 #include "org/allbinary/game/combat/destroy/DestroyableInterface.h"
-#if __has_include("org/allbinary/game/identification/Group.h")
-#include "org/allbinary/game/identification/Group.h"
-#endif
-#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
-#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
-#endif
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
-#if __has_include("org/allbinary/game/layer/pickup/PickupBehavior.h")
-#include "org/allbinary/game/layer/pickup/PickupBehavior.h"
-#endif
 #include "org/allbinary/game/layer/pickup/PickupCompositeInterface.h"
-#if __has_include("org/allbinary/game/part/PartInterface.h")
-#include "org/allbinary/game/part/PartInterface.h"
-#endif
 #include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
 
 typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
@@ -376,6 +364,19 @@ const char* CollidableDestroyableDamageableLayer_toString(CollidableDestroyableD
 void CollidableDestroyableDamageableLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollidableDestroyableDamageableLayer_register(void);
+
+#if __has_include("org/allbinary/game/identification/Group.h")
+#include "org/allbinary/game/identification/Group.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickupBehavior.h")
+#include "org/allbinary/game/layer/pickup/PickupBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/part/PartInterface.h")
+#include "org/allbinary/game/part/PartInterface.h"
+#endif
 
 #if __has_include("org/allbinary/game/layer/pickup/PickupBehavior.h")
 #include "org/allbinary/game/layer/pickup/PickupBehavior.h"

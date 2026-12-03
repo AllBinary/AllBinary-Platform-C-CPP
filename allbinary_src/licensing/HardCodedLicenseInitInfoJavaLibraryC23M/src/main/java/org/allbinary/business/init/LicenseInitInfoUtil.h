@@ -57,4 +57,5 @@ void LicenseInitInfoUtil_staticInit(void);
 void LicenseInitInfoUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_BUSINESS_INIT_LICENSEINITINFOUTIL_H

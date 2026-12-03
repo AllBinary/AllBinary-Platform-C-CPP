@@ -55,8 +55,16 @@ class NullUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NoHighScoresFactory;
+        #if !__has_include("org/allbinary/game/score/NoHighScoresFactory.h") && __has_include("NoHighScoresFactory.h")
+#include "NoHighScoresFactory.h"
+#else
+class NoHighScoresFactory;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScores.h") && __has_include("HighScores.h")
+#include "HighScores.h"
+#else
 class HighScores;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

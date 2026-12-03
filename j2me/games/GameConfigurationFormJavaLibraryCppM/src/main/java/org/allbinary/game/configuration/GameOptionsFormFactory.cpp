@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameOptionsForm.h"
+        #if __has_include("org/allbinary/game/configuration/GameOptionsForm.h")
+#include "org/allbinary/game/configuration/GameOptionsForm.h"
+#elif __has_include("GameOptionsForm.h")
+#include "GameOptionsForm.h"
+#endif
 
 auto GameOptionsFormFactory::instance_owner() -> GameOptionsFormFactory* { static std::unique_ptr<GameOptionsFormFactory> value(new GameOptionsFormFactory()); return value.get(); }
 GameOptionsFormFactory* GameOptionsFormFactory::instance = GameOptionsFormFactory::instance_owner();
@@ -88,7 +92,6 @@ GameOptionsFormFactory::GameOptionsFormFactory() : logUtil(LogUtil::getInstance(
                         
                         
                         return GameOptionsFormFactory::instance;
-    
 }
 
 
@@ -102,7 +105,6 @@ GameOptionsFormFactory::GameOptionsFormFactory() : logUtil(LogUtil::getInstance(
                         
                         
                         return new GameOptionsForm(commandListener, title, backgrounBasicColor, foregroundBasicColor);
-    
 
                 //: 
 } catch(Exception& e) 
@@ -119,7 +121,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->INIT, &e);
                         
                         
                         return CommandForm::getNullCommandForm();;
-    
 }
 
 }

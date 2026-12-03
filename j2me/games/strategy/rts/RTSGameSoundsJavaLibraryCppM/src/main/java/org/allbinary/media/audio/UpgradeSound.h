@@ -64,6 +64,7 @@ class UpgradeSound: public CompositeSound {
 
 private: UpgradeSound();
 
+
 };
 
             

@@ -40,9 +40,10 @@ class Features;
 class GameFeatureFactory;
 class LogUtil;
 class CommonStrings;
-class SWT;
-class GC;
-class ImageData;
+class EclipseSWT;
+class EclipseGC;
+class EclipseImageData;
+class EclipseImage;
 
 
 
@@ -61,8 +62,11 @@ class ImageData;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageUtil;
-class Image;
+        #if !__has_include("org/allbinary/media/image/ImageUtil.h") && __has_include("ImageUtil.h")
+#include "ImageUtil.h"
+#else
+class ImageUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -91,17 +95,17 @@ class ImageSwtRotationUtil
 
 private: ImageSwtRotationUtil();
 
-    public: org::eclipse::swt::graphics::Image* getRotatedImage(org::eclipse::swt::graphics::Image* bufferedImage, int32_t totalAngle);
+    public: EclipseImage* getRotatedImage(EclipseImage* bufferedImage, int32_t totalAngle);
 
-    private: org::eclipse::swt::graphics::Image* getRotatedImage2(org::eclipse::swt::graphics::Image* bufferedImage, org::eclipse::swt::graphics::Image* newBufferedImage, GC* gc, float angle);
+    private: EclipseImage* getRotatedImage2(EclipseImage* bufferedImage, EclipseImage* newBufferedImage, EclipseGC* gc, float angle);
 
-    public: org::eclipse::swt::graphics::Image* rotateImage(org::eclipse::swt::graphics::Image* originalSwtImage, org::eclipse::swt::graphics::Image* newSwtImage, GC* gc, int32_t totalAngle);
+    public: EclipseImage* rotateImage(EclipseImage* originalSwtImage, EclipseImage* newSwtImage, EclipseGC* gc, int32_t totalAngle);
 
-    public: org::eclipse::swt::graphics::Image* getRotatedImageSWT(org::eclipse::swt::graphics::Image* bufferedImage, org::eclipse::swt::graphics::Image* newSwtImage, GC* gc, int32_t totalAngle);
+    public: EclipseImage* getRotatedImageSWT(EclipseImage* bufferedImage, EclipseImage* newSwtImage, EclipseGC* gc, int32_t totalAngle);
 
-    public: std::vector<org::eclipse::swt::graphics::Image*> getRotatedImages(org::eclipse::swt::graphics::Image* bufferedImage, int32_t numberOfFrames, int32_t totalAngle);
+    public: std::vector<EclipseImage*> getRotatedImages(EclipseImage* bufferedImage, int32_t numberOfFrames, int32_t totalAngle);
 
-    public: org::eclipse::swt::graphics::Image* createSpriteImage(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray);
+    public: EclipseImage* createSpriteImage(std::vector<EclipseImage*> bufferedImageArray);
 
 };
 
@@ -125,20 +129,20 @@ private: ImageSwtRotationUtil();
 #if __has_include(<org/allbinary/string/CommonStrings.h>)
 #include <org/allbinary/string/CommonStrings.h>
 #endif
-#if __has_include(<org/eclipse/swt/SWT.h>)
-#include <org/eclipse/swt/SWT.h>
+#if __has_include(<org/eclipse/swt/EclipseSWT.h>)
+#include <org/eclipse/swt/EclipseSWT.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/GC.h>)
-#include <org/eclipse/swt/graphics/GC.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseGC.h>)
+#include <org/eclipse/swt/graphics/EclipseGC.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/ImageData.h>)
-#include <org/eclipse/swt/graphics/ImageData.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseImageData.h>)
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
+#endif
+#if __has_include(<org/eclipse/swt/graphics/EclipseImage.h>)
+#include <org/eclipse/swt/graphics/EclipseImage.h>
 #endif
 #if __has_include("org/allbinary/media/image/ImageUtil.h")
 #include "org/allbinary/media/image/ImageUtil.h"
-#endif
-#if __has_include("org/allbinary/media/image/Image.h")
-#include "org/allbinary/media/image/Image.h"
 #endif
 
         #endif

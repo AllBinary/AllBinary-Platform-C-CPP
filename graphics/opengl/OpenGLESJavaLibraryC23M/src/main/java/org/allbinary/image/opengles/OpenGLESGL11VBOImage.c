@@ -46,11 +46,11 @@ void OpenGLESGL11VBOImage_register(void) {
 
 static void OpenGLESGL11VBOImage_initFields(OpenGLESGL11VBOImage* this) {
     this->glUtil = GLUtil_getInstance();
-    this->textureVertexFloatBuffer = JAVA_CALL(JAVA_CALL(ByteBuffer_allocateDirect(4 * 4 * 2), order, ByteOrder_nativeOrder()), asFloatBuffer);
+    this->textureVertexFloatBuffer = ByteBuffer_asFloatBuffer(ByteBuffer_order(ByteBuffer_allocateDirect(4 * 4 * 2), ByteOrder_nativeOrder()));
     this->regionRectangleFloatArray = ((float*) java_array_from(sizeof(float), sizeof((float[]){ 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }) / sizeof(float), (float[]){ 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f }));
-    this->regionRectangleVertexFloatBuffer = JAVA_CALL(JAVA_CALL(ByteBuffer_allocateDirect(4 * 4 * 3), order, ByteOrder_nativeOrder()), asFloatBuffer);
+    this->regionRectangleVertexFloatBuffer = ByteBuffer_asFloatBuffer(ByteBuffer_order(ByteBuffer_allocateDirect(4 * 4 * 3), ByteOrder_nativeOrder()));
     this->regionTextureRectangleFloatArray = ((float*) java_array_new(sizeof(float), 8));
-    this->regionTextureVertexFloatBuffer = JAVA_CALL(JAVA_CALL(ByteBuffer_allocateDirect(4 * 4 * 2), order, ByteOrder_nativeOrder()), asFloatBuffer);
+    this->regionTextureVertexFloatBuffer = ByteBuffer_asFloatBuffer(ByteBuffer_order(ByteBuffer_allocateDirect(4 * 4 * 2), ByteOrder_nativeOrder()));
 }
 
 

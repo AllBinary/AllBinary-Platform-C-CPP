@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h"
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h")
+#include "org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h"
+#elif __has_include("ScoreHudWidget.h")
+#include "ScoreHudWidget.h"
+#endif
 
 
 ScoreableAddOnlyForHud::ScoreableAddOnlyForHud(ScoreHudWidget* scoreVectorGraphic) : Scoreable(0){
@@ -92,7 +96,6 @@ this->getScoreHudWidget()->add(points);
                         
                         
                         return this->scoreHudWidget;
-    
 }
 
 

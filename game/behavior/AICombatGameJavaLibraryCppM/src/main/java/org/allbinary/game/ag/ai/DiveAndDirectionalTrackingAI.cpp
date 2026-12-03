@@ -68,6 +68,9 @@
 #include <org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h>
 
       
+#include <org/allbinary/game/identification/Group.h>
+
+      
 #include <org/allbinary/game/input/GameInput.h>
 
       
@@ -236,7 +239,6 @@ TrackingEventHandler::getInstance()->addListenerInterface(this);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -252,7 +254,13 @@ this->lastTrackingLayerInterface= lastTrackingEvent->getLayerInterface();
     AllBinaryLayer* ownerLayerInterface = this->getOwnerLayerInterface();;
     
 
-                        if(layerInterface->getGroupInterface() == ownerLayerInterface->getGroupInterface())
+    std::vector<Group*> groupArray = layerInterface->getGroupInterface();;
+    
+
+    std::vector<Group*> ownerGroupArray = ownerLayerInterface->getGroupInterface();;
+    
+
+                        if(groupArray == ownerGroupArray)
                         
                                     {
                                     
@@ -262,7 +270,6 @@ this->lastTrackingLayerInterface= lastTrackingEvent->getLayerInterface();
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -552,7 +559,6 @@ this->aiVistor->visit(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -564,7 +570,6 @@ this->aiVistor->visit(this);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -586,7 +591,6 @@ this->aiVistor->visit(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -598,7 +602,6 @@ this->aiVistor->visit(this);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -620,7 +623,6 @@ this->aiVistor->visit(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -632,7 +634,6 @@ this->aiVistor->visit(this);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -654,7 +655,6 @@ this->aiVistor->visit(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -666,7 +666,6 @@ this->aiVistor->visit(this);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -681,7 +680,6 @@ this->aiVistor->visit(this);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -783,7 +781,6 @@ BasicAI::setLastKey(lastKey);
                         
                         
                         return this->lastDirection;
-    
 }
 
 
@@ -804,7 +801,6 @@ stringBuffer->append(StringUtil::getInstance()->toString(this->getLastDirection(
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

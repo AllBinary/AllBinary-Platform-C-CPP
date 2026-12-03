@@ -74,7 +74,6 @@ ABSystemWrapper* ABSystemWrapper::instance = ABSystemWrapper::instance_owner();
                         
                         
                         return ABSystemWrapper::instance;
-    
 }
 
 
@@ -88,7 +87,6 @@ ABSystemWrapper* ABSystemWrapper::instance = ABSystemWrapper::instance_owner();
                         
                         
                         return System.currentTimeMillis();;
-    
 }
 
 

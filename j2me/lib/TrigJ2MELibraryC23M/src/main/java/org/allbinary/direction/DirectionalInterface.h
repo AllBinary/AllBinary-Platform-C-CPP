@@ -56,4 +56,5 @@ static inline void DirectionalInterface_adjustFrame(void* this, int16_t angle) {
 }
 
 
+
 #endif // ORG_ALLBINARY_DIRECTION_DIRECTIONALINTERFACE_H

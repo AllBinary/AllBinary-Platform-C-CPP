@@ -102,4 +102,5 @@ void ARectangleFilledAnimation_staticInit(void);
 void ARectangleFilledAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTOR_ARECTANGLEFILLEDANIMATION_H

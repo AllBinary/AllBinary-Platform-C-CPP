@@ -199,9 +199,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory.h"
+        #if __has_include("org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory.h")
+#include "org/allbinary/game/layer/building/SimulatedBuildingPropertiesFactory.h"
+#elif __has_include("SimulatedBuildingPropertiesFactory.h")
+#include "SimulatedBuildingPropertiesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/BuildingPropertiesFactory.h")
 #include "org/allbinary/game/layer/building/BuildingPropertiesFactory.h"
+#elif __has_include("BuildingPropertiesFactory.h")
+#include "BuildingPropertiesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/BuildingInfoHudPaintable.h")
 #include "org/allbinary/game/layer/building/BuildingInfoHudPaintable.h"
+#elif __has_include("BuildingInfoHudPaintable.h")
+#include "BuildingInfoHudPaintable.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -220,7 +232,6 @@
                         
                         
                         return new BuildingLayer(RemoteInfo::REMOTE_INFO, SimulatedBuildingPropertiesFactory::getInstance(), AdvancedRTSProperties::createPropertiesSimulated(), GroupFactory::getInstance()->NULL_GROUP_ARRAY, StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING, Health::NULL_HEALTH, NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory::getFactoryInstance(), RectangleFactory::SINGLETON, 0, 0);
-    
 }
 
 
@@ -411,7 +422,6 @@ this->indexedButShouldBeRotationAnimationInterface->nextFrame();
                         
                         
                         return this->efficiencyPerLevel;
-    
 }
 
 
@@ -426,7 +436,6 @@ this->indexedButShouldBeRotationAnimationInterface->nextFrame();
                         
                         
                         return static_cast<int32_t>(total);
-    
 }
 
 
@@ -443,7 +452,6 @@ this->logUtil->putF(JavaString::valueOf("Cost: ") +JavaString::valueOf(downgrade
                         
                         
                         return static_cast<int32_t>(downgradeCost) *9 /10;
-    
 }
 
 
@@ -458,7 +466,6 @@ this->logUtil->putF(JavaString::valueOf("Cost: ") +JavaString::valueOf(downgrade
                         
                         
                         return static_cast<int32_t>(upgradeCost);
-    
 }
 
 
@@ -494,7 +501,6 @@ this->getHealthInterface()->setMaxHealth(this->getHealthInterface()->getMaxHealt
                         
                         
                         return this->buildingLevelCost;
-    
 }
 
 
@@ -512,7 +518,6 @@ this->buildingLevelCost= buildingLevelCost;
                         
                         
                         return this->productivity;
-    
 }
 
 
@@ -530,7 +535,6 @@ this->productivity= productivity;
                         
                         
                         return this->efficiency;
-    
 }
 
 
@@ -570,7 +574,7 @@ this->efficiency= efficiency;
 
 
 
-
+        
                         for (
     int32_t index2 = occupyList->size() -1;index2 >= 0; index2--)
         {
@@ -581,7 +585,7 @@ occupyGeographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(occupy
 
 
 
-
+        
                         for (
     int32_t index = surroundList->size() -1;index >= 0; index--)
         {
@@ -620,7 +624,6 @@ this->pathsHashtable->put(occupyGeographicMapCellPosition, pathsList);
                         
                         
                         return pathsList;
-    
 }
 
 
@@ -632,7 +635,6 @@ this->pathsHashtable->put(occupyGeographicMapCellPosition, pathsList);
                         
                         
                         return this->geographicMapCellPositionAreaBase->getSurroundingGeographicMapCellPositionList();;
-    
 }
 
 
@@ -644,7 +646,6 @@ this->pathsHashtable->put(occupyGeographicMapCellPosition, pathsList);
                         
                         
                         return false;
-    
 }
 
 
@@ -689,7 +690,6 @@ this->damageFloaters->add(damage);
                         
                         
                         return 0;
-    
 }
 
 
@@ -819,7 +819,6 @@ buildingInfoHudPaintable->setRtsLayer(this);
                         
                         
                         return buildingInfoHudPaintable;
-    
 }
 
 
@@ -834,7 +833,6 @@ buildingInfoHudPaintable->setRtsLayer(this);
                         
                         
                         return buildingInfoHudPaintable;
-    
 }
 
 
@@ -846,7 +844,6 @@ buildingInfoHudPaintable->setRtsLayer(this);
                         
                         
                         return BuildingLayer::getStaticType();;
-    
 }
 
 
@@ -858,7 +855,6 @@ buildingInfoHudPaintable->setRtsLayer(this);
                         
                         
                         return 2;
-    
 }
 
 
@@ -870,7 +866,6 @@ buildingInfoHudPaintable->setRtsLayer(this);
                         
                         
                         return AdvancedRTSGameLayer::getRotationAnimationInterface();;
-    
 }
 
 

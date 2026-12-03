@@ -80,7 +80,7 @@ void LivesHudWidget_updateMeasurement(LivesHudWidget* this, Graphics* graphics) 
         BasicHud_updateMeasurement((&this->base), graphics);
         int32_t maxLives = ((int32_t) Life_getMaxlives(LivesHudWidget_getLifeInterface(this)));
         for (int32_t index = 0; index < maxLives; index++) {
-            this->xArray[index] = BasicHud_getX(this) + (index * 16);
+            this->xArray[index] = BasicHud_getX((void*) this) + (index * 16);
         }
 }
 
@@ -100,7 +100,7 @@ void LivesHudWidget_setX(LivesHudWidget* this, int32_t x) {
 void LivesHudWidget_paint(LivesHudWidget* this, Graphics* graphics) {
         MyFontProcessor_process(this->base.myFontProcessor, graphics);
         for (int32_t index = ((int32_t) Life_get(LivesHudWidget_getLifeInterface(this))); --index >= 0; ) {
-            Animation_paintXY(this->animationInterface, graphics, this->xArray[index], BasicHud_getY(this));
+            Animation_paintXY(this->animationInterface, graphics, this->xArray[index], BasicHud_getY((void*) this));
         }
 }
 

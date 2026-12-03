@@ -83,7 +83,6 @@ CollidableWaypointBehavior::CollidableWaypointBehavior(bool collidable) : Collid
                         
                         
                         return false;
-    
 }
 
 
@@ -101,7 +100,6 @@ CollidableWaypointBehavior::CollidableWaypointBehavior(bool collidable) : Collid
                         
                         
                         return false;
-    
 }
 
 

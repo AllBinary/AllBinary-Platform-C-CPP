@@ -46,6 +46,7 @@ class DirectionalInterface;
 class DestroyedEvent;
 class DestroyedEventHandler;
 #include <org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h>
+class Group;
 class GameInput;
 class BasicVelocityProperties;
 class VelocityInterfaceCompositeInterface;
@@ -189,6 +190,7 @@ public: DiveAndDirectionalTrackingAI(AllBinaryLayer* ownerLayerInterface, Artifi
 
     public: std::string toString();
 
+
 };
 
             
@@ -228,6 +230,9 @@ public: DiveAndDirectionalTrackingAI(AllBinaryLayer* ownerLayerInterface, Artifi
 #endif
 #if __has_include(<org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h>)
 #include <org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h>
+#endif
+#if __has_include(<org/allbinary/game/identification/Group.h>)
+#include <org/allbinary/game/identification/Group.h>
 #endif
 #if __has_include(<org/allbinary/game/input/GameInput.h>)
 #include <org/allbinary/game/input/GameInput.h>

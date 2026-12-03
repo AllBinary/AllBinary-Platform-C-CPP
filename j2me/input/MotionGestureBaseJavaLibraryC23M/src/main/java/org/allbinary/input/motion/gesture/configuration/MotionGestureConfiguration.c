@@ -49,6 +49,7 @@ void MotionGestureConfiguration_register(void) {
     }
     registered = true;
     java_register_class("MotionGestureConfiguration", nullptr);
+    java_register_method("MotionGestureConfiguration", "<new>", (void*) MotionGestureConfiguration_new);
     java_register_method("MotionGestureConfiguration", "addMotionGestureAction", (void*) MotionGestureConfiguration_addMotionGestureAction);
     java_register_method("MotionGestureConfiguration", "clearMotionGestureAction", (void*) MotionGestureConfiguration_clearMotionGestureAction);
     java_register_method("MotionGestureConfiguration", "getAssociateCommandActionsList", (void*) MotionGestureConfiguration_getAssociateCommandActionsList);

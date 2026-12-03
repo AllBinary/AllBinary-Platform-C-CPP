@@ -41,7 +41,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollisionProcessor.h"
+        #if __has_include("org/allbinary/game/collision/CollisionProcessor.h")
+#include "org/allbinary/game/collision/CollisionProcessor.h"
+#elif __has_include("CollisionProcessor.h")
+#include "CollisionProcessor.h"
+#endif
 
 
 CollisionThreedProcessor::CollisionThreedProcessor() {
@@ -59,7 +63,6 @@ CollisionThreedProcessor::CollisionThreedProcessor() {
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -71,7 +74,6 @@ CollisionThreedProcessor::CollisionThreedProcessor() {
                         
                         
                         return true;
-    
 
                         }
                             

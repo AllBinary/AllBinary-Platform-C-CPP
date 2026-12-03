@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/scroller/BasePatrolAI.h")
+#include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+#elif __has_include("BasePatrolAI.h")
+#include "BasePatrolAI.h"
+#endif
 
 
 RandomPatrolAI::RandomPatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : BasePatrolAI(hashtable, ownerLayerInterface, gameInput){

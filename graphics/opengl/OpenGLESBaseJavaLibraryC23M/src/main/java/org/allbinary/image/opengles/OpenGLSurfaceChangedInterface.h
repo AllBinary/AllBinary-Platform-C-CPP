@@ -26,4 +26,5 @@ static inline void OpenGLSurfaceChangedInterface_set(void* this, GL* gl) {
 }
 
 
+
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLSURFACECHANGEDINTERFACE_H

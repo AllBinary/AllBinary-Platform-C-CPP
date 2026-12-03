@@ -27,6 +27,7 @@ void PickedUpLayerInterfaceFactoryBase_register(void) {
     }
     registered = true;
     java_register_class("PickedUpLayerInterfaceFactoryBase", nullptr);
+    java_register_method("PickedUpLayerInterfaceFactoryBase", "<new>", (void*) PickedUpLayerInterfaceFactoryBase_new);
     java_register_method("PickedUpLayerInterfaceFactoryBase", "getIconLayer", (void*) PickedUpLayerInterfaceFactoryBase_getIconLayer);
     java_register_method("PickedUpLayerInterfaceFactoryBase", "getAnimationInterface", (void*) PickedUpLayerInterfaceFactoryBase_getAnimationInterface);
     java_register_method("PickedUpLayerInterfaceFactoryBase", "getPickedUpLayerType", (void*) PickedUpLayerInterfaceFactoryBase_getPickedUpLayerType);

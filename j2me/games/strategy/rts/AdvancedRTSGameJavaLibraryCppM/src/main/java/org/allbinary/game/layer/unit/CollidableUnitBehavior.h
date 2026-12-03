@@ -72,7 +72,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class UnitLayer;
+        #if !__has_include("org/allbinary/game/layer/unit/UnitLayer.h") && __has_include("UnitLayer.h")
+#include "UnitLayer.h"
+#else
+class UnitLayer;
+#endif
 //class SimpleSteeringVisitor;
 
                                 
@@ -104,6 +108,7 @@ private: class SimpleSteeringVisitor: public SteeringVisitor {
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> Object* visit(BoxValue anyType) { return visit(JavaBoxes::toObject(anyType)); }
     public: template<typename BoxElement> Object* visit(const std::vector<BoxElement>& anyType) { return visit(JavaBoxes::toObject(anyType)); }
 
+
 };
 
             
@@ -120,6 +125,7 @@ private: class SimpleSteeringVisitor: public SteeringVisitor {
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void collideUnit(CollidableCompositeLayer* ownerLayer, UnitLayer* unitLayer);
+
 
 };
 

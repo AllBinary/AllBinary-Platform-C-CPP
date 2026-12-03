@@ -52,7 +52,11 @@ class GL10;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/image/opengles/OpenGLESImageTranslate.h"
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImage.h") && __has_include("OpenGLESImage.h")
+#include "OpenGLESImage.h"
+#else
 class OpenGLESImage;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +79,7 @@ class OpenGLESDeviceImageTranslate: public OpenGLESImageTranslate {
     public: void translate(GL10* gl, OpenGLESImage* openGLESImage, float x, float y);
 
     public: void translate2(GL10* gl, OpenGLESImage* openGLESImage);
+
 
 };
 

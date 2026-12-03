@@ -72,7 +72,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/CompleteMotionGestureInputInterface.h"
+        #if __has_include("org/allbinary/game/input/CompleteMotionGestureInputInterface.h")
+#include "org/allbinary/game/input/CompleteMotionGestureInputInterface.h"
+#elif __has_include("CompleteMotionGestureInputInterface.h")
+#include "CompleteMotionGestureInputInterface.h"
+#endif
 
 
 CompleteMotionGestureInputEvent::CompleteMotionGestureInputEvent(std::string name, MotionGestureInput* motionGestureInput) : AllBinaryEventObject(motionGestureInput), logUtil(LogUtil::getInstance()), name(StringUtil::getInstance()->EMPTY_STRING), motionGestureInput(TouchMotionGestureFactory::getInstance()->NO_MOTION){
@@ -116,7 +120,6 @@ this->name= name;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -134,7 +137,6 @@ this->motionGestureInput= motionGestureInput;
                         
                         
                         return this->motionGestureInput;
-    
 }
 
 

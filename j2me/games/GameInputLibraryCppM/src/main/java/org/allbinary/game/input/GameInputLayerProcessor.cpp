@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameInputLayerManager.h"
+        #if __has_include("org/allbinary/game/input/GameInputLayerManager.h")
+#include "org/allbinary/game/input/GameInputLayerManager.h"
+#elif __has_include("GameInputLayerManager.h")
+#include "GameInputLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputInterface.h")
 #include "org/allbinary/game/input/GameInputInterface.h"
+#elif __has_include("GameInputInterface.h")
+#include "GameInputInterface.h"
+#endif
 
 
 GameInputLayerProcessor::GameInputLayerProcessor() : LayerProcessor(new GameInputLayerManager()){
@@ -100,7 +108,6 @@ gameInputInterface->processInput(allBinaryLayerManager);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -112,7 +119,6 @@ gameInputInterface->processInput(allBinaryLayerManager);
                         
                         
                         return false;
-    
 
                         }
                             

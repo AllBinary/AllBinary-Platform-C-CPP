@@ -82,7 +82,6 @@
                         
                         
                         return new GPoint(point->getX(), point->getY(), point->getZ());
-    
 }
 
 
@@ -104,7 +103,6 @@ this->z= z;
                         
                         
                         return this->x;
-    
 }
 
 
@@ -116,7 +114,6 @@ this->z= z;
                         
                         
                         return this->y;
-    
 }
 
 
@@ -128,7 +125,6 @@ this->z= z;
                         
                         
                         return this->z;
-    
 }
 
 
@@ -140,7 +136,6 @@ this->z= z;
                         
                         
                         return this->x;
-    
 }
 
 
@@ -152,7 +147,6 @@ this->z= z;
                         
                         
                         return this->y;
-    
 }
 
 
@@ -164,7 +158,6 @@ this->z= z;
                         
                         
                         return this->z;
-    
 }
 
 
@@ -176,7 +169,6 @@ this->z= z;
                         
                         
                         return GPoint::toStringStatic(this->getX(), this->getY(), this->getZ());;
-    
 }
 
 
@@ -212,7 +204,6 @@ stringBuffer->appendint(z);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

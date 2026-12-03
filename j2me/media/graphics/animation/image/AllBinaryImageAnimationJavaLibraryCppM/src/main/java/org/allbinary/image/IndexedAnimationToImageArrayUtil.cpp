@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/AnimationFrameToImageUtil.h"
+        #if __has_include("org/allbinary/image/AnimationFrameToImageUtil.h")
+#include "org/allbinary/image/AnimationFrameToImageUtil.h"
+#elif __has_include("AnimationFrameToImageUtil.h")
+#include "AnimationFrameToImageUtil.h"
+#endif
 
 
 IndexedAnimationToImageArrayUtil::IndexedAnimationToImageArrayUtil() {
@@ -82,7 +86,7 @@ IndexedAnimationToImageArrayUtil::IndexedAnimationToImageArrayUtil() {
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -99,7 +103,6 @@ imageArray[index]= AnimationFrameToImageUtil::getInstance()->getInstanceWH(width
                         
                         
                         return imageArray;
-    
 }
 
 

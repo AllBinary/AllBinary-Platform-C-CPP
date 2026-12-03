@@ -60,6 +60,7 @@ class OpenGLFeature: public Feature {
 
 public: OpenGLFeature(std::string name);
 
+
 };
 
             

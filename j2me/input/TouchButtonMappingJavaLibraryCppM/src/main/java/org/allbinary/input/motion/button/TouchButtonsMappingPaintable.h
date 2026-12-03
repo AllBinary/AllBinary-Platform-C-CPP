@@ -60,11 +60,31 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchButtonLocationHelper;
+        #if !__has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h") && __has_include("TouchButtonLocationHelper.h")
+#include "TouchButtonLocationHelper.h"
+#else
+class TouchButtonLocationHelper;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/CommonButtons.h") && __has_include("CommonButtons.h")
+#include "CommonButtons.h"
+#else
 class CommonButtons;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButton.h") && __has_include("TouchButton.h")
+#include "TouchButton.h"
+#else
 class TouchButton;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h") && __has_include("BasicTouchInputFactory.h")
+#include "BasicTouchInputFactory.h"
+#else
 class BasicTouchInputFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonBlankResource.h") && __has_include("TouchButtonBlankResource.h")
+#include "TouchButtonBlankResource.h"
+#else
 class TouchButtonBlankResource;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -89,6 +109,7 @@ public: TouchButtonsMappingPaintable(BasicColor* basicColor);
     private: std::vector<std::vector<Paintable*>> createPaintableTable();
 
     public: void paint(Graphics* graphics);
+
 
 };
 

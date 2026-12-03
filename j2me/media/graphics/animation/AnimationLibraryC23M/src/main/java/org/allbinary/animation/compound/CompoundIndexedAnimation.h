@@ -33,13 +33,7 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct IndexedAnimation IndexedAnimation;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/animation/IndexedAnimation.h"
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 #include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
 
 typedef struct CompoundIndexedAnimation CompoundIndexedAnimation;
@@ -158,6 +152,13 @@ void CompoundIndexedAnimation_set(CompoundIndexedAnimation* this, GL* gl);
 void CompoundIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompoundIndexedAnimation_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"

@@ -59,19 +59,23 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
+        #if __has_include("org/allbinary/game/layer/capital/event/CapitalEventHandler.h")
+#include "org/allbinary/game/layer/capital/event/CapitalEventHandler.h"
+#elif __has_include("CapitalEventHandler.h")
+#include "CapitalEventHandler.h"
+#endif
 
 
 CapitalEventHandlerFactory::CapitalEventHandlerFactory() {
         }
         std::vector<CapitalEventHandler*> CapitalEventHandlerFactory::capitalEventHandlerArray = std::vector<CapitalEventHandler*>(10);
-int32_t CapitalEventHandlerFactory::initResult = CapitalEventHandlerFactory::init();
-        auto CapitalEventHandlerFactory::init() -> int32_t {
+int32_t CapitalEventHandlerFactory::javaStaticInitResult = CapitalEventHandlerFactory::javaStaticInit();
+        auto CapitalEventHandlerFactory::javaStaticInit() -> int32_t {
                     
 
 
 
-
+        
                         for (
     int32_t index = CapitalEventHandlerFactory::capitalEventHandlerArray.size() -1;index >= 0; index--)
         {
@@ -95,7 +99,6 @@ CapitalEventHandlerFactory::capitalEventHandlerArray[index]= new CapitalEventHan
                         
                         
                         return CapitalEventHandlerFactory::capitalEventHandlerArray[groupId];
-    
 }
 
 
@@ -103,7 +106,7 @@ CapitalEventHandlerFactory::capitalEventHandlerArray[index]= new CapitalEventHan
 
 
 
-
+        
                         for (
     int32_t index = CapitalEventHandlerFactory::capitalEventHandlerArray.size() -1;index >= 0; index--)
         {

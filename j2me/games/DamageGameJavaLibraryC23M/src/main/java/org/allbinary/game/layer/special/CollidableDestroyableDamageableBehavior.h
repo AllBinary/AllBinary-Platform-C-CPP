@@ -32,9 +32,6 @@ typedef struct DamageUtil DamageUtil;
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct ForcedLogUtil ForcedLogUtil;
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
-#if __has_include("org/allbinary/game/combat/damage/DamageUtil.h")
-#include "org/allbinary/game/combat/damage/DamageUtil.h"
-#endif
 
 typedef struct CollidableDestroyableDamageableBehavior CollidableDestroyableDamageableBehavior;
 struct CollidableDestroyableDamageableBehavior {
@@ -78,6 +75,10 @@ void CollidableDestroyableDamageableBehavior_collideInterface(CollidableDestroya
 void CollidableDestroyableDamageableBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollidableDestroyableDamageableBehavior_register(void);
+
+#if __has_include("org/allbinary/game/combat/damage/DamageUtil.h")
+#include "org/allbinary/game/combat/damage/DamageUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_COLLIDABLEDESTROYABLEDAMAGEABLEBEHAVIOR_H

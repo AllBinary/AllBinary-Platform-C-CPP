@@ -28,6 +28,7 @@ void PrimitiveIntUtil_register(void) {
     }
     registered = true;
     java_register_class("PrimitiveIntUtil", nullptr);
+    java_register_method("PrimitiveIntUtil", "<new>", (void*) PrimitiveIntUtil_new);
 }
 
 

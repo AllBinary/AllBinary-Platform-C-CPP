@@ -58,9 +58,21 @@ class ScaleProperties;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h") && __has_include("BasicAnimationInterfaceFactoryInterface.h")
+#include "BasicAnimationInterfaceFactoryInterface.h"
+#else
 class BasicAnimationInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/animation/NullAnimationFactory.h") && __has_include("NullAnimationFactory.h")
+#include "NullAnimationFactory.h"
+#else
 class NullAnimationFactory;
+#endif
+#if !__has_include("org/allbinary/animation/Animation.h") && __has_include("Animation.h")
+#include "Animation.h"
+#else
 class Animation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -30,12 +30,6 @@ typedef struct MathUtil MathUtil;
 typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h")
-#include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
-#endif
 
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
 struct PrimitiveLongUtil {
@@ -67,6 +61,13 @@ int32_t PrimitiveLongUtil_getMaxDigits(PrimitiveLongUtil* this);
 void PrimitiveLongUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PrimitiveLongUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h")
+#include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_MATH_PRIMITIVELONGUTIL_H

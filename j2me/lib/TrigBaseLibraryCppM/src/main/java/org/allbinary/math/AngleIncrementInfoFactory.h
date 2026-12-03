@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AngleFactory;
+        #if !__has_include("org/allbinary/math/AngleFactory.h") && __has_include("AngleFactory.h")
+#include "AngleFactory.h"
+#else
+class AngleFactory;
+#endif
+#if !__has_include("org/allbinary/math/AngleIncrementInfo.h") && __has_include("AngleIncrementInfo.h")
+#include "AngleIncrementInfo.h"
+#else
 class AngleIncrementInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

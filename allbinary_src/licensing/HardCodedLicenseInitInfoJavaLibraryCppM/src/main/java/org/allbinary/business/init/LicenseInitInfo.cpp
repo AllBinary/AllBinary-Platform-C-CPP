@@ -83,7 +83,6 @@ LicenseInitInfo::LicenseInitInfo() : id(StringUtil::getInstance()->EMPTY_STRING)
                         
                         
                         return this->id;
-    
 }
 
 
@@ -95,7 +94,6 @@ LicenseInitInfo::LicenseInitInfo() : id(StringUtil::getInstance()->EMPTY_STRING)
                         
                         
                         return JavaBoxes::unbox<std::string>(this->serverList->get(index));
-    
 }
 
 
@@ -107,7 +105,6 @@ LicenseInitInfo::LicenseInitInfo() : id(StringUtil::getInstance()->EMPTY_STRING)
                         
                         
                         return this->serverList->size();;
-    
 }
 
 
@@ -143,7 +140,6 @@ this->serverList->add(value);
                         
                         
                         return this->serverList;
-    
 }
 
 

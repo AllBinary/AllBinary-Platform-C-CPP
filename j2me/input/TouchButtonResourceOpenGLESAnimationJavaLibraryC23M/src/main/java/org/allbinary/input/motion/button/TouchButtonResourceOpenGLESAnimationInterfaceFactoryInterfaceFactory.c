@@ -31,6 +31,7 @@ void TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_regist
     }
     registered = true;
     java_register_class("TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory", "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory");
+    java_register_method("TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory", "<new>", (void*) TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_new);
     java_register_method("TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory", "init", (void*) TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_initMethod);
     java_register_method("TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory", "isFeature", (void*) TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_isFeature);
 }

@@ -64,7 +64,11 @@ class BasicArrayListD;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/audio/TimeBaseInterface.h"
 #include "org/allbinary/media/audio/Controllable2.h"
+#if !__has_include("org/allbinary/media/audio/NullControl.h") && __has_include("NullControl.h")
+#include "NullControl.h"
+#else
 class NullControl;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

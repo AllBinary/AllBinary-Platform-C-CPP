@@ -23,6 +23,7 @@ void OpenGLImageCacheFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLImageCacheFactory", nullptr);
+    java_register_method("OpenGLImageCacheFactory", "<new>", (void*) OpenGLImageCacheFactory_new);
 }
 
 void OpenGLImageCacheFactory_init(OpenGLImageCacheFactory* this) {

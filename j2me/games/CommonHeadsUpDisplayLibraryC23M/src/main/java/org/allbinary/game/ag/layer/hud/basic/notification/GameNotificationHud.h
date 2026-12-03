@@ -37,9 +37,6 @@ typedef struct ForcedLogUtil ForcedLogUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
 #include "org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.h"
 #include "java/lang/Integer.h"
 #include "java/lang/Boolean.h"
@@ -147,6 +144,10 @@ void GameNotificationHud_clear(GameNotificationHud* this);
 void GameNotificationHud_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameNotificationHud_register(void);
+
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATIONHUD_H

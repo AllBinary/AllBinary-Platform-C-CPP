@@ -24,6 +24,7 @@ void LocationPaintable_register(void) {
     }
     registered = true;
     java_register_class("LocationPaintable", nullptr);
+    java_register_method("LocationPaintable", "<new>", (void*) LocationPaintable_new);
     java_register_method("LocationPaintable", "paintXY", (void*) LocationPaintable_paintXY);
 }
 

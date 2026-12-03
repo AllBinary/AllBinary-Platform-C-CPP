@@ -88,7 +88,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/VectorAnimationUtil.h"
+        #if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
+#include "org/allbinary/animation/VectorAnimationUtil.h"
+#elif __has_include("VectorAnimationUtil.h")
+#include "VectorAnimationUtil.h"
+#endif
 
 auto VectorRotationGenerator::instance_owner() -> VectorRotationGenerator* { static std::unique_ptr<VectorRotationGenerator> value(new VectorRotationGenerator()); return value.get(); }
 VectorRotationGenerator* VectorRotationGenerator::instance = VectorRotationGenerator::instance_owner();
@@ -101,7 +105,6 @@ VectorRotationGenerator* VectorRotationGenerator::instance = VectorRotationGener
                         
                         
                         return VectorRotationGenerator::instance;
-    
 }
 
 
@@ -117,7 +120,6 @@ VectorRotationGenerator::VectorRotationGenerator() : logUtil(LogUtil::getInstanc
                         
                         
                         return this->getInstanceFrames(vectorRotationInfo->getWidth(), vectorRotationInfo->getHeight(), vectorRotationInfo->getPoints(), vectorRotationInfo->getTotalFrames());;
-    
 }
 
 
@@ -145,7 +147,7 @@ VectorRotationGenerator::VectorRotationGenerator() : logUtil(LogUtil::getInstanc
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -175,7 +177,6 @@ index += angleIncrement;
                         
                         
                         return newPoints;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -192,7 +193,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->GET_INSTANCE, 
                         
                         
                         return NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY_ARRAY;
-    
 }
 
 }
@@ -219,7 +219,6 @@ graphicsPipe->translate((width>>1), (height>>1));
                         
                         
                         return graphicsPipe->getMatrix();;
-    
 }
 
 

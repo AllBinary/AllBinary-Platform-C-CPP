@@ -59,8 +59,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DestroyedEvent;
+        #if !__has_include("org/allbinary/game/combat/destroy/event/DestroyedEvent.h") && __has_include("DestroyedEvent.h")
+#include "DestroyedEvent.h"
+#else
+class DestroyedEvent;
+#endif
+#if !__has_include("org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h") && __has_include("DestroyedEventListenerInterface.h")
+#include "DestroyedEventListenerInterface.h"
+#else
 class DestroyedEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -93,6 +101,7 @@ private: DestroyedEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

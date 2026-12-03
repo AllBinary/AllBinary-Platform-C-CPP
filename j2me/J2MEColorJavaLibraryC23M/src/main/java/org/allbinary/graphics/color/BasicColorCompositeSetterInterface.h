@@ -42,4 +42,5 @@ static inline void BasicColorCompositeSetterInterface_setBasicColorP(void* this,
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLORCOMPOSITESETTERINTERFACE_H

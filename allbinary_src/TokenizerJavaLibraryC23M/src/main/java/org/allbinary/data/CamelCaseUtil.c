@@ -34,6 +34,7 @@ void CamelCaseUtil_register(void) {
     }
     registered = true;
     java_register_class("CamelCaseUtil", nullptr);
+    java_register_method("CamelCaseUtil", "<new>", (void*) CamelCaseUtil_new);
     java_register_method("CamelCaseUtil", "getAsCamelCase", (void*) CamelCaseUtil_getAsCamelCase);
 }
 

@@ -51,4 +51,5 @@ void ViewPositionEvent_staticInit(void);
 void ViewPositionEvent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VIEW_EVENT_VIEWPOSITIONEVENT_H

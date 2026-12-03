@@ -29,12 +29,6 @@ typedef struct BasicGraphicsPipeline BasicGraphicsPipeline;
 typedef struct MyRandomFactory MyRandomFactory;
 typedef struct AngleFactory AngleFactory;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
-#include "org/allbinary/game/rand/MyRandomFactory.h"
-#endif
-#if __has_include("org/allbinary/math/AngleFactory.h")
-#include "org/allbinary/math/AngleFactory.h"
-#endif
 
 typedef struct RandomRotationFactory RandomRotationFactory;
 struct RandomRotationFactory {
@@ -55,6 +49,13 @@ int32_t RandomRotationFactory_getNextRandomAngle(RandomRotationFactory* this, in
 void RandomRotationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RandomRotationFactory_register(void);
+
+#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
+#include "org/allbinary/game/rand/MyRandomFactory.h"
+#endif
+#if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

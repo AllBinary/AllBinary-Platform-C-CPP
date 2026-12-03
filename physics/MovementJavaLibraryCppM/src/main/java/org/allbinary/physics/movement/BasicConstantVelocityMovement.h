@@ -95,6 +95,7 @@ public: BasicConstantVelocityMovement(BasicDecimal* basicDecimal, BasicVelocityP
 
     /*protected*/ public: BasicDecimal* getSpeedBasicDecimal();
 
+
 };
 
             

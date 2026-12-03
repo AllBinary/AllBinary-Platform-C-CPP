@@ -73,7 +73,6 @@ PlatformBitmapBase::PlatformBitmapBase() {
                         
                         
                         return NullImage::NULL_IMAGE;
-    
 }
 
 

@@ -26,6 +26,7 @@ void GameGlobalsFactory_register(void) {
     }
     registered = true;
     java_register_class("GameGlobalsFactory", nullptr);
+    java_register_method("GameGlobalsFactory", "<new>", (void*) GameGlobalsFactory_new);
 }
 
 static void GameGlobalsFactory_initFields(GameGlobalsFactory* this) {

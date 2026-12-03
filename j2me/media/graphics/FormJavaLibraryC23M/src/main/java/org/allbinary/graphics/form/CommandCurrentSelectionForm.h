@@ -39,9 +39,6 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct CommandTextItem CommandTextItem;
 typedef struct ABCustomItem ABCustomItem;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
 
@@ -205,6 +202,10 @@ int32_t CommandCurrentSelectionForm_paintUnselectedItem(CommandCurrentSelectionF
 void CommandCurrentSelectionForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandCurrentSelectionForm_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"

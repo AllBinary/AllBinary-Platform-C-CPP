@@ -21,6 +21,7 @@ void OnDemandResourcesFactory_register(void) {
     }
     registered = true;
     java_register_class("OnDemandResourcesFactory", nullptr);
+    java_register_method("OnDemandResourcesFactory", "<new>", (void*) OnDemandResourcesFactory_new);
     java_register_method("OnDemandResourcesFactory", "size", (void*) OnDemandResourcesFactory_size);
     java_register_method("OnDemandResourcesFactory", "remove", (void*) OnDemandResourcesFactory_remove);
 }

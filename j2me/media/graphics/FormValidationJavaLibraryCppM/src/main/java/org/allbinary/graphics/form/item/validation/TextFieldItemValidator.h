@@ -79,6 +79,7 @@ public: TextFieldItemValidator(ABTextFieldItem* textFieldItem, int32_t min, int3
 
     public: BasicArrayList* toList();
 
+
 };
 
             

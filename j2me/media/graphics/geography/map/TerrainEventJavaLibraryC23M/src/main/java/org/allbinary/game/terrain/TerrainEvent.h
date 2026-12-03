@@ -30,9 +30,6 @@ typedef struct StringMaker StringMaker;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 // #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
-#if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
-#include "org/allbinary/game/terrain/BasicTerrainInfo.h"
-#endif
 
 typedef struct TerrainEvent TerrainEvent;
 struct TerrainEvent {
@@ -64,6 +61,10 @@ void TerrainEvent_setBasicTerrainInfoForCircularStaticPool(TerrainEvent* this, B
 void TerrainEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TerrainEvent_register(void);
+
+#if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
+#include "org/allbinary/game/terrain/BasicTerrainInfo.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENT_H

@@ -41,12 +41,6 @@ typedef struct StringUtil StringUtil;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct HashtableUtil HashtableUtil;
-#if __has_include("org/allbinary/MIDPUtil.h")
-#include "org/allbinary/MIDPUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct GameFeatureFormUtil GameFeatureFormUtil;
 struct GameFeatureFormUtil {
@@ -69,6 +63,13 @@ void GameFeatureFormUtil_setDefault(GameFeatureFormUtil* this, CommandForm* form
 void GameFeatureFormUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameFeatureFormUtil_register(void);
+
+#if __has_include("org/allbinary/MIDPUtil.h")
+#include "org/allbinary/MIDPUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/ChoiceGroup.h")
 #include "javax/microedition/lcdui/ChoiceGroup.h"

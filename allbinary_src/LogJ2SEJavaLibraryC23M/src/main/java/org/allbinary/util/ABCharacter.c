@@ -19,6 +19,7 @@ void ABCharacter_register(void) {
     }
     registered = true;
     java_register_class("ABCharacter", nullptr);
+    java_register_method("ABCharacter", "<new>", (void*) ABCharacter_new);
 }
 
 void ABCharacter_init(ABCharacter* this) {

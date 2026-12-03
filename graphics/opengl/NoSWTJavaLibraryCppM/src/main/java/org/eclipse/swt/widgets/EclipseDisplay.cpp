@@ -2,7 +2,7 @@
         /*
                 *  
                 *  AllBinary Open License Version 1 
-                *  Copyright (c) 2002 AllBinary 
+                *  Copyright (c) 2022 AllBinary 
                 *   
                 *  By agreeing to this license you and any business entity you represent are 
                 *  legally bound to the AllBinary Open License Version 1 legal agreement. 
@@ -18,12 +18,14 @@
 
 
 
-        #ifndef ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_H
-        #define ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_H
+        #ifndef ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_CPP
+        #define ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_CPP
 
+        #ifndef JAVA_COMPLETE_TYPES
+        #define JAVA_COMPLETE_TYPES
+        #endif
         
-        #pragma push_macro("JAVA_COMPLETE_TYPES")
-        #undef JAVA_COMPLETE_TYPES
+        #include "org/eclipse/swt/widgets/EclipseDisplay.h"
         
 
             #include <cstdint>
@@ -53,33 +55,14 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-                                
-        #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
+EclipseDisplay::EclipseDisplay() {
+        }
         
-class CaptionResources
-            : public virtual Object
-         {
-
-    private: static CaptionResources* instance_owner();
-    private: static CaptionResources* instance;
-
-    public: static CaptionResources* getInstance();
-
-private: CaptionResources();
-
-    public: const std::string RESOURCE = "/unit_message_bubbled_box.png";
-
-};
-
-            
+    auto EclipseDisplay::sleep() -> void{
+}
 
 
-        #endif //ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_H
 
-        
-        #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_H_COMPLETE)
-        #define ORG_ALLBINARY_GAME_LAYER_CAPTIONRESOURCES_H_COMPLETE
-        
-        #endif
-    
+
+        #endif //ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_CPP

@@ -53,22 +53,7 @@ typedef struct RectangleCollisionUtil RectangleCollisionUtil;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
-#include "org/allbinary/math/RectangleCollisionUtil.h"
-#endif
 #include "org/allbinary/graphics/form/PaintableForm.h"
-#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
-#include "org/allbinary/graphics/form/ItemIndexPaintable.h"
-#endif
-#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
-#include "org/allbinary/graphics/form/ItemIndexDx.h"
-#endif
-#if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
-#include "org/allbinary/graphics/form/ItemPaintable.h"
-#endif
 
 typedef struct ScrollSelectionForm ScrollSelectionForm;
 struct ScrollSelectionForm {
@@ -184,6 +169,22 @@ void ScrollSelectionForm_setButtonBasicColor(ScrollSelectionForm* this, BasicCol
 void ScrollSelectionForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScrollSelectionForm_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
+#include "org/allbinary/math/RectangleCollisionUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
+#include "org/allbinary/graphics/form/ItemIndexPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
+#include "org/allbinary/graphics/form/ItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
+#include "org/allbinary/graphics/form/ItemPaintable.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"

@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/user/role/BasicUserRoleFactory.h"
+        #if __has_include("org/allbinary/business/user/role/BasicUserRoleFactory.h")
+#include "org/allbinary/business/user/role/BasicUserRoleFactory.h"
+#elif __has_include("BasicUserRoleFactory.h")
+#include "BasicUserRoleFactory.h"
+#endif
 
 auto StoreRoleFactory::instance_owner() -> StoreRoleFactory* { static std::unique_ptr<StoreRoleFactory> value(new StoreRoleFactory()); return value.get(); }
 StoreRoleFactory* StoreRoleFactory::instance = StoreRoleFactory::instance_owner();
@@ -73,7 +77,6 @@ StoreRoleFactory* StoreRoleFactory::instance = StoreRoleFactory::instance_owner(
                         
                         
                         return StoreRoleFactory::instance;
-    
 }
 
 
@@ -102,7 +105,6 @@ this->wholesaleRoles->add(basicUserRoleFactory->WHOLESALECUSTOMER);
                         
                         
                         return this->roles;
-    
 }
 
 
@@ -114,7 +116,6 @@ this->wholesaleRoles->add(basicUserRoleFactory->WHOLESALECUSTOMER);
                         
                         
                         return this->subscriberRoles;
-    
 }
 
 
@@ -126,7 +127,6 @@ this->wholesaleRoles->add(basicUserRoleFactory->WHOLESALECUSTOMER);
                         
                         
                         return this->wholesaleRoles;
-    
 }
 
 

@@ -65,4 +65,5 @@ void SpecialStrafeRightGameInputProcessor_staticInit(void);
 void SpecialStrafeRightGameInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALSTRAFERIGHTGAMEINPUTPROCESSOR_H

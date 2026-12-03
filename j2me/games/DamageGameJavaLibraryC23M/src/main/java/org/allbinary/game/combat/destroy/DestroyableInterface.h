@@ -42,4 +42,5 @@ static inline bool DestroyableInterface_isDestroyed(void* this) {
 #define DestroyableInterface_getName NamedInterface_getName
 
 
+
 #endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYABLEINTERFACE_H

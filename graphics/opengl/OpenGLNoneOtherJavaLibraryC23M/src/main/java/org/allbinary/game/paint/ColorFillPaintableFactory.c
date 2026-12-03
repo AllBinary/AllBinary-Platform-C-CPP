@@ -31,6 +31,7 @@ void ColorFillPaintableFactory_register(void) {
     }
     registered = true;
     java_register_class("ColorFillPaintableFactory", nullptr);
+    java_register_method("ColorFillPaintableFactory", "<new>", (void*) ColorFillPaintableFactory_new);
     java_register_method("ColorFillPaintableFactory", "getInstance@3", (void*) ColorFillPaintableFactory_getInstance3);
 }
 

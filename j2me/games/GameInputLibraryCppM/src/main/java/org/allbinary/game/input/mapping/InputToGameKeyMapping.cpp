@@ -99,7 +99,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/mapping/InputMapping.h"
+        #if __has_include("org/allbinary/game/input/mapping/InputMapping.h")
+#include "org/allbinary/game/input/mapping/InputMapping.h"
+#elif __has_include("InputMapping.h")
+#include "InputMapping.h"
+#endif
 
 Object* InputToGameKeyMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -120,7 +124,6 @@ Object* InputToGameKeyMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<InputToGameKeyMapping*>(InputToGameKeyMapping::instance);
-    
 }
 
 
@@ -139,7 +142,7 @@ this->clear();
 
 
 
-
+        
                         for (
     int32_t index = this->platformToGameKeyMapping.size() -1;index >= 0; index--)
         {
@@ -162,7 +165,7 @@ this->clear();
 
 
 
-
+        
                         for (
     int32_t index = inputToGameKeyMapping->getMaxMappable() -1;index >= 0; index--)
         {
@@ -170,7 +173,7 @@ this->clear();
     Input* input = inputToGameKeyMapping->getInstance(index);;
     
 
-                        if(input != this->gameKeyFactory->NONE)
+                        if((dynamic_cast<const void*>(input) != dynamic_cast<const void*>(this->gameKeyFactory->NONE)))
                         
                                     {
                                     this->addAll(input, inputToGameKeyMapping->getMappedInput(input));
@@ -187,7 +190,7 @@ this->clear();
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -243,7 +246,6 @@ this->set(input, this->gameKeyFactory->NONE);
                         
                         
                         return this->platformToGameKeyMapping.size();
-    
 }
 
 
@@ -257,7 +259,7 @@ this->set(input, this->gameKeyFactory->NONE);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->platformToGameKeyMapping.size(); index++)
         {
@@ -291,7 +293,6 @@ this->set(input, this->gameKeyFactory->NONE);
                         
                         
                         return list;
-    
 }
 
 
@@ -347,7 +348,7 @@ this->set(input, this->gameKeyFactory->NONE);
 
 
 
-
+        
                         for (
     int32_t index = this->mappedGameKeys.size();--index >= 0; )
         {
@@ -371,7 +372,6 @@ nextKey= canvas->getKeyCode(this->mappedGameKeys[index]->getId());
                         
                         
                         return smallestKey;
-    
 }
 
 
@@ -404,7 +404,7 @@ negativePlatformToGameKeyMapping= std::vector<GameKey*>( -smallestKey);
 
 
 
-
+        
                         for (
     int32_t index = negativePlatformToGameKeyMapping.size();--index >= 0; )
         {
@@ -420,7 +420,7 @@ this->negativePlatformToGameKeyMapping= negativePlatformToGameKeyMapping;
 
 
 
-
+        
                         for (
     int32_t index = this->mappedGameKeys.size();--index >= 0; )
         {
@@ -451,7 +451,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->IN
                         
                         
                         return this->platformToGameKeyMapping[id];
-    
 
                                     }
                                 
@@ -466,7 +465,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->IN
                         
                         
                         return this->negativePlatformToGameKeyMapping[ -id];
-    
 
                                     }
                                 
@@ -478,7 +476,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->IN
                         
                         
                         return this->gameKeyFactory->NONE;
-    
 
                         }
                             
@@ -497,7 +494,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->IN
                         
                         
                         return this->platformToGameKeyMapping[id];
-    
 
                                     }
                                 
@@ -512,7 +508,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->IN
                         
                         
                         return this->negativePlatformToGameKeyMapping[ -id];
-    
 
                                     }
                                 
@@ -524,7 +519,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->IN
                         
                         
                         return this->gameKeyFactory->NONE;
-    
 
                         }
                             

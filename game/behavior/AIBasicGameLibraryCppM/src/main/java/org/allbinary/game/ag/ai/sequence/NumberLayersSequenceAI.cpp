@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/sequence/SequenceAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/sequence/SequenceAI.h")
+#include "org/allbinary/game/ag/ai/sequence/SequenceAI.h"
+#elif __has_include("SequenceAI.h")
+#include "SequenceAI.h"
+#endif
 
 
 NumberLayersSequenceAI::NumberLayersSequenceAI(int32_t numberOfEnemiesLeft, std::vector<ArtificialIntelligenceInterface*> artificialIntelligenceInterface, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : SequenceAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput){

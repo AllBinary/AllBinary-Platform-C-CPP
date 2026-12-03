@@ -36,18 +36,6 @@ typedef struct StringUtil StringUtil;
 typedef struct Angle Angle;
 typedef struct PositionStrings PositionStrings;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/direction/DirectionUtil.h")
-#include "org/allbinary/direction/DirectionUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
-#include "org/allbinary/logic/math/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/logic/math/vector/AxisMathVectorUtil.h")
-#include "org/allbinary/logic/math/vector/AxisMathVectorUtil.h"
-#endif
 #include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
 
 typedef struct BasicVelocityProperties BasicVelocityProperties;
@@ -101,6 +89,19 @@ const char* BasicVelocityProperties_toString(BasicVelocityProperties* this);
 void BasicVelocityProperties_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicVelocityProperties_register(void);
+
+#if __has_include("org/allbinary/direction/DirectionUtil.h")
+#include "org/allbinary/direction/DirectionUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/vector/AxisMathVectorUtil.h")
+#include "org/allbinary/logic/math/vector/AxisMathVectorUtil.h"
+#endif
 
 #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"

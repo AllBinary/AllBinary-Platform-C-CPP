@@ -38,6 +38,7 @@ void WindowsOperatingSystemFactory_register(void) {
     }
     registered = true;
     java_register_class("WindowsOperatingSystemFactory", nullptr);
+    java_register_method("WindowsOperatingSystemFactory", "<new>", (void*) WindowsOperatingSystemFactory_new);
     java_register_method("WindowsOperatingSystemFactory", "getOperatingSystemInstance", (void*) WindowsOperatingSystemFactory_getOperatingSystemInstance);
 }
 

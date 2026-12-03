@@ -58,8 +58,16 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicWeaponPart;
+        #if !__has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h") && __has_include("BasicWeaponPart.h")
+#include "BasicWeaponPart.h"
+#else
+class BasicWeaponPart;
+#endif
+#if !__has_include("org/allbinary/game/part/weapon/BasicWeaponPartFactoryInterface.h") && __has_include("BasicWeaponPartFactoryInterface.h")
+#include "BasicWeaponPartFactoryInterface.h"
+#else
 class BasicWeaponPartFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -101,7 +101,7 @@ TopViewCharacterBehavior::TopViewCharacterBehavior() {
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -118,7 +118,6 @@ basicTopViewGeographicMapCellTypeFactory= dynamic_cast<BasicTopViewGeographicMap
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -131,7 +130,6 @@ basicTopViewGeographicMapCellTypeFactory= dynamic_cast<BasicTopViewGeographicMap
                         
                         
                         return false;
-    
 }
 
 

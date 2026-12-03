@@ -189,9 +189,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+        #if __has_include("org/allbinary/game/input/RTSPlayerGameInput.h")
+#include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#elif __has_include("RTSPlayerGameInput.h")
+#include "RTSPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/LayerPositionFinderInterface.h")
 #include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#elif __has_include("LayerPositionFinderInterface.h")
+#include "LayerPositionFinderInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#elif __has_include("SelectRTSLayerVisitorFactoryInterface.h")
+#include "SelectRTSLayerVisitorFactoryInterface.h"
+#endif
 
 
 HumanRTSPlayerGameInput::HumanRTSPlayerGameInput(AllBinaryGameCanvas* gameCanvas, BasicArrayList* inputList, int32_t playerInputId, RTSLayerInfoPaintable* towerInfoPaintable, RTSPlayerLayerInterface* rtsPlayerLayerInterface, LayerPositionFinderInterface* layerPositionFinderInterface, SelectRTSLayerVisitorFactoryInterface* selectRTSLayerVisitorFactoryInterface, TouchButtonsBuilderFactory* touchButtonsBuilderFactory) : RTSPlayerGameInput(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface, layerPositionFinderInterface, selectRTSLayerVisitorFactoryInterface), gameStateFactory(GameStateFactory::getInstance()), rectangleCollisionUtil(RectangleCollisionUtil::getInstance()), touchMotionGestureFactory(TouchMotionGestureFactory::getInstance()), PRESSED(this->touchMotionGestureFactory->PRESSED), RELEASED(this->touchMotionGestureFactory->RELEASED), selectedRtsLayer(CollidableDestroyableDamageableLayer::getNullInstance()), startPoint(PointFactory::getInstance()->ZERO_ZERO), endPoint(PointFactory::getInstance()->ZERO_ZERO), SPACE(CommonSeps::getInstance()->SPACE), multiSelectPaintable(new MultiSelectPaintable()){
@@ -240,7 +252,7 @@ this->notYoursGameNotificationEvent->setBasicColorP(geographicMapInterface->getF
     RTSFormInput* rtsFormInput = this->getSelectedRtsFormInput();;
     
 
-                        if(motionGestureInput == this->PRESSED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(this->PRESSED)))
                         
                                     {
                                     
@@ -259,7 +271,7 @@ this->notYoursGameNotificationEvent->setBasicColorP(geographicMapInterface->getF
                                     }
                                 
                              else 
-                        if(motionGestureInput == this->RELEASED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(this->RELEASED)))
                         
                                     {
                                     
@@ -311,7 +323,6 @@ rtsFormInput->setSelectedStickyItemIndex( -1);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -322,7 +333,6 @@ rtsFormInput->setSelectedStickyItemIndex( -1);
                         
                         
                         return false;
-    
 }
 
 
@@ -391,7 +401,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->METHOD);
 
 
 
-
+        
                         for (
     int32_t index = rtsLayerList->size() -1;index >= 0; index--)
         {
@@ -468,7 +478,7 @@ this->updatePaintable();
 
 
 
-
+        
                         for (
     int32_t index = this->getMotionGestureInputList()->size() -1;index >= 0; index--)
         {
@@ -482,7 +492,7 @@ this->updatePaintable();
     GPoint* point = motionGestureEvent->getCurrentPoint();;
     
 
-                        if(motionGestureInput == this->touchMotionGestureFactory->PRESSED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(this->touchMotionGestureFactory->PRESSED)))
                         
                                     {
                                     this->startPoint= point;
@@ -493,7 +503,7 @@ this->endPoint= point;
                                     }
                                 
                              else 
-                        if(motionGestureInput == this->touchMotionGestureFactory->RELEASED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(this->touchMotionGestureFactory->RELEASED)))
                         
                                     {
                                     this->endPoint= point;
@@ -623,7 +633,6 @@ GameNotificationEventHandler::getInstance()->fireEvent(this->notYoursGameNotific
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -851,7 +860,6 @@ this->getMotionGestureInputList()->add(motionGestureEvent);
                         
                         
                         return this->selectedRtsLayer;
-    
 }
 
 

@@ -62,8 +62,16 @@ class ScaleProperties;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CustomTextAnimation;
+        #if !__has_include("org/allbinary/animation/text/CustomTextAnimation.h") && __has_include("CustomTextAnimation.h")
+#include "CustomTextAnimation.h"
+#else
+class CustomTextAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/text/AdjustCustomTextAnimation.h") && __has_include("AdjustCustomTextAnimation.h")
+#include "AdjustCustomTextAnimation.h"
+#else
 class AdjustCustomTextAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

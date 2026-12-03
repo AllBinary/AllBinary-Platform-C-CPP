@@ -25,6 +25,7 @@ void NullLayer_register(void) {
     }
     registered = true;
     java_register_class("NullLayer", "Layer");
+    java_register_method("NullLayer", "<new>", (void*) NullLayer_new);
     java_register_method("NullLayer", "paint", (void*) NullLayer_paint);
 }
 

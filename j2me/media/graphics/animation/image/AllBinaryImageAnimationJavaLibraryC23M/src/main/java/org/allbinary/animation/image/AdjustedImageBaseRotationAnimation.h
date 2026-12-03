@@ -217,4 +217,5 @@ void AdjustedImageBaseRotationAnimation_staticInit(void);
 void AdjustedImageBaseRotationAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEBASEROTATIONANIMATION_H

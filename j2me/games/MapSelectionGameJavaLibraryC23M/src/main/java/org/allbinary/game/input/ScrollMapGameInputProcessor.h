@@ -27,10 +27,11 @@
 #include "allbinary_java.h"
 typedef struct GameInputProcessor GameInputProcessor;
 typedef struct ScrollMapPlayerGameInput ScrollMapPlayerGameInput;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/GameInputProcessor.h"
-#if __has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h")
-#include "org/allbinary/game/input/ScrollMapPlayerGameInput.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ScrollMapGameInputProcessor ScrollMapGameInputProcessor;
 struct ScrollMapGameInputProcessor {
@@ -51,3 +52,16 @@ void ScrollMapGameInputProcessor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_SCROLLMAPGAMEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_SCROLLMAPGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_SCROLLMAPGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/GameInputProcessor.h"
+
+#if __has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h")
+#include "org/allbinary/game/input/ScrollMapPlayerGameInput.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_SCROLLMAPGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -57,4 +57,5 @@ void MineWeaponResources_staticInit(void);
 void MineWeaponResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINEWEAPONRESOURCES_H

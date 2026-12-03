@@ -67,7 +67,11 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasePatrolAI;
+        #if !__has_include("org/allbinary/game/ag/ai/scroller/BasePatrolAI.h") && __has_include("BasePatrolAI.h")
+#include "BasePatrolAI.h"
+#else
+class BasePatrolAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -84,6 +88,7 @@ public: FlockingAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* own
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
     private: int32_t getXYDistance(AllBinaryLayer* allBinaryLayer);
+
 
 };
 

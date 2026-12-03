@@ -57,4 +57,5 @@ void OpenGLFeature_staticInit(void);
 void OpenGLFeature_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLFEATURE_H

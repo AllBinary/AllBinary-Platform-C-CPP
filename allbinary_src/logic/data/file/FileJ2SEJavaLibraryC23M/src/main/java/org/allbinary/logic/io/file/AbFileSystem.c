@@ -40,6 +40,7 @@ void AbFileSystem_register(void) {
     }
     registered = true;
     java_register_class("AbFileSystem", nullptr);
+    java_register_method("AbFileSystem", "<new>", (void*) AbFileSystem_new);
     java_register_method("AbFileSystem", "isDirectoryOrFile", (void*) AbFileSystem_isDirectoryOrFile);
     java_register_method("AbFileSystem", "isDirectory", (void*) AbFileSystem_isDirectory);
     java_register_method("AbFileSystem", "getFilesAsStringArrayForPath", (void*) AbFileSystem_getFilesAsStringArrayForPath);

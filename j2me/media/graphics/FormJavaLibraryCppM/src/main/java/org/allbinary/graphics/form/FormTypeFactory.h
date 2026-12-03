@@ -54,7 +54,11 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class FormType;
+        #if !__has_include("org/allbinary/graphics/form/FormType.h") && __has_include("FormType.h")
+#include "FormType.h"
+#else
+class FormType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

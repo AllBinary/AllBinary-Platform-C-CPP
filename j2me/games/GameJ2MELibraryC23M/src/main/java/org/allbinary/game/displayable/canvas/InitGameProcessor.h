@@ -31,9 +31,6 @@ typedef struct ProgressCanvasFactory ProgressCanvasFactory;
 #include "org/allbinary/canvas/Processor.h"
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
 // #include "org/allbinary/string/CommonStrings.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct InitGameProcessor InitGameProcessor;
 struct InitGameProcessor {
@@ -59,6 +56,10 @@ void InitGameProcessor_process(InitGameProcessor* this);
 void InitGameProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InitGameProcessor_register(void);
+
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_INITGAMEPROCESSOR_H

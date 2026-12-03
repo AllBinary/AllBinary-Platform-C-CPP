@@ -53,4 +53,5 @@ static inline void AllBinaryMidletViewInterface_onDestroy(void* this) {
 #define AllBinaryMidletViewInterface_onGameInitialized GameInitializedListenerInterface_onGameInitialized
 
 
+
 #endif // ORG_ALLBINARY_VIEW_ALLBINARYMIDLETVIEWINTERFACE_H

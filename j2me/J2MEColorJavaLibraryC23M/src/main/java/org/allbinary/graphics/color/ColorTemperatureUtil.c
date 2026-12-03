@@ -24,6 +24,7 @@ void ColorTemperatureUtil_register(void) {
     }
     registered = true;
     java_register_class("ColorTemperatureUtil", nullptr);
+    java_register_method("ColorTemperatureUtil", "<new>", (void*) ColorTemperatureUtil_new);
     java_register_method("ColorTemperatureUtil", "getBasicColor", (void*) ColorTemperatureUtil_getBasicColor);
 }
 

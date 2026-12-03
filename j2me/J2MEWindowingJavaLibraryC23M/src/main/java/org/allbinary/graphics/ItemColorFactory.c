@@ -21,11 +21,12 @@ void ItemColorFactory_register(void) {
     }
     registered = true;
     java_register_class("ItemColorFactory", nullptr);
+    java_register_method("ItemColorFactory", "<new>", (void*) ItemColorFactory_new);
 }
 
 static void ItemColorFactory_initFields(ItemColorFactory* this) {
-    this->INVERT_PAINT = 0xFF000000;
-    this->PAINT = 0xFFe07718;
+    this->INVERT_PAINT = ((int32_t) 0xFF000000u);
+    this->PAINT = ((int32_t) 0xFFe07718u);
     this->TEXT_FIELD_NO_FOCUS = 0x7F7F7F;
 }
 

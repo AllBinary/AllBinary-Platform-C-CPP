@@ -74,8 +74,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/MultiKeyPressesAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/MultiKeyPressesAI.h")
+#include "org/allbinary/game/ag/ai/MultiKeyPressesAI.h"
+#elif __has_include("MultiKeyPressesAI.h")
+#include "MultiKeyPressesAI.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/KeyPressesAI.h")
 #include "org/allbinary/game/ag/ai/KeyPressesAI.h"
+#elif __has_include("KeyPressesAI.h")
+#include "KeyPressesAI.h"
+#endif
 
 
 KeyPressesAIFactory::KeyPressesAIFactory() {
@@ -98,7 +106,6 @@ KeyPressesAIFactory::KeyPressesAIFactory() {
                         
                         
                         return new KeyPressesAI(hashtable, ownerLayerInterface, gameInput);
-    
 
                                     }
                                 
@@ -110,7 +117,6 @@ KeyPressesAIFactory::KeyPressesAIFactory() {
                         
                         
                         return new MultiKeyPressesAI(hashtable, ownerLayerInterface, gameInput);
-    
 
                         }
                             

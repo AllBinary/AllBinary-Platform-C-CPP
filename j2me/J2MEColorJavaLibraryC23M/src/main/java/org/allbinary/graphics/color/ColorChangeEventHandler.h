@@ -80,4 +80,5 @@ void ColorChangeEventHandler_staticInit(void);
 void ColorChangeEventHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_COLORCHANGEEVENTHANDLER_H

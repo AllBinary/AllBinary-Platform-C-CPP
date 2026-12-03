@@ -21,6 +21,7 @@ void FrictionData_register(void) {
     }
     registered = true;
     java_register_class("FrictionData", nullptr);
+    java_register_method("FrictionData", "<new>", (void*) FrictionData_new);
 }
 
 

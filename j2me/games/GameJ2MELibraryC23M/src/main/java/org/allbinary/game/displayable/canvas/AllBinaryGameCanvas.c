@@ -2097,7 +2097,7 @@ void AllBinaryGameCanvas_initMenu2(AllBinaryGameCanvas* this) {
         FormType* formType = FormTypeFactory_getFormType(FormTypeFactory_getInstance());
         GameLimitedCommandTextItemArrayFactory* gameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_getInstance();
         CommandTextItemArrayFactory* commandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_getCommandTextItemArrayFactory(gameLimitedCommandTextItemArrayFactory);
-        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(commandTextItemArrayFactory, MyCanvas_getCommandStack(this), AllBinaryGameLayerManager_getBackgroundBasicColor(this->gameLayerManager), AllBinaryGameLayerManager_getForegroundBasicColor(this->gameLayerManager));
+        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(commandTextItemArrayFactory, MyCanvas_getCommandStack((void*) this), AllBinaryGameLayerManager_getBackgroundBasicColor(this->gameLayerManager), AllBinaryGameLayerManager_getForegroundBasicColor(this->gameLayerManager));
         Rectangle* rectangle = FormUtil_createFormRectangle(this->formUtil);
         AllBinaryGameCanvas_setMenuForm(this, CommandCurrentSelectionFormFactory_getInstance(StringUtil_getInstance()->EMPTY_STRING, items, rectangle, formType, 25, false, AllBinaryGameLayerManager_getBackgroundBasicColor(this->gameLayerManager), AllBinaryGameLayerManager_getForegroundBasicColor(this->gameLayerManager)));
         ScrollSelectionForm* scrollSelectionForm = AllBinaryGameCanvas_getMenuForm(this);
@@ -2130,7 +2130,7 @@ void AllBinaryGameCanvas_updateMenu2(AllBinaryGameCanvas* this) {
         ABCustomForm_deleteAll(scrollSelectionForm);
         GameLimitedCommandTextItemArrayFactory* gameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_getInstance();
         CommandTextItemArrayFactory* commandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_getCommandTextItemArrayFactory(gameLimitedCommandTextItemArrayFactory);
-        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(commandTextItemArrayFactory, MyCanvas_getCommandStack(this), AllBinaryGameLayerManager_getBackgroundBasicColor(this->gameLayerManager), AllBinaryGameLayerManager_getForegroundBasicColor(this->gameLayerManager));
+        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(commandTextItemArrayFactory, MyCanvas_getCommandStack((void*) this), AllBinaryGameLayerManager_getBackgroundBasicColor(this->gameLayerManager), AllBinaryGameLayerManager_getForegroundBasicColor(this->gameLayerManager));
         int32_t size = java_array_length(items);
         for (int32_t index = 0; index < size; index++) {
             ScrollSelectionForm_append(scrollSelectionForm, items[index]);
@@ -2145,7 +2145,7 @@ void AllBinaryGameCanvas_updateMenu2(AllBinaryGameCanvas* this) {
 void AllBinaryGameCanvas_pause(AllBinaryGameCanvas* this) {
         DemoGameBehavior_pause(this->gameBehavior, this);
         AllBinaryGameCanvas_closeMenu(this);
-        MyCanvas_pause((&this->base));
+        MyCanvas_pause((void*) (&this->base));
         TouchButtonFactory_toggle(this->touchButtonFactory, AllBinaryGameCanvas_isPaused(this), BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance()));
         TsUtil_gc(this->base.tsUtil);
 }
@@ -2156,7 +2156,7 @@ void AllBinaryGameCanvas_unPause(AllBinaryGameCanvas* this) {
         LogUtil_putF(this->base.base.logUtil, this->base.base.commonStrings->START, this, this->gameStrings->UNPAUSE);
         AllBinaryGameCanvas_closeMenu(this);
         TsUtil_gc(this->base.tsUtil);
-        MyCanvas_unPause((&this->base));
+        MyCanvas_unPause((void*) (&this->base));
         TouchButtonFactory_toggle(this->touchButtonFactory, AllBinaryGameCanvas_isPaused(this), BasicArrayListUtil_getImmutableInstance(BasicArrayListUtil_getInstance()));
         DemoGameBehavior_unPause(this->gameBehavior, this);
 }
@@ -2379,9 +2379,9 @@ void AllBinaryGameCanvas_postInitTouch(AllBinaryGameCanvas* this) {
 
 
 void AllBinaryGameCanvas_initCommands(AllBinaryGameCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
+        MyCanvas_removeAllCommands((void*) this);
         AllBinaryGameCanvas_addCommands(this);
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 
@@ -2389,20 +2389,20 @@ void AllBinaryGameCanvas_addCommands(AllBinaryGameCanvas* this) {
         GameCommandsFactory* gameCommandsFactory = GameCommandsFactory_getInstance();
         MyCommandsFactory* myCommandsFactory = MyCommandsFactory_getInstance();
         if (DebugFactory_getInstance() != NoDebug_getInstance()) {
-            MyCanvas_addCommand(this, gameCommandsFactory->START_TRACE);
+            MyCanvas_addCommand((void*) this, gameCommandsFactory->START_TRACE);
         }
-        MyCanvas_addCommand(this, gameCommandsFactory->RESTART_COMMAND);
-        MyCanvas_addCommand(this, myCommandsFactory->PAUSE_COMMAND);
-        MyCanvas_addCommand(this, gameCommandsFactory->QUIT_COMMAND);
+        MyCanvas_addCommand((void*) this, gameCommandsFactory->RESTART_COMMAND);
+        MyCanvas_addCommand((void*) this, myCommandsFactory->PAUSE_COMMAND);
+        MyCanvas_addCommand((void*) this, gameCommandsFactory->QUIT_COMMAND);
         bool isOverScan = GenericOperatingSystem_isOverScan(OperatingSystemFactory_getOperatingSystemInstance(OperatingSystemFactory_getInstance()));
         if (J2MEUtil_isHTML()) {
         } else if ((SWTUtil_staticInit(), SWTUtil_isSWT)) {
         } else if (!isOverScan) {
             if (TouchScreenFactory_isTouch(TouchScreenFactory_getInstance()) && InGameFeatures_isAny(InGameFeatures_new())) {
-                MyCanvas_addCommand(this, (InGameOptionsForm_staticInit(), InGameOptionsForm_DISPLAY));
+                MyCanvas_addCommand((void*) this, (InGameOptionsForm_staticInit(), InGameOptionsForm_DISPLAY));
             }
-            MyCanvas_addCommand(this, gameCommandsFactory->SAVE);
-            MyCanvas_addCommand(this, gameCommandsFactory->DISPLAY_LOAD_FORM);
+            MyCanvas_addCommand((void*) this, gameCommandsFactory->SAVE);
+            MyCanvas_addCommand((void*) this, gameCommandsFactory->DISPLAY_LOAD_FORM);
         }
 }
 
@@ -2476,7 +2476,7 @@ void AllBinaryGameCanvas_setGameOver(AllBinaryGameCanvas* this, bool gameOver) {
 void AllBinaryGameCanvas_processGameOver(AllBinaryGameCanvas* this) {
         PreLogUtil_put(this->base.base.commonStrings->START, this, this->gameStrings->SET_GAME_OVER);
         AllBinaryGameCanvas_setGameOver(this, true);
-        MyCanvas_removePauseCommand(this);
+        MyCanvas_removePauseCommand((void*) this);
         AllBinaryGameCanvas_setGameState(this, this->gameStateFactory->SHOW_END_RESULT_GAME_STATE);
         AllBinaryGameCanvas_setEndGamePaintable(this, AllBinaryGameCanvas_getEndGameStatePaintable(this));
 }
@@ -2631,9 +2631,9 @@ void AllBinaryGameCanvas_buildGame(AllBinaryGameCanvas* this, int32_t portion) {
             return;
         }
         ProgressCanvas_addNormalPortion(progressCanvas, portion, "Finishing...");
-        if (RunnableCanvas_isMainCanvas(this) || !AllBinaryGameCanvas_isInitialized(this)) {
+        if (RunnableCanvas_isMainCanvas((void*) this) || !AllBinaryGameCanvas_isInitialized(this)) {
             if (Features_isFeature(features, MainFeatureFactory_getInstance()->LOAD_ONDEMAND)) {
-                if (MyCanvas_getCustomCommandListener(this) != nullptr) {
+                if (MyCanvas_getCustomCommandListener((void*) this) != nullptr) {
                     ProgressCanvas_end(progressCanvas);
                 }
             } else {
@@ -2641,7 +2641,7 @@ void AllBinaryGameCanvas_buildGame(AllBinaryGameCanvas* this, int32_t portion) {
             }
             AllBinaryGameCanvas_setInitialized(this, true);
         }
-        if (MyCanvas_getCustomCommandListener(this) == (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
+        if (MyCanvas_getCustomCommandListener((void*) this) == (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
             LogUtil_putF(this->base.base.logUtil, "Show Game Paintable in DemoCanvas Thread", this, this->BUILD_GAME);
             DemoPaintableInterface_showGamePaintable(this->gameCanvasStartListener);
         } else {
@@ -2795,11 +2795,11 @@ void AllBinaryGameCanvas_handleRawKey(AllBinaryGameCanvas* this, int32_t keyCode
 
 int32_t AllBinaryGameCanvas_endProgress(AllBinaryGameCanvas* this, bool isProgress) {
         int32_t portion = 30;
-        if (isProgress && RunnableCanvas_isMainCanvas(this)) {
+        if (isProgress && RunnableCanvas_isMainCanvas((void*) this)) {
             MyCommandsFactory* myCommandsFactory = MyCommandsFactory_getInstance();
             ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
             ProgressCanvas_start(progressCanvas);
-            CommandListener_commandAction(MyCanvas_getCustomCommandListener(this), myCommandsFactory->SET_DISPLAYABLE, progressCanvas);
+            CommandListener_commandAction(MyCanvas_getCustomCommandListener((void*) this), myCommandsFactory->SET_DISPLAYABLE, progressCanvas);
             portion = 4;
         }
         return portion;
@@ -2823,7 +2823,7 @@ void AllBinaryGameCanvas_threadInit(AllBinaryGameCanvas* this) {
 
 // throws Exception
 void AllBinaryGameCanvas_processGame(AllBinaryGameCanvas* this) {
-        MyCanvas_process((&this->base));
+        MyCanvas_process((void*) (&this->base));
         if (AllBinaryMediaManager_update()) {
             if (!PlayerQueue_process(this->primaryPlayerQueue)) {
                 PlayerQueue_process(this->secondaryPlayerQueue);
@@ -2868,12 +2868,12 @@ void AllBinaryGameCanvas_run(AllBinaryGameCanvas* this) {
             ProgressCanvas_addNormalPortion(progressCanvas, 50, "Game Thread");
             AllBinaryGameCanvas_setCurrentThread(this);
             AllBinaryGameCanvas_setRunning(this, true);
-            if (MyCanvas_getCustomCommandListener(this) == (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
+            if (MyCanvas_getCustomCommandListener((void*) this) == (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
                 java_sleep(this->YIELD_SLEEP);
             }
             AllBinaryGameCanvas_shouldWait(this);
             AllBinaryGameCanvas_threadInit(this);
-            if (MyCanvas_getCustomCommandListener(this) == (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
+            if (MyCanvas_getCustomCommandListener((void*) this) == (NullCommandListener_staticInit(), NullCommandListener_NULL_COMMAND_LISTENER)) {
                 java_sleep(this->YIELD_SLEEP);
             }
             AllBinaryGameCanvas_open(this);
@@ -2905,13 +2905,13 @@ void AllBinaryGameCanvas_run2(AllBinaryGameCanvas* this) {
         } else if (Features_isDefault(features, this->openGLFeatureFactory->OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) {
             LogUtil_putF(this->base.base.logUtil, Feature_getName(this->openGLFeatureFactory->OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS), this, this->base.base.commonStrings->RUN);
             OpenGLThreadUtil_onResume(OpenGLThreadUtil_getInstance());
-            while (RunnableCanvas_isRunning(this)) {
+            while (RunnableCanvas_isRunning((void*) this)) {
                 AllBinaryGameCanvas_run3(this);
             }
             AllBinaryGameCanvas_end(this);
         } else {
             LogUtil_putF(this->base.base.logUtil, "this thread", this, this->base.base.commonStrings->RUN);
-            while (RunnableCanvas_isRunning(this)) {
+            while (RunnableCanvas_isRunning((void*) this)) {
                 AllBinaryGameCanvas_run3(this);
             }
             AllBinaryGameCanvas_end(this);
@@ -2924,7 +2924,7 @@ void AllBinaryGameCanvas_run3(AllBinaryGameCanvas* this) {
         TimeDelayHelper_setStartTime(this->base.loopTimeHelper, GameTickTimeDelayHelper_setStartTime(this->gameTickTimeDelayHelper));
         GameTickDisplayInfoSingleton_update(this->gameTickDisplayInfoSingleton);
         AllBinaryGameCanvas_processGame(this);
-        RunnableCanvas_processLoopSleep(this);
+        RunnableCanvas_processLoopSleep((void*) this);
 }
 
 
@@ -2984,9 +2984,9 @@ void AllBinaryGameCanvas_setHighScore(AllBinaryGameCanvas* this, AbeClientInform
 // throws Exception
 void AllBinaryGameCanvas_setHighScore2(AllBinaryGameCanvas* this, AbeClientInformationInterface* abeClientInformation, const char* name, int64_t score, bool autoSubmit, bool isLast) {
         HighScore* highScore = AllBinaryGameCanvas_createHighScore(this, score);
-        HighScoreTextBox* textBox = HighScoreTextBox_new(this->highScoresFactoryInterface, this->highScoresHelper, abeClientInformation, AllBinaryGameLayerManager_getGameInfo(this->gameLayerManager), MyCanvas_getCustomCommandListener(this), name, highScore, AllBinaryGameLayerManager_getBackgroundBasicColor(this->gameLayerManager), AllBinaryGameLayerManager_getForegroundBasicColor(this->gameLayerManager));
+        HighScoreTextBox* textBox = HighScoreTextBox_new(this->highScoresFactoryInterface, this->highScoresHelper, abeClientInformation, AllBinaryGameLayerManager_getGameInfo(this->gameLayerManager), MyCanvas_getCustomCommandListener((void*) this), name, highScore, AllBinaryGameLayerManager_getBackgroundBasicColor(this->gameLayerManager), AllBinaryGameLayerManager_getForegroundBasicColor(this->gameLayerManager));
         if (isLast) {
-            CommandListener_commandAction(MyCanvas_getCustomCommandListener(this), GameCommandsFactory_getInstance()->SET_MENU_DISPLAYABLE, textBox);
+            CommandListener_commandAction(MyCanvas_getCustomCommandListener((void*) this), GameCommandsFactory_getInstance()->SET_MENU_DISPLAYABLE, textBox);
         }
         if (autoSubmit) {
             ThreadPool_runTask(SecondaryThreadPool_getInstance(), SaveHighScoreRunnable_new(isLast, textBox));
@@ -3290,7 +3290,7 @@ bool AllBinaryGameCanvas_isRunningInAnotherThread(AllBinaryGameCanvas* this) {
         if (Features_isDefault(features, openGLFeatureFactory->OPENGL_AS_GAME_THREAD)) {
             return true;
         } else {
-            return RunnableCanvas_isRunning(this);
+            return RunnableCanvas_isRunning((void*) this);
         }
 }
 
@@ -3301,11 +3301,11 @@ int32_t AllBinaryGameCanvas_getType(AllBinaryGameCanvas* this) {
 
 
 const char* AllBinaryGameCanvas_getTitle(AllBinaryGameCanvas* this) {
-        return Displayable_getTitle((&this->base));
+        return Displayable_getTitle((void*) (&this->base));
 }
 
 
 bool AllBinaryGameCanvas_isPaused(AllBinaryGameCanvas* this) {
-        return MyCanvas_isPaused((&this->base));
+        return MyCanvas_isPaused((void*) (&this->base));
 }
 

@@ -35,12 +35,13 @@ typedef struct PointFactory PointFactory;
 typedef struct Rectangle Rectangle;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct ViewPositionEventHandler ViewPositionEventHandler;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/game/identification/BasicGroupFactory.h"
 // #include "org/allbinary/view/ViewPosition.h"
-#if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
-#include "org/allbinary/view/event/ViewPositionEventHandler.h"
-#endif
 #include "org/allbinary/game/layer/pickup/PickupLayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackPickupLayer RaceTrackPickupLayer;
 struct RaceTrackPickupLayer {
@@ -65,3 +66,18 @@ void RaceTrackPickupLayer_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_RACETRACKPICKUPLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PICKUP_RACETRACKPICKUPLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PICKUP_RACETRACKPICKUPLAYER_H_AFTER_STRUCT
+
+// #include "org/allbinary/game/identification/BasicGroupFactory.h"
+// #include "org/allbinary/view/ViewPosition.h"
+#include "org/allbinary/game/layer/pickup/PickupLayer.h"
+
+#if __has_include("org/allbinary/view/event/ViewPositionEventHandler.h")
+#include "org/allbinary/view/event/ViewPositionEventHandler.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_RACETRACKPICKUPLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

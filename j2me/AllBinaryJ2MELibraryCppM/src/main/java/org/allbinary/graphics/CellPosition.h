@@ -80,6 +80,7 @@ public: CellPosition(int32_t column, int32_t row, int32_t columns, int32_t rows)
 
     public: int32_t getId();
 
+
 };
 
             

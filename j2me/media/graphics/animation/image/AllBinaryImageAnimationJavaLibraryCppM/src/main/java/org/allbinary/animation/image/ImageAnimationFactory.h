@@ -58,8 +58,16 @@ class PrimitiveIntUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/ImageAnimation.h") && __has_include("ImageAnimation.h")
+#include "ImageAnimation.h"
+#else
 class ImageAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/image/AdjustedImageAnimation.h") && __has_include("AdjustedImageAnimation.h")
+#include "AdjustedImageAnimation.h"
+#else
 class AdjustedImageAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -76,6 +84,7 @@ public: ImageAnimationFactory(Image* image, int32_t width, int32_t height, int32
                 //@Throws(Exception.constructor)
             
     public: Animation* getInstance(int32_t instanceId);
+
 
 };
 

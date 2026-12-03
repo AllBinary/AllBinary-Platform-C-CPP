@@ -67,8 +67,16 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class MineLayerCircularStaticPool;
+        #if !__has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayerCircularStaticPool.h") && __has_include("MineLayerCircularStaticPool.h")
+#include "MineLayerCircularStaticPool.h"
+#else
+class MineLayerCircularStaticPool;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h") && __has_include("MineWeaponResources.h")
+#include "MineWeaponResources.h"
+#else
 class MineWeaponResources;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -97,6 +105,7 @@ private: MineCountedPickedUpLayerInterfaceFactory();
                 //@Throws(Exception.constructor)
             
     public: AllBinaryLayer* getNextInstance(ABHashtable<Object*, Object*>* hashtable, int32_t x, int32_t y, int32_t z);
+
 
 };
 

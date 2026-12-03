@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct ViewPositionBase ViewPositionBase;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 #include "org/allbinary/view/ViewPositionBase.h"
 
 typedef struct ViewPosition ViewPosition;
@@ -82,6 +79,10 @@ void ViewPosition_setAllbinaryLayer(ViewPosition* this, void* allbinaryLayer);
 void ViewPosition_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ViewPosition_register(void);
+
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_VIEW_VIEWPOSITION_H

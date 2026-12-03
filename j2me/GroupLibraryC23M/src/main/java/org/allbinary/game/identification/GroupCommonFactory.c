@@ -32,6 +32,7 @@ void GroupCommonFactory_register(void) {
     }
     registered = true;
     java_register_class("GroupCommonFactory", nullptr);
+    java_register_method("GroupCommonFactory", "<new>", (void*) GroupCommonFactory_new);
 }
 
 static void GroupCommonFactory_initFields(GroupCommonFactory* this) {

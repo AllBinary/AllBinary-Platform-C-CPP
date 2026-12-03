@@ -59,6 +59,7 @@ static inline PickedUpLayerInterface* DropLayerInterface_getDroppedLayer(void* t
 #define DropLayerInterface_implmentsArtificialIntelligenceCompositeInterface LayerInterface_implmentsArtificialIntelligenceCompositeInterface
 #define DropLayerInterface_getType LayerInterface_getType
 
+
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
 #endif

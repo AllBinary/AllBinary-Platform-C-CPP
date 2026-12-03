@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class StupidTimer;
+        #if !__has_include("org/allbinary/time/StupidTimer.h") && __has_include("StupidTimer.h")
+#include "StupidTimer.h"
+#else
+class StupidTimer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

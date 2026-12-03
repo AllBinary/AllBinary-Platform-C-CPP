@@ -33,12 +33,6 @@ typedef struct Init Init;
 typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/graphics/displayable/screen/CommandForm.h")
-#include "org/allbinary/graphics/displayable/screen/CommandForm.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct InGameOptionsFormFactory InGameOptionsFormFactory;
 struct InGameOptionsFormFactory {
@@ -59,6 +53,13 @@ CommandForm* InGameOptionsFormFactory_get(InGameOptionsFormFactory* this);
 void InGameOptionsFormFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InGameOptionsFormFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/screen/CommandForm.h")
+#include "org/allbinary/graphics/displayable/screen/CommandForm.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/displayable/screen/CommandForm.h")
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"

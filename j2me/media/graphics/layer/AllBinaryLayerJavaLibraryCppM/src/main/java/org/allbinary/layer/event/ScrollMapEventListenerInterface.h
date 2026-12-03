@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScrollMapEvent;
+        #if !__has_include("org/allbinary/layer/event/ScrollMapEvent.h") && __has_include("ScrollMapEvent.h")
+#include "ScrollMapEvent.h"
+#else
+class ScrollMapEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

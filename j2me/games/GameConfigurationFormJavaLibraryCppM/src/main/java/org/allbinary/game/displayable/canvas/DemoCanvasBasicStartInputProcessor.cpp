@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#elif __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#endif
 
 
 DemoCanvasBasicStartInputProcessor::DemoCanvasBasicStartInputProcessor(BasicArrayList* gameKeyEventList, RunnableCanvas* gameCanvas) : BasicMenuInputProcessor(gameKeyEventList,  -1, gameCanvas){
@@ -106,7 +110,7 @@ DemoCanvasBasicStartInputProcessor::DemoCanvasBasicStartInputProcessor(BasicArra
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -125,7 +129,6 @@ this->getCanvas()->getCustomCommandListener()->commandAction(GameCommandsFactory
                         
                         
                         return size;
-    
 }
 
 

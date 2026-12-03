@@ -236,7 +236,7 @@ StopAtEdgeAI* StopAtEdgeAI_new(AllBinaryLayer* ownerLayerInterface, GameInput* g
 
 // throws Exception
 void StopAtEdgeAI_processAI(StopAtEdgeAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = (((VelocityInterfaceCompositeInterface*) ownerLayerInterface));
         BasicVelocityProperties* velocityProperties = VelocityInterfaceCompositeInterface_getVelocityProperties(velocityInterfaceCompositeInterface);
         int32_t x = AllBinaryLayer_getXP(ownerLayerInterface);

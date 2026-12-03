@@ -32,12 +32,6 @@ typedef struct BasicHud BasicHud;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct DisplayChangeEvent DisplayChangeEvent;
 typedef struct PaintableInterface PaintableInterface;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/game/ag/life/Life.h")
-#include "org/allbinary/game/ag/life/Life.h"
-#endif
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
 
@@ -138,6 +132,13 @@ Life* LivesHudWidget_getLifeInterface(LivesHudWidget* this);
 void LivesHudWidget_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LivesHudWidget_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/ag/life/Life.h")
+#include "org/allbinary/game/ag/life/Life.h"
+#endif
 
 #if __has_include("org/allbinary/game/ag/life/Life.h")
 #include "org/allbinary/game/ag/life/Life.h"

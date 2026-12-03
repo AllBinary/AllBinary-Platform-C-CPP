@@ -35,6 +35,7 @@ void SystemHardwareFactory_register(void) {
     }
     registered = true;
     java_register_class("SystemHardwareFactory", nullptr);
+    java_register_method("SystemHardwareFactory", "<new>", (void*) SystemHardwareFactory_new);
     java_register_method("SystemHardwareFactory", "getInstance@2", (void*) SystemHardwareFactory_getInstance2);
 }
 

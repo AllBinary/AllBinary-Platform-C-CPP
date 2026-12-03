@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h")
+#include "org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h"
+#elif __has_include("TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h")
+#include "TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h"
+#endif
 
 
 TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory::TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory() : TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("OpenGL TouchButton Animations"){
@@ -96,7 +100,6 @@ TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory::initImageCache(Ope
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -108,7 +111,6 @@ TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory::initImageCache(Ope
                         
                         
                         return false;
-    
 
                         }
                             

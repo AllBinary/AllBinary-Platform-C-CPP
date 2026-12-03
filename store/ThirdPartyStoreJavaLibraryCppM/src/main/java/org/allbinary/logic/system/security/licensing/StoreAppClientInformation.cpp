@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/AbeClientInformation.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformation.h")
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformation.h"
+#elif __has_include("AbeClientInformation.h")
+#include "AbeClientInformation.h"
+#endif
 
 
 StoreAppClientInformation::StoreAppClientInformation(std::string name, std::string version, std::string specialName, std::string shortName, std::vector<int64_t> longArrayIdentifier) : AbeClientInformation(name, version, specialName, shortName){
@@ -80,7 +84,6 @@ this->longArrayIdentifier= longArrayIdentifier;
                         
                         
                         return this->longArrayIdentifier;
-    
 }
 
 

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+        #if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#elif __has_include("ScrollSelectionForm.h")
+#include "ScrollSelectionForm.h"
+#endif
 
 
 ScrollSelectionFormNoneFactory::ScrollSelectionFormNoneFactory() {
@@ -68,7 +72,6 @@ ScrollSelectionFormNoneFactory::ScrollSelectionFormNoneFactory() {
                         
                         
                         return ScrollSelectionForm::getNullScrollSelectionFormHorizontal();;
-    
 }
 
 

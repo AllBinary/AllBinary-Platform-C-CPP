@@ -27,6 +27,7 @@ void MidletExitProcessorFactory_register(void) {
     }
     registered = true;
     java_register_class("MidletExitProcessorFactory", nullptr);
+    java_register_method("MidletExitProcessorFactory", "<new>", (void*) MidletExitProcessorFactory_new);
     java_register_method("MidletExitProcessorFactory", "getExitInstance", (void*) MidletExitProcessorFactory_getExitInstance);
 }
 

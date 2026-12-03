@@ -64,7 +64,7 @@ StraightMultiProjectileWeaponPart* StraightMultiProjectileWeaponPart_new(Animati
 
 // throws Exception
 void StraightMultiProjectileWeaponPart_processScore(StraightMultiProjectileWeaponPart* this, AllBinaryLayerManager* allbinaryLayerManager, int16_t angle, int16_t otherAngle, WeaponProperties* weaponProperties, ScoreableInterface* scoreableInterface) {
-        AllBinaryLayer* sourceLayerInterface = BasicWeaponPart_getOwnerLayerInterface(this);
+        AllBinaryLayer* sourceLayerInterface = BasicWeaponPart_getOwnerLayerInterface((void*) this);
         int32_t reducedWidth = (AllBinaryLayer_getWidth(sourceLayerInterface) * 8 / 10);
         int32_t halfWidth = (reducedWidth >> 1);
         int32_t x = RelativeRelationship_getX(this->base.relativeRelationship);

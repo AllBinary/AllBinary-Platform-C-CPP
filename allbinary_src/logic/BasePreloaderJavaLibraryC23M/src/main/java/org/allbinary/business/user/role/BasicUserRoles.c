@@ -26,6 +26,7 @@ void BasicUserRoles_register(void) {
     }
     registered = true;
     java_register_class("BasicUserRoles", nullptr);
+    java_register_method("BasicUserRoles", "<new>", (void*) BasicUserRoles_new);
     java_register_method("BasicUserRoles", "getRole", (void*) BasicUserRoles_getRole);
     java_register_method("BasicUserRoles", "getAll", (void*) BasicUserRoles_getAll);
 }

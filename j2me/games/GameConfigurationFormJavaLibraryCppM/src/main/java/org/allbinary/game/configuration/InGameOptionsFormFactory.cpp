@@ -77,7 +77,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/InGameOptionsForm.h"
+        #if __has_include("org/allbinary/game/configuration/InGameOptionsForm.h")
+#include "org/allbinary/game/configuration/InGameOptionsForm.h"
+#elif __has_include("InGameOptionsForm.h")
+#include "InGameOptionsForm.h"
+#endif
 
 
 InGameOptionsFormFactory::InGameOptionsFormFactory() : logUtil(LogUtil::getInstance()), SINGLETON(CommandForm::getNullCommandForm()) {
@@ -101,7 +105,6 @@ InGameOptionsFormFactory::InGameOptionsFormFactory() : logUtil(LogUtil::getInsta
                         
                         
                         return dynamic_cast<InGameOptionsFormFactory*>(InGameOptionsFormFactory::instance);
-    
 }
 
 
@@ -141,7 +144,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->INIT, &e);
                         
                         
                         return this->SINGLETON;
-    
 }
 
 

@@ -89,7 +89,7 @@ void GeographicMapEventHandler_fireEvent(GeographicMapEventHandler* this) {
                 AllBinaryGameLayer* gameLayer = ((AllBinaryGameLayer*) BasicArrayList_get(this->list, index));
                 AllBinaryGameLayer_move(gameLayer);
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                LogUtil_put(this->base.logUtil, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
 }

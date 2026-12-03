@@ -62,8 +62,16 @@ class CommonSeps;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AbPathData;
+        #if !__has_include("org/allbinary/logic/io/path/AbPathData.h") && __has_include("AbPathData.h")
+#include "AbPathData.h"
+#else
+class AbPathData;
+#endif
+#if !__has_include("org/allbinary/logic/io/path/PathUtil.h") && __has_include("PathUtil.h")
+#include "PathUtil.h"
+#else
 class PathUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

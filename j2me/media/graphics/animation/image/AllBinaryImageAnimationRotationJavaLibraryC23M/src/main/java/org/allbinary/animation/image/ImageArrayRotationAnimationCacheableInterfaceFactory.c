@@ -22,6 +22,7 @@ void ImageArrayRotationAnimationCacheableInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("ImageArrayRotationAnimationCacheableInterfaceFactory", nullptr);
+    java_register_method("ImageArrayRotationAnimationCacheableInterfaceFactory", "<new>", (void*) ImageArrayRotationAnimationCacheableInterfaceFactory_new);
     java_register_method("ImageArrayRotationAnimationCacheableInterfaceFactory", "getInstance", (void*) ImageArrayRotationAnimationCacheableInterfaceFactory_getInstance);
 }
 

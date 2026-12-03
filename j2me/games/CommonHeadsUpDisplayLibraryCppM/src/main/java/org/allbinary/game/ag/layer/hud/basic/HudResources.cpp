@@ -66,7 +66,6 @@ HudResources* HudResources::instance = HudResources::instance_owner();
                         
                         
                         return HudResources::instance;
-    
 }
 
 

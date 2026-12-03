@@ -45,4 +45,5 @@ static inline void BasicCompositeEventHandlerInterface_setEventHandler(void* thi
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICCOMPOSITEEVENTHANDLERINTERFACE_H

@@ -44,6 +44,7 @@ void ImageCreationUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageCreationUtil", nullptr);
+    java_register_method("ImageCreationUtil", "<new>", (void*) ImageCreationUtil_new);
     java_register_method("ImageCreationUtil", "createImageWH", (void*) ImageCreationUtil_createImageWH);
     java_register_method("ImageCreationUtil", "createImage", (void*) ImageCreationUtil_createImage);
 }

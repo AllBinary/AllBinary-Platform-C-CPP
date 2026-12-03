@@ -114,33 +114,49 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/SWTUtil.h"
+        #if __has_include("org/allbinary/game/layer/SWTUtil.h")
+#include "org/allbinary/game/layer/SWTUtil.h"
+#elif __has_include("SWTUtil.h")
+#include "SWTUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SWTBlackPaintable.h")
+#include "org/allbinary/game/layer/SWTBlackPaintable.h"
+#elif __has_include("SWTBlackPaintable.h")
+#include "SWTBlackPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GameLayerUtil.h")
 #include "org/allbinary/game/layer/GameLayerUtil.h"
+#elif __has_include("GameLayerUtil.h")
+#include "GameLayerUtil.h"
+#endif
 
 
-AllBinaryGameLayer::AllBinaryGameLayer(std::string name, Rectangle* layerInfo, ViewPositionBase* viewPosition) : AllBinaryLayer(name, layerInfo, viewPosition), commonStrings(CommonStrings::getInstance()), basicSetColorUtil(BasicColorSetUtil::getInstance()), RED(BasicColorFactory::getInstance()->RED), paintable(SWTUtil::isSWT
-                        ?       
-                                [&]() {
-    static thread_local AllBinaryGameLayer* anonymousOuter0 = nullptr;
-    anonymousOuter0 = this;
-    class Anonymous0 : public Paintable {
-    public:
-    using Paintable::Paintable;
-    AllBinaryGameLayer* outer = anonymousOuter0;
+    auto AllBinaryGameLayer::createPaintable() -> Paintable*{
 
-    BasicColorSetUtil* basicSetColorUtil = BasicColorSetUtil::getInstance();
-    BasicColor* BLACK = BasicColorFactory::getInstance()->BLACK;
-    public: void paint(Graphics* graphics){
-this->basicSetColorUtil->setBasicColorP(graphics, this->BLACK);
-    
+                        if(SWTUtil::isSWT)
+                        
+                                    {
+                                    
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return new SWTBlackPaintable();
+
+                                    }
+                                
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return NullPaintable::getInstance();;
 }
 
-    };
-    return new Anonymous0();
-}()
-                                :
 
-                            NullPaintable::getInstance()), gameKeyEventList(new BasicArrayListD()){
+AllBinaryGameLayer::AllBinaryGameLayer(std::string name, Rectangle* layerInfo, ViewPositionBase* viewPosition) : AllBinaryLayer(name, layerInfo, viewPosition), commonStrings(CommonStrings::getInstance()), basicSetColorUtil(BasicColorSetUtil::getInstance()), RED(BasicColorFactory::getInstance()->RED), paintable(createPaintable()), gameKeyEventList(new BasicArrayListD()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -173,7 +189,6 @@ this->basicSetColorUtil->setBasicColorP(graphics, this->BLACK);
                         
                         
                         return this->gameKeyEventList;
-    
 }
 
 

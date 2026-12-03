@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#elif __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#endif
 
 
 PickedUpLayerTypeFactory::PickedUpLayerTypeFactory() : NONE(new PickedUpLayerType(StringUtil::getInstance()->NULL_STRING)), BEAM(new PickedUpLayerType("BEAM")), MINE(new PickedUpLayerType("MINE")), PROJECTILE(new PickedUpLayerType("PROJECTILE")), ENHANCEMENT(new PickedUpLayerType("Enhancement")), MORPH(new PickedUpLayerType("Morph")), PART(new PickedUpLayerType("Part")), HEAL(new PickedUpLayerType("Heal")), LIFE(new PickedUpLayerType("Life")), POINTS(new PickedUpLayerType("Points")) {
@@ -73,7 +77,6 @@ PickedUpLayerTypeFactory* PickedUpLayerTypeFactory::instance = PickedUpLayerType
                         
                         
                         return PickedUpLayerTypeFactory::instance;
-    
 }
 
 

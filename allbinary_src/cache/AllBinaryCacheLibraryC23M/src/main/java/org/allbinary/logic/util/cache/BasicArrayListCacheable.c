@@ -24,6 +24,7 @@ void BasicArrayListCacheable_register(void) {
     }
     registered = true;
     java_register_class("BasicArrayListCacheable", "BasicArrayListD");
+    java_register_method("BasicArrayListCacheable", "<new>", (void*) BasicArrayListCacheable_new);
     java_register_method("BasicArrayListCacheable", "getKey", (void*) BasicArrayListCacheable_getKey);
 }
 
@@ -40,6 +41,6 @@ BasicArrayListCacheable* BasicArrayListCacheable_new(void) {
 
 
 void* BasicArrayListCacheable_getKey(BasicArrayListCacheable* this) {
-        return StringUtil_getInstance()->EMPTY_STRING;
+        return JAVA_BOX(StringUtil_getInstance()->EMPTY_STRING);
 }
 

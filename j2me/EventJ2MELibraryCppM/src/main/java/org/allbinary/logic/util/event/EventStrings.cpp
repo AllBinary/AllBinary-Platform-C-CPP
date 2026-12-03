@@ -69,7 +69,6 @@ EventStrings* EventStrings::instance = EventStrings::instance_owner();
                         
                         
                         return EventStrings::instance;
-    
 }
 
 

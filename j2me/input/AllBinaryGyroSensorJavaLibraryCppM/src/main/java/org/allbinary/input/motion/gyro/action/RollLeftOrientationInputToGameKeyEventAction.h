@@ -69,6 +69,7 @@ class RollLeftOrientationInputToGameKeyEventAction: public GameKeyCompleteMotion
 
 private: RollLeftOrientationInputToGameKeyEventAction();
 
+
 };
 
             

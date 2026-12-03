@@ -51,6 +51,11 @@
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif
 
+// Java anonymous class new Processor() { ... }
+typedef struct ProgressCanvas_Anon1 ProgressCanvas_Anon1;
+static void* ProgressCanvas_Anon1_alloc(void* outer_this);
+static void* ProgressCanvas_Anon1_initFields(void* java_self);
+
 
 
 
@@ -136,17 +141,7 @@ static void ProgressCanvas_initFields(ProgressCanvas* this) {
     this->background = true;
     this->paintable = this->GAUGE_PAINTABLE;
     this->inProgress = false;
-    this->IN_GAME_PROCESSOR = Processor_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-        this->pathFindingThreadPool = PathFindingThreadPool_getInstance();
-        
-
-    // throws Exception
-    void ProgressCanvas_process(ProgressCanvas* this) {
-            ThreadPool_runAPriorityTask(this->base.base.base.base.pathFindingThreadPool);
-    }
-#endif
-;
+    this->IN_GAME_PROCESSOR = ({ void* java_anon_new = ProgressCanvas_Anon1_alloc(this); Processor_init((Processor*) java_anon_new); ProgressCanvas_Anon1_initFields(java_anon_new); });
     this->inGameProcessor = Processor_getInstance();
     this->progressEndListener = (ProgressEndListener_staticInit(), ProgressEndListener_instance);
     this->backgroundLabel = "Background AI Game Loading...";
@@ -330,5 +325,47 @@ void ProgressCanvas_setBackground(ProgressCanvas* this, bool background) {
 
 bool ProgressCanvas_isBackground(ProgressCanvas* this) {
         return this->background;
+}
+
+struct ProgressCanvas_Anon1 {
+    Processor base;
+    void* outer_this;
+    ThreadPool* pathFindingThreadPool;
+};
+
+static void ProgressCanvas_Anon1_process(void* java_self);
+
+static void ProgressCanvas_Anon1_process(void* java_self) {
+    ProgressCanvas_Anon1* java_anon = java_self;
+    (void) java_anon;
+    ProgressCanvas* this = java_anon->outer_this;
+    (void) this;
+            JAVA_CALL(java_anon->pathFindingThreadPool, runAPriorityTask);
+}
+
+static void ProgressCanvas_Anon1_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("ProgressCanvas_Anon1", "Processor");
+    java_register_method("ProgressCanvas_Anon1", "process", (void*) ProgressCanvas_Anon1_process);
+}
+
+static void* ProgressCanvas_Anon1_alloc(void* outer_this) {
+    ProgressCanvas_Anon1_register();
+    ProgressCanvas_Anon1* java_anon = java_object_alloc(sizeof(ProgressCanvas_Anon1), "ProgressCanvas_Anon1");
+    java_anon->outer_this = outer_this;
+    return java_anon;
+}
+
+static void* ProgressCanvas_Anon1_initFields(void* java_self) {
+    ProgressCanvas_Anon1* java_anon = java_self;
+    (void) java_anon;
+    ProgressCanvas* this = java_anon->outer_this;
+    (void) this;
+    java_anon->pathFindingThreadPool = PathFindingThreadPool_getInstance();
+    return java_anon;
 }
 

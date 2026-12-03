@@ -52,7 +52,11 @@ class Graphics;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/font/MyFontProcessor.h"
+#if !__has_include("org/allbinary/graphics/font/UpdateMyFontInterface.h") && __has_include("UpdateMyFontInterface.h")
+#include "UpdateMyFontInterface.h"
+#else
 class UpdateMyFontInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -65,6 +69,7 @@ class UpdateMyFontProcessor: public MyFontProcessor {
 public: UpdateMyFontProcessor(UpdateMyFontInterface* keyValueDrawCharArray);
 
     public: void process(Graphics* graphics);
+
 
 };
 

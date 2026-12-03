@@ -19,6 +19,7 @@ void AvianUtil_register(void) {
     }
     registered = true;
     java_register_class("AvianUtil", nullptr);
+    java_register_method("AvianUtil", "<new>", (void*) AvianUtil_new);
 }
 
 void AvianUtil_init(AvianUtil* this) {

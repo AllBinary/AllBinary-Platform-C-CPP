@@ -89,4 +89,5 @@ void CollidableAlwaysPickupNeverCollideBehavior_staticInit(void);
 void CollidableAlwaysPickupNeverCollideBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIOR_H

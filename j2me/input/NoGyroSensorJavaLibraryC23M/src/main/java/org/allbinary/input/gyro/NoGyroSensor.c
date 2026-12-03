@@ -23,6 +23,7 @@ void NoGyroSensor_register(void) {
     }
     registered = true;
     java_register_class("NoGyroSensor", "AllBinaryOrientationSensor");
+    java_register_method("NoGyroSensor", "<new>", (void*) NoGyroSensor_new);
     java_register_method("NoGyroSensor", "getOrientation", (void*) NoGyroSensor_getOrientation);
     java_register_method("NoGyroSensor", "onSensorChange", (void*) NoGyroSensor_onSensorChange);
 }

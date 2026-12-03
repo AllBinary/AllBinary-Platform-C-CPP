@@ -67,6 +67,7 @@ void ImageCache_register(void) {
     }
     registered = true;
     java_register_class("ImageCache", "ImageCacheBase");
+    java_register_method("ImageCache", "<new>", (void*) ImageCache_new);
     java_register_method("ImageCache", "addListener", (void*) ImageCache_addListener);
     java_register_method("ImageCache", "getIndex", (void*) ImageCache_getIndex);
     java_register_method("ImageCache", "get", (void*) ImageCache_get);
@@ -116,15 +117,15 @@ int32_t ImageCache_getIndex(ImageCache* this, void* key) {
 
 // throws Exception
 Image* ImageCache_get(ImageCache* this, const char* caller, int32_t width, int32_t height) {
-        int32_t foundIndex = ImageCacheBase_getIndexWH(this, width, height);
-        Image* image = ImageCacheBase_getFromAvailable(this, foundIndex, width, height);
+        int32_t foundIndex = ImageCacheBase_getIndexWH((void*) this, width, height);
+        Image* image = ImageCacheBase_getFromAvailable((void*) this, foundIndex, width, height);
         if (image == (NullImage_staticInit(), NullImage_NULL_IMAGE)) {
             this->base.volume += width * height;
             if (this->base.volume > 32000) {
                 TsUtil_gc(this->tsUtil);
                 this->base.volume = 0;
             }
-            image = ImageCacheBase_createImage(this, caller, width, height);
+            image = ImageCacheBase_createImage((void*) this, caller, width, height);
             int32_t* widths = this->base.widths;
             if (this->base.nextIndex > java_array_length(widths) - 1) {
                 if (foundIndex == -1) {
@@ -133,7 +134,7 @@ Image* ImageCache_get(ImageCache* this, const char* caller, int32_t width, int32
                     this->base.heights[this->base.nextIndex] = height;
                     this->base.nextIndex++;
                 }
-                JAVA_CALL(this->base.listOfList[foundIndex], add, image);
+                ((bool (*)(const void*, ...)) java_method_of((this->base.listOfList[foundIndex]), "add"))((this->base.listOfList[foundIndex]), image);
             }
         }
         return image;
@@ -142,7 +143,7 @@ Image* ImageCache_get(ImageCache* this, const char* caller, int32_t width, int32
 
 // throws Exception
 Image* ImageCache_getWithKey(ImageCache* this, void* key) {
-        Image* image = ImageCacheBase_getImage(this, key);
+        Image* image = ImageCacheBase_getImage((void*) this, key);
         if (image == (NullImage_staticInit(), NullImage_NULL_IMAGE)) {
             ResourceUtil* resourceUtil = ResourceUtil_getInstance();
             InputStream* resourceInputStream = ResourceUtil_getResourceAsStream(resourceUtil, ((const char*) key));
@@ -150,7 +151,7 @@ Image* ImageCache_getWithKey(ImageCache* this, void* key) {
                 java_throw(java_exception_new("RuntimeException", java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Image resource is not available for key: "), StringUtil_toString(StringUtil_getInstance(), key)))));
             }
             JAVA_TRY {
-                image = ImageCacheBase_createImageFromInputStream(this, key, resourceInputStream);
+                image = ImageCacheBase_createImageFromInputStream((void*) this, key, resourceInputStream);
             } JAVA_CATCH(Exception, e) {
                 LogUtil_put(this->base.logUtil, "Exception: Trying Again After GC", this, this->commonStrings->GET, e);
                 LogUtil_putF(this->base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "InputStream: "), StringUtil_toString(StringUtil_getInstance(), resourceInputStream))), this, this->commonStrings->GET);
@@ -158,7 +159,7 @@ Image* ImageCache_getWithKey(ImageCache* this, void* key) {
                 TsUtil_gc(this->tsUtil);
                 LogUtil_putF(this->base.logUtil, Memory_getInfo(), this, this->commonStrings->GET);
                 java_sleep(100);
-                image = ImageCacheBase_createImageFromInputStream(this, key, resourceInputStream);
+                image = ImageCacheBase_createImageFromInputStream((void*) this, key, resourceInputStream);
             } JAVA_END_TRY;
             if (J2MEUtil_isHTML()) {
             } else {

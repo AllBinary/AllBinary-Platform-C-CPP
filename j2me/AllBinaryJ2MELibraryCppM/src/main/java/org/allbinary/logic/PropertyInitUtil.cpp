@@ -86,7 +86,6 @@ logUtil->putF(JavaString::valueOf((new StringMaker())->append("PropertyInitUtil:
                         
                         
                         return PropertyInitUtil::instance;
-    
 }
 
 

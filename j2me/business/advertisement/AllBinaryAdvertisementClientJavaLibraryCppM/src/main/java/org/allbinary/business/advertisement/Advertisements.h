@@ -56,7 +56,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AdvertisementProcessorInterface;
+        #if !__has_include("org/allbinary/business/advertisement/AdvertisementProcessorInterface.h") && __has_include("AdvertisementProcessorInterface.h")
+#include "AdvertisementProcessorInterface.h"
+#else
+class AdvertisementProcessorInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

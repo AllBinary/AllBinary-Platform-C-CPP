@@ -50,4 +50,5 @@ void CharacterSetData_staticInit(void);
 void CharacterSetData_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_JAVA_CHARACTERS_CHARACTERSETDATA_H

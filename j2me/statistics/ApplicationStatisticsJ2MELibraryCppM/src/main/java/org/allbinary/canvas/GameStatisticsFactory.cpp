@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/canvas/BaseGameStatistics.h"
+        #if __has_include("org/allbinary/canvas/BaseGameStatistics.h")
+#include "org/allbinary/canvas/BaseGameStatistics.h"
+#elif __has_include("BaseGameStatistics.h")
+#include "BaseGameStatistics.h"
+#endif
 //ActualPlatform
 
 GameStatisticsFactory::GameStatisticsFactory() : stringBuffer(new StringMaker()) {
@@ -71,7 +75,6 @@ GameStatisticsFactory* GameStatisticsFactory::instance = GameStatisticsFactory::
                         
                         
                         return GameStatisticsFactory::instance;
-    
 }
 
 
@@ -100,7 +103,6 @@ this->stringBuffer->append(string);
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(BaseGameStatistics::toString())->append(JavaString::valueOf(this->stringBuffer)));;
-    
 }
 
 

@@ -73,6 +73,7 @@ class AccelerometerSensorUpdateProcessor: public Processor {
             
     public: void process();
 
+
 };
 
             

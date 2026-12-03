@@ -21,6 +21,7 @@ void MotionRecognizer_register(void) {
     }
     registered = true;
     java_register_class("MotionRecognizer", nullptr);
+    java_register_method("MotionRecognizer", "<new>", (void*) MotionRecognizer_new);
     java_register_method("MotionRecognizer", "processStartMotionEvent", (void*) MotionRecognizer_processStartMotionEvent);
     java_register_method("MotionRecognizer", "processEndMotionEvent", (void*) MotionRecognizer_processEndMotionEvent);
     java_register_method("MotionRecognizer", "processDraggedMotionEvent", (void*) MotionRecognizer_processDraggedMotionEvent);

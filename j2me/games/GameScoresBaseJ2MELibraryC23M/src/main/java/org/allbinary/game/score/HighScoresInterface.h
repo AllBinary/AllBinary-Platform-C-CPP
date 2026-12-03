@@ -55,6 +55,7 @@ static inline bool HighScoresInterface_isBestScore(void* this, HighScore* newHig
     return ((__typeof__(((HighScoresInterface*) nullptr)->isBestScore)) java_method_of(this, "isBestScore"))(this, newHighScore);
 }
 
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif

@@ -87,4 +87,5 @@ void GameScrollMenuPaintable_staticInit(void);
 void GameScrollMenuPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PAINT_GAMESCROLLMENUPAINTABLE_H

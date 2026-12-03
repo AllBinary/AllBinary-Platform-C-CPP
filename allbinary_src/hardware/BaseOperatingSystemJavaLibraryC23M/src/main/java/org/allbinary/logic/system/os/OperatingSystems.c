@@ -24,6 +24,7 @@ void OperatingSystems_register(void) {
     }
     registered = true;
     java_register_class("OperatingSystems", nullptr);
+    java_register_method("OperatingSystems", "<new>", (void*) OperatingSystems_new);
     java_register_method("OperatingSystems", "isUnknownSpecificOSAllowed", (void*) OperatingSystems_isUnknownSpecificOSAllowed);
     java_register_method("OperatingSystems", "setUnknownSpecificOSAllowed", (void*) OperatingSystems_setUnknownSpecificOSAllowed);
 }

@@ -28,10 +28,11 @@
 typedef struct GeographicMapCellHistoryProgressBase GeographicMapCellHistoryProgressBase;
 typedef struct GeographicMapCellHistory GeographicMapCellHistory;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapCellHistoryProgress GeographicMapCellHistoryProgress;
 struct GeographicMapCellHistoryProgress {
@@ -60,3 +61,16 @@ void GeographicMapCellHistoryProgress_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLHISTORYPROGRESS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLHISTORYPROGRESS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLHISTORYPROGRESS_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h"
+
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLHISTORYPROGRESS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

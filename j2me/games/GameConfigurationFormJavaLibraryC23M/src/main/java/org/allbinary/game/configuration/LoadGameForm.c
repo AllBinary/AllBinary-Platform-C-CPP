@@ -87,18 +87,18 @@ LoadGameForm* LoadGameForm_new(CommandListener* commandListener, const char* tit
 
 void LoadGameForm_initCommands(LoadGameForm* this, CommandListener* cmdListener) {
         GameCommandsFactory* gameCommandsFactory = GameCommandsFactory_getInstance();
-        CommandForm_removeAllCommands(this);
-        CommandForm_addCommand(this, gameCommandsFactory->LOAD_FILE);
-        CommandForm_addCommand(this, gameCommandsFactory->DELETE_FILE);
-        CommandForm_addCommand(this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
-        Displayable_setCommandListener(this, cmdListener);
+        CommandForm_removeAllCommands((void*) this);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->LOAD_FILE);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->DELETE_FILE);
+        CommandForm_addCommand((void*) this, gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS);
+        Displayable_setCommandListener((void*) this, cmdListener);
 }
 
 
 // throws Exception
 void LoadGameForm_update(LoadGameForm* this) {
         BasicArrayList* list = BasicPersitance_getIds(GamePersistanceSingleton_getInstance());
-        Form_deleteAll(this);
+        Form_deleteAll((void*) this);
         if (BasicArrayList_size(list) > 0) {
             LoadGameForm_add(this, list, "Select A Saved Game", (Choice_staticInit(), Choice_EXCLUSIVE));
             this->areChoices = true;
@@ -135,7 +135,7 @@ static ChoiceGroup* LoadGameForm_getChoiceGroup(LoadGameForm* this, BasicArrayLi
 
 int32_t LoadGameForm_getSelectedId(LoadGameForm* this) {
         if (this->areChoices) {
-            ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get(this, 0));
+            ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get((void*) this, 0));
             return ChoiceGroup_getSelectedIndex(choiceGroup);
         } else {
             return -1;
@@ -145,7 +145,7 @@ int32_t LoadGameForm_getSelectedId(LoadGameForm* this) {
 
 int32_t LoadGameForm_getSelectedText(LoadGameForm* this) {
         if (this->areChoices) {
-            ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get(this, 0));
+            ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get((void*) this, 0));
             int32_t value = ((int32_t) (java_string_of(ChoiceGroup_getString(choiceGroup, ChoiceGroup_getSelectedIndex(choiceGroup)))));
             return value;
         } else {

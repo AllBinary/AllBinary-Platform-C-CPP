@@ -24,6 +24,7 @@ void CompleteMotionGestureInputToGameMotionGestureInput_register(void) {
     }
     registered = true;
     java_register_class("CompleteMotionGestureInputToGameMotionGestureInput", nullptr);
+    java_register_method("CompleteMotionGestureInputToGameMotionGestureInput", "<new>", (void*) CompleteMotionGestureInputToGameMotionGestureInput_new);
     java_register_method("CompleteMotionGestureInputToGameMotionGestureInput", "init", (void*) CompleteMotionGestureInputToGameMotionGestureInput_initMethod);
 }
 

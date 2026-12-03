@@ -68,6 +68,7 @@ public: CommandTextItem(Command* command, int32_t layout, std::string altText, B
 
     public: Command* getCommand();
 
+
 };
 
             

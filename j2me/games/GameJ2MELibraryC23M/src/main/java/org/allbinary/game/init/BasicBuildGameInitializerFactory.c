@@ -24,6 +24,7 @@ void BasicBuildGameInitializerFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicBuildGameInitializerFactory", nullptr);
+    java_register_method("BasicBuildGameInitializerFactory", "<new>", (void*) BasicBuildGameInitializerFactory_new);
     java_register_method("BasicBuildGameInitializerFactory", "getInstance", (void*) BasicBuildGameInitializerFactory_getInstance);
 }
 

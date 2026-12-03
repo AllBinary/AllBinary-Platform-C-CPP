@@ -36,13 +36,7 @@ typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct AngleInfo AngleInfo;
 typedef struct ImageModifierUtil ImageModifierUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 #include "org/allbinary/animation/RotationAnimation.h"
-#if __has_include("org/allbinary/media/image/ImageModifierUtil.h")
-#include "org/allbinary/media/image/ImageModifierUtil.h"
-#endif
 
 typedef struct ImageArrayBaseRotationAnimation ImageArrayBaseRotationAnimation;
 struct ImageArrayBaseRotationAnimation {
@@ -201,6 +195,13 @@ void ImageArrayBaseRotationAnimation_finalize(ImageArrayBaseRotationAnimation* t
 void ImageArrayBaseRotationAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArrayBaseRotationAnimation_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/media/image/ImageModifierUtil.h")
+#include "org/allbinary/media/image/ImageModifierUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYBASEROTATIONANIMATION_H

@@ -46,7 +46,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/analog/AnalogLocationInput.h"
+        #if __has_include("org/allbinary/game/input/analog/AnalogLocationInput.h")
+#include "org/allbinary/game/input/analog/AnalogLocationInput.h"
+#elif __has_include("AnalogLocationInput.h")
+#include "AnalogLocationInput.h"
+#endif
 
 auto AnalogLocationInputFactory::instance_owner() -> AnalogLocationInputFactory* { static std::unique_ptr<AnalogLocationInputFactory> value(new AnalogLocationInputFactory()); return value.get(); }
 AnalogLocationInputFactory* AnalogLocationInputFactory::instance = AnalogLocationInputFactory::instance_owner();
@@ -59,7 +63,6 @@ AnalogLocationInputFactory* AnalogLocationInputFactory::instance = AnalogLocatio
                         
                         
                         return AnalogLocationInputFactory::instance;
-    
 }
 
 
@@ -81,7 +84,7 @@ AnalogLocationInputFactory::AnalogLocationInputFactory() : list(new BasicArrayLi
                                     }
                                 
 
-                        if(analogLocationInput == AnalogLocationInput::NULL_ANALOG_LOCATION_INPUT)
+                        if((dynamic_cast<const void*>(analogLocationInput) == dynamic_cast<const void*>(AnalogLocationInput::NULL_ANALOG_LOCATION_INPUT)))
                         
                                     {
                                     analogLocationInput= new AnalogLocationInput(playerInputId);
@@ -102,7 +105,6 @@ this->list->add(analogLocationInput);
                         
                         
                         return dynamic_cast<AnalogLocationInput*>(this->list->get(playerInputId));
-    
 }
 
 
@@ -114,7 +116,6 @@ this->list->add(analogLocationInput);
                         
                         
                         return this->list;
-    
 }
 
 

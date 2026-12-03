@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/scroller/HorizontalScreenPatrolAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/scroller/HorizontalScreenPatrolAI.h")
+#include "org/allbinary/game/ag/ai/scroller/HorizontalScreenPatrolAI.h"
+#elif __has_include("HorizontalScreenPatrolAI.h")
+#include "HorizontalScreenPatrolAI.h"
+#endif
 
 
 HorizontalScreenPatrolFiringAIFactory::HorizontalScreenPatrolFiringAIFactory() {
@@ -87,7 +91,6 @@ HorizontalScreenPatrolFiringAIFactory::HorizontalScreenPatrolFiringAIFactory() {
                         
                         
                         return new HorizontalScreenPatrolAI(hashtable, ownerLayerInterface, gameInput);
-    
 }
 
 

@@ -34,6 +34,7 @@ void CommonSeps_register(void) {
     }
     registered = true;
     java_register_class("CommonSeps", nullptr);
+    java_register_method("CommonSeps", "<new>", (void*) CommonSeps_new);
 }
 
 static void CommonSeps_initFields(CommonSeps* this) {

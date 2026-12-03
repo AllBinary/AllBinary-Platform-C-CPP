@@ -88,7 +88,6 @@ StreamUtil* StreamUtil::instance = StreamUtil::instance_owner();
                         
                         
                         return StreamUtil::instance;
-    
 }
 
 
@@ -132,7 +131,6 @@ outputStream->write(buffer, 0, len);
                         
                         
                         return outputStream;
-    
 }
 
 
@@ -163,7 +161,6 @@ outputStream->write(buffer, 0, len);
                         
                         
                         return outputStream->toByteArray();;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -201,7 +198,6 @@ outputStream->write(buffer, 0, len);
                         
                         
                         return true;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -218,7 +214,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->CLOSE, &e);
                         
                         
                         return false;
-    
 }
 
 }

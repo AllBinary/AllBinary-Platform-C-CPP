@@ -38,6 +38,7 @@ void MakeCountedPartsSingletonArrayFactory_register(void) {
     }
     registered = true;
     java_register_class("MakeCountedPartsSingletonArrayFactory", nullptr);
+    java_register_method("MakeCountedPartsSingletonArrayFactory", "<new>", (void*) MakeCountedPartsSingletonArrayFactory_new);
     java_register_method("MakeCountedPartsSingletonArrayFactory", "getUpdated", (void*) MakeCountedPartsSingletonArrayFactory_getUpdated);
 }
 

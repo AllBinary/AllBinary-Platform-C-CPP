@@ -54,9 +54,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionFactoryInterface.h"
+#elif __has_include("GeographicMapCellPositionFactoryInterface.h")
+#include "GeographicMapCellPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#elif __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#endif
 
 
 SimpleGeographicMapCellPositionFactory::SimpleGeographicMapCellPositionFactory() {
@@ -72,7 +84,6 @@ GeographicMapCellPosition* SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPH
                         
                         
                         return new GeographicMapCellPosition(i_column, i_row, columns, rows, width, height);
-    
 }
 
 

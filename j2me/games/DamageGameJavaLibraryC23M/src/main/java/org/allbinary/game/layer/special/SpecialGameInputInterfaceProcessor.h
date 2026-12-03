@@ -28,9 +28,6 @@
 typedef struct SpecialGameInputInterface SpecialGameInputInterface;
 typedef struct GameInputProcessor GameInputProcessor;
 #include "org/allbinary/game/input/GameInputProcessor.h"
-#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
-#include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
-#endif
 
 typedef struct SpecialGameInputInterfaceProcessor SpecialGameInputInterfaceProcessor;
 struct SpecialGameInputInterfaceProcessor {
@@ -66,6 +63,10 @@ void SpecialGameInputInterfaceProcessor_init(SpecialGameInputInterfaceProcessor*
 void SpecialGameInputInterfaceProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SpecialGameInputInterfaceProcessor_register(void);
+
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
+#include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALGAMEINPUTINTERFACEPROCESSOR_H

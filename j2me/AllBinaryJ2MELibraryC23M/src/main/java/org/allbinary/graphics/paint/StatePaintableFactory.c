@@ -22,6 +22,7 @@ void StatePaintableFactory_register(void) {
     }
     registered = true;
     java_register_class("StatePaintableFactory", nullptr);
+    java_register_method("StatePaintableFactory", "<new>", (void*) StatePaintableFactory_new);
 }
 
 void StatePaintableFactory_init(StatePaintableFactory* this) {

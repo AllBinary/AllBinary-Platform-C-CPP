@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/destroy/event/DestroyedEvent.h"
+        #if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEvent.h")
+#include "org/allbinary/game/combat/destroy/event/DestroyedEvent.h"
+#elif __has_include("DestroyedEvent.h")
+#include "DestroyedEvent.h"
+#endif
 
 //Interface - declared in the header
 

@@ -55,6 +55,7 @@ void StupidTimer_register(void) {
     }
     registered = true;
     java_register_class("StupidTimer", nullptr);
+    java_register_method("StupidTimer", "<new>", (void*) StupidTimer_new);
     java_register_method("StupidTimer", "visitBool", (void*) StupidTimer_visitBool);
     java_register_method("StupidTimer", "visit", (void*) StupidTimer_visit);
     java_register_method("StupidTimer", "stopWaiting", (void*) StupidTimer_stopWaiting);
@@ -80,7 +81,7 @@ StupidTimer* StupidTimer_new(void) {
 
 
 static bool StupidTimer_visitBool(StupidTimer* this, Visitor* visitorInterface) {
-        bool result = ((bool) Visitor_visit(visitorInterface, this->nullUtil->NULL_OBJECT));
+        bool result = ((bool) java_unbox_int64(Visitor_visit(visitorInterface, this->nullUtil->NULL_OBJECT)));
         bool result2 = Boolean_booleanValue(result);
         return result2;
 }

@@ -27,6 +27,7 @@ void ScrollMapEventHandler_register(void) {
     }
     registered = true;
     java_register_class("ScrollMapEventHandler", "BasicEventHandler");
+    java_register_method("ScrollMapEventHandler", "<new>", (void*) ScrollMapEventHandler_new);
     java_register_method("ScrollMapEventHandler", "process", (void*) ScrollMapEventHandler_process);
 }
 

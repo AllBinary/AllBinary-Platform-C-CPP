@@ -18,6 +18,7 @@ void Deprecated_register(void) {
     }
     registered = true;
     java_register_class("Deprecated", nullptr);
+    java_register_method("Deprecated", "<new>", (void*) Deprecated_new);
 }
 
 void Deprecated_init(Deprecated* this) {

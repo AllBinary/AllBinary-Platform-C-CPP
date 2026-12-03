@@ -88,8 +88,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/CommandTextItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/CommandTextItem.h")
+#include "org/allbinary/graphics/form/item/CommandTextItem.h"
+#elif __has_include("CommandTextItem.h")
+#include "CommandTextItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#elif __has_include("ABCustomItem.h")
+#include "ABCustomItem.h"
+#endif
 
 
 CommandTextItemArrayFactory::CommandTextItemArrayFactory(Visitor* visitorInterface) : list(new BasicArrayListD()){
@@ -134,7 +142,7 @@ this->list->clear();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -172,7 +180,7 @@ this->list->add(textItem);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size2; index++)
         {
@@ -187,7 +195,6 @@ textItemArray[index]= dynamic_cast<ABCustomItem*>(this->list->objectArray[index]
                         
                         
                         return textItemArray;
-    
 }
 
 

@@ -23,6 +23,7 @@ void MotionGestureConfigurationFactory_register(void) {
     }
     registered = true;
     java_register_class("MotionGestureConfigurationFactory", nullptr);
+    java_register_method("MotionGestureConfigurationFactory", "<new>", (void*) MotionGestureConfigurationFactory_new);
 }
 
 

@@ -36,6 +36,7 @@ void AnimationFactoryInitializationVisitor_register(void) {
     }
     registered = true;
     java_register_class("AnimationFactoryInitializationVisitor", nullptr);
+    java_register_method("AnimationFactoryInitializationVisitor", "<new>", (void*) AnimationFactoryInitializationVisitor_new);
     java_register_method("AnimationFactoryInitializationVisitor", "visit", (void*) AnimationFactoryInitializationVisitor_visit);
     java_register_method("AnimationFactoryInitializationVisitor", "toString", (void*) AnimationFactoryInitializationVisitor_toString);
 }

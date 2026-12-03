@@ -43,4 +43,5 @@ static inline void DestroyedEventListenerInterface_onDestroyed(void* this, Destr
 #define DestroyedEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEDEVENTLISTENERINTERFACE_H

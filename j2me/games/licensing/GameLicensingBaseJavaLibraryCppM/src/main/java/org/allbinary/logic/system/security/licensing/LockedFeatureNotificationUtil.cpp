@@ -80,7 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/licensing/LicenseStrings.h"
+        #if __has_include("org/allbinary/logic/system/security/licensing/LicenseStrings.h")
+#include "org/allbinary/logic/system/security/licensing/LicenseStrings.h"
+#elif __has_include("LicenseStrings.h")
+#include "LicenseStrings.h"
+#endif
 
 
 LockedFeatureNotificationUtil::LockedFeatureNotificationUtil() : gameNotificationEvent(new GameNotificationEvent(this, LicenseStrings::getInstance()->LOCKED, SmallIntegerSingletonFactory::getInstance()->getAt(3), BasicColorFactory::getInstance()->RED, BooleanFactory::getInstance()->FALSE)) {
@@ -96,7 +100,6 @@ LockedFeatureNotificationUtil* LockedFeatureNotificationUtil::instance = LockedF
                         
                         
                         return LockedFeatureNotificationUtil::instance;
-    
 }
 
 

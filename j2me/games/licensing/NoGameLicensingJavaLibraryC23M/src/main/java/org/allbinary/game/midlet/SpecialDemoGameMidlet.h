@@ -252,4 +252,5 @@ void SpecialDemoGameMidlet_staticInit(void);
 void SpecialDemoGameMidlet_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_SPECIALDEMOGAMEMIDLET_H

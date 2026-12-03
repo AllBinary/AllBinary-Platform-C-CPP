@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#elif __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#endif
 
 Object* BasicTouchInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -99,7 +103,6 @@ Object* BasicTouchInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<BasicTouchInputFactory*>(BasicTouchInputFactory::instance);
-    
 }
 
 
@@ -193,7 +196,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(CommonLabels
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -214,7 +217,6 @@ touchButtonInput->update(inputToGameKeyMapping);
                         
                         
                         return this->list;
-    
 }
 
 

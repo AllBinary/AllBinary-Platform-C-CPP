@@ -56,10 +56,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameKeyFactory.h"
+        #if __has_include("org/allbinary/game/input/GameKeyFactory.h")
+#include "org/allbinary/game/input/GameKeyFactory.h"
+#elif __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"
+#elif __has_include("GameKey.h")
+#include "GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 
 auto J2MEKeyFactory::instance_owner() -> J2MEKeyFactory* { static std::unique_ptr<J2MEKeyFactory> value(new J2MEKeyFactory()); return value.get(); }
 J2MEKeyFactory* J2MEKeyFactory::instance = J2MEKeyFactory::instance_owner();
@@ -72,7 +88,6 @@ J2MEKeyFactory* J2MEKeyFactory::instance = J2MEKeyFactory::instance_owner();
                         
                         
                         return J2MEKeyFactory::instance;
-    
 }
 
 
@@ -93,7 +108,7 @@ J2MEKeyFactory::J2MEKeyFactory() : gameKeyFactory(GameKeyFactory::getInstance())
 
 
 
-
+        
                         for (
     int32_t index = gameKeyArray.size();--index >= 0; )
         {
@@ -106,7 +121,7 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
 
     auto J2MEKeyFactory::isSubmission(Input* input) -> bool{
 
-                        if(input == this->gameKeyFactory->FIRE)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(this->gameKeyFactory->FIRE)))
                         
                                     {
                                     
@@ -116,7 +131,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -127,13 +141,12 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 
     auto J2MEKeyFactory::isDelete(Input* input) -> bool{
 
-                        if(input == this->gameKeyFactory->GAME_D)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(this->gameKeyFactory->GAME_D)))
                         
                                     {
                                     
@@ -143,7 +156,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -154,7 +166,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 
@@ -166,13 +177,12 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 
     auto J2MEKeyFactory::isUp(Input* input) -> bool{
 
-                        if(input == this->gameKeyFactory->UP)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(this->gameKeyFactory->UP)))
                         
                                     {
                                     
@@ -182,7 +192,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -193,13 +202,12 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 
     auto J2MEKeyFactory::isDown(Input* input) -> bool{
 
-                        if(input == this->gameKeyFactory->DOWN)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(this->gameKeyFactory->DOWN)))
                         
                                     {
                                     
@@ -209,7 +217,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -220,13 +227,12 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 
     auto J2MEKeyFactory::isLeft(Input* input) -> bool{
 
-                        if(input == this->gameKeyFactory->LEFT)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(this->gameKeyFactory->LEFT)))
                         
                                     {
                                     
@@ -236,7 +242,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -247,13 +252,12 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 
     auto J2MEKeyFactory::isRight(Input* input) -> bool{
 
-                        if(input == this->gameKeyFactory->RIGHT)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(this->gameKeyFactory->RIGHT)))
                         
                                     {
                                     
@@ -263,7 +267,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -274,13 +277,12 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 
     auto J2MEKeyFactory::isEnter(Input* input) -> bool{
 
-                        if(input == this->gameKeyFactory->FIRE)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(this->gameKeyFactory->FIRE)))
                         
                                     {
                                     
@@ -290,7 +292,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -301,7 +302,6 @@ inputFactory->add(gameKeyArray[index]->getId(), gameKeyArray[index]);
                         
                         
                         return false;
-    
 }
 
 

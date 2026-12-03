@@ -28,9 +28,6 @@
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct Shader Shader;
 struct Shader {
@@ -47,6 +44,10 @@ void Shader_init(Shader* this);
 void Shader_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Shader_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADER_H

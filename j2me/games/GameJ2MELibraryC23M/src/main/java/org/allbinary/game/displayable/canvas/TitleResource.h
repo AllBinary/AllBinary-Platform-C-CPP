@@ -41,4 +41,5 @@ void TitleResource_staticInit(void);
 void TitleResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_TITLERESOURCE_H

@@ -28,6 +28,7 @@ void AnimationFactoryImageScaleUtil_register(void) {
     }
     registered = true;
     java_register_class("AnimationFactoryImageScaleUtil", nullptr);
+    java_register_method("AnimationFactoryImageScaleUtil", "<new>", (void*) AnimationFactoryImageScaleUtil_new);
     java_register_method("AnimationFactoryImageScaleUtil", "createImage", (void*) AnimationFactoryImageScaleUtil_createImage);
     java_register_method("AnimationFactoryImageScaleUtil", "processAdjust", (void*) AnimationFactoryImageScaleUtil_processAdjust);
 }

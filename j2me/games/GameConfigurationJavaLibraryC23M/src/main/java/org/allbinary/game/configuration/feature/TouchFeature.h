@@ -57,4 +57,5 @@ void TouchFeature_staticInit(void);
 void TouchFeature_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_TOUCHFEATURE_H

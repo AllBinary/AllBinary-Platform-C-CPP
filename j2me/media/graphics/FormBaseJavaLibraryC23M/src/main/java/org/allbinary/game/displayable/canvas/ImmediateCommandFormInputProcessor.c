@@ -59,10 +59,10 @@ ImmediateCommandFormInputProcessor* ImmediateCommandFormInputProcessor_new(Basic
 // synchronized
 void ImmediateCommandFormInputProcessor_onPressGameKeyEvent(ImmediateCommandFormInputProcessor* this, GameKeyEvent* gameKeyEvent) {
         JAVA_TRY {
-            PlayerGameInput_onPressGameKeyEvent((&this->base), gameKeyEvent);
+            PlayerGameInput_onPressGameKeyEvent((void*) (&this->base), gameKeyEvent);
             if (TimeDelayHelper_isTimeTNT(this->timeHelper)) {
-                CommandFormInputProcessor_processInputList(this);
-                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas(this));
+                CommandFormInputProcessor_processInputList((void*) this);
+                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas((void*) this));
             }
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.base.base.logUtil, this->base.base.base.base.commonStrings->EXCEPTION, this, this->base.base.base.gameInputStrings->ON_PRESS_GAME_KEY, e);
@@ -73,10 +73,10 @@ void ImmediateCommandFormInputProcessor_onPressGameKeyEvent(ImmediateCommandForm
 // synchronized
 void ImmediateCommandFormInputProcessor_onDownGameKeyEvent(ImmediateCommandFormInputProcessor* this, GameKeyEvent* gameKeyEvent) {
         JAVA_TRY {
-            PlayerGameInput_onDownGameKeyEvent((&this->base), gameKeyEvent);
+            PlayerGameInput_onDownGameKeyEvent((void*) (&this->base), gameKeyEvent);
             if (TimeDelayHelper_isTimeTNT(this->timeHelper)) {
-                CommandFormInputProcessor_processInputList(this);
-                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas(this));
+                CommandFormInputProcessor_processInputList((void*) this);
+                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas((void*) this));
             }
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.base.base.logUtil, this->base.base.base.base.commonStrings->EXCEPTION, this, this->base.base.base.gameInputStrings->ON_DOWN_GAME_KEY, e);
@@ -87,10 +87,10 @@ void ImmediateCommandFormInputProcessor_onDownGameKeyEvent(ImmediateCommandFormI
 // synchronized
 void ImmediateCommandFormInputProcessor_onUpGameKeyEvent(ImmediateCommandFormInputProcessor* this, GameKeyEvent* gameKeyEvent) {
         JAVA_TRY {
-            PlayerGameInput_onUpGameKeyEvent((&this->base), gameKeyEvent);
+            PlayerGameInput_onUpGameKeyEvent((void*) (&this->base), gameKeyEvent);
             if (TimeDelayHelper_isTimeTNT(this->timeHelper)) {
-                CommandFormInputProcessor_processInputList(this);
-                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas(this));
+                CommandFormInputProcessor_processInputList((void*) this);
+                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas((void*) this));
             }
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.base.base.logUtil, this->base.base.base.base.commonStrings->EXCEPTION, this, this->base.base.base.gameInputStrings->ON_UP_GAME_KEY, e);
@@ -100,10 +100,10 @@ void ImmediateCommandFormInputProcessor_onUpGameKeyEvent(ImmediateCommandFormInp
 
 void ImmediateCommandFormInputProcessor_onMotionGestureEvent(ImmediateCommandFormInputProcessor* this, MotionGestureEvent* motionGestureEvent) {
         JAVA_TRY {
-            BasicMenuInputProcessor_onMotionGestureEvent((&this->base), motionGestureEvent);
+            BasicMenuInputProcessor_onMotionGestureEvent((void*) (&this->base), motionGestureEvent);
             if (TimeDelayHelper_isTimeTNT(this->timeHelper)) {
-                CommandFormInputProcessor_processInputList(this);
-                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas(this));
+                CommandFormInputProcessor_processInputList((void*) this);
+                RepaintBehavior_onChangeRepaint(this->gameCommandCanvas->repaintBehavior, BasicMenuInputProcessor_getCanvas((void*) this));
             }
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.base.base.logUtil, this->base.base.base.base.commonStrings->EXCEPTION, this, "onMotionGestureEvent", e);

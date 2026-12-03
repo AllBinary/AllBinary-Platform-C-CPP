@@ -30,14 +30,12 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellType GeographicMapCellType;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FakeLayerManager FakeLayerManager;
 struct FakeLayerManager {
@@ -66,3 +64,20 @@ void FakeLayerManager_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_FAKELAYERMANAGER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_FAKELAYERMANAGER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_FAKELAYERMANAGER_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_FAKELAYERMANAGER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

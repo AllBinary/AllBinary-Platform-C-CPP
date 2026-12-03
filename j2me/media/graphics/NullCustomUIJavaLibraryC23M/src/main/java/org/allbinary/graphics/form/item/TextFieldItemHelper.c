@@ -18,6 +18,7 @@ void TextFieldItemHelper_register(void) {
     }
     registered = true;
     java_register_class("TextFieldItemHelper", nullptr);
+    java_register_method("TextFieldItemHelper", "<new>", (void*) TextFieldItemHelper_new);
 }
 
 void TextFieldItemHelper_init(TextFieldItemHelper* this) {

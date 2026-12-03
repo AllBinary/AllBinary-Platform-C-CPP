@@ -39,7 +39,11 @@ class BasicArrayListS;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicGeographicMapExtractedPathCacheFactory;
+        #if !__has_include("org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathCacheFactory.h") && __has_include("BasicGeographicMapExtractedPathCacheFactory.h")
+#include "BasicGeographicMapExtractedPathCacheFactory.h"
+#else
+class BasicGeographicMapExtractedPathCacheFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -63,6 +67,7 @@ private: BasicGeographicMapExtractedPathsCacheFactory();
     public: BasicArrayList* getPaths();
 
     public: void release(BasicArrayList* list);
+
 
 };
 

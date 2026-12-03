@@ -32,7 +32,7 @@ void DamageWeaponLayer_register(void) {
 void DamageWeaponLayer_init(DamageWeaponLayer* this, const char* name, RemoteInfo* remoteInfo, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition, const char* username, int32_t actorSessionId, int32_t id, int32_t multiPlayerType) {
     DamageWeaponLayer_register();
         WeaponLayer_init(&this->base, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
-        WeaponLayer_setCollidableInferface(this, CollidableDamageWeaponBehavior_new(true));
+        WeaponLayer_setCollidableInferface((void*) this, CollidableDamageWeaponBehavior_new(true));
 }
 
 DamageWeaponLayer* DamageWeaponLayer_new(const char* name, RemoteInfo* remoteInfo, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition, const char* username, int32_t actorSessionId, int32_t id, int32_t multiPlayerType) {

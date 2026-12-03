@@ -84,7 +84,6 @@ ChangedGameFeatureListener::getInstance()->add(this);
                         
                         
                         return dynamic_cast<Feature*>(Feature::hashtable->get(name));
-    
 }
 
 
@@ -102,7 +101,6 @@ Feature::hashtable->put(name, gameFeature);
                         
                         
                         return this->getName();;
-    
 }
 
 
@@ -114,7 +112,6 @@ Feature::hashtable->put(name, gameFeature);
                         
                         
                         return this->name;
-    
 }
 
 

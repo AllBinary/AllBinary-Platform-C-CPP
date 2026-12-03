@@ -35,9 +35,6 @@ typedef struct MainFeatureFactory MainFeatureFactory;
 typedef struct ResourceLoadingLevelFactory ResourceLoadingLevelFactory;
 typedef struct MyCanvas MyCanvas;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
-#if __has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h")
-#include "org/allbinary/game/configuration/event/GameInitializedEvent.h"
-#endif
 
 typedef struct GameInitializationUtil GameInitializationUtil;
 struct GameInitializationUtil {
@@ -57,6 +54,10 @@ GameInitializationUtil* GameInitializationUtil_getInstance(void);
 void GameInitializationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInitializationUtil_register(void);
+
+#if __has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h")
+#include "org/allbinary/game/configuration/event/GameInitializedEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONUTIL_H

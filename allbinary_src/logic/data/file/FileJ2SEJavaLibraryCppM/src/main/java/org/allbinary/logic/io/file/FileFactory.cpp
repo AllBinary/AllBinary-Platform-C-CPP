@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/file/AbFile.h"
+        #if __has_include("org/allbinary/logic/io/file/AbFile.h")
+#include "org/allbinary/logic/io/file/AbFile.h"
+#elif __has_include("AbFile.h")
+#include "AbFile.h"
+#endif
 
 
 FileFactory::FileFactory() {
@@ -72,7 +76,6 @@ FileFactory* FileFactory::instance = FileFactory::instance_owner();
                         
                         
                         return FileFactory::instance;
-    
 }
 
 
@@ -86,7 +89,6 @@ FileFactory* FileFactory::instance = FileFactory::instance_owner();
                         
                         
                         return AbFile::createAbFileFromRawPath(filePath);;
-    
 }
 
 
@@ -100,7 +102,6 @@ FileFactory* FileFactory::instance = FileFactory::instance_owner();
                         
                         
                         return AbFile::createAbFileWithChild(file, childFilePath);;
-    
 }
 
 
@@ -121,7 +122,6 @@ FileFactory* FileFactory::instance = FileFactory::instance_owner();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -133,7 +133,6 @@ FileFactory* FileFactory::instance = FileFactory::instance_owner();
                         
                         
                         return false;
-    
 
                         }
                             

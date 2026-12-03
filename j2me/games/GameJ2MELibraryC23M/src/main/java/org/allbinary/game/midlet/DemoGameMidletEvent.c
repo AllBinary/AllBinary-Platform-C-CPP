@@ -48,7 +48,7 @@ DemoGameMidletEvent* DemoGameMidletEvent_new(void* anyType, DemoGameMidletState*
 
 
 void DemoGameMidletEvent_initMethod(DemoGameMidletEvent* this, void* anyType) {
-        AllBinaryEventObject_setSource(this, anyType);
+        AllBinaryEventObject_setSource((void*) this, anyType);
 }
 
 

@@ -48,6 +48,7 @@ void GameMidletStateFactory_register(void) {
     }
     registered = true;
     java_register_class("GameMidletStateFactory", nullptr);
+    java_register_method("GameMidletStateFactory", "<new>", (void*) GameMidletStateFactory_new);
     java_register_method("GameMidletStateFactory", "getCurrentGameState", (void*) GameMidletStateFactory_getCurrentGameState);
     java_register_method("GameMidletStateFactory", "setCurrentGameState", (void*) GameMidletStateFactory_setCurrentGameState);
 }

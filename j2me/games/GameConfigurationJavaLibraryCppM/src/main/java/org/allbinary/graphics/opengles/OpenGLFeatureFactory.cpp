@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#elif __has_include("OpenGLFeature.h")
+#include "OpenGLFeature.h"
+#endif
 
 auto OpenGLFeatureFactory::instance_owner() -> OpenGLFeatureFactory* { static std::unique_ptr<OpenGLFeatureFactory> value(new OpenGLFeatureFactory()); return value.get(); }
 OpenGLFeatureFactory* OpenGLFeatureFactory::instance = OpenGLFeatureFactory::instance_owner();
@@ -67,7 +71,6 @@ OpenGLFeatureFactory* OpenGLFeatureFactory::instance = OpenGLFeatureFactory::ins
                         
                         
                         return OpenGLFeatureFactory::instance;
-    
 }
 
 

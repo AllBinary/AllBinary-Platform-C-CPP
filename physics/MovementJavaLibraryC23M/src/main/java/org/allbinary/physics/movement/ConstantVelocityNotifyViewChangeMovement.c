@@ -39,6 +39,7 @@ void ConstantVelocityNotifyViewChangeMovement_register(void) {
     }
     registered = true;
     java_register_class("ConstantVelocityNotifyViewChangeMovement", "Movement");
+    java_register_method("ConstantVelocityNotifyViewChangeMovement", "<new>", (void*) ConstantVelocityNotifyViewChangeMovement_new);
     java_register_method("ConstantVelocityNotifyViewChangeMovement", "init", (void*) ConstantVelocityNotifyViewChangeMovement_initMethod);
     java_register_method("ConstantVelocityNotifyViewChangeMovement", "moveOutsideRadius", (void*) ConstantVelocityNotifyViewChangeMovement_moveOutsideRadius);
     java_register_method("ConstantVelocityNotifyViewChangeMovement", "process", (void*) ConstantVelocityNotifyViewChangeMovement_process);

@@ -55,7 +55,11 @@ class Group;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CapitalEventHandler;
+        #if !__has_include("org/allbinary/game/layer/capital/event/CapitalEventHandler.h") && __has_include("CapitalEventHandler.h")
+#include "CapitalEventHandler.h"
+#else
+class CapitalEventHandler;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,8 +71,8 @@ class CapitalEventHandlerFactory
 
     private: static std::vector<CapitalEventHandler*> capitalEventHandlerArray;
 
-                    static int32_t initResult;
-                static int32_t init();
+                    static int32_t javaStaticInitResult;
+                static int32_t javaStaticInit();
             
     public: static CapitalEventHandler* getInstance(Group* groupInterface);
 

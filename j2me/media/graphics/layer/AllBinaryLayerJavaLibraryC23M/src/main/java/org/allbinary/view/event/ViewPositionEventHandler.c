@@ -38,6 +38,7 @@ void ViewPositionEventHandler_register(void) {
     }
     registered = true;
     java_register_class("ViewPositionEventHandler", "BasicEventHandler");
+    java_register_method("ViewPositionEventHandler", "<new>", (void*) ViewPositionEventHandler_new);
     java_register_method("ViewPositionEventHandler", "addListener", (void*) ViewPositionEventHandler_addListener);
     java_register_method("ViewPositionEventHandler", "removeAllListeners", (void*) ViewPositionEventHandler_removeAllListeners);
     java_register_method("ViewPositionEventHandler", "removeListener", (void*) ViewPositionEventHandler_removeListener);

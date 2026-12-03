@@ -23,6 +23,7 @@ void NumberLayersSequenceAIFactory_register(void) {
     }
     registered = true;
     java_register_class("NumberLayersSequenceAIFactory", nullptr);
+    java_register_method("NumberLayersSequenceAIFactory", "<new>", (void*) NumberLayersSequenceAIFactory_new);
     java_register_method("NumberLayersSequenceAIFactory", "getInstance", (void*) NumberLayersSequenceAIFactory_getInstance);
 }
 

@@ -46,4 +46,5 @@ void ScreenEmptyListener_staticInit(void);
 void ScreenEmptyListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_SCREENEMPTYLISTENER_H

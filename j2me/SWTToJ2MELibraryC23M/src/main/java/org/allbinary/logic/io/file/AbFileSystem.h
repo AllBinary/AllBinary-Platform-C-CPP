@@ -29,15 +29,13 @@ typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/File.h"
 #include "java/io/FileInputStream.h"
 #include "java/io/InputStream.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //SWTToJ2ME
 typedef struct AbFileSystem AbFileSystem;
@@ -71,3 +69,21 @@ void AbFileSystem_register(void);
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILESYSTEM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_FILE_ABFILESYSTEM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_FILE_ABFILESYSTEM_H_AFTER_STRUCT
+
+#include "java/io/File.h"
+#include "java/io/FileInputStream.h"
+#include "java/io/InputStream.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILESYSTEM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

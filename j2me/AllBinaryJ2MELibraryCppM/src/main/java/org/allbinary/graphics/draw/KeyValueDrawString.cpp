@@ -101,15 +101,8 @@ graphics->drawString(this->value, this->valueX, y, 0);
 
 
     auto KeyValueDrawString::update(std::string value) -> void{
-
-                        if(true)
-                        
-                                    {
-                                    this->value= value;
+this->value= value;
     
-
-                                    }
-                                
 }
 
 

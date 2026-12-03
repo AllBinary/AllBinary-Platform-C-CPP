@@ -77,8 +77,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h"
+#elif __has_include("CustomMapGeneratorBase.h")
+#include "CustomMapGeneratorBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#elif __has_include("RaceTrackGeographicMap.h")
+#include "RaceTrackGeographicMap.h"
+#endif
 
 
 CustomMapGenerator::CustomMapGenerator(RaceTrackGeographicMap* raceTrackGeographicMap) : dropCellPositionHistory(DropCellPositionHistory::getInstance()){
@@ -121,14 +129,14 @@ this->customMapArray= std::vector<std::vector<int32_t>>(mapArray.size(), std::ve
 
 
 
-
+        
                         for (
     int32_t index = mapArray.size() -1;index >= 0; index--)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = startIndex2;index2 >= 0; index2--)
         {
@@ -161,7 +169,7 @@ this->customMapArray[index][index2]= this->getCustomType(index2, index, mapArray
     AllBinaryLayer* layer = this->dropCellPositionHistory->getLayerInterface(cellPosition);;
     
 
-                        if(layer == AllBinaryLayer::NULL_ALLBINARY_LAYER)
+                        if((dynamic_cast<const void*>(layer) == dynamic_cast<const void*>(AllBinaryLayer::NULL_ALLBINARY_LAYER)))
                         
                                     {
                                     
@@ -171,7 +179,6 @@ this->customMapArray[index][index2]= this->getCustomType(index2, index, mapArray
                         
                         
                         return emptyType;
-    
 
                                     }
                                 
@@ -189,7 +196,6 @@ this->customMapArray[index][index2]= this->getCustomType(index2, index, mapArray
                         
                         
                         return emptyType;
-    
 
                                     }
                                 
@@ -203,7 +209,6 @@ this->customMapArray[index][index2]= this->getCustomType(index2, index, mapArray
                         
                         
                         return currentType;
-    
 }
 
 
@@ -215,7 +220,6 @@ this->customMapArray[index][index2]= this->getCustomType(index2, index, mapArray
                         
                         
                         return this->customMapArray;
-    
 }
 
 

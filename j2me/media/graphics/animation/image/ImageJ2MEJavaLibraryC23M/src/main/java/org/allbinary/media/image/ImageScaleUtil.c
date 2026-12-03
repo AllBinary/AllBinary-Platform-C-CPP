@@ -26,6 +26,7 @@ void ImageScaleUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageScaleUtil", nullptr);
+    java_register_method("ImageScaleUtil", "<new>", (void*) ImageScaleUtil_new);
     java_register_method("ImageScaleUtil", "createImage2", (void*) ImageScaleUtil_createImage2);
     java_register_method("ImageScaleUtil", "createImage3", (void*) ImageScaleUtil_createImage3);
 }

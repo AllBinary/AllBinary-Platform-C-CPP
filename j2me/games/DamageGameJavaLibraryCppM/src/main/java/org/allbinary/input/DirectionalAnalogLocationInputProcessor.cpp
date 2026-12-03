@@ -218,7 +218,6 @@ this->logUtil->put("Unable to process analog input", this, commonStrings->PROCES
                         
                         
                         return 0;
-    
 }
 
 

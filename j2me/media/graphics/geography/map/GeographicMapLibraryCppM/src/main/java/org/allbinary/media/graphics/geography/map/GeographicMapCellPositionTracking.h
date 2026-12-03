@@ -56,11 +56,31 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SimpleGeographicMapCellPositionFactory;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/SimpleGeographicMapCellPositionFactory.h") && __has_include("SimpleGeographicMapCellPositionFactory.h")
+#include "SimpleGeographicMapCellPositionFactory.h"
+#else
+class SimpleGeographicMapCellPositionFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h") && __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#else
 class GeographicMapCellPosition;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h") && __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#else
 class GeographicMapCellType;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h") && __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#else
 class BasicGeographicMap;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h") && __has_include("GeographicMapCompositeInterface.h")
+#include "GeographicMapCompositeInterface.h"
+#else
 class GeographicMapCompositeInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

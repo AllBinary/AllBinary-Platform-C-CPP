@@ -61,4 +61,5 @@ void MotionGestureInput_staticInit(void);
 void MotionGestureInput_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTUREINPUT_H

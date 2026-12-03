@@ -53,7 +53,11 @@ class MIDlet;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryMidlet;
+        #if !__has_include("org/allbinary/midlet/AllBinaryMidlet.h") && __has_include("AllBinaryMidlet.h")
+#include "AllBinaryMidlet.h"
+#else
+class AllBinaryMidlet;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

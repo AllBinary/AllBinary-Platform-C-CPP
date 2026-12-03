@@ -36,23 +36,8 @@ typedef struct StringMaker StringMaker;
 typedef struct ScaleProperties ScaleProperties;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
-#include "org/allbinary/animation/AnimationBehaviorFactory.h"
-#endif
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/image/AnimationFactoryImageScaleUtil.h")
-#include "org/allbinary/image/AnimationFactoryImageScaleUtil.h"
-#endif
 // #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
-#if __has_include("org/allbinary/media/ScaleProperties.h")
-#include "org/allbinary/media/ScaleProperties.h"
-#endif
-#if __has_include("org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h")
-#include "org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h"
-#endif
 
 typedef struct BaseImageAnimationFactory BaseImageAnimationFactory;
 struct BaseImageAnimationFactory {
@@ -91,6 +76,22 @@ const char* BaseImageAnimationFactory_toString(BaseImageAnimationFactory* this);
 void BaseImageAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseImageAnimationFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
+#include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/image/AnimationFactoryImageScaleUtil.h")
+#include "org/allbinary/image/AnimationFactoryImageScaleUtil.h"
+#endif
+#if __has_include("org/allbinary/media/ScaleProperties.h")
+#include "org/allbinary/media/ScaleProperties.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h")
+#include "org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"

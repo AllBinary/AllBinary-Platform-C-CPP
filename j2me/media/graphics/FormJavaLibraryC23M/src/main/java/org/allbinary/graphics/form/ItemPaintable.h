@@ -43,4 +43,5 @@ void ItemPaintable_staticInit(void);
 void ItemPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEMPAINTABLE_H

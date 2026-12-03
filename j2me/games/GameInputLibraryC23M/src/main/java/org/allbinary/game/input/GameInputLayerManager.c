@@ -20,6 +20,7 @@ void GameInputLayerManager_register(void) {
     }
     registered = true;
     java_register_class("GameInputLayerManager", "LayerManager");
+    java_register_method("GameInputLayerManager", "<new>", (void*) GameInputLayerManager_new);
 }
 
 

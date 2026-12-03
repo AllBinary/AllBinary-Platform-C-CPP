@@ -117,6 +117,15 @@
 #if __has_include("org/allbinary/util/CaptionAnimationHelperBase.h")
 #include "org/allbinary/util/CaptionAnimationHelperBase.h"
 #endif
+#if __has_include("java/util/CaptionAnimationHelperBase.h")
+#include "java/util/CaptionAnimationHelperBase.h"
+#elif __has_include("java/io/CaptionAnimationHelperBase.h")
+#include "java/io/CaptionAnimationHelperBase.h"
+#elif __has_include("java/lang/reflect/CaptionAnimationHelperBase.h")
+#include "java/lang/reflect/CaptionAnimationHelperBase.h"
+#elif __has_include("java/net/CaptionAnimationHelperBase.h")
+#include "java/net/CaptionAnimationHelperBase.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -399,7 +408,7 @@ bool UnitWaypointBehavior_needToMove(UnitWaypointBehavior* this) {
             return true;
         }
         if (TimeDelayHelper_isTimeTNT(this->repeatedToLong)) {
-            const char* message = java_concat("Repeating too long: ", java_string_of(UnitWaypointBehavior_getMovementLogicAsString(this)));
+            const char* message = java_concat("Repeating too long: ", UnitWaypointBehavior_getMovementLogicAsString(this));
             ForcedLogUtil_log(message, this->associatedAdvancedRTSGameLayer);
         }
         return false;

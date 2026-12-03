@@ -20,6 +20,7 @@ void BasicArrayListD_register(void) {
     }
     registered = true;
     java_register_class("BasicArrayListD", "BasicArrayListS");
+    java_register_method("BasicArrayListD", "<new>", (void*) BasicArrayListD_new);
 }
 
 

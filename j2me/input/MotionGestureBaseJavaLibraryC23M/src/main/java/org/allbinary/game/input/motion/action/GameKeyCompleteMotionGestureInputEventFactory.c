@@ -38,6 +38,7 @@ void GameKeyCompleteMotionGestureInputEventFactory_register(void) {
     }
     registered = true;
     java_register_class("GameKeyCompleteMotionGestureInputEventFactory", nullptr);
+    java_register_method("GameKeyCompleteMotionGestureInputEventFactory", "<new>", (void*) GameKeyCompleteMotionGestureInputEventFactory_new);
     java_register_method("GameKeyCompleteMotionGestureInputEventFactory", "add", (void*) GameKeyCompleteMotionGestureInputEventFactory_add);
     java_register_method("GameKeyCompleteMotionGestureInputEventFactory", "updateAll", (void*) GameKeyCompleteMotionGestureInputEventFactory_updateAll);
 }

@@ -84,6 +84,9 @@ public: PlayerGameInputGameLayer(int32_t playerInputId);
 
     public: void paint(Graphics* graphics);
 
+    public: using AllBinaryGameLayer::getName;
+    public: std::string getName() override { return AllBinaryGameLayer::getName(); } //inherited interface method
+
 };
 
             

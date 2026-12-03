@@ -21,6 +21,7 @@ void OpenGLImageSpecificFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLImageSpecificFactory", nullptr);
+    java_register_method("OpenGLImageSpecificFactory", "<new>", (void*) OpenGLImageSpecificFactory_new);
 }
 
 static void OpenGLImageSpecificFactory_initFields(OpenGLImageSpecificFactory* this) {

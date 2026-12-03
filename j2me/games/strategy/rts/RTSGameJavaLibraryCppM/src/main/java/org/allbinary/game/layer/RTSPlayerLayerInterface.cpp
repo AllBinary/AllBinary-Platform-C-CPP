@@ -76,8 +76,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+        #if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h")
 #include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
+#elif __has_include("PlayerOwnedRTSLayers.h")
+#include "PlayerOwnedRTSLayers.h"
+#endif
 
 //Interface - declared in the header
 

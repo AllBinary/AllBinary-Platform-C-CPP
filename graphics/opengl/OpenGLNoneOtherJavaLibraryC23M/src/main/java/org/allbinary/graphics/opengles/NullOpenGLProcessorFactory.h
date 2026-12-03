@@ -12,9 +12,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OpenGLProcessor OpenGLProcessor;
-#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
-#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
-#endif
 
 typedef struct NullOpenGLProcessorFactory NullOpenGLProcessorFactory;
 struct NullOpenGLProcessorFactory {
@@ -30,6 +27,10 @@ OpenGLProcessor* NullOpenGLProcessorFactory_getInstance(void);
 void NullOpenGLProcessorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullOpenGLProcessorFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
+#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_NULLOPENGLPROCESSORFACTORY_H

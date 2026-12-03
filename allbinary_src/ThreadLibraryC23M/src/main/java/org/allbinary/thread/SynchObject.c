@@ -18,6 +18,7 @@ void SynchObject_register(void) {
     }
     registered = true;
     java_register_class("SynchObject", nullptr);
+    java_register_method("SynchObject", "<new>", (void*) SynchObject_new);
 }
 
 void SynchObject_init(SynchObject* this) {

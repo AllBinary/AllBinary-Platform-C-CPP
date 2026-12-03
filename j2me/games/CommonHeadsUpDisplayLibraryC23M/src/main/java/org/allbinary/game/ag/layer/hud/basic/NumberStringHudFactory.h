@@ -32,9 +32,6 @@ typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h")
-#include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
-#endif
 
 typedef struct NumberStringHudFactory NumberStringHudFactory;
 struct NumberStringHudFactory {
@@ -52,6 +49,10 @@ NumberStringHud* NumberStringHudFactory_createHud(NumberStringHudFactory* this);
 void NumberStringHudFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NumberStringHudFactory_register(void);
+
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NUMBERSTRINGHUDFACTORY_H

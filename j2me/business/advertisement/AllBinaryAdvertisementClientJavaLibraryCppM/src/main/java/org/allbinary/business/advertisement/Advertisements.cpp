@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/advertisement/AdvertisementProcessorInterface.h"
+        #if __has_include("org/allbinary/business/advertisement/AdvertisementProcessorInterface.h")
+#include "org/allbinary/business/advertisement/AdvertisementProcessorInterface.h"
+#elif __has_include("AdvertisementProcessorInterface.h")
+#include "AdvertisementProcessorInterface.h"
+#endif
 
 
 Advertisements::Advertisements() : bannerList(new BasicArrayListD()), pageList(new BasicArrayListD()), myRandomFactory(MyRandomFactory::getInstance()) {
@@ -140,7 +144,7 @@ advertisementProcessorInterface->process();
 
 
 
-
+        
                         for (
     int32_t index = this->pageList->size();--index >= 0; )
         {
@@ -171,7 +175,7 @@ advertisementProcessorInterface->stop();
 
 
 
-
+        
                         for (
     int32_t index = this->bannerList->size();--index >= 0; )
         {
@@ -189,7 +193,7 @@ advertisementProcessorInterface->start();
 
 
 
-
+        
                         for (
     int32_t index = this->bannerList->size();--index >= 0; )
         {
@@ -214,7 +218,6 @@ advertisementProcessorInterface->stop();
                         
                         
                         return advertisementProcessorInterface;
-    
 }
 
 

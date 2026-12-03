@@ -22,6 +22,7 @@ void LastKeyAIVisitorFactory_register(void) {
     }
     registered = true;
     java_register_class("LastKeyAIVisitorFactory", nullptr);
+    java_register_method("LastKeyAIVisitorFactory", "<new>", (void*) LastKeyAIVisitorFactory_new);
 }
 
 void LastKeyAIVisitorFactory_init(LastKeyAIVisitorFactory* this) {

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeologicalResourceInfoHudPaintable;
+        #if !__has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h") && __has_include("GeologicalResourceInfoHudPaintable.h")
+#include "GeologicalResourceInfoHudPaintable.h"
+#else
+class GeologicalResourceInfoHudPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

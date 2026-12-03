@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct PartInterface PartInterface;
-#if __has_include("org/allbinary/game/part/PartInterface.h")
-#include "org/allbinary/game/part/PartInterface.h"
-#endif
 
 typedef struct PartInterfaceUtil PartInterfaceUtil;
 struct PartInterfaceUtil {
@@ -44,6 +41,10 @@ PartInterface** PartInterfaceUtil_getZeroArray(void);
 void PartInterfaceUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PartInterfaceUtil_register(void);
+
+#if __has_include("org/allbinary/game/part/PartInterface.h")
+#include "org/allbinary/game/part/PartInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PART_PARTINTERFACEUTIL_H

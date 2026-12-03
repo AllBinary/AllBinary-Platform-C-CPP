@@ -48,34 +48,7 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
-#if __has_include("org/allbinary/game/input/Input.h")
-#include "org/allbinary/game/input/Input.h"
-#endif
-#if __has_include("org/allbinary/game/input/InputFactory.h")
-#include "org/allbinary/game/input/InputFactory.h"
-#endif
 #include "org/allbinary/game/input/mapping/InputMappingInterface.h"
-#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
-#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
-#endif
-#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
-#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
-#endif
-#if __has_include("org/allbinary/game/paint/help/InputMappingHelpPaintable.h")
-#include "org/allbinary/game/paint/help/InputMappingHelpPaintable.h"
-#endif
-#if __has_include("org/allbinary/graphics/paint/ProcessPaintable.h")
-#include "org/allbinary/graphics/paint/ProcessPaintable.h"
-#endif
-#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
-#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
-#endif
 #include "java/lang/Integer.h"
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
 
@@ -384,6 +357,34 @@ void GameInputMappingCanvas_paint(GameInputMappingCanvas* this, Graphics* graphi
 void GameInputMappingCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInputMappingCanvas_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
+#include "org/allbinary/game/input/Input.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
+#include "org/allbinary/game/input/InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
+#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/help/InputMappingHelpPaintable.h")
+#include "org/allbinary/game/paint/help/InputMappingHelpPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/ProcessPaintable.h")
+#include "org/allbinary/graphics/paint/ProcessPaintable.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMEINPUTMAPPINGCANVAS_H

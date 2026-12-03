@@ -90,7 +90,6 @@ KeySpecFactory* KeySpecFactory::instance = KeySpecFactory::instance_owner();
                         
                         
                         return KeySpecFactory::instance;
-    
 }
 
 
@@ -115,7 +114,6 @@ KeySpecFactory::KeySpecFactory(){
                         
                         
                         return new DESKeySpec(keyData);
-    
 
                                     }
                                 
@@ -130,7 +128,6 @@ KeySpecFactory::KeySpecFactory(){
                         
                         
                         return new DESedeKeySpec(keyData);
-    
 
                                     }
                                 

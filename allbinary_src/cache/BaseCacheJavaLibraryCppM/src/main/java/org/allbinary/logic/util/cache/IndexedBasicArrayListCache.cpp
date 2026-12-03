@@ -73,9 +73,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/BaseBasicArrayListCache.h"
+        #if __has_include("org/allbinary/logic/util/cache/BaseBasicArrayListCache.h")
+#include "org/allbinary/logic/util/cache/BaseBasicArrayListCache.h"
+#elif __has_include("BaseBasicArrayListCache.h")
+#include "BaseBasicArrayListCache.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheInterface.h")
 #include "org/allbinary/logic/util/cache/CacheInterface.h"
+#elif __has_include("CacheInterface.h")
+#include "CacheInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#elif __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -93,7 +105,6 @@ indexedBasicArrayListCache->init(size);
                         
                         
                         return indexedBasicArrayListCache;
-    
 }
 
 
@@ -113,7 +124,7 @@ IndexedBasicArrayListCache::IndexedBasicArrayListCache() : commonStrings(CommonS
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= this->size; index--)
         {
@@ -136,8 +147,7 @@ this->size= size;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->list->objectArray[index];
-    
+                        return JavaBoxes::toObject(this->list->objectArray[index]);
 }
 
 

@@ -23,6 +23,7 @@ void InitUpdatePaintable_register(void) {
     }
     registered = true;
     java_register_class("InitUpdatePaintable", "Paintable");
+    java_register_method("InitUpdatePaintable", "<new>", (void*) InitUpdatePaintable_new);
     java_register_method("InitUpdatePaintable", "init", (void*) InitUpdatePaintable_initMethod);
     java_register_method("InitUpdatePaintable", "update", (void*) InitUpdatePaintable_update);
 }

@@ -37,9 +37,6 @@ typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct AngleFactory AngleFactory;
 typedef struct AngleInfo AngleInfo;
 typedef struct ImageToRotationImageArrayUtil ImageToRotationImageArrayUtil;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
 
 typedef struct AllBinaryArrayImageRotationAnimationFactory AllBinaryArrayImageRotationAnimationFactory;
@@ -92,6 +89,10 @@ int32_t AllBinaryArrayImageRotationAnimationFactory_getAngleIncrement(AllBinaryA
 void AllBinaryArrayImageRotationAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryArrayImageRotationAnimationFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

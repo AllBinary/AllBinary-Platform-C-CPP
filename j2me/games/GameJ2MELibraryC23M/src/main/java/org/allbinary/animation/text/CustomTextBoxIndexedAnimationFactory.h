@@ -38,13 +38,7 @@ typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct ScaleProperties ScaleProperties;
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 // #include "org/allbinary/string/CommonStrings.h"
-#if __has_include("org/allbinary/media/ScaleProperties.h")
-#include "org/allbinary/media/ScaleProperties.h"
-#endif
 
 typedef struct CustomTextBoxIndexedAnimationFactory CustomTextBoxIndexedAnimationFactory;
 struct CustomTextBoxIndexedAnimationFactory {
@@ -68,6 +62,13 @@ void CustomTextBoxIndexedAnimationFactory_setInitialScale(CustomTextBoxIndexedAn
 void CustomTextBoxIndexedAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomTextBoxIndexedAnimationFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/media/ScaleProperties.h")
+#include "org/allbinary/media/ScaleProperties.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

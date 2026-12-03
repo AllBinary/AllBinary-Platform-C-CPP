@@ -40,19 +40,7 @@
         
             #include "java/lang/Exception.h"
         
-#include <javax/microedition/lcdui/Graphics.h>
-
-      
-#include <org/allbinary/math/AngleFactory.h>
-
-      
-#include <org/allbinary/math/AngleInfo.h>
-
-      
 #include <org/allbinary/media/ScaleProperties.h>
-
-      
-#include <org/allbinary/util/CircularIndexUtil.h>
 
       
 
@@ -73,32 +61,36 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#elif __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
 #include "org/allbinary/animation/RotationAnimation.h"
-#include "org/allbinary/animation/NullRotationAnimation.h"
-#include "org/allbinary/animation/IndexedAnimationBehavior.h"
-//#include "org/allbinary/animation/NullRotationAnimation2.h"
+#elif __has_include("RotationAnimation.h")
+#include "RotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/NullRotationAnimation2.h")
+#include "org/allbinary/animation/NullRotationAnimation2.h"
+#elif __has_include("NullRotationAnimation2.h")
+#include "NullRotationAnimation2.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 auto NullRotationAnimationFactory::NULL_ROTATION_ANIMATION_FACTORY_owner() -> NullRotationAnimationFactory* { static std::unique_ptr<NullRotationAnimationFactory> value(new NullRotationAnimationFactory()); return value.get(); }
 NullRotationAnimationFactory* NullRotationAnimationFactory::NULL_ROTATION_ANIMATION_FACTORY = NullRotationAnimationFactory::NULL_ROTATION_ANIMATION_FACTORY_owner();
 
-NullRotationAnimationFactory::NullRotationAnimation2::NullRotationAnimation2() : NullRotationAnimation(AngleInfo::getInstance(AngleFactory::getInstance()->QUARTER_TOTAL_ANGLE), CircularIndexUtil::createInstance(4), new IndexedAnimationBehavior(1, 250)){
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    auto NullRotationAnimationFactory::NullRotationAnimation2::paintXY(Graphics* graphics, int32_t x, int32_t y) -> void{
-}
-
-
-NullRotationAnimationFactory::NullRotationAnimationFactory() : NULL_ROTATION_ANIMATION_ARRAY({}), NULL_ANIMATION(javaInner(new NullRotationAnimation2(), this)){
+NullRotationAnimationFactory::NullRotationAnimationFactory() : NULL_ROTATION_ANIMATION_ARRAY({}), NULL_ANIMATION(new NullRotationAnimation2()){
 }
 
 
@@ -110,7 +102,6 @@ NullRotationAnimationFactory::NullRotationAnimationFactory() : NULL_ROTATION_ANI
                         
                         
                         return NullRotationAnimationFactory::NULL_ROTATION_ANIMATION_FACTORY;
-    
 }
 
 
@@ -122,7 +113,6 @@ NullRotationAnimationFactory::NullRotationAnimationFactory() : NULL_ROTATION_ANI
                         
                         
                         return this->NULL_ANIMATION;
-    
 }
 
 
@@ -136,7 +126,6 @@ NullRotationAnimationFactory::NullRotationAnimationFactory() : NULL_ROTATION_ANI
                         
                         
                         return this->NULL_ANIMATION;
-    
 }
 
 

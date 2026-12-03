@@ -25,7 +25,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "javax/sound/sampled/AudioFormat.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullAudioFormat NullAudioFormat;
 struct NullAudioFormat {
@@ -43,3 +47,13 @@ void NullAudioFormat_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_NULLAUDIOFORMAT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_NULLAUDIOFORMAT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_NULLAUDIOFORMAT_H_AFTER_STRUCT
+
+// #include "javax/sound/sampled/AudioFormat.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_NULLAUDIOFORMAT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -35,9 +35,6 @@ typedef struct MotionGestureConfigurationFactory MotionGestureConfigurationFacto
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
 
 typedef struct ResolveCompleteMotionGestureListener ResolveCompleteMotionGestureListener;
@@ -58,6 +55,10 @@ void ResolveCompleteMotionGestureListener_onMotionGestureCompleted(ResolveComple
 void ResolveCompleteMotionGestureListener_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ResolveCompleteMotionGestureListener_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_RESOLVECOMPLETEMOTIONGESTURELISTENER_H

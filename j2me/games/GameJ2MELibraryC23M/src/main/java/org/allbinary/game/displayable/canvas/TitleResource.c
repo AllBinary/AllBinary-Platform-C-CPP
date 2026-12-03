@@ -19,6 +19,7 @@ void TitleResource_register(void) {
     }
     registered = true;
     java_register_class("TitleResource", nullptr);
+    java_register_method("TitleResource", "<new>", (void*) TitleResource_new);
 }
 
 void TitleResource_init(TitleResource* this) {

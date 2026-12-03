@@ -53,7 +53,11 @@ class BasicColor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class VectorAnimation;
+        #if !__has_include("org/allbinary/animation/VectorAnimation.h") && __has_include("VectorAnimation.h")
+#include "VectorAnimation.h"
+#else
+class VectorAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

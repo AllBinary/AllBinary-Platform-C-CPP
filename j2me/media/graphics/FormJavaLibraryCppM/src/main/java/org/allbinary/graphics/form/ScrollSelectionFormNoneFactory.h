@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScrollSelectionForm;
+        #if !__has_include("org/allbinary/graphics/form/ScrollSelectionForm.h") && __has_include("ScrollSelectionForm.h")
+#include "ScrollSelectionForm.h"
+#else
+class ScrollSelectionForm;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

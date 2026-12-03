@@ -23,6 +23,7 @@ void OpenGLESDeviceImageTranslate_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESDeviceImageTranslate", "OpenGLESImageTranslate");
+    java_register_method("OpenGLESDeviceImageTranslate", "<new>", (void*) OpenGLESDeviceImageTranslate_new);
     java_register_method("OpenGLESDeviceImageTranslate", "translate", (void*) OpenGLESDeviceImageTranslate_translate);
     java_register_method("OpenGLESDeviceImageTranslate", "translate2", (void*) OpenGLESDeviceImageTranslate_translate2);
 }

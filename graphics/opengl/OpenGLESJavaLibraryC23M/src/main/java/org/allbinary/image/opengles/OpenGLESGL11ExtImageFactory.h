@@ -30,7 +30,11 @@ typedef struct OpenGLESGL11ExtImage OpenGLESGL11ExtImage;
 typedef struct Image Image;
 typedef struct PlatformBitmapBaseFactory PlatformBitmapBaseFactory;
 typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLESGL11ExtImageFactory OpenGLESGL11ExtImageFactory;
 struct OpenGLESGL11ExtImageFactory {
@@ -47,8 +51,18 @@ void OpenGLESGL11ExtImageFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLESGL11ExtImageFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGEFACTORY_H
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

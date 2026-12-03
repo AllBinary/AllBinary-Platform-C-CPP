@@ -207,4 +207,5 @@ void AllBinarySpriteRotationAnimation_staticInit(void);
 void AllBinarySpriteRotationAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ALLBINARYSPRITEROTATIONANIMATION_H

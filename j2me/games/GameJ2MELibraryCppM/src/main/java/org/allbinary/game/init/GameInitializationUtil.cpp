@@ -80,8 +80,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/init/GameInitializationInterface.h"
+        #if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
+#include "org/allbinary/game/init/GameInitializationInterface.h"
+#elif __has_include("GameInitializationInterface.h")
+#include "GameInitializationInterface.h"
+#endif
+#if __has_include("org/allbinary/game/init/BasicBuildGameInitializerFactory.h")
 #include "org/allbinary/game/init/BasicBuildGameInitializerFactory.h"
+#elif __has_include("BasicBuildGameInitializerFactory.h")
+#include "BasicBuildGameInitializerFactory.h"
+#endif
 
 
 GameInitializationUtil::GameInitializationUtil() : EVENT(new GameInitializedEvent(this)) {
@@ -180,7 +188,6 @@ ChangedGameFeatureListener::getInstance()->remove(MainFeatureFactory::getInstanc
                         
                         
                         return GameInitializationUtil::instance;
-    
 }
 
 

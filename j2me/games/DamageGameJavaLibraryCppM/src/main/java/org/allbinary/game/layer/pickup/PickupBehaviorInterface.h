@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PickupProcessorInterface;
+        #if !__has_include("org/allbinary/game/layer/pickup/PickupProcessorInterface.h") && __has_include("PickupProcessorInterface.h")
+#include "PickupProcessorInterface.h"
+#else
+class PickupProcessorInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h") && __has_include("PickedUpLayerInterface.h")
+#include "PickedUpLayerInterface.h"
+#else
 class PickedUpLayerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -44,4 +44,5 @@ static inline int8_t* CryptInterface_decrypt(void* this, int8_t* array) {
 }
 
 
+
 #endif // ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_CRYPTINTERFACE_H

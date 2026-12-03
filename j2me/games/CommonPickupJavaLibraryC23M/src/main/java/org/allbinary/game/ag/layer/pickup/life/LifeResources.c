@@ -22,6 +22,7 @@ void LifeResources_register(void) {
     }
     registered = true;
     java_register_class("LifeResources", nullptr);
+    java_register_method("LifeResources", "<new>", (void*) LifeResources_new);
 }
 
 static void LifeResources_initFields(LifeResources* this) {

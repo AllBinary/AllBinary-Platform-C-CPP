@@ -36,12 +36,6 @@ typedef struct RelativeRelationship RelativeRelationship;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct NoDecimalTrigTable NoDecimalTrigTable;
-#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
-#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
-#endif
-#if __has_include("org/allbinary/math/NoDecimalTrigTable.h")
-#include "org/allbinary/math/NoDecimalTrigTable.h"
-#endif
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
 
 typedef struct StraightMultiProjectileWeaponPart StraightMultiProjectileWeaponPart;
@@ -96,6 +90,13 @@ void StraightMultiProjectileWeaponPart_processScore(StraightMultiProjectileWeapo
 void StraightMultiProjectileWeaponPart_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void StraightMultiProjectileWeaponPart_register(void);
+
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h")
+#include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
+#endif
+#if __has_include("org/allbinary/math/NoDecimalTrigTable.h")
+#include "org/allbinary/math/NoDecimalTrigTable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_PART_WEAPON_STRAIGHTMULTIPROJECTILEWEAPONPART_H

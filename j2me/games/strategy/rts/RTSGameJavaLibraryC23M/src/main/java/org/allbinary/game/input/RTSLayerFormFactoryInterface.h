@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct RTSLayer RTSLayer;
 typedef struct ScrollSelectionForm ScrollSelectionForm;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSLayerFormFactoryInterface RTSLayerFormFactoryInterface;
 struct RTSLayerFormFactoryInterface {
@@ -40,8 +44,17 @@ static inline ScrollSelectionForm* RTSLayerFormFactoryInterface_getInstance(void
     return ((__typeof__(((RTSLayerFormFactoryInterface*) nullptr)->getInstance)) java_method_of(this, "getInstance"))(this, rtsLayer);
 }
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_RTSLAYERFORMFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_RTSLAYERFORMFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_RTSLAYERFORMFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_RTSLAYERFORMFACTORYINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_INPUT_RTSLAYERFORMFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

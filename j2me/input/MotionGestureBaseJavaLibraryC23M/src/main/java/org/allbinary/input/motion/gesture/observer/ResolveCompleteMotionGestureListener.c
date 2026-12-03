@@ -36,6 +36,7 @@ void ResolveCompleteMotionGestureListener_register(void) {
     }
     registered = true;
     java_register_class("ResolveCompleteMotionGestureListener", nullptr);
+    java_register_method("ResolveCompleteMotionGestureListener", "<new>", (void*) ResolveCompleteMotionGestureListener_new);
     java_register_method("ResolveCompleteMotionGestureListener", "onMotionGestureCompleted", (void*) ResolveCompleteMotionGestureListener_onMotionGestureCompleted);
 }
 

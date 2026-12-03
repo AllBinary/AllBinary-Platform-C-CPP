@@ -66,7 +66,6 @@ BasicHudFactory* BasicHudFactory::instance = BasicHudFactory::instance_owner();
                         
                         
                         return BasicHudFactory::instance;
-    
 }
 
 

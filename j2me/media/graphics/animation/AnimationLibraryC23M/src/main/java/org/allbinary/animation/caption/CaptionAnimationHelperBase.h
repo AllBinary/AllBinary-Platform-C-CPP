@@ -107,4 +107,5 @@ void CaptionAnimationHelperBase_staticInit(void);
 void CaptionAnimationHelperBase_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONANIMATIONHELPERBASE_H

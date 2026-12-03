@@ -30,6 +30,7 @@ void NullAllBinaryGameCanvas_register(void) {
     }
     registered = true;
     java_register_class("NullAllBinaryGameCanvas", nullptr);
+    java_register_method("NullAllBinaryGameCanvas", "<new>", (void*) NullAllBinaryGameCanvas_new);
     java_register_method("NullAllBinaryGameCanvas", "getLayerManager", (void*) NullAllBinaryGameCanvas_getLayerManager);
     java_register_method("NullAllBinaryGameCanvas", "addCommand", (void*) NullAllBinaryGameCanvas_addCommand);
     java_register_method("NullAllBinaryGameCanvas", "getHeight", (void*) NullAllBinaryGameCanvas_getHeight);

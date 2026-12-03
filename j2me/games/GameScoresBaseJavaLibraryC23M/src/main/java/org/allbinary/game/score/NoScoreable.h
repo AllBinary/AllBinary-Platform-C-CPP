@@ -57,4 +57,5 @@ void NoScoreable_staticInit(void);
 void NoScoreable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_NOSCOREABLE_H

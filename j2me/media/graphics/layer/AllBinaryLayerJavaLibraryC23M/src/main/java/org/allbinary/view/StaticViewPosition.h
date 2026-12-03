@@ -96,4 +96,5 @@ void StaticViewPosition_staticInit(void);
 void StaticViewPosition_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VIEW_STATICVIEWPOSITION_H

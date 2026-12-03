@@ -37,13 +37,7 @@ typedef struct PickedUpLayerTypeFactory PickedUpLayerTypeFactory;
 typedef struct PickupProcessorInterface PickupProcessorInterface;
 typedef struct AllBinaryLayer AllBinaryLayer;
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
-#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
-#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
-#endif
 #include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
-#if __has_include("org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h")
-#include "org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h"
-#endif
 
 typedef struct HealPickedUpLayerInterfaceFactory HealPickedUpLayerInterfaceFactory;
 struct HealPickedUpLayerInterfaceFactory {
@@ -88,6 +82,13 @@ void HealPickedUpLayerInterfaceFactory_process(HealPickedUpLayerInterfaceFactory
 void HealPickedUpLayerInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HealPickedUpLayerInterfaceFactory_register(void);
+
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h")
+#include "org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h"
+#endif
 
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"

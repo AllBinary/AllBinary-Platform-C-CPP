@@ -126,6 +126,7 @@ public: AllBinaryTiledLayer(int32_t dataId, int32_t width, int32_t height, int32
 
     public: int32_t getAnimatedTile(int32_t animationTileIndex);
 
+
 };
 
             

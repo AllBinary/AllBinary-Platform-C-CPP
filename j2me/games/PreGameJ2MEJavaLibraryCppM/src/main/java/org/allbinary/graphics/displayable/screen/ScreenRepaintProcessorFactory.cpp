@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor.h"
+        #if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor.h")
+#include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor.h"
+#elif __has_include("ScreenRepaintProcessor.h")
+#include "ScreenRepaintProcessor.h"
+#endif
 
 auto ScreenRepaintProcessorFactory::instance_owner() -> ScreenRepaintProcessorFactory* { static std::unique_ptr<ScreenRepaintProcessorFactory> value(new ScreenRepaintProcessorFactory()); return value.get(); }
 ScreenRepaintProcessorFactory* ScreenRepaintProcessorFactory::instance = ScreenRepaintProcessorFactory::instance_owner();
@@ -76,7 +80,6 @@ ScreenRepaintProcessorFactory* ScreenRepaintProcessorFactory::instance = ScreenR
                         
                         
                         return ScreenRepaintProcessorFactory::instance;
-    
 }
 
 
@@ -96,7 +99,6 @@ ScreenRepaintProcessorFactory::ScreenRepaintProcessorFactory(){
                         
                         
                         return new ScreenRepaintProcessor(displayable);
-    
 
                                     }
                                 
@@ -108,7 +110,6 @@ ScreenRepaintProcessorFactory::ScreenRepaintProcessorFactory(){
                         
                         
                         return Processor::getInstance();;
-    
 
                         }
                             

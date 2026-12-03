@@ -89,6 +89,21 @@ public: ImageArraySpecialAnimation(std::vector<Image*> imageArray, AnimationBeha
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+    public: using ImageArrayAnimation::setFrame;
+    public: void setFrame(int32_t index) override { return ImageArrayAnimation::setFrame(index); } //inherited interface method
+    public: using ImageArrayAnimation::getFrame;
+    public: int32_t getFrame() override { return ImageArrayAnimation::getFrame(); } //inherited interface method
+    public: using ImageArrayAnimation::getSize;
+    public: int32_t getSize() override { return ImageArrayAnimation::getSize(); } //inherited interface method
+    public: using ImageArrayAnimation::previousFrame;
+    public: void previousFrame() override { return ImageArrayAnimation::previousFrame(); } //inherited interface method
+    public: using ImageArrayAnimation::paintThreedXYZ;
+    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z) override { return ImageArrayAnimation::paintThreedXYZ(graphics, x, y, z); } //inherited interface method
+    public: using ImageArrayAnimation::setSequence;
+    public: void setSequence(std::vector<int32_t> sequence) override { return ImageArrayAnimation::setSequence(sequence); } //inherited interface method
+    public: using ImageArrayAnimation::getSequence;
+    public: std::vector<int32_t> getSequence() override { return ImageArrayAnimation::getSequence(); } //inherited interface method
+
 };
 
             

@@ -61,7 +61,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameGraphicsResourceUtil;
+        #if !__has_include("org/allbinary/game/layer/resources/GameGraphicsResourceUtil.h") && __has_include("GameGraphicsResourceUtil.h")
+#include "GameGraphicsResourceUtil.h"
+#else
+class GameGraphicsResourceUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

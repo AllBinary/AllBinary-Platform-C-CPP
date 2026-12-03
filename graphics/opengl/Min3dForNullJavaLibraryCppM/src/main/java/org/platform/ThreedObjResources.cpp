@@ -75,7 +75,6 @@ ThreedObjResources* ThreedObjResources::instance = ThreedObjResources::instance_
                         
                         
                         return ThreedObjResources::instance;
-    
 }
 
 
@@ -94,7 +93,6 @@ ThreedObjResources* ThreedObjResources::instance = ThreedObjResources::instance_
                         
                         
                         return resourceName2;
-    
 
                                     }
                                 
@@ -105,7 +103,6 @@ ThreedObjResources* ThreedObjResources::instance = ThreedObjResources::instance_
                         
                         
                         return resourceName;
-    
 }
 
 

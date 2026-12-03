@@ -84,7 +84,6 @@ SmallIntegerSingletonFactory* SmallIntegerSingletonFactory::instance = SmallInte
                         
                         
                         return SmallIntegerSingletonFactory::instance;
-    
 }
 
 
@@ -150,7 +149,6 @@ logUtil->put("This means you loaded the InputFactory before determining the plat
                         
                         
                         return this->MIN;
-    
 }
 
 
@@ -166,7 +164,6 @@ logUtil->put("This means you loaded the InputFactory before determining the plat
                         
                         
                         return 0;
-    
 
                                     }
                                 
@@ -182,7 +179,6 @@ logUtil->put("This means you loaded the InputFactory before determining the plat
                         
                         
                         return 0x101;
-    
 
                                     }
                                 
@@ -194,7 +190,6 @@ logUtil->put("This means you loaded the InputFactory before determining the plat
                         
                         
                         return 23;
-    
 
                         }
                             
@@ -208,7 +203,7 @@ logUtil->put("This means you loaded the InputFactory before determining the plat
 
 
 
-
+        
                         for (
     int32_t index = value -1;index >= this->lastMin; index--)
         {
@@ -219,7 +214,7 @@ this->INTEGER_ARRAY[index +this->NEGATIVE_MAX]= int32_t(index);
 
 
 
-
+        
                         for (
     int32_t index = negativeValue -1;index >= this->lastNegativeMin; index--)
         {
@@ -258,7 +253,7 @@ this->MIN= value;
                                     
 
 
-
+        
                         for (
     int32_t index = this->POSITIVE_MAX -1;index >= this->lastMin; index--)
         {
@@ -269,7 +264,7 @@ this->INTEGER_ARRAY[index +this->NEGATIVE_MAX]= int32_t(index);
 
 
 
-
+        
                         for (
     int32_t index = this->NEGATIVE_MAX -1;index >= this->lastNegativeMin; index--)
         {
@@ -303,7 +298,6 @@ this->initWithRange(23, 0);
                         
                         
                         return this->INTEGER_ARRAY[index +this->NEGATIVE_MAX];
-    
 }
 
 
@@ -319,7 +313,6 @@ this->initWithRange(23, 0);
                         
                         
                         return this->INTEGER_ARRAY[ -1 +this->NEGATIVE_MAX];
-    
 
                                     }
                                 
@@ -330,7 +323,6 @@ this->initWithRange(23, 0);
                         
                         
                         return this->INTEGER_ARRAY[index +this->NEGATIVE_MAX];
-    
 }
 
 
@@ -354,7 +346,6 @@ this->initWithRange(23, 0);
                         
                         
                         return integer;
-    
 }
 
 
@@ -378,7 +369,6 @@ this->initWithRange(23, 0);
                         
                         
                         return this->STRING_ARRAY[i];
-    
 }
 
 

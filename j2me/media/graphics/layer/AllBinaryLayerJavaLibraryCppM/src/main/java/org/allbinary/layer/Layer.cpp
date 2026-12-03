@@ -123,7 +123,6 @@ this->z += dz;
                         
                         
                         return this->x;
-    
 }
 
 
@@ -135,7 +134,6 @@ this->z += dz;
                         
                         
                         return this->y;
-    
 }
 
 
@@ -147,7 +145,6 @@ this->z += dz;
                         
                         
                         return this->z;
-    
 }
 
 
@@ -159,7 +156,6 @@ this->z += dz;
                         
                         
                         return this->width;
-    
 }
 
 
@@ -171,7 +167,6 @@ this->z += dz;
                         
                         
                         return this->height;
-    
 }
 
 
@@ -183,7 +178,6 @@ this->z += dz;
                         
                         
                         return 0;
-    
 }
 
 
@@ -201,7 +195,6 @@ this->visible= visible;
                         
                         
                         return this->visible;
-    
 }
 
 

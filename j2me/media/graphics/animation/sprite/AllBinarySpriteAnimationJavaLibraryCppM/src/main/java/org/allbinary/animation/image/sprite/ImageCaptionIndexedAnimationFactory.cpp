@@ -101,7 +101,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
+#include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#elif __has_include("SpriteIndexedAnimation.h")
+#include "SpriteIndexedAnimation.h"
+#endif
 
 
 ImageCaptionIndexedAnimationFactory::ImageCaptionIndexedAnimationFactory(Image* captionImage, Image* spriteMovieImage, Sound* soundInterface, int32_t frameWidth, int32_t frameHeight, int32_t captionDx, int32_t captionDy, int32_t dx, int32_t dy, int32_t time, AnimationBehaviorFactory* animationBehaviorFactory) : animationFactoryImageScaleUtil(AnimationFactoryImageScaleUtil::getInstance()), animationFactorySpriteScaleUtil(AnimationFactorySpriteScaleUtil::getInstance()), scaleProperties(ScaleProperties::instance){
@@ -178,7 +182,6 @@ this->animationBehaviorFactory= animationBehaviorFactory;
                         
                         
                         return new CaptionIndexedAnimation(animationInterface, movieIndexedAnimationInterface, player, this->captionDx, this->captionDy, this->dx, this->dy, this->time, this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 

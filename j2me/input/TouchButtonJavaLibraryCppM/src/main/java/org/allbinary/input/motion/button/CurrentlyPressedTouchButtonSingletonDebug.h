@@ -55,7 +55,11 @@ class CommonSeps;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonInput.h") && __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#else
 class TouchButtonInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -76,7 +80,7 @@ class CurrentlyPressedTouchButtonSingletonDebug: public CurrentlyPressedTouchBut
 
     private: std::string listString;
 
-    private: std::string append_;
+    private: std::string appendText;
 
     private: const std::string PRESSED_AND_FIRED = "pressed & fired";
 
@@ -90,9 +94,9 @@ class CurrentlyPressedTouchButtonSingletonDebug: public CurrentlyPressedTouchBut
 
     private: const std::string RELEASED_AND_NOT_FIRED = "rel & not fired";
 
-    private: void appendTouchButtonInput(std::string append_, TouchButtonInput* touchButtonInput);
+    private: void appendTouchButtonInput(std::string append, TouchButtonInput* touchButtonInput);
 
-    private: void append(std::string append_);
+    private: void append(std::string append);
 
     public: void clearLog(int32_t x, int32_t y);
 
@@ -115,6 +119,7 @@ class CurrentlyPressedTouchButtonSingletonDebug: public CurrentlyPressedTouchBut
     public: void add(TouchButtonInput* touchButtonInput);
 
     public: std::string toString();
+
 
 };
 

@@ -130,8 +130,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#elif __has_include("RaceTrackDropCellPositionGenerator.h")
+#include "RaceTrackDropCellPositionGenerator.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackAdjacentDropLayerFactory.h"
+#elif __has_include("RaceTrackAdjacentDropLayerFactory.h")
+#include "RaceTrackAdjacentDropLayerFactory.h"
+#endif
 
 auto RaceTrackAdjacentDropCellPositionGenerator::SINGLETON_owner() -> RaceTrackAdjacentDropCellPositionGenerator* { static std::unique_ptr<RaceTrackAdjacentDropCellPositionGenerator> value(new RaceTrackAdjacentDropCellPositionGenerator()); return value.get(); }
 RaceTrackAdjacentDropCellPositionGenerator* RaceTrackAdjacentDropCellPositionGenerator::SINGLETON = RaceTrackAdjacentDropCellPositionGenerator::SINGLETON_owner();
@@ -144,7 +152,6 @@ RaceTrackAdjacentDropCellPositionGenerator* RaceTrackAdjacentDropCellPositionGen
                         
                         
                         return RaceTrackAdjacentDropCellPositionGenerator::SINGLETON;
-    
 }
 
 
@@ -184,7 +191,7 @@ this->surroundingCellPositions[3]= geographicMapCellPositionFactory->getAt(colum
 
 
 
-
+        
                         for (
     int32_t index = this->surroundingCellPositions.size();--index >= 0; )
         {
@@ -213,7 +220,6 @@ break;
                         
                         
                         return nonRoadGeographicMapCellPosition;
-    
 }
 
 
@@ -249,7 +255,6 @@ RaceTrackDropCellPositionGenerator::update(allBinaryGameLayerManager, geographic
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -315,7 +320,6 @@ this->hashtable->put(DirectionFactory::getInstance()->NAME, direction);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -325,7 +329,7 @@ this->hashtable->put(DirectionFactory::getInstance()->NAME, direction);
 
 
 
-
+        
                         for (
     int32_t index2 = list->size();--index2 >= 0; )
         {
@@ -342,7 +346,6 @@ geographicMapCellType= this->raceTrackGeographicMap->getCellTypeAt(dynamic_cast<
                         
                         
                         return ;
-    
 
                                     }
                                 

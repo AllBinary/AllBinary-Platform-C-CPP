@@ -25,6 +25,7 @@ void SWTRunnableProcessor_register(void) {
     }
     registered = true;
     java_register_class("SWTRunnableProcessor", "SWTProcessor");
+    java_register_method("SWTRunnableProcessor", "<new>", (void*) SWTRunnableProcessor_new);
     java_register_method("SWTRunnableProcessor", "process", (void*) SWTRunnableProcessor_process);
 }
 

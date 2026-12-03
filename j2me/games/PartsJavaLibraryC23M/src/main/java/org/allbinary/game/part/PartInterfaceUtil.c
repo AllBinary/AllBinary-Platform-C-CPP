@@ -22,6 +22,7 @@ void PartInterfaceUtil_register(void) {
     }
     registered = true;
     java_register_class("PartInterfaceUtil", nullptr);
+    java_register_method("PartInterfaceUtil", "<new>", (void*) PartInterfaceUtil_new);
 }
 
 void PartInterfaceUtil_init(PartInterfaceUtil* this) {

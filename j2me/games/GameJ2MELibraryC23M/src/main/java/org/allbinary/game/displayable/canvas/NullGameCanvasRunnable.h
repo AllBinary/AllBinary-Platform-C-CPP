@@ -34,9 +34,6 @@ typedef struct GameStateFactory GameStateFactory;
 typedef struct StdUtil StdUtil;
 typedef struct StringUtil StringUtil;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/game/state/GameStateFactory.h")
-#include "org/allbinary/game/state/GameStateFactory.h"
-#endif
 #include "java/lang/Thread.h"
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 
@@ -100,6 +97,10 @@ void NullGameCanvasRunnable_run(NullGameCanvasRunnable* this);
 void NullGameCanvasRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullGameCanvasRunnable_register(void);
+
+#if __has_include("org/allbinary/game/state/GameStateFactory.h")
+#include "org/allbinary/game/state/GameStateFactory.h"
+#endif
 
 #if __has_include("org/allbinary/game/state/GameState.h")
 #include "org/allbinary/game/state/GameState.h"

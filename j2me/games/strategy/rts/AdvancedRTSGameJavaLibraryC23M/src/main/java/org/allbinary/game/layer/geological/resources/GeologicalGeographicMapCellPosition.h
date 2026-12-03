@@ -27,10 +27,11 @@
 #include "allbinary_java.h"
 typedef struct GeologicalResource GeologicalResource;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
-#include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeologicalGeographicMapCellPosition GeologicalGeographicMapCellPosition;
 struct GeologicalGeographicMapCellPosition {
@@ -62,3 +63,16 @@ void GeologicalGeographicMapCellPosition_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITION_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGEOGRAPHICMAPCELLPOSITION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

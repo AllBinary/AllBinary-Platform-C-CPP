@@ -65,8 +65,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PersistanceStrings;
+        #if !__has_include("org/allbinary/game/configuration/persistance/PersistanceStrings.h") && __has_include("PersistanceStrings.h")
+#include "PersistanceStrings.h"
+#else
+class PersistanceStrings;
+#endif
+#if !__has_include("org/allbinary/game/configuration/persistance/NullRecordStore.h") && __has_include("NullRecordStore.h")
+#include "NullRecordStore.h"
+#else
 class NullRecordStore;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

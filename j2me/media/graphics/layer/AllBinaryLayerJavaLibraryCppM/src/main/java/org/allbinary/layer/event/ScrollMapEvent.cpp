@@ -83,7 +83,6 @@ this->dx= dx;
                         
                         
                         return this->dx;
-    
 }
 
 
@@ -101,7 +100,6 @@ this->dy= dy;
                         
                         
                         return this->dy;
-    
 }
 
 

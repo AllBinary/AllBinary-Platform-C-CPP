@@ -22,6 +22,7 @@ void OpenGLESNullGraphicsFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESNullGraphicsFactory", nullptr);
+    java_register_method("OpenGLESNullGraphicsFactory", "<new>", (void*) OpenGLESNullGraphicsFactory_new);
 }
 
 void OpenGLESNullGraphicsFactory_init(OpenGLESNullGraphicsFactory* this) {

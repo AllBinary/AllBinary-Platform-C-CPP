@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct PlayerQueue PlayerQueue;
-#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
-#include "org/allbinary/media/audio/PlayerQueue.h"
-#endif
 
 typedef struct PrimaryPlayerQueueFactory PrimaryPlayerQueueFactory;
 struct PrimaryPlayerQueueFactory {
@@ -44,6 +41,10 @@ PlayerQueue* PrimaryPlayerQueueFactory_getInstance(void);
 void PrimaryPlayerQueueFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PrimaryPlayerQueueFactory_register(void);
+
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_PRIMARYPLAYERQUEUEFACTORY_H

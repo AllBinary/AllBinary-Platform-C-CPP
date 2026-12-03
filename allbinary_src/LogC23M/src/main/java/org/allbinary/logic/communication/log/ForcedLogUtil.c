@@ -24,6 +24,7 @@ void ForcedLogUtil_register(void) {
     }
     registered = true;
     java_register_class("ForcedLogUtil", nullptr);
+    java_register_method("ForcedLogUtil", "<new>", (void*) ForcedLogUtil_new);
 }
 
 void ForcedLogUtil_init(ForcedLogUtil* this) {

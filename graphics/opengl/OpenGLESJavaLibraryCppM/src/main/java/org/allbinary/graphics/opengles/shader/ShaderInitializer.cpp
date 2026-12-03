@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/shader/Shader.h"
+        #if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
+#include "org/allbinary/graphics/opengles/shader/Shader.h"
+#elif __has_include("Shader.h")
+#include "Shader.h"
+#endif
 
 
 ShaderInitializer::ShaderInitializer() : commonStrings(CommonStrings::getInstance()) {
@@ -78,7 +82,6 @@ ShaderInitializer* ShaderInitializer::instance = ShaderInitializer::instance_own
                         
                         
                         return ShaderInitializer::instance;
-    
 }
 
 
@@ -90,7 +93,6 @@ ShaderInitializer* ShaderInitializer::instance = ShaderInitializer::instance_own
                         
                         
                         return  -1;
-    
 }
 
 

@@ -138,7 +138,6 @@ BasicHud::updateMeasurement(graphics);
                         
                         
                         return this->value;
-    
 }
 
 

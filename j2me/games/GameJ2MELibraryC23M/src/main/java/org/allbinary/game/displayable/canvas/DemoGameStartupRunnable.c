@@ -51,13 +51,13 @@ DemoGameStartupRunnable* DemoGameStartupRunnable_new(DemoCanvas* demoCanvas) {
 
 void DemoGameStartupRunnable_run(DemoGameStartupRunnable* this) {
         JAVA_TRY {
-            ABRunnable_setRunning(this, true);
+            ABRunnable_setRunning((void*) this, true);
             DemoCanvas_stopGameDemo(this->demoCanvas);
             DemoCanvas_create(this->demoCanvas);
             DemoCanvas_start(this->demoCanvas);
-            ABRunnable_setRunning(this, false);
+            ABRunnable_setRunning((void*) this, false);
         } JAVA_CATCH(Exception, e) {
-            ABRunnable_setRunning(this, false);
+            ABRunnable_setRunning((void*) this, false);
             CommonStrings* commonStrings = CommonStrings_getInstance();
             LogUtil_put(this->logUtil, commonStrings->EXCEPTION, this, commonStrings->RUN, e);
         } JAVA_END_TRY;

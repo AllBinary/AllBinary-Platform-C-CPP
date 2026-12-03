@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/special/SpecialGameInputInterfaceProcessor.h"
+        #if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterfaceProcessor.h")
+#include "org/allbinary/game/layer/special/SpecialGameInputInterfaceProcessor.h"
+#elif __has_include("SpecialGameInputInterfaceProcessor.h")
+#include "SpecialGameInputInterfaceProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
 #include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+#elif __has_include("SpecialGameInputInterface.h")
+#include "SpecialGameInputInterface.h"
+#endif
 
 
 SpecialLeftGameInputInterfaceProcessor::SpecialLeftGameInputInterfaceProcessor(SpecialGameInputInterface* collidableDestroyableDamageableLayer) : SpecialGameInputInterfaceProcessor(collidableDestroyableDamageableLayer){

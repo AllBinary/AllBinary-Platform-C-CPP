@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/persistance/KeyValuePersistance.h"
+        #if __has_include("org/allbinary/game/configuration/persistance/KeyValuePersistance.h")
+#include "org/allbinary/game/configuration/persistance/KeyValuePersistance.h"
+#elif __has_include("KeyValuePersistance.h")
+#include "KeyValuePersistance.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/GamePersistanceStrings.h")
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
+#elif __has_include("GamePersistanceStrings.h")
+#include "GamePersistanceStrings.h"
+#endif
 
 auto GamePersistanceSingleton::GAME_PERSISTANCE_owner() -> GamePersistanceSingleton* { static std::unique_ptr<GamePersistanceSingleton> value(new GamePersistanceSingleton()); return value.get(); }
 GamePersistanceSingleton* GamePersistanceSingleton::GAME_PERSISTANCE = GamePersistanceSingleton::GAME_PERSISTANCE_owner();
@@ -66,7 +74,6 @@ GamePersistanceSingleton* GamePersistanceSingleton::GAME_PERSISTANCE = GamePersi
                         
                         
                         return GamePersistanceSingleton::GAME_PERSISTANCE;
-    
 }
 
 

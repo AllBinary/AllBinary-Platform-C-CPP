@@ -45,6 +45,7 @@ void LayerManagerEventHandler_register(void) {
     }
     registered = true;
     java_register_class("LayerManagerEventHandler", "BasicEventHandler");
+    java_register_method("LayerManagerEventHandler", "<new>", (void*) LayerManagerEventHandler_new);
     java_register_method("LayerManagerEventHandler", "addListener", (void*) LayerManagerEventHandler_addListener);
     java_register_method("LayerManagerEventHandler", "removeAllListeners", (void*) LayerManagerEventHandler_removeAllListeners);
     java_register_method("LayerManagerEventHandler", "removeListener", (void*) LayerManagerEventHandler_removeListener);

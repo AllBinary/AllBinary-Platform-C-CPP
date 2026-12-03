@@ -34,23 +34,8 @@ typedef struct ImageCacheFactory ImageCacheFactory;
 typedef struct OpenGLESImageExclusionUtil OpenGLESImageExclusionUtil;
 typedef struct J2SEMath J2SEMath;
 typedef struct ImageScaleUtil ImageScaleUtil;
-#if __has_include("org/allbinary/graphics/opengles/OpenGLUtil.h")
-#include "org/allbinary/graphics/opengles/OpenGLUtil.h"
-#endif
-#if __has_include("org/allbinary/image/ImageCache.h")
-#include "org/allbinary/image/ImageCache.h"
-#endif
-#if __has_include("org/allbinary/image/opengles/OpenGLESImageExclusionUtil.h")
-#include "org/allbinary/image/opengles/OpenGLESImageExclusionUtil.h"
-#endif
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
-#if __has_include("org/allbinary/logic/math/J2SEMath.h")
-#include "org/allbinary/logic/math/J2SEMath.h"
-#endif
 // #include "org/allbinary/logic/string/StringMaker.h"
-#if __has_include("org/allbinary/media/image/ImageScaleUtil.h")
-#include "org/allbinary/media/image/ImageScaleUtil.h"
-#endif
 // #include "org/allbinary/string/CommonLabels.h"
 // #include "org/allbinary/string/CommonStrings.h"
 
@@ -74,6 +59,22 @@ Sprite* AnimationFactorySpriteScaleUtil_createImage(AnimationFactorySpriteScaleU
 void AnimationFactorySpriteScaleUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnimationFactorySpriteScaleUtil_register(void);
+
+#if __has_include("org/allbinary/graphics/opengles/OpenGLUtil.h")
+#include "org/allbinary/graphics/opengles/OpenGLUtil.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageExclusionUtil.h")
+#include "org/allbinary/image/opengles/OpenGLESImageExclusionUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/math/J2SEMath.h")
+#include "org/allbinary/logic/math/J2SEMath.h"
+#endif
+#if __has_include("org/allbinary/media/image/ImageScaleUtil.h")
+#include "org/allbinary/media/image/ImageScaleUtil.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/game/Sprite.h")
 #include "javax/microedition/lcdui/game/Sprite.h"

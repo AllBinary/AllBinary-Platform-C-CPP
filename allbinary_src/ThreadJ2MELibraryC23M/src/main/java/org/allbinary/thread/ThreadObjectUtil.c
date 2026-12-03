@@ -31,6 +31,7 @@ void ThreadObjectUtil_register(void) {
     }
     registered = true;
     java_register_class("ThreadObjectUtil", nullptr);
+    java_register_method("ThreadObjectUtil", "<new>", (void*) ThreadObjectUtil_new);
     java_register_method("ThreadObjectUtil", "notifyObject", (void*) ThreadObjectUtil_notifyObject);
     java_register_method("ThreadObjectUtil", "waitObject", (void*) ThreadObjectUtil_waitObject);
     java_register_method("ThreadObjectUtil", "waitObjectFor", (void*) ThreadObjectUtil_waitObjectFor);

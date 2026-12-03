@@ -12,9 +12,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CustomGPoint CustomGPoint;
-#if __has_include("org/allbinary/graphics/CustomGPoint.h")
-#include "org/allbinary/graphics/CustomGPoint.h"
-#endif
 
 typedef struct AnalogLocationInput AnalogLocationInput;
 struct AnalogLocationInput {
@@ -52,6 +49,10 @@ void AnalogLocationInput_setLeftTrigger(AnalogLocationInput* this, int32_t leftT
 void AnalogLocationInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnalogLocationInput_register(void);
+
+#if __has_include("org/allbinary/graphics/CustomGPoint.h")
+#include "org/allbinary/graphics/CustomGPoint.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/CustomGPoint.h")
 #include "org/allbinary/graphics/CustomGPoint.h"

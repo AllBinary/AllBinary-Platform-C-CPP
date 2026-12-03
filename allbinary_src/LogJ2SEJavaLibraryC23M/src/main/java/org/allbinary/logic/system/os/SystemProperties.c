@@ -26,6 +26,7 @@ void SystemProperties_register(void) {
     }
     registered = true;
     java_register_class("SystemProperties", nullptr);
+    java_register_method("SystemProperties", "<new>", (void*) SystemProperties_new);
     java_register_method("SystemProperties", "getName", (void*) SystemProperties_getName);
     java_register_method("SystemProperties", "getArch", (void*) SystemProperties_getArch);
     java_register_method("SystemProperties", "getVersion", (void*) SystemProperties_getVersion);

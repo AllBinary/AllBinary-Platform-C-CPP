@@ -59,8 +59,16 @@ class Visitor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ComparableObject;
+        #if !__has_include("org/allbinary/logic/math/permutations/ComparableObject.h") && __has_include("ComparableObject.h")
+#include "ComparableObject.h"
+#else
+class ComparableObject;
+#endif
+#if !__has_include("org/allbinary/logic/math/permutations/ObjectPermutationVisitor.h") && __has_include("ObjectPermutationVisitor.h")
+#include "ObjectPermutationVisitor.h"
+#else
 class ObjectPermutationVisitor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

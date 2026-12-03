@@ -49,7 +49,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
+#include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#elif __has_include("ABCustomItem.h")
+#include "ABCustomItem.h"
+#endif
 
 
 ABCustomImageItem::ABCustomImageItem(std::string label, Image* image, int32_t layout, std::string altText, BasicColor* basicColor, int32_t yOffset) : ABCustomItem(label, basicColor, basicColor){
@@ -70,7 +74,6 @@ ABCustomImageItem::ABCustomImageItem(std::string label, Image* image, int32_t la
                         
                         
                         return NullImage::NULL_IMAGE;
-    
 }
 
 

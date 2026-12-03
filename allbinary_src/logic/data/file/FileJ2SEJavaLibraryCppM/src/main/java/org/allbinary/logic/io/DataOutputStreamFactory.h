@@ -55,9 +55,21 @@ class AbFile;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AbFileOutputStream;
+        #if !__has_include("org/allbinary/logic/io/AbFileOutputStream.h") && __has_include("AbFileOutputStream.h")
+#include "AbFileOutputStream.h"
+#else
+class AbFileOutputStream;
+#endif
+#if !__has_include("org/allbinary/logic/io/AbDataOutputStream.h") && __has_include("AbDataOutputStream.h")
+#include "AbDataOutputStream.h"
+#else
 class AbDataOutputStream;
+#endif
+#if !__has_include("org/allbinary/logic/io/FileStreamFactory.h") && __has_include("FileStreamFactory.h")
+#include "FileStreamFactory.h"
+#else
 class FileStreamFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -22,6 +22,7 @@ void FileExtensionData_register(void) {
     }
     registered = true;
     java_register_class("FileExtensionData", nullptr);
+    java_register_method("FileExtensionData", "<new>", (void*) FileExtensionData_new);
 }
 
 static void FileExtensionData_initFields(FileExtensionData* this) {

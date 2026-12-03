@@ -36,6 +36,7 @@
         
             #include "java/lang/Object.h"
         
+class MIDPUtil;
 
 
 
@@ -54,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Image;
+        #if !__has_include("javax/microedition/lcdui/Image.h") && __has_include("Image.h")
+#include "Image.h"
+#else
+class Image;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -80,6 +85,8 @@ class ChoiceGroupImageFactory
     private: std::vector<int8_t> radioOff;
 
     private: std::vector<int8_t> radioOn;
+
+    private: MIDPUtil* midpUtil;
 
     private: Image* imgMultiOffO;
 
@@ -113,7 +120,10 @@ class ChoiceGroupImageFactory
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(JAVAX_MICROEDITION_LCDUI_CHOICEGROUPIMAGEFACTORY_H_COMPLETE)
         #define JAVAX_MICROEDITION_LCDUI_CHOICEGROUPIMAGEFACTORY_H_COMPLETE
-        #if __has_include("javax/microedition/lcdui/Image.h")
+        #if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
+#endif
+#if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
 

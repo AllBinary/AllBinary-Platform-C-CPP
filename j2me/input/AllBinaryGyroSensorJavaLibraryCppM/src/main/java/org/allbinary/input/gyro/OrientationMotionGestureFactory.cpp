@@ -83,7 +83,6 @@ Object* OrientationMotionGestureFactory::instance = NullUtil::getInstance()->NUL
                         
                         
                         return dynamic_cast<OrientationMotionGestureFactory*>(OrientationMotionGestureFactory::instance);
-    
 }
 
 

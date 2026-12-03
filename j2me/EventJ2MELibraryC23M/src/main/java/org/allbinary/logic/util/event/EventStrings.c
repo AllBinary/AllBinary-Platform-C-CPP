@@ -21,6 +21,7 @@ void EventStrings_register(void) {
     }
     registered = true;
     java_register_class("EventStrings", nullptr);
+    java_register_method("EventStrings", "<new>", (void*) EventStrings_new);
 }
 
 static void EventStrings_initFields(EventStrings* this) {

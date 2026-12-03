@@ -217,7 +217,7 @@ this->heightOffset= this->rectangle->getHeight() -(font->getHeight() *BasicPopup
                                     }
                                 
 this->offset= (this->heightOffset>>1) +(SWTJOGLProcessor::getInstance()->isJOGL()
-                        ?       
+                        ?
                                 4
                                 :
 

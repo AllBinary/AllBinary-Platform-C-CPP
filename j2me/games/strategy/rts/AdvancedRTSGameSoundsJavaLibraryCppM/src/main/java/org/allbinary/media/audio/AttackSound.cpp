@@ -51,8 +51,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/CompositeSound.h"
+        #if __has_include("org/allbinary/media/audio/CompositeSound.h")
+#include "org/allbinary/media/audio/CompositeSound.h"
+#elif __has_include("CompositeSound.h")
+#include "CompositeSound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#elif __has_include("Sound.h")
+#include "Sound.h"
+#endif
 
 Sound* AttackSound::soundInterface = new AttackSound();
 
@@ -74,7 +82,6 @@ AttackSound::AttackSound() : CompositeSound("resource:/wav/attack.wav"){
                         
                         
                         return AttackSound::soundInterface;
-    
 }
 
 

@@ -69,6 +69,7 @@ public: MidletExitProcessor(MIDlet* midlet);
             
     public: void process();
 
+
 };
 
             

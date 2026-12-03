@@ -55,8 +55,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/util/cache/AbstractArrayListPool.h"
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h") && __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#else
 class CacheableInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterface.h") && __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#else
 class CacheableInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +82,7 @@ public: BasicArrayListResetablePool(CacheableInterfaceFactoryInterface* cacheabl
     public: CacheableInterface* remove(const std::string& key) { return remove(JavaString::box(key)); }
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> CacheableInterface* remove(BoxValue key) { return remove(JavaBoxes::toObject(key)); }
     public: template<typename BoxElement> CacheableInterface* remove(const std::vector<BoxElement>& key) { return remove(JavaBoxes::toObject(key)); }
+
 
 };
 

@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/canvas/RunnableCanvas.h"
+        #if __has_include("org/allbinary/canvas/RunnableCanvas.h")
+#include "org/allbinary/canvas/RunnableCanvas.h"
+#elif __has_include("RunnableCanvas.h")
+#include "RunnableCanvas.h"
+#endif
 
 
 FullScreenUtil::FullScreenUtil() {
@@ -84,7 +88,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return FullScreenUtil::instance;
-    
 }
 
 
@@ -150,7 +153,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -161,7 +163,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return false;
-    
 }
 
 
@@ -173,7 +174,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return this->isScreenChange(fullScreenInterface->isFullScreenMode());;
-    
 }
 
 

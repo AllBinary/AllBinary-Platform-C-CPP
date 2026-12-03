@@ -86,7 +86,6 @@ LayerCoveringCellPositionsUtil* LayerCoveringCellPositionsUtil::instance = Layer
                         
                         
                         return LayerCoveringCellPositionsUtil::instance;
-    
 }
 
 
@@ -103,7 +102,6 @@ LayerCoveringCellPositionsUtil* LayerCoveringCellPositionsUtil::instance = Layer
                         
                         
                         return this->getAll(geographicMapInterface, topLeftGeographicMapCellPosition, layerInterface, reusableList);;
-    
 }
 
 
@@ -133,7 +131,6 @@ reusableList->clear();
                         
                         
                         return this->cellPositionsUtil->getAll(geographicMapInterface, topLeftGeographicMapCellPosition, columns, rows, reusableList);;
-    
 }
 
 

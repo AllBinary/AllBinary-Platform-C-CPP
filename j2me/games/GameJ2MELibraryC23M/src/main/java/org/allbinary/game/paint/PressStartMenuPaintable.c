@@ -44,6 +44,7 @@ void PressStartMenuPaintable_register(void) {
     }
     registered = true;
     java_register_class("PressStartMenuPaintable", "Paintable");
+    java_register_method("PressStartMenuPaintable", "<new>", (void*) PressStartMenuPaintable_new);
     java_register_method("PressStartMenuPaintable", "updateMeasurement", (void*) PressStartMenuPaintable_updateMeasurement);
     java_register_method("PressStartMenuPaintable", "paint", (void*) PressStartMenuPaintable_paint);
     java_register_method("PressStartMenuPaintable", "setFlash", (void*) PressStartMenuPaintable_setFlash);

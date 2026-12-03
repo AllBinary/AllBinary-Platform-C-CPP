@@ -70,4 +70,5 @@ void Life_staticInit(void);
 void Life_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LIFE_LIFE_H

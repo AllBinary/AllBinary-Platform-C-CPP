@@ -73,4 +73,5 @@ void CollidableNeverCollideBehavior_staticInit(void);
 void CollidableNeverCollideBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIOR_H

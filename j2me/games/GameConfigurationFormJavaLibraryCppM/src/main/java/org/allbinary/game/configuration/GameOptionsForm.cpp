@@ -57,6 +57,9 @@
 #include <javax/microedition/lcdui/TextField.h>
 
       
+#include <org/allbinary/MIDPUtil.h>
+
+      
 #include <org/allbinary/game/commands/GameCommandsFactory.h>
 
       
@@ -91,9 +94,6 @@
 
       
 #include <org/allbinary/input/gyro/OrientationData.h>
-
-      
-#include <org/allbinary/logic/MEUtil.h>
 
       
 #include <org/allbinary/logic/string/StringMaker.h>
@@ -132,15 +132,44 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameConfigurationTextInput.h"
+        #if __has_include("org/allbinary/game/configuration/GameConfigurationTextInput.h")
+#include "org/allbinary/game/configuration/GameConfigurationTextInput.h"
+#elif __has_include("GameConfigurationTextInput.h")
+#include "GameConfigurationTextInput.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h")
 #include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+#elif __has_include("GameConfigurationSingleton.h")
+#include "GameConfigurationSingleton.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#elif __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationGauge.h")
 #include "org/allbinary/game/configuration/GameConfigurationGauge.h"
+#elif __has_include("GameConfigurationGauge.h")
+#include "GameConfigurationGauge.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationUtil.h")
 #include "org/allbinary/game/configuration/GameConfigurationUtil.h"
+#elif __has_include("GameConfigurationUtil.h")
+#include "GameConfigurationUtil.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+#elif __has_include("GameConfigurationCentral.h")
+#include "GameConfigurationCentral.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/SCALE.h")
+#include "org/allbinary/game/configuration/SCALE.h"
+#elif __has_include("SCALE.h")
+#include "SCALE.h"
+#endif
 
 
-GameOptionsForm::GameOptionsForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MEUtil::getInstance()){
+GameOptionsForm::GameOptionsForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MIDPUtil::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -239,7 +268,7 @@ this->save(abeClientInformation);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -282,7 +311,7 @@ this->meUtil->appendItem(this, textField);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -332,7 +361,7 @@ this->setCommandListener(cmdListener);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -393,7 +422,7 @@ keyValuePersistance->save(abeClientInformation, hashtable);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size2; index++)
         {

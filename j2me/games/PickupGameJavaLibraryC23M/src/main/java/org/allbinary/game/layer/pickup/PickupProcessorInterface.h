@@ -40,4 +40,5 @@ static inline void PickupProcessorInterface_process(void* this, AllBinaryLayer* 
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPPROCESSORINTERFACE_H

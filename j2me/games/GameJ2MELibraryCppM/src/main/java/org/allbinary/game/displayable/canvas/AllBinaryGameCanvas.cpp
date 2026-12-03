@@ -44,8 +44,6 @@
         
             #include "java/lang/Thread.h"
         
-            #include "java/lang/Runnable.h"
-        
 #include <javax/microedition/lcdui/ChoiceGroup.h>
 
       
@@ -448,35 +446,156 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
+#elif __has_include("AllBinaryGameCanvasInterface.h")
+#include "AllBinaryGameCanvasInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#elif __has_include("GameCanvasRunnableInterface.h")
+#include "GameCanvasRunnableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/MenuListener.h")
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#elif __has_include("MenuListener.h")
+#include "MenuListener.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PopupMenuInterface.h")
 #include "org/allbinary/game/displayable/canvas/PopupMenuInterface.h"
+#elif __has_include("PopupMenuInterface.h")
+#include "PopupMenuInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnable.h"
+#elif __has_include("GameCanvasRunnable.h")
+#include "GameCanvasRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasPauseRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasPauseRunnable.h"
+#elif __has_include("GameCanvasPauseRunnable.h")
+#include "GameCanvasPauseRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/FormUtil.h")
 #include "org/allbinary/game/displayable/canvas/FormUtil.h"
+#elif __has_include("FormUtil.h")
+#include "FormUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/MyFormUtil.h")
 #include "org/allbinary/game/displayable/canvas/MyFormUtil.h"
+#elif __has_include("MyFormUtil.h")
+#include "MyFormUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/EndGameInfo.h")
 #include "org/allbinary/game/displayable/canvas/EndGameInfo.h"
+#elif __has_include("EndGameInfo.h")
+#include "EndGameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h"
+#elif __has_include("NoMenuInputProcessor.h")
+#include "NoMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#elif __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoGameBehavior.h")
 #include "org/allbinary/game/displayable/canvas/DemoGameBehavior.h"
+#elif __has_include("DemoGameBehavior.h")
+#include "DemoGameBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BaseMenuBehavior.h")
 #include "org/allbinary/game/displayable/canvas/BaseMenuBehavior.h"
+#elif __has_include("BaseMenuBehavior.h")
+#include "BaseMenuBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BaseGameBehavior.h")
 #include "org/allbinary/game/displayable/canvas/BaseGameBehavior.h"
+#elif __has_include("BaseGameBehavior.h")
+#include "BaseGameBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicPopupMenuPaintable.h")
 #include "org/allbinary/game/displayable/canvas/BasicPopupMenuPaintable.h"
+#elif __has_include("BasicPopupMenuPaintable.h")
+#include "BasicPopupMenuPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PopupMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/PopupMenuInputProcessor.h"
+#elif __has_include("PopupMenuInputProcessor.h")
+#include "PopupMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/InGameMenuBehavior.h")
 #include "org/allbinary/game/displayable/canvas/InGameMenuBehavior.h"
+#elif __has_include("InGameMenuBehavior.h")
+#include "InGameMenuBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameLimitedCommandTextItemArrayFactory.h")
 #include "org/allbinary/game/displayable/canvas/GameLimitedCommandTextItemArrayFactory.h"
+#elif __has_include("GameLimitedCommandTextItemArrayFactory.h")
+#include "GameLimitedCommandTextItemArrayFactory.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PopupCommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/PopupCommandFormInputProcessor.h"
+#elif __has_include("PopupCommandFormInputProcessor.h")
+#include "PopupCommandFormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h"
+#elif __has_include("NullWaitGameRunnable.h")
+#include "NullWaitGameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameProcessor.h")
 #include "org/allbinary/game/displayable/canvas/GameProcessor.h"
+#elif __has_include("GameProcessor.h")
+#include "GameProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/CheatGameInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/CheatGameInputProcessor.h"
+#elif __has_include("CheatGameInputProcessor.h")
+#include "CheatGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/EndGameProcessor.h")
 #include "org/allbinary/game/displayable/canvas/EndGameProcessor.h"
+#elif __has_include("EndGameProcessor.h")
+#include "EndGameProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/StartIntermissionProcessor.h")
 #include "org/allbinary/game/displayable/canvas/StartIntermissionProcessor.h"
+#elif __has_include("StartIntermissionProcessor.h")
+#include "StartIntermissionProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/EndGamePaintable.h")
 #include "org/allbinary/game/displayable/canvas/EndGamePaintable.h"
+#elif __has_include("EndGamePaintable.h")
+#include "EndGamePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullDemoPaintable.h")
 #include "org/allbinary/game/displayable/canvas/NullDemoPaintable.h"
+#elif __has_include("NullDemoPaintable.h")
+#include "NullDemoPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoPaintableInterface.h")
 #include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+#elif __has_include("DemoPaintableInterface.h")
+#include "DemoPaintableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasInputProcessor.h"
+#elif __has_include("GameCanvasInputProcessor.h")
+#include "GameCanvasInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/FormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/FormInputProcessor.h"
+#elif __has_include("FormInputProcessor.h")
+#include "FormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SaveHighScoreRunnable.h")
+#include "org/allbinary/game/displayable/canvas/SaveHighScoreRunnable.h"
+#elif __has_include("SaveHighScoreRunnable.h")
+#include "SaveHighScoreRunnable.h"
+#endif
 
 
 AllBinaryGameCanvas::AllBinaryGameCanvas(CommandListener* commandListener, AllBinaryGameLayerManager* gameLayerManager, HighScoresFactoryInterface* highScoresFactoryInterface, BasicBuildGameInitializerFactory* gameInitializationInterfaceFactoryInterface, bool buffered) : RunnableCanvas(commandListener, CanvasStrings::getInstance()->EMPTY_CHILD_NAME_LIST, true), basicColorFactory(BasicColorFactory::getInstance()), basicSetColorUtil(BasicColorSetUtil::getInstance()), touchFeatureFactory(TouchFeatureFactory::getInstance()), openGLFeatureFactory(OpenGLFeatureFactory::getInstance()), touchButtonFactory(TouchButtonFactory::getInstance()), gameAdStateFactory(GameAdStateFactory::getInstance()), gameStrings(GameStrings::getInstance()), gameInputStrings(GameInputStrings::getInstance()), gameStateFactory(GameStateFactory::getInstance()), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()), gameTickDisplayInfoSingleton(GameTickDisplayInfoSingleton::getInstance()), gameRunnable(new GameCanvasRunnable(this)), gamePauseRunnable(new GameCanvasPauseRunnable(this)), formUtil(FormUtil::getInstance()), myFormUtil(MyFormUtil::getInstance()), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), gameSpecificPaintable(NullPaintable::getInstance()), sensorGameUpdateProcessor(new SingleSensorGameUpdateProcessor()), endGameInfo(new EndGameInfo()), startIntermissionInterface(new Intermission()), endLevelIntermissionInterface(new Intermission()), gameLayerManager(AllBinaryGameLayerManager::getNullInstance()), gameState(this->gameStateFactory->NO_GAME_STATE), gameStateTimeHelper(new TimeDelayHelper(0)), realHighScoresPaintable(new HighScoresPaintable()), highScoresPaintable(NullPaintable::getInstance()), localPlayerGameInputList(new BasicArrayListD()), hashtable(this->stdUtil->NULL_TABLE), gameInitializationInterfaceFactoryInterface(BasicBuildGameInitializerFactory::NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY), touchButtonsPaintable(NullPaintable::getInstance()), touchPaintable(NullPaintable::getInstance()), cheatProcessor(NoPlayerGameInput::getInstance()), gameInputProcessor(Processor::getInstance()), endGameProcessor(Processor::getInstance()), realEndGameProcessor(Processor::getInstance()), startIntermissionProcessor(Processor::getInstance()), realStartIntermissionProcessor(Processor::getInstance()), endGamePaintable(NullPaintable::getInstance()), endGameStatePaintable(NullPaintable::getInstance()), nonBotPaintable(NullPaintable::getInstance()), intermissionPaintable(NullPaintable::getInstance()), startIntermissionPaintable(NullInitUpdatePaintable::getInstance()), mainStateProcessor(Processor::getInstance()), processGameProcessor(Processor::getInstance()), mainMenuInputProcessor(NoMenuInputProcessor::getInstance()), popupMenuInputProcessor(NoMenuInputProcessor::getInstance()), menuInputProcessor(NoMenuInputProcessor::getInstance()), menuForm(ScrollSelectionForm::getNullScrollSelectionForm()), formPaintable(NullPaintable::getInstance()), openMenuPaintable(NullPaintable::getInstance()), menuPaintable(NullPaintable::getInstance()), currentTouchInputFactory(NoButtonsTouchInputFactory::getInstance()), colorFillPaintable(ColorFillPaintableFactory::getInstance()->getInstance(this->basicColorFactory->BLACK, true)), baseGameStatistics(GameStatisticsFactory::getInstance()), primaryPlayerQueue(PrimaryPlayerQueueFactory::getInstance()), secondaryPlayerQueue(SecondaryPlayerQueueFactory::getInstance()), gameTypeFactory(GameTypeFactory::getInstance()), screenCapture(ScreenCaptureFactory::getInstance()), basicMotionGesturesHandler(BasicMotionGesturesHandler::getInstance()), gameKeyEventHandler(GameKeyEventHandler::getInstance()), progressPaintable(ProgressCanvasFactory::getLazyInstance()), gameCanvasStartListener(NullDemoPaintable::NULL_DEMO_PAINTABLE), rawGameInputProcessor(new GameCanvasInputProcessor(this)), rawInputProcessor(new FormInputProcessor(this)), inputProcessor(this->getRawGameInputProcessor()){
@@ -577,7 +696,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->canvasStrings->ON
                         
                         
                         return InGameMenuBehavior::getInstance();;
-    
 }
 
 
@@ -834,7 +952,7 @@ scrollSelectionForm->deleteAll();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -897,7 +1015,6 @@ this->gameBehavior->unPause(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -909,7 +1026,6 @@ this->gameBehavior->unPause(this);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -1490,7 +1606,6 @@ this->setStartLevel(this->gameLayerManager->getGameInfo()->getCurrentLevel());
                         
                         
                         return this->gameLayerManager;
-    
 }
 
 
@@ -1509,7 +1624,6 @@ this->gameLayerManager= layerManager;
                         
                         
                         return this->gameOver;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -1544,7 +1658,6 @@ this->setEndGamePaintable(this->getEndGameStatePaintable());
                         
                         
                         return this->highScoreSubmitted;
-    
 }
 
 
@@ -1575,7 +1688,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("isHighScore
                         
                         
                         return this->gameState;
-    
 }
 
 
@@ -1650,7 +1762,7 @@ this->logUtil->putF("Remove PlayerInput Listeners", this, "removeAllGameKeyInput
 
 
 
-
+        
                         for (
     int32_t index = this->localPlayerGameInputList->size() -1;index >= 0; index--)
         {
@@ -1808,7 +1920,6 @@ this->getStartIntermissionPaintable()->update();
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -1880,7 +1991,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append(this->gameInputS
 
 
 
-
+        
                         for (
     int32_t index = this->localPlayerGameInputList->size() -1;index >= 0; index--)
         {
@@ -1952,7 +2063,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->common
                         
                         
                         return this->hashtable;
-    
 }
 
 
@@ -1982,7 +2092,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("End: ")->ap
                         
                         
                         return hashtable;
-    
 }
 
 
@@ -2127,7 +2236,6 @@ portion= 4;
                         
                         
                         return portion;
-    
 }
 
 
@@ -2493,7 +2601,6 @@ gameAdState->notPlayingAdState();
                         
                         
                         return new HighScore(0, "NONE", new GameInfo(gameInfo->getGameType(), gameInfo->getGameMode(), PlayerTypesFactory::getInstance()->PLAYER_TYPE_ONE, 0, 0), score);
-    
 }
 
 
@@ -2527,61 +2634,7 @@ this->gameBehavior->setHighScore(abeClientInformation, this, name, score, autoSu
                         if(autoSubmit)
                         
                                     {
-                                    
-//inner=true member= isStatic=
-class SaveHighScoreRunnable
-            : public virtual Object
-        , public virtual Runnable {
-
-    private: HighScoreTextBox* textBox;
-
-    private: bool isLast;
-
-    public: SaveHighScoreRunnable(bool captured_isLast, HighScoreTextBox* captured_textBox) : isLast(captured_isLast), textBox(captured_textBox) { }
-
-    private: ProgressCanvas* progressCanvas = ProgressCanvasFactory::getInstance();
-
-    public: void run(){
-
-    LogUtil* logUtil = LogUtil::getInstance();;
-    
-
-        try {
-            
-                        if(isLast)
-                        
-                                    {
-                                    textBox->submit();
-    
-
-                                    }
-                                
-                        else {
-                            textBox->saveHighScore();
-    
-
-                        }
-                            
-
-                //: 
-} catch(Exception& e) 
-            {
-
-    CommonStrings* commonStrings = CommonStrings::getInstance();;
-    
-logUtil->put(commonStrings->EXCEPTION, this, "run", &e);
-    
-this->progressCanvas->end();
-    
-}
-
-}
-
-
-};
-
-            
-SecondaryThreadPool::getInstance()->runTask(new SaveHighScoreRunnable(isLast, textBox));
+                                    SecondaryThreadPool::getInstance()->runTask(new SaveHighScoreRunnable(isLast, textBox));
     
 
                                     }
@@ -2597,7 +2650,6 @@ SecondaryThreadPool::getInstance()->runTask(new SaveHighScoreRunnable(isLast, te
                         
                         
                         return this->gameStateTimeHelper;
-    
 }
 
 
@@ -2615,7 +2667,6 @@ this->initialized= initialized;
                         
                         
                         return this->initialized;
-    
 }
 
 
@@ -2627,7 +2678,6 @@ this->initialized= initialized;
                         
                         
                         return AllBinaryGameCanvas::id;
-    
 }
 
 
@@ -2645,7 +2695,6 @@ this->progressPaintable= paintable;
                         
                         
                         return this->startIntermissionInterface;
-    
 }
 
 
@@ -2657,7 +2706,6 @@ this->progressPaintable= paintable;
                         
                         
                         return this->endLevelIntermissionInterface;
-    
 }
 
 
@@ -2675,7 +2723,6 @@ this->touchPaintable= paintable;
                         
                         
                         return this->touchPaintable;
-    
 }
 
 
@@ -2693,7 +2740,6 @@ this->endGamePaintable= endGamePaintable;
                         
                         
                         return this->endGamePaintable;
-    
 }
 
 
@@ -2711,7 +2757,6 @@ this->intermissionPaintable= intermissionPaintable;
                         
                         
                         return this->intermissionPaintable;
-    
 }
 
 
@@ -2723,7 +2768,6 @@ this->intermissionPaintable= intermissionPaintable;
                         
                         
                         return this->endGameInfo;
-    
 }
 
 
@@ -2741,7 +2785,6 @@ this->highScoresPaintable= highScoresPaintable;
                         
                         
                         return this->highScoresPaintable;
-    
 }
 
 
@@ -2753,7 +2796,6 @@ this->highScoresPaintable= highScoresPaintable;
                         
                         
                         return this->realHighScoresPaintable;
-    
 }
 
 
@@ -2764,7 +2806,7 @@ this->highScoresPaintable= highScoresPaintable;
 
 
 
-
+        
                         for (
     int32_t index = this->localPlayerGameInputList->size() -1;index >= 0; index--)
         {
@@ -2799,7 +2841,6 @@ this->menuInputProcessor= menuInputProcessor;
                         
                         
                         return this->menuInputProcessor;
-    
 }
 
 
@@ -2811,7 +2852,6 @@ this->menuInputProcessor= menuInputProcessor;
                         
                         
                         return this->menuForm;
-    
 }
 
 
@@ -2829,7 +2869,6 @@ this->menuForm= menuForm;
                         
                         
                         return this->startLevel;
-    
 }
 
 
@@ -2853,7 +2892,6 @@ this->touchButtonsPaintable= touchButtonsPaintable;
                         
                         
                         return this->touchButtonsPaintable;
-    
 }
 
 
@@ -2871,7 +2909,6 @@ this->gameInputProcessor= gameInputProcessor;
                         
                         
                         return this->gameInputProcessor;
-    
 }
 
 
@@ -2889,7 +2926,6 @@ this->endGameProcessor= endGameProcessor;
                         
                         
                         return this->endGameProcessor;
-    
 }
 
 
@@ -2907,7 +2943,6 @@ this->endGameStatePaintable= endGameStatePaintable;
                         
                         
                         return this->endGameStatePaintable;
-    
 }
 
 
@@ -2925,7 +2960,6 @@ this->nonBotPaintable= nonBotPaintable;
                         
                         
                         return this->nonBotPaintable;
-    
 }
 
 
@@ -2943,7 +2977,6 @@ this->startIntermissionPaintable= startIntermissionPaintable;
                         
                         
                         return this->startIntermissionPaintable;
-    
 }
 
 
@@ -2961,7 +2994,6 @@ this->mainStateProcessor= mainStateProcessor;
                         
                         
                         return this->mainStateProcessor;
-    
 }
 
 
@@ -2979,7 +3011,6 @@ this->processGameProcessor= processGameProcessor;
                         
                         
                         return this->processGameProcessor;
-    
 }
 
 
@@ -2997,7 +3028,6 @@ this->openMenuPaintable= openMenuPaintable;
                         
                         
                         return this->openMenuPaintable;
-    
 }
 
 
@@ -3015,7 +3045,6 @@ this->popupMenuInputProcessor= popupMenuInputProcessor;
                         
                         
                         return this->popupMenuInputProcessor;
-    
 }
 
 
@@ -3027,7 +3056,6 @@ this->popupMenuInputProcessor= popupMenuInputProcessor;
                         
                         
                         return this->sensorGameUpdateProcessor;
-    
 }
 
 
@@ -3039,7 +3067,6 @@ this->popupMenuInputProcessor= popupMenuInputProcessor;
                         
                         
                         return this->rawGameInputProcessor;
-    
 }
 
 
@@ -3051,7 +3078,6 @@ this->popupMenuInputProcessor= popupMenuInputProcessor;
                         
                         
                         return this->rawInputProcessor;
-    
 }
 
 
@@ -3069,7 +3095,6 @@ this->inputProcessor= inputProcessor;
                         
                         
                         return this->inputProcessor;
-    
 }
 
 
@@ -3087,7 +3112,6 @@ this->menuPaintable= menuPaintable;
                         
                         
                         return this->menuPaintable;
-    
 }
 
 
@@ -3105,7 +3129,6 @@ this->formPaintable= formPaintable;
                         
                         
                         return this->formPaintable;
-    
 }
 
 
@@ -3123,7 +3146,6 @@ this->gameSpecificPaintable= gameSpecificPaintable;
                         
                         
                         return this->gameSpecificPaintable;
-    
 }
 
 
@@ -3135,7 +3157,6 @@ this->gameSpecificPaintable= gameSpecificPaintable;
                         
                         
                         return OpenGLFeatureUtil::getInstance()->isAnyThreed() || SWTUtil::isSWT;
-    
 }
 
 
@@ -3157,7 +3178,6 @@ this->gameSpecificPaintable= gameSpecificPaintable;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -3169,7 +3189,6 @@ this->gameSpecificPaintable= gameSpecificPaintable;
                         
                         
                         return this->isRunning();;
-    
 
                         }
                             
@@ -3184,7 +3203,6 @@ this->gameSpecificPaintable= gameSpecificPaintable;
                         
                         
                         return AllBinaryGameCanvas::TYPE;
-    
 }
 
 
@@ -3196,7 +3214,6 @@ this->gameSpecificPaintable= gameSpecificPaintable;
                         
                         
                         return RunnableCanvas::getTitle();;
-    
 }
 
 
@@ -3208,7 +3225,6 @@ this->gameSpecificPaintable= gameSpecificPaintable;
                         
                         
                         return RunnableCanvas::isPaused();;
-    
 }
 
 

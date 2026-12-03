@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayAnimation.h")
+#include "org/allbinary/animation/image/ImageArrayAnimation.h"
+#elif __has_include("ImageArrayAnimation.h")
+#include "ImageArrayAnimation.h"
+#endif
 
 
 AdjustedImageArrayAnimation::AdjustedImageArrayAnimation(std::vector<Image*> imageArray, int32_t dx, int32_t dy, AnimationBehavior* animationBehavior) : ImageArrayAnimation(imageArray, animationBehavior){
@@ -110,7 +114,6 @@ this->dx= dx;
                         
                         
                         return this->dx;
-    
 }
 
 
@@ -128,7 +131,6 @@ this->dy= dy;
                         
                         
                         return this->dy;
-    
 }
 
 

@@ -25,6 +25,7 @@ void GameSpeed_register(void) {
     }
     registered = true;
     java_register_class("GameSpeed", nullptr);
+    java_register_method("GameSpeed", "<new>", (void*) GameSpeed_new);
     java_register_method("GameSpeed", "getSpeed", (void*) GameSpeed_getSpeed);
     java_register_method("GameSpeed", "getDelay", (void*) GameSpeed_getDelay);
 }

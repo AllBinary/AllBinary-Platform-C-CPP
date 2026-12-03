@@ -134,6 +134,7 @@ public: Waypoint(PathFindingLayerInterface* ownerLayer, Sound* sound);
             
     public: void visit(PathFindingLayerInterface* unitLayer);
 
+
 };
 
             

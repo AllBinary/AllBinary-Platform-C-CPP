@@ -65,8 +65,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+        #if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#elif __has_include("BaseImageAnimationFactory.h")
+#include "BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/TopToBottomImageAnimation.h")
 #include "org/allbinary/animation/image/TopToBottomImageAnimation.h"
+#elif __has_include("TopToBottomImageAnimation.h")
+#include "TopToBottomImageAnimation.h"
+#endif
 
 
 TopToBottomImageAnimationFactory::TopToBottomImageAnimationFactory(Image* image, std::vector<int32_t> sequenceArray, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, sequenceArray, image->getWidth(), image->getHeight(), 0, 0, animationBehaviorFactory){
@@ -92,7 +100,6 @@ TopToBottomImageAnimationFactory::TopToBottomImageAnimationFactory(Image* image,
                         
                         
                         return new TopToBottomImageAnimation(scaledImage, this->getSequenceArray(), this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 

@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/UpDownVectorAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/UpDownVectorAI.h")
+#include "org/allbinary/game/ag/ai/UpDownVectorAI.h"
+#elif __has_include("UpDownVectorAI.h")
+#include "UpDownVectorAI.h"
+#endif
 
 
 UpDownVectorAIFactory::UpDownVectorAIFactory() {
@@ -87,7 +91,6 @@ UpDownVectorAIFactory::UpDownVectorAIFactory() {
                         
                         
                         return new UpDownVectorAI(ownerLayerInterface, gameInput);
-    
 }
 
 

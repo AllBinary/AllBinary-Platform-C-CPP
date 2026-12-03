@@ -25,6 +25,7 @@ void ImageRotationUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageRotationUtil", nullptr);
+    java_register_method("ImageRotationUtil", "<new>", (void*) ImageRotationUtil_new);
     java_register_method("ImageRotationUtil", "createRotatedImage", (void*) ImageRotationUtil_createRotatedImage);
 }
 

@@ -55,6 +55,7 @@ void DrawStringUtil_register(void) {
     }
     registered = true;
     java_register_class("DrawStringUtil", nullptr);
+    java_register_method("DrawStringUtil", "<new>", (void*) DrawStringUtil_new);
     java_register_method("DrawStringUtil", "drawCenterString", (void*) DrawStringUtil_drawCenterString);
     java_register_method("DrawStringUtil", "drawCenterStrings", (void*) DrawStringUtil_drawCenterStrings);
 }
@@ -110,7 +111,7 @@ void DrawStringUtil_drawCenterStrings(DrawStringUtil* this, Graphics* graphics, 
                         currentLength = size - offset;
                     }
                     if (offset + currentLength != size) {
-                        while (currentLength > 0 && JAVA_CALL(stringArray[index], charAt, offset + currentLength) != u' ') {
+                        while (currentLength > 0 && ((uint16_t (*)(const void*, ...)) java_method_of((stringArray[index]), "charAt"))((stringArray[index]), offset + currentLength) != u' ') {
                             currentLength--;
                         }
                         if (currentLength <= 4) {

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+        #if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
+#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#elif __has_include("OpenGLObject3dProcessor.h")
+#include "OpenGLObject3dProcessor.h"
+#endif
 
 
 NullOpenGLTextureProcessor::NullOpenGLTextureProcessor() {
@@ -70,7 +74,6 @@ OpenGLObject3dProcessor* NullOpenGLTextureProcessor::instance = NullOpenGLTextur
                         
                         
                         return NullOpenGLTextureProcessor::instance;
-    
 }
 
 

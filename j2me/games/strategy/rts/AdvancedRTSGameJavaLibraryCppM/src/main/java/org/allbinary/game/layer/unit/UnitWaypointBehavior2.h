@@ -86,8 +86,16 @@ class TimeDelayHelper;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
+#if !__has_include("org/allbinary/game/layer/unit/UnitWaypointStrings.h") && __has_include("UnitWaypointStrings.h")
+#include "UnitWaypointStrings.h"
+#else
 class UnitWaypointStrings;
+#endif
+#if !__has_include("org/allbinary/game/layer/unit/UnitLayer.h") && __has_include("UnitLayer.h")
+#include "UnitLayer.h"
+#else
 class UnitLayer;
+#endif
 //class BuildingSteeringVisitor;
 
                                 
@@ -228,7 +236,7 @@ private: class BuildingSteeringVisitor: public SteeringVisitor {
             
     public: BuildingSteeringVisitor();
         
-    private: BasicArrayList* positionList;
+    public: BasicArrayList* positionList;
 
     public: Object* visit(Object* anyType);
     public: Object* visit(const std::string& anyType) { return visit(JavaString::box(anyType)); }
@@ -236,6 +244,7 @@ private: class BuildingSteeringVisitor: public SteeringVisitor {
     public: template<typename BoxElement> Object* visit(const std::vector<BoxElement>& anyType) { return visit(JavaBoxes::toObject(anyType)); }
 
     public: BasicArrayList* getPositionList();
+
 
 };
 
@@ -250,6 +259,8 @@ private: class BuildingSteeringVisitor: public SteeringVisitor {
             
     private: bool buildingChase(AllBinaryLayer* allbinaryLayer, GeographicMapCellPosition* cellPosition);
 
+
+    public: using UnitWaypointBehavior::setTarget;
 };
 
             

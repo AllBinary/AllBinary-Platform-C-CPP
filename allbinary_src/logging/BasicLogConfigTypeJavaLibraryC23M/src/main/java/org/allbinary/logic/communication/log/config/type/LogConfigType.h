@@ -52,4 +52,5 @@ void LogConfigType_staticInit(void);
 void LogConfigType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPE_H

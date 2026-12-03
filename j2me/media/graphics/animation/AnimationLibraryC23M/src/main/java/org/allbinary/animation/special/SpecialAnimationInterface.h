@@ -49,4 +49,5 @@ static inline bool SpecialAnimationInterface_isComplete(void* this) {
 #define SpecialAnimationInterface_getFrame IndexedAnimationInterface_getFrame
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_SPECIAL_SPECIALANIMATIONINTERFACE_H

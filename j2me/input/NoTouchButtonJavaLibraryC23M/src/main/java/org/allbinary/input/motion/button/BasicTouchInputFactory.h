@@ -34,15 +34,6 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
-#include "org/allbinary/input/motion/button/TouchButtonInput.h"
-#endif
 
 typedef struct BasicTouchInputFactory BasicTouchInputFactory;
 struct BasicTouchInputFactory {
@@ -79,6 +70,16 @@ BasicArrayList* BasicTouchInputFactory_getList(BasicTouchInputFactory* this);
 void BasicTouchInputFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicTouchInputFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

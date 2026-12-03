@@ -49,4 +49,5 @@ void NullIntermissionEnableListener_staticInit(void);
 void NullIntermissionEnableListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_NULLINTERMISSIONENABLELISTENER_H

@@ -77,6 +77,7 @@ public: LayerInterfaceFactoryImageItem(std::string label, Image* img, int32_t la
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

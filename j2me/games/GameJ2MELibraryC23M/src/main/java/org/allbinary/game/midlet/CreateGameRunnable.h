@@ -35,22 +35,7 @@ typedef struct MyCommandsFactory MyCommandsFactory;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 #include "java/lang/Runnable.h"
-#if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
-#include "org/allbinary/game/midlet/DemoGameMidlet.h"
-#endif
-#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
-#include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
-#endif
 
 typedef struct CreateGameRunnable CreateGameRunnable;
 struct CreateGameRunnable {
@@ -74,6 +59,22 @@ void CreateGameRunnable_run(CreateGameRunnable* this);
 void CreateGameRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CreateGameRunnable_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
+#include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
+#include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_MIDLET_CREATEGAMERUNNABLE_H

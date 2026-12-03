@@ -75,7 +75,6 @@ FontDebugFactory* FontDebugFactory::instance = FontDebugFactory::instance_owner(
                         
                         
                         return FontDebugFactory::instance;
-    
 }
 
 

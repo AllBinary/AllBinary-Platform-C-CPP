@@ -48,4 +48,5 @@ static inline void BaseMotionGestureEventListener_onScrolledMotionGestureEvent(v
 #define BaseMotionGestureEventListener_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_BASEMOTIONGESTUREEVENTLISTENER_H

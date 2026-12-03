@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/event/LayerManagerEvent.h"
+        #if __has_include("org/allbinary/layer/event/LayerManagerEvent.h")
+#include "org/allbinary/layer/event/LayerManagerEvent.h"
+#elif __has_include("LayerManagerEvent.h")
+#include "LayerManagerEvent.h"
+#endif
 
 //Interface - declared in the header
 

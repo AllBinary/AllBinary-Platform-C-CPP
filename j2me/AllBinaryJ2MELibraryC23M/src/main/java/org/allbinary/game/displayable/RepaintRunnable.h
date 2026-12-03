@@ -30,9 +30,6 @@ typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct ARunnable ARunnable;
-#if __has_include("javax/microedition/lcdui/Canvas.h")
-#include "javax/microedition/lcdui/Canvas.h"
-#endif
 #include "org/allbinary/thread/ARunnable.h"
 
 typedef struct RepaintRunnable RepaintRunnable;
@@ -53,6 +50,10 @@ void RepaintRunnable_run(RepaintRunnable* this);
 void RepaintRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RepaintRunnable_register(void);
+
+#if __has_include("javax/microedition/lcdui/Canvas.h")
+#include "javax/microedition/lcdui/Canvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_REPAINTRUNNABLE_H

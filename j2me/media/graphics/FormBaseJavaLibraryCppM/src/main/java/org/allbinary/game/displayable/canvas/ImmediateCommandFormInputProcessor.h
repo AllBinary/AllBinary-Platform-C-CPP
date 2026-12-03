@@ -58,7 +58,11 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h") && __has_include("GameCommandCanvas.h")
+#include "GameCommandCanvas.h"
+#else
 class GameCommandCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -82,6 +86,7 @@ public: ImmediateCommandFormInputProcessor(BasicArrayList* gameKeyEventList, int
     public: void onUpGameKeyEvent(GameKeyEvent* gameKeyEvent);
 
     public: void onMotionGestureEvent(MotionGestureEvent* motionGestureEvent);
+
 
 };
 

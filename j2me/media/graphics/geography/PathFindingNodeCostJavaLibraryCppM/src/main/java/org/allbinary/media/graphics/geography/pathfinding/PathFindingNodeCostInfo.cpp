@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.h"
+#elif __has_include("PathFindingNodeCostInfoData.h")
+#include "PathFindingNodeCostInfoData.h"
+#endif
 
 
 PathFindingNodeCostInfo::PathFindingNodeCostInfo(int64_t costFromStart, int64_t costToGoal) : pathFindingNodeCostInfoData(PathFindingNodeCostInfoData::getInstance()){
@@ -133,7 +137,6 @@ this->costFromStartP += cost;
                         
                         
                         return  -1;
-    
 
                                     }
                                 
@@ -148,7 +151,6 @@ this->costFromStartP += cost;
                         
                         
                         return 1;
-    
 
                                     }
                                 
@@ -159,7 +161,6 @@ this->costFromStartP += cost;
                         
                         
                         return 0;
-    
 }
 
 
@@ -190,7 +191,6 @@ stringBuffer->appendlong(this->totalCostP);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

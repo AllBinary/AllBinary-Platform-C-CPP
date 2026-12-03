@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/tracking/TrackingEventListenerInterface.h")
+#include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+#elif __has_include("TrackingEventListenerInterface.h")
+#include "TrackingEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
 #include "org/allbinary/game/tracking/TrackingEvent.h"
+#elif __has_include("TrackingEvent.h")
+#include "TrackingEvent.h"
+#endif
 
 auto TrackingEventHandler::instance_owner() -> TrackingEventHandler* { static std::unique_ptr<TrackingEventHandler> value(new TrackingEventHandler()); return value.get(); }
 TrackingEventHandler* TrackingEventHandler::instance = TrackingEventHandler::instance_owner();
@@ -77,7 +85,6 @@ TrackingEventHandler* TrackingEventHandler::instance = TrackingEventHandler::ins
                         
                         
                         return TrackingEventHandler::instance;
-    
 }
 
 

@@ -23,6 +23,7 @@ void TouchButtonGenericActionResource_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonGenericActionResource", "TouchButtonResource");
+    java_register_method("TouchButtonGenericActionResource", "<new>", (void*) TouchButtonGenericActionResource_new);
 }
 
 

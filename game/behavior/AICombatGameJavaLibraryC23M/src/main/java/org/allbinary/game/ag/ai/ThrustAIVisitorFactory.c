@@ -22,6 +22,7 @@ void ThrustAIVisitorFactory_register(void) {
     }
     registered = true;
     java_register_class("ThrustAIVisitorFactory", nullptr);
+    java_register_method("ThrustAIVisitorFactory", "<new>", (void*) ThrustAIVisitorFactory_new);
 }
 
 void ThrustAIVisitorFactory_init(ThrustAIVisitorFactory* this) {

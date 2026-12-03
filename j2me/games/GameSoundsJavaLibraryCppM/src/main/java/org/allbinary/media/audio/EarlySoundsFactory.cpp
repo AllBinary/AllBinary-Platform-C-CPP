@@ -56,10 +56,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/BaseSoundsFactory.h"
+        #if __has_include("org/allbinary/media/audio/BaseSoundsFactory.h")
+#include "org/allbinary/media/audio/BaseSoundsFactory.h"
+#elif __has_include("BaseSoundsFactory.h")
+#include "BaseSoundsFactory.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#elif __has_include("Sound.h")
+#include "Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectSound.h")
 #include "org/allbinary/media/audio/SelectSound.h"
+#elif __has_include("SelectSound.h")
+#include "SelectSound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ErrorSound.h")
 #include "org/allbinary/media/audio/ErrorSound.h"
+#elif __has_include("ErrorSound.h")
+#include "ErrorSound.h"
+#endif
 
 
 EarlySoundsFactory::EarlySoundsFactory() {
@@ -87,7 +103,6 @@ soundInterfaceArray[index++]= ErrorSound::getInstance();
                         
                         
                         return soundInterfaceArray;
-    
 }
 
 
@@ -99,7 +114,6 @@ soundInterfaceArray[index++]= ErrorSound::getInstance();
                         
                         
                         return EarlySoundsFactory::instance;
-    
 }
 
 

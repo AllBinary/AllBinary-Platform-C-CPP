@@ -31,14 +31,12 @@ typedef struct Graphics Graphics;
 typedef struct TiledLayer TiledLayer;
 typedef struct CommonSeps CommonSeps;
 typedef struct StringMaker StringMaker;
-#if __has_include("javax/microedition/lcdui/Font.h")
-#include "javax/microedition/lcdui/Font.h"
-#endif
-#if __has_include("javax/microedition/lcdui/game/TiledLayer.h")
-#include "javax/microedition/lcdui/game/TiledLayer.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryJ2METiledLayer AllBinaryJ2METiledLayer;
 struct AllBinaryJ2METiledLayer {
@@ -146,8 +144,25 @@ void AllBinaryJ2METiledLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryJ2METiledLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ALLBINARYJ2METILEDLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_ALLBINARYJ2METILEDLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_ALLBINARYJ2METILEDLAYER_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
+#endif
 #if __has_include("javax/microedition/lcdui/game/TiledLayer.h")
 #include "javax/microedition/lcdui/game/TiledLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_ALLBINARYJ2METILEDLAYER_H
+#if __has_include("javax/microedition/lcdui/game/TiledLayer.h")
+#include "javax/microedition/lcdui/game/TiledLayer.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ALLBINARYJ2METILEDLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

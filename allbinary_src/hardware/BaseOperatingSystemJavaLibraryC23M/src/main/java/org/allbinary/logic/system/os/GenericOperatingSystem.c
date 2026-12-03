@@ -45,6 +45,7 @@ void GenericOperatingSystem_register(void) {
     }
     registered = true;
     java_register_class("GenericOperatingSystem", nullptr);
+    java_register_method("GenericOperatingSystem", "<new>", (void*) GenericOperatingSystem_new);
     java_register_method("GenericOperatingSystem", "getName", (void*) GenericOperatingSystem_getName);
     java_register_method("GenericOperatingSystem", "getVersion", (void*) GenericOperatingSystem_getVersion);
     java_register_method("GenericOperatingSystem", "getArch", (void*) GenericOperatingSystem_getArch);

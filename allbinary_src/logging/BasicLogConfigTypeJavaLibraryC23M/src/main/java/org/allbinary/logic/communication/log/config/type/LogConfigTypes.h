@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct LogConfigTypes LogConfigTypes;
 struct LogConfigTypes {
@@ -47,6 +44,10 @@ void LogConfigTypes_init(LogConfigTypes* this);
 void LogConfigTypes_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LogConfigTypes_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPES_H

@@ -64,6 +64,7 @@ class TouchButtonReverseResource: public TouchButtonResource {
 
 private: TouchButtonReverseResource();
 
+
 };
 
             

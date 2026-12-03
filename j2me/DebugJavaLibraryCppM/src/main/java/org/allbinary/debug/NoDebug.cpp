@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/debug/DebugInterface.h"
+        #if __has_include("org/allbinary/debug/DebugInterface.h")
+#include "org/allbinary/debug/DebugInterface.h"
+#elif __has_include("DebugInterface.h")
+#include "DebugInterface.h"
+#endif
 
 
 NoDebug::NoDebug() {
@@ -69,7 +73,6 @@ NoDebug::NoDebug() {
                         
                         
                         return NoDebug::SINGLETON;
-    
 }
 
 
@@ -89,7 +92,6 @@ NoDebug::NoDebug() {
                         
                         
                         return 10000;
-    
 }
 
 
@@ -101,7 +103,6 @@ NoDebug::NoDebug() {
                         
                         
                         return 0;
-    
 }
 
 
@@ -113,7 +114,6 @@ NoDebug::NoDebug() {
                         
                         
                         return false;
-    
 }
 
 

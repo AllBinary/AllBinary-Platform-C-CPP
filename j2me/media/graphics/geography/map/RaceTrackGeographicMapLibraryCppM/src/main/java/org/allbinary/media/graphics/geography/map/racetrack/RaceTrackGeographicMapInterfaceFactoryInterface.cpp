@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h"
+#elif __has_include("RaceTrackGeographicMap.h")
+#include "RaceTrackGeographicMap.h"
+#endif
 
 //Interface - declared in the header
 

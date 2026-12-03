@@ -49,6 +49,7 @@ void ImageJ2MEScaleUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageJ2MEScaleUtil_register(void);
 
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif

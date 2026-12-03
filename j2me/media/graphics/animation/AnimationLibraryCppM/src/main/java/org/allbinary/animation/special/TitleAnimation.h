@@ -127,6 +127,7 @@ public: TitleAnimation(std::vector<IndexedAnimation*> animationInterfaceArray, s
 
     public: void paintXY(Graphics* graphics, int32_t ax, int32_t ay);
 
+
 };
 
             

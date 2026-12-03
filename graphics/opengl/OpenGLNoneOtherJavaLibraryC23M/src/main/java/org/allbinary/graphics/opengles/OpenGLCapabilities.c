@@ -35,6 +35,7 @@ void OpenGLCapabilities_register(void) {
     }
     registered = true;
     java_register_class("OpenGLCapabilities", nullptr);
+    java_register_method("OpenGLCapabilities", "<new>", (void*) OpenGLCapabilities_new);
     java_register_method("OpenGLCapabilities", "isInitialized", (void*) OpenGLCapabilities_isInitialized);
     java_register_method("OpenGLCapabilities", "initCapabilities", (void*) OpenGLCapabilities_initCapabilities);
     java_register_method("OpenGLCapabilities", "isGlExtensionDrawTexture", (void*) OpenGLCapabilities_isGlExtensionDrawTexture);

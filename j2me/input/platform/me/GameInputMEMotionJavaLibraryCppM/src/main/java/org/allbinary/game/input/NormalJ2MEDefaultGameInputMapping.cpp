@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameKeyFactory.h"
+        #if __has_include("org/allbinary/game/input/GameKeyFactory.h")
+#include "org/allbinary/game/input/GameKeyFactory.h"
+#elif __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#endif
 
 
 NormalJ2MEDefaultGameInputMapping::NormalJ2MEDefaultGameInputMapping() : PersistentInputMapping(GamePersistanceStrings::getInstance()->DEFAULT_INPUT_MAPPING_RECORD_ID){

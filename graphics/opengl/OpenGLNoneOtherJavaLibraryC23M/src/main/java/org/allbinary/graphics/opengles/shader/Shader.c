@@ -30,6 +30,7 @@ void Shader_register(void) {
     }
     registered = true;
     java_register_class("Shader", nullptr);
+    java_register_method("Shader", "<new>", (void*) Shader_new);
 }
 
 static void Shader_initFields(Shader* this) {

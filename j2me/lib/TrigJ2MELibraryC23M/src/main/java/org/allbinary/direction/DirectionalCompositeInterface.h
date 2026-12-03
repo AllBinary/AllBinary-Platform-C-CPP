@@ -40,4 +40,5 @@ static inline DirectionalInterface* DirectionalCompositeInterface_getDirectional
 }
 
 
+
 #endif // ORG_ALLBINARY_DIRECTION_DIRECTIONALCOMPOSITEINTERFACE_H

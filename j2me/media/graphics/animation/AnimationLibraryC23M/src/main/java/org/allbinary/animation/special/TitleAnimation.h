@@ -35,18 +35,6 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct ABSystemWrapper ABSystemWrapper;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
-#if __has_include("org/allbinary/animation/IndexedAnimation.h")
-#include "org/allbinary/animation/IndexedAnimation.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
-#if __has_include("org/allbinary/logic/ABSystemWrapper.h")
-#include "org/allbinary/logic/ABSystemWrapper.h"
-#endif
 #include "java/lang/Integer.h"
 #include "org/allbinary/animation/special/SpecialAnimation.h"
 
@@ -186,6 +174,19 @@ void TitleAnimation_paintXY(TitleAnimation* this, Graphics* graphics, int32_t ax
 void TitleAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TitleAnimation_register(void);
+
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
+#if __has_include("org/allbinary/logic/ABSystemWrapper.h")
+#include "org/allbinary/logic/ABSystemWrapper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_SPECIAL_TITLEANIMATION_H

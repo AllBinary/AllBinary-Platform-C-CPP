@@ -94,7 +94,6 @@ this->midPoint= pointFactory->createXY(x +(width>>1), y +(height>>1));
                         
                         
                         return this->point;
-    
 }
 
 
@@ -106,7 +105,6 @@ this->midPoint= pointFactory->createXY(x +(width>>1), y +(height>>1));
                         
                         
                         return this->midPoint;
-    
 }
 
 

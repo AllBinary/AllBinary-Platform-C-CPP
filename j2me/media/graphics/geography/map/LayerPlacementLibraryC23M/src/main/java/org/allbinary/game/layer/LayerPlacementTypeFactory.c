@@ -35,6 +35,7 @@ void LayerPlacementTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("LayerPlacementTypeFactory", nullptr);
+    java_register_method("LayerPlacementTypeFactory", "<new>", (void*) LayerPlacementTypeFactory_new);
 }
 
 static void LayerPlacementTypeFactory_initFields(LayerPlacementTypeFactory* this) {

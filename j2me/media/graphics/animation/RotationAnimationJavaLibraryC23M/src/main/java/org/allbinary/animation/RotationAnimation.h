@@ -35,18 +35,6 @@ typedef struct Angle Angle;
 typedef struct AngleInfo AngleInfo;
 typedef struct FrameUtil FrameUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
-#if __has_include("org/allbinary/direction/DirectionUtil.h")
-#include "org/allbinary/direction/DirectionUtil.h"
-#endif
-#if __has_include("org/allbinary/math/AngleInfo.h")
-#include "org/allbinary/math/AngleInfo.h"
-#endif
-#if __has_include("org/allbinary/math/FrameUtil.h")
-#include "org/allbinary/math/FrameUtil.h"
-#endif
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/animation/RotationAnimationInterface.h"
 
@@ -187,6 +175,19 @@ const char* RotationAnimation_toString(RotationAnimation* this);
 void RotationAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RotationAnimation_register(void);
+
+#if __has_include("org/allbinary/direction/DirectionUtil.h")
+#include "org/allbinary/direction/DirectionUtil.h"
+#endif
+#if __has_include("org/allbinary/math/AngleInfo.h")
+#include "org/allbinary/math/AngleInfo.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
+#include "org/allbinary/math/FrameUtil.h"
+#endif
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"

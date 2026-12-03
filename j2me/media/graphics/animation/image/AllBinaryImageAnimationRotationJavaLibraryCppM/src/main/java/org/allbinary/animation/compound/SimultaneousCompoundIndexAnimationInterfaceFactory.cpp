@@ -76,7 +76,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/compound/SimultaneousCompoundIndexAnimation.h"
+        #if __has_include("org/allbinary/animation/compound/SimultaneousCompoundIndexAnimation.h")
+#include "org/allbinary/animation/compound/SimultaneousCompoundIndexAnimation.h"
+#elif __has_include("SimultaneousCompoundIndexAnimation.h")
+#include "SimultaneousCompoundIndexAnimation.h"
+#endif
 
 
 SimultaneousCompoundIndexAnimationInterfaceFactory::SimultaneousCompoundIndexAnimationInterfaceFactory(std::vector<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory* animationBehaviorFactory){
@@ -99,7 +103,7 @@ this->animationBehaviorFactory= animationBehaviorFactory;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -114,7 +118,6 @@ animationInterfaceArray[index]= dynamic_cast<IndexedAnimation*>(this->basicAnima
                         
                         
                         return this->getOrCreate(animationInterfaceArray);;
-    
 }
 
 
@@ -126,7 +129,6 @@ animationInterfaceArray[index]= dynamic_cast<IndexedAnimation*>(this->basicAnima
                         
                         
                         return new SimultaneousCompoundIndexAnimation(animationInterfaceArray, this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 
@@ -138,7 +140,6 @@ animationInterfaceArray[index]= dynamic_cast<IndexedAnimation*>(this->basicAnima
                         
                         
                         return this->basicAnimationInterfaceFactoryInterfaceArray;
-    
 }
 
 

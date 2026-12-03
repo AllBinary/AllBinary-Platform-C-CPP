@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/CommonButtons.h"
+        #if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
+#include "org/allbinary/input/motion/button/CommonButtons.h"
+#elif __has_include("CommonButtons.h")
+#include "CommonButtons.h"
+#endif
 
 
 TouchButtonLocationHelper::TouchButtonLocationHelper(){
@@ -95,7 +99,6 @@ this->rowsRemainderHalf= (this->rowsRemainder>>1);
                         
                         
                         return this->totalColumns;
-    
 }
 
 
@@ -107,7 +110,6 @@ this->rowsRemainderHalf= (this->rowsRemainder>>1);
                         
                         
                         return this->totalRows;
-    
 }
 
 
@@ -119,7 +121,6 @@ this->rowsRemainderHalf= (this->rowsRemainder>>1);
                         
                         
                         return this->columnsRemainder;
-    
 }
 
 
@@ -131,7 +132,6 @@ this->rowsRemainderHalf= (this->rowsRemainder>>1);
                         
                         
                         return this->rowsRemainder;
-    
 }
 
 
@@ -143,7 +143,6 @@ this->rowsRemainderHalf= (this->rowsRemainder>>1);
                         
                         
                         return this->columnsRemainderHalf;
-    
 }
 
 
@@ -155,7 +154,6 @@ this->rowsRemainderHalf= (this->rowsRemainder>>1);
                         
                         
                         return this->rowsRemainderHalf;
-    
 }
 
 
@@ -194,7 +192,6 @@ stringBuffer->appendint(this->rowsRemainderHalf);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

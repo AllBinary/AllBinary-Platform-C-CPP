@@ -65,8 +65,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/util/BasicArrayListD.h"
+        #if __has_include("org/allbinary/util/BasicArrayListD.h")
+#include "org/allbinary/util/BasicArrayListD.h"
+#elif __has_include("BasicArrayListD.h")
+#include "BasicArrayListD.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
+#elif __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#endif
 //ArkTs does not have this.  So this is for the ArkTs build.
 
 EnumerationUtil::EnumerationUtil() {
@@ -82,7 +90,6 @@ EnumerationUtil* EnumerationUtil::instance = EnumerationUtil::instance_owner();
                         
                         
                         return EnumerationUtil::instance;
-    
 }
 
 
@@ -94,7 +101,6 @@ EnumerationUtil* EnumerationUtil::instance = EnumerationUtil::instance_owner();
                         
                         
                         return enumeration->hasMoreElements();;
-    
 }
 
 
@@ -105,8 +111,7 @@ EnumerationUtil* EnumerationUtil::instance = EnumerationUtil::instance_owner();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return enumeration->nextElement();;
-    
+                        return JavaBoxes::toObject(enumeration->nextElement());
 }
 
 
@@ -128,7 +133,6 @@ basicArrayList->add(this->nextElement(enumeration));
                         
                         
                         return basicArrayList->toArray();;
-    
 }
 
 

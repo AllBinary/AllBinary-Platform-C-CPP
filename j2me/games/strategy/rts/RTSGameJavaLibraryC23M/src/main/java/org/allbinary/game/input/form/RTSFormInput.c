@@ -131,9 +131,9 @@ void RTSFormInput_init(RTSFormInput* this, Group** groupInterfaceArray) {
             this->newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer_getNullInstance();
         }
         this->groupInterfaceArray = groupInterfaceArray;
-        ABHashtable_put(this->hashtable, DirectionFactory_getInstance()->NAME, DirectionFactory_getInstance()->DOWN);
+        Hashtable_put(this->hashtable, DirectionFactory_getInstance()->NAME, DirectionFactory_getInstance()->DOWN);
         if (groupInterfaceArray != nullptr) {
-            ABHashtable_put(this->hashtable, this->groupCommonFactory->ID, groupInterfaceArray);
+            Hashtable_put(this->hashtable, this->groupCommonFactory->ID, groupInterfaceArray);
         }
 }
 
@@ -218,7 +218,7 @@ CollidableDestroyableDamageableLayer* RTSFormInput_getInstance(RTSFormInput* thi
         LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface = LayerInterfaceFactoryImageItem_getLayerInterfaceFactoryInterface(item);
         GPoint* cellPoint = GeographicMapCellPosition_getPoint(geographicMapCellPosition);
         if (layerInterfaceFactoryInterface != nullptr) {
-            ABHashtable_put(this->hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), layerManager);
+            Hashtable_put(this->hashtable, (AllBinaryGameLayerManager_staticInit(), AllBinaryGameLayerManager_ID), layerManager);
             return ((RTSLayer*) LayerInterfaceFactoryInterface_getNextInstance(layerInterfaceFactoryInterface, RTSFormInput_getHashtable(this), GPoint_getX(cellPoint), GPoint_getY(cellPoint), GPoint_getZ(cellPoint)));
         }
         return CollidableDestroyableDamageableLayer_getNullInstance();

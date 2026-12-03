@@ -49,4 +49,5 @@ void NoHardwareComponent_staticInit(void);
 void NoHardwareComponent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_NOHARDWARECOMPONENT_H

@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/ItemPaintable.h"
+        #if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
+#include "org/allbinary/graphics/form/ItemPaintable.h"
+#elif __has_include("ItemPaintable.h")
+#include "ItemPaintable.h"
+#endif
 
 
 LockablePaintable::LockablePaintable(int32_t lockedIndex) : animation(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LockedResources::getInstance()->LOCKED_DEMO_GAME_FEATURE_RESOURCE)->getInstance(0)){
@@ -99,7 +103,6 @@ this->lockedIndex= lockedIndex;
                         
                         
                         return this->lockedIndex;
-    
 }
 
 
@@ -111,7 +114,6 @@ this->lockedIndex= lockedIndex;
                         
                         
                         return this->animation;
-    
 }
 
 

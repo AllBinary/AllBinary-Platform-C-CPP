@@ -33,9 +33,6 @@ typedef struct CommonStrings CommonStrings;
 #include "java/io/EOFException.h"
 #include "java/io/IOException.h"
 #include "javax/microedition/rms/RecordComparator.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/Long.h"
 
 typedef struct ScoreComparator ScoreComparator;
@@ -63,6 +60,10 @@ int32_t ScoreComparator_getLowTooHigh(ScoreComparator* this, int64_t scoreOne, i
 void ScoreComparator_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScoreComparator_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_SCORECOMPARATOR_H

@@ -39,6 +39,7 @@ void BasicEventHandler_register(void) {
     }
     registered = true;
     java_register_class("BasicEventHandler", nullptr);
+    java_register_method("BasicEventHandler", "<new>", (void*) BasicEventHandler_new);
     java_register_method("BasicEventHandler", "removeAllListeners", (void*) BasicEventHandler_removeAllListeners);
     java_register_method("BasicEventHandler", "addListeners", (void*) BasicEventHandler_addListeners);
     java_register_method("BasicEventHandler", "removeListeners", (void*) BasicEventHandler_removeListeners);

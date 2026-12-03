@@ -64,6 +64,7 @@ class NoShakeAnimationListener: public ShakeAnimationListener {
             
     public: NoShakeAnimationListener();
         
+
 };
 
             

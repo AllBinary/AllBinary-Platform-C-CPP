@@ -62,7 +62,6 @@ NullDisplayable* NullDisplayable::SINGLETON = NullDisplayable::SINGLETON_owner()
                         
                         
                         return NullDisplayable::SINGLETON;
-    
 }
 
 

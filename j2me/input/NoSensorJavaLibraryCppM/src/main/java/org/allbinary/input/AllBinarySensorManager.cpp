@@ -97,7 +97,6 @@ Object* AllBinarySensorManager::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<AllBinarySensorManager*>(AllBinarySensorManager::instance);
-    
 }
 
 
@@ -131,7 +130,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CO
                         
                         
                         return this->list;
-    
 }
 
 

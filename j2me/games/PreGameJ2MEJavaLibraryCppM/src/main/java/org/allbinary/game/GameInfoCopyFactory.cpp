@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/GameInfo.h"
+        #if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#elif __has_include("GameInfo.h")
+#include "GameInfo.h"
+#endif
 
 
 GameInfoCopyFactory::GameInfoCopyFactory() {
@@ -68,7 +72,6 @@ GameInfoCopyFactory::GameInfoCopyFactory() {
                         
                         
                         return new GameInfo(gameInfo->getGameType(), gameInfo->getGameMode(), gameInfo->getPlayerType(), maxLevel, gameInfo->getCurrentLevel());
-    
 }
 
 
@@ -80,7 +83,6 @@ GameInfoCopyFactory::GameInfoCopyFactory() {
                         
                         
                         return new GameInfo(gameInfo->getGameType(), gameInfo->getGameMode(), gameInfo->getPlayerType(), gameInfo->getHighestLevel(), gameInfo->getCurrentLevel());
-    
 }
 
 

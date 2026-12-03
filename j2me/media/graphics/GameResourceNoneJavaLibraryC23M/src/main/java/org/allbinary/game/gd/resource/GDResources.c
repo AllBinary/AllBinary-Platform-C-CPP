@@ -21,6 +21,7 @@ void GDResources_register(void) {
     }
     registered = true;
     java_register_class("GDResources", nullptr);
+    java_register_method("GDResources", "<new>", (void*) GDResources_new);
 }
 
 static void GDResources_initFields(GDResources* this) {

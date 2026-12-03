@@ -73,6 +73,8 @@ public: PreGameScrollSelectionForm(std::string title, std::vector<ABCustomItem*>
             
     public: void init(Rectangle* rectangle);
 
+
+    public: using ScrollCurrentSelectionForm::init;
 };
 
             

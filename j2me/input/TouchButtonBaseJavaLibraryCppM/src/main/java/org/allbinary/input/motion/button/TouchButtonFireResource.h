@@ -64,6 +64,7 @@ class TouchButtonFireResource: public TouchButtonResource {
 
 private: TouchButtonFireResource();
 
+
 };
 
             

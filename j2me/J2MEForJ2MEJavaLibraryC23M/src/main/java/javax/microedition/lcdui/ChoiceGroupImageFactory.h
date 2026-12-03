@@ -27,12 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Image Image;
 typedef struct MIDPUtil MIDPUtil;
-#if __has_include("org/allbinary/MIDPUtil.h")
-#include "org/allbinary/MIDPUtil.h"
-#endif
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 
 typedef struct ChoiceGroupImageFactory ChoiceGroupImageFactory;
 struct ChoiceGroupImageFactory {
@@ -65,6 +59,13 @@ void ChoiceGroupImageFactory_initMethod(ChoiceGroupImageFactory* this, Image** i
 void ChoiceGroupImageFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ChoiceGroupImageFactory_register(void);
+
+#if __has_include("org/allbinary/MIDPUtil.h")
+#include "org/allbinary/MIDPUtil.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
 
 
 #endif // JAVAX_MICROEDITION_LCDUI_CHOICEGROUPIMAGEFACTORY_H

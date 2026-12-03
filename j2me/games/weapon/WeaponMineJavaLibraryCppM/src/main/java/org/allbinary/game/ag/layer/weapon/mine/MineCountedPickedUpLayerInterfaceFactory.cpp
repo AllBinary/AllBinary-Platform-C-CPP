@@ -91,8 +91,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/weapon/mine/MineLayerCircularStaticPool.h"
+        #if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayerCircularStaticPool.h")
+#include "org/allbinary/game/ag/layer/weapon/mine/MineLayerCircularStaticPool.h"
+#elif __has_include("MineLayerCircularStaticPool.h")
+#include "MineLayerCircularStaticPool.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h"
+#elif __has_include("MineWeaponResources.h")
+#include "MineWeaponResources.h"
+#endif
 
 PickedUpLayerInterfaceFactoryInterface* MineCountedPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
@@ -122,7 +130,6 @@ MineCountedPickedUpLayerInterfaceFactory::MineCountedPickedUpLayerInterfaceFacto
                         
                         
                         return MineCountedPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface;
-    
 }
 
 
@@ -134,7 +141,6 @@ MineCountedPickedUpLayerInterfaceFactory::MineCountedPickedUpLayerInterfaceFacto
                         
                         
                         return 3;
-    
 }
 
 
@@ -157,7 +163,6 @@ MineCountedPickedUpLayerInterfaceFactory::MineCountedPickedUpLayerInterfaceFacto
                         
                         
                         return this->weaponLayerCircularStaticPool->getInstanceWeaponLayer(sourceLayerInterface, x, y, z, static_cast<int32_t>(angle), 0, this->weaponProperties, scoreableInterface);;
-    
 }
 
 

@@ -26,6 +26,7 @@ void NullEmulatorView_register(void) {
     }
     registered = true;
     java_register_class("NullEmulatorView", nullptr);
+    java_register_method("NullEmulatorView", "<new>", (void*) NullEmulatorView_new);
     java_register_method("NullEmulatorView", "setMidlet", (void*) NullEmulatorView_setMidlet);
     java_register_method("NullEmulatorView", "onEmulatorInitComplete", (void*) NullEmulatorView_onEmulatorInitComplete);
     java_register_method("NullEmulatorView", "onSetDisplayable", (void*) NullEmulatorView_onSetDisplayable);

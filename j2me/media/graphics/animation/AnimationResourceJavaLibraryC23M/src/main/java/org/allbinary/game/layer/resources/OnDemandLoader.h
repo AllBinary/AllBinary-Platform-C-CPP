@@ -37,15 +37,6 @@ typedef struct ImageCache ImageCache;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory.h")
-#include "org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory.h"
-#endif
-#if __has_include("org/allbinary/game/layer/GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.h")
-#include "org/allbinary/game/layer/GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.h"
-#endif
-#if __has_include("org/allbinary/game/layer/resources/OnDemandResourcesFactory.h")
-#include "org/allbinary/game/layer/resources/OnDemandResourcesFactory.h"
-#endif
 
 typedef struct OnDemandLoader OnDemandLoader;
 struct OnDemandLoader {
@@ -68,6 +59,16 @@ void OnDemandLoader_initMethod(OnDemandLoader* this, ImageCache* imageCache, int
 void OnDemandLoader_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OnDemandLoader_register(void);
+
+#if __has_include("org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory.h")
+#include "org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.h")
+#include "org/allbinary/game/layer/GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/resources/OnDemandResourcesFactory.h")
+#include "org/allbinary/game/layer/resources/OnDemandResourcesFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDLOADER_H

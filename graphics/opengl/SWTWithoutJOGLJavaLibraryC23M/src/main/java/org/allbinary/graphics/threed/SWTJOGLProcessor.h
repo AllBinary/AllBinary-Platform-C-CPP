@@ -30,9 +30,6 @@ typedef struct RatioProcessor RatioProcessor;
 typedef struct Font Font;
 typedef struct MIDlet MIDlet;
 #include "java/lang/Runnable.h"
-#if __has_include("org/allbinary/graphics/threed/GLHolder.h")
-#include "org/allbinary/graphics/threed/GLHolder.h"
-#endif
 
 //SWTWithoutJOGL
 typedef struct SWTJOGLProcessor SWTJOGLProcessor;
@@ -88,6 +85,10 @@ int32_t SWTJOGLProcessor_substringWidth(SWTJOGLProcessor* this, Font* font, cons
 void SWTJOGLProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SWTJOGLProcessor_register(void);
+
+#if __has_include("org/allbinary/graphics/threed/GLHolder.h")
+#include "org/allbinary/graphics/threed/GLHolder.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_THREED_SWTJOGLPROCESSOR_H

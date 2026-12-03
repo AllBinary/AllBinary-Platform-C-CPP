@@ -26,6 +26,7 @@ void MyFontProcessor_register(void) {
     }
     registered = true;
     java_register_class("MyFontProcessor", nullptr);
+    java_register_method("MyFontProcessor", "<new>", (void*) MyFontProcessor_new);
     java_register_method("MyFontProcessor", "process", (void*) MyFontProcessor_process);
 }
 

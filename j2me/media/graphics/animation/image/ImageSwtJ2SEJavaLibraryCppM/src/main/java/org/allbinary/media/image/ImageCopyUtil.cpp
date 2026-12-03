@@ -76,7 +76,7 @@
 #include <org/allbinary/string/CommonStrings.h>
 
       
-#include <org/eclipse/swt/graphics/ImageData.h>
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
 
       
 #include <org/microemu/app/ui/swt/SwtDeviceComponent.h>
@@ -112,7 +112,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#elif __has_include("SwtOpenGLESImageBridge.h")
+#include "SwtOpenGLESImageBridge.h"
+#endif
+
 auto ImageCopyUtil::instance_owner() -> ImageCopyUtil* { static std::unique_ptr<ImageCopyUtil> value(new ImageCopyUtil()); return value.get(); }
 ImageCopyUtil* ImageCopyUtil::instance = ImageCopyUtil::instance_owner();
 
@@ -124,7 +129,6 @@ ImageCopyUtil* ImageCopyUtil::instance = ImageCopyUtil::instance_owner();
                         
                         
                         return ImageCopyUtil::instance;
-    
 }
 
 
@@ -142,7 +146,7 @@ ImageCopyUtil::ImageCopyUtil() : logUtil(LogUtil::getInstance()), commonStrings(
                                     
     Image* image = originalImage;;
     
-image= this->openGLUtil->addImage(image);
+image= SwtOpenGLESImageBridge::addImage(this->openGLUtil, image);
     
 
 
@@ -151,7 +155,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return image;
-    
 
                                     }
                                 
@@ -163,7 +166,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return this->createImage(originalImage);;
-    
 
                         }
                             
@@ -186,7 +188,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return originalImage;
-    
 
                                     }
                                 
@@ -202,9 +203,9 @@ image= this->openGLUtil->addImage(image);
                         
                                     {
                                     
-    OpenGLESImage* openGLESImage = (dynamic_cast<OpenGLESImage*>(originalImage));;
+    OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge::getOpenGLESImage(originalImage);;
     
-originalImage2= openGLESImage->openGLBitmap->getImage();
+originalImage2= SwtOpenGLESImageBridge::getBitmapImage(openGLESImage);
     
 
                                     }
@@ -238,7 +239,7 @@ image= new SwtMutableImage(SwtDeviceComponent::createImage(originalImmutableImag
 
                         }
                             
-image= this->openGLUtil->addImage(image);
+image= SwtOpenGLESImageBridge::addImage(this->openGLUtil, image);
     
 
 
@@ -247,7 +248,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return image;
-    
 }
 
 
@@ -270,7 +270,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return originalImage;
-    
 
                                     }
                                 
@@ -279,7 +278,7 @@ image= this->openGLUtil->addImage(image);
                         
                                     {
                                     
-                        if(this->openGLESImageExclusionUtil->isCustomScaling(originalImage))
+                        if(SwtOpenGLESImageBridge::isCustomScaling(this->openGLESImageExclusionUtil, originalImage))
                         
                                     {
                                     
@@ -289,7 +288,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return this->createImage2(originalImage, width, height, mutable_);;
-    
 
                                     }
                                 
@@ -298,9 +296,9 @@ image= this->openGLUtil->addImage(image);
                         
                                     {
                                     
-    OpenGLESImage* openGLESImage = (dynamic_cast<OpenGLESImage*>(originalImage));;
+    OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge::getOpenGLESImage(originalImage);;
     
-originalImage2= openGLESImage->openGLBitmap->getImage();
+originalImage2= SwtOpenGLESImageBridge::getBitmapImage(openGLESImage);
     
 
                                     }
@@ -327,10 +325,10 @@ originalImage2= openGLESImage->openGLBitmap->getImage();
                         
                                     {
                                     
-    ImageData* imageData2 = originalMutableImage->image->getImageData();;
+    EclipseImageData* imageData2 = originalMutableImage->image->getImageData();;
     
 
-    ImageData* imageData = imageData2->scaledTo(width, height);;
+    EclipseImageData* imageData = imageData2->scaledTo(width, height);;
     
 image= new SwtMutableImage(SwtDeviceComponent::createImage(imageData));
     
@@ -357,14 +355,14 @@ image= new SwtMutableImage(SwtDeviceComponent::createImage(imageData));
                         
                                     {
                                     
-    ImageData* imageData2 = originalImmutableImage->image->getImageData();;
+    EclipseImageData* imageData2 = originalImmutableImage->image->getImageData();;
     
 
                         if(width > 0 && height > 0)
                         
                                     {
                                     
-    ImageData* imageData = imageData2->scaledTo(width, height);;
+    EclipseImageData* imageData = imageData2->scaledTo(width, height);;
     
 image= new SwtImmutableImage(originalImage->getName(), SwtDeviceComponent::createImage(imageData));
     
@@ -391,7 +389,7 @@ image= new SwtImmutableImage(originalImmutableImage->getName(), new PostLoadSwtI
 
                         }
                             
-image= this->openGLUtil->addImage(image);
+image= SwtOpenGLESImageBridge::addImage(this->openGLUtil, image);
     
 
 
@@ -400,7 +398,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return image;
-    
 }
 
 
@@ -423,7 +420,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return originalImage;
-    
 
                                     }
                                 
@@ -444,7 +440,7 @@ image= this->openGLUtil->addImage(image);
                         
                                     {
                                     
-    OpenGLESImage* openGLESImage = (dynamic_cast<OpenGLESImage*>(originalImage));;
+    OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge::getOpenGLESImage(originalImage);;
     
 
     OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;;
@@ -474,7 +470,7 @@ openGLESImageProperties->scaleY2 += 1.0 /openGLHeight;
 
                                     }
                                 
-image= openGLESImage;
+image= SwtOpenGLESImageBridge::asImage(openGLESImage);
     
 
                                     }
@@ -483,7 +479,7 @@ image= openGLESImage;
                             image= originalImage;
     
 
-    OpenGLESImage* openGLESImage = dynamic_cast<OpenGLESImage*>(this->openGLUtil->addImage(image));;
+    OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge::getOpenGLESImage(SwtOpenGLESImageBridge::addImage(this->openGLUtil, image));;
     
 
     OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;;
@@ -549,7 +545,7 @@ openGLESImageProperties->scaleY= 1.0;
 
                         }
                             
-image= openGLESImage;
+image= SwtOpenGLESImageBridge::asImage(openGLESImage);
     
 
                         }
@@ -572,10 +568,10 @@ image= openGLESImage;
                         
                                     {
                                     
-    ImageData* imageData2 = originalMutableImage->image->getImageData();;
+    EclipseImageData* imageData2 = originalMutableImage->image->getImageData();;
     
 
-    ImageData* imageData = imageData2->scaledTo(width, height);;
+    EclipseImageData* imageData = imageData2->scaledTo(width, height);;
     
 image= new SwtMutableImage(SwtDeviceComponent::createImage(imageData));
     
@@ -602,10 +598,10 @@ image= new SwtMutableImage(SwtDeviceComponent::createImage(imageData));
                         
                                     {
                                     
-    ImageData* imageData2 = originalImmutableImage->image->getImageData();;
+    EclipseImageData* imageData2 = originalImmutableImage->image->getImageData();;
     
 
-    ImageData* imageData = imageData2->scaledTo(width, height);;
+    EclipseImageData* imageData = imageData2->scaledTo(width, height);;
     
 image= new SwtImmutableImage(originalImage->getName(), SwtDeviceComponent::createImage(imageData));
     
@@ -621,7 +617,7 @@ image= new SwtImmutableImage(originalImage->getName(), SwtDeviceComponent::creat
 
                         }
                             
-image= this->openGLUtil->addImage(image);
+image= SwtOpenGLESImageBridge::addImage(this->openGLUtil, image);
     
 
                         }
@@ -633,7 +629,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return image;
-    
 }
 
 
@@ -653,7 +648,6 @@ image= this->openGLUtil->addImage(image);
                         
                         
                         return originalImage;
-    
 
                                     }
                                 
@@ -696,7 +690,7 @@ image= this->openGLUtil->addImage(image);
                         
                                     {
                                     
-    ImageData* originalImageData = (dynamic_cast<org::eclipse::swt::graphics::Image*>(originalImage->getImage()))->getImageData();;
+    EclipseImageData* originalImageData = (dynamic_cast<Image*>(originalImage->getImage()))->getImageData();;
     
 
     SwtMutableImage* mutableImage2 = dynamic_cast<SwtMutableImage*>(image);;
@@ -722,7 +716,7 @@ image= this->openGLUtil->addImage(image);
 
 
 
-
+        
                         for (
     int32_t i = 0;i < height; i++)
         {
@@ -733,14 +727,14 @@ originalImageData->getPixels(0, i, width, originalPixelArray, (i *width));
 
 
 
-
+        
                         for (
     int32_t index = halfWidthDelta;index < width; index++)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = halfHeightDelta;index2 < height; index2++)
         {
@@ -750,7 +744,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
 
 }
 
-(dynamic_cast<org::eclipse::swt::graphics::Image*>(mutableImage2->getImage()))->getImageData()->setPixels(0, 0, image->getWidth(), newPixelArray, 0);
+(dynamic_cast<Image*>(mutableImage2->getImage()))->getImageData()->setPixels(0, 0, image->getWidth(), newPixelArray, 0);
     
 
 
@@ -759,7 +753,6 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
                         
                         
                         return image;
-    
 
                                     }
                                 
@@ -768,7 +761,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
     SwtImmutableImage* originalImmutableImage = dynamic_cast<SwtImmutableImage*>(image);;
     
 
-    ImageData* originalImageData = (dynamic_cast<org::eclipse::swt::graphics::Image*>(originalImage->getImage()))->getImageData();;
+    EclipseImageData* originalImageData = (dynamic_cast<Image*>(originalImage->getImage()))->getImageData();;
     
 
     int32_t halfWidthDelta = (newWidth -originalImage->getWidth()) /2;;
@@ -791,7 +784,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
 
 
 
-
+        
                         for (
     int32_t i = 0;i < height; i++)
         {
@@ -802,14 +795,14 @@ originalImageData->getPixels(0, i, width, originalPixelArray, (i *width));
 
 
 
-
+        
                         for (
     int32_t index = halfWidthDelta;index < width; index++)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = halfHeightDelta;index2 < height; index2++)
         {
@@ -819,7 +812,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
 
 }
 
-(dynamic_cast<org::eclipse::swt::graphics::Image*>(originalImmutableImage->getImage()))->getImageData()->setPixels(0, 0, image->getWidth(), newPixelArray, 0);
+(dynamic_cast<Image*>(originalImmutableImage->getImage()))->getImageData()->setPixels(0, 0, image->getWidth(), newPixelArray, 0);
     
 
 
@@ -828,7 +821,6 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
                         
                         
                         return image;
-    
 
                         }
                             

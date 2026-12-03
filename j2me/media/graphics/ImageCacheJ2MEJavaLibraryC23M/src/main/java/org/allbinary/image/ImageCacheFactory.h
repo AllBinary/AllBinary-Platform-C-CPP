@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ImageCache ImageCache;
-#if __has_include("org/allbinary/image/ImageCache.h")
-#include "org/allbinary/image/ImageCache.h"
-#endif
 
 typedef struct ImageCacheFactory ImageCacheFactory;
 struct ImageCacheFactory {
@@ -46,6 +43,10 @@ void ImageCacheFactory_initMethod(void);
 void ImageCacheFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageCacheFactory_register(void);
+
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_IMAGE_IMAGECACHEFACTORY_H

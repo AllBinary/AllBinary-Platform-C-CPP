@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h"
+        #if __has_include("org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h")
+#include "org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h"
+#elif __has_include("ResourceRelativeRelationshipFactoryInterface.h")
+#include "ResourceRelativeRelationshipFactoryInterface.h"
+#endif
 
 
 ResourceRelativeRelationshipFactory::ResourceRelativeRelationshipFactory() : basicArrayListUtil(BasicArrayListUtil::getInstance()), hashtable(StdUtil::getInstance()->createHashtable()) {
@@ -107,7 +111,6 @@ this->setInitialized(true);
                         
                         
                         return this->basicArrayListUtil->getImmutableInstance();;
-    
 
                                     }
                                 
@@ -118,7 +121,6 @@ this->setInitialized(true);
                         
                         
                         return dynamic_cast<BasicArrayList*>(listCanBeNull);
-    
 }
 
 
@@ -152,7 +154,6 @@ this->hashtable->put(resource, list);
                         
                         
                         return false;
-    
 }
 
 
@@ -164,7 +165,6 @@ this->hashtable->put(resource, list);
                         
                         
                         return false;
-    
 }
 
 
@@ -182,7 +182,6 @@ this->initialized= initialized;
                         
                         
                         return this->initialized;
-    
 }
 
 

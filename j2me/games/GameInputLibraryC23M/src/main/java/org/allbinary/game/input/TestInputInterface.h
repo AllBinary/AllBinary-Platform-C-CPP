@@ -68,4 +68,5 @@ static inline void TestInputInterface_strafeRight(void* this) {
 #define TestInputInterface_paintThreed PaintableInterface_paintThreed
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_TESTINPUTINTERFACE_H

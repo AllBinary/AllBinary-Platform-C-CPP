@@ -48,4 +48,5 @@ void CacheInterfaceFactory_staticInit(void);
 void CacheInterfaceFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEINTERFACEFACTORY_H

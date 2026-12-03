@@ -122,6 +122,7 @@ public: MultipassNoCacheWaypoint(PathFindingLayerInterface* ownerLayer, Sound* s
             
     public: void visit(PathFindingLayerInterface* unitLayer);
 
+
 };
 
             

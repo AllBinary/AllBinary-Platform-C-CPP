@@ -51,7 +51,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class UnitLayer;
+        #if !__has_include("org/allbinary/game/layer/unit/UnitLayer.h") && __has_include("UnitLayer.h")
+#include "UnitLayer.h"
+#else
+class UnitLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -62,6 +66,7 @@ class UnitGameInputProcessor: public GameInputProcessor {
     /*protected*/ public: UnitLayer* unitLayer;
 
 public: UnitGameInputProcessor(UnitLayer* unitLayer);
+
 
 };
 

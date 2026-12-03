@@ -59,7 +59,16 @@ class CommonStrings;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/IndexedAnimationInterface.h"
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
+#if !__has_include("org/allbinary/animation/Graphics.h") && __has_include("Graphics.h")
+#include "Graphics.h"
+#else
+class Graphics;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -103,6 +112,13 @@ class IndexedAnimation: public Animation, public virtual IndexedAnimationInterfa
 
     public: int32_t getHeight();
 
+    public: using Animation::nextFrame;
+    public: void nextFrame() override { return Animation::nextFrame(); } //inherited interface method
+    public: using Animation::paintThreedXYZ;
+    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z) override { return Animation::paintThreedXYZ(graphics, x, y, z); } //inherited interface method
+    public: using Animation::paintXY;
+    public: void paintXY(Graphics* graphics, int32_t x, int32_t y) override { return Animation::paintXY(graphics, x, y); } //inherited interface method
+
 };
 
             
@@ -130,6 +146,9 @@ class IndexedAnimation: public Animation, public virtual IndexedAnimationInterfa
 #endif
 #if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/Graphics.h")
+#include "org/allbinary/animation/Graphics.h"
 #endif
 
         #endif

@@ -21,6 +21,7 @@ void TouchButtonsPaintableFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonsPaintableFactory", nullptr);
+    java_register_method("TouchButtonsPaintableFactory", "<new>", (void*) TouchButtonsPaintableFactory_new);
 }
 
 void TouchButtonsPaintableFactory_init(TouchButtonsPaintableFactory* this) {

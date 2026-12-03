@@ -30,6 +30,7 @@ void WebCommandProcessor_register(void) {
     }
     registered = true;
     java_register_class("WebCommandProcessor", nullptr);
+    java_register_method("WebCommandProcessor", "<new>", (void*) WebCommandProcessor_new);
     java_register_method("WebCommandProcessor", "process", (void*) WebCommandProcessor_process);
 }
 
@@ -58,8 +59,8 @@ WebCommandProcessor* WebCommandProcessor_getInstance(void) {
 
 void WebCommandProcessor_process(WebCommandProcessor* this, CommandListener* midletCommandListener, Command* command, Canvas* canvas) {
         JAVA_TRY {
-            if (Desktop_isDesktopSupported() && JAVA_CALL(Desktop_getDesktop(), isSupported, (Desktop_staticInit(), Desktop_Action)->BROWSE)) {
-                JAVA_CALL(Desktop_getDesktop(), browse, URI_new(((const char*) BasicArrayList_removeAt(this->list, 0))));
+            if (Desktop_isDesktopSupported() && Desktop_isSupported(Desktop_getDesktop(), (Desktop_staticInit(), Desktop_Action)->BROWSE)) {
+                Desktop_browse(Desktop_getDesktop(), URI_new(((const char*) BasicArrayList_removeAt(this->list, 0))));
             }
         } JAVA_CATCH(Exception, e) {
             CommonStrings* commonStrings = CommonStrings_getInstance();

@@ -44,4 +44,5 @@ void GameKeyEventListenerInterface_staticInit(void);
 #define GameKeyEventListenerInterface_onPressGameKeyEvent PressGameKeyEventListenerInterface_onPressGameKeyEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_GAMEKEYEVENTLISTENERINTERFACE_H

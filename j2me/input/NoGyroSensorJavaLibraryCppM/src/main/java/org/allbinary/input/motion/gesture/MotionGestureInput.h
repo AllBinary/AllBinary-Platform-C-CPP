@@ -61,6 +61,7 @@ class MotionGestureInput: public Input {
 
 public: MotionGestureInput(int32_t id, std::string name);
 
+
 };
 
             

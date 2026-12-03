@@ -86,9 +86,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/observer/MotionGestureEventListener.h"
+        #if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEventListener.h")
+#include "org/allbinary/input/motion/gesture/observer/MotionGestureEventListener.h"
+#elif __has_include("MotionGestureEventListener.h")
+#include "MotionGestureEventListener.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h")
 #include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+#elif __has_include("CompleteMotionGestureListenerInterface.h")
+#include "CompleteMotionGestureListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+#elif __has_include("MotionGestureEvent.h")
+#include "MotionGestureEvent.h"
+#endif
 
 
 ReleaseControlledMotionGestureListener::ReleaseControlledMotionGestureListener(CompleteMotionGestureListenerInterface* signed_) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), currentMotionGesture(TouchMotionGestureFactory::getInstance()->NO_MOTION), motionGestureCollection(new BasicArrayListD()){
@@ -179,7 +191,6 @@ this->onMotionGestureEvent(ev);
                         
                         
                         return ;
-    
 this->isMouseGestureOccurring= false;
     
 this->signed_->onMotionGestureCompleted(this->motionGestureCollection);
@@ -207,12 +218,11 @@ this->logUtil->put(JavaString::valueOf((new StringMaker())->append(this->commonS
                         
                         
                         return ;
-    
 
     MotionGestureInput* motionGestureInput = ev->getMotionGesture();;
     
 
-                        if(motionGestureInput == TouchMotionGestureFactory::getInstance()->PRESSED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(TouchMotionGestureFactory::getInstance()->PRESSED)))
                         
                                     {
                                     this->onPressedMotionGestureEvent(ev);
@@ -221,7 +231,7 @@ this->logUtil->put(JavaString::valueOf((new StringMaker())->append(this->commonS
                                     }
                                 
                              else 
-                        if(motionGestureInput == TouchMotionGestureFactory::getInstance()->RELEASED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(TouchMotionGestureFactory::getInstance()->RELEASED)))
                         
                                     {
                                     this->released(ev);

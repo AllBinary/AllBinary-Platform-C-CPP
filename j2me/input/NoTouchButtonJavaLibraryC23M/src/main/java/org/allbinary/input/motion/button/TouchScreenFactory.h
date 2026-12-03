@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct TouchScreenTypesFactory TouchScreenTypesFactory;
 typedef struct TouchScreenType TouchScreenType;
-#if __has_include("org/allbinary/input/motion/button/TouchScreenType.h")
-#include "org/allbinary/input/motion/button/TouchScreenType.h"
-#endif
 
 typedef struct TouchScreenFactory TouchScreenFactory;
 struct TouchScreenFactory {
@@ -58,6 +55,10 @@ TouchScreenType* TouchScreenFactory_getTouchScreenType(TouchScreenFactory* this)
 void TouchScreenFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchScreenFactory_register(void);
+
+#if __has_include("org/allbinary/input/motion/button/TouchScreenType.h")
+#include "org/allbinary/input/motion/button/TouchScreenType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHSCREENFACTORY_H

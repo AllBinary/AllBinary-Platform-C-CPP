@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/state/GameState.h"
+        #if __has_include("org/allbinary/game/state/GameState.h")
+#include "org/allbinary/game/state/GameState.h"
+#elif __has_include("GameState.h")
+#include "GameState.h"
+#endif
 
 Object* GameStateFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -78,7 +82,6 @@ Object* GameStateFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<GameStateFactory*>(GameStateFactory::instance);
-    
 }
 
 
@@ -94,7 +97,6 @@ GameStateFactory::GameStateFactory() : NO_GAME_STATE(this->createGameState("NO_G
                         
                         
                         return new GameState(name, this->index++);
-    
 }
 
 

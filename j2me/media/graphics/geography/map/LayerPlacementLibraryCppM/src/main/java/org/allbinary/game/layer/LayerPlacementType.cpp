@@ -70,7 +70,6 @@ this->type= type;
                         
                         
                         return this->type;
-    
 }
 
 

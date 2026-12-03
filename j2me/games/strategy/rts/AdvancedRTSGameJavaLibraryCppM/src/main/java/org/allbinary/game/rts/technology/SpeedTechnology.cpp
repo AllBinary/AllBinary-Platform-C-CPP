@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h"
+        #if __has_include("org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h")
+#include "org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h"
+#elif __has_include("UnitTechnologySingletonFactory.h")
+#include "UnitTechnologySingletonFactory.h"
+#endif
 
 
 SpeedTechnology::SpeedTechnology(int32_t maxLevel){
@@ -74,7 +78,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return false;
-    
 }
 
 
@@ -86,7 +89,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return 0;
-    
 }
 
 
@@ -98,7 +100,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return this->level;
-    
 }
 
 
@@ -110,7 +111,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return this->maxLevel;
-    
 }
 
 
@@ -122,7 +122,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return 0;
-    
 }
 
 
@@ -138,7 +137,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return 0;
-    
 }
 
 
@@ -150,7 +148,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return false;
-    
 }
 
 
@@ -162,7 +159,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return (this->getLevel() *this->getLevel()) *1000;
-    
 }
 
 
@@ -178,7 +174,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -190,7 +185,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -216,7 +210,6 @@ unitTechnologySingletonFactory->setSpeed(unitTechnologySingletonFactory->getSpee
                         
                         
                         return false;
-    
 }
 
 

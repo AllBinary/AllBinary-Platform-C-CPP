@@ -40,4 +40,5 @@ static inline void AccelerateableInterface_accelerate(void* this, BasicDecimal* 
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_PHYSICS_ACCELERATION_ACCELERATEABLEINTERFACE_H

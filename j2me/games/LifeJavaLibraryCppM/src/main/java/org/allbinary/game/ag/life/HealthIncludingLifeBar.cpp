@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/life/Life.h"
+        #if __has_include("org/allbinary/game/ag/life/Life.h")
+#include "org/allbinary/game/ag/life/Life.h"
+#elif __has_include("Life.h")
+#include "Life.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -91,7 +95,6 @@
                         
                         
                         return new HealthIncludingLifeBar(layerInterface, life, healthInterface, new HealthBarTwodAnimation(layerInterface, location), direction);
-    
 }
 
 

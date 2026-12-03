@@ -62,7 +62,11 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/GameInput.h"
+#if !__has_include("org/allbinary/game/input/GameInputStrings.h") && __has_include("GameInputStrings.h")
+#include "GameInputStrings.h"
+#else
 class GameInputStrings;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -97,6 +101,7 @@ public: PlayerGameInput(BasicArrayList* gameKeyEventList, BasicArrayList* remova
     public: void onEvent(AllBinaryEventObject* eventObject);
 
     public: int32_t getPlayerInputId();
+
 
 };
 

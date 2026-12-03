@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OnDemandResources;
+        #if !__has_include("org/allbinary/game/layer/resources/OnDemandResources.h") && __has_include("OnDemandResources.h")
+#include "OnDemandResources.h"
+#else
+class OnDemandResources;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

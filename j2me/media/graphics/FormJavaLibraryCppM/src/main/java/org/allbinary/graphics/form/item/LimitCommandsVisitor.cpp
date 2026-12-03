@@ -91,7 +91,7 @@ this->isNotSmallDisplay= (displayInfo->isPortrait() && displayInfo->getLastHeigh
     BooleanFactory* booleanFactory = BooleanFactory::getInstance();;
     
 
-                        if(this->isNotSmallDisplay || command->getPriority() == 1 || command == GameCommandsFactory::getInstance()->EXIT_COMMAND || command == GameCommandsFactory::getInstance()->EXIT_WITHOUT_PROGRESS_COMMAND)
+                        if(this->isNotSmallDisplay || command->getPriority() == 1 || (dynamic_cast<const void*>(command) == dynamic_cast<const void*>(GameCommandsFactory::getInstance()->EXIT_COMMAND)) || (dynamic_cast<const void*>(command) == dynamic_cast<const void*>(GameCommandsFactory::getInstance()->EXIT_WITHOUT_PROGRESS_COMMAND)))
                         
                                     {
                                     
@@ -101,7 +101,6 @@ this->isNotSmallDisplay= (displayInfo->isPortrait() && displayInfo->getLastHeigh
                         
                         
                         return JavaBoxes::toObject(booleanFactory->TRUE);
-    
 
                                     }
                                 
@@ -113,7 +112,6 @@ this->isNotSmallDisplay= (displayInfo->isPortrait() && displayInfo->getLastHeigh
                         
                         
                         return JavaBoxes::toObject(booleanFactory->FALSE);
-    
 
                         }
                             

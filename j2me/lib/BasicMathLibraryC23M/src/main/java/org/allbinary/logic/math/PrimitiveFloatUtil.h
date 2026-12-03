@@ -45,4 +45,5 @@ void PrimitiveFloatUtil_staticInit(void);
 void PrimitiveFloatUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_PRIMITIVEFLOATUTIL_H

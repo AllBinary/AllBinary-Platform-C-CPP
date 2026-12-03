@@ -58,6 +58,7 @@ static inline IndexedAnimation* CompoundAnimationInterface_getCurrentAnimation(v
 #define CompoundAnimationInterface_nextFrame AnimationInterface_nextFrame
 #define CompoundAnimationInterface_paintThreedXYZ AnimationInterface_paintThreedXYZ
 
+
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif

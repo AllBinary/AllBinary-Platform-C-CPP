@@ -54,10 +54,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/GameInfo.h"
+        #if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#elif __has_include("GameInfo.h")
+#include "GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/GameTypeFactory.h")
 #include "org/allbinary/game/GameTypeFactory.h"
+#elif __has_include("GameTypeFactory.h")
+#include "GameTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/GameMode.h")
 #include "org/allbinary/game/GameMode.h"
+#elif __has_include("GameMode.h")
+#include "GameMode.h"
+#endif
+#if __has_include("org/allbinary/game/PlayerTypesFactory.h")
 #include "org/allbinary/game/PlayerTypesFactory.h"
+#elif __has_include("PlayerTypesFactory.h")
+#include "PlayerTypesFactory.h"
+#endif
 
 
 BasicHighScoresGameInfoFactory::BasicHighScoresGameInfoFactory() : MULTI_PLAYER_SERVER(new GameInfo(GameTypeFactory::getInstance()->MULTI_PLAYER, GameMode::SERVER, PlayerTypesFactory::getInstance()->PLAYER_TYPE_ONE, 0, 0)), SINGLE_PLAYER_SERVER(new GameInfo(GameTypeFactory::getInstance()->SINGLE_PLAYER, GameMode::SERVER, PlayerTypesFactory::getInstance()->PLAYER_TYPE_ONE, 0, 0)) {
@@ -73,7 +89,6 @@ BasicHighScoresGameInfoFactory* BasicHighScoresGameInfoFactory::SINGLETON = Basi
                         
                         
                         return BasicHighScoresGameInfoFactory::SINGLETON;
-    
 }
 
 

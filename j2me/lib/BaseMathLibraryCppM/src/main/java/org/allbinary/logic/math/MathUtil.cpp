@@ -58,7 +58,6 @@ MathUtil* MathUtil::instance = MathUtil::instance_owner();
                         
                         
                         return MathUtil::instance;
-    
 }
 
 
@@ -82,7 +81,6 @@ total++;
                         
                         
                         return total;
-    
 }
 
 
@@ -98,7 +96,6 @@ total++;
                         
                         
                         return value;
-    
 
                                     }
                                 
@@ -126,7 +123,6 @@ result= (accumulated +(value /accumulated))>>1;
                         
                         
                         return accumulated;
-    
 }
 
 
@@ -142,7 +138,6 @@ result= (accumulated +(value /accumulated))>>1;
                         
                         
                         return 0.0;
-    
 
                                     }
                                 
@@ -157,7 +152,6 @@ result= (accumulated +(value /accumulated))>>1;
                         
                         
                         return  -1.0;
-    
 
                                     }
                                 
@@ -167,7 +161,7 @@ result= (accumulated +(value /accumulated))>>1;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->ACCURACY; index++)
         {
@@ -182,7 +176,6 @@ result= (result +(x /result)) /2;
                         
                         
                         return result;
-    
 }
 
 
@@ -194,12 +187,11 @@ result= (result +(x /result)) /2;
                         
                         
                         return (value < 0)
-                        ?       
+                        ?
                                  -value
                                 :
 
                             value;;
-    
 }
 
 
@@ -211,12 +203,11 @@ result= (result +(x /result)) /2;
                         
                         
                         return (value < 0)
-                        ?       
+                        ?
                                  -value
                                 :
 
                             value;;
-    
 }
 
 
@@ -228,12 +219,11 @@ result= (result +(x /result)) /2;
                         
                         
                         return (value <= value2)
-                        ?       
+                        ?
                                 value
                                 :
 
                             value2;;
-    
 }
 
 
@@ -245,12 +235,11 @@ result= (result +(x /result)) /2;
                         
                         
                         return (value >= value2)
-                        ?       
+                        ?
                                 value
                                 :
 
                             value2;;
-    
 }
 
 

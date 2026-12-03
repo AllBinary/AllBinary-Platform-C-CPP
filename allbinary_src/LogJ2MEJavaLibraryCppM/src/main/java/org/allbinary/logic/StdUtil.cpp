@@ -78,7 +78,6 @@ StdUtil* StdUtil::instance = StdUtil::instance_owner();
                         
                         
                         return StdUtil::instance;
-    
 }
 
 
@@ -90,7 +89,6 @@ StdUtil* StdUtil::instance = StdUtil::instance_owner();
                         
                         
                         return new ABStack<Object*>();
-    
 }
 
 
@@ -102,7 +100,6 @@ StdUtil* StdUtil::instance = StdUtil::instance_owner();
                         
                         
                         return new ABVector<Object*>();
-    
 }
 
 
@@ -114,7 +111,6 @@ StdUtil* StdUtil::instance = StdUtil::instance_owner();
                         
                         
                         return new ABHashtable<Object*, Object*>();
-    
 }
 
 

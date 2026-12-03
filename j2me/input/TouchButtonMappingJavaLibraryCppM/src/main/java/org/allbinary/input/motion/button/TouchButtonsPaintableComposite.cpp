@@ -108,7 +108,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h")
+#include "org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h"
+#elif __has_include("TouchButtonsMappingPaintable.h")
+#include "TouchButtonsMappingPaintable.h"
+#endif
 
 
 TouchButtonsPaintableComposite::TouchButtonsPaintableComposite(InputMappingInterface* inputMappingInterface, BasicColor* basicColor) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), timeHelper(new TimeDelayHelper(250)){
@@ -145,7 +149,7 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
     MotionGestureInput* motionGestureInput = completeMotionGestureInputEvent->getMotionGestureInput();;
     
 
-                        if(motionGestureInput == touchMotionGestureFactory->RELEASED)
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(touchMotionGestureFactory->RELEASED)))
                         
                                     {
                                     this->logUtil->putF(this->RELEASE, this, this->METHOD_NAME);
@@ -159,12 +163,11 @@ this->released= true;
                         
                         
                         return ;
-    
 
                                     }
                                 
 
-                        if(motionGestureInput == TouchMotionGestureFactory::getInstance()->NO_MOTION && !this->timeHelper->isTimeTNT())
+                        if((dynamic_cast<const void*>(motionGestureInput) == dynamic_cast<const void*>(TouchMotionGestureFactory::getInstance()->NO_MOTION)) && !this->timeHelper->isTimeTNT())
                         
                                     {
                                     this->logUtil->putF(this->FAST_REPEAT, this, this->METHOD_NAME);
@@ -176,7 +179,6 @@ this->released= true;
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -193,7 +195,6 @@ this->released= true;
                         
                         
                         return ;
-    
 
                                     }
                                 

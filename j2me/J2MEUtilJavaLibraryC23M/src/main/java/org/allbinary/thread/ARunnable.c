@@ -19,6 +19,7 @@ void ARunnable_register(void) {
     }
     registered = true;
     java_register_class("ARunnable", nullptr);
+    java_register_method("ARunnable", "<new>", (void*) ARunnable_new);
     java_register_method("ARunnable", "run", (void*) ARunnable_run);
 }
 

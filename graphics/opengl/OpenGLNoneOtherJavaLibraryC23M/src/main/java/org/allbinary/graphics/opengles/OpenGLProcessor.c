@@ -22,6 +22,7 @@ void OpenGLProcessor_register(void) {
     }
     registered = true;
     java_register_class("OpenGLProcessor", nullptr);
+    java_register_method("OpenGLProcessor", "<new>", (void*) OpenGLProcessor_new);
     java_register_method("OpenGLProcessor", "process", (void*) OpenGLProcessor_process);
 }
 

@@ -60,13 +60,11 @@ typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
 typedef struct SimpleGeographicMapCellPositionFactory SimpleGeographicMapCellPositionFactory;
 typedef struct DropCellPositionHistory DropCellPositionHistory;
 typedef struct RaceTrackGeographicMapCellTypeFactory RaceTrackGeographicMapCellTypeFactory;
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
-#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BuildingRTSFormInput BuildingRTSFormInput;
 struct BuildingRTSFormInput {
@@ -161,3 +159,19 @@ void BuildingRTSFormInput_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_FORM_BUILDINGRTSFORMINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_FORM_BUILDINGRTSFORMINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_FORM_BUILDINGRTSFORMINPUT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/form/RTSFormInput.h"
+
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_BUILDINGRTSFORMINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

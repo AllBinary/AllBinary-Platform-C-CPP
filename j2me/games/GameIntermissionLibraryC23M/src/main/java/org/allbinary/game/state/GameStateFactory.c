@@ -31,6 +31,7 @@ void GameStateFactory_register(void) {
     }
     registered = true;
     java_register_class("GameStateFactory", nullptr);
+    java_register_method("GameStateFactory", "<new>", (void*) GameStateFactory_new);
     java_register_method("GameStateFactory", "createGameState", (void*) GameStateFactory_createGameState);
 }
 

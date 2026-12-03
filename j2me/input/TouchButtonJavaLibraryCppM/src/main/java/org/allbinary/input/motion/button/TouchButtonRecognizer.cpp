@@ -80,103 +80,46 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+        #if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
+#include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#elif __has_include("BasicTouchInputFactory.h")
+#include "BasicTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#elif __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h")
 #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
-//#include "org/allbinary/input/motion/button/ReleaseHelper.h"
-#include "org/allbinary/input/motion/button/CancelTouchButtonInputFactory.h"
+#elif __has_include("CurrentlyPressedTouchButtonSingleton.h")
+#include "CurrentlyPressedTouchButtonSingleton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/ReleaseHelper.h")
+#include "org/allbinary/input/motion/button/ReleaseHelper.h"
+#elif __has_include("ReleaseHelper.h")
+#include "ReleaseHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchScreenFactory.h")
 #include "org/allbinary/input/motion/button/TouchScreenFactory.h"
-//#include "org/allbinary/input/motion/button/MultitouchReleaseHelper.h"
+#elif __has_include("TouchScreenFactory.h")
+#include "TouchScreenFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/MultitouchReleaseHelper.h")
+#include "org/allbinary/input/motion/button/MultitouchReleaseHelper.h"
+#elif __has_include("MultitouchReleaseHelper.h")
+#include "MultitouchReleaseHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonFactory.h")
 #include "org/allbinary/input/motion/button/TouchButtonFactory.h"
+#elif __has_include("TouchButtonFactory.h")
+#include "TouchButtonFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
-
-
-TouchButtonRecognizer::ReleaseHelper::ReleaseHelper(TouchButtonRecognizer* touchButtonRecognizer){
-this->touchButtonRecognizer= touchButtonRecognizer;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto TouchButtonRecognizer::ReleaseHelper::release(TouchButtonInput* touchButtonInput, int32_t deviceId) -> void{
-
-    TouchButtonInput* nextTouchButtonInput;;
-    
-
-    GameKeyEvent* gameKeyEvent;;
-    
-
-
-
-
-                        for (
-    int32_t index = this->touchButtonRecognizer->currentlyPressedTouchButtonSingleton->size() -1;index >= 0; index--)
-        {
-nextTouchButtonInput= this->touchButtonRecognizer->currentlyPressedTouchButtonSingleton->get(index);
-    
-gameKeyEvent= nextTouchButtonInput->getGameKeyEvent();
-    
-this->touchButtonRecognizer->upGameKeyEventHandler->fireEvent(gameKeyEvent);
-    
-this->touchButtonRecognizer->upGameKeyEventHandler->getInstanceForDevice(deviceId)->fireEvent(gameKeyEvent);
-    
-this->touchButtonRecognizer->currentlyPressedTouchButtonSingleton->removeAt(index);
-    
-}
-
-}
-
-
-TouchButtonRecognizer::MultitouchReleaseHelper::MultitouchReleaseHelper(TouchButtonRecognizer* touchButtonRecognizer) : ReleaseHelper(touchButtonRecognizer){
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto TouchButtonRecognizer::MultitouchReleaseHelper::release(TouchButtonInput* touchButtonInput, int32_t deviceId) -> void{
-
-    TouchButtonInput* cancelTouchButtonInput = CancelTouchButtonInputFactory::getInstance()->getCancel(touchButtonInput);;
-    
-
-    TouchButtonInput* nextTouchButtonInput;;
-    
-
-    GameKeyEvent* gameKeyEvent;;
-    
-
-
-
-
-                        for (
-    int32_t index = this->touchButtonRecognizer->currentlyPressedTouchButtonSingleton->size() -1;index >= 0; index--)
-        {
-nextTouchButtonInput= this->touchButtonRecognizer->currentlyPressedTouchButtonSingleton->get(index);
-    
-
-                        if(cancelTouchButtonInput == nextTouchButtonInput)
-                        
-                                    {
-                                    gameKeyEvent= nextTouchButtonInput->getGameKeyEvent();
-    
-this->touchButtonRecognizer->upGameKeyEventHandler->fireEvent(gameKeyEvent);
-    
-this->touchButtonRecognizer->upGameKeyEventHandler->getInstanceForDevice(deviceId)->fireEvent(gameKeyEvent);
-    
-this->touchButtonRecognizer->currentlyPressedTouchButtonSingleton->removeAt(index);
-    
-
-                                    }
-                                
-}
-
-}
+#elif __has_include("TouchButton.h")
+#include "TouchButton.h"
+#endif
 
 
 TouchButtonRecognizer::TouchButtonRecognizer() : logUtil(LogUtil::getInstance()), rectangleCollisionUtil(RectangleCollisionUtil::getInstance()), upGameKeyEventHandler(UpGameKeyEventHandler::getInstance()), downGameKeyEventHandler(DownGameKeyEventHandler::getInstance()), lastPressedTouchButtonInput(BasicTouchInputFactory::getInstance()->NONE), currentlyPressedTouchButtonSingleton(CurrentlyPressedTouchButtonSingleton::getInstance()){
@@ -184,13 +127,13 @@ TouchButtonRecognizer::TouchButtonRecognizer() : logUtil(LogUtil::getInstance())
                         if(TouchScreenFactory::getInstance()->isMultiTouch())
                         
                                     {
-                                    this->releaseHelper= javaInner(new MultitouchReleaseHelper(this), this);
+                                    this->releaseHelper= new MultitouchReleaseHelper(this);
     
 
                                     }
                                 
                         else {
-                            this->releaseHelper= javaInner(new ReleaseHelper(this), this);
+                            this->releaseHelper= new ReleaseHelper(this);
     
 
                         }
@@ -237,7 +180,6 @@ this->processRelease(touchButtonInput, deviceId);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -257,7 +199,7 @@ this->processRelease(touchButtonInput, deviceId);
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -282,7 +224,6 @@ this->processRelease(touchButtonInput, deviceId);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -298,7 +239,6 @@ this->processRelease(touchButtonInput, deviceId);
                         
                         
                         return false;
-    
 }
 
 
@@ -327,7 +267,7 @@ this->processRelease(touchButtonInput, deviceId);
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -369,7 +309,6 @@ this->downGameKeyEventHandler->getInstanceForDevice(deviceId)->fireEvent(gameKey
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -382,7 +321,6 @@ this->downGameKeyEventHandler->getInstanceForDevice(deviceId)->fireEvent(gameKey
                         
                         
                         return false;
-    
 }
 
 

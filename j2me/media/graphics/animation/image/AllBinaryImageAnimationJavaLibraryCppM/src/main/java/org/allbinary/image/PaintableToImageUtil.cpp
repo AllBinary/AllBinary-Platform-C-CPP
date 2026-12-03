@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/GameFeatureImageCacheFactory.h"
+        #if __has_include("org/allbinary/image/GameFeatureImageCacheFactory.h")
+#include "org/allbinary/image/GameFeatureImageCacheFactory.h"
+#elif __has_include("GameFeatureImageCacheFactory.h")
+#include "GameFeatureImageCacheFactory.h"
+#endif
 
 
 PaintableToImageUtil::PaintableToImageUtil() {
@@ -91,7 +95,6 @@ paintableInterface->paint(graphics);
                         
                         
                         return image;
-    
 }
 
 

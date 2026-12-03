@@ -31,9 +31,6 @@ typedef struct InputFactory InputFactory;
 typedef struct MotionGestureInput MotionGestureInput;
 typedef struct TouchMotionGestureFactory TouchMotionGestureFactory;
 typedef struct AllBinaryEventCircularPool AllBinaryEventCircularPool;
-#if __has_include("org/allbinary/logic/util/event/AllBinaryEventCircularPool.h")
-#include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
-#endif
 
 typedef struct MotionEventCircularPool MotionEventCircularPool;
 struct MotionEventCircularPool {
@@ -55,6 +52,10 @@ MotionGestureEvent* MotionEventCircularPool_getInstance(MotionEventCircularPool*
 void MotionEventCircularPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionEventCircularPool_register(void);
+
+#if __has_include("org/allbinary/logic/util/event/AllBinaryEventCircularPool.h")
+#include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONEVENTCIRCULARPOOL_H

@@ -66,7 +66,6 @@ AbeClientInformationData* AbeClientInformationData::instance = AbeClientInformat
                         
                         
                         return AbeClientInformationData::instance;
-    
 }
 
 

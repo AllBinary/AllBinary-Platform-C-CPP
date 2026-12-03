@@ -73,7 +73,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/resources/GameGraphicsResourceUtil.h"
+        #if __has_include("org/allbinary/game/layer/resources/SIZE.h")
+#include "org/allbinary/game/layer/resources/SIZE.h"
+#elif __has_include("SIZE.h")
+#include "SIZE.h"
+#endif
+#if __has_include("org/allbinary/game/layer/resources/GameGraphicsResourceUtil.h")
+#include "org/allbinary/game/layer/resources/GameGraphicsResourceUtil.h"
+#elif __has_include("GameGraphicsResourceUtil.h")
+#include "GameGraphicsResourceUtil.h"
+#endif
 
 auto BasicGameResources::stringBuffer_owner() -> StringMaker* { static std::unique_ptr<StringMaker> value(new StringMaker()); return value.get(); }
 StringMaker* BasicGameResources::stringBuffer = BasicGameResources::stringBuffer_owner();
@@ -164,7 +173,6 @@ this->RESOURCE_DESTROY= JavaString::valueOf(BasicGameResources::stringBuffer);
                         
                         
                         return GameGraphicsResourceUtil::getInstance()->getName();;
-    
 }
 
 

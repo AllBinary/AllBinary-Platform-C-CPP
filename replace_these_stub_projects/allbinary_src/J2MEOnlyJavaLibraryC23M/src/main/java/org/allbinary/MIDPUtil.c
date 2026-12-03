@@ -32,6 +32,7 @@ void MIDPUtil_register(void) {
     }
     registered = true;
     java_register_class("MIDPUtil", nullptr);
+    java_register_method("MIDPUtil", "<new>", (void*) MIDPUtil_new);
     java_register_method("MIDPUtil", "createImageWH", (void*) MIDPUtil_createImageWH);
     java_register_method("MIDPUtil", "createImageFromByteArray", (void*) MIDPUtil_createImageFromByteArray);
     java_register_method("MIDPUtil", "createImageFromInputStream", (void*) MIDPUtil_createImageFromInputStream);

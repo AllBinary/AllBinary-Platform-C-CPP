@@ -22,6 +22,7 @@ void CharArrayFactory_register(void) {
     }
     registered = true;
     java_register_class("CharArrayFactory", nullptr);
+    java_register_method("CharArrayFactory", "<new>", (void*) CharArrayFactory_new);
     java_register_method("CharArrayFactory", "getZeroCharArray", (void*) CharArrayFactory_getZeroCharArray);
 }
 

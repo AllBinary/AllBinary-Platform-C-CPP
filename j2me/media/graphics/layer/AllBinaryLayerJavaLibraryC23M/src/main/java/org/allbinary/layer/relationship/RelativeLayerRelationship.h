@@ -30,9 +30,6 @@ typedef struct RelativeRelationship RelativeRelationship;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct BasicArrayList BasicArrayList;
 #include "org/allbinary/graphics/RelativeRelationship.h"
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 
 typedef struct RelativeLayerRelationship RelativeLayerRelationship;
 struct RelativeLayerRelationship {
@@ -62,6 +59,10 @@ int32_t RelativeLayerRelationship_getZ(RelativeLayerRelationship* this);
 void RelativeLayerRelationship_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RelativeLayerRelationship_register(void);
+
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LAYER_RELATIONSHIP_RELATIVELAYERRELATIONSHIP_H

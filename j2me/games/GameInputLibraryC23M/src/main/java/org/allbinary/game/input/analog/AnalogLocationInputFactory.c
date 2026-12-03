@@ -28,6 +28,7 @@ void AnalogLocationInputFactory_register(void) {
     }
     registered = true;
     java_register_class("AnalogLocationInputFactory", nullptr);
+    java_register_method("AnalogLocationInputFactory", "<new>", (void*) AnalogLocationInputFactory_new);
     java_register_method("AnalogLocationInputFactory", "addPlayer", (void*) AnalogLocationInputFactory_addPlayer);
     java_register_method("AnalogLocationInputFactory", "getInstanceForPlayer", (void*) AnalogLocationInputFactory_getInstanceForPlayer);
     java_register_method("AnalogLocationInputFactory", "getList", (void*) AnalogLocationInputFactory_getList);

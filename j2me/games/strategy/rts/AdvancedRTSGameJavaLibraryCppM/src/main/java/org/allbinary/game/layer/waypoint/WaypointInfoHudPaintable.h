@@ -82,6 +82,7 @@ public: WaypointInfoHudPaintable();
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

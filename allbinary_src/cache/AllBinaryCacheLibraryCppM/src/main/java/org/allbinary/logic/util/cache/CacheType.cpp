@@ -75,7 +75,6 @@ this->type= type;
                         
                         
                         return this->vendor;
-    
 }
 
 
@@ -87,7 +86,6 @@ this->type= type;
                         
                         
                         return this->type;
-    
 }
 
 
@@ -110,7 +108,6 @@ stringBuffer->append(this->getType());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

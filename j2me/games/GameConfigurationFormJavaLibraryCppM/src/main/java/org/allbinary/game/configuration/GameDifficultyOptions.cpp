@@ -52,6 +52,9 @@
 #include <javax/microedition/lcdui/NullImage.h>
 
       
+#include <org/allbinary/MIDPUtil.h>
+
+      
 #include <org/allbinary/game/commands/GameCommandsFactory.h>
 
       
@@ -62,9 +65,6 @@
 
       
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
-
-      
-#include <org/allbinary/logic/MEUtil.h>
 
       
 #include <org/allbinary/logic/string/StringMaker.h>
@@ -96,7 +96,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GameDifficultyOptions::GameDifficultyOptions(CommandListener* commandListener, std::string title, BasicArrayList* list, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MEUtil::getInstance()){
+GameDifficultyOptions::GameDifficultyOptions(CommandListener* commandListener, std::string title, BasicArrayList* list, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MIDPUtil::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -206,11 +206,11 @@ this->meUtil->appendItem(this, choiceGroup);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
-anyType= list->objectArray[index];
+anyType= JavaBoxes::toObject(list->objectArray[index]);
     
 this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(NAME)->append(JavaString::valueOf(anyType))), this, METHOD_NAME);
     
@@ -225,7 +225,6 @@ choiceGroup->append(JavaString::valueOf(anyType), NullImage::NULL_IMAGE);
                         
                         
                         return choiceGroup;
-    
 }
 
 
@@ -249,7 +248,6 @@ choiceGroup->setSelectedIndex(id, true);
                         
                         
                         return choiceGroup->getSelectedIndex();;
-    
 }
 
 
@@ -267,7 +265,6 @@ choiceGroup->setSelectedIndex(id, true);
                         
                         
                         return value;
-    
 }
 
 

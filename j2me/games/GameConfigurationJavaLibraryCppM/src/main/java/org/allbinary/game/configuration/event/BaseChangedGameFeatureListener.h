@@ -64,7 +64,11 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+#if !__has_include("org/allbinary/game/configuration/event/GameFeatureEvent.h") && __has_include("GameFeatureEvent.h")
+#include "GameFeatureEvent.h"
+#else
 class GameFeatureEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

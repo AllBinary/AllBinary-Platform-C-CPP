@@ -72,8 +72,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#elif __has_include("PathFindingNode.h")
+#include "PathFindingNode.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#elif __has_include("PathFindingNodeCostInfo.h")
+#include "PathFindingNodeCostInfo.h"
+#endif
 
 std::vector<std::vector<PathFindingNodeCost*>> PathFindingNodeCost::NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = std::vector<std::vector<PathFindingNodeCost*>>(0, std::vector<PathFindingNodeCost*>(0));
 
@@ -125,7 +133,6 @@ this->pathFindingNodeCostInfoP= pathFindingNodeCostInfo;
                         
                         
                         return this->pathFindingNodeCostInfoP;
-    
 }
 
 
@@ -143,7 +150,6 @@ this->pathFindingNodeCostInfoP= pathFindingNodeCostInfo;
                         
                         
                         return this->pathFindingNodeCostInfoP->compareTo(pathFindingNodeCost->pathFindingNodeCostInfoP);;
-    
 }
 
 
@@ -184,7 +190,6 @@ pathFindingNode= dynamic_cast<PathFindingNode*>(pathFindingNode->parent);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

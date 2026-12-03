@@ -69,7 +69,6 @@ J2SEMath* J2SEMath::instance = J2SEMath::instance_owner();
                         
                         
                         return J2SEMath::instance;
-    
 }
 
 
@@ -81,7 +80,6 @@ J2SEMath* J2SEMath::instance = J2SEMath::instance_owner();
                         
                         
                         return static_cast<int32_t>(value);
-    
 }
 
 
@@ -93,12 +91,11 @@ J2SEMath* J2SEMath::instance = J2SEMath::instance_owner();
                         
                         
                         return (value < 0)
-                        ?       
+                        ?
                                  -value
                                 :
 
                             value;;
-    
 }
 
 
@@ -110,12 +107,11 @@ J2SEMath* J2SEMath::instance = J2SEMath::instance_owner();
                         
                         
                         return (value < 0)
-                        ?       
+                        ?
                                  -value
                                 :
 
                             value;;
-    
 }
 
 

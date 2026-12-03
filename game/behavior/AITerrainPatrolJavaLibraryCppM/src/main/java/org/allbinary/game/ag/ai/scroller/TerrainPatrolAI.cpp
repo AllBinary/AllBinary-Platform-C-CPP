@@ -89,7 +89,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/scroller/PacePatrolAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/scroller/PacePatrolAI.h")
+#include "org/allbinary/game/ag/ai/scroller/PacePatrolAI.h"
+#elif __has_include("PacePatrolAI.h")
+#include "PacePatrolAI.h"
+#endif
 
 
 TerrainPatrolAI::TerrainPatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : PacePatrolAI(hashtable, ownerLayerInterface, gameInput), terrainEventListener(new TerrainEventListener()), DOWN(AngleFactory::getInstance()->DOWN), CLIFF(new BasicTerrainInfo(this->DOWN)){
@@ -124,7 +128,7 @@ this->changeDirectionIfCliffReached();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -138,7 +142,7 @@ this->changeDirectionIfCliffReached();
     Angle* angle = basicTerrainInfo->getAngle();;
     
 
-                        if(angle == this->DOWN)
+                        if((dynamic_cast<const void*>(angle) == dynamic_cast<const void*>(this->DOWN)))
                         
                                     {
                                     this->nextDirection();

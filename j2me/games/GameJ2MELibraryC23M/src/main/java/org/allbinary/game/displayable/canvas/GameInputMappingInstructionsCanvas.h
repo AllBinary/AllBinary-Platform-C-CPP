@@ -35,15 +35,6 @@ typedef struct ColorFillPaintableFactory ColorFillPaintableFactory;
 typedef struct Anchor Anchor;
 typedef struct DrawStringUtil DrawStringUtil;
 typedef struct StringUtil StringUtil;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
-#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
-#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
-#endif
-#if __has_include("org/allbinary/graphics/draw/DrawStringUtil.h")
-#include "org/allbinary/graphics/draw/DrawStringUtil.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
 
 typedef struct GameInputMappingInstructionsCanvas GameInputMappingInstructionsCanvas;
@@ -364,6 +355,16 @@ void GameInputMappingInstructionsCanvas_paint(GameInputMappingInstructionsCanvas
 void GameInputMappingInstructionsCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInputMappingInstructionsCanvas_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
+#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/draw/DrawStringUtil.h")
+#include "org/allbinary/graphics/draw/DrawStringUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMEINPUTMAPPINGINSTRUCTIONSCANVAS_H

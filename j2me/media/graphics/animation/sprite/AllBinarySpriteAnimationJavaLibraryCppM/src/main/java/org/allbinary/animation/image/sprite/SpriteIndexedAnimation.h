@@ -120,6 +120,7 @@ public: SpriteIndexedAnimation(Sprite* sprite, Image* image, std::vector<BasicCo
             
     /*protected*/ public: void finalize();
 
+
 };
 
             

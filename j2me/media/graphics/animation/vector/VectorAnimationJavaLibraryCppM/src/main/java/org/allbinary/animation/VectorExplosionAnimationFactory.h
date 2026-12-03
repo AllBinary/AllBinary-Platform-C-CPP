@@ -59,11 +59,31 @@ class BasicColorFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/animation/VectorExplosionGenerator.h") && __has_include("VectorExplosionGenerator.h")
+#include "VectorExplosionGenerator.h"
+#else
 class VectorExplosionGenerator;
+#endif
+#if !__has_include("org/allbinary/animation/AnimationBehaviorFactory.h") && __has_include("AnimationBehaviorFactory.h")
+#include "AnimationBehaviorFactory.h"
+#else
 class AnimationBehaviorFactory;
+#endif
+#if !__has_include("org/allbinary/animation/VectorAnimationInterface.h") && __has_include("VectorAnimationInterface.h")
+#include "VectorAnimationInterface.h"
+#else
 class VectorAnimationInterface;
+#endif
+#if !__has_include("org/allbinary/animation/VectorRotationAnimation.h") && __has_include("VectorRotationAnimation.h")
+#include "VectorRotationAnimation.h"
+#else
 class VectorRotationAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/Animation.h") && __has_include("Animation.h")
+#include "Animation.h"
+#else
 class Animation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

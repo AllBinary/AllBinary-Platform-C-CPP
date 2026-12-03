@@ -60,7 +60,12 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if !__has_include("org/allbinary/game/displayable/canvas/AllBinaryEventObject.h") && __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#else
+class AllBinaryEventObject;
+#endif
+
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -84,6 +89,9 @@ class BasicMenuInputProcessor: public PlayerGameInput, public virtual BaseMotion
                 //@Throws(Exception.constructor)
             
     public: int32_t processInputList();
+
+    public: using PlayerGameInput::onEvent;
+    public: void onEvent(AllBinaryEventObject* eventObject) override { return PlayerGameInput::onEvent(eventObject); } //inherited interface method
 
 };
 
@@ -118,6 +126,9 @@ class BasicMenuInputProcessor: public PlayerGameInput, public virtual BaseMotion
 #endif
 #if __has_include(<org/allbinary/util/BasicArrayListD.h>)
 #include <org/allbinary/util/BasicArrayListD.h>
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryEventObject.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryEventObject.h"
 #endif
 
         #endif

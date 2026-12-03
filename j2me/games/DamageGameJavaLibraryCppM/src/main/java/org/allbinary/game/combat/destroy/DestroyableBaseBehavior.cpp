@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/destroy/DestroyableInterface.h"
+        #if __has_include("org/allbinary/game/combat/destroy/DestroyableInterface.h")
+#include "org/allbinary/game/combat/destroy/DestroyableInterface.h"
+#elif __has_include("DestroyableInterface.h")
+#include "DestroyableInterface.h"
+#endif
 
 
 DestroyableBaseBehavior::DestroyableBaseBehavior() {
@@ -75,7 +79,6 @@ DestroyableBaseBehavior* DestroyableBaseBehavior::instance = DestroyableBaseBeha
                         
                         
                         return DestroyableBaseBehavior::instance;
-    
 }
 
 
@@ -87,7 +90,6 @@ DestroyableBaseBehavior* DestroyableBaseBehavior::instance = DestroyableBaseBeha
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 

@@ -79,9 +79,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/util/ImmutableBasicArrayList.h"
+        #if __has_include("org/allbinary/util/ImmutableBasicArrayList.h")
+#include "org/allbinary/util/ImmutableBasicArrayList.h"
+#elif __has_include("ImmutableBasicArrayList.h")
+#include "ImmutableBasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
+#elif __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListD.h")
 #include "org/allbinary/util/BasicArrayListD.h"
+#elif __has_include("BasicArrayListD.h")
+#include "BasicArrayListD.h"
+#endif
 
 
 BasicArrayListUtil::BasicArrayListUtil() : NULL_ARRAY_OF_ARRAY(std::vector<std::vector<BasicArrayList*>>(0, std::vector<BasicArrayList*>(0))), myRandomFactory(MyRandomFactory::getInstance()), immutableInstance(new ImmutableBasicArrayList("Immutable", 0)) {
@@ -97,7 +109,6 @@ BasicArrayListUtil* BasicArrayListUtil::instance = BasicArrayListUtil::instance_
                         
                         
                         return BasicArrayListUtil::instance;
-    
 }
 
 
@@ -111,8 +122,7 @@ BasicArrayListUtil* BasicArrayListUtil::instance = BasicArrayListUtil::instance_
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return list->objectArray[i_random];
-    
+                        return JavaBoxes::toObject(list->objectArray[i_random]);
 }
 
 
@@ -124,7 +134,6 @@ BasicArrayListUtil* BasicArrayListUtil::instance = BasicArrayListUtil::instance_
                         
                         
                         return this->myRandomFactory->getAbsoluteNextInt(list->size());;
-    
 }
 
 
@@ -144,13 +153,13 @@ BasicArrayListUtil* BasicArrayListUtil::instance = BasicArrayListUtil::instance_
 
 
 
-
+        
                         for (
     int32_t index = 0;index <= size; index++)
         {
 secondSwapIndex= lastMinusOneIndex -index;
     
-temp= list->removeAt(index);
+temp= JavaBoxes::toObject(list->removeAt(index));
     
 list->addAt(index, list->removeAt(secondSwapIndex));
     
@@ -178,7 +187,7 @@ stringBuffer->appendint(size);
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -198,7 +207,6 @@ stringBuffer->appendint(usedList->size());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -210,7 +218,6 @@ stringBuffer->appendint(usedList->size());
                         
                         
                         return this->immutableInstance;
-    
 }
 
 

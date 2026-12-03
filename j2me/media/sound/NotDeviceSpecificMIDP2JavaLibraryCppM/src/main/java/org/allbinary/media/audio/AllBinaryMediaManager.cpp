@@ -50,6 +50,9 @@
 #include <javax/microedition/media/Player.h>
 
       
+#include <org/allbinary/MIDPUtil.h>
+
+      
 #include <org/allbinary/TsUtil.h>
 
       
@@ -92,9 +95,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Sounds.h"
+        #if __has_include("org/allbinary/media/audio/Sounds.h")
+#include "org/allbinary/media/audio/Sounds.h"
+#elif __has_include("Sounds.h")
+#include "Sounds.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
 #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#elif __has_include("SoundsFactoryInterface.h")
+#include "SoundsFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#elif __has_include("NoPlayer.h")
+#include "NoPlayer.h"
+#endif
 //NotDeviceSpecificMIDP2JavaLibrary
 
 AllBinaryMediaManager::AllBinaryMediaManager(){
@@ -109,7 +124,6 @@ AllBinaryMediaManager::AllBinaryMediaManager(){
                         
                         
                         return false;
-    
 }
 
 
@@ -125,7 +139,6 @@ AllBinaryMediaManager::AllBinaryMediaManager(){
                         
                         
                         return true;
-    
 }
 
 
@@ -177,7 +190,6 @@ TsUtil::getInstance()->gc();
                         
                         
                         return Manager::createPlayer(resource);;
-    
 
                                     }
                                 
@@ -191,8 +203,7 @@ TsUtil::getInstance()->gc();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Manager::createPlayer(inputStream, AudioContentTypeDataFactory::getInstance()->MIME_AUDIO_WAV->getName());;
-    
+                        return MIDPUtil::getInstance()->createPlayerFromInputStream(inputStream, AudioContentTypeDataFactory::getInstance()->MIME_AUDIO_WAV->getName());;
 
                         }
                             
@@ -207,7 +218,6 @@ TsUtil::getInstance()->gc();
                         
                         
                         return NoPlayer::NO_PLAYER;
-    
 
                         }
                             

@@ -82,8 +82,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h"
+        #if __has_include("org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h")
+#include "org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h"
+#elif __has_include("CountedLayerInterfaceFactoryPart.h")
+#include "CountedLayerInterfaceFactoryPart.h"
+#endif
+#if __has_include("org/allbinary/game/part/PartInterface.h")
 #include "org/allbinary/game/part/PartInterface.h"
+#elif __has_include("PartInterface.h")
+#include "PartInterface.h"
+#endif
 
 
 MakeCountedPartsSingletonArrayFactory::MakeCountedPartsSingletonArrayFactory() : logUtil(LogUtil::getInstance()), list(BasicArrayListUtil::getInstance()->getImmutableInstance()) {
@@ -99,7 +107,6 @@ MakeCountedPartsSingletonArrayFactory* MakeCountedPartsSingletonArrayFactory::in
                         
                         
                         return MakeCountedPartsSingletonArrayFactory::instance;
-    
 }
 
 
@@ -111,7 +118,7 @@ this->list= new BasicArrayListD();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < partInterfaceArray.size(); index++)
         {
@@ -131,7 +138,7 @@ this->list->add(partInterfaceArray[index]);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -166,7 +173,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, commonStrings->GET_
 
 
 
-
+        
                         for (
     int32_t index = 0;index < newSize; index++)
         {
@@ -181,7 +188,6 @@ newPartInterfaceArray[index]= dynamic_cast<PartInterface*>(this->list->get(index
                         
                         
                         return newPartInterfaceArray;
-    
 }
 
 

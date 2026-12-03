@@ -33,10 +33,14 @@ typedef struct GroupInterfaceCompositeInterface GroupInterfaceCompositeInterface
 typedef struct GameKeyEventSourceInterface GameKeyEventSourceInterface;
 typedef struct WaypointLayerInterface WaypointLayerInterface;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/combat/destroy/DestroyableInterface.h"
 #include "org/allbinary/game/identification/GroupInterfaceCompositeInterface.h"
 #include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
 #include "org/allbinary/game/layer/waypoint/WaypointLayerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathFindingLayerInterface PathFindingLayerInterface;
 struct PathFindingLayerInterface {
@@ -107,8 +111,21 @@ static inline void PathFindingLayerInterface_setTarget(void* this, PathFindingLa
 #define PathFindingLayerInterface_getWaypoint2LogHelper WaypointLayerInterface_getWaypoint2LogHelper
 #define PathFindingLayerInterface_getWaypointRunnableLogHelper WaypointLayerInterface_getWaypointRunnableLogHelper
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PATHFINDINGLAYERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PATHFINDINGLAYERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PATHFINDINGLAYERINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/combat/destroy/DestroyableInterface.h"
+#include "org/allbinary/game/identification/GroupInterfaceCompositeInterface.h"
+#include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
+#include "org/allbinary/game/layer/waypoint/WaypointLayerInterface.h"
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_PATHFINDINGLAYERINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_PATHFINDINGLAYERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

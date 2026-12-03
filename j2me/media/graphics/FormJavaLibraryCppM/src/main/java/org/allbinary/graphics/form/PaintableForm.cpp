@@ -71,9 +71,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/ABCustomForm.h"
+        #if __has_include("org/allbinary/graphics/form/ABCustomForm.h")
+#include "org/allbinary/graphics/form/ABCustomForm.h"
+#elif __has_include("ABCustomForm.h")
+#include "ABCustomForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
+#elif __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#elif __has_include("FormType.h")
+#include "FormType.h"
+#endif
 
 Object* PaintableForm::NULL_PAINTABLE_FORM = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -94,7 +106,6 @@ Object* PaintableForm::NULL_PAINTABLE_FORM = NullUtil::getInstance()->NULL_OBJEC
                         
                         
                         return dynamic_cast<PaintableForm*>(PaintableForm::NULL_PAINTABLE_FORM);
-    
 }
 
 
@@ -135,7 +146,6 @@ this->formType= formType;
                         
                         
                         return this->rectangle->getWidth();;
-    
 }
 
 

@@ -69,7 +69,6 @@ GraphicsStrings* GraphicsStrings::instance = GraphicsStrings::instance_owner();
                         
                         
                         return GraphicsStrings::instance;
-    
 }
 
 

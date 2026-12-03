@@ -52,4 +52,5 @@ void LayerManagerLoggingBase_staticInit(void);
 void LayerManagerLoggingBase_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LAYER_LAYERMANAGERLOGGINGBASE_H

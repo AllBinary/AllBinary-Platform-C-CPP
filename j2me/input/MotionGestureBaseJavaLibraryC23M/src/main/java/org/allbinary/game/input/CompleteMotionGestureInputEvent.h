@@ -32,12 +32,6 @@ typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
-#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/game/input/CompleteMotionGestureInputInterface.h"
 
@@ -74,6 +68,13 @@ MotionGestureInput* CompleteMotionGestureInputEvent_getMotionGestureInput(Comple
 void CompleteMotionGestureInputEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompleteMotionGestureInputEvent_register(void);
+
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"

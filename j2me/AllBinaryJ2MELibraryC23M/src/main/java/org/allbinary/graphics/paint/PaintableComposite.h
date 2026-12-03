@@ -29,9 +29,6 @@ typedef struct Paintable Paintable;
 typedef struct PaintableInterface PaintableInterface;
 typedef struct Graphics Graphics;
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
-#include "org/allbinary/graphics/paint/PaintableInterface.h"
-#endif
 
 typedef struct PaintableComposite PaintableComposite;
 struct PaintableComposite {
@@ -56,6 +53,10 @@ void PaintableComposite_paintThreed(PaintableComposite* this, Graphics* graphics
 void PaintableComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PaintableComposite_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLECOMPOSITE_H

@@ -29,6 +29,7 @@ void FullScreenUtil_register(void) {
     }
     registered = true;
     java_register_class("FullScreenUtil", nullptr);
+    java_register_method("FullScreenUtil", "<new>", (void*) FullScreenUtil_new);
     java_register_method("FullScreenUtil", "initOnRun", (void*) FullScreenUtil_initOnRun);
     java_register_method("FullScreenUtil", "init", (void*) FullScreenUtil_initMethod);
     java_register_method("FullScreenUtil", "isScreenChange", (void*) FullScreenUtil_isScreenChange);

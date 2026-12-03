@@ -29,9 +29,6 @@ typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct BasicColorCacheFactory BasicColorCacheFactory;
@@ -55,6 +52,10 @@ BasicColor* BasicColorCacheFactory_getAndOrCreate(BasicColorCacheFactory* this, 
 void BasicColorCacheFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicColorCacheFactory_register(void);
+
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLORCACHEFACTORY_H

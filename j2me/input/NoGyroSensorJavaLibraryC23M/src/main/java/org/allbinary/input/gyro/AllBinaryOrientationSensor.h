@@ -29,9 +29,6 @@ typedef struct CompleteMotionGestureInputEventListenerInterface CompleteMotionGe
 typedef struct NoCompleteMotionGestureInputEventListener NoCompleteMotionGestureInputEventListener;
 typedef struct AllBinarySensor AllBinarySensor;
 typedef struct Orientation Orientation;
-#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h")
-#include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
-#endif
 #include "org/allbinary/input/AllBinarySensor.h"
 
 typedef struct AllBinaryOrientationSensor AllBinaryOrientationSensor;
@@ -73,6 +70,10 @@ Orientation* AllBinaryOrientationSensor_getOrientation(AllBinaryOrientationSenso
 void AllBinaryOrientationSensor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryOrientationSensor_register(void);
+
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h")
+#include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+#endif
 
 #if __has_include("org/allbinary/logic/math/Orientation.h")
 #include "org/allbinary/logic/math/Orientation.h"

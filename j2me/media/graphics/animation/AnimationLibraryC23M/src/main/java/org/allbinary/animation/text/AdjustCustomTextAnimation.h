@@ -179,4 +179,5 @@ void AdjustCustomTextAnimation_staticInit(void);
 void AdjustCustomTextAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_ADJUSTCUSTOMTEXTANIMATION_H

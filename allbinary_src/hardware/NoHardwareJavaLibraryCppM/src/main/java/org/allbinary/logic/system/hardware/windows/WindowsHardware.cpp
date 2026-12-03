@@ -228,7 +228,6 @@ WindowsHardware::WindowsHardware(){
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -240,7 +239,6 @@ WindowsHardware::WindowsHardware(){
                         
                         
                         return true;
-    
 }
 
 
@@ -252,7 +250,6 @@ WindowsHardware::WindowsHardware(){
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 

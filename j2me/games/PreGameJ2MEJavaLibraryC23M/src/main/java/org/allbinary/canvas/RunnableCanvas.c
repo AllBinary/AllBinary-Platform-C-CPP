@@ -224,7 +224,7 @@ void RunnableCanvas_initCommands(RunnableCanvas* this, CommandListener* cmdListe
 
 
 bool RunnableCanvas_isMainCanvas(RunnableCanvas* this) {
-        if (MyCanvas_getCustomCommandListener(this) != nullptr) {
+        if (MyCanvas_getCustomCommandListener((void*) this) != nullptr) {
             return true;
         } else {
             return false;
@@ -315,7 +315,7 @@ static void RunnableCanvas_stopWaiting(RunnableCanvas* this) {
             ThreadObjectUtil_notifyObject(this->threadObjectUtil, this);
         }
         java_monitor_exit(this);
-        Canvas_repaint(this);
+        Canvas_repaint((void*) this);
 }
 
 
@@ -352,13 +352,13 @@ void RunnableCanvas_processGameSleep(RunnableCanvas* this, int64_t sleep) {
 // throws Exception
 void RunnableCanvas_processLoopSleep(RunnableCanvas* this) {
         Processor_process(this->runnableCanvasRefreshHelper);
-        if (MyCanvas_isPaused(this)) {
+        if (MyCanvas_isPaused((void*) this)) {
             StringMaker* stringMaker = StringMaker_new();
             if (RunnableCanvas_isRunning(this) && !RunnableCanvas_isSingleThread(this)) {
                 StringMaker_delete(stringMaker, 0, StringMaker_length(stringMaker));
                 int64_t currentTimeMillis = ABSystemWrapper_currentTimeMillis(this->systemWrapper);
                 LogUtil_putF(this->base.logUtil, java_string_of(StringMaker_appendlong(StringMaker_append(StringMaker_appendlong(StringMaker_append(stringMaker, this->START_PAUSE), currentTimeMillis), this->PAUSE_SLEEP), this->pauseWait)), this, this->PROCESS_LOOP_SLEEP);
-                while (MyCanvas_isPaused(this) && RunnableCanvas_isRunning(this) && !RunnableCanvas_isSingleThread(this)) {
+                while (MyCanvas_isPaused((void*) this) && RunnableCanvas_isRunning(this) && !RunnableCanvas_isSingleThread(this)) {
                     RunnableCanvas_processSleep(this);
                     if (!RunnableCanvas_isPausable(this)) {
                         StringMaker_delete(stringMaker, 0, StringMaker_length(stringMaker));

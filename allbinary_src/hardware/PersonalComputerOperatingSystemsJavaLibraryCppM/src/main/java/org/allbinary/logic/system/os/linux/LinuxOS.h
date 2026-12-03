@@ -64,6 +64,7 @@ public: LinuxOS();
 
     public: bool isAutoHide();
 
+
 };
 
             

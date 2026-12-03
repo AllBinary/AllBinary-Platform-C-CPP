@@ -95,7 +95,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/text/TextChangeListener.h"
+        #if __has_include("org/allbinary/animation/text/TextChangeListener.h")
+#include "org/allbinary/animation/text/TextChangeListener.h"
+#elif __has_include("TextChangeListener.h")
+#include "TextChangeListener.h"
+#endif
 
 
 TextAnimation::TextAnimation(std::string text, AnimationBehavior* animationBehavior) : IndexedAnimation(animationBehavior), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), textArrayP(StringUtil::getInstance()->ONE_EMPTY_STRING_ARRAY), anchor(Anchor::TOP_LEFT), textChangeListener(TextChangeListener::getInstance()){
@@ -120,7 +124,7 @@ this->fontHeight= font->getHeight();
     int32_t adjustedFontHeight = static_cast<int32_t>( -(this->fontHeight *2.00));;
     
 this->offsetY= SWTJOGLProcessor::getInstance()->isJOGL()
-                        ?       
+                        ?
                                 adjustedFontHeight
                                 :
 
@@ -158,7 +162,7 @@ this->basicSetColorUtil->setBasicColorP3(graphics, this->getBasicColorP(), this-
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -182,7 +186,7 @@ this->textChangeListener= textChangeListener;
     BasicArrayList* list = new BasicArrayListD();;
     
 
-                        if(true && text.size() > 0)
+                        if(text.size() > 0)
                         
                                     {
                                     
@@ -244,7 +248,7 @@ index++;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -276,7 +280,6 @@ this->myFontProcessor= this->updateMyFontProcessor;
                         
                         
                         return this->textArrayP;
-    
 }
 
 
@@ -288,7 +291,6 @@ this->myFontProcessor= this->updateMyFontProcessor;
                         
                         
                         return this->fontHeight;
-    
 }
 
 

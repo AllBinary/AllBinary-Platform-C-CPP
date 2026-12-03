@@ -78,7 +78,6 @@ BuildingSound::BuildingSound() : CompositeSound("resource:/wav/building.wav"){
                         
                         
                         return BuildingSound::soundInterface;
-    
 }
 
 

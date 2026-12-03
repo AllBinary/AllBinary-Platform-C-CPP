@@ -41,4 +41,5 @@ static inline ABCustomItem** GroupItemArrayFactoryInterface_getInstance(void* th
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_IDENTIFICATION_GROUPITEMARRAYFACTORYINTERFACE_H

@@ -80,7 +80,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/behavior/topview/TopViewGameLayerBehavior.h"
+        #if __has_include("org/allbinary/game/behavior/topview/TopViewGameLayerBehavior.h")
+#include "org/allbinary/game/behavior/topview/TopViewGameLayerBehavior.h"
+#elif __has_include("TopViewGameLayerBehavior.h")
+#include "TopViewGameLayerBehavior.h"
+#endif
 
 
 GeographicMapTopViewLayerBehavior::GeographicMapTopViewLayerBehavior(int32_t maxGravityActionIndex) : TopViewGameLayerBehavior(maxGravityActionIndex){
@@ -103,7 +107,6 @@ GeographicMapTopViewLayerBehavior::GeographicMapTopViewLayerBehavior(int32_t max
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 }
 
 
@@ -117,7 +120,6 @@ GeographicMapTopViewLayerBehavior::GeographicMapTopViewLayerBehavior(int32_t max
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 }
 
 
@@ -131,7 +133,6 @@ GeographicMapTopViewLayerBehavior::GeographicMapTopViewLayerBehavior(int32_t max
                         
                         
                         return SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
-    
 }
 
 
@@ -157,7 +158,6 @@ GeographicMapTopViewLayerBehavior::GeographicMapTopViewLayerBehavior(int32_t max
                         
                         
                         return false;
-    
 }
 
 
@@ -183,7 +183,7 @@ GeographicMapTopViewLayerBehavior::GeographicMapTopViewLayerBehavior(int32_t max
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -200,7 +200,6 @@ basicTopViewGeographicMapCellTypeFactory= dynamic_cast<BasicTopViewGeographicMap
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -213,7 +212,6 @@ basicTopViewGeographicMapCellTypeFactory= dynamic_cast<BasicTopViewGeographicMap
                         
                         
                         return false;
-    
 }
 
 
@@ -227,7 +225,7 @@ basicTopViewGeographicMapCellTypeFactory= dynamic_cast<BasicTopViewGeographicMap
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -244,7 +242,6 @@ basicTopViewGeographicMapCellTypeFactory= dynamic_cast<BasicTopViewGeographicMap
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -257,7 +254,6 @@ basicTopViewGeographicMapCellTypeFactory= dynamic_cast<BasicTopViewGeographicMap
                         
                         
                         return false;
-    
 }
 
 

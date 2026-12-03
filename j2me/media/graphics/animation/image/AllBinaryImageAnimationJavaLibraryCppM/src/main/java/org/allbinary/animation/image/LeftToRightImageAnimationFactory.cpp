@@ -65,9 +65,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+        #if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#elif __has_include("BaseImageAnimationFactory.h")
+#include "BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/LeftToRightImageAnimation.h")
 #include "org/allbinary/animation/image/LeftToRightImageAnimation.h"
+#elif __has_include("LeftToRightImageAnimation.h")
+#include "LeftToRightImageAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedLeftToRightImageAnimation.h")
 #include "org/allbinary/animation/image/AdjustedLeftToRightImageAnimation.h"
+#elif __has_include("AdjustedLeftToRightImageAnimation.h")
+#include "AdjustedLeftToRightImageAnimation.h"
+#endif
 
 
 LeftToRightImageAnimationFactory::LeftToRightImageAnimationFactory(Image* image, std::vector<int32_t> sequenceArray, int32_t dx, int32_t dy, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, sequenceArray, image->getWidth(), image->getHeight(), dx, dy, animationBehaviorFactory){
@@ -99,7 +111,6 @@ LeftToRightImageAnimationFactory::LeftToRightImageAnimationFactory(Image* image,
                         
                         
                         return new AdjustedLeftToRightImageAnimation(scaledImage, this->getSequenceArray(), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -111,7 +122,6 @@ LeftToRightImageAnimationFactory::LeftToRightImageAnimationFactory(Image* image,
                         
                         
                         return new LeftToRightImageAnimation(scaledImage, this->getSequenceArray(), this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                         }
                             

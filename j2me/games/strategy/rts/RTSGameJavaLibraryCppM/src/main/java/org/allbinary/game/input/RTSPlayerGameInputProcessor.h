@@ -51,7 +51,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/GameInputProcessor.h"
+#if !__has_include("org/allbinary/game/input/RTSPlayerGameInput.h") && __has_include("RTSPlayerGameInput.h")
+#include "RTSPlayerGameInput.h"
+#else
 class RTSPlayerGameInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -62,6 +66,7 @@ class RTSPlayerGameInputProcessor: public GameInputProcessor {
     /*protected*/ public: RTSPlayerGameInput* rtsPlayerGameInput;
 
 public: RTSPlayerGameInputProcessor(RTSPlayerGameInput* rtsPlayerGameInput);
+
 
 };
 

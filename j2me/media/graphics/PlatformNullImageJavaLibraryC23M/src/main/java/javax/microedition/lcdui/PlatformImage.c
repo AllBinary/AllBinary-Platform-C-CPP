@@ -36,6 +36,7 @@ void PlatformImage_register(void) {
     }
     registered = true;
     java_register_class("PlatformImage", nullptr);
+    java_register_method("PlatformImage", "<new>", (void*) PlatformImage_new);
     java_register_method("PlatformImage", "getImage", (void*) PlatformImage_getImage);
     java_register_method("PlatformImage", "getSurfaceWidth", (void*) PlatformImage_getSurfaceWidth);
     java_register_method("PlatformImage", "getSurfaceHeight", (void*) PlatformImage_getSurfaceHeight);
@@ -61,7 +62,7 @@ PlatformImage* PlatformImage_new(void) {
 
 
 void* PlatformImage_getImage(PlatformImage* this, void* graphicsSurface2) {
-        return (NullImage_staticInit(), NullImage_NULL_IMAGE);
+        return JAVA_BOX((NullImage_staticInit(), NullImage_NULL_IMAGE));
 }
 
 

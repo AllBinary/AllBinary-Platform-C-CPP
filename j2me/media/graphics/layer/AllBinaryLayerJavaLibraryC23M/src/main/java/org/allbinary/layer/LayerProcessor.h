@@ -30,13 +30,7 @@ typedef struct LayerManager LayerManager;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/layer/LayerProcessorInterface.h"
-#if __has_include("org/allbinary/layer/LayerManager.h")
-#include "org/allbinary/layer/LayerManager.h"
-#endif
 
 typedef struct LayerProcessor LayerProcessor;
 struct LayerProcessor {
@@ -63,6 +57,13 @@ void LayerProcessor_process(LayerProcessor* this, AllBinaryLayerManager* allBina
 void LayerProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerProcessor_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManager.h")
+#include "org/allbinary/layer/LayerManager.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LAYER_LAYERPROCESSOR_H

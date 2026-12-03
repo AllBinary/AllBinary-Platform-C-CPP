@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/text/TextChangeListener.h"
+        #if __has_include("org/allbinary/animation/text/TextChangeListener.h")
+#include "org/allbinary/animation/text/TextChangeListener.h"
+#elif __has_include("TextChangeListener.h")
+#include "TextChangeListener.h"
+#endif
 
 //Interface - declared in the header
 

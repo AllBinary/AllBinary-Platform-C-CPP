@@ -18,8 +18,74 @@
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h"
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelperFactory.h")
-#include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/GameTickTimeDelayHelper.h")
+#include "org/allbinary/util/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/GameTickTimeDelayHelper.h")
+#include "org/allbinary/util/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/util/GameTickTimeDelayHelper.h")
+#include "org/allbinary/util/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/string/GameTickTimeDelayHelper.h")
+#include "org/allbinary/string/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GameTickTimeDelayHelper.h")
+#include "org/allbinary/game/layer/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/layer/GameTickTimeDelayHelper.h")
+#include "org/allbinary/layer/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/drop/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/drop/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("java/util/GameTickTimeDelayHelper.h")
+#include "java/util/GameTickTimeDelayHelper.h"
+#elif __has_include("java/io/GameTickTimeDelayHelper.h")
+#include "java/io/GameTickTimeDelayHelper.h"
+#elif __has_include("java/lang/reflect/GameTickTimeDelayHelper.h")
+#include "java/lang/reflect/GameTickTimeDelayHelper.h"
+#elif __has_include("java/net/GameTickTimeDelayHelper.h")
+#include "java/net/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"

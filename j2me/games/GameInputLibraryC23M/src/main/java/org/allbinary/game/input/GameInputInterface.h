@@ -48,4 +48,5 @@ static inline void GameInputInterface_initInputProcessors(void* this) {
 #define GameInputInterface_getName NamedInterface_getName
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_GAMEINPUTINTERFACE_H

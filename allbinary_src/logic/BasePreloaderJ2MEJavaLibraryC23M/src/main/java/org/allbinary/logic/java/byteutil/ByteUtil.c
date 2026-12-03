@@ -27,6 +27,7 @@ void ByteUtil_register(void) {
     }
     registered = true;
     java_register_class("ByteUtil", nullptr);
+    java_register_method("ByteUtil", "<new>", (void*) ByteUtil_new);
     java_register_method("ByteUtil", "xor", (void*) ByteUtil_xor);
     java_register_method("ByteUtil", "not", (void*) ByteUtil_not);
     java_register_method("ByteUtil", "xorByte", (void*) ByteUtil_xorByte);

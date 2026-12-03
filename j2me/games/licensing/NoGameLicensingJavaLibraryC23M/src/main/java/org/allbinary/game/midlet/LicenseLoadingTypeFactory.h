@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct LicenseLoadingType LicenseLoadingType;
-#if __has_include("org/allbinary/game/midlet/LicenseLoadingType.h")
-#include "org/allbinary/game/midlet/LicenseLoadingType.h"
-#endif
 
 typedef struct LicenseLoadingTypeFactory LicenseLoadingTypeFactory;
 struct LicenseLoadingTypeFactory {
@@ -47,6 +44,10 @@ LicenseLoadingTypeFactory* LicenseLoadingTypeFactory_getIntance(void);
 void LicenseLoadingTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LicenseLoadingTypeFactory_register(void);
+
+#if __has_include("org/allbinary/game/midlet/LicenseLoadingType.h")
+#include "org/allbinary/game/midlet/LicenseLoadingType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_MIDLET_LICENSELOADINGTYPEFACTORY_H

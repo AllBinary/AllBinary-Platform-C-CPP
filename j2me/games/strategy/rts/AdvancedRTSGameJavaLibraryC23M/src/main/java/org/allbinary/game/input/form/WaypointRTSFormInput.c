@@ -199,6 +199,15 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/ABHashtable.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/ABHashtable.h"
 #endif
+#if __has_include("java/util/ABHashtable.h")
+#include "java/util/ABHashtable.h"
+#elif __has_include("java/io/ABHashtable.h")
+#include "java/io/ABHashtable.h"
+#elif __has_include("java/lang/reflect/ABHashtable.h")
+#include "java/lang/reflect/ABHashtable.h"
+#elif __has_include("java/net/ABHashtable.h")
+#include "java/net/ABHashtable.h"
+#endif
 #if __has_include("org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h")
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionHistory.h"
 #endif
@@ -450,6 +459,15 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/WaypointBase.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/WaypointBase.h"
+#endif
+#if __has_include("java/util/WaypointBase.h")
+#include "java/util/WaypointBase.h"
+#elif __has_include("java/io/WaypointBase.h")
+#include "java/io/WaypointBase.h"
+#elif __has_include("java/lang/reflect/WaypointBase.h")
+#include "java/lang/reflect/WaypointBase.h"
+#elif __has_include("java/net/WaypointBase.h")
+#include "java/net/WaypointBase.h"
 #endif
 #if __has_include("org/allbinary/game/input/form/WaypointBehaviorBase.h")
 #include "org/allbinary/game/input/form/WaypointBehaviorBase.h"

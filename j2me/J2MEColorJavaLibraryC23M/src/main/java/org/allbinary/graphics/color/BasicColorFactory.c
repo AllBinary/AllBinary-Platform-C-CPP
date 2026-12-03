@@ -49,6 +49,7 @@ void BasicColorFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicColorFactory", nullptr);
+    java_register_method("BasicColorFactory", "<new>", (void*) BasicColorFactory_new);
     java_register_method("BasicColorFactory", "createInstance", (void*) BasicColorFactory_createInstance);
     java_register_method("BasicColorFactory", "createInstanceA", (void*) BasicColorFactory_createInstanceA);
     java_register_method("BasicColorFactory", "createInstanceAN", (void*) BasicColorFactory_createInstanceAN);
@@ -120,7 +121,7 @@ BasicColor* BasicColorFactory_createInstanceAN(BasicColorFactory* this, int32_t 
 
 
 BasicColor* BasicColorFactory_createInstanceARGB(BasicColorFactory* this, int32_t alphaValue, int32_t r, int32_t g, int32_t b, const char* name) {
-        int32_t ALPHA_MASK = 0xFF000000;
+        int32_t ALPHA_MASK = ((int32_t) 0xFF000000u);
         return BasicColor_new(alphaValue, ((alphaValue << 24) & ALPHA_MASK) + ((r << 16) & 0x00FF0000) + ((g << 8) & 0x0000FF00) + (b & 0x000000FF), StringUtil_getInstance()->EMPTY_STRING);
 }
 

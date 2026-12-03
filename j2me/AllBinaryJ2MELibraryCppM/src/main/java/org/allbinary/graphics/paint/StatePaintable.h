@@ -63,6 +63,7 @@ public: StatePaintable();
 
     public: void setState(int32_t state);
 
+
 };
 
             

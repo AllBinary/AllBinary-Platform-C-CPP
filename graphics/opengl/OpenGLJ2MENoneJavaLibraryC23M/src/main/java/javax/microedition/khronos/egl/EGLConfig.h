@@ -29,4 +29,5 @@ void EGLConfig_staticInit(void);
 void EGLConfig_register(void);
 
 
+
 #endif // JAVAX_MICROEDITION_KHRONOS_EGL_EGLCONFIG_H

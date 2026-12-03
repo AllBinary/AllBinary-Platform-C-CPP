@@ -83,6 +83,7 @@ private: DestroyedLayerProcessor();
             
     public: void process(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

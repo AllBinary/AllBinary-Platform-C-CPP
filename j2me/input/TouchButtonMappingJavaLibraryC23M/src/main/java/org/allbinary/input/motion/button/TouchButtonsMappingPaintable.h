@@ -37,12 +37,6 @@ typedef struct Paintable Paintable;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
-#include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
-#endif
 
 typedef struct TouchButtonsMappingPaintable TouchButtonsMappingPaintable;
 struct TouchButtonsMappingPaintable {
@@ -73,6 +67,13 @@ void TouchButtonsMappingPaintable_paint(TouchButtonsMappingPaintable* this, Grap
 void TouchButtonsMappingPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchButtonsMappingPaintable_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
+#include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONSMAPPINGPAINTABLE_H

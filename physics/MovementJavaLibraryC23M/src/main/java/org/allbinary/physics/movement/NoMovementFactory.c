@@ -23,6 +23,7 @@ void NoMovementFactory_register(void) {
     }
     registered = true;
     java_register_class("NoMovementFactory", nullptr);
+    java_register_method("NoMovementFactory", "<new>", (void*) NoMovementFactory_new);
     java_register_method("NoMovementFactory", "getMovmentInstance", (void*) NoMovementFactory_getMovmentInstance);
 }
 

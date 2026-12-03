@@ -21,6 +21,7 @@ void MidletFactoryInterface_register(void) {
     }
     registered = true;
     java_register_class("MidletFactoryInterface", nullptr);
+    java_register_method("MidletFactoryInterface", "<new>", (void*) MidletFactoryInterface_new);
     java_register_method("MidletFactoryInterface", "getInstance", (void*) MidletFactoryInterface_getInstance);
 }
 

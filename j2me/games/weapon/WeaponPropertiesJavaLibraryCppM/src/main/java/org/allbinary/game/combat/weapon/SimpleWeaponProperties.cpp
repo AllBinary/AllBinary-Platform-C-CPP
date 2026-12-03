@@ -83,7 +83,6 @@ this->damage= damage;
                         
                         
                         return this->damage;
-    
 }
 
 
@@ -101,7 +100,6 @@ this->dissipation= dissipation;
                         
                         
                         return this->dissipation;
-    
 }
 
 
@@ -113,7 +111,6 @@ this->dissipation= dissipation;
                         
                         
                         return this->range;
-    
 }
 
 

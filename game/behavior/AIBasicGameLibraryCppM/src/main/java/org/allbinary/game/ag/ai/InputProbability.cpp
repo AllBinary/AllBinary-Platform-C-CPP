@@ -93,7 +93,6 @@ this->timeDelayHelper= timeDelayHelper;
                         
                         
                         return this->likelyhoodIntegerArray;
-    
 }
 
 
@@ -105,7 +104,6 @@ this->timeDelayHelper= timeDelayHelper;
                         
                         
                         return this->repeatLikelyhoodIntegerArray;
-    
 }
 
 
@@ -117,7 +115,6 @@ this->timeDelayHelper= timeDelayHelper;
                         
                         
                         return this->max;
-    
 }
 
 
@@ -129,7 +126,6 @@ this->timeDelayHelper= timeDelayHelper;
                         
                         
                         return this->timeDelayHelper;
-    
 }
 
 
@@ -146,7 +142,6 @@ hashtable->put(InputProbability::INPUT_PROBABILITY, this);
                         
                         
                         return hashtable;
-    
 }
 
 

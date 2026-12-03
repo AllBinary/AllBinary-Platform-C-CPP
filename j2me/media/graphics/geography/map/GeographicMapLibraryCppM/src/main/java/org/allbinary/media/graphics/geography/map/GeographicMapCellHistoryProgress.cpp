@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistoryProgressBase.h"
+#elif __has_include("GeographicMapCellHistoryProgressBase.h")
+#include "GeographicMapCellHistoryProgressBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellHistory.h"
+#elif __has_include("GeographicMapCellHistory.h")
+#include "GeographicMapCellHistory.h"
+#endif
 
 
 GeographicMapCellHistoryProgress::GeographicMapCellHistoryProgress(std::vector<GeographicMapCellHistory*> geographicMapCellHistoryArray) : totalVisitedArray(NullUtil::getInstance()->NULL_INT_ARRAY), geographicMapCellHistoryArray(GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY){
@@ -91,7 +99,7 @@ this->totalVisitedArray= std::vector<int32_t>(this->geographicMapCellHistoryArra
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -119,7 +127,6 @@ this->totalVisitedArray[index]= totalVisited;
                         
                         
                         return isProgressing;
-    
 }
 
 

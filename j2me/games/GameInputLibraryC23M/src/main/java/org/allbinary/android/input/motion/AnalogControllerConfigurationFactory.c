@@ -36,6 +36,7 @@ void AnalogControllerConfigurationFactory_register(void) {
     }
     registered = true;
     java_register_class("AnalogControllerConfigurationFactory", nullptr);
+    java_register_method("AnalogControllerConfigurationFactory", "<new>", (void*) AnalogControllerConfigurationFactory_new);
     java_register_method("AnalogControllerConfigurationFactory", "isAvailable", (void*) AnalogControllerConfigurationFactory_isAvailable);
     java_register_method("AnalogControllerConfigurationFactory", "setAvailable", (void*) AnalogControllerConfigurationFactory_setAvailable);
 }

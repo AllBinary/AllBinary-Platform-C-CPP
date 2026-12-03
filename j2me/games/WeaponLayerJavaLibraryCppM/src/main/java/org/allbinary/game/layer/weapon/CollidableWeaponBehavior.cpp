@@ -106,7 +106,6 @@ Object* CollidableWeaponBehavior::NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil::ge
                         
                         
                         return dynamic_cast<CollidableWeaponBehavior*>(CollidableWeaponBehavior::NULL_COLLIDABLE_WEAPON_BEHAVIOR);
-    
 }
 
 
@@ -150,7 +149,6 @@ this->collisionHelper->setOwnerLayerInterface(sourceLayerInterface);
                         
                         
                         return CollidableDestroyableDamageableBehavior::isCollision(ownerLayer, collisionLayer);;
-    
 
                                     }
                                 
@@ -164,7 +162,6 @@ this->collisionHelper->setOwnerLayerInterface(sourceLayerInterface);
                         
                         
                         return false;
-    
 }
 
 
@@ -201,7 +198,6 @@ this->collided= true;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -218,7 +214,6 @@ this->collided= true;
                         
                         
                         return false;
-    
 }
 
 
@@ -246,7 +241,6 @@ this->collided= true;
                         
                         
                         return CollisionTypeFactory::getInstance()->COLLISION;
-    
 }
 
 
@@ -258,7 +252,6 @@ this->collided= true;
                         
                         
                         return this->collided;
-    
 }
 
 

@@ -84,6 +84,7 @@ public: BottomToTopImageAnimation(Image* image, AnimationBehavior* animationBeha
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

@@ -38,6 +38,7 @@ void LinuxOperatingSystemFactory_register(void) {
     }
     registered = true;
     java_register_class("LinuxOperatingSystemFactory", nullptr);
+    java_register_method("LinuxOperatingSystemFactory", "<new>", (void*) LinuxOperatingSystemFactory_new);
     java_register_method("LinuxOperatingSystemFactory", "getOperatingSystemInstance", (void*) LinuxOperatingSystemFactory_getOperatingSystemInstance);
 }
 

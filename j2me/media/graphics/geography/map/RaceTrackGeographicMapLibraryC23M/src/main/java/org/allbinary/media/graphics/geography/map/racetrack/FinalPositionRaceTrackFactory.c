@@ -3,7 +3,7 @@
 
 
 
-static int32_t FinalPositionRaceTrackFactory_index;
+static int32_t FinalPositionRaceTrackFactory_index = FinalPositionRaceTrackFactory_FIRST_POSITION;
 
 
 

@@ -69,7 +69,11 @@ class CommonSeps;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RaceTrackRoadsGeographicMapCellHistoryFactory;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackRoadsGeographicMapCellHistoryFactory.h") && __has_include("RaceTrackRoadsGeographicMapCellHistoryFactory.h")
+#include "RaceTrackRoadsGeographicMapCellHistoryFactory.h"
+#else
+class RaceTrackRoadsGeographicMapCellHistoryFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

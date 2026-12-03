@@ -84,8 +84,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickupLayer.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickupLayer.h")
+#include "org/allbinary/game/layer/pickup/PickupLayer.h"
+#elif __has_include("PickupLayer.h")
+#include "PickupLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#elif __has_include("CountedPickedUpLayerInterfaceFactory.h")
+#include "CountedPickedUpLayerInterfaceFactory.h"
+#endif
 
 
 RaceTrackPickupLayer::RaceTrackPickupLayer() : PickupLayer(NAME, RemoteInfo::REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory::getFactoryInstance()->getInstance(0), new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition()), viewPositionEventHandler(ViewPositionEventHandler::getInstance()){

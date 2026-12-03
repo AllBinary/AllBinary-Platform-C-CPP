@@ -24,6 +24,7 @@ void KotlinUtil_register(void) {
     }
     registered = true;
     java_register_class("KotlinUtil", nullptr);
+    java_register_method("KotlinUtil", "<new>", (void*) KotlinUtil_new);
 }
 
 void KotlinUtil_init(KotlinUtil* this) {

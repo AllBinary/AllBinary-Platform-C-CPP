@@ -28,9 +28,6 @@
 typedef struct DestroyableBaseBehavior DestroyableBaseBehavior;
 typedef struct DestroyedLayerProcessor DestroyedLayerProcessor;
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
-#if __has_include("org/allbinary/game/layer/CollidableCompositeLayer.h")
-#include "org/allbinary/game/layer/CollidableCompositeLayer.h"
-#endif
 #include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
 
 typedef struct DestroyableSimpleBehavior DestroyableSimpleBehavior;
@@ -60,6 +57,10 @@ void DestroyableSimpleBehavior_setDestroyed(DestroyableSimpleBehavior* this, boo
 void DestroyableSimpleBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DestroyableSimpleBehavior_register(void);
+
+#if __has_include("org/allbinary/game/layer/CollidableCompositeLayer.h")
+#include "org/allbinary/game/layer/CollidableCompositeLayer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYABLESIMPLEBEHAVIOR_H

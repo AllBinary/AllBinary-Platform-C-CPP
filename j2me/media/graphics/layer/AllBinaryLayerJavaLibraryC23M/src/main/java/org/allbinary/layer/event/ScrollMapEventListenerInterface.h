@@ -43,4 +43,5 @@ static inline void ScrollMapEventListenerInterface_onMoveEvent(void* this, Scrol
 #define ScrollMapEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_LAYER_EVENT_SCROLLMAPEVENTLISTENERINTERFACE_H

@@ -89,7 +89,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+        #if __has_include("org/allbinary/animation/compound/CompoundAnimationInterface.h")
+#include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+#elif __has_include("CompoundAnimationInterface.h")
+#include "CompoundAnimationInterface.h"
+#endif
 
 
 AutoCompoundRotationAnimation::AutoCompoundRotationAnimation(std::vector<RotationAnimation*> animationInterfaceArray, AnimationBehavior* animationBehavior) : RotationAnimation(AngleInfo::getInstance(AngleFactory::getInstance()->QUARTER_TOTAL_ANGLE), CircularIndexUtil::createInstance(4), animationBehavior){
@@ -120,7 +124,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->setFrame(ind
                         
                         
                         return this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->getFrame();;
-    
 }
 
 
@@ -134,7 +137,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->setFrame(ind
                         
                         
                         return this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->getAnimationSize();;
-    
 }
 
 
@@ -146,7 +148,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->setFrame(ind
                         
                         
                         return this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->getSize();;
-    
 }
 
 
@@ -192,7 +193,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->nextRotation
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -216,7 +216,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->paintThreedX
                         
                         
                         return this->animationInterfaceArray[this->circularIndexUtil->getIndex()];
-    
 }
 
 
@@ -285,7 +284,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->adjustFrame(
                         
                         
                         return this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->getAngleInfoP();;
-    
 }
 
 
@@ -297,7 +295,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->adjustFrame(
                         
                         
                         return this->animationInterfaceArray;
-    
 }
 
 
@@ -313,7 +310,7 @@ this->animationInterfaceArray= animationInterfaceArray;
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {

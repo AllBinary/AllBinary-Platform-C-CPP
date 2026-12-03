@@ -58,8 +58,16 @@ class AllBinaryEventCircularPool;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class MotionEventFactory;
+        #if !__has_include("org/allbinary/input/motion/gesture/observer/MotionEventFactory.h") && __has_include("MotionEventFactory.h")
+#include "MotionEventFactory.h"
+#else
+class MotionEventFactory;
+#endif
+#if !__has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h") && __has_include("MotionGestureEvent.h")
+#include "MotionGestureEvent.h"
+#else
 class MotionGestureEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

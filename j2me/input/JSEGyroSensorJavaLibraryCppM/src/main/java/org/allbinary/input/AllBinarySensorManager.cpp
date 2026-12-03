@@ -83,7 +83,6 @@ Object* AllBinarySensorManager::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<AllBinarySensorManager*>(AllBinarySensorManager::instance);
-    
 }
 
 
@@ -103,7 +102,6 @@ AllBinarySensorManager::AllBinarySensorManager() : list(new BasicArrayListD()){
                         
                         
                         return this->list;
-    
 }
 
 

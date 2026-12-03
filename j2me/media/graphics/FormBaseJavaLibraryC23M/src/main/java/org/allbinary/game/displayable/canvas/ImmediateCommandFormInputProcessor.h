@@ -32,13 +32,7 @@ typedef struct ScrollSelectionForm ScrollSelectionForm;
 typedef struct MotionGestureEvent MotionGestureEvent;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
-#if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
-#include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
-#endif
 
 typedef struct ImmediateCommandFormInputProcessor ImmediateCommandFormInputProcessor;
 struct ImmediateCommandFormInputProcessor {
@@ -134,6 +128,13 @@ void ImmediateCommandFormInputProcessor_onMotionGestureEvent(ImmediateCommandFor
 void ImmediateCommandFormInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImmediateCommandFormInputProcessor_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
+#include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_IMMEDIATECOMMANDFORMINPUTPROCESSOR_H

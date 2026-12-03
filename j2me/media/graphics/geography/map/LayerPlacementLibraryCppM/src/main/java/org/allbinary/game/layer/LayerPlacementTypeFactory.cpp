@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/LayerPlacementType.h"
+        #if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
+#include "org/allbinary/game/layer/LayerPlacementType.h"
+#elif __has_include("LayerPlacementType.h")
+#include "LayerPlacementType.h"
+#endif
 
 
 LayerPlacementTypeFactory::LayerPlacementTypeFactory() : MAP(new LayerPlacementType(Integer.MAX_VALUE)), LEFT(new LayerPlacementType(DirectionFactory::getInstance()->LEFT->getValue())), DOWN(new LayerPlacementType(DirectionFactory::getInstance()->DOWN->getValue())), UP(new LayerPlacementType(DirectionFactory::getInstance()->UP->getValue())), RIGHT(new LayerPlacementType(DirectionFactory::getInstance()->RIGHT->getValue())) {
@@ -75,7 +79,6 @@ LayerPlacementTypeFactory* LayerPlacementTypeFactory::instance = LayerPlacementT
                         
                         
                         return LayerPlacementTypeFactory::instance;
-    
 }
 
 

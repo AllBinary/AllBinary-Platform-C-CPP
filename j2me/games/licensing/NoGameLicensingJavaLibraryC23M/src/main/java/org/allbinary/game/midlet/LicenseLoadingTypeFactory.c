@@ -22,6 +22,7 @@ void LicenseLoadingTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("LicenseLoadingTypeFactory", nullptr);
+    java_register_method("LicenseLoadingTypeFactory", "<new>", (void*) LicenseLoadingTypeFactory_new);
 }
 
 static void LicenseLoadingTypeFactory_initFields(LicenseLoadingTypeFactory* this) {

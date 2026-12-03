@@ -88,7 +88,7 @@
 
     BasicArrayList* types = new BasicArrayListS(1);;
     
-types.add(type);
+types->add(type);
     
 
 
@@ -97,13 +97,12 @@ types.add(type);
                         
                         
                         return new BasicTopViewGeographicMapCellType(name, types, cost);
-    
 }
 
 
 BasicTopViewGeographicMapCellType::BasicTopViewGeographicMapCellType(std::string name, BasicArrayList* types, int32_t cost) : logUtil(LogUtil::getInstance()){
 
-    int32_t size = types.size();;
+    int32_t size = types->size();;
     
 
     std::vector<int32_t> typeArray = std::vector<int32_t>(size);;
@@ -117,11 +116,11 @@ BasicTopViewGeographicMapCellType::BasicTopViewGeographicMapCellType(std::string
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
-typeAsInteger= (JavaBoxes::unbox<int32_t>(types.get(index)));
+typeAsInteger= (JavaBoxes::unbox<int32_t>(types->get(index)));
     
 type= typeAsInteger;
     
@@ -161,7 +160,6 @@ this->types= typeArray;
                         
                         
                         return this->hasType(type->getType());;
-    
 }
 
 
@@ -172,7 +170,7 @@ this->types= typeArray;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -187,7 +185,6 @@ this->types= typeArray;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -200,7 +197,6 @@ this->types= typeArray;
                         
                         
                         return false;
-    
 }
 
 
@@ -212,7 +208,6 @@ this->types= typeArray;
                         
                         
                         return this->types;
-    
 }
 
 
@@ -226,7 +221,7 @@ this->types= typeArray;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -241,7 +236,6 @@ stringMaker->appendint(this->types[index])->append(CommonSeps::getInstance()->CO
                         
                         
                         return JavaString::valueOf(stringMaker);;
-    
 }
 
 

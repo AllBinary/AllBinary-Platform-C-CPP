@@ -22,6 +22,7 @@ void AnimationBehavior_register(void) {
     }
     registered = true;
     java_register_class("AnimationBehavior", nullptr);
+    java_register_method("AnimationBehavior", "<new>", (void*) AnimationBehavior_new);
     java_register_method("AnimationBehavior", "reset", (void*) AnimationBehavior_reset);
 }
 

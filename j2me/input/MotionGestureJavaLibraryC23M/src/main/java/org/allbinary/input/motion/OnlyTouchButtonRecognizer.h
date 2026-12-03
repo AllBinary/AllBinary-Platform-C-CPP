@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct MotionRecognizer MotionRecognizer;
 typedef struct TouchButtonRecognizer TouchButtonRecognizer;
-#if __has_include("org/allbinary/input/motion/button/TouchButtonRecognizer.h")
-#include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
-#endif
 #include "org/allbinary/input/motion/MotionRecognizer.h"
 
 typedef struct OnlyTouchButtonRecognizer OnlyTouchButtonRecognizer;
@@ -55,6 +52,10 @@ void OnlyTouchButtonRecognizer_processDraggedMotionEvent(OnlyTouchButtonRecogniz
 void OnlyTouchButtonRecognizer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OnlyTouchButtonRecognizer_register(void);
+
+#if __has_include("org/allbinary/input/motion/button/TouchButtonRecognizer.h")
+#include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_ONLYTOUCHBUTTONRECOGNIZER_H

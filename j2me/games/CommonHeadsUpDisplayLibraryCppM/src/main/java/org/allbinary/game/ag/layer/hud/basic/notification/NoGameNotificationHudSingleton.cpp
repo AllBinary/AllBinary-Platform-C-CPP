@@ -68,7 +68,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+#elif __has_include("GameNotificationHud.h")
+#include "GameNotificationHud.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/NoGameGameNotificationHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/notification/NoGameGameNotificationHud.h"
+#elif __has_include("NoGameGameNotificationHud.h")
+#include "NoGameGameNotificationHud.h"
+#endif
 
 auto NoGameNotificationHudSingleton::instance_owner() -> NoGameNotificationHudSingleton* { static std::unique_ptr<NoGameNotificationHudSingleton> value(new NoGameNotificationHudSingleton()); return value.get(); }
 NoGameNotificationHudSingleton* NoGameNotificationHudSingleton::instance = NoGameNotificationHudSingleton::instance_owner();
@@ -81,7 +90,6 @@ NoGameNotificationHudSingleton* NoGameNotificationHudSingleton::instance = NoGam
                         
                         
                         return NoGameNotificationHudSingleton::instance;
-    
 }
 
 
@@ -91,33 +99,7 @@ NoGameNotificationHudSingleton::NoGameNotificationHudSingleton() : logUtil(LogUt
             
     BasicHudFactory* basicHudFactory = BasicHudFactory::getInstance();;
     
-
-//inner=true member= isStatic=
-class NoGameGameNotificationHud: public GameNotificationHud {
-
-    private: BasicHudFactory* basicHudFactory;
-
-public: NoGameGameNotificationHud(BasicHudFactory* captured_basicHudFactory) : GameNotificationHud(basicHudFactory->TOPCENTER, basicHudFactory->HORIZONTAL, 2, BasicColorFactory::getInstance()->RED), basicHudFactory(captured_basicHudFactory){
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-this->updateMaxWidth= 40;
-    
-this->updateMaxHeight= 14;
-    
-}
-
-
-};
-
-            
-
-                    //Otherwise - statement - EmptyStmt
-
-this->gameNotificationHud= new NoGameGameNotificationHud(basicHudFactory);
+this->gameNotificationHud= new NoGameGameNotificationHud();
     
 
                 //: 
@@ -141,7 +123,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->CONSTRUCTOR, &
                         
                         
                         return this->gameNotificationHud;
-    
 }
 
 

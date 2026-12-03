@@ -19,6 +19,7 @@ void TouchButtonAndroidResources_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonAndroidResources", "Init");
+    java_register_method("TouchButtonAndroidResources", "<new>", (void*) TouchButtonAndroidResources_new);
     java_register_method("TouchButtonAndroidResources", "init", (void*) TouchButtonAndroidResources_initMethod);
 }
 

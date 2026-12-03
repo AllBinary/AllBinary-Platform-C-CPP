@@ -55,7 +55,6 @@ E* E::e = E::e_owner();
                         
                         
                         return E::e;
-    
 }
 
 

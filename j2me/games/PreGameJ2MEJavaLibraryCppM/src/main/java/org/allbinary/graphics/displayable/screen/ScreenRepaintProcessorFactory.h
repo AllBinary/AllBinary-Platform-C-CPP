@@ -55,7 +55,11 @@ class Processor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScreenRepaintProcessor;
+        #if !__has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor.h") && __has_include("ScreenRepaintProcessor.h")
+#include "ScreenRepaintProcessor.h"
+#else
+class ScreenRepaintProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

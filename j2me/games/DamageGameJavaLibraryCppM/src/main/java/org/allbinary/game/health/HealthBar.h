@@ -56,9 +56,21 @@ class AllBinaryLayer;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/health/HealthListenerInterface.h"
+#if !__has_include("org/allbinary/game/health/HealthBarAnimation.h") && __has_include("HealthBarAnimation.h")
+#include "HealthBarAnimation.h"
+#else
 class HealthBarAnimation;
+#endif
+#if !__has_include("org/allbinary/game/health/HealthInterface.h") && __has_include("HealthInterface.h")
+#include "HealthInterface.h"
+#else
 class HealthInterface;
+#endif
+#if !__has_include("org/allbinary/game/health/Health.h") && __has_include("Health.h")
+#include "Health.h"
+#else
 class Health;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -79,6 +91,7 @@ public: HealthBar(AllBinaryLayer* layerInterface, Health* healthInterface, Healt
     public: void paint(Graphics* graphics);
 
     public: void paintThreed(Graphics* graphics);
+
 
 };
 

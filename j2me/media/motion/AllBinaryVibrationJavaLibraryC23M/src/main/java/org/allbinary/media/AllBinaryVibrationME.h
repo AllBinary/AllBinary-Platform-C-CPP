@@ -42,4 +42,5 @@ void AllBinaryVibrationME_staticInit(void);
 void AllBinaryVibrationME_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MEDIA_ALLBINARYVIBRATIONME_H

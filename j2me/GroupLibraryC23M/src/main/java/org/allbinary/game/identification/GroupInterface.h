@@ -44,4 +44,5 @@ static inline int16_t GroupInterface_getGroupId(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_IDENTIFICATION_GROUPINTERFACE_H

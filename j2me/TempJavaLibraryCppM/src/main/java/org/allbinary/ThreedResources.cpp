@@ -69,7 +69,6 @@ ThreedResources* ThreedResources::threedResources = ThreedResources::threedResou
                         
                         
                         return ThreedResources::threedResources;
-    
 }
 
 

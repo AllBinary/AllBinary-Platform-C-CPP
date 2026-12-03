@@ -40,6 +40,7 @@ void LogFormatUtil_register(void) {
     }
     registered = true;
     java_register_class("LogFormatUtil", nullptr);
+    java_register_method("LogFormatUtil", "<new>", (void*) LogFormatUtil_new);
     java_register_method("LogFormatUtil", "get", (void*) LogFormatUtil_get);
     java_register_method("LogFormatUtil", "getS", (void*) LogFormatUtil_getS);
     java_register_method("LogFormatUtil", "getF", (void*) LogFormatUtil_getF);

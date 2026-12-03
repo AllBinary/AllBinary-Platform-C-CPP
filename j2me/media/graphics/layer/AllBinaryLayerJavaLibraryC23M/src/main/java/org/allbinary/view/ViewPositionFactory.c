@@ -22,6 +22,7 @@ void ViewPositionFactory_register(void) {
     }
     registered = true;
     java_register_class("ViewPositionFactory", nullptr);
+    java_register_method("ViewPositionFactory", "<new>", (void*) ViewPositionFactory_new);
     java_register_method("ViewPositionFactory", "getInstance", (void*) ViewPositionFactory_getInstance);
 }
 

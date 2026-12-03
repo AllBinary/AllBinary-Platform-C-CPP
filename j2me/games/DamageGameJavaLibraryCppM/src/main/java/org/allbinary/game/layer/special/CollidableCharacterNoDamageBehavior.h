@@ -59,7 +59,11 @@ class ForcedLogUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h"
+#if !__has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h") && __has_include("CollidableDestroyableDamageableLayer.h")
+#include "CollidableDestroyableDamageableLayer.h"
+#else
 class CollidableDestroyableDamageableLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -76,6 +80,7 @@ public: CollidableCharacterNoDamageBehavior(bool collidable);
                 //@Throws(Exception.constructor)
             
     public: void collideInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterfaceCompositeInterface);
+
 
 };
 

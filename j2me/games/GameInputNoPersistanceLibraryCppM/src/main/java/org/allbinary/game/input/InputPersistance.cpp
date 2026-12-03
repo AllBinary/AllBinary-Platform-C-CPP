@@ -100,7 +100,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/Input.h"
+        #if __has_include("org/allbinary/game/input/Input.h")
+#include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 //GameInputNoPersistanceLibrary
 
 InputPersistance::InputPersistance(std::string name) : BasicPersitance(name), hashtableUtil(HashtableUtil::getInstance()){
@@ -182,7 +186,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append(this->persistanc
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -193,7 +197,7 @@ list= dynamic_cast<BasicArrayList*>(hashtable->get(inputObjectArray[index]));
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < list->size(); index2++)
         {

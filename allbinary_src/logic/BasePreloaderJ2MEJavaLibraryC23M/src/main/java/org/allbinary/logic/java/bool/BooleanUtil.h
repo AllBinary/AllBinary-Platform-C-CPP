@@ -29,9 +29,6 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct TsUtil TsUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringValidationUtil StringValidationUtil;
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
 
 typedef struct BooleanUtil BooleanUtil;
 struct BooleanUtil {
@@ -56,6 +53,10 @@ const char* BooleanUtil_toStringFromBooleanArray(BooleanUtil* this, bool* boolea
 void BooleanUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BooleanUtil_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_JAVA_BOOL_BOOLEANUTIL_H

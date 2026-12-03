@@ -123,7 +123,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#elif __has_include("OpenGLFeatureFactory.h")
+#include "OpenGLFeatureFactory.h"
+#endif
 
 auto CurrentDisplayableFactory::instance_owner() -> CurrentDisplayableFactory* { static std::unique_ptr<CurrentDisplayableFactory> value(new CurrentDisplayableFactory()); return value.get(); }
 CurrentDisplayableFactory* CurrentDisplayableFactory::instance = CurrentDisplayableFactory::instance_owner();
@@ -136,7 +140,6 @@ CurrentDisplayableFactory* CurrentDisplayableFactory::instance = CurrentDisplaya
                         
                         
                         return CurrentDisplayableFactory::instance;
-    
 }
 
 
@@ -174,7 +177,6 @@ this->DEFAULT_CHILD_NAME_LIST->add(HighScoresCanvas::NAME);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -210,7 +212,6 @@ this->update();
                         
                         
                         return this->openGlReadydisplayable;
-    
 }
 
 
@@ -322,7 +323,6 @@ this->setUsedRunnable(NullWaitGameRunnable::getInstance());
                         
                         
                         return this->displayable;
-    
 }
 
 
@@ -334,7 +334,6 @@ this->setUsedRunnable(NullWaitGameRunnable::getInstance());
                         
                         
                         return this->usedRunnable;
-    
 }
 
 

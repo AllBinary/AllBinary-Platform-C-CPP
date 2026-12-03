@@ -57,8 +57,16 @@ class ViewPositionBase;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h"
+#if !__has_include("org/allbinary/game/multiplayer/layer/RemoteInfo.h") && __has_include("RemoteInfo.h")
+#include "RemoteInfo.h"
+#else
 class RemoteInfo;
+#endif
+#if !__has_include("org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h") && __has_include("MultiplayerBehavior.h")
+#include "MultiplayerBehavior.h"
+#else
 class MultiplayerBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +83,7 @@ public: MultiPlayerGameLayer(RemoteInfo* remoteInfo, std::vector<Group*> groupIn
     /*protected*/ public: void setFiring(int16_t firing);
 
     /*protected*/ public: int16_t getFiring();
+
 
 };
 

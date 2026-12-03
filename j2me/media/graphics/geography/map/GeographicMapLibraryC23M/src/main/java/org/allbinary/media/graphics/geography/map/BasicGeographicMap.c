@@ -110,21 +110,16 @@ BasicGeographicMap* BasicGeographicMap_new(int32_t id, const char* name, int32_t
 // throws Exception
 GeographicMapCellPosition* BasicGeographicMap_getCellPosition(BasicGeographicMap* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition) {
         switch (direction) {
-            case 0: {
+            case 0:
                 return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) - 1, CellPosition_getRow(oldGeographicMapCellPosition));
-            }
-            case 1: {
+            case 1:
                 return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) + 1, CellPosition_getRow(oldGeographicMapCellPosition));
-            }
-            case 2: {
+            case 2:
                 return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) - 1);
-            }
-            case 3: {
+            case 3:
                 return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) + 1);
-            }
-            default: {
+            default:
                 java_throw(java_exception_new("Exception", "Only Four Directions"));
-            }
         }
 }
 
@@ -132,37 +127,32 @@ GeographicMapCellPosition* BasicGeographicMap_getCellPosition(BasicGeographicMap
 // throws Exception
 GeographicMapCellPosition* BasicGeographicMap_getCellPositionNoThrow(BasicGeographicMap* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition) {
         switch (direction) {
-            case 0: {
+            case 0:
                 if (CellPosition_getColumn(oldGeographicMapCellPosition) - 1 >= 0) {
                     return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) - 1, CellPosition_getRow(oldGeographicMapCellPosition));
                 } else {
                     return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
-            }
-            case 1: {
+            case 1:
                 if (CellPosition_getColumn(oldGeographicMapCellPosition) + 1 < AllBinaryTiledLayer_getColumns(BasicGeographicMap_getAllBinaryTiledLayer(this))) {
                     return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition) + 1, CellPosition_getRow(oldGeographicMapCellPosition));
                 } else {
                     return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
-            }
-            case 2: {
+            case 2:
                 if (CellPosition_getRow(oldGeographicMapCellPosition) - 1 >= 0) {
                     return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) - 1);
                 } else {
                     return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
-            }
-            case 3: {
+            case 3:
                 if (CellPosition_getRow(oldGeographicMapCellPosition) + 1 < AllBinaryTiledLayer_getRows(BasicGeographicMap_getAllBinaryTiledLayer(this))) {
                     return BasicGeographicMapCellPositionFactory_getAt(this->geographicMapCellPositionFactory, CellPosition_getColumn(oldGeographicMapCellPosition), CellPosition_getRow(oldGeographicMapCellPosition) + 1);
                 } else {
                     return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
                 }
-            }
-            default: {
+            default:
                 return (SimpleGeographicMapCellPositionFactory_staticInit(), SimpleGeographicMapCellPositionFactory_NULL_GEOGRAPHIC_MAP_CELL_POSITION);
-            }
         }
 }
 

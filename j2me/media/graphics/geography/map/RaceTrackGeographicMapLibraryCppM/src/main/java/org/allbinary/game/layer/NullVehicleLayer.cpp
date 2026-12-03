@@ -81,8 +81,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/VehicleLayerInterface.h"
+        #if __has_include("org/allbinary/game/layer/VehicleLayerInterface.h")
+#include "org/allbinary/game/layer/VehicleLayerInterface.h"
+#elif __has_include("VehicleLayerInterface.h")
+#include "VehicleLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
 #include "org/allbinary/game/layer/VehicleProperties.h"
+#elif __has_include("VehicleProperties.h")
+#include "VehicleProperties.h"
+#endif
 
 
 NullVehicleLayer::NullVehicleLayer() {

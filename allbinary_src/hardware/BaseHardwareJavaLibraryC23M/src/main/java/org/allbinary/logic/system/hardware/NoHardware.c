@@ -33,6 +33,7 @@ void NoHardware_register(void) {
     }
     registered = true;
     java_register_class("NoHardware", nullptr);
+    java_register_method("NoHardware", "<new>", (void*) NoHardware_new);
     java_register_method("NoHardware", "getComponent", (void*) NoHardware_getComponent);
     java_register_method("NoHardware", "toString", (void*) NoHardware_toString);
     java_register_method("NoHardware", "compareTo", (void*) NoHardware_compareTo);

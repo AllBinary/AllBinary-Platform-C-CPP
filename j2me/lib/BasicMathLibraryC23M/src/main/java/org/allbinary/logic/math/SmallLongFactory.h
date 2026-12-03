@@ -60,4 +60,5 @@ void SmallLongFactory_staticInit(void);
 void SmallLongFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_SMALLLONGFACTORY_H

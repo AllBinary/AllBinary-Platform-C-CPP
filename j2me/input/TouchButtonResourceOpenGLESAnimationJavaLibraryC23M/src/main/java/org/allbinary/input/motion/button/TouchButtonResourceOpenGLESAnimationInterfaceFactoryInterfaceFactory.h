@@ -106,4 +106,5 @@ void TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_static
 void TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONRESOURCEOPENGLESANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H

@@ -40,9 +40,6 @@
         
             #include "java/lang/Exception.h"
         
-#include <javax/microedition/lcdui/Graphics.h>
-
-      
 #include <org/allbinary/media/ScaleProperties.h>
 
       
@@ -64,33 +61,37 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#elif __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
-#include "org/allbinary/animation/NullIndexedAnimation.h"
-#include "org/allbinary/animation/IndexedAnimationBehavior.h"
-//#include "org/allbinary/animation/NullIndexedAnimationInner.h"
+#elif __has_include("IndexedAnimation.h")
+#include "IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/NullIndexedAnimationInner.h")
+#include "org/allbinary/animation/NullIndexedAnimationInner.h"
+#elif __has_include("NullIndexedAnimationInner.h")
+#include "NullIndexedAnimationInner.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 std::vector<IndexedAnimation*> NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_ARRAY = {};
 auto NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_FACTORY_owner() -> NullIndexedAnimationFactory* { static std::unique_ptr<NullIndexedAnimationFactory> value(new NullIndexedAnimationFactory()); return value.get(); }
 NullIndexedAnimationFactory* NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_FACTORY = NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_FACTORY_owner();
 
-NullIndexedAnimationFactory::NullIndexedAnimationInner::NullIndexedAnimationInner() : NullIndexedAnimation(new IndexedAnimationBehavior(1, 250)){
-
-                        //super/this constructor call is in the constructor initializer list.
-                    
-
-                            //For kotlin this is before the body of the constructor.
-                    
-}
-
-
-    auto NullIndexedAnimationFactory::NullIndexedAnimationInner::paintXY(Graphics* graphics, int32_t x, int32_t y) -> void{
-}
-
-
-NullIndexedAnimationFactory::NullIndexedAnimationFactory() : NULL_ANIMATION(javaInner(new NullIndexedAnimationInner(), this)){
+NullIndexedAnimationFactory::NullIndexedAnimationFactory() : NULL_ANIMATION(new NullIndexedAnimationInner()){
 }
 
 
@@ -102,7 +103,6 @@ NullIndexedAnimationFactory::NullIndexedAnimationFactory() : NULL_ANIMATION(java
                         
                         
                         return NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_FACTORY;
-    
 }
 
 
@@ -116,7 +116,6 @@ NullIndexedAnimationFactory::NullIndexedAnimationFactory() : NULL_ANIMATION(java
                         
                         
                         return this->NULL_ANIMATION;
-    
 }
 
 
@@ -130,7 +129,6 @@ NullIndexedAnimationFactory::NullIndexedAnimationFactory() : NULL_ANIMATION(java
                         
                         
                         return this->NULL_ANIMATION;
-    
 }
 
 

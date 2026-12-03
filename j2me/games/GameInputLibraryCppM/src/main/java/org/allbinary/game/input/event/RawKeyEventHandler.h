@@ -60,7 +60,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RawKeyEventListener;
+        #if !__has_include("org/allbinary/game/input/event/RawKeyEventListener.h") && __has_include("RawKeyEventListener.h")
+#include "RawKeyEventListener.h"
+#else
+class RawKeyEventListener;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -43,22 +43,14 @@ typedef struct Features Features;
 typedef struct MainFeatureFactory MainFeatureFactory;
 typedef struct NullUtil NullUtil;
 typedef struct NullCloseable NullCloseable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/Closeable.h"
 #include "java/io/DataInputStream.h"
 #include "java/io/InputStream.h"
 #include "java/io/OutputStream.h"
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
-#include "org/allbinary/graphics/opengles/OpenGLFeature.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLConfiguration OpenGLConfiguration;
 struct OpenGLConfiguration {
@@ -117,3 +109,28 @@ void OpenGLConfiguration_register(void);
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCONFIGURATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCONFIGURATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCONFIGURATION_H_AFTER_STRUCT
+
+#include "java/io/Closeable.h"
+#include "java/io/DataInputStream.h"
+#include "java/io/InputStream.h"
+#include "java/io/OutputStream.h"
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCONFIGURATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

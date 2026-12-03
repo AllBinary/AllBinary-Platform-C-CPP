@@ -52,4 +52,5 @@ void PersistanceStrings_staticInit(void);
 void PersistanceStrings_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_PERSISTANCESTRINGS_H

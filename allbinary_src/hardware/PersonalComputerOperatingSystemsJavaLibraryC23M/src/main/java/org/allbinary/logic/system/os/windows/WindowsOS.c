@@ -20,6 +20,7 @@ void WindowsOS_register(void) {
     }
     registered = true;
     java_register_class("WindowsOS", "GenericOperatingSystem");
+    java_register_method("WindowsOS", "<new>", (void*) WindowsOS_new);
     java_register_method("WindowsOS", "isAutoHide", (void*) WindowsOS_isAutoHide);
 }
 

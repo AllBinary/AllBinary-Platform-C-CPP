@@ -74,12 +74,36 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
+#elif __has_include("PickedUpLayerInterfaceFactory.h")
+#include "PickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h"
+#elif __has_include("CountedPickedUpLayerInterfaceFactoryInterface.h")
+#include "CountedPickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
+#elif __has_include("PickedUpLayerTypeFactory.h")
+#include "PickedUpLayerTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
 #include "org/allbinary/game/layer/pickup/IconLayer.h"
+#elif __has_include("IconLayer.h")
+#include "IconLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryPool.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryPool.h"
+#elif __has_include("CountedPickedUpLayerInterfaceFactoryPool.h")
+#include "CountedPickedUpLayerInterfaceFactoryPool.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#elif __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#endif
 
 auto CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY_owner() -> CountedPickedUpLayerInterfaceFactory* { static std::unique_ptr<CountedPickedUpLayerInterfaceFactory> value(new CountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->NONE, IconLayer::NULL_ICON_LAYER, NullAnimationFactory::getFactoryInstance()->getInstance(0))); return value.get(); }
 CountedPickedUpLayerInterfaceFactory* CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY_owner();
@@ -120,7 +144,6 @@ list->add(this);
                         
                         
                         return  -1;
-    
 }
 
 
@@ -132,7 +155,6 @@ list->add(this);
                         
                         
                         return this->id;
-    
 }
 
 

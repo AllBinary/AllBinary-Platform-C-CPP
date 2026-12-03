@@ -78,7 +78,7 @@
 
 Tokenizer::Tokenizer(std::string sep) : endSep(StringUtil::getInstance()->EMPTY_STRING){
 
-                        if(false || TsUtil::getInstance()->compareTo(sep, StringUtil::getInstance()->EMPTY_STRING) == 0)
+                        if(TsUtil::getInstance()->compareTo(sep, StringUtil::getInstance()->EMPTY_STRING) == 0)
                         
                                     {
                                     
@@ -162,7 +162,6 @@ index= end +this->endSep.size();
                         
                         
                         return tokenList;
-    
 }
 
 
@@ -207,7 +206,6 @@ break;
                         
                         
                         return tokenVector;
-    
 }
 
 
@@ -227,7 +225,7 @@ break;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -253,7 +251,6 @@ end= JavaString::indexOf(string, this->sep);
                         
                         
                         return tokenHashtable;
-    
 }
 
 

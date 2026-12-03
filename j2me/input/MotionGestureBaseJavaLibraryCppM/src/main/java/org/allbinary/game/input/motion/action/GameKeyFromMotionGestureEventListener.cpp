@@ -84,7 +84,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h"
+        #if __has_include("org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h")
+#include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h"
+#elif __has_include("GameKeyCompleteMotionGestureInputEvent.h")
+#include "GameKeyCompleteMotionGestureInputEvent.h"
+#endif
 
 
 GameKeyFromMotionGestureEventListener::GameKeyFromMotionGestureEventListener() : logUtil(LogUtil::getInstance()), previousGameKeyEvent(GameKeyEvent::NONE) {
@@ -123,7 +127,7 @@ this->previousGameKeyEvent= gameKeyEvent;
 
                         if(gameKeyEvent != 
                                     nullptr
-                                 && gameKeyEvent != GameKeyEvent::NONE)
+                                 && (dynamic_cast<const void*>(gameKeyEvent) != dynamic_cast<const void*>(GameKeyEvent::NONE)))
                         
                                     {
                                     DownGameKeyEventHandler::getInstance()->fireEvent(gameKeyEvent);

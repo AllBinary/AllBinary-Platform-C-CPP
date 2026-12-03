@@ -26,6 +26,7 @@ void TsUtil_register(void) {
     }
     registered = true;
     java_register_class("TsUtil", nullptr);
+    java_register_method("TsUtil", "<new>", (void*) TsUtil_new);
     java_register_method("TsUtil", "longBitsToDouble", (void*) TsUtil_longBitsToDouble);
     java_register_method("TsUtil", "intBitsToFloat", (void*) TsUtil_intBitsToFloat);
     java_register_method("TsUtil", "hashCode", (void*) TsUtil_hashCode);

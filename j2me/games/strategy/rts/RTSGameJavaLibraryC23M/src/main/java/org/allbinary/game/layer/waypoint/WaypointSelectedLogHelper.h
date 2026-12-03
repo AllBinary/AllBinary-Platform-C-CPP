@@ -36,16 +36,11 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringUtil.h")
-#include "org/allbinary/logic/string/StringUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WaypointSelectedLogHelper WaypointSelectedLogHelper;
 struct WaypointSelectedLogHelper {
@@ -89,3 +84,22 @@ void WaypointSelectedLogHelper_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTSELECTEDLOGHELPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTSELECTEDLOGHELPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTSELECTEDLOGHELPER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/waypoint/WaypointLogHelper.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_WAYPOINTSELECTEDLOGHELPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

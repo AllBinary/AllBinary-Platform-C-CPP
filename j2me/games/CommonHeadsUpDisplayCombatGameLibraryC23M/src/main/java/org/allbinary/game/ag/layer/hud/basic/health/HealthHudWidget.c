@@ -82,7 +82,7 @@ HealthHudWidget* HealthHudWidget_new(Animation* animationInterface, Health* heal
 static void HealthHudWidget_update(HealthHudWidget* this) {
         if (this->xArray != nullptr) {
             for (int32_t index = 0; index < java_array_length(this->xArray); index++) {
-                this->xArray[index] = BasicHud_getX(this) + (index * 16);
+                this->xArray[index] = BasicHud_getX((void*) this) + (index * 16);
             }
         }
 }
@@ -114,7 +114,7 @@ void HealthHudWidget_paint(HealthHudWidget* this, Graphics* graphics) {
         MyFontProcessor_process(this->base.myFontProcessor, graphics);
         for (int32_t index = 0; index < this->max; index++) {
             if (TimeDelayHelper_isTime(this->timeDelayHelper, this->gameTickTimeDelayHelper->startTime)) {
-                Animation_paintXY(this->animationInterface, graphics, this->xArray[index], BasicHud_getY(this));
+                Animation_paintXY(this->animationInterface, graphics, this->xArray[index], BasicHud_getY((void*) this));
             }
         }
 }

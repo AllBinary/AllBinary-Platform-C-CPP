@@ -67,10 +67,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+        #if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
+#include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#elif __has_include("HighScoresHelperBaseInterface.h")
+#include "HighScoresHelperBaseInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/LastFetchHighScoresFactory.h")
 #include "org/allbinary/game/score/LastFetchHighScoresFactory.h"
+#elif __has_include("LastFetchHighScoresFactory.h")
+#include "LastFetchHighScoresFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/NullHighScoresSingletonFactory.h")
 #include "org/allbinary/game/score/NullHighScoresSingletonFactory.h"
+#elif __has_include("NullHighScoresSingletonFactory.h")
+#include "NullHighScoresSingletonFactory.h"
+#endif
 
 
 HighScoresHelperBase::HighScoresHelperBase() : logUtil(LogUtil::getInstance()), highScoresArrayP(LastFetchHighScoresFactory::getInstance()->highScoresArray) {
@@ -111,7 +127,6 @@ this->highScoresArrayP= highScoresArrayP;
                         
                         
                         return NullHighScoresSingletonFactory::getInstance();;
-    
 }
 
 
@@ -136,7 +151,6 @@ this->highScoresArrayP= highScoresArrayP;
                         
                         
                         return NullHighScoresSingletonFactory::getInstance();;
-    
 }
 
 
@@ -148,7 +162,6 @@ this->highScoresArrayP= highScoresArrayP;
                         
                         
                         return this->highScoresArrayP;
-    
 }
 
 

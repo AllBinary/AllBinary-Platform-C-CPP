@@ -54,7 +54,11 @@ class CircularIndexUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CustomGPoint;
+        #if !__has_include("org/allbinary/graphics/CustomGPoint.h") && __has_include("CustomGPoint.h")
+#include "CustomGPoint.h"
+#else
+class CustomGPoint;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -63,6 +67,7 @@ class CircularIndexUtil;
 class GPointCircularPool: public BaseCircularPool {
 
 public: GPointCircularPool(int32_t size);
+
 
 };
 

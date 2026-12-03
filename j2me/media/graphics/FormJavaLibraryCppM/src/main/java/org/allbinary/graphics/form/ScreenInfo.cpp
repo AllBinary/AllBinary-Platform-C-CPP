@@ -55,7 +55,6 @@ ScreenInfo* ScreenInfo::instance = ScreenInfo::instance_owner();
                         
                         
                         return ScreenInfo::instance;
-    
 }
 
 

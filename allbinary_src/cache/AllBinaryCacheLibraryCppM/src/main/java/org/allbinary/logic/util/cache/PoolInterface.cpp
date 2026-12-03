@@ -56,8 +56,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/CacheInterface.h"
+        #if __has_include("org/allbinary/logic/util/cache/CacheInterface.h")
+#include "org/allbinary/logic/util/cache/CacheInterface.h"
+#elif __has_include("CacheInterface.h")
+#include "CacheInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#elif __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#endif
 
 //Interface - declared in the header
 

@@ -32,9 +32,6 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct StringValidationUtil StringValidationUtil;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/logic/java/character/CharacterSet.h")
-#include "org/allbinary/logic/java/character/CharacterSet.h"
-#endif
 #include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
 
 typedef struct GenericOperatingSystem GenericOperatingSystem;
@@ -77,6 +74,10 @@ const char* GenericOperatingSystem_toString(GenericOperatingSystem* this);
 void GenericOperatingSystem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GenericOperatingSystem_register(void);
+
+#if __has_include("org/allbinary/logic/java/character/CharacterSet.h")
+#include "org/allbinary/logic/java/character/CharacterSet.h"
+#endif
 
 #if __has_include("org/allbinary/logic/java/character/CharacterSet.h")
 #include "org/allbinary/logic/java/character/CharacterSet.h"

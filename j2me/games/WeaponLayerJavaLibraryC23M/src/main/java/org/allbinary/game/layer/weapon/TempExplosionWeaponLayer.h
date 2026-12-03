@@ -21,12 +21,6 @@ typedef struct Movement Movement;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
-#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
 
 typedef struct TempExplosionWeaponLayer TempExplosionWeaponLayer;
@@ -489,6 +483,13 @@ void TempExplosionWeaponLayer_processTick(TempExplosionWeaponLayer* this, AllBin
 void TempExplosionWeaponLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TempExplosionWeaponLayer_register(void);
+
+#if __has_include("org/allbinary/game/combat/weapon/WeaponProperties.h")
+#include "org/allbinary/game/combat/weapon/WeaponProperties.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_TEMPEXPLOSIONWEAPONLAYER_H

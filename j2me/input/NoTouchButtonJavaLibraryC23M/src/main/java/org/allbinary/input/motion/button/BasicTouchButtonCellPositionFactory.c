@@ -20,6 +20,7 @@ void BasicTouchButtonCellPositionFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicTouchButtonCellPositionFactory", nullptr);
+    java_register_method("BasicTouchButtonCellPositionFactory", "<new>", (void*) BasicTouchButtonCellPositionFactory_new);
 }
 
 

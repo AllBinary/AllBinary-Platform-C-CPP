@@ -33,12 +33,6 @@ typedef struct Animation Animation;
 typedef struct ScaleProperties ScaleProperties;
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/animation/RotationAnimation.h")
-#include "org/allbinary/animation/RotationAnimation.h"
-#endif
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 
 typedef struct NullRotationAnimationFactory NullRotationAnimationFactory;
 struct NullRotationAnimationFactory {
@@ -66,6 +60,13 @@ void NullRotationAnimationFactory_setInitialScale(NullRotationAnimationFactory* 
 void NullRotationAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullRotationAnimationFactory_register(void);
+
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H

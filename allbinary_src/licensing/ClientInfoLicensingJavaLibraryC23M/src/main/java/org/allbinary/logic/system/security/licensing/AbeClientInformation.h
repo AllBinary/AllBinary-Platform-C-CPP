@@ -34,9 +34,6 @@ typedef struct StringMaker StringMaker;
 typedef struct StringValidationUtil StringValidationUtil;
 typedef struct OperatingSystemFactory OperatingSystemFactory;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/logic/system/security/licensing/ClientInformation.h"
 
 // This is the information sent to the license server
@@ -109,6 +106,10 @@ void AbeClientInformation_initMethod(AbeClientInformation* this);
 void AbeClientInformation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbeClientInformation_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_ABECLIENTINFORMATION_H

@@ -37,7 +37,7 @@
             #include "java/lang/Exception.h"
         
 class Graphics;
-#include <org/allbinary/canvas/Processor.h>
+class Processor;
 class Rectangle;
 class BasicColor;
 class MyFontProcessor;
@@ -63,132 +63,70 @@ class ABCustomItem;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
-#include "org/allbinary/graphics/form/ItemIndexDx.h"
+#if !__has_include("org/allbinary/graphics/form/ItemIndexDx.h") && __has_include("ItemIndexDx.h")
+#include "ItemIndexDx.h"
+#else
+class ItemIndexDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ItemPaintableFactory.h") && __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#else
 class ItemPaintableFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormTypeFactory.h") && __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#else
 class FormTypeFactory;
-//class VerticalFormProcessor;
-//class VerticalItemIndexDx;
-//class HorizontalFormProcessor;
-//class HorizontalItemIndexDx;
-//class TempHorizontalFormProcessor;
-//class TempHorizontalItemIndexDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/VerticalFormProcessor.h") && __has_include("VerticalFormProcessor.h")
+#include "VerticalFormProcessor.h"
+#else
+class VerticalFormProcessor;
+#endif
+#if !__has_include("org/allbinary/graphics/form/VerticalItemIndexDx.h") && __has_include("VerticalItemIndexDx.h")
+#include "VerticalItemIndexDx.h"
+#else
+class VerticalItemIndexDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/HorizontalFormProcessor.h") && __has_include("HorizontalFormProcessor.h")
+#include "HorizontalFormProcessor.h"
+#else
+class HorizontalFormProcessor;
+#endif
+#if !__has_include("org/allbinary/graphics/form/HorizontalItemIndexDx.h") && __has_include("HorizontalItemIndexDx.h")
+#include "HorizontalItemIndexDx.h"
+#else
+class HorizontalItemIndexDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/TempHorizontalFormProcessor.h") && __has_include("TempHorizontalFormProcessor.h")
+#include "TempHorizontalFormProcessor.h"
+#else
+class TempHorizontalFormProcessor;
+#endif
+#if !__has_include("org/allbinary/graphics/form/TempHorizontalItemIndexDx.h") && __has_include("TempHorizontalItemIndexDx.h")
+#include "TempHorizontalItemIndexDx.h"
+#else
+class TempHorizontalItemIndexDx;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormType.h") && __has_include("FormType.h")
+#include "FormType.h"
+#else
 class FormType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class ScrollCurrentSelectionForm: public ScrollSelectionForm, public virtual UpdateMyFontInterface {
-public: class TempHorizontalFormProcessor;
-public: class HorizontalFormProcessor;
-public: class VerticalFormProcessor;
-public: class TempHorizontalItemIndexDx;
-public: class HorizontalItemIndexDx;
-public: class VerticalItemIndexDx;
 
     private: bool moveForSmallScreen;
 
-//inner= member=true isStatic=
-public: class TempHorizontalFormProcessor: public Processor {
-
-    public: ScrollCurrentSelectionForm* outer = nullptr;
-
-    private: ScrollCurrentSelectionForm* scrollCurrentSelectionForm;
-
-public: TempHorizontalFormProcessor(ScrollCurrentSelectionForm* scrollCurrentSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: void process();
-
-};
-
-            
-//inner= member=true isStatic=
-public: class HorizontalFormProcessor: public Processor {
-
-    public: ScrollCurrentSelectionForm* outer = nullptr;
-
-    private: ScrollCurrentSelectionForm* scrollCurrentSelectionForm;
-
-public: HorizontalFormProcessor(ScrollCurrentSelectionForm* scrollCurrentSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: void process();
-
-};
-
-            
-//inner= member=true isStatic=
-public: class VerticalFormProcessor: public Processor {
-
-    public: ScrollCurrentSelectionForm* outer = nullptr;
-
-    private: ScrollCurrentSelectionForm* scrollCurrentSelectionForm;
-
-public: VerticalFormProcessor(ScrollCurrentSelectionForm* scrollCurrentSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: void process();
-
-};
-
-            
-//inner= member=true isStatic=
-public: class TempHorizontalItemIndexDx: public ItemIndexDx {
-
-    public: ScrollCurrentSelectionForm* outer = nullptr;
-
-    private: ScrollCurrentSelectionForm* scrollCurrentSelectionForm;
-
-public: TempHorizontalItemIndexDx(ScrollCurrentSelectionForm* scrollCurrentSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class HorizontalItemIndexDx: public ItemIndexDx {
-
-    public: ScrollCurrentSelectionForm* outer = nullptr;
-
-    private: ScrollCurrentSelectionForm* scrollCurrentSelectionForm;
-
-public: HorizontalItemIndexDx(ScrollCurrentSelectionForm* scrollCurrentSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class VerticalItemIndexDx: public ItemIndexDx {
-
-    public: ScrollCurrentSelectionForm* outer = nullptr;
-
-    private: ScrollCurrentSelectionForm* scrollCurrentSelectionForm;
-
-public: VerticalItemIndexDx(ScrollCurrentSelectionForm* scrollCurrentSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t getDx(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
     /*protected*/ public: MyFontProcessor* updateMyFontProcessor;
 
     /*protected*/ public: MyFontProcessor* myFontProcessor;
 
-    private: Processor* processor;
+    public: Processor* processor;
 
     private: ItemIndexDx* preItemIndexDx;
 
@@ -206,17 +144,17 @@ public: ScrollCurrentSelectionForm(std::string title, std::vector<ABCustomItem*>
 
     public: void updateMeasurement(Graphics* graphics);
 
-    private: void processTempHorizontalForm();
+    public: void processTempHorizontalForm();
 
-    private: void processHorizontalForm();
+    public: void processHorizontalForm();
 
-    private: void processVerticalForm();
+    public: void processVerticalForm();
 
-    private: int32_t getXTempHorizontalForm(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
+    public: int32_t getXTempHorizontalForm(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
 
-    private: int32_t getXHorizontalForm(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
+    public: int32_t getXHorizontalForm(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
 
-    private: int32_t getXVerticalForm(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
+    public: int32_t getXVerticalForm(int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
 
     /*protected*/ public: int32_t getDiffX(ABCustomItem* item);
 
@@ -225,6 +163,7 @@ public: ScrollCurrentSelectionForm(std::string title, std::vector<ABCustomItem*>
     public: int32_t getDy();
 
     public: void paint(Graphics* graphics);
+
 
 };
 
@@ -271,6 +210,24 @@ public: ScrollCurrentSelectionForm(std::string title, std::vector<ABCustomItem*>
 #endif
 #if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/VerticalFormProcessor.h")
+#include "org/allbinary/graphics/form/VerticalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/VerticalItemIndexDx.h")
+#include "org/allbinary/graphics/form/VerticalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/HorizontalFormProcessor.h")
+#include "org/allbinary/graphics/form/HorizontalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/HorizontalItemIndexDx.h")
+#include "org/allbinary/graphics/form/HorizontalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/TempHorizontalFormProcessor.h")
+#include "org/allbinary/graphics/form/TempHorizontalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/TempHorizontalItemIndexDx.h")
+#include "org/allbinary/graphics/form/TempHorizontalItemIndexDx.h"
 #endif
 #if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"

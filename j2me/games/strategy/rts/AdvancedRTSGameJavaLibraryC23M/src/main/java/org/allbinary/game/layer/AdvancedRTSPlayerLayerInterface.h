@@ -29,7 +29,11 @@ typedef struct RTSPlayerLayerInterface RTSPlayerLayerInterface;
 typedef struct AdvancedPlayerOwnedRTSLayers AdvancedPlayerOwnedRTSLayers;
 typedef struct GameType GameType;
 typedef struct BasicColor BasicColor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AdvancedRTSPlayerLayerInterface AdvancedRTSPlayerLayerInterface;
 struct AdvancedRTSPlayerLayerInterface {
@@ -63,6 +67,15 @@ static inline BasicColor* AdvancedRTSPlayerLayerInterface_getDecalBasicColor(voi
 #define AdvancedRTSPlayerLayerInterface_getPlayerOwnedRTSLayers RTSPlayerLayerInterface_getPlayerOwnedRTSLayers
 #define AdvancedRTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompositeInterface
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSPLAYERLAYERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSPLAYERLAYERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSPLAYERLAYERINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+
+
 #if __has_include("org/allbinary/game/GameType.h")
 #include "org/allbinary/game/GameType.h"
 #endif
@@ -70,4 +83,5 @@ static inline BasicColor* AdvancedRTSPlayerLayerInterface_getDecalBasicColor(voi
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSPLAYERLAYERINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_ADVANCEDRTSPLAYERLAYERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

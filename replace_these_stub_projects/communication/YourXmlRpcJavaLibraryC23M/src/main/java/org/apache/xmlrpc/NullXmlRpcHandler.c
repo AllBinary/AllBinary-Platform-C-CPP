@@ -27,6 +27,7 @@ void NullXmlRpcHandler_register(void) {
     }
     registered = true;
     java_register_class("NullXmlRpcHandler", nullptr);
+    java_register_method("NullXmlRpcHandler", "<new>", (void*) NullXmlRpcHandler_new);
     java_register_method("NullXmlRpcHandler", "execute", (void*) NullXmlRpcHandler_execute);
 }
 
@@ -43,6 +44,6 @@ NullXmlRpcHandler* NullXmlRpcHandler_new(void) {
 
 // throws Exception
 void* NullXmlRpcHandler_execute(NullXmlRpcHandler* this, const char* method, BasicArrayList* params) {
-        return NullUtil_getInstance()->NULL_OBJECT;
+        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
 }
 

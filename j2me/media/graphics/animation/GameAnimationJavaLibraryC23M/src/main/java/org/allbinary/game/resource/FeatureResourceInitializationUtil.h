@@ -30,9 +30,6 @@ typedef struct FeaturedResourceRelativeRelationshipFactory FeaturedResourceRelat
 typedef struct FeaturedAnimationInterfaceFactoryInterfaceFactory FeaturedAnimationInterfaceFactoryInterfaceFactory;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct FeatureResourceInitializationUtil FeatureResourceInitializationUtil;
 struct FeatureResourceInitializationUtil {
@@ -50,6 +47,10 @@ void FeatureResourceInitializationUtil_initMethod(FeatureResourceInitializationU
 void FeatureResourceInitializationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void FeatureResourceInitializationUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_RESOURCE_FEATURERESOURCEINITIALIZATIONUTIL_H

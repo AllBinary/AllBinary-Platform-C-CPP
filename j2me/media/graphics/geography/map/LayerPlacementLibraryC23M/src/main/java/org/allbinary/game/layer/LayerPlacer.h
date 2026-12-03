@@ -37,15 +37,6 @@ typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct EnumerationUtil EnumerationUtil;
 #include "java/util/Enumeration.h"
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
-#if __has_include("org/allbinary/layer/LayerInterfaceVisitor.h")
-#include "org/allbinary/layer/LayerInterfaceVisitor.h"
-#endif
-#if __has_include("org/allbinary/util/EnumerationUtil.h")
-#include "org/allbinary/util/EnumerationUtil.h"
-#endif
 
 typedef struct LayerPlacer LayerPlacer;
 struct LayerPlacer {
@@ -70,6 +61,16 @@ GPoint* LayerPlacer_getPoint(LayerPlacer* this, LayerPlacementInterface* layerPl
 void LayerPlacer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerPlacer_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterfaceVisitor.h")
+#include "org/allbinary/layer/LayerInterfaceVisitor.h"
+#endif
+#if __has_include("org/allbinary/util/EnumerationUtil.h")
+#include "org/allbinary/util/EnumerationUtil.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"

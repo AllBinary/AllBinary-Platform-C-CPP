@@ -53,7 +53,11 @@ class BasicColor;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#if !__has_include("org/allbinary/game/layer/AdvancedPlayerOwnedRTSLayers.h") && __has_include("AdvancedPlayerOwnedRTSLayers.h")
+#include "AdvancedPlayerOwnedRTSLayers.h"
+#else
 class AdvancedPlayerOwnedRTSLayers;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

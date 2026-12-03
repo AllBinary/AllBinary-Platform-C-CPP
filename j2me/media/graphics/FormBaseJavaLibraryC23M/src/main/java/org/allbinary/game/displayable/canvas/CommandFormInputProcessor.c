@@ -420,7 +420,7 @@ static int32_t CommandFormInputProcessor_processCommand(CommandFormInputProcesso
 int32_t CommandFormInputProcessor_processInputList(CommandFormInputProcessor* this) {
         JAVA_TRY {
             int32_t motionInputsIndex = CommandFormInputProcessor_processMotionInputs(this);
-            BasicArrayList* list = GameInput_getGameKeyEventList(this);
+            BasicArrayList* list = GameInput_getGameKeyEventList((void*) this);
             int32_t size = BasicArrayList_size(list);
             int32_t key = 0;
             GameKeyEvent* gameKeyEvent = nullptr;
@@ -433,7 +433,7 @@ int32_t CommandFormInputProcessor_processInputList(CommandFormInputProcessor* th
                     }
                 }
             }
-            GameInput_clear(this);
+            GameInput_clear((void*) this);
             if (size > 0 || motionInputsIndex >= 0) {
                 return 1;
             } else {

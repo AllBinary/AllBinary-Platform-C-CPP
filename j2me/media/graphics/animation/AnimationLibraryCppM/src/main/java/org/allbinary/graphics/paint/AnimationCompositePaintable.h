@@ -68,6 +68,7 @@ public: AnimationCompositePaintable(Animation* animationInterface);
 
     public: void paintThreed(Graphics* graphics);
 
+
 };
 
             

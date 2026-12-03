@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/SourceCollisionHelper.h"
+        #if __has_include("org/allbinary/game/collision/SourceCollisionHelper.h")
+#include "org/allbinary/game/collision/SourceCollisionHelper.h"
+#elif __has_include("SourceCollisionHelper.h")
+#include "SourceCollisionHelper.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionHelper.h")
 #include "org/allbinary/game/collision/CollisionHelper.h"
+#elif __has_include("CollisionHelper.h")
+#include "CollisionHelper.h"
+#endif
 
 
 CollidableHelperFactory::CollidableHelperFactory() {
@@ -82,7 +90,6 @@ CollidableHelperFactory::CollidableHelperFactory() {
                         
                         
                         return new CollisionHelper(AllBinaryLayer::NULL_ALLBINARY_LAYER);
-    
 
                                     }
                                 
@@ -94,7 +101,6 @@ CollidableHelperFactory::CollidableHelperFactory() {
                         
                         
                         return new SourceCollisionHelper(AllBinaryLayer::NULL_ALLBINARY_LAYER);
-    
 
                         }
                             

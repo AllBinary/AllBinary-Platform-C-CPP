@@ -30,9 +30,6 @@ typedef struct Graphics Graphics;
 typedef struct Image Image;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct CircularIndexUtil CircularIndexUtil;
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 #include "org/allbinary/animation/image/ImageAnimation.h"
 
 typedef struct ImageSegmentAnimation ImageSegmentAnimation;
@@ -172,6 +169,10 @@ void ImageSegmentAnimation_setDrawHeight(ImageSegmentAnimation* this, int32_t dr
 void ImageSegmentAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageSegmentAnimation_register(void);
+
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGESEGMENTANIMATION_H

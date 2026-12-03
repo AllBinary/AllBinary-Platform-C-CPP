@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Visitor Visitor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/visitor/Visitor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SelectRTSLayerVisitor SelectRTSLayerVisitor;
 struct SelectRTSLayerVisitor {
@@ -39,6 +43,12 @@ SelectRTSLayerVisitor* SelectRTSLayerVisitor_new(void);
 void SelectRTSLayerVisitor_init(SelectRTSLayerVisitor* this);
 #define SelectRTSLayerVisitor_new0 SelectRTSLayerVisitor_new
 #define SelectRTSLayerVisitor_init0 SelectRTSLayerVisitor_init
+#ifndef SelectRTSLayerVisitor_getInstance
+#define SelectRTSLayerVisitor_getInstance Visitor_getInstance
+#endif
+#ifndef SelectRTSLayerVisitor_visit
+#define SelectRTSLayerVisitor_visit Visitor_visit
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SelectRTSLayerVisitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
@@ -46,3 +56,13 @@ void SelectRTSLayerVisitor_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_SELECTRTSLAYERVISITOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_SELECTRTSLAYERVISITOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_SELECTRTSLAYERVISITOR_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/visitor/Visitor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_SELECTRTSLAYERVISITOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

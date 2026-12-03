@@ -80,8 +80,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/text/CustomTextAnimation.h"
+        #if __has_include("org/allbinary/animation/text/CustomTextAnimation.h")
+#include "org/allbinary/animation/text/CustomTextAnimation.h"
+#elif __has_include("CustomTextAnimation.h")
+#include "CustomTextAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/text/AdjustCustomTextAnimation.h")
 #include "org/allbinary/animation/text/AdjustCustomTextAnimation.h"
+#elif __has_include("AdjustCustomTextAnimation.h")
+#include "AdjustCustomTextAnimation.h"
+#endif
 
 
     auto CustomTextAnimationFactory::createDXY(std::string text, int32_t fontSize, int32_t dx, int32_t dy, AnimationBehaviorFactory* animationBehaviorFactory) -> CustomTextAnimationFactory*{
@@ -99,7 +107,6 @@ customTextAnimationFactory->dy= dy;
                         
                         
                         return customTextAnimationFactory;
-    
 }
 
 
@@ -149,7 +156,6 @@ customTextAnimation->setBasicColorP(this->basicColor);
                         
                         
                         return customTextAnimation;
-    
 }
 
 
@@ -165,7 +171,6 @@ customTextAnimation->setBasicColorP(this->basicColor);
                         
                         
                         return this->font->stringWidth(this->text);;
-    
 }
 
 
@@ -177,7 +182,6 @@ customTextAnimation->setBasicColorP(this->basicColor);
                         
                         
                         return this->font->getHeight();;
-    
 }
 
 

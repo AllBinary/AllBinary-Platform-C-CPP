@@ -42,4 +42,5 @@ static inline void EventListenerInterface_onEvent(void* this, AllBinaryEventObje
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_EVENTLISTENERINTERFACE_H

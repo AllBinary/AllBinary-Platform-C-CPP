@@ -22,6 +22,7 @@ void LicenseLevelUtil_register(void) {
     }
     registered = true;
     java_register_class("LicenseLevelUtil", nullptr);
+    java_register_method("LicenseLevelUtil", "<new>", (void*) LicenseLevelUtil_new);
     java_register_method("LicenseLevelUtil", "getMaxLevel", (void*) LicenseLevelUtil_getMaxLevel);
 }
 

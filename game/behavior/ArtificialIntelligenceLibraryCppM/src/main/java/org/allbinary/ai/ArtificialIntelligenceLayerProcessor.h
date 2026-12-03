@@ -55,8 +55,16 @@ class AllBinaryLayerManager;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ArtificialIntelligenceLayerManager;
+        #if !__has_include("org/allbinary/ai/ArtificialIntelligenceLayerManager.h") && __has_include("ArtificialIntelligenceLayerManager.h")
+#include "ArtificialIntelligenceLayerManager.h"
+#else
+class ArtificialIntelligenceLayerManager;
+#endif
+#if !__has_include("org/allbinary/ai/ArtificialIntelligenceCompositeInterface.h") && __has_include("ArtificialIntelligenceCompositeInterface.h")
+#include "ArtificialIntelligenceCompositeInterface.h"
+#else
 class ArtificialIntelligenceCompositeInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +81,7 @@ public: ArtificialIntelligenceLayerProcessor();
                 //@Throws(Exception.constructor)
             
     public: bool isProcessorLayer(AllBinaryLayer* layerInterface);
+
 
 };
 

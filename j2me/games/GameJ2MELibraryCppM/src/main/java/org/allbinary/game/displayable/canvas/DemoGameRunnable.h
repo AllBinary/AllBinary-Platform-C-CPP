@@ -57,7 +57,11 @@ class GameTickTimeDelayHelperFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/DemoCanvas.h") && __has_include("DemoCanvas.h")
+#include "DemoCanvas.h"
+#else
 class DemoCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -78,6 +82,7 @@ public: DemoGameRunnable(DemoCanvas* demoCanvas);
                 //@Throws(Exception.constructor)
             
     public: void processLoopSleep();
+
 
 };
 

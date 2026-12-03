@@ -21,6 +21,7 @@ void CommonPhoneStrings_register(void) {
     }
     registered = true;
     java_register_class("CommonPhoneStrings", nullptr);
+    java_register_method("CommonPhoneStrings", "<new>", (void*) CommonPhoneStrings_new);
 }
 
 static void CommonPhoneStrings_initFields(CommonPhoneStrings* this) {

@@ -54,7 +54,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicUserRoleFactory;
+        #if !__has_include("org/allbinary/business/user/role/BasicUserRoleFactory.h") && __has_include("BasicUserRoleFactory.h")
+#include "BasicUserRoleFactory.h"
+#else
+class BasicUserRoleFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

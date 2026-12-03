@@ -52,4 +52,5 @@ void NamedAngle_staticInit(void);
 void NamedAngle_register(void);
 
 
+
 #endif // ORG_ALLBINARY_MATH_NAMEDANGLE_H

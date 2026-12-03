@@ -31,9 +31,10 @@ typedef struct StringMaker StringMaker;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct SimpleGeographicMapCellPositionFactory SimpleGeographicMapCellPositionFactory;
 typedef struct CommonLabels CommonLabels;
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathFindingNode PathFindingNode;
 struct PathFindingNode {
@@ -60,3 +61,15 @@ void PathFindingNode_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODE_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

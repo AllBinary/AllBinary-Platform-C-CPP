@@ -77,12 +77,36 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/GameTypeFactory.h"
+        #if __has_include("org/allbinary/game/GameTypeFactory.h")
+#include "org/allbinary/game/GameTypeFactory.h"
+#elif __has_include("GameTypeFactory.h")
+#include "GameTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/GameMode.h")
 #include "org/allbinary/game/GameMode.h"
+#elif __has_include("GameMode.h")
+#include "GameMode.h"
+#endif
+#if __has_include("org/allbinary/game/PlayerTypesFactory.h")
 #include "org/allbinary/game/PlayerTypesFactory.h"
+#elif __has_include("PlayerTypesFactory.h")
+#include "PlayerTypesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfoData.h")
 #include "org/allbinary/game/GameInfoData.h"
+#elif __has_include("GameInfoData.h")
+#include "GameInfoData.h"
+#endif
+#if __has_include("org/allbinary/game/GameType.h")
 #include "org/allbinary/game/GameType.h"
+#elif __has_include("GameType.h")
+#include "GameType.h"
+#endif
+#if __has_include("org/allbinary/game/PlayerType.h")
 #include "org/allbinary/game/PlayerType.h"
+#elif __has_include("PlayerType.h")
+#include "PlayerType.h"
+#endif
 
 auto GameInfo::NONE_owner() -> GameInfo* { static std::unique_ptr<GameInfo> value(new GameInfo(GameTypeFactory::getInstance()->NONE, GameMode::NONE, PlayerTypesFactory::getInstance()->PLAYER_TYPE_ONE,  -1,  -1)); return value.get(); }
 GameInfo* GameInfo::NONE = GameInfo::NONE_owner();
@@ -109,7 +133,6 @@ this->playerType= playerType;
                         
                         
                         return this->gameType;
-    
 }
 
 
@@ -121,7 +144,6 @@ this->playerType= playerType;
                         
                         
                         return this->gameMode;
-    
 }
 
 
@@ -133,7 +155,6 @@ this->playerType= playerType;
                         
                         
                         return this->playerType;
-    
 }
 
 
@@ -145,7 +166,6 @@ this->playerType= playerType;
                         
                         
                         return this->highestLevel;
-    
 }
 
 
@@ -163,7 +183,6 @@ this->highestLevel= highestLevel;
                         
                         
                         return this->currentLevel;
-    
 }
 
 
@@ -210,7 +229,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(CommonLabels
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -222,7 +240,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(CommonLabels
                         
                         
                         return false;
-    
 
                         }
                             
@@ -250,7 +267,6 @@ hashtable->put(this->gameInfoData->CURRENT_LEVEL, std::to_string(this->currentLe
                         
                         
                         return hashtable;
-    
 }
 
 
@@ -306,7 +322,6 @@ stringBuffer->appendint(this->currentLevel);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

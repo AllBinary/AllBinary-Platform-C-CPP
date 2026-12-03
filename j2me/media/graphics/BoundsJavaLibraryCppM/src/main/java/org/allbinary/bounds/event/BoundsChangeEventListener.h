@@ -51,7 +51,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BoundsChangeEvent;
+        #if !__has_include("org/allbinary/bounds/event/BoundsChangeEvent.h") && __has_include("BoundsChangeEvent.h")
+#include "BoundsChangeEvent.h"
+#else
+class BoundsChangeEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h"
+        #if __has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h")
+#include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h"
+#elif __has_include("AnalogControllerConfigurationEvent.h")
+#include "AnalogControllerConfigurationEvent.h"
+#endif
 
 //Interface - declared in the header
 

@@ -30,7 +30,11 @@ typedef struct AllBinaryGameLayerManager AllBinaryGameLayerManager;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct BasicGeographicMap BasicGeographicMap;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BaseDropCellPositionGenerator BaseDropCellPositionGenerator;
 struct BaseDropCellPositionGenerator {
@@ -55,3 +59,13 @@ void BaseDropCellPositionGenerator_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_BASEDROPCELLPOSITIONGENERATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_BASEDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_BASEDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/drop/DropCellPositionGeneratorInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_BASEDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -190,4 +190,5 @@ void GameConfigurationGauge_staticInit(void);
 void GameConfigurationGauge_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATIONGAUGE_H

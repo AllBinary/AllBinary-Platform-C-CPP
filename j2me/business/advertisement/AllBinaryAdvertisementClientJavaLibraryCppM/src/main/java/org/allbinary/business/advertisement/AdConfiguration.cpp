@@ -82,7 +82,6 @@ this->LEADBOLT= JavaBoxes::unbox<std::string>(advertIdArray[2]);
                         
                         
                         return {};
-    
 }
 
 
@@ -110,7 +109,6 @@ this->LEADBOLT= JavaBoxes::unbox<std::string>(advertIdArray[2]);
                         
                         
                         return true;
-    
 }
 
 

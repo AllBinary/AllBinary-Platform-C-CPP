@@ -32,9 +32,6 @@ typedef struct ScaleProperties ScaleProperties;
 typedef struct ImageJ2MEScaleUtil ImageJ2MEScaleUtil;
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
 // #include "org/allbinary/logic/string/StringMaker.h"
-#if __has_include("org/allbinary/media/image/ImageJ2MEScaleUtil.h")
-#include "org/allbinary/media/image/ImageJ2MEScaleUtil.h"
-#endif
 // #include "org/allbinary/string/CommonLabels.h"
 // #include "org/allbinary/string/CommonStrings.h"
 
@@ -56,6 +53,10 @@ void AnimationFactoryImageScaleUtil_processAdjust(AnimationFactoryImageScaleUtil
 void AnimationFactoryImageScaleUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnimationFactoryImageScaleUtil_register(void);
+
+#if __has_include("org/allbinary/media/image/ImageJ2MEScaleUtil.h")
+#include "org/allbinary/media/image/ImageJ2MEScaleUtil.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"

@@ -40,4 +40,5 @@ static inline BasicWeaponPart* BasicWeaponPartFactoryInterface_getInstance(void*
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_PART_WEAPON_BASICWEAPONPARTFACTORYINTERFACE_H

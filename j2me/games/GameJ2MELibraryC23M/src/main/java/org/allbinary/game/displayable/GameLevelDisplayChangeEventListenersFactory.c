@@ -31,6 +31,7 @@ void GameLevelDisplayChangeEventListenersFactory_register(void) {
     }
     registered = true;
     java_register_class("GameLevelDisplayChangeEventListenersFactory", nullptr);
+    java_register_method("GameLevelDisplayChangeEventListenersFactory", "<new>", (void*) GameLevelDisplayChangeEventListenersFactory_new);
     java_register_method("GameLevelDisplayChangeEventListenersFactory", "add", (void*) GameLevelDisplayChangeEventListenersFactory_add);
     java_register_method("GameLevelDisplayChangeEventListenersFactory", "clear", (void*) GameLevelDisplayChangeEventListenersFactory_clear);
 }

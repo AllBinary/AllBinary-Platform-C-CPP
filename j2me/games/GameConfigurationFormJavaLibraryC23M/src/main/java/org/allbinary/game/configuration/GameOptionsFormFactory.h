@@ -31,9 +31,6 @@ typedef struct BasicColor BasicColor;
 typedef struct CommandForm CommandForm;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct GameOptionsFormFactory GameOptionsFormFactory;
 struct GameOptionsFormFactory {
@@ -54,6 +51,10 @@ CommandForm* GameOptionsFormFactory_initMethod(GameOptionsFormFactory* this, Com
 void GameOptionsFormFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameOptionsFormFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/displayable/screen/CommandForm.h")
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"

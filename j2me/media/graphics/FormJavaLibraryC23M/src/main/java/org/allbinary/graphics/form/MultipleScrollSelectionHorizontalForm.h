@@ -33,17 +33,8 @@ typedef struct NullPaintable NullPaintable;
 typedef struct Paintable Paintable;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
-#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
-#include "org/allbinary/graphics/form/ItemIndexPaintable.h"
-#endif
 
 typedef struct MultipleScrollSelectionHorizontalForm MultipleScrollSelectionHorizontalForm;
 struct MultipleScrollSelectionHorizontalForm {
@@ -191,6 +182,16 @@ void MultipleScrollSelectionHorizontalForm_paint(MultipleScrollSelectionHorizont
 void MultipleScrollSelectionHorizontalForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MultipleScrollSelectionHorizontalForm_register(void);
+
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
+#include "org/allbinary/graphics/form/ItemIndexPaintable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_MULTIPLESCROLLSELECTIONHORIZONTALFORM_H

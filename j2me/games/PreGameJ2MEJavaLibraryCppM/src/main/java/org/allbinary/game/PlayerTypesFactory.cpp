@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/PlayerType.h"
+        #if __has_include("org/allbinary/game/PlayerType.h")
+#include "org/allbinary/game/PlayerType.h"
+#elif __has_include("PlayerType.h")
+#include "PlayerType.h"
+#endif
 
 
 PlayerTypesFactory::PlayerTypesFactory() : PLAYER_TYPE_ONE(new PlayerType("Player Type One", 0)), PLAYER_TYPE_TWO(new PlayerType("Player Type Two", 1)), PLAYER_TYPE_THREE(new PlayerType("Player Type Three", 2)) {
@@ -70,7 +74,6 @@ PlayerTypesFactory* PlayerTypesFactory::SINGLETON = PlayerTypesFactory::SINGLETO
                         
                         
                         return PlayerTypesFactory::SINGLETON;
-    
 }
 
 

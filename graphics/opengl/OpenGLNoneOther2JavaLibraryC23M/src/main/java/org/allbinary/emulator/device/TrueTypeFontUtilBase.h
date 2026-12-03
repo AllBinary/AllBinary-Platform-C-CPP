@@ -47,4 +47,5 @@ void TrueTypeFontUtilBase_staticInit(void);
 void TrueTypeFontUtilBase_register(void);
 
 
+
 #endif // ORG_ALLBINARY_EMULATOR_DEVICE_TRUETYPEFONTUTILBASE_H

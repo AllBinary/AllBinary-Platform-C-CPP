@@ -27,6 +27,7 @@ void TrackingEventHandler_register(void) {
     }
     registered = true;
     java_register_class("TrackingEventHandler", "BasicEventHandler");
+    java_register_method("TrackingEventHandler", "<new>", (void*) TrackingEventHandler_new);
     java_register_method("TrackingEventHandler", "process", (void*) TrackingEventHandler_process);
 }
 

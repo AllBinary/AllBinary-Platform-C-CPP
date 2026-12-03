@@ -51,7 +51,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScoreHudWidget;
+        #if !__has_include("org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h") && __has_include("ScoreHudWidget.h")
+#include "ScoreHudWidget.h"
+#else
+class ScoreHudWidget;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +72,7 @@ public: ScoreableAddOnlyForHud(ScoreHudWidget* scoreVectorGraphic);
     public: void addPoints(int32_t points);
 
     public: ScoreHudWidget* getScoreHudWidget();
+
 
 };
 

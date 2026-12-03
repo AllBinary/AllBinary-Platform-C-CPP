@@ -103,6 +103,7 @@ public: HorizontalScreenPatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBi
 
     /*protected*/ public: void nextDirection();
 
+
 };
 
             

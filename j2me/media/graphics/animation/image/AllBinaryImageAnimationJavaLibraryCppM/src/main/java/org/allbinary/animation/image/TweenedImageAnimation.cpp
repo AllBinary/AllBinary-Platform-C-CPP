@@ -114,7 +114,6 @@ this->circularIndexUtil= CircularIndexUtil::createInstance(this->totalFrames);
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -144,7 +143,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->circularIndexUtil->getIndex();;
-    
 }
 
 
@@ -156,7 +154,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return this->totalFrames;
-    
 }
 
 
@@ -172,7 +169,6 @@ this->circularIndexUtil->setIndex(index);
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 

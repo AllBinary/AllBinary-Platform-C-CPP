@@ -22,6 +22,36 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
+// Java anonymous class new GameInputProcessor() { ... }
+typedef struct TestingInputSingleton_Anon1 TestingInputSingleton_Anon1;
+static void* TestingInputSingleton_Anon1_alloc(void* outer_this, TestInputInterface* testInputInterface);
+static void* TestingInputSingleton_Anon1_initFields(void* java_self);
+
+// Java anonymous class new GameInputProcessor() { ... }
+typedef struct TestingInputSingleton_Anon2 TestingInputSingleton_Anon2;
+static void* TestingInputSingleton_Anon2_alloc(void* outer_this, TestInputInterface* testInputInterface);
+static void* TestingInputSingleton_Anon2_initFields(void* java_self);
+
+// Java anonymous class new GameInputProcessor() { ... }
+typedef struct TestingInputSingleton_Anon3 TestingInputSingleton_Anon3;
+static void* TestingInputSingleton_Anon3_alloc(void* outer_this, TestInputInterface* testInputInterface);
+static void* TestingInputSingleton_Anon3_initFields(void* java_self);
+
+// Java anonymous class new GameInputProcessor() { ... }
+typedef struct TestingInputSingleton_Anon4 TestingInputSingleton_Anon4;
+static void* TestingInputSingleton_Anon4_alloc(void* outer_this, TestInputInterface* testInputInterface);
+static void* TestingInputSingleton_Anon4_initFields(void* java_self);
+
+// Java anonymous class new GameInputProcessor() { ... }
+typedef struct TestingInputSingleton_Anon5 TestingInputSingleton_Anon5;
+static void* TestingInputSingleton_Anon5_alloc(void* outer_this, TestInputInterface* testInputInterface);
+static void* TestingInputSingleton_Anon5_initFields(void* java_self);
+
+// Java anonymous class new GameInputProcessor() { ... }
+typedef struct TestingInputSingleton_Anon6 TestingInputSingleton_Anon6;
+static void* TestingInputSingleton_Anon6_alloc(void* outer_this, TestInputInterface* testInputInterface);
+static void* TestingInputSingleton_Anon6_initFields(void* java_self);
+
 
 static TestingInputSingleton* TestingInputSingleton_instance;
 
@@ -49,6 +79,7 @@ void TestingInputSingleton_register(void) {
     }
     registered = true;
     java_register_class("TestingInputSingleton", "AllBinaryGameLayer");
+    java_register_method("TestingInputSingleton", "<new>", (void*) TestingInputSingleton_new);
     java_register_method("TestingInputSingleton", "initInputProcessors", (void*) TestingInputSingleton_initInputProcessors);
     java_register_method("TestingInputSingleton", "initInputProcessorsForTestInput", (void*) TestingInputSingleton_initInputProcessorsForTestInput);
     java_register_method("TestingInputSingleton", "processInputList", (void*) TestingInputSingleton_processInputList);
@@ -89,66 +120,12 @@ void TestingInputSingleton_initInputProcessors(TestingInputSingleton* this) {
 void TestingInputSingleton_initInputProcessorsForTestInput(TestingInputSingleton* this, TestInputInterface* aTestInputInterface) {
         TestInputInterface* testInputInterface = aTestInputInterface;
         this->testInputPaintable = testInputInterface;
-        this->inputProcessorArray[(Canvas_staticInit(), Canvas_UP)] = GameInputProcessor_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        // throws Exception
-        void TestingInputSingleton_processEvent(TestingInputSingleton* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-                TestInputInterface_up(testInputInterface);
-        }
-#endif
-;
-        this->inputProcessorArray[(Canvas_staticInit(), Canvas_DOWN)] = GameInputProcessor_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        // throws Exception
-        void TestingInputSingleton_processEvent(TestingInputSingleton* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-                TestInputInterface_down(testInputInterface);
-        }
-#endif
-;
-        this->inputProcessorArray[(Canvas_staticInit(), Canvas_LEFT)] = GameInputProcessor_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        // throws Exception
-        void TestingInputSingleton_processEvent(TestingInputSingleton* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-                TestInputInterface_left(testInputInterface);
-        }
-#endif
-;
-        this->inputProcessorArray[(Canvas_staticInit(), Canvas_RIGHT)] = GameInputProcessor_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        // throws Exception
-        void TestingInputSingleton_processEvent(TestingInputSingleton* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-                TestInputInterface_right(testInputInterface);
-        }
-#endif
-;
-        this->inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM7)] = GameInputProcessor_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        // throws Exception
-        void TestingInputSingleton_processEvent(TestingInputSingleton* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-                TestInputInterface_strafeLeft(testInputInterface);
-        }
-#endif
-;
-        this->inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM9)] = GameInputProcessor_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        // throws Exception
-        void TestingInputSingleton_processEvent(TestingInputSingleton* this, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
-                TestInputInterface_strafeRight(testInputInterface);
-        }
-#endif
-;
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_UP)] = ({ void* java_anon_new = TestingInputSingleton_Anon1_alloc(this, testInputInterface); GameInputProcessor_init((GameInputProcessor*) java_anon_new); TestingInputSingleton_Anon1_initFields(java_anon_new); });
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_DOWN)] = ({ void* java_anon_new = TestingInputSingleton_Anon2_alloc(this, testInputInterface); GameInputProcessor_init((GameInputProcessor*) java_anon_new); TestingInputSingleton_Anon2_initFields(java_anon_new); });
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_LEFT)] = ({ void* java_anon_new = TestingInputSingleton_Anon3_alloc(this, testInputInterface); GameInputProcessor_init((GameInputProcessor*) java_anon_new); TestingInputSingleton_Anon3_initFields(java_anon_new); });
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_RIGHT)] = ({ void* java_anon_new = TestingInputSingleton_Anon4_alloc(this, testInputInterface); GameInputProcessor_init((GameInputProcessor*) java_anon_new); TestingInputSingleton_Anon4_initFields(java_anon_new); });
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM7)] = ({ void* java_anon_new = TestingInputSingleton_Anon5_alloc(this, testInputInterface); GameInputProcessor_init((GameInputProcessor*) java_anon_new); TestingInputSingleton_Anon5_initFields(java_anon_new); });
+        this->inputProcessorArray[(Canvas_staticInit(), Canvas_KEY_NUM9)] = ({ void* java_anon_new = TestingInputSingleton_Anon6_alloc(this, testInputInterface); GameInputProcessor_init((GameInputProcessor*) java_anon_new); TestingInputSingleton_Anon6_initFields(java_anon_new); });
         GameInputProcessorUtil_initMethod(this->inputProcessorArray);
 }
 
@@ -170,8 +147,8 @@ void TestingInputSingleton_processInputList(TestingInputSingleton* this, AllBina
 // throws Exception
 // synchronized
 void TestingInputSingleton_processInput(TestingInputSingleton* this, AllBinaryLayerManager* allbinaryLayerManager) {
-        TestingInputSingleton_processInputList(this, allbinaryLayerManager, AllBinaryGameLayer_getGameKeyEventList(this));
-        BasicArrayList_clear(AllBinaryGameLayer_getGameKeyEventList(this));
+        TestingInputSingleton_processInputList(this, allbinaryLayerManager, AllBinaryGameLayer_getGameKeyEventList((void*) this));
+        BasicArrayList_clear(AllBinaryGameLayer_getGameKeyEventList((void*) this));
 }
 
 
@@ -182,5 +159,281 @@ void TestingInputSingleton_paint(TestingInputSingleton* this, Graphics* graphics
 
 bool TestingInputSingleton_implmentsGameInputInterface(TestingInputSingleton* this) {
         return true;
+}
+
+struct TestingInputSingleton_Anon1 {
+    GameInputProcessor base;
+    void* outer_this;
+    TestInputInterface* testInputInterface;
+};
+
+struct TestingInputSingleton_Anon2 {
+    GameInputProcessor base;
+    void* outer_this;
+    TestInputInterface* testInputInterface;
+};
+
+struct TestingInputSingleton_Anon3 {
+    GameInputProcessor base;
+    void* outer_this;
+    TestInputInterface* testInputInterface;
+};
+
+struct TestingInputSingleton_Anon4 {
+    GameInputProcessor base;
+    void* outer_this;
+    TestInputInterface* testInputInterface;
+};
+
+struct TestingInputSingleton_Anon5 {
+    GameInputProcessor base;
+    void* outer_this;
+    TestInputInterface* testInputInterface;
+};
+
+struct TestingInputSingleton_Anon6 {
+    GameInputProcessor base;
+    void* outer_this;
+    TestInputInterface* testInputInterface;
+};
+
+static void TestingInputSingleton_Anon1_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+static void TestingInputSingleton_Anon2_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+static void TestingInputSingleton_Anon3_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+static void TestingInputSingleton_Anon4_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+static void TestingInputSingleton_Anon5_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+static void TestingInputSingleton_Anon6_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
+static void TestingInputSingleton_Anon1_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
+    TestingInputSingleton_Anon1* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+                TestInputInterface_up(testInputInterface);
+}
+
+static void TestingInputSingleton_Anon1_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TestingInputSingleton_Anon1", "GameInputProcessor");
+    java_register_method("TestingInputSingleton_Anon1", "processEvent", (void*) TestingInputSingleton_Anon1_processEvent);
+}
+
+static void* TestingInputSingleton_Anon1_alloc(void* outer_this, TestInputInterface* testInputInterface) {
+    TestingInputSingleton_Anon1_register();
+    TestingInputSingleton_Anon1* java_anon = java_object_alloc(sizeof(TestingInputSingleton_Anon1), "TestingInputSingleton_Anon1");
+    java_anon->outer_this = outer_this;
+    java_anon->testInputInterface = testInputInterface;
+    return java_anon;
+}
+
+static void* TestingInputSingleton_Anon1_initFields(void* java_self) {
+    TestingInputSingleton_Anon1* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+    return java_anon;
+}
+
+
+static void TestingInputSingleton_Anon2_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
+    TestingInputSingleton_Anon2* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+                TestInputInterface_down(testInputInterface);
+}
+
+static void TestingInputSingleton_Anon2_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TestingInputSingleton_Anon2", "GameInputProcessor");
+    java_register_method("TestingInputSingleton_Anon2", "processEvent", (void*) TestingInputSingleton_Anon2_processEvent);
+}
+
+static void* TestingInputSingleton_Anon2_alloc(void* outer_this, TestInputInterface* testInputInterface) {
+    TestingInputSingleton_Anon2_register();
+    TestingInputSingleton_Anon2* java_anon = java_object_alloc(sizeof(TestingInputSingleton_Anon2), "TestingInputSingleton_Anon2");
+    java_anon->outer_this = outer_this;
+    java_anon->testInputInterface = testInputInterface;
+    return java_anon;
+}
+
+static void* TestingInputSingleton_Anon2_initFields(void* java_self) {
+    TestingInputSingleton_Anon2* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+    return java_anon;
+}
+
+
+static void TestingInputSingleton_Anon3_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
+    TestingInputSingleton_Anon3* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+                TestInputInterface_left(testInputInterface);
+}
+
+static void TestingInputSingleton_Anon3_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TestingInputSingleton_Anon3", "GameInputProcessor");
+    java_register_method("TestingInputSingleton_Anon3", "processEvent", (void*) TestingInputSingleton_Anon3_processEvent);
+}
+
+static void* TestingInputSingleton_Anon3_alloc(void* outer_this, TestInputInterface* testInputInterface) {
+    TestingInputSingleton_Anon3_register();
+    TestingInputSingleton_Anon3* java_anon = java_object_alloc(sizeof(TestingInputSingleton_Anon3), "TestingInputSingleton_Anon3");
+    java_anon->outer_this = outer_this;
+    java_anon->testInputInterface = testInputInterface;
+    return java_anon;
+}
+
+static void* TestingInputSingleton_Anon3_initFields(void* java_self) {
+    TestingInputSingleton_Anon3* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+    return java_anon;
+}
+
+
+static void TestingInputSingleton_Anon4_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
+    TestingInputSingleton_Anon4* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+                TestInputInterface_right(testInputInterface);
+}
+
+static void TestingInputSingleton_Anon4_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TestingInputSingleton_Anon4", "GameInputProcessor");
+    java_register_method("TestingInputSingleton_Anon4", "processEvent", (void*) TestingInputSingleton_Anon4_processEvent);
+}
+
+static void* TestingInputSingleton_Anon4_alloc(void* outer_this, TestInputInterface* testInputInterface) {
+    TestingInputSingleton_Anon4_register();
+    TestingInputSingleton_Anon4* java_anon = java_object_alloc(sizeof(TestingInputSingleton_Anon4), "TestingInputSingleton_Anon4");
+    java_anon->outer_this = outer_this;
+    java_anon->testInputInterface = testInputInterface;
+    return java_anon;
+}
+
+static void* TestingInputSingleton_Anon4_initFields(void* java_self) {
+    TestingInputSingleton_Anon4* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+    return java_anon;
+}
+
+
+static void TestingInputSingleton_Anon5_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
+    TestingInputSingleton_Anon5* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+                TestInputInterface_strafeLeft(testInputInterface);
+}
+
+static void TestingInputSingleton_Anon5_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TestingInputSingleton_Anon5", "GameInputProcessor");
+    java_register_method("TestingInputSingleton_Anon5", "processEvent", (void*) TestingInputSingleton_Anon5_processEvent);
+}
+
+static void* TestingInputSingleton_Anon5_alloc(void* outer_this, TestInputInterface* testInputInterface) {
+    TestingInputSingleton_Anon5_register();
+    TestingInputSingleton_Anon5* java_anon = java_object_alloc(sizeof(TestingInputSingleton_Anon5), "TestingInputSingleton_Anon5");
+    java_anon->outer_this = outer_this;
+    java_anon->testInputInterface = testInputInterface;
+    return java_anon;
+}
+
+static void* TestingInputSingleton_Anon5_initFields(void* java_self) {
+    TestingInputSingleton_Anon5* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+    return java_anon;
+}
+
+
+static void TestingInputSingleton_Anon6_processEvent(void* java_self, AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent) {
+    TestingInputSingleton_Anon6* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+                TestInputInterface_strafeRight(testInputInterface);
+}
+
+static void TestingInputSingleton_Anon6_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("TestingInputSingleton_Anon6", "GameInputProcessor");
+    java_register_method("TestingInputSingleton_Anon6", "processEvent", (void*) TestingInputSingleton_Anon6_processEvent);
+}
+
+static void* TestingInputSingleton_Anon6_alloc(void* outer_this, TestInputInterface* testInputInterface) {
+    TestingInputSingleton_Anon6_register();
+    TestingInputSingleton_Anon6* java_anon = java_object_alloc(sizeof(TestingInputSingleton_Anon6), "TestingInputSingleton_Anon6");
+    java_anon->outer_this = outer_this;
+    java_anon->testInputInterface = testInputInterface;
+    return java_anon;
+}
+
+static void* TestingInputSingleton_Anon6_initFields(void* java_self) {
+    TestingInputSingleton_Anon6* java_anon = java_self;
+    (void) java_anon;
+    TestingInputSingleton* this = java_anon->outer_this;
+    (void) this;
+    TestInputInterface* testInputInterface = java_anon->testInputInterface;
+    (void) testInputInterface;
+    return java_anon;
 }
 

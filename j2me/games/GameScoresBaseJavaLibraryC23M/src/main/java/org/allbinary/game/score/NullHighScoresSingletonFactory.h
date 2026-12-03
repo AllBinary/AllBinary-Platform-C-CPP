@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct HighScores HighScores;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/score/HighScores.h")
-#include "org/allbinary/game/score/HighScores.h"
-#endif
 
 typedef struct NullHighScoresSingletonFactory NullHighScoresSingletonFactory;
 struct NullHighScoresSingletonFactory {
@@ -45,6 +42,10 @@ HighScores* NullHighScoresSingletonFactory_getInstance(void);
 void NullHighScoresSingletonFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullHighScoresSingletonFactory_register(void);
+
+#if __has_include("org/allbinary/game/score/HighScores.h")
+#include "org/allbinary/game/score/HighScores.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_NULLHIGHSCORESSINGLETONFACTORY_H

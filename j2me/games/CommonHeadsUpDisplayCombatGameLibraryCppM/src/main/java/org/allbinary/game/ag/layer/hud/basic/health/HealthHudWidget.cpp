@@ -127,7 +127,7 @@ this->update();
                                     
 
 
-
+        
                         for (
     int32_t index = 0;index < this->xArray.size(); index++)
         {
@@ -196,7 +196,7 @@ this->myFontProcessor->process(graphics);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->max; index++)
         {

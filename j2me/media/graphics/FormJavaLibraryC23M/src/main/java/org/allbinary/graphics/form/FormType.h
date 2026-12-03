@@ -45,4 +45,5 @@ void FormType_staticInit(void);
 void FormType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_FORMTYPE_H

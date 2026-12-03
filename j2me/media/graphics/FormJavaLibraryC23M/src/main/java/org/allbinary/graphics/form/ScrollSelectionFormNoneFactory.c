@@ -20,6 +20,7 @@ void ScrollSelectionFormNoneFactory_register(void) {
     }
     registered = true;
     java_register_class("ScrollSelectionFormNoneFactory", nullptr);
+    java_register_method("ScrollSelectionFormNoneFactory", "<new>", (void*) ScrollSelectionFormNoneFactory_new);
 }
 
 void ScrollSelectionFormNoneFactory_init(ScrollSelectionFormNoneFactory* this) {

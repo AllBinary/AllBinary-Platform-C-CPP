@@ -20,6 +20,7 @@ void HealthVectorData_register(void) {
     }
     registered = true;
     java_register_class("HealthVectorData", nullptr);
+    java_register_method("HealthVectorData", "<new>", (void*) HealthVectorData_new);
 }
 
 void HealthVectorData_init(HealthVectorData* this) {

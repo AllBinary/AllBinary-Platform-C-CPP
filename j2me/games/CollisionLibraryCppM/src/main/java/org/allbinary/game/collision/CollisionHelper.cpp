@@ -76,7 +76,6 @@ this->sourceLayerInterface= sourceLayerInterface;
                         
                         
                         return true;
-    
 }
 
 
@@ -88,7 +87,6 @@ this->sourceLayerInterface= sourceLayerInterface;
                         
                         
                         return this->sourceLayerInterface;
-    
 }
 
 

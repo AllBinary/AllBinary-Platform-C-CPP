@@ -65,8 +65,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/AbFileInputStream.h"
+        #if __has_include("org/allbinary/logic/io/AbFileInputStream.h")
+#include "org/allbinary/logic/io/AbFileInputStream.h"
+#elif __has_include("AbFileInputStream.h")
+#include "AbFileInputStream.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbFileOutputStream.h")
 #include "org/allbinary/logic/io/AbFileOutputStream.h"
+#elif __has_include("AbFileOutputStream.h")
+#include "AbFileOutputStream.h"
+#endif
 
 Object* FileStreamFactory::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -87,7 +95,6 @@ Object* FileStreamFactory::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<FileStreamFactory*>(FileStreamFactory::SINGLETON);
-    
 }
 
 
@@ -110,8 +117,7 @@ FileStreamFactory::FileStreamFactory(){
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new AbFileInputStream(file);
-    
+                        return AbFileInputStream::createFromAbFile(file);;
 }
 
 
@@ -142,7 +148,6 @@ file->createNewFile();
                         
                         
                         return AbFileOutputStream::createFromAbFile(file);;
-    
 }
 
 

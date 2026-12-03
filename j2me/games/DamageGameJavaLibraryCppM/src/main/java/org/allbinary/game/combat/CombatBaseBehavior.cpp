@@ -80,7 +80,6 @@ this->destroyableBaseBehavior= destroyableBaseBehavior;
                         
                         
                         return this->damageableBaseBehavior;
-    
 }
 
 
@@ -92,7 +91,6 @@ this->destroyableBaseBehavior= destroyableBaseBehavior;
                         
                         
                         return this->destroyableBaseBehavior;
-    
 }
 
 
@@ -104,7 +102,6 @@ this->destroyableBaseBehavior= destroyableBaseBehavior;
                         
                         
                         return this->readyForExplosion;
-    
 }
 
 

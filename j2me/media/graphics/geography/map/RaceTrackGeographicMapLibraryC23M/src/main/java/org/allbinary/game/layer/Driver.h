@@ -27,10 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Aggression Aggression;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/game/layer/Aggression.h")
-#include "org/allbinary/game/layer/Aggression.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Driver Driver;
 struct Driver {
@@ -65,3 +66,16 @@ void Driver_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_DRIVER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_DRIVER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_DRIVER_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+#if __has_include("org/allbinary/game/layer/Aggression.h")
+#include "org/allbinary/game/layer/Aggression.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_DRIVER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -212,6 +212,15 @@
 #if __has_include("org/allbinary/view/RotationAnimation.h")
 #include "org/allbinary/view/RotationAnimation.h"
 #endif
+#if __has_include("java/util/RotationAnimation.h")
+#include "java/util/RotationAnimation.h"
+#elif __has_include("java/io/RotationAnimation.h")
+#include "java/io/RotationAnimation.h"
+#elif __has_include("java/lang/reflect/RotationAnimation.h")
+#include "java/lang/reflect/RotationAnimation.h"
+#elif __has_include("java/net/RotationAnimation.h")
+#include "java/net/RotationAnimation.h"
+#endif
 #if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
 #endif

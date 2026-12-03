@@ -40,4 +40,5 @@ static inline ArtificialIntelligenceInterface* ArtificialIntelligenceCompositeIn
 }
 
 
+
 #endif // ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCECOMPOSITEINTERFACE_H

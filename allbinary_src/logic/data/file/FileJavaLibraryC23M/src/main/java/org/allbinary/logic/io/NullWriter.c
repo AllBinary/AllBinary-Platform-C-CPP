@@ -26,6 +26,7 @@ void NullWriter_register(void) {
     }
     registered = true;
     java_register_class("NullWriter", "Writer");
+    java_register_method("NullWriter", "<new>", (void*) NullWriter_new);
     java_register_method("NullWriter", "write", (void*) NullWriter_write2_1);
     java_register_method("NullWriter", "write@2_1", (void*) NullWriter_write2_1);
     java_register_method("NullWriter", "write@4_1", (void*) NullWriter_write4_1);

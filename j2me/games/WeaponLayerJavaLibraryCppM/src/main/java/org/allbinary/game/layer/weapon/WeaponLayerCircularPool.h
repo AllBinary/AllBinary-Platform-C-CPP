@@ -56,7 +56,11 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class WeaponLayer;
+        #if !__has_include("org/allbinary/game/layer/weapon/WeaponLayer.h") && __has_include("WeaponLayer.h")
+#include "WeaponLayer.h"
+#else
+class WeaponLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,7 @@ public: WeaponLayerCircularPool();
                 //@Throws(Exception.constructor)
             
     public: WeaponLayer* getInstanceWeaponLayer(AllBinaryLayer* sourceLayerInterface, int32_t x, int32_t y, int32_t z, int32_t angle, int32_t otherAngle, WeaponProperties* weaponProperties, ScoreableInterface* scoreable);
+
 
 };
 

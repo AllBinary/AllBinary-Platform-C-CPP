@@ -65,6 +65,7 @@ class NullPaintable: public Paintable {
 
 private: NullPaintable();
 
+
 };
 
             

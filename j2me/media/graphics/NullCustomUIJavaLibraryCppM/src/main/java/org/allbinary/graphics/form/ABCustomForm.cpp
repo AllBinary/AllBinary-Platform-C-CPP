@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/CustomScreen.h"
+        #if __has_include("org/allbinary/graphics/form/CustomScreen.h")
+#include "org/allbinary/graphics/form/CustomScreen.h"
+#elif __has_include("CustomScreen.h")
+#include "CustomScreen.h"
+#endif
 
 
 ABCustomForm::ABCustomForm(std::string title, std::vector<ABCustomItem*> items, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){
@@ -75,7 +79,6 @@ ABCustomForm::ABCustomForm(std::string title, std::vector<ABCustomItem*> items, 
                         
                         
                         return {};
-    
 }
 
 
@@ -87,7 +90,6 @@ ABCustomForm::ABCustomForm(std::string title, std::vector<ABCustomItem*> items, 
                         
                         
                         return 0;
-    
 }
 
 
@@ -103,7 +105,6 @@ ABCustomForm::ABCustomForm(std::string title, std::vector<ABCustomItem*> items, 
                         
                         
                         return 0;
-    
 }
 
 
@@ -123,7 +124,6 @@ ABCustomForm::ABCustomForm(std::string title, std::vector<ABCustomItem*> items, 
                         
                         
                         return  -1;
-    
 }
 
 
@@ -143,7 +143,6 @@ ABCustomForm::ABCustomForm(std::string title, std::vector<ABCustomItem*> items, 
                         
                         
                         return ABCustomItem::getNullInstance();;
-    
 }
 
 
@@ -168,7 +167,6 @@ ABCustomForm::ABCustomForm(std::string title, std::vector<ABCustomItem*> items, 
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 

@@ -21,6 +21,7 @@ void PlatformBitmapBase_register(void) {
     }
     registered = true;
     java_register_class("PlatformBitmapBase", nullptr);
+    java_register_method("PlatformBitmapBase", "<new>", (void*) PlatformBitmapBase_new);
     java_register_method("PlatformBitmapBase", "getImage", (void*) PlatformBitmapBase_getImage);
 }
 

@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct Command Command;
 typedef struct StringUtil StringUtil;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
 
 typedef struct HighScoreCommands HighScoreCommands;
 struct HighScoreCommands {
@@ -47,6 +44,10 @@ HighScoreCommands* HighScoreCommands_getInstance(void);
 void HighScoreCommands_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoreCommands_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDS_H

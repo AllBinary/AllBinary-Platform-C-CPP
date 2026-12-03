@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/Input.h"
+        #if __has_include("org/allbinary/game/input/Input.h")
+#include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 
 Object* InputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -92,7 +96,6 @@ Object* InputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<InputFactory*>(InputFactory::instance);
-    
 }
 
 
@@ -103,7 +106,7 @@ InputFactory::InputFactory() : logUtil(LogUtil::getInstance()), commonStrings(Co
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -143,7 +146,6 @@ this->inputIntegerArray[id]= input;
                         
                         
                         return this->NO_INPUT;
-    
 
                                     }
                                 
@@ -154,7 +156,6 @@ this->inputIntegerArray[id]= input;
                         
                         
                         return this->inputIntegerArray[id];
-    
 }
 
 

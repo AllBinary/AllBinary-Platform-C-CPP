@@ -37,12 +37,6 @@ typedef struct StringUtil StringUtil;
 typedef struct Visitor Visitor;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
-#include "org/allbinary/logic/util/visitor/Visitor.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "java/lang/Boolean.h"
 
 typedef struct CommandTextItemArrayFactory CommandTextItemArrayFactory;
@@ -63,6 +57,13 @@ ABCustomItem** CommandTextItemArrayFactory_getInstance(CommandTextItemArrayFacto
 void CommandTextItemArrayFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandTextItemArrayFactory_register(void);
+
+#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
+#include "org/allbinary/logic/util/visitor/Visitor.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_COMMANDTEXTITEMARRAYFACTORY_H

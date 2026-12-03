@@ -57,7 +57,7 @@ IntPermutationVisitor* IntPermutationVisitor_new(int32_t* data) {
 void* IntPermutationVisitor_visit(IntPermutationVisitor* this, void* anyType) {
         StringMaker_delete(this->stringBuilder, 0, StringMaker_length(this->stringBuilder));
         IntPermutationVisitor_print(this, this->data, this->stringBuilder);
-        return NullUtil_getInstance()->NULL_OBJECT;
+        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
 }
 
 

@@ -74,9 +74,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#elif __has_include("RaceTrackInfo.h")
+#include "RaceTrackInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#elif __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h"
+#elif __has_include("AllBinaryTiledLayerFactoryInterface.h")
+#include "AllBinaryTiledLayerFactoryInterface.h"
+#endif
 
 
 BasicGeographicMapFactory::BasicGeographicMapFactory() {
@@ -92,7 +104,6 @@ BasicGeographicMapFactory::BasicGeographicMapFactory() {
                         
                         
                         return new BasicGeographicMap(SmallIntegerSingletonFactory::getInstance()->getAt(JavaBoxes::value<int32_t>(raceTrackInfo->getId()) +100 +1), raceTrackInfo->getName(), raceTrackData->getCellTypeIdToGeographicMapCellTypeArray(), tiledLayerFactoryInterface->getMiniInstance(raceTrackData), BasicColorFactory::getInstance()->CLEAR_COLOR, BasicColorFactory::getInstance()->CLEAR_COLOR, geographicMapCellPositionFactoryInterface, new GeographicMapCellPositionBaseFactory(), geographicMapCellTypeFactory);
-    
 }
 
 

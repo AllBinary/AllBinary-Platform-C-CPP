@@ -56,7 +56,11 @@ class ViewPosition;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#if !__has_include("org/allbinary/layer/AllBinaryLayer.h") && __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#else
 class AllBinaryLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

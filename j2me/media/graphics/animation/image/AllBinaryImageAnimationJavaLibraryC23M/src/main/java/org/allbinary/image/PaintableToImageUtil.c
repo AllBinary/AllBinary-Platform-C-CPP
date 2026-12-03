@@ -37,6 +37,7 @@ void PaintableToImageUtil_register(void) {
     }
     registered = true;
     java_register_class("PaintableToImageUtil", nullptr);
+    java_register_method("PaintableToImageUtil", "<new>", (void*) PaintableToImageUtil_new);
 }
 
 void PaintableToImageUtil_init(PaintableToImageUtil* this) {

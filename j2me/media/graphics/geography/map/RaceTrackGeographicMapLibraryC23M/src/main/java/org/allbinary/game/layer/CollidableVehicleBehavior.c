@@ -34,29 +34,14 @@
 #if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
 #include "org/allbinary/game/layer/special/VelocityProperties.h"
 #endif
-#if __has_include("org/allbinary/game/layer/VelocityProperties.h")
-#include "org/allbinary/game/layer/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/pickup/VelocityProperties.h")
-#include "org/allbinary/game/layer/pickup/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/VelocityProperties.h")
-#include "org/allbinary/logic/communication/log/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
-#include "org/allbinary/game/layer/special/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
-#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
 #endif
 #if __has_include("org/allbinary/game/layer/VelocityProperties.h")
 #include "org/allbinary/game/layer/VelocityProperties.h"
@@ -82,29 +67,14 @@
 #if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
 #include "org/allbinary/game/layer/special/VelocityProperties.h"
 #endif
-#if __has_include("org/allbinary/game/layer/VelocityProperties.h")
-#include "org/allbinary/game/layer/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/pickup/VelocityProperties.h")
-#include "org/allbinary/game/layer/pickup/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/VelocityProperties.h")
-#include "org/allbinary/logic/communication/log/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
-#include "org/allbinary/game/layer/special/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
-#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
 #endif
 #if __has_include("org/allbinary/game/layer/VelocityProperties.h")
 #include "org/allbinary/game/layer/VelocityProperties.h"
@@ -130,29 +100,14 @@
 #if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
 #include "org/allbinary/game/layer/special/VelocityProperties.h"
 #endif
-#if __has_include("org/allbinary/game/layer/VelocityProperties.h")
-#include "org/allbinary/game/layer/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/pickup/VelocityProperties.h")
-#include "org/allbinary/game/layer/pickup/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/VelocityProperties.h")
-#include "org/allbinary/logic/communication/log/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
-#include "org/allbinary/game/collision/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
-#include "org/allbinary/game/layer/special/VelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
-#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
 #endif
 #if __has_include("org/allbinary/game/layer/VelocityProperties.h")
 #include "org/allbinary/game/layer/VelocityProperties.h"
@@ -178,6 +133,15 @@
 #if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
 #include "org/allbinary/game/layer/special/VelocityProperties.h"
 #endif
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
+#endif
 #if __has_include("org/allbinary/game/layer/VelocityProperties.h")
 #include "org/allbinary/game/layer/VelocityProperties.h"
 #endif
@@ -201,6 +165,114 @@
 #endif
 #if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
 #include "org/allbinary/game/layer/special/VelocityProperties.h"
+#endif
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VelocityProperties.h")
+#include "org/allbinary/game/layer/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/VelocityProperties.h")
+#include "org/allbinary/game/layer/pickup/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/VelocityProperties.h")
+#include "org/allbinary/logic/communication/log/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
+#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
+#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#endif
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VelocityProperties.h")
+#include "org/allbinary/game/layer/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/VelocityProperties.h")
+#include "org/allbinary/game/layer/pickup/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/VelocityProperties.h")
+#include "org/allbinary/logic/communication/log/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
+#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
+#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#endif
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VelocityProperties.h")
+#include "org/allbinary/game/layer/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/VelocityProperties.h")
+#include "org/allbinary/game/layer/pickup/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/VelocityProperties.h")
+#include "org/allbinary/logic/communication/log/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/collision/VelocityProperties.h")
+#include "org/allbinary/game/collision/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
+#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/VelocityProperties.h")
+#include "org/allbinary/game/layer/special/VelocityProperties.h"
+#endif
+#if __has_include("java/util/VelocityProperties.h")
+#include "java/util/VelocityProperties.h"
+#elif __has_include("java/io/VelocityProperties.h")
+#include "java/io/VelocityProperties.h"
+#elif __has_include("java/lang/reflect/VelocityProperties.h")
+#include "java/lang/reflect/VelocityProperties.h"
+#elif __has_include("java/net/VelocityProperties.h")
+#include "java/net/VelocityProperties.h"
 #endif
 
 
@@ -276,8 +348,8 @@ void CollidableVehicleBehavior_collideVehicle(CollidableVehicleBehavior* this, C
         VehiclePropertiesCompositeInterface* ownerVehicleLayerInterface = (((VehiclePropertiesCompositeInterface*) ownerLayer));
         VehicleProperties* ownerVehicleProperties = VehiclePropertiesCompositeInterface_getVehicleProperties(ownerVehicleLayerInterface);
         VehicleProperties* vehicleProperties = VehiclePropertiesCompositeInterface_getVehicleProperties(vehiclePropertiesCompositeInterface);
-        int64_t impactVelocityX = JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(VehicleProperties_getVelocityProperties(ownerVehicleProperties)), getUnscaled) - JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(VehicleProperties_getVelocityProperties(vehicleProperties)), getUnscaled);
-        int64_t impactVelocityY = JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(VehicleProperties_getVelocityProperties(ownerVehicleProperties)), getUnscaled) - JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(VehicleProperties_getVelocityProperties(vehicleProperties)), getUnscaled);
+        int64_t impactVelocityX = ((int64_t) (intptr_t) JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(VehicleProperties_getVelocityProperties(ownerVehicleProperties)), getUnscaled) - JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(VehicleProperties_getVelocityProperties(vehicleProperties)), getUnscaled));
+        int64_t impactVelocityY = ((int64_t) (intptr_t) JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(VehicleProperties_getVelocityProperties(ownerVehicleProperties)), getUnscaled) - JAVA_CALL(VelocityProperties_getVelocityYBasicDecimalP(VehicleProperties_getVelocityProperties(vehicleProperties)), getUnscaled));
         if (impactVelocityX != 0LL) {
             this->halfImpactVelocityX = (impactVelocityX >> 1);
             JAVA_CALL(VelocityProperties_getVelocityXBasicDecimalP(VehicleProperties_getVelocityProperties(ownerVehicleProperties)), addlong, this->halfImpactVelocityX);

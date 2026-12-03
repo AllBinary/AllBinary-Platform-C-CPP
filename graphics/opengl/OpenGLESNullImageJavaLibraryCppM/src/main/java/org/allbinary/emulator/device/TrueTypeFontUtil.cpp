@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+        #if __has_include("org/allbinary/emulator/device/TrueTypeFontUtilBase.h")
+#include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+#elif __has_include("TrueTypeFontUtilBase.h")
+#include "TrueTypeFontUtilBase.h"
+#endif
 
 auto TrueTypeFontUtil::instance_owner() -> TrueTypeFontUtil* { static std::unique_ptr<TrueTypeFontUtil> value(new TrueTypeFontUtil()); return value.get(); }
 TrueTypeFontUtil* TrueTypeFontUtil::instance = TrueTypeFontUtil::instance_owner();
@@ -81,7 +85,6 @@ TrueTypeFontUtil* TrueTypeFontUtil::instance = TrueTypeFontUtil::instance_owner(
                         
                         
                         return TrueTypeFontUtil::instance;
-    
 }
 
 

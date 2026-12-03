@@ -58,47 +58,14 @@
 #if __has_include("org/allbinary/logic/math/Animation.h")
 #include "org/allbinary/logic/math/Animation.h"
 #endif
-#if __has_include("org/allbinary/game/layer/building/Health.h")
-#include "org/allbinary/game/layer/building/Health.h"
-#endif
-#if __has_include("javax/microedition/lcdui/Health.h")
-#include "javax/microedition/lcdui/Health.h"
-#endif
-#if __has_include("javax/microedition/lcdui/Health.h")
-#include "javax/microedition/lcdui/Health.h"
-#endif
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/Health.h")
-#include "org/allbinary/game/ag/layer/hud/basic/Health.h"
-#endif
-#if __has_include("org/allbinary/game/ag/layer/hud/basic/Health.h")
-#include "org/allbinary/game/ag/layer/hud/basic/Health.h"
-#endif
-#if __has_include("org/allbinary/game/layer/Health.h")
-#include "org/allbinary/game/layer/Health.h"
-#endif
-#if __has_include("org/allbinary/string/Health.h")
-#include "org/allbinary/string/Health.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/Health.h")
-#include "org/allbinary/logic/communication/log/Health.h"
-#endif
-#if __has_include("org/allbinary/game/graphics/hud/Health.h")
-#include "org/allbinary/game/graphics/hud/Health.h"
-#endif
-#if __has_include("org/allbinary/game/layer/Health.h")
-#include "org/allbinary/game/layer/Health.h"
-#endif
-#if __has_include("org/allbinary/game/layer/Health.h")
-#include "org/allbinary/game/layer/Health.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/Health.h")
-#include "org/allbinary/graphics/color/Health.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/Health.h")
-#include "org/allbinary/graphics/font/Health.h"
-#endif
-#if __has_include("org/allbinary/logic/math/Health.h")
-#include "org/allbinary/logic/math/Health.h"
+#if __has_include("java/util/Animation.h")
+#include "java/util/Animation.h"
+#elif __has_include("java/io/Animation.h")
+#include "java/io/Animation.h"
+#elif __has_include("java/lang/reflect/Animation.h")
+#include "java/lang/reflect/Animation.h"
+#elif __has_include("java/net/Animation.h")
+#include "java/net/Animation.h"
 #endif
 #if __has_include("org/allbinary/game/layer/building/Health.h")
 #include "org/allbinary/game/layer/building/Health.h"
@@ -141,6 +108,66 @@
 #endif
 #if __has_include("org/allbinary/logic/math/Health.h")
 #include "org/allbinary/logic/math/Health.h"
+#endif
+#if __has_include("java/util/Health.h")
+#include "java/util/Health.h"
+#elif __has_include("java/io/Health.h")
+#include "java/io/Health.h"
+#elif __has_include("java/lang/reflect/Health.h")
+#include "java/lang/reflect/Health.h"
+#elif __has_include("java/net/Health.h")
+#include "java/net/Health.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/Health.h")
+#include "org/allbinary/game/layer/building/Health.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Health.h")
+#include "javax/microedition/lcdui/Health.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Health.h")
+#include "javax/microedition/lcdui/Health.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/Health.h")
+#include "org/allbinary/game/ag/layer/hud/basic/Health.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/Health.h")
+#include "org/allbinary/game/ag/layer/hud/basic/Health.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Health.h")
+#include "org/allbinary/game/layer/Health.h"
+#endif
+#if __has_include("org/allbinary/string/Health.h")
+#include "org/allbinary/string/Health.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/Health.h")
+#include "org/allbinary/logic/communication/log/Health.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/Health.h")
+#include "org/allbinary/game/graphics/hud/Health.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Health.h")
+#include "org/allbinary/game/layer/Health.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Health.h")
+#include "org/allbinary/game/layer/Health.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/Health.h")
+#include "org/allbinary/graphics/color/Health.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/Health.h")
+#include "org/allbinary/graphics/font/Health.h"
+#endif
+#if __has_include("org/allbinary/logic/math/Health.h")
+#include "org/allbinary/logic/math/Health.h"
+#endif
+#if __has_include("java/util/Health.h")
+#include "java/util/Health.h"
+#elif __has_include("java/io/Health.h")
+#include "java/io/Health.h"
+#elif __has_include("java/lang/reflect/Health.h")
+#include "java/lang/reflect/Health.h"
+#elif __has_include("java/net/Health.h")
+#include "java/net/Health.h"
 #endif
 
 
@@ -330,7 +357,7 @@ static void BuildingNumberHud_initFields(BuildingNumberHud* this) {
 
     void BuildingNumberHud_init(BuildingNumberHud* this, const char* label, int32_t maximum, BasicHudFactory* basicHudFactory, BasicColor* basicColor, int32_t baseTextX, int32_t baseY, int32_t row, int32_t prefixLength, bool positionBeforeMeasurement) {
     BuildingNumberHud_register();
-            SelectionHudPaintable_init(&this->base, label, maximum, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor);
+            NumberStringHud_init(&this->base, label, maximum, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor);
             BuildingNumberHud_initFields(this);
             this->baseTextX = baseTextX;
             this->baseY = baseY;
@@ -348,13 +375,13 @@ static void BuildingNumberHud_initFields(BuildingNumberHud* this) {
 
     void BuildingNumberHud_updateMeasurement(BuildingNumberHud* this, Graphics* graphics) {
             if (!this->positionBeforeMeasurement) {
-                SelectionHudPaintable_updateMeasurement((&this->base), graphics);
+                NumberStringHud_updateMeasurement((&this->base), graphics);
             }
             Font* font = Graphics_getFont(graphics);
             this->base.updateMaxWidth = this->baseTextX + this->prefixLength * Font_getHeight(font);
             this->base.updateMaxHeight = this->baseY + this->row * Font_getHeight(font);
             if (this->positionBeforeMeasurement) {
-                SelectionHudPaintable_updateMeasurement((&this->base), graphics);
+                NumberStringHud_updateMeasurement((&this->base), graphics);
             }
     }
 

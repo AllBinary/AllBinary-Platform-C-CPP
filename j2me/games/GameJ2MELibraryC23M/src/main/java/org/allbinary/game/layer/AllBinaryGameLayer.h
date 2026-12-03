@@ -48,23 +48,8 @@ typedef struct BasicArrayListD BasicArrayListD;
 typedef struct ViewPositionBase ViewPositionBase;
 typedef struct ViewPositionEvent ViewPositionEvent;
 typedef struct ViewPositionEventListenerInterface ViewPositionEventListenerInterface;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
-#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/view/event/ViewPositionEventListenerInterface.h"
 
 typedef struct AllBinaryGameLayer AllBinaryGameLayer;
@@ -267,6 +252,22 @@ void AllBinaryGameLayer_setHeight(AllBinaryGameLayer* this, int32_t height);
 void AllBinaryGameLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryGameLayer_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
+#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

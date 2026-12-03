@@ -74,7 +74,6 @@ NullRecordFilter* NullRecordFilter::NULL_RECORD_FILTER = NullRecordFilter::NULL_
                         
                         
                         return true;
-    
 }
 
 

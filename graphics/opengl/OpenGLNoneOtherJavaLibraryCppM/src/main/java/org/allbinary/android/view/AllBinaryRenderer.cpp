@@ -71,7 +71,6 @@ AllBinaryRenderer* AllBinaryRenderer::instance = AllBinaryRenderer::instance_own
                         
                         
                         return AllBinaryRenderer::instance;
-    
 }
 
 

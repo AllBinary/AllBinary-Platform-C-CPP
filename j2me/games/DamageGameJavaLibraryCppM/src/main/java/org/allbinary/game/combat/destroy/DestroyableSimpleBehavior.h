@@ -52,7 +52,11 @@ class CollidableCompositeLayer;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
+#if !__has_include("org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h") && __has_include("DestroyedLayerProcessor.h")
+#include "DestroyedLayerProcessor.h"
+#else
 class DestroyedLayerProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,7 @@ public: DestroyableSimpleBehavior(CollidableCompositeLayer* ownerLayer);
     public: bool isDestroyed();
 
     public: void setDestroyed(bool destroyed);
+
 
 };
 

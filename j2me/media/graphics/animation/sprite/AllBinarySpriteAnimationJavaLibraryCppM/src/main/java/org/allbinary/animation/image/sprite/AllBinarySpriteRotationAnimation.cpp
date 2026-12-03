@@ -73,7 +73,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h")
+#include "org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h"
+#elif __has_include("HackRotationSpriteIndexedAnimation.h")
+#include "HackRotationSpriteIndexedAnimation.h"
+#endif
 
 
 AllBinarySpriteRotationAnimation::AllBinarySpriteRotationAnimation(Sprite* sprite, Image* image, AnimationBehavior* animationBehavior) : HackRotationSpriteIndexedAnimation(sprite, image, AngleInfo::getInstance((AngleFactory::getInstance()->TOTAL_ANGLE /sprite->getRawFrameCount())), animationBehavior){

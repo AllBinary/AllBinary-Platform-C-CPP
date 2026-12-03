@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+        #if __has_include("org/allbinary/game/input/LayerPositionFinderInterface.h")
+#include "org/allbinary/game/input/LayerPositionFinderInterface.h"
+#elif __has_include("LayerPositionFinderInterface.h")
+#include "LayerPositionFinderInterface.h"
+#endif
 
 auto RTSGameLayerPositionFinder::instance_owner() -> RTSGameLayerPositionFinder* { static std::unique_ptr<RTSGameLayerPositionFinder> value(new RTSGameLayerPositionFinder()); return value.get(); }
 RTSGameLayerPositionFinder* RTSGameLayerPositionFinder::instance = RTSGameLayerPositionFinder::instance_owner();
@@ -76,7 +80,6 @@ RTSGameLayerPositionFinder* RTSGameLayerPositionFinder::instance = RTSGameLayerP
                         
                         
                         return RTSGameLayerPositionFinder::instance;
-    
 }
 
 
@@ -92,7 +95,6 @@ RTSGameLayerPositionFinder::RTSGameLayerPositionFinder(){
                         
                         
                         return DropCellPositionHistory::getInstance()->getLayerInterface(geographicMapCellPosition);;
-    
 }
 
 

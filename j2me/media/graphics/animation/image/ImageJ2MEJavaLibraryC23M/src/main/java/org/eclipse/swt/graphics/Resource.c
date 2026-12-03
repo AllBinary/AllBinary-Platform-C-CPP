@@ -20,6 +20,7 @@ void Resource_register(void) {
     }
     registered = true;
     java_register_class("Resource", nullptr);
+    java_register_method("Resource", "<new>", (void*) Resource_new);
     java_register_method("Resource", "dispose", (void*) Resource_dispose);
     java_register_method("Resource", "isDisposed", (void*) Resource_isDisposed);
 }

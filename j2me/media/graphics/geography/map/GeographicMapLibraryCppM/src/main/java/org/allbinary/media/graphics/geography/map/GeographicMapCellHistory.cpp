@@ -111,8 +111,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#elif __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#endif
 
 std::vector<GeographicMapCellHistory*> GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = {};
 
@@ -145,7 +153,6 @@ this->myFontProcessor= MyFontProcessor::getInstance();
                         
                         
                         return this->totalVisited;
-    
 }
 
 
@@ -157,7 +164,6 @@ this->myFontProcessor= MyFontProcessor::getInstance();
                         
                         
                         return this->getSize() -this->totalVisited;
-    
 }
 
 
@@ -169,7 +175,6 @@ this->myFontProcessor= MyFontProcessor::getInstance();
                         
                         
                         return this->list->size();;
-    
 }
 
 
@@ -187,7 +192,7 @@ this->visitedList->ensureCapacity(size);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -223,7 +228,6 @@ this->visitedList->add(this->booleanFactory->FALSE);
                         
                         
                         return this->list;
-    
 }
 
 
@@ -235,7 +239,6 @@ this->visitedList->add(this->booleanFactory->FALSE);
                         
                         
                         return this->visitedList;
-    
 }
 
 
@@ -257,7 +260,6 @@ this->visitedList->add(this->booleanFactory->FALSE);
                         
                         
                         return dynamic_cast<GeographicMapCellPosition*>(localList->get(index +1));
-    
 
                                     }
                                 
@@ -268,7 +270,6 @@ this->visitedList->add(this->booleanFactory->FALSE);
                         
                         
                         return geographicMapCellPosition;
-    
 }
 
 
@@ -288,7 +289,7 @@ this->visitedList->add(this->booleanFactory->FALSE);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -305,7 +306,6 @@ value= JavaBoxes::unbox<bool>(this->visitedList->get(index));
                         
                         
                         return dynamic_cast<GeographicMapCellPosition*>(localList->get(index));
-    
 
                                     }
                                 
@@ -318,7 +318,6 @@ value= JavaBoxes::unbox<bool>(this->visitedList->get(index));
                         
                         
                         return dynamic_cast<GeographicMapCellPosition*>(localList->get(0));
-    
 }
 
 
@@ -335,7 +334,7 @@ value= JavaBoxes::unbox<bool>(this->visitedList->get(index));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -352,7 +351,6 @@ value= JavaBoxes::unbox<bool>(this->visitedList->get(index));
                         
                         
                         return index;
-    
 
                                     }
                                 
@@ -365,7 +363,6 @@ value= JavaBoxes::unbox<bool>(this->visitedList->get(index));
                         
                         
                         return 0;
-    
 }
 
 
@@ -385,7 +382,7 @@ value= JavaBoxes::unbox<bool>(this->visitedList->get(index));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -409,7 +406,6 @@ geographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(pathList->ge
                         
                         
                         return inPathButNotTrackedList;
-    
 }
 
 
@@ -435,7 +431,6 @@ geographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(pathList->ge
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -453,7 +448,6 @@ geographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(pathList->ge
                         
                         
                         return false;
-    
 }
 
 
@@ -488,7 +482,6 @@ this->totalVisited++;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -506,7 +499,6 @@ this->totalVisited++;
                         
                         
                         return false;
-    
 }
 
 
@@ -524,7 +516,6 @@ this->totalVisited++;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -536,7 +527,6 @@ this->totalVisited++;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -557,7 +547,6 @@ this->totalVisited++;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -569,7 +558,6 @@ this->totalVisited++;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -599,7 +587,6 @@ this->totalVisited++;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -611,7 +598,6 @@ this->totalVisited++;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -633,7 +619,7 @@ this->totalVisited++;
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -692,7 +678,7 @@ graphics->setColor(this->RED);
 
 
 
-
+        
                         for (
     int32_t index = size;--index >= 0; )
         {

@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/life/LifeInterface.h"
+        #if __has_include("org/allbinary/game/ag/life/LifeInterface.h")
+#include "org/allbinary/game/ag/life/LifeInterface.h"
+#elif __has_include("LifeInterface.h")
+#include "LifeInterface.h"
+#endif
 
 
     auto Life::createLife() -> Life*{
@@ -71,7 +75,6 @@
                         
                         
                         return new Life(0, 0);
-    
 
                 //: 
 } catch(Exception& e) 
@@ -117,7 +120,6 @@ this->startLives= lives;
                         
                         
                         return this->lives;
-    
 }
 
 
@@ -171,7 +173,6 @@ this->lives= this->startLives;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -183,7 +184,6 @@ this->lives= this->startLives;
                         
                         
                         return true;
-    
 
                         }
                             
@@ -198,7 +198,6 @@ this->lives= this->startLives;
                         
                         
                         return this->maxlives;
-    
 }
 
 
@@ -214,7 +213,6 @@ this->lives= this->startLives;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -226,7 +224,6 @@ this->lives= this->startLives;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -267,7 +264,6 @@ this->lives= this->startLives;
                         
                         
                         return this->startLives;
-    
 }
 
 

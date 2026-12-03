@@ -25,6 +25,7 @@ void ShaderInitializer_register(void) {
     }
     registered = true;
     java_register_class("ShaderInitializer", nullptr);
+    java_register_method("ShaderInitializer", "<new>", (void*) ShaderInitializer_new);
     java_register_method("ShaderInitializer", "init", (void*) ShaderInitializer_initMethod);
 }
 

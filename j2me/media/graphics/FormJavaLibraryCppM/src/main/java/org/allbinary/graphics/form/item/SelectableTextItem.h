@@ -53,7 +53,11 @@ class BasicColor;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/item/ABTextItem.h"
+#if !__has_include("org/allbinary/graphics/form/item/ABStringComponent.h") && __has_include("ABStringComponent.h")
+#include "ABStringComponent.h"
+#else
 class ABStringComponent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -66,6 +70,7 @@ public: SelectableTextItem(std::string label, int32_t layout, std::string altTex
     public: bool isFocusable();
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+
 
 };
 

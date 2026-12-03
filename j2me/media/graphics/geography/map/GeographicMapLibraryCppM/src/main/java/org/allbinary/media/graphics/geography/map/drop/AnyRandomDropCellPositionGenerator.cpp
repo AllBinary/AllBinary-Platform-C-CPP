@@ -86,7 +86,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h")
+#include "org/allbinary/media/graphics/geography/map/drop/BaseDropCellPositionGenerator.h"
+#elif __has_include("BaseDropCellPositionGenerator.h")
+#include "BaseDropCellPositionGenerator.h"
+#endif
 
 
 AnyRandomDropCellPositionGenerator::AnyRandomDropCellPositionGenerator() : list(new BasicArrayListD()), geographicMapInterface(NullUtil::getInstance()->NULL_OBJECT) {
@@ -95,7 +99,7 @@ AnyRandomDropCellPositionGenerator::AnyRandomDropCellPositionGenerator() : list(
                 //@Throws(Exception.constructor)
             
     auto AnyRandomDropCellPositionGenerator::update(AllBinaryGameLayerManager* allBinaryGameLayerManager, BasicGeographicMap* geographicMapInterface) -> void{
-this->geographicMapInterface= geographicMapInterface;
+this->geographicMapInterface= JavaBoxes::toObject(geographicMapInterface);
     
 
     BasicGeographicMapCellPositionFactory* basicGeographicMapCellPositionFactory = geographicMapInterface->getGeographicMapCellPositionFactory();;
@@ -121,7 +125,7 @@ this->geographicMapInterface= geographicMapInterface;
 
 
 
-
+        
                         for (
     int32_t index = total;--index >= 0; )
         {

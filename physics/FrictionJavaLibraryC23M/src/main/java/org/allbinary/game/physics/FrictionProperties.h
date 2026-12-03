@@ -48,4 +48,5 @@ void FrictionProperties_staticInit(void);
 void FrictionProperties_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PHYSICS_FRICTIONPROPERTIES_H

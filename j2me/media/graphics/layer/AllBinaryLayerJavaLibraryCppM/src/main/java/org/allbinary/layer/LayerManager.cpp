@@ -66,9 +66,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/LayerManagerLoggingBase.h"
+        #if __has_include("org/allbinary/layer/LayerManagerLoggingBase.h")
+#include "org/allbinary/layer/LayerManagerLoggingBase.h"
+#elif __has_include("LayerManagerLoggingBase.h")
+#include "LayerManagerLoggingBase.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/Layer.h")
 #include "org/allbinary/layer/Layer.h"
+#elif __has_include("Layer.h")
+#include "Layer.h"
+#endif
 
 
 LayerManager::LayerManager(LayerManagerLoggingBase* layerManagerLogging) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), systemWrapper(ABSystemWrapper::getInstance()), tsUtil(TsUtil::getInstance()), list(new BasicArrayListD()), anyType(new SynchObject()){
@@ -87,7 +99,6 @@ this->layerManagerLogging= layerManagerLogging;
                         
                         
                         return this->list->contains(layerInterface);;
-    
 }
 
 
@@ -110,7 +121,7 @@ this->layerManagerLogging= layerManagerLogging;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -129,7 +140,6 @@ nextLayerInterface= dynamic_cast<AllBinaryLayer*>(this->list->get(index));
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -155,7 +165,7 @@ this->list->add(layerInterface);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -174,7 +184,6 @@ nextLayerInterface= dynamic_cast<AllBinaryLayer*>(this->list->get(index));
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -235,7 +244,6 @@ this->layerManagerLogging->removeResult(this, layerInterface, result);
                         
                         
                         return dynamic_cast<Layer*>(this->list->objectArray[index]);
-    
 }
 
 
@@ -247,7 +255,6 @@ this->layerManagerLogging->removeResult(this, layerInterface, result);
                         
                         
                         return this->list->size();;
-    
 }
 
 
@@ -288,7 +295,7 @@ this->tsUtil->gc();
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

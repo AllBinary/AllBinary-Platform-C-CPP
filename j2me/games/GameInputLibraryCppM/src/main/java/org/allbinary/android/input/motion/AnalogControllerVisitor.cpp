@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/android/input/motion/AnalogLocationInputProcessor.h"
+        #if __has_include("org/allbinary/android/input/motion/AnalogLocationInputProcessor.h")
+#include "org/allbinary/android/input/motion/AnalogLocationInputProcessor.h"
+#elif __has_include("AnalogLocationInputProcessor.h")
+#include "AnalogLocationInputProcessor.h"
+#endif
 
 
 AnalogControllerVisitor::AnalogControllerVisitor() {

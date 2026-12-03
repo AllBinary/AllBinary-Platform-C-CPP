@@ -76,7 +76,7 @@ void PaintableForm_init(PaintableForm* this, const char* title, ABCustomItem** i
     PaintableForm_register();
         ABCustomForm_init(&this->base, title, items, backgroundBasicColor, foregroundBasicColor);
         PaintableForm_initFields(this);
-        ABCustomForm_setSelectedIndex(this, 0);
+        ABCustomForm_setSelectedIndex((void*) this, 0);
 }
 
 PaintableForm* PaintableForm_new(const char* title, ABCustomItem** items, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) {

@@ -83,7 +83,6 @@ GameLayerUtil::GameLayerUtil(){
                         
                         
                         return GameLayerUtil::isInside(viewPosition->getX(), viewPosition->getY(), viewPosition->getX2(), viewPosition->getY2(), 0, 0, displayInfo->getLastWidth(), displayInfo->getLastHeight());;
-    
 }
 
 
@@ -99,7 +98,6 @@ GameLayerUtil::GameLayerUtil(){
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -111,7 +109,6 @@ GameLayerUtil::GameLayerUtil(){
                         
                         
                         return false;
-    
 
                         }
                             

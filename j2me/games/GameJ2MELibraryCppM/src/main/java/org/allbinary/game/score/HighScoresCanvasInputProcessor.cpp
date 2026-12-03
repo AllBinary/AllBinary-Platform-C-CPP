@@ -131,7 +131,6 @@ this->update();
                         
                         
                         return this->highScoresCanvas;
-    
 }
 
 

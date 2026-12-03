@@ -39,13 +39,7 @@ typedef struct BouncyCastleProvider BouncyCastleProvider;
 #include "javax/crypto/Cipher.h"
 #include "javax/crypto/SecretKey.h"
 #include "javax/crypto/SecretKeyFactory.h"
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
 #include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
-#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h")
-#include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
-#endif
 
 typedef struct AbCrypt AbCrypt;
 struct AbCrypt {
@@ -71,6 +65,13 @@ int8_t* AbCrypt_decrypt(AbCrypt* this, int8_t* array);
 void AbCrypt_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbCrypt_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h")
+#include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_ABCRYPT_H

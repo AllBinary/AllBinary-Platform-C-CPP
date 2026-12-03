@@ -152,6 +152,7 @@ public: BuildingRTSFormInput(std::vector<Group*> groupInterface, bool isUnitProd
 
     private: bool isSurroundingCellsOffMap(RTSLayer* layerInterface);
 
+
 };
 
             

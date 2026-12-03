@@ -52,8 +52,8 @@ void DefaultGameInitializationListener_init(DefaultGameInitializationListener* t
     DefaultGameInitializationListener_register();
     DefaultGameInitializationListener_initFields(this);
         GameInitializedEventHandler* gameInitializedEventHandler = GameInitializedEventHandler_getInstance();
-        GameInitializedEventHandler_removeAllListeners(gameInitializedEventHandler);
-        GameInitializedEventHandler_addListenerInterface(gameInitializedEventHandler, ((GameInitializedListenerInterface*) this));
+        BasicEventHandler_removeAllListeners(gameInitializedEventHandler);
+        BasicEventHandler_addListenerInterface(gameInitializedEventHandler, ((GameInitializedListenerInterface*) this));
 }
 
 DefaultGameInitializationListener* DefaultGameInitializationListener_new(void) {

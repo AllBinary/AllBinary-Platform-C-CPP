@@ -31,16 +31,14 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct LayerDistanceUtil LayerDistanceUtil;
 typedef struct PriorityRunnable PriorityRunnable;
 typedef struct RunnableInterface RunnableInterface;
-#if __has_include("org/allbinary/math/LayerDistanceUtil.h")
-#include "org/allbinary/math/LayerDistanceUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/thread/PriorityRunnable.h"
 #include "org/allbinary/thread/RunnableInterface.h"
 #include "java/lang/Integer.h"
 #include "java/lang/Thread.h"
-#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
-#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WaypointPathRunnableBase WaypointPathRunnableBase;
 struct WaypointPathRunnableBase {
@@ -85,3 +83,22 @@ void WaypointPathRunnableBase_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLEBASE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLEBASE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLEBASE_H_AFTER_STRUCT
+
+#include "org/allbinary/thread/PriorityRunnable.h"
+#include "org/allbinary/thread/RunnableInterface.h"
+#include "java/lang/Integer.h"
+#include "java/lang/Thread.h"
+
+#if __has_include("org/allbinary/math/LayerDistanceUtil.h")
+#include "org/allbinary/math/LayerDistanceUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLEBASE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

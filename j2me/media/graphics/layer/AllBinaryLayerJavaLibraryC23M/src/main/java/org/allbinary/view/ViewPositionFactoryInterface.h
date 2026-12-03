@@ -40,4 +40,5 @@ static inline ViewPositionBase* ViewPositionFactoryInterface_getInstance(void* t
 }
 
 
+
 #endif // ORG_ALLBINARY_VIEW_VIEWPOSITIONFACTORYINTERFACE_H

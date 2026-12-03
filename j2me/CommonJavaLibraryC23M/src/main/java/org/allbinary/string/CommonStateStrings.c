@@ -21,6 +21,7 @@ void CommonStateStrings_register(void) {
     }
     registered = true;
     java_register_class("CommonStateStrings", nullptr);
+    java_register_method("CommonStateStrings", "<new>", (void*) CommonStateStrings_new);
 }
 
 static void CommonStateStrings_initFields(CommonStateStrings* this) {

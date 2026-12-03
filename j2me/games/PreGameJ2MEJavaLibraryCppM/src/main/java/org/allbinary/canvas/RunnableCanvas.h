@@ -70,8 +70,16 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Processor;
+        #if !__has_include("org/allbinary/canvas/Processor.h") && __has_include("Processor.h")
+#include "Processor.h"
+#else
+class Processor;
+#endif
+#if !__has_include("org/allbinary/canvas/RunnableCanvasRefreshHelper.h") && __has_include("RunnableCanvasRefreshHelper.h")
+#include "RunnableCanvasRefreshHelper.h"
+#else
 class RunnableCanvasRefreshHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -179,6 +187,9 @@ public: RunnableCanvas(CommandListener* commandListener, BasicArrayList* childNa
 
     public: int32_t getType();
 
+
+    public: using MyCanvas::showNotify;
+    public: using MyCanvas::waitOnNotify;
 };
 
             

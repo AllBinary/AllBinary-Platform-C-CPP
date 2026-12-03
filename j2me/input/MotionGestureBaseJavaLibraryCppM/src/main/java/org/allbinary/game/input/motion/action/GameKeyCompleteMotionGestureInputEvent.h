@@ -60,7 +60,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameKeyCompleteMotionGestureInputEventFactory;
+        #if !__has_include("org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEventFactory.h") && __has_include("GameKeyCompleteMotionGestureInputEventFactory.h")
+#include "GameKeyCompleteMotionGestureInputEventFactory.h"
+#else
+class GameKeyCompleteMotionGestureInputEventFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -91,6 +95,7 @@ public: GameKeyCompleteMotionGestureInputEvent(std::string name, MotionGestureIn
     /*protected*/ public: void setGameKey(GameKey* gameKey);
 
     public: GameKey* getGameKey();
+
 
 };
 

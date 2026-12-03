@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
+        #if __has_include("org/allbinary/graphics/opengles/shader/ShaderUpdater.h")
+#include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
+#elif __has_include("ShaderUpdater.h")
+#include "ShaderUpdater.h"
+#endif
 
 auto CompositeShaderUpdater::instanceC_owner() -> CompositeShaderUpdater* { static std::unique_ptr<CompositeShaderUpdater> value(new CompositeShaderUpdater(StringUtil::getInstance()->getArrayInstance(), StringUtil::getInstance()->getArrayInstance(), StringUtil::getInstance()->getArrayInstance(), NullUtil::getInstance()->NULL_INT_ARRAY)); return value.get(); }
 CompositeShaderUpdater* CompositeShaderUpdater::instanceC = CompositeShaderUpdater::instanceC_owner();
@@ -82,7 +86,6 @@ CompositeShaderUpdater* CompositeShaderUpdater::instanceC = CompositeShaderUpdat
                         
                         
                         return CompositeShaderUpdater::instanceC;
-    
 }
 
 

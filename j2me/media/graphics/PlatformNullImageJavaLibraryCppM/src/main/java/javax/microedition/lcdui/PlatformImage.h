@@ -57,9 +57,21 @@ class NullUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NullImage;
+        #if !__has_include("javax/microedition/lcdui/NullImage.h") && __has_include("NullImage.h")
+#include "NullImage.h"
+#else
+class NullImage;
+#endif
+#if !__has_include("javax/microedition/lcdui/Image.h") && __has_include("Image.h")
+#include "Image.h"
+#else
 class Image;
+#endif
+#if !__has_include("javax/microedition/lcdui/Graphics.h") && __has_include("Graphics.h")
+#include "Graphics.h"
+#else
 class Graphics;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

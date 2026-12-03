@@ -75,7 +75,6 @@ this->id= value;
                         
                         
                         return this->id;
-    
 }
 
 
@@ -87,7 +86,6 @@ this->id= value;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -99,7 +97,6 @@ this->id= value;
                         
                         
                         return this->getName();;
-    
 }
 
 

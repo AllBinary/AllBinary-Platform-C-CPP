@@ -77,6 +77,7 @@ public: SecondaryThreadPool(std::string poolName, int32_t numThreads, int32_t pr
 
     /*protected*/ public: void completedTask(Runnable* task);
 
+
 };
 
             

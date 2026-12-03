@@ -54,4 +54,5 @@ void EnumerationUtil_staticInit(void);
 void EnumerationUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_UTIL_ENUMERATIONUTIL_H

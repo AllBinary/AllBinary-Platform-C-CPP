@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SWTProcessor;
+        #if !__has_include("org/allbinary/emulator/swt/SWTProcessor.h") && __has_include("SWTProcessor.h")
+#include "SWTProcessor.h"
+#else
+class SWTProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

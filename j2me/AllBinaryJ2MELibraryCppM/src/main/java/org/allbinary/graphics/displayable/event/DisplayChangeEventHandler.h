@@ -55,8 +55,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DisplayChangeEventListener;
+        #if !__has_include("org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h") && __has_include("DisplayChangeEventListener.h")
+#include "DisplayChangeEventListener.h"
+#else
+class DisplayChangeEventListener;
+#endif
+#if !__has_include("org/allbinary/graphics/displayable/event/DisplayChangeEvent.h") && __has_include("DisplayChangeEvent.h")
+#include "DisplayChangeEvent.h"
+#else
 class DisplayChangeEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +82,7 @@ private: DisplayChangeEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

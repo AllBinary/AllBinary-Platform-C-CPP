@@ -40,4 +40,5 @@ void SynchObject_staticInit(void);
 void SynchObject_register(void);
 
 
+
 #endif // ORG_ALLBINARY_THREAD_SYNCHOBJECT_H

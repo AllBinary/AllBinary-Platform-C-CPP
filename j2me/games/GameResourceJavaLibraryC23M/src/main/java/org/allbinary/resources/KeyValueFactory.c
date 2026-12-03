@@ -27,6 +27,7 @@ void KeyValueFactory_register(void) {
     }
     registered = true;
     java_register_class("KeyValueFactory", nullptr);
+    java_register_method("KeyValueFactory", "<new>", (void*) KeyValueFactory_new);
     java_register_method("KeyValueFactory", "get", (void*) KeyValueFactory_get);
 }
 

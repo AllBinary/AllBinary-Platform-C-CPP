@@ -179,4 +179,5 @@ void NullRotationAnimation_staticInit(void);
 void NullRotationAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATION_H

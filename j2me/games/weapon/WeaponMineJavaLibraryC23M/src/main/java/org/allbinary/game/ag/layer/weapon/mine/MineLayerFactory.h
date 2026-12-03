@@ -30,9 +30,6 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerFactoryInterface AllBinaryLayerFactoryInterface;
 typedef struct ViewPositionFactoryInterface ViewPositionFactoryInterface;
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
-#if __has_include("org/allbinary/view/ViewPositionFactoryInterface.h")
-#include "org/allbinary/view/ViewPositionFactoryInterface.h"
-#endif
 
 typedef struct MineLayerFactory MineLayerFactory;
 struct MineLayerFactory {
@@ -52,6 +49,10 @@ AllBinaryLayer* MineLayerFactory_getInstance(MineLayerFactory* this);
 void MineLayerFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MineLayerFactory_register(void);
+
+#if __has_include("org/allbinary/view/ViewPositionFactoryInterface.h")
+#include "org/allbinary/view/ViewPositionFactoryInterface.h"
+#endif
 
 #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"

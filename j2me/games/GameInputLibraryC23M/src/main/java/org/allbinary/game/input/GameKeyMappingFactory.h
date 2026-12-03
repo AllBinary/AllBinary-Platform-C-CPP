@@ -29,9 +29,6 @@ typedef struct GameKey GameKey;
 typedef struct InputFactory InputFactory;
 typedef struct GameKeyFactory GameKeyFactory;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
 
 typedef struct GameKeyMappingFactory GameKeyMappingFactory;
 struct GameKeyMappingFactory {
@@ -53,6 +50,10 @@ GameKey* GameKeyMappingFactory_getGameKey(GameKeyMappingFactory* this, int32_t k
 void GameKeyMappingFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyMappingFactory_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_GAMEKEYMAPPINGFACTORY_H

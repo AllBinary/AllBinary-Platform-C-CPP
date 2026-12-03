@@ -97,6 +97,7 @@ void LifePickedUpLayerInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("LifePickedUpLayerInterfaceFactory", "PickedUpLayerInterfaceFactory");
+    java_register_method("LifePickedUpLayerInterfaceFactory", "<new>", (void*) LifePickedUpLayerInterfaceFactory_new);
     java_register_method("LifePickedUpLayerInterfaceFactory", "getTotal", (void*) LifePickedUpLayerInterfaceFactory_getTotal);
     java_register_method("LifePickedUpLayerInterfaceFactory", "process", (void*) LifePickedUpLayerInterfaceFactory_process);
 }

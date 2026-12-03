@@ -59,9 +59,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+        #if __has_include("org/allbinary/input/gyro/SensorGameUpdateProcessor.h")
+#include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+#elif __has_include("SensorGameUpdateProcessor.h")
+#include "SensorGameUpdateProcessor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/AccelerometerSensorUpdateProcessor.h")
 #include "org/allbinary/input/gyro/AccelerometerSensorUpdateProcessor.h"
+#elif __has_include("AccelerometerSensorUpdateProcessor.h")
+#include "AccelerometerSensorUpdateProcessor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/GyroSensorUpdateProcessor.h")
 #include "org/allbinary/input/gyro/GyroSensorUpdateProcessor.h"
+#elif __has_include("GyroSensorUpdateProcessor.h")
+#include "GyroSensorUpdateProcessor.h"
+#endif
 
 
 SingleSensorGameUpdateProcessor::SingleSensorGameUpdateProcessor() : accelerometerSensorUpdateProcessor(new AccelerometerSensorUpdateProcessor()), gyroSensorUpdateProcessor(new GyroSensorUpdateProcessor()) {

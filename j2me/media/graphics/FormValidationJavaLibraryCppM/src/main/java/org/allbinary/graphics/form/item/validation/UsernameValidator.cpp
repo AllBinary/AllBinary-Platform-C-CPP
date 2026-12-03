@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/validation/TextFieldItemValidator.h"
+        #if __has_include("org/allbinary/graphics/form/item/validation/TextFieldItemValidator.h")
+#include "org/allbinary/graphics/form/item/validation/TextFieldItemValidator.h"
+#elif __has_include("TextFieldItemValidator.h")
+#include "TextFieldItemValidator.h"
+#endif
 
 
 UsernameValidator::UsernameValidator(ABTextFieldItem* textFieldItem, int32_t min, int32_t max, bool allowOnEmpty) : TextFieldItemValidator(textFieldItem, min, max, allowOnEmpty){

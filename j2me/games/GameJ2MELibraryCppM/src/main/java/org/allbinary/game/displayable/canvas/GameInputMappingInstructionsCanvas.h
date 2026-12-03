@@ -95,6 +95,7 @@ public: GameInputMappingInstructionsCanvas(CommandListener* commandListener, All
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

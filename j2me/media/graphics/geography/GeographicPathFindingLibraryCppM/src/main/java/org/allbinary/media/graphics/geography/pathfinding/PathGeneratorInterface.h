@@ -55,7 +55,11 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PathFindingInfo;
+        #if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h") && __has_include("PathFindingInfo.h")
+#include "PathFindingInfo.h"
+#else
+class PathFindingInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

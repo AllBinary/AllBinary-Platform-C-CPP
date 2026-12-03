@@ -104,7 +104,7 @@ AllBinaryArrayImageRotationAnimationFactory* AllBinaryArrayImageRotationAnimatio
 
 // throws Exception
 static void AllBinaryArrayImageRotationAnimationFactory_initMethod(AllBinaryArrayImageRotationAnimationFactory* this) {
-        AllBinaryArrayImageRotationAnimationFactory_setImageArray(this, ImageToRotationImageArrayUtil_generate(ImageToRotationImageArrayUtil_getInstance(), BaseImageAnimationFactory_getImage(this), AllBinaryArrayImageRotationAnimationFactory_getAngleIncrement(this), ((int32_t) AngleFactory_getInstance()->TOTAL_ANGLE)));
+        AllBinaryArrayImageRotationAnimationFactory_setImageArray(this, ImageToRotationImageArrayUtil_generate(ImageToRotationImageArrayUtil_getInstance(), BaseImageAnimationFactory_getImage((void*) this), AllBinaryArrayImageRotationAnimationFactory_getAngleIncrement(this), ((int32_t) AngleFactory_getInstance()->TOTAL_ANGLE)));
 }
 
 
@@ -120,7 +120,7 @@ static void AllBinaryArrayImageRotationAnimationFactory_initDXY(AllBinaryArrayIm
 Animation* AllBinaryArrayImageRotationAnimationFactory_getInstance(AllBinaryArrayImageRotationAnimationFactory* this, int32_t instanceId) {
         Image** scaledImageArray = ((Image**) java_array_new(sizeof(Image*), java_array_length(this->imageArray)));
         int32_t size = java_array_length(scaledImageArray);
-        Image* image = BaseImageAnimationFactory_getImage(this);
+        Image* image = BaseImageAnimationFactory_getImage((void*) this);
         for (int32_t index = 0; index < size; index++) {
             scaledImageArray[index] = AnimationFactoryImageScaleUtil_createImage(this->base.animationFactoryImageScaleUtil, image, Image_getWidth(image), Image_getHeight(image), this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
         }

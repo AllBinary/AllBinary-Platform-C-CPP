@@ -60,7 +60,11 @@ class AnimationBehavior;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageArrayAnimation;
+        #if !__has_include("org/allbinary/animation/image/ImageArrayAnimation.h") && __has_include("ImageArrayAnimation.h")
+#include "ImageArrayAnimation.h"
+#else
+class ImageArrayAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,7 @@ class AnimationBehavior;
 class ImageArraySingletonAnimationInterfaceFactory: public SingletonAnimationInterfaceFactory {
 
 public: ImageArraySingletonAnimationInterfaceFactory(std::vector<Image*> imageArray);
+
 
 };
 

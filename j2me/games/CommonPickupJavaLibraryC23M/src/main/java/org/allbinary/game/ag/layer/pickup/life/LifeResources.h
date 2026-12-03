@@ -45,4 +45,5 @@ void LifeResources_staticInit(void);
 void LifeResources_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFERESOURCES_H

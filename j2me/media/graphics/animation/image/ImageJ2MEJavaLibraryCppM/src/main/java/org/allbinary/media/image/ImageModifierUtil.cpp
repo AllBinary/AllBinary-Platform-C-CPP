@@ -77,7 +77,6 @@ ImageModifierUtil* ImageModifierUtil::instance = ImageModifierUtil::instance_own
                         
                         
                         return ImageModifierUtil::instance;
-    
 }
 
 
@@ -101,7 +100,6 @@ ImageModifierUtil* ImageModifierUtil::instance = ImageModifierUtil::instance_own
                         
                         
                         return originalImageArray;
-    
 }
 
 

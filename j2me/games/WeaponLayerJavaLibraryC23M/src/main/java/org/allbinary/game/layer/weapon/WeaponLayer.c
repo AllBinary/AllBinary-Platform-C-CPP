@@ -212,8 +212,8 @@ WeaponLayer* WeaponLayer_new(const char* name, RemoteInfo* remoteInfo, int32_t m
 
 
 void WeaponLayer_setCollidableInferface(WeaponLayer* this, CollidableBaseBehavior* collidableInferface) {
-        CollidableCompositeLayer_setCollidableInferface((&this->base), collidableInferface);
-        this->collidableWeaponBehavior = ((CollidableWeaponBehavior*) CollidableCompositeLayer_getCollidableInferface(this));
+        CollidableCompositeLayer_setCollidableInferface((void*) (&this->base), collidableInferface);
+        this->collidableWeaponBehavior = ((CollidableWeaponBehavior*) CollidableCompositeLayer_getCollidableInferface((void*) this));
 }
 
 
@@ -228,7 +228,7 @@ void WeaponLayer_initXYZ(WeaponLayer* this, int32_t x, int32_t y, int32_t z) {
 // throws Exception
 void WeaponLayer_initMethod(WeaponLayer* this, AllBinaryLayer* sourceLayerInterface, int32_t angle, int32_t otherAngle, WeaponProperties* weaponProperties, ScoreableInterface* scoreable) {
         WeaponLayer_setWeaponPropertiesP(this, weaponProperties);
-        CollidableDestroyableDamageableLayer_setReadyForExplosion(this, false);
+        CollidableDestroyableDamageableLayer_setReadyForExplosion((void*) this, false);
         WeaponLayer_setAnimationInterface(this, WeaponLayer_getInitAnimationInterfaceP(this));
         WeaponLayer_setOwnerLayerInterface(this, sourceLayerInterface);
         CollidableWeaponBehavior_initMethod(this->collidableWeaponBehavior, sourceLayerInterface);
@@ -246,9 +246,9 @@ void WeaponLayer_initMethod(WeaponLayer* this, AllBinaryLayer* sourceLayerInterf
 void WeaponLayer_setGroupInterfaces(WeaponLayer* this) {
         BasicGroupFactory* basicGroupFactory = BasicGroupFactory_getInstance();
         if (AllBinaryLayer_getGroupInterface(this->sourceLayerInterface)[0] == basicGroupFactory->ENEMY) {
-            CollidableDestroyableDamageableLayer_setGroupInterface(this, basicGroupFactory->ENEMY_ARRAY);
+            CollidableDestroyableDamageableLayer_setGroupInterface((void*) this, basicGroupFactory->ENEMY_ARRAY);
         } else {
-            CollidableDestroyableDamageableLayer_setGroupInterface(this, AllBinaryLayer_getGroupInterface(this->sourceLayerInterface));
+            CollidableDestroyableDamageableLayer_setGroupInterface((void*) this, AllBinaryLayer_getGroupInterface(this->sourceLayerInterface));
         }
 }
 
@@ -256,7 +256,7 @@ void WeaponLayer_setGroupInterfaces(WeaponLayer* this) {
 // throws Exception
 void WeaponLayer_processTick(WeaponLayer* this, AllBinaryLayerManager* allBinaryLayerManager) {
         if (WeaponLayer_isExhausted(this) && !WeaponLayer_isDestroyed(this)) {
-            if (CollidableDestroyableDamageableLayer_isReadyForExplosion(this)) {
+            if (CollidableDestroyableDamageableLayer_isReadyForExplosion((void*) this)) {
                 IndexedAnimation* indexedAnimationInterface = ((IndexedAnimation*) WeaponLayer_getAnimationInterface(this));
                 int32_t currentFrame = IndexedAnimation_getFrame(indexedAnimationInterface);
                 if (currentFrame < IndexedAnimation_getAnimationSize(indexedAnimationInterface) - 1) {
@@ -265,11 +265,11 @@ void WeaponLayer_processTick(WeaponLayer* this, AllBinaryLayerManager* allBinary
                     WeaponLayer_setDestroyed(this, true);
                 }
             } else {
-                CollidableWeaponBehavior* collidableWeaponBehavior = ((CollidableWeaponBehavior*) CollidableCompositeLayer_getCollidableInferface(this));
+                CollidableWeaponBehavior* collidableWeaponBehavior = ((CollidableWeaponBehavior*) CollidableCompositeLayer_getCollidableInferface((void*) this));
                 if (CollidableWeaponBehavior_isCollided(collidableWeaponBehavior)) {
                     WeaponLayer_setAnimationInterface(this, this->destroyedAnimationInterface);
                     Movement_stop(WeaponLayer_getMovement(this));
-                    CollidableDestroyableDamageableLayer_setReadyForExplosion(this, true);
+                    CollidableDestroyableDamageableLayer_setReadyForExplosion((void*) this, true);
                 } else {
                     WeaponLayer_setDestroyed(this, true);
                 }
@@ -364,14 +364,14 @@ void WeaponLayer_setOwnerLayerInterface(WeaponLayer* this, AllBinaryLayer* sourc
 
 
 void WeaponLayer_paint(WeaponLayer* this, Graphics* graphics) {
-        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition(this);
-        Animation_paintXY(this->animationInterface, graphics, GPoint_getX(viewPosition) - AllBinaryLayer_getHalfWidth(this), GPoint_getY(viewPosition) - AllBinaryLayer_getHalfHeight(this));
+        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition((void*) this);
+        Animation_paintXY(this->animationInterface, graphics, GPoint_getX(viewPosition) - AllBinaryLayer_getHalfWidth((void*) this), GPoint_getY(viewPosition) - AllBinaryLayer_getHalfHeight((void*) this));
 }
 
 
 void WeaponLayer_paintThreed(WeaponLayer* this, Graphics* graphics) {
-        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition(this);
-        Animation_paintThreedXYZ(this->animationInterface, graphics, GPoint_getX(viewPosition) - AllBinaryLayer_getHalfWidth(this), GPoint_getY(viewPosition) - AllBinaryLayer_getHalfHeight(this), GPoint_getZ(viewPosition) - AllBinaryLayer_getHalfDepth(this));
+        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition((void*) this);
+        Animation_paintThreedXYZ(this->animationInterface, graphics, GPoint_getX(viewPosition) - AllBinaryLayer_getHalfWidth((void*) this), GPoint_getY(viewPosition) - AllBinaryLayer_getHalfHeight((void*) this), GPoint_getZ(viewPosition) - AllBinaryLayer_getHalfDepth((void*) this));
 }
 
 

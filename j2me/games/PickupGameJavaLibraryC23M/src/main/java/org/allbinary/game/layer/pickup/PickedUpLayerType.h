@@ -45,4 +45,5 @@ void PickedUpLayerType_staticInit(void);
 void PickedUpLayerType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERTYPE_H

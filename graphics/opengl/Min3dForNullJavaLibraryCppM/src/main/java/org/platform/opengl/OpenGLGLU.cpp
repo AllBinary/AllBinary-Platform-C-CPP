@@ -62,7 +62,6 @@ OpenGLGLU* OpenGLGLU::instance = OpenGLGLU::instance_owner();
                         
                         
                         return OpenGLGLU::instance;
-    
 }
 
 

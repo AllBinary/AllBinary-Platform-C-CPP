@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "javax/microedition/khronos/opengles/GL.h"
+        #if __has_include("javax/microedition/khronos/opengles/GL.h")
+#include "javax/microedition/khronos/opengles/GL.h"
+#elif __has_include("GL.h")
+#include "GL.h"
+#endif
 
 //Interface - declared in the header
 

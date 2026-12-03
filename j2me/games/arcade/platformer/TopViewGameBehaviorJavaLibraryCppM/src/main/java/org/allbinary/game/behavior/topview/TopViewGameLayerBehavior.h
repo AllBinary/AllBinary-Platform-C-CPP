@@ -53,7 +53,11 @@ class VelocityProperties;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class InitialJumpBehavior;
+        #if !__has_include("org/allbinary/game/behavior/topview/InitialJumpBehavior.h") && __has_include("InitialJumpBehavior.h")
+#include "InitialJumpBehavior.h"
+#else
+class InitialJumpBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -82,6 +86,7 @@ public: TopViewGameLayerBehavior(int32_t maxGravityActionIndex);
     public: void up(VelocityProperties* velocityProperties, BasicAccelerationProperties* acceleration, InitialJumpBehavior* jumpBehavior, int32_t accelerationMultiplier);
 
     public: void inputFrames(VelocityProperties* velocityProperties);
+
 
 };
 

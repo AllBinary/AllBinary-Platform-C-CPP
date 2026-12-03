@@ -67,4 +67,5 @@ void UsernameValidator_staticInit(void);
 void UsernameValidator_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_USERNAMEVALIDATOR_H

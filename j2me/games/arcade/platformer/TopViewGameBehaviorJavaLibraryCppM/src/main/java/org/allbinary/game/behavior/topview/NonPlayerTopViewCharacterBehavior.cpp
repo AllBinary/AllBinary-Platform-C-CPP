@@ -98,7 +98,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+        #if __has_include("org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h")
+#include "org/allbinary/game/behavior/topview/TopViewCharacterBehavior.h"
+#elif __has_include("TopViewCharacterBehavior.h")
+#include "TopViewCharacterBehavior.h"
+#endif
 
 
 NonPlayerTopViewCharacterBehavior::NonPlayerTopViewCharacterBehavior() : geographicMapBehavior(new MultiGeographicMapBehavior()), CLIFF(new BasicTerrainInfo(AngleFactory::getInstance()->DOWN)) {
@@ -121,7 +125,7 @@ NonPlayerTopViewCharacterBehavior::NonPlayerTopViewCharacterBehavior() : geograp
     BasicGeographicMapCellPositionFactory* geographicMapCellPositionFactory = geographicMapInterfaceArray[0]->getGeographicMapCellPositionFactory();;
     
 
-                        if(direction == DirectionFactory::getInstance()->LEFT)
+                        if((dynamic_cast<const void*>(direction) == dynamic_cast<const void*>(DirectionFactory::getInstance()->LEFT)))
                         
                                     {
                                     nextTerrainGeographicMapCellPosition= geographicMapCellPositionFactory->getAt(geographicMapCellPosition->getColumn() -1, geographicMapCellPosition->getRow());
@@ -130,7 +134,7 @@ NonPlayerTopViewCharacterBehavior::NonPlayerTopViewCharacterBehavior() : geograp
                                     }
                                 
                              else 
-                        if(direction == DirectionFactory::getInstance()->RIGHT)
+                        if((dynamic_cast<const void*>(direction) == dynamic_cast<const void*>(DirectionFactory::getInstance()->RIGHT)))
                         
                                     {
                                     nextTerrainGeographicMapCellPosition= geographicMapCellPositionFactory->getAt(geographicMapCellPosition->getColumn() +1, geographicMapCellPosition->getRow());

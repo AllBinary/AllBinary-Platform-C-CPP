@@ -22,6 +22,7 @@ void LicenseCheckRunnableFactory_register(void) {
     }
     registered = true;
     java_register_class("LicenseCheckRunnableFactory", nullptr);
+    java_register_method("LicenseCheckRunnableFactory", "<new>", (void*) LicenseCheckRunnableFactory_new);
     java_register_method("LicenseCheckRunnableFactory", "getInstance", (void*) LicenseCheckRunnableFactory_getInstance);
 }
 

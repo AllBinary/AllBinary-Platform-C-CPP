@@ -53,8 +53,16 @@ class DisplayInfoSingleton;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class StaticViewPosition;
+        #if !__has_include("org/allbinary/view/StaticViewPosition.h") && __has_include("StaticViewPosition.h")
+#include "StaticViewPosition.h"
+#else
+class StaticViewPosition;
+#endif
+#if !__has_include("org/allbinary/view/ViewPositionBase.h") && __has_include("ViewPositionBase.h")
+#include "ViewPositionBase.h"
+#else
 class ViewPositionBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

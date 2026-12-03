@@ -47,7 +47,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathCacheFactory.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathCacheFactory.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/BasicGeographicMapExtractedPathCacheFactory.h"
+#elif __has_include("BasicGeographicMapExtractedPathCacheFactory.h")
+#include "BasicGeographicMapExtractedPathCacheFactory.h"
+#endif
 
 auto BasicGeographicMapExtractedPathsCacheFactory::instance_owner() -> BasicGeographicMapExtractedPathsCacheFactory* { static std::unique_ptr<BasicGeographicMapExtractedPathsCacheFactory> value(new BasicGeographicMapExtractedPathsCacheFactory()); return value.get(); }
 BasicGeographicMapExtractedPathsCacheFactory* BasicGeographicMapExtractedPathsCacheFactory::instance = BasicGeographicMapExtractedPathsCacheFactory::instance_owner();
@@ -60,7 +64,6 @@ BasicGeographicMapExtractedPathsCacheFactory* BasicGeographicMapExtractedPathsCa
                         
                         
                         return BasicGeographicMapExtractedPathsCacheFactory::instance;
-    
 }
 
 
@@ -76,7 +79,7 @@ BasicGeographicMapExtractedPathsCacheFactory::BasicGeographicMapExtractedPathsCa
                                     
 
 
-
+        
                         for (
     int32_t index = maxConcurrentPaths;index >= this->maxConcurrentPaths; index--)
         {
@@ -106,7 +109,6 @@ this->maxPaths= maxPaths;
                         
                         
                         return dynamic_cast<BasicArrayList*>(this->list->removeAt(0));
-    
 
                                     }
                                 
@@ -118,7 +120,6 @@ this->maxPaths= maxPaths;
                         
                         
                         return new BasicArrayListS(this->maxPaths);
-    
 
                         }
                             
@@ -129,7 +130,7 @@ this->maxPaths= maxPaths;
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {

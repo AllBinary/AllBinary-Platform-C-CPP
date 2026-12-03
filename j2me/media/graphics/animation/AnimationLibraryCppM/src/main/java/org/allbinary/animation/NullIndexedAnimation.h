@@ -39,7 +39,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/IndexedAnimation.h"
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -52,6 +56,7 @@ public: NullIndexedAnimation(AnimationBehavior* animationBehavior);
                 //@Throws(Exception.constructor)
             
     public: int32_t getAnimationSize();
+
 
 };
 

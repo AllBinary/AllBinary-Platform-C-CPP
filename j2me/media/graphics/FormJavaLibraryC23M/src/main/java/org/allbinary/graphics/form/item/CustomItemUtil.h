@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ABCustomItem ABCustomItem;
-#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
-#include "org/allbinary/graphics/form/item/ABCustomItem.h"
-#endif
 
 typedef struct CustomItemUtil CustomItemUtil;
 struct CustomItemUtil {
@@ -44,6 +41,10 @@ CustomItemUtil* CustomItemUtil_getInstance(void);
 void CustomItemUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomItemUtil_register(void);
+
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
+#include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_CUSTOMITEMUTIL_H

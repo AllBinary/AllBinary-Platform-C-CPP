@@ -2317,14 +2317,14 @@ void GameMidlet_destroyApp(GameMidlet* this, bool unconditional) {
             PreLogUtil_put(java_string_of(GameStatisticsFactory_getInstance()), this, METHOD_NAME);
             GameAdState* gameAdState = GameAdStateFactory_getCurrentInstance(this->gameAdStateFactory);
             Advertisements_stopAll(GameAdStateBase_getAdvertisements(gameAdState));
-            if (!AllBinaryMidlet_isDestroyed(this)) {
+            if (!AllBinaryMidlet_isDestroyed((void*) this)) {
                 GameMidlet_stopGameCanvasRunnableInterface(this);
                 GameMidlet_setGameCanvasRunnableInterface(this, (NullGameCanvasRunnable_staticInit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE));
                 GameMidlet_mediaShutdown(this);
             } else {
                 LogUtil_putF(this->base.base.logUtil, "Midlet Managment Error: Midlet Should Only Be Destroyed Once", this, METHOD_NAME);
             }
-            AllBinaryMidlet_destroyApp((&this->base), true);
+            AllBinaryMidlet_destroyApp((void*) (&this->base), true);
             PreLogUtil_put(this->base.base.commonStrings->END, this, METHOD_NAME);
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.logUtil, this->base.base.commonStrings->EXCEPTION, this, METHOD_NAME, e);
@@ -2346,7 +2346,7 @@ void GameMidlet_startApp(GameMidlet* this) {
                 GameMidlet_setDemo(this);
             } else {
                 LogUtil_putF(this->base.base.logUtil, "GameCanvasRunnableInterface is available", this, START_APP);
-                if (gameCanvasRunnableInterface == AllBinaryMidlet_getCurrentDisplayable(this)) {
+                if (gameCanvasRunnableInterface == AllBinaryMidlet_getCurrentDisplayable((void*) this)) {
                     GameMidlet_unPauseAppBackground(this, false);
                 } else {
                     LogUtil_putF(this->base.base.logUtil, "GameCanvasRunnableInterface is not current displayable", this, START_APP);
@@ -2355,7 +2355,7 @@ void GameMidlet_startApp(GameMidlet* this) {
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.logUtil, this->base.base.commonStrings->EXCEPTION, this, "startApp", e);
             GameMidlet_destroyApp(this, false);
-            MIDlet_notifyDestroyed(this);
+            MIDlet_notifyDestroyed((void*) this);
         } JAVA_END_TRY;
 }
 
@@ -2376,22 +2376,22 @@ void GameMidlet_commandAction(GameMidlet* this, Command* command, Displayable* d
             GameCanvasRunnableInterface* allbinaryGameCanvasRunnableInterface = this->allbinaryGameCanvasRunnableInterface;
             void* gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface;
             if (command == gameCommandsFactory->SHOW_GAME_CANVAS) {
-                if (Display_getCurrent(AllBinaryMidlet_getDisplay(this)) != gameCanvasRunnableInterface && GameCanvasRunnableInterface_getType(allbinaryGameCanvasRunnableInterface) != NullGameCanvasRunnable_getType((NullGameCanvasRunnable_staticInit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE))) {
-                    AllBinaryMidlet_setDisplay(this, ((Displayable*) gameCanvasRunnableInterface));
+                if (Display_getCurrent(AllBinaryMidlet_getDisplay((void*) this)) != gameCanvasRunnableInterface && GameCanvasRunnableInterface_getType(allbinaryGameCanvasRunnableInterface) != NullGameCanvasRunnable_getType((NullGameCanvasRunnable_staticInit(), NullGameCanvasRunnable_NULL_GAME_CANVAS_RUNNABLE))) {
+                    AllBinaryMidlet_setDisplay((void*) this, ((Displayable*) gameCanvasRunnableInterface));
                 }
                 GameMidlet_unPauseAppBackground(this, false);
             } else if (command == gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS) {
                 MenuListener* menuListener = ((MenuListener*) displayable);
                 MenuListener_close(menuListener);
-                AllBinaryMidlet_setDisplay(this, ((Displayable*) gameCanvasRunnableInterface));
+                AllBinaryMidlet_setDisplay((void*) this, ((Displayable*) gameCanvasRunnableInterface));
                 GameMidlet_unPauseAppBackground(this, false);
             } else if (command == gameCommandsFactory->EXIT_COMMAND) {
                 if (BasicArrayList_size(BasicEventHandler_getEventListenerInterfaceListP(GameMidletEventHandler_getInstance())) == 0) {
-                    ProgressMidlet_exitProgress(this, true);
+                    ProgressMidlet_exitProgress((void*) this, true);
                 }
                 BasicEventHandler_fireEvent(GameMidletEventHandler_getInstance(), DemoGameMidletEvent_new(this, DemoGameMidletStateFactory_getInstance()->NONE));
             } else if (command == gameCommandsFactory->EXIT_WITHOUT_PROGRESS_COMMAND) {
-                ProgressMidlet_exitProgress(this, false);
+                ProgressMidlet_exitProgress((void*) this, false);
             } else if (command == gameCommandsFactory->START_COMMAND || command == gameCommandsFactory->RESTART_COMMAND || command == gameCommandsFactory->CONTINUE_COMMAND) {
                 if (GameMidletStateFactory_getCurrentGameState(this->gameMidletStateFactory) != this->gameStateFactory->PLAYING_GAME_STATE || command == gameCommandsFactory->RESTART_COMMAND) {
                     if (TimeDelayHelper_isTimeTNT(this->gameStartTimeHelper)) {
@@ -2433,12 +2433,12 @@ void GameMidlet_commandAction(GameMidlet* this, Command* command, Displayable* d
                 GameMidlet_pauseAppBackground(this, false);
             } else if (command == this->myCommandsFactory->SET_DISPLAYABLE) {
                 GameMidlet_pauseAppBackground(this, false);
-                AllBinaryMidlet_setDisplay(this, displayable);
+                AllBinaryMidlet_setDisplay((void*) this, displayable);
             } else if (command == gameCommandsFactory->SET_MENU_DISPLAYABLE) {
                 GameMidlet_pauseAppBackground(this, false);
                 MenuListener* menuListener = ((MenuListener*) displayable);
                 MenuListener_open(menuListener);
-                AllBinaryMidlet_setDisplay(this, displayable);
+                AllBinaryMidlet_setDisplay((void*) this, displayable);
             } else if (command == gameCommandsFactory->START_TRACE) {
                 DebugInterface_start(this->debugInterface);
                 AllBinaryGameCanvas* gameCanvas = ((AllBinaryGameCanvas*) allbinaryGameCanvasRunnableInterface);
@@ -2538,7 +2538,7 @@ void GameMidlet_commandAction(GameMidlet* this, Command* command, Displayable* d
                 int32_t index = LoadGameForm_getSelectedId(loadGameForm);
                 if (index != -1) {
                     KeyValuePersistance* keyValuePersistance = GamePersistanceSingleton_getInstance();
-                    AllBinaryMidlet_setStartStateHashtable(this, KeyValuePersistance_get(keyValuePersistance, index));
+                    AllBinaryMidlet_setStartStateHashtable((void*) this, KeyValuePersistance_get(keyValuePersistance, index));
                     MenuListener* menuListener = GameMidlet_getLoadGameForm(this);
                     MenuListener_close(menuListener);
                     PreLogUtil_put(java_string_of(BasicMotionGesturesHandler_getInstance()), this, this->COMMAND_ACTION);
@@ -2588,7 +2588,7 @@ void GameMidlet_commandAction(GameMidlet* this, Command* command, Displayable* d
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->base.base.commonStrings->EXCEPTION_LABEL), Command_getLabel(command))), this, this->midletStrings->COMMAND_ACTION, e);
             if (command != GameCommandsFactory_getInstance()->EXIT_COMMAND) {
-                ProgressMidlet_exitProgress(this, false);
+                ProgressMidlet_exitProgress((void*) this, false);
             }
         } JAVA_END_TRY;
 }
@@ -2597,7 +2597,7 @@ void GameMidlet_commandAction(GameMidlet* this, Command* command, Displayable* d
 static void GameMidlet_updateFullScreen(GameMidlet* this) {
         MainFeatureFactory* mainFeatureFactory = MainFeatureFactory_getInstance();
         bool isFullScreen = Features_isFeature(this->features, mainFeatureFactory->FULL_SCREEN);
-        Displayable* displayable = Display_getCurrent(AllBinaryMidlet_getDisplay(this));
+        Displayable* displayable = Display_getCurrent(AllBinaryMidlet_getDisplay((void*) this));
         if (java_instanceof(displayable, "Canvas")) {
             Canvas* canvas = ((Canvas*) displayable);
             Canvas_setFullScreenMode(canvas, isFullScreen);
@@ -2745,7 +2745,7 @@ bool GameMidlet_isDemoLoading(GameMidlet* this) {
         if (this->startedBefore) {
             return false;
         }
-        Displayable* displayable = Display_getCurrent(AllBinaryMidlet_getDisplay(this));
+        Displayable* displayable = Display_getCurrent(AllBinaryMidlet_getDisplay((void*) this));
         if (java_instanceof(displayable, "DemoCanvas")) {
             DemoCanvas* demoCanvas = ((DemoCanvas*) displayable);
             if (DemoCanvas_isDemoLoading(demoCanvas)) {

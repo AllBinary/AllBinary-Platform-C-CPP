@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ResizableListenerInterface;
+        #if !__has_include("org/allbinary/graphics/ResizableListenerInterface.h") && __has_include("ResizableListenerInterface.h")
+#include "ResizableListenerInterface.h"
+#else
+class ResizableListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

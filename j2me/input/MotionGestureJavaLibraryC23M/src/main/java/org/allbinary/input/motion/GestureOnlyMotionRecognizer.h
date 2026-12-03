@@ -29,12 +29,6 @@ typedef struct MotionRecognizer MotionRecognizer;
 typedef struct CustomGPoint CustomGPoint;
 typedef struct GPointCircularPool GPointCircularPool;
 typedef struct MotionGestureRecognizer MotionGestureRecognizer;
-#if __has_include("org/allbinary/graphics/GPointCircularPool.h")
-#include "org/allbinary/graphics/GPointCircularPool.h"
-#endif
-#if __has_include("org/allbinary/input/motion/gesture/MotionGestureRecognizer.h")
-#include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"
-#endif
 #include "org/allbinary/input/motion/MotionRecognizer.h"
 
 typedef struct GestureOnlyMotionRecognizer GestureOnlyMotionRecognizer;
@@ -60,6 +54,13 @@ void GestureOnlyMotionRecognizer_processDraggedMotionEvent(GestureOnlyMotionReco
 void GestureOnlyMotionRecognizer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GestureOnlyMotionRecognizer_register(void);
+
+#if __has_include("org/allbinary/graphics/GPointCircularPool.h")
+#include "org/allbinary/graphics/GPointCircularPool.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureRecognizer.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTUREONLYMOTIONRECOGNIZER_H

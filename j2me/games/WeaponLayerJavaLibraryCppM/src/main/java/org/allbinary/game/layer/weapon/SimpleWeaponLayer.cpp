@@ -78,8 +78,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+        #if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
+#include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#elif __has_include("WeaponLayer.h")
+#include "WeaponLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h")
 #include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
+#elif __has_include("CollidableWeaponBehavior.h")
+#include "CollidableWeaponBehavior.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -92,7 +100,6 @@
                         
                         
                         return FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->getProcedural(ExplosionResources::getInstance()->THIRD_EXPLOSION_RESOURCE)->getInstanceAnimation(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(0));;
-    
 }
 
 

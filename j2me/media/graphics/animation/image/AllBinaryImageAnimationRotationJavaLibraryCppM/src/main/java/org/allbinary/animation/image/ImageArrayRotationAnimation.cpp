@@ -67,8 +67,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h")
+#include "org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h"
+#elif __has_include("ImageArrayBaseRotationAnimation.h")
+#include "ImageArrayBaseRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#elif __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -84,7 +92,6 @@
                         
                         
                         return new ImageArrayRotationAnimation(imageRotationAnimationInfo->getImageArray(), imageRotationAnimationInfo->getAngleInfoP(), imageRotationAnimationInfo->getTotalAngle(), animationBehavior);
-    
 }
 
 
@@ -95,14 +102,14 @@ ImageArrayRotationAnimation::ImageArrayRotationAnimation(std::vector<Image*> ima
 
                             //For kotlin this is before the body of the constructor.
                     
-this->init(imageArray, angleInfo, totalAngle);
+this->initImageArray(imageArray, angleInfo, totalAngle);
     
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto ImageArrayRotationAnimation::init(std::vector<Image*> imageArray, AngleInfo* angleInfo, int32_t totalAngle) -> void{
+    auto ImageArrayRotationAnimation::initImageArray(std::vector<Image*> imageArray, AngleInfo* angleInfo, int32_t totalAngle) -> void{
 this->expectedTotalFrames= totalAngle /this->angleInfo->getAngleIncrementInfo()->getAngleIncrement();
     
 this->angleInfo->adjustAngle(0);

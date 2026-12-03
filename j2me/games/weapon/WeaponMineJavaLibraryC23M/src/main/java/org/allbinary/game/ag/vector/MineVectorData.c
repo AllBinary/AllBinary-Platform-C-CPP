@@ -21,6 +21,7 @@ void MineVectorData_register(void) {
     }
     registered = true;
     java_register_class("MineVectorData", nullptr);
+    java_register_method("MineVectorData", "<new>", (void*) MineVectorData_new);
 }
 
 

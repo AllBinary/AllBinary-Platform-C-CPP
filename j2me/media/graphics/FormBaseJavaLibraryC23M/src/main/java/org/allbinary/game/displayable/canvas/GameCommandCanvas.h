@@ -80,49 +80,10 @@ typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
 typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/canvas/Processor.h")
-#include "org/allbinary/canvas/Processor.h"
-#endif
-#if __has_include("org/allbinary/game/displayable/RepaintBehavior.h")
-#include "org/allbinary/game/displayable/RepaintBehavior.h"
-#endif
-#if __has_include("org/allbinary/game/input/GameInputStrings.h")
-#include "org/allbinary/game/input/GameInputStrings.h"
-#endif
-#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
-#include "org/allbinary/game/input/GameKeyFactory.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
-#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
-#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 #include "org/allbinary/graphics/displayable/MyCanvas.h"
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/graphics/form/PaintableForm.h")
-#include "org/allbinary/graphics/form/PaintableForm.h"
-#endif
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
-#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
-#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
-#endif
 
 typedef struct GameCommandCanvas GameCommandCanvas;
 struct GameCommandCanvas {
@@ -406,6 +367,46 @@ BasicMenuInputProcessor* GameCommandCanvas_getMenuInputProcessor(GameCommandCanv
 void GameCommandCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameCommandCanvas_register(void);
+
+#if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/RepaintBehavior.h")
+#include "org/allbinary/game/displayable/RepaintBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputStrings.h")
+#include "org/allbinary/game/input/GameInputStrings.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
+#include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
+#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/PaintableForm.h")
+#include "org/allbinary/graphics/form/PaintableForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"

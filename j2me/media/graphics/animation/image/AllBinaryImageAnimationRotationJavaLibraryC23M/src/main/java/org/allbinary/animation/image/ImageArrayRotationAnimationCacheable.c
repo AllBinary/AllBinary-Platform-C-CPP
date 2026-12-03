@@ -50,7 +50,7 @@ ImageArrayRotationAnimationCacheable* ImageArrayRotationAnimationCacheable_new(v
 
 
 void* ImageArrayRotationAnimationCacheable_getKey(ImageArrayRotationAnimationCacheable* this) {
-        return NullUtil_getInstance()->NULL_OBJECT;
+        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
 }
 
 

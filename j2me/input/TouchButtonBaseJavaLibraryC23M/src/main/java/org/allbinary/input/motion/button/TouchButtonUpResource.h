@@ -47,4 +47,5 @@ void TouchButtonUpResource_staticInit(void);
 void TouchButtonUpResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONUPRESOURCE_H

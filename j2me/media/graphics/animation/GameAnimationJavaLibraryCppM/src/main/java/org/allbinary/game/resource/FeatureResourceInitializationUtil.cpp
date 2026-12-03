@@ -65,8 +65,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+        #if __has_include("org/allbinary/game/resource/FeaturedResourceFactory.h")
+#include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+#elif __has_include("FeaturedResourceFactory.h")
+#include "FeaturedResourceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/resource/FeaturedResourceRelativeRelationshipFactory.h")
 #include "org/allbinary/game/resource/FeaturedResourceRelativeRelationshipFactory.h"
+#elif __has_include("FeaturedResourceRelativeRelationshipFactory.h")
+#include "FeaturedResourceRelativeRelationshipFactory.h"
+#endif
 
 
 FeatureResourceInitializationUtil::FeatureResourceInitializationUtil() : logUtil(LogUtil::getInstance()) {
@@ -82,7 +90,6 @@ FeatureResourceInitializationUtil* FeatureResourceInitializationUtil::instance =
                         
                         
                         return FeatureResourceInitializationUtil::instance;
-    
 }
 
 

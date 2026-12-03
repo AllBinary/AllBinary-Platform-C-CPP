@@ -83,7 +83,6 @@ Object* ApplicationConfiguration::instance = NullUtil::getInstance()->NULL_OBJEC
                         
                         
                         return dynamic_cast<ApplicationConfiguration*>(ApplicationConfiguration::instance);
-    
 }
 
 
@@ -130,7 +129,7 @@ this->logUtil->putF(JavaString::valueOf("Read Configuration: ") +JavaString::val
             
     auto ApplicationConfiguration::update(Feature* gameFeature) -> void{
 
-                        if(gameFeature == MainFeatureFactory::getInstance()->FULL_SCREEN)
+                        if((dynamic_cast<const void*>(gameFeature) == dynamic_cast<const void*>(MainFeatureFactory::getInstance()->FULL_SCREEN)))
                         
                                     {
                                     
@@ -189,7 +188,6 @@ this->fullscreen= fullscreen;
                         
                         
                         return this->fullscreen;
-    
 }
 
 
@@ -207,7 +205,6 @@ this->showTitleBar= showTitleBar;
                         
                         
                         return this->showTitleBar;
-    
 }
 
 
@@ -225,7 +222,6 @@ this->progressBarView= progressBarView;
                         
                         
                         return this->progressBarView;
-    
 }
 
 
@@ -252,7 +248,6 @@ stringBuffer->appendboolean(this->isShowTitleBar());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

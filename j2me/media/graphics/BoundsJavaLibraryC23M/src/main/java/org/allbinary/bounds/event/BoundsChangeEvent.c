@@ -38,6 +38,6 @@ BoundsChangeEvent* BoundsChangeEvent_new(Rectangle* rectangle) {
 
 
 Rectangle* BoundsChangeEvent_getRectangle(BoundsChangeEvent* this) {
-        return ((Rectangle*) AllBinaryEventObject_getSource(this));
+        return ((Rectangle*) AllBinaryEventObject_getSource((void*) this));
 }
 

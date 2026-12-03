@@ -83,6 +83,7 @@ class AppUrlGlobals: public UrlGlobalsInterface {
             
     public: std::string getMainPath();
 
+
 };
 
             

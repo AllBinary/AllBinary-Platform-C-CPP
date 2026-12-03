@@ -32,13 +32,7 @@ typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 // #include "org/allbinary/AndroidUtil.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct GameCanvasPauseRunnable GameCanvasPauseRunnable;
 struct GameCanvasPauseRunnable {
@@ -61,6 +55,13 @@ void GameCanvasPauseRunnable_processLoopSleep(GameCanvasPauseRunnable* this);
 void GameCanvasPauseRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameCanvasPauseRunnable_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASPAUSERUNNABLE_H

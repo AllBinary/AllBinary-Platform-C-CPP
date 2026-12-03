@@ -76,7 +76,6 @@ CaptionAnimationHelperBase* CaptionAnimationHelperBase::INSTANCE = CaptionAnimat
                         
                         
                         return false;
-    
 }
 
 

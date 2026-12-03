@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/FormType.h"
+        #if __has_include("org/allbinary/graphics/form/FormType.h")
+#include "org/allbinary/graphics/form/FormType.h"
+#elif __has_include("FormType.h")
+#include "FormType.h"
+#endif
 
 
 FormTypeFactory::FormTypeFactory() : NULL_FORM_TYPE(new FormType(StringUtil::getInstance()->NULL_STRING)), TEMP_HORIZONTAL_FORM(new FormType("TempHorizontal")), HORIZONTAL_FORM(new FormType("Horizontal")), VERTICAL_CENTER_FORM(new FormType("Vertical")) {
@@ -76,7 +80,6 @@ FormTypeFactory* FormTypeFactory::instance = FormTypeFactory::instance_owner();
                         
                         
                         return FormTypeFactory::instance;
-    
 }
 
 
@@ -109,7 +112,6 @@ FormTypeFactory* FormTypeFactory::instance = FormTypeFactory::instance_owner();
                         
                         
                         return formType;
-    
 }
 
 

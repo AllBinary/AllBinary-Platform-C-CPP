@@ -73,35 +73,12 @@ typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/game/layer/MultiSelectPaintable.h")
-#include "org/allbinary/game/layer/MultiSelectPaintable.h"
-#endif
-#if __has_include("org/allbinary/game/state/GameStateFactory.h")
-#include "org/allbinary/game/state/GameStateFactory.h"
-#endif
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
-#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
-#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
-#endif
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/TouchButtonsBuilderFactory.h")
-#include "org/allbinary/input/motion/button/TouchButtonsBuilderFactory.h"
-#endif
-#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
-#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
-#endif
-#if __has_include("org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h")
-#include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
-#if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
-#include "org/allbinary/math/RectangleCollisionUtil.h"
-#endif
 #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HumanRTSPlayerGameInput HumanRTSPlayerGameInput;
 struct HumanRTSPlayerGameInput {
@@ -204,3 +181,41 @@ void HumanRTSPlayerGameInput_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_HUMANRTSPLAYERGAMEINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_HUMANRTSPLAYERGAMEINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_HUMANRTSPLAYERGAMEINPUT_H_AFTER_STRUCT
+
+#include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+#include "org/allbinary/game/input/RTSPlayerGameInput.h"
+
+#if __has_include("org/allbinary/game/layer/MultiSelectPaintable.h")
+#include "org/allbinary/game/layer/MultiSelectPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/state/GameStateFactory.h")
+#include "org/allbinary/game/state/GameStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonsBuilderFactory.h")
+#include "org/allbinary/input/motion/button/TouchButtonsBuilderFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h")
+#include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
+#endif
+#if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
+#include "org/allbinary/math/RectangleCollisionUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_HUMANRTSPLAYERGAMEINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

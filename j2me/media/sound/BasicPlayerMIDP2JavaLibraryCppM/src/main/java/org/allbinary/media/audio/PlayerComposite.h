@@ -69,8 +69,16 @@ class TimeDelayHelper;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TimeBaseInterface;
+        #if !__has_include("org/allbinary/media/audio/TimeBaseInterface.h") && __has_include("TimeBaseInterface.h")
+#include "TimeBaseInterface.h"
+#else
+class TimeBaseInterface;
+#endif
+#if !__has_include("org/allbinary/media/audio/Controllable2.h") && __has_include("Controllable2.h")
+#include "Controllable2.h"
+#else
 class Controllable2;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

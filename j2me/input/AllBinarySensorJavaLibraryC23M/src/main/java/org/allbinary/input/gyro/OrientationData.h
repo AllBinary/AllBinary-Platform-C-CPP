@@ -46,4 +46,5 @@ void OrientationData_staticInit(void);
 void OrientationData_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_GYRO_ORIENTATIONDATA_H

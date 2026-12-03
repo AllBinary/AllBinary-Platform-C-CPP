@@ -40,4 +40,5 @@ static inline void HighScoresResultsListener_setHighScoresArray(void* this, High
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESRESULTSLISTENER_H

@@ -68,9 +68,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayRotationAnimationCacheableInterfaceFactory.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationCacheableInterfaceFactory.h")
+#include "org/allbinary/animation/image/ImageArrayRotationAnimationCacheableInterfaceFactory.h"
+#elif __has_include("ImageArrayRotationAnimationCacheableInterfaceFactory.h")
+#include "ImageArrayRotationAnimationCacheableInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#elif __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h"
+#elif __has_include("ImageArrayRotationAnimationCacheable.h")
+#include "ImageArrayRotationAnimationCacheable.h"
+#endif
 
 PoolInterface* ImageArrayRotationAnimationPool::IMAGE_ROTATION_ANIMATION_POOL = new ImageArrayRotationAnimationPool(new ImageArrayRotationAnimationCacheableInterfaceFactory());
 
@@ -92,7 +104,6 @@ ImageArrayRotationAnimationPool::ImageArrayRotationAnimationPool(CacheableInterf
                         
                         
                         return ImageArrayRotationAnimationPool::IMAGE_ROTATION_ANIMATION_POOL;
-    
 }
 
 
@@ -117,7 +128,6 @@ imageArrayRotationAnimationCacheable->setImageArray(allBinaryImageRotationAnimat
                         
                         
                         return cacheableInterface;
-    
 }
 
 

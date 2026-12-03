@@ -71,6 +71,7 @@ public: PaintableLayerComposite(std::vector<Layer*> paintableArray);
 
     public: void paintThreed(Graphics* graphics);
 
+
 };
 
             

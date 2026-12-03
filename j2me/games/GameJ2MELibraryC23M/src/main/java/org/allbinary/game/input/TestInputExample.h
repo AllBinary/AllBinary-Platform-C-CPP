@@ -60,4 +60,5 @@ void TestInputExample_staticInit(void);
 void TestInputExample_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_TESTINPUTEXAMPLE_H

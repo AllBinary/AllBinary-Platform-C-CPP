@@ -21,6 +21,7 @@ void Collision2DProcessor_register(void) {
     }
     registered = true;
     java_register_class("Collision2DProcessor", "CollisionProcessor");
+    java_register_method("Collision2DProcessor", "<new>", (void*) Collision2DProcessor_new);
     java_register_method("Collision2DProcessor", "isCollision", (void*) Collision2DProcessor_isCollision);
 }
 

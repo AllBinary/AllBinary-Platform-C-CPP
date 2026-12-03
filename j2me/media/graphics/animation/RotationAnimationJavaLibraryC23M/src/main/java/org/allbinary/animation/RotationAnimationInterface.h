@@ -60,6 +60,7 @@ static inline void RotationAnimationInterface_previousRotation(void* this) {
 #define RotationAnimationInterface_adjustFrameToAngle DirectionalInterface_adjustFrameToAngle
 #define RotationAnimationInterface_adjustFrame DirectionalInterface_adjustFrame
 
+
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"
 #endif

@@ -60,7 +60,11 @@ class SmallIntegerSingletonFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCellTypeFactory;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h") && __has_include("GeographicMapCellTypeFactory.h")
+#include "GeographicMapCellTypeFactory.h"
+#else
+class GeographicMapCellTypeFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

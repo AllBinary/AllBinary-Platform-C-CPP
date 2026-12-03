@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/path/AbPath.h"
+        #if __has_include("org/allbinary/logic/io/path/AbPath.h")
+#include "org/allbinary/logic/io/path/AbPath.h"
+#elif __has_include("AbPath.h")
+#include "AbPath.h"
+#endif
 
 
 AbPathUtil::AbPathUtil() : NO_ABPATH(AbPath::createAbPath()) {
@@ -70,7 +74,6 @@ AbPathUtil* AbPathUtil::instance = AbPathUtil::instance_owner();
                         
                         
                         return AbPathUtil::instance;
-    
 }
 
 

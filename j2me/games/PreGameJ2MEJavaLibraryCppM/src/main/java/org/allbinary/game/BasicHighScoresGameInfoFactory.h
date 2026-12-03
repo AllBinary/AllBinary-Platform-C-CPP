@@ -52,10 +52,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameInfo;
+        #if !__has_include("org/allbinary/game/GameInfo.h") && __has_include("GameInfo.h")
+#include "GameInfo.h"
+#else
+class GameInfo;
+#endif
+#if !__has_include("org/allbinary/game/GameTypeFactory.h") && __has_include("GameTypeFactory.h")
+#include "GameTypeFactory.h"
+#else
 class GameTypeFactory;
+#endif
+#if !__has_include("org/allbinary/game/GameMode.h") && __has_include("GameMode.h")
+#include "GameMode.h"
+#else
 class GameMode;
+#endif
+#if !__has_include("org/allbinary/game/PlayerTypesFactory.h") && __has_include("PlayerTypesFactory.h")
+#include "PlayerTypesFactory.h"
+#else
 class PlayerTypesFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

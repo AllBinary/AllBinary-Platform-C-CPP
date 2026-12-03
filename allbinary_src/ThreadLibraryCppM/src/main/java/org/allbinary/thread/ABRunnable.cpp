@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/RunnableInterface.h"
+        #if __has_include("org/allbinary/thread/RunnableInterface.h")
+#include "org/allbinary/thread/RunnableInterface.h"
+#elif __has_include("RunnableInterface.h")
+#include "RunnableInterface.h"
+#endif
 
 
 ABRunnable::ABRunnable() {
@@ -75,7 +79,6 @@ ABRunnable::ABRunnable() {
                         
                         
                         return this->running;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -98,7 +101,6 @@ this->running= running;
                         
                         
                         return  -1;
-    
 }
 
 

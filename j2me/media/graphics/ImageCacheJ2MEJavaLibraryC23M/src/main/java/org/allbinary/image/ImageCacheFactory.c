@@ -23,6 +23,7 @@ void ImageCacheFactory_register(void) {
     }
     registered = true;
     java_register_class("ImageCacheFactory", nullptr);
+    java_register_method("ImageCacheFactory", "<new>", (void*) ImageCacheFactory_new);
 }
 
 void ImageCacheFactory_init(ImageCacheFactory* this) {

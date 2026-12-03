@@ -47,6 +47,7 @@ class XmlRpcException: public Exception {
 
 public: XmlRpcException(int32_t code, std::string message);
 
+
 };
 
             

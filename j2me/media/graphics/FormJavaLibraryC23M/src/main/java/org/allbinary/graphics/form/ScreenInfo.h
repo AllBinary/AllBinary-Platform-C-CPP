@@ -31,4 +31,5 @@ void ScreenInfo_staticInit(void);
 void ScreenInfo_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_SCREENINFO_H

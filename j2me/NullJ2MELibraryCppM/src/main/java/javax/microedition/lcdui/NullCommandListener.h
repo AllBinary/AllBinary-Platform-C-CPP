@@ -39,8 +39,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "javax/microedition/lcdui/CommandListener.h"
+#if !__has_include("javax/microedition/lcdui/Command.h") && __has_include("Command.h")
+#include "Command.h"
+#else
 class Command;
+#endif
+#if !__has_include("javax/microedition/lcdui/Displayable.h") && __has_include("Displayable.h")
+#include "Displayable.h"
+#else
 class Displayable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+        #if __has_include("org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h")
+#include "org/allbinary/game/behavior/topview/placement/TileMapPlacementVisitor.h"
+#elif __has_include("TileMapPlacementVisitor.h")
+#include "TileMapPlacementVisitor.h"
+#endif
 
 
 AllAnimationsEverywhereTileMapPlacementVisitor::AllAnimationsEverywhereTileMapPlacementVisitor() {
@@ -73,16 +77,16 @@ AllAnimationsEverywhereTileMapPlacementVisitor::AllAnimationsEverywhereTileMapPl
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
 
 
 
-
+        
                         for (
-    int32_t index2 = 0;index2 < size2; )
+    int32_t index2 = 0;index2 < size2; index2 += 7)
         {
 mapData[index][index2]= 1;
     

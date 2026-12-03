@@ -47,4 +47,5 @@ void TouchButtonReverseResource_staticInit(void);
 void TouchButtonReverseResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONREVERSERESOURCE_H

@@ -36,7 +36,7 @@
         
             #include "java/lang/Runnable.h"
         
-class Display;
+class EclipseDisplay;
 class NullRunnable;
 
 
@@ -76,7 +76,7 @@ class SWTProcessor
         
     public: Runnable* runnable;
 
-    public: void process(Display* display);
+    public: void process(EclipseDisplay* display);
 
 };
 
@@ -88,8 +88,8 @@ class SWTProcessor
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_EMULATOR_SWT_SWTPROCESSOR_H_COMPLETE)
         #define ORG_ALLBINARY_EMULATOR_SWT_SWTPROCESSOR_H_COMPLETE
-        #if __has_include(<org/eclipse/swt/widgets/Display.h>)
-#include <org/eclipse/swt/widgets/Display.h>
+        #if __has_include(<org/eclipse/swt/widgets/EclipseDisplay.h>)
+#include <org/eclipse/swt/widgets/EclipseDisplay.h>
 #endif
 #if __has_include(<org/allbinary/thread/NullRunnable.h>)
 #include <org/allbinary/thread/NullRunnable.h>

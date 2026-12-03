@@ -67,6 +67,7 @@ public: PreciseConstantVelocityMovement(BasicDecimal* basicDecimal, BasicVelocit
             
     public: void process(AllBinaryGameLayer* layer);
 
+
 };
 
             

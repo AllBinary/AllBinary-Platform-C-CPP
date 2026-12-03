@@ -106,7 +106,6 @@ this->image= image;
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -152,7 +151,6 @@ this->sprite->prevFrame();
                         
                         
                         return this->sprite->getRawFrameCount();;
-    
 }
 
 
@@ -170,7 +168,6 @@ this->sprite->setFrame(frame);
                         
                         
                         return this->sprite->getFrame();;
-    
 }
 
 
@@ -186,7 +183,6 @@ this->sprite->setFrame(frame);
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 

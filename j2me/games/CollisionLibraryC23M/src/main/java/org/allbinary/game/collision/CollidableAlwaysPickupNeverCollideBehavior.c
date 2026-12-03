@@ -24,6 +24,7 @@ void CollidableAlwaysPickupNeverCollideBehavior_register(void) {
     }
     registered = true;
     java_register_class("CollidableAlwaysPickupNeverCollideBehavior", "CollidableNeverCollideBehavior");
+    java_register_method("CollidableAlwaysPickupNeverCollideBehavior", "<new>", (void*) CollidableAlwaysPickupNeverCollideBehavior_new);
     java_register_method("CollidableAlwaysPickupNeverCollideBehavior", "getCollisionTypeWith", (void*) CollidableAlwaysPickupNeverCollideBehavior_getCollisionTypeWith);
 }
 

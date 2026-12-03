@@ -32,12 +32,6 @@ typedef struct AllBinaryGameLayerManager AllBinaryGameLayerManager;
 typedef struct ColorFillBasePaintable ColorFillBasePaintable;
 typedef struct ColorFillPaintableFactory ColorFillPaintableFactory;
 typedef struct Paintable Paintable;
-#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
-#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
-#endif
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
 
 typedef struct BasicPaintablesCanvas BasicPaintablesCanvas;
@@ -353,6 +347,13 @@ void BasicPaintablesCanvas_paint(BasicPaintablesCanvas* this, Graphics* graphics
 void BasicPaintablesCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicPaintablesCanvas_register(void);
+
+#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
+#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASICPAINTABLESCANVAS_H

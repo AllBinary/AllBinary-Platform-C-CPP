@@ -52,6 +52,7 @@ void DiagonalUpLeftTouchInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("DiagonalUpLeftTouchInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("DiagonalUpLeftTouchInputToGameKeyEventAction", "<new>", (void*) DiagonalUpLeftTouchInputToGameKeyEventAction_new);
 }
 
 

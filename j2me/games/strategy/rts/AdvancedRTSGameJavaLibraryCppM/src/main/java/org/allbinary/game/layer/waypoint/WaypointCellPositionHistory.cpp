@@ -81,7 +81,6 @@ WaypointCellPositionHistory* WaypointCellPositionHistory::SINGLETON = WaypointCe
                         
                         
                         return WaypointCellPositionHistory::SINGLETON;
-    
 }
 
 
@@ -97,7 +96,7 @@ this->layerList->add(layerInterface);
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -167,7 +166,6 @@ this->layerList->clear();
                         
                         
                         return this->positionList->contains(cellPosition);;
-    
 }
 
 
@@ -175,7 +173,7 @@ this->layerList->clear();
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -190,7 +188,6 @@ this->layerList->clear();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -203,7 +200,6 @@ this->layerList->clear();
                         
                         
                         return false;
-    
 }
 
 
@@ -222,7 +218,6 @@ this->layerList->clear();
                         
                         
                         return dynamic_cast<AllBinaryLayer*>(this->layerList->get(index));
-    
 
                                     }
                                 
@@ -234,7 +229,6 @@ this->layerList->clear();
                         
                         
                         return AllBinaryLayer::NULL_ALLBINARY_LAYER;
-    
 
                         }
                             

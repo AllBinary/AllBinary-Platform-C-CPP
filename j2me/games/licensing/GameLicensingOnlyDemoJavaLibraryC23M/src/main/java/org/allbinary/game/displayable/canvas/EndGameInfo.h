@@ -57,4 +57,5 @@ void EndGameInfo_staticInit(void);
 void EndGameInfo_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ENDGAMEINFO_H

@@ -89,7 +89,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/resource/ResourceLoadingLevelFactory.h"
+        #if __has_include("org/allbinary/game/resource/ResourceLoadingLevelFactory.h")
+#include "org/allbinary/game/resource/ResourceLoadingLevelFactory.h"
+#elif __has_include("ResourceLoadingLevelFactory.h")
+#include "ResourceLoadingLevelFactory.h"
+#endif
 
 
 FeaturedResourceFactory::FeaturedResourceFactory() : logUtil(LogUtil::getInstance()), list(new BasicArrayListD()), commonStrings(CommonStrings::getInstance()){
@@ -105,7 +109,7 @@ FeaturedResourceFactory::FeaturedResourceFactory() : logUtil(LogUtil::getInstanc
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -202,7 +206,6 @@ this->list->add(featureInterface);
                         
                         
                         return this->list;
-    
 }
 
 

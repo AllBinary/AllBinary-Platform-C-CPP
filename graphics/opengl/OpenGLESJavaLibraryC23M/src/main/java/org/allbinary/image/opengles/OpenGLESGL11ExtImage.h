@@ -37,10 +37,11 @@ typedef struct OpenGLLogUtil OpenGLLogUtil;
 typedef struct LogUtil LogUtil;
 typedef struct PlatformBitmapBaseFactory PlatformBitmapBaseFactory;
 typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //Many devices don't support this even though it is supposed to
 typedef struct OpenGLESGL11ExtImage OpenGLESGL11ExtImage;
@@ -70,3 +71,16 @@ void OpenGLESGL11ExtImage_register(void);
 
 
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGE_H_AFTER_STRUCT
+
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESGL11EXTIMAGE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

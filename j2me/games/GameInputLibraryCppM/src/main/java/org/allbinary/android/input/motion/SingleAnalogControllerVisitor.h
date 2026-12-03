@@ -54,7 +54,11 @@ class AllBinaryLayerManager;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/android/input/motion/AnalogControllerVisitor.h"
+#if !__has_include("org/allbinary/android/input/motion/AnalogLocationInputProcessor.h") && __has_include("AnalogLocationInputProcessor.h")
+#include "AnalogLocationInputProcessor.h"
+#else
 class AnalogLocationInputProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +71,7 @@ class SingleAnalogControllerVisitor: public AnalogControllerVisitor {
 public: SingleAnalogControllerVisitor(int32_t playerInputId);
 
     public: void process(AllBinaryLayerManager* allbinaryLayerManager, AnalogLocationInputProcessor* analogLocationInputProcessor);
+
 
 };
 

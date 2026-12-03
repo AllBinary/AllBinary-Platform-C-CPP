@@ -232,7 +232,7 @@ int32_t AllBinaryLayer_getY2(AllBinaryLayer* this) {
 
 
 int32_t AllBinaryLayer_getZ2(AllBinaryLayer* this) {
-        return ((int32_t) (((int64_t) AllBinaryLayer_getZP(this)) + Layer_getDepth(this)));
+        return ((int32_t) (((int64_t) AllBinaryLayer_getZP(this)) + Layer_getDepth((void*) this)));
 }
 
 
@@ -262,7 +262,7 @@ int32_t AllBinaryLayer_getHalfHeight(AllBinaryLayer* this) {
 
 
 int32_t AllBinaryLayer_getHalfDepth(AllBinaryLayer* this) {
-        return ((int32_t) Layer_getDepth(this)) / 2;
+        return ((int32_t) Layer_getDepth((void*) this)) / 2;
 }
 
 

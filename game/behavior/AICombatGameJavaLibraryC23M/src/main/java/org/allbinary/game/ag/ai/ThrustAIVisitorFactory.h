@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ThrustAIVisitor ThrustAIVisitor;
-#if __has_include("org/allbinary/game/ag/ai/ThrustAIVisitor.h")
-#include "org/allbinary/game/ag/ai/ThrustAIVisitor.h"
-#endif
 
 typedef struct ThrustAIVisitorFactory ThrustAIVisitorFactory;
 struct ThrustAIVisitorFactory {
@@ -44,6 +41,10 @@ ThrustAIVisitor* ThrustAIVisitorFactory_getInstance(void);
 void ThrustAIVisitorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ThrustAIVisitorFactory_register(void);
+
+#if __has_include("org/allbinary/game/ag/ai/ThrustAIVisitor.h")
+#include "org/allbinary/game/ag/ai/ThrustAIVisitor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_THRUSTAIVISITORFACTORY_H

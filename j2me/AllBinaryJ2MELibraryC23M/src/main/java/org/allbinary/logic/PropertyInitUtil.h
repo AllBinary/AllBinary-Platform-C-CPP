@@ -45,4 +45,5 @@ void PropertyInitUtil_staticInit(void);
 void PropertyInitUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_PROPERTYINITUTIL_H

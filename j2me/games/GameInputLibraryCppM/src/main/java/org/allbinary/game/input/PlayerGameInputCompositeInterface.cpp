@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameInputInterface.h"
+        #if __has_include("org/allbinary/game/input/GameInputInterface.h")
+#include "org/allbinary/game/input/GameInputInterface.h"
+#elif __has_include("GameInputInterface.h")
+#include "GameInputInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
 
 //Interface - declared in the header
 

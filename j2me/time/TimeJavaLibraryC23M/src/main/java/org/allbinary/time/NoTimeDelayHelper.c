@@ -26,6 +26,7 @@ void NoTimeDelayHelper_register(void) {
     }
     registered = true;
     java_register_class("NoTimeDelayHelper", "TimeDelayHelper");
+    java_register_method("NoTimeDelayHelper", "<new>", (void*) NoTimeDelayHelper_new);
     java_register_method("NoTimeDelayHelper", "isTimeTNT", (void*) NoTimeDelayHelper_isTimeTNT);
     java_register_method("NoTimeDelayHelper", "isTimeSinceTNT", (void*) NoTimeDelayHelper_isTimeSinceTNT);
     java_register_method("NoTimeDelayHelper", "isTime", (void*) NoTimeDelayHelper_isTime);

@@ -68,8 +68,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/AllBinaryLayer.h"
+        #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayerManager.h")
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#elif __has_include("AllBinaryLayerManager.h")
+#include "AllBinaryLayerManager.h"
+#endif
 
 auto BasicLayerProcessor::NULL_LAYER_PROCESSOR_owner() -> BasicLayerProcessor* { static std::unique_ptr<BasicLayerProcessor> value(new BasicLayerProcessor()); return value.get(); }
 BasicLayerProcessor* BasicLayerProcessor::NULL_LAYER_PROCESSOR = BasicLayerProcessor::NULL_LAYER_PROCESSOR_owner();
@@ -110,7 +118,6 @@ BasicLayerProcessor::BasicLayerProcessor() : logUtil(LogUtil::getInstance()), li
                         
                         
                         return this->list;
-    
 }
 
 

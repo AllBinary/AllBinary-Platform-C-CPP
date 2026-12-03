@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ThrustAIVisitor;
+        #if !__has_include("org/allbinary/game/ag/ai/ThrustAIVisitor.h") && __has_include("ThrustAIVisitor.h")
+#include "ThrustAIVisitor.h"
+#else
+class ThrustAIVisitor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

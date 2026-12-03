@@ -61,7 +61,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CommandFormInputProcessor;
+        #if !__has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h") && __has_include("CommandFormInputProcessor.h")
+#include "CommandFormInputProcessor.h"
+#else
+class CommandFormInputProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

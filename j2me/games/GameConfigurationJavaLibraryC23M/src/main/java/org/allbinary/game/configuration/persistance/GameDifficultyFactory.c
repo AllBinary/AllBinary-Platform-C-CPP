@@ -23,6 +23,7 @@ void GameDifficultyFactory_register(void) {
     }
     registered = true;
     java_register_class("GameDifficultyFactory", nullptr);
+    java_register_method("GameDifficultyFactory", "<new>", (void*) GameDifficultyFactory_new);
     java_register_method("GameDifficultyFactory", "setLevel", (void*) GameDifficultyFactory_setLevel);
     java_register_method("GameDifficultyFactory", "getLevel", (void*) GameDifficultyFactory_getLevel);
 }

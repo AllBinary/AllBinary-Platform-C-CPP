@@ -35,4 +35,5 @@ struct VideoInterface {
 void VideoInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_VIDEOINTERFACE_H

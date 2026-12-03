@@ -21,6 +21,7 @@ void Tracking_register(void) {
     }
     registered = true;
     java_register_class("Tracking", nullptr);
+    java_register_method("Tracking", "<new>", (void*) Tracking_new);
     java_register_method("Tracking", "paint", (void*) Tracking_paint);
 }
 

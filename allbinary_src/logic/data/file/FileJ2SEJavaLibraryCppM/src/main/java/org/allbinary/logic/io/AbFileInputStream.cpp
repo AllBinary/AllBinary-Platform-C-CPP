@@ -79,23 +79,29 @@ AbFileInputStream::AbFileInputStream(std::string name) : FileInputStream(name){
 }
 
 
-AbFileInputStream::AbFileInputStream(AbFile* file) : FileInputStream(AbFileNativeUtil::get(file)){
+                //@Throws(FileNotFoundException.constructor)
+            
+    auto AbFileInputStream::createFromAbFile(AbFile* file) -> AbFileInputStream*{
 
-                        //super/this constructor call is in the constructor initializer list.
-                    
 
-                            //For kotlin this is before the body of the constructor.
-                    
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return new AbFileInputStream(AbFileNativeUtil::get(file)->getPath());
 }
 
 
-AbFileInputStream::AbFileInputStream(File* file) : FileInputStream(file){
+                //@Throws(FileNotFoundException.constructor)
+            
+    auto AbFileInputStream::createFromFile(File* file) -> AbFileInputStream*{
 
-                        //super/this constructor call is in the constructor initializer list.
-                    
 
-                            //For kotlin this is before the body of the constructor.
-                    
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return new AbFileInputStream(file->getPath());
 }
 
 

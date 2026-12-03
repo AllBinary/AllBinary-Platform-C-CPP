@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/event/ScrollMapEventListenerInterface.h"
+        #if __has_include("org/allbinary/layer/event/ScrollMapEventListenerInterface.h")
+#include "org/allbinary/layer/event/ScrollMapEventListenerInterface.h"
+#elif __has_include("ScrollMapEventListenerInterface.h")
+#include "ScrollMapEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/event/ScrollMapEvent.h")
 #include "org/allbinary/layer/event/ScrollMapEvent.h"
+#elif __has_include("ScrollMapEvent.h")
+#include "ScrollMapEvent.h"
+#endif
 
 auto ScrollMapEventHandler::SINGLETON_owner() -> ScrollMapEventHandler* { static std::unique_ptr<ScrollMapEventHandler> value(new ScrollMapEventHandler()); return value.get(); }
 ScrollMapEventHandler* ScrollMapEventHandler::SINGLETON = ScrollMapEventHandler::SINGLETON_owner();
@@ -81,7 +89,6 @@ ScrollMapEventHandler::ScrollMapEventHandler(){
                         
                         
                         return ScrollMapEventHandler::SINGLETON;
-    
 }
 
 

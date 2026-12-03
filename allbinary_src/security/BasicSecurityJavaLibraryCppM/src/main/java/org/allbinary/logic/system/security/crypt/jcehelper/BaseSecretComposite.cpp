@@ -78,7 +78,6 @@ BaseSecretComposite* BaseSecretComposite::NULL_SECRET_COMPOSITE = BaseSecretComp
                         
                         
                         return NullUtil::getInstance()->NULL_BYTE_ARRAY;
-    
 }
 
 
@@ -92,7 +91,6 @@ BaseSecretComposite* BaseSecretComposite::NULL_SECRET_COMPOSITE = BaseSecretComp
                         
                         
                         return NullUtil::getInstance()->NULL_BYTE_ARRAY;
-    
 }
 
 

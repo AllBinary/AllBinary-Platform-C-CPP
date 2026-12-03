@@ -35,15 +35,6 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct Visitor Visitor;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 #include "org/allbinary/game/ai/BasicAI.h"
-#if __has_include("org/allbinary/game/ag/ai/InputProbability.h")
-#include "org/allbinary/game/ag/ai/InputProbability.h"
-#endif
-#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
-#include "org/allbinary/game/rand/MyRandomFactory.h"
-#endif
-#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
-#include "org/allbinary/logic/util/visitor/Visitor.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct BasicRandomAI BasicRandomAI;
@@ -98,6 +89,16 @@ void BasicRandomAI_processAI(BasicRandomAI* this, AllBinaryLayerManager* allBina
 void BasicRandomAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicRandomAI_register(void);
+
+#if __has_include("org/allbinary/game/ag/ai/InputProbability.h")
+#include "org/allbinary/game/ag/ai/InputProbability.h"
+#endif
+#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
+#include "org/allbinary/game/rand/MyRandomFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
+#include "org/allbinary/logic/util/visitor/Visitor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_TACTICAL_BASICRANDOMAI_H

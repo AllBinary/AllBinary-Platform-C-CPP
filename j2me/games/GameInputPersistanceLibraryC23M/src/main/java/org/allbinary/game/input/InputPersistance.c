@@ -82,7 +82,7 @@ InputPersistance* InputPersistance_new(const char* name) {
 void InputPersistance_loadAll(InputPersistance* this, AbeClientInformationInterface* abeClientInformation) {
         RecordStore* recordStore = (NullRecordStore_staticInit(), NullRecordStore_NULL_RECORD_STORE);
         JAVA_TRY {
-            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId(this, abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId((void*) this, abeClientInformation), true);
             RecordEnumeration* recordEnum = RecordStore_enumerateRecords(recordStore, (NullRecordFilter_staticInit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_staticInit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
             int64_t gameActionInputId = 0;
             int64_t inputId = 0;
@@ -107,7 +107,7 @@ void InputPersistance_loadAll(InputPersistance* this, AbeClientInformationInterf
                     inputStream = DataInputStream_new(byteArrayInputStream);
                     hashtable = StdUtil_createHashtable(stdUtil);
                     int32_t value = 0;
-                    while (DataInputStream_available(inputStream) > 0) {
+                    while (FilterInputStream_available(inputStream) > 0) {
                         const char* gameActionInputIdAsString = DataInputStream_readUTF(inputStream);
                         value = ((int32_t) strtol(gameActionInputIdAsString, nullptr, 10));
                         gameActionInputId = ((int64_t) value);
@@ -159,7 +159,7 @@ void InputPersistance_save(InputPersistance* this, AbeClientInformationInterface
         JAVA_TRY {
             StringMaker* stringBuffer = StringMaker_new();
             PreLogUtil_put(java_string_of(StringMaker_append(StringMaker_append(stringBuffer, this->base.persistanceStrings->SAVING), StringUtil_toString(StringUtil_getInstance(), hashtable))), this, this->base.commonStrings->SAVE);
-            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId(this, abeClientInformation), true);
+            recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId((void*) this, abeClientInformation), true);
             ByteArrayOutputStream* byteArrayOutputStream = ByteArrayOutputStream_new();
             DataOutputStream* outputStream = DataOutputStream_new(byteArrayOutputStream);
             Input* gameActionInput = nullptr;

@@ -62,7 +62,11 @@ class TimeDelayHelper;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TimeFiredInterface;
+        #if !__has_include("org/allbinary/game/ag/ai/scroller/TimeFiredInterface.h") && __has_include("TimeFiredInterface.h")
+#include "TimeFiredInterface.h"
+#else
+class TimeFiredInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -81,6 +85,7 @@ public: TimedFireAI(int32_t delay, AllBinaryLayer* ownerLayerInterface, GameInpu
                 //@Throws(Exception.constructor)
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
+
 
 };
 

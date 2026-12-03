@@ -55,4 +55,5 @@ void OpenGLESDeviceImageTranslate_staticInit(void);
 void OpenGLESDeviceImageTranslate_register(void);
 
 
+
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESDEVICEIMAGETRANSLATE_H

@@ -69,7 +69,6 @@ InitEmulatorFactory* InitEmulatorFactory::instance = InitEmulatorFactory::instan
                         
                         
                         return InitEmulatorFactory::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ this->initEmulator= initEmulator;
                         
                         
                         return this->initEmulator;
-    
 }
 
 

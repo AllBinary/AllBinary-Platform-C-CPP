@@ -41,7 +41,7 @@
 class Font;
 class Graphics;
 class GameAdStateFactory;
-#include <org/allbinary/canvas/Processor.h>
+class Processor;
 class GameAdState;
 class GameNotification;
 #include <org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h>
@@ -77,16 +77,22 @@ class CircularIndexUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //class SetAndRemoveProcessor;
-//class NextUnremoveableProcessor;
+        #if !__has_include("org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h") && __has_include("SetAndRemoveProcessor.h")
+#include "SetAndRemoveProcessor.h"
+#else
+class SetAndRemoveProcessor;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h") && __has_include("NextUnremoveableProcessor.h")
+#include "NextUnremoveableProcessor.h"
+#else
+class NextUnremoveableProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class PlayerGameNotificationHud: public GameNotificationHud, public virtual UpdateMyFontInterface {
-private: class SetAndRemoveProcessor;
-private: class NextUnremoveableProcessor;
 
     private: GameTickTimeDelayHelper* gameTickTimeDelayHelper;
 
@@ -102,38 +108,6 @@ private: class NextUnremoveableProcessor;
 
     private: GameNotification* permanentGameNotification;
 
-//inner= member=true isStatic=
-private: class SetAndRemoveProcessor: public Processor {
-
-    public: PlayerGameNotificationHud* outer = nullptr;
-
-    private: PlayerGameNotificationHud* updateMeasurementProcessor;
-
-public: SetAndRemoveProcessor(PlayerGameNotificationHud* updateMeasurementProcessor);
-
-                //@Throws(Exception.constructor)
-            
-    public: void process();
-
-};
-
-            
-//inner= member=true isStatic=
-private: class NextUnremoveableProcessor: public Processor {
-
-    public: PlayerGameNotificationHud* outer = nullptr;
-
-    private: PlayerGameNotificationHud* updateMeasurementProcessor;
-
-public: NextUnremoveableProcessor(PlayerGameNotificationHud* updateMeasurementProcessor);
-
-                //@Throws(Exception.constructor)
-            
-    public: void process();
-
-};
-
-            
     private: Processor* setAndRemoveProcessor;
 
     private: Processor* nextUnremoveableProcessor;
@@ -168,7 +142,7 @@ public: PlayerGameNotificationHud(int32_t location, int32_t direction, int32_t b
 
                 //@Throws(Exception.constructor)
             
-    private: void setAndRemoveProcess();
+    public: void setAndRemoveProcess();
 
                 //@Throws(Exception.constructor)
             
@@ -176,11 +150,12 @@ public: PlayerGameNotificationHud(int32_t location, int32_t direction, int32_t b
 
                 //@Throws(Exception.constructor)
             
-    private: void setNextUnremoveableProcess();
+    public: void setNextUnremoveableProcess();
 
     public: void clear();
 
     public: void paint(Graphics* graphics);
+
 
 };
 
@@ -254,6 +229,12 @@ public: PlayerGameNotificationHud(int32_t location, int32_t direction, int32_t b
 #endif
 #if __has_include(<org/allbinary/util/CircularIndexUtil.h>)
 #include <org/allbinary/util/CircularIndexUtil.h>
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h")
+#include "org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h")
+#include "org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h"
 #endif
 
         #endif

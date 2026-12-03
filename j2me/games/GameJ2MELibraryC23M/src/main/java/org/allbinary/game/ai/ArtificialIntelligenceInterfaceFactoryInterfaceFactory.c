@@ -33,6 +33,7 @@ void ArtificialIntelligenceInterfaceFactoryInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("ArtificialIntelligenceInterfaceFactoryInterfaceFactory", nullptr);
+    java_register_method("ArtificialIntelligenceInterfaceFactoryInterfaceFactory", "<new>", (void*) ArtificialIntelligenceInterfaceFactoryInterfaceFactory_new);
     java_register_method("ArtificialIntelligenceInterfaceFactoryInterfaceFactory", "clear", (void*) ArtificialIntelligenceInterfaceFactoryInterfaceFactory_clear);
     java_register_method("ArtificialIntelligenceInterfaceFactoryInterfaceFactory", "getInstanceFromCollection", (void*) ArtificialIntelligenceInterfaceFactoryInterfaceFactory_getInstanceFromCollection);
     java_register_method("ArtificialIntelligenceInterfaceFactoryInterfaceFactory", "add", (void*) ArtificialIntelligenceInterfaceFactoryInterfaceFactory_add);
@@ -65,7 +66,7 @@ ArtificialIntelligenceInterfaceFactoryInterfaceFactory* ArtificialIntelligenceIn
 
 
 ArtificialIntelligenceInterfaceFactoryInterface* ArtificialIntelligenceInterfaceFactoryInterfaceFactory_getInstanceFromCollection(ArtificialIntelligenceInterfaceFactoryInterfaceFactory* this, ABHashtable* hashtable) {
-        int32_t typeInteger = ((int32_t) Hashtable_get(hashtable, ((void*) (BasicAI_staticInit(), BasicAI_ID))));
+        int32_t typeInteger = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, ((void*) (BasicAI_staticInit(), BasicAI_ID)))));
         int32_t type = Integer_intValue(typeInteger);
         ArtificialIntelligenceInterfaceFactoryInterface* artificialIntelligenceInterfaceFactoryInterface = ((ArtificialIntelligenceInterfaceFactoryInterface*) this->list->objectArray[type - 1]);
         return artificialIntelligenceInterfaceFactoryInterface;

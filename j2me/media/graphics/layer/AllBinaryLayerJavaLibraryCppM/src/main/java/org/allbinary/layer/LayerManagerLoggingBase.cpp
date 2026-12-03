@@ -56,8 +56,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/AllBinaryLayer.h"
+        #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManager.h")
 #include "org/allbinary/layer/LayerManager.h"
+#elif __has_include("LayerManager.h")
+#include "LayerManager.h"
+#endif
 
 
 LayerManagerLoggingBase::LayerManagerLoggingBase() {

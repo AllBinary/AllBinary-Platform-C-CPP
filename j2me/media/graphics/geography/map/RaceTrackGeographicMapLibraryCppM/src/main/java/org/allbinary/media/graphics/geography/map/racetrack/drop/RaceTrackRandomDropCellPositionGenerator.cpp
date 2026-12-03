@@ -89,7 +89,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#elif __has_include("RaceTrackDropCellPositionGenerator.h")
+#include "RaceTrackDropCellPositionGenerator.h"
+#endif
 
 auto RaceTrackRandomDropCellPositionGenerator::SINGLETON_owner() -> RaceTrackRandomDropCellPositionGenerator* { static std::unique_ptr<RaceTrackRandomDropCellPositionGenerator> value(new RaceTrackRandomDropCellPositionGenerator()); return value.get(); }
 RaceTrackRandomDropCellPositionGenerator* RaceTrackRandomDropCellPositionGenerator::SINGLETON = RaceTrackRandomDropCellPositionGenerator::SINGLETON_owner();
@@ -102,7 +106,6 @@ RaceTrackRandomDropCellPositionGenerator* RaceTrackRandomDropCellPositionGenerat
                         
                         
                         return RaceTrackRandomDropCellPositionGenerator::SINGLETON;
-    
 }
 
 

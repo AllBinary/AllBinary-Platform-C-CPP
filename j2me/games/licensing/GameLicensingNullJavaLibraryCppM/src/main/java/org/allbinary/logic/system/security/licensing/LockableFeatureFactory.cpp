@@ -75,7 +75,6 @@ LockableFeatureFactory* LockableFeatureFactory::instance = LockableFeatureFactor
                         
                         
                         return LockableFeatureFactory::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ LockableFeatureFactory* LockableFeatureFactory::instance = LockableFeatureFactor
                         
                         
                         return this->list;
-    
 }
 
 

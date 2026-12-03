@@ -34,9 +34,6 @@ typedef struct DamageableInterface DamageableInterface;
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct CollidableDestroyableDamageableBehavior CollidableDestroyableDamageableBehavior;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/game/collision/CollisionHelper.h")
-#include "org/allbinary/game/collision/CollisionHelper.h"
-#endif
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h"
 
 typedef struct CollidableDamageWeaponBehavior CollidableDamageWeaponBehavior;
@@ -86,6 +83,10 @@ bool CollidableDamageWeaponBehavior_isCollided(CollidableDamageWeaponBehavior* t
 void CollidableDamageWeaponBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollidableDamageWeaponBehavior_register(void);
+
+#if __has_include("org/allbinary/game/collision/CollisionHelper.h")
+#include "org/allbinary/game/collision/CollisionHelper.h"
+#endif
 
 #if __has_include("org/allbinary/game/collision/CollisionType.h")
 #include "org/allbinary/game/collision/CollisionType.h"

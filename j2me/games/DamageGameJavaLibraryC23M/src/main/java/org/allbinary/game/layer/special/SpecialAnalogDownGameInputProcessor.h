@@ -65,4 +65,5 @@ void SpecialAnalogDownGameInputProcessor_staticInit(void);
 void SpecialAnalogDownGameInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGDOWNGAMEINPUTPROCESSOR_H

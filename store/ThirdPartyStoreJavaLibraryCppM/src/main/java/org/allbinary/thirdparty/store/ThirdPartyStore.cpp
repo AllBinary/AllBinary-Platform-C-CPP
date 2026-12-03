@@ -77,7 +77,6 @@ this->name= name;
                         
                         
                         return this->authorized;
-    
 }
 
 
@@ -95,7 +94,6 @@ this->authorized= authorized;
                         
                         
                         return this->name;
-    
 }
 
 

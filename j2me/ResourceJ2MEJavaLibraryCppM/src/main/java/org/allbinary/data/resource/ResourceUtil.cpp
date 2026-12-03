@@ -85,7 +85,6 @@ ResourceUtil* ResourceUtil::instance = ResourceUtil::instance_owner();
                         
                         
                         return ResourceUtil::instance;
-    
 }
 
 
@@ -280,7 +279,6 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                         
                         
                         return inputStream;
-    
 }
 
 
@@ -312,7 +310,6 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                         
                         
                         return inputStream;
-    
 
                                     }
                                 
@@ -323,7 +320,6 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                         
                         
                         return inputStream;
-    
 }
 
 

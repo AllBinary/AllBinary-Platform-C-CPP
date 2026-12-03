@@ -105,7 +105,6 @@ MyFormUtil* MyFormUtil::instance = MyFormUtil::instance_owner();
                         
                         
                         return MyFormUtil::instance;
-    
 }
 
 
@@ -124,7 +123,7 @@ MyFormUtil* MyFormUtil::instance = MyFormUtil::instance_owner();
     
 
     int32_t TOTAL_CHAR_WIDTH = SWTJOGLProcessor::getInstance()->isJOGL() && isOpenGL
-                        ?       
+                        ?
                                 2
                                 :
 
@@ -162,7 +161,6 @@ MyFormUtil* MyFormUtil::instance = MyFormUtil::instance_owner();
                         
                         
                         return this->popupMenuRectangle;
-    
 }
 
 

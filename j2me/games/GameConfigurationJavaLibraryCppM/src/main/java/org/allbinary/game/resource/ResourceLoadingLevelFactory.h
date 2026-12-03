@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ResourceLoadingLevel;
+        #if !__has_include("org/allbinary/game/resource/ResourceLoadingLevel.h") && __has_include("ResourceLoadingLevel.h")
+#include "ResourceLoadingLevel.h"
+#else
+class ResourceLoadingLevel;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

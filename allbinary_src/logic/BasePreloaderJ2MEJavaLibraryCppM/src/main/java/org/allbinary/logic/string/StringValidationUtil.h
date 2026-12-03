@@ -53,7 +53,11 @@ class TsUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class StringUtil;
+        #if !__has_include("org/allbinary/logic/string/StringUtil.h") && __has_include("StringUtil.h")
+#include "StringUtil.h"
+#else
+class StringUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

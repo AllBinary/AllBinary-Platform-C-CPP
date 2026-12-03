@@ -83,7 +83,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/damage/DamageFloaters.h"
+        #if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
+#include "org/allbinary/game/combat/damage/DamageFloaters.h"
+#elif __has_include("DamageFloaters.h")
+#include "DamageFloaters.h"
+#endif
 
 
 AnimationDamageFloaters::AnimationDamageFloaters(AllBinaryLayer* layerInterface, std::vector<IndexedAnimation*> animationInterfaceArray, int32_t dx, int32_t dy) : logUtil(LogUtil::getInstance()){
@@ -92,7 +96,7 @@ this->animationInterfaceArray= animationInterfaceArray;
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size() -1;index >= 0; index--)
         {
@@ -137,7 +141,7 @@ this->circularIndexUtil->next();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->animationInterfaceArray.size(); index++)
         {

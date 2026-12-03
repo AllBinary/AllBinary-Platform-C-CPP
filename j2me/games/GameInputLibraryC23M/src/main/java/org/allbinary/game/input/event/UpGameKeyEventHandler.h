@@ -28,9 +28,6 @@
 typedef struct UpGameKeyEventHandlerBase UpGameKeyEventHandlerBase;
 typedef struct LocalPlayerInputIdFactory LocalPlayerInputIdFactory;
 typedef struct EventListenerInterface EventListenerInterface;
-#if __has_include("org/allbinary/game/input/LocalPlayerInputIdFactory.h")
-#include "org/allbinary/game/input/LocalPlayerInputIdFactory.h"
-#endif
 #include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
 
 typedef struct UpGameKeyEventHandler UpGameKeyEventHandler;
@@ -97,6 +94,10 @@ void UpGameKeyEventHandler_removeListener(UpGameKeyEventHandler* this, EventList
 void UpGameKeyEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UpGameKeyEventHandler_register(void);
+
+#if __has_include("org/allbinary/game/input/LocalPlayerInputIdFactory.h")
+#include "org/allbinary/game/input/LocalPlayerInputIdFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_UPGAMEKEYEVENTHANDLER_H

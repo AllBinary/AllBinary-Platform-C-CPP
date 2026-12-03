@@ -48,4 +48,5 @@ void GameFeatureImageCacheFactory_staticInit(void);
 void GameFeatureImageCacheFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_IMAGE_GAMEFEATUREIMAGECACHEFACTORY_H

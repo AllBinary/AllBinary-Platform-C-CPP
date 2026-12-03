@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct LogConfigType LogConfigType;
 typedef struct LogConfigTypes LogConfigTypes;
-#if __has_include("org/allbinary/logic/communication/log/config/type/LogConfigType.h")
-#include "org/allbinary/logic/communication/log/config/type/LogConfigType.h"
-#endif
 
 typedef struct LogConfigTypeFactory LogConfigTypeFactory;
 struct LogConfigTypeFactory {
@@ -56,6 +53,10 @@ void LogConfigTypeFactory_init(LogConfigTypeFactory* this);
 void LogConfigTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LogConfigTypeFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/config/type/LogConfigType.h")
+#include "org/allbinary/logic/communication/log/config/type/LogConfigType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPEFACTORY_H

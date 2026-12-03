@@ -70,22 +70,11 @@ void SingleLayerLayerManager_init(SingleLayerLayerManager* this);
 #ifndef SingleLayerLayerManager_paint
 #define SingleLayerLayerManager_paint LayerManager_paint
 #endif
-#ifndef SingleLayerLayerManager_append
-#define SingleLayerLayerManager_append LayerManager_append
-#endif
-#ifndef SingleLayerLayerManager_insert
-#define SingleLayerLayerManager_insert LayerManager_insert
-#endif
-#ifndef SingleLayerLayerManager_remove
-#define SingleLayerLayerManager_remove LayerManager_remove
-#endif
-#ifndef SingleLayerLayerManager_setViewWindow
-#define SingleLayerLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SingleLayerLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SingleLayerLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_LAYER_SINGLELAYERLAYERMANAGER_H

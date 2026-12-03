@@ -88,7 +88,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotification.h"
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotification.h")
+#include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotification.h"
+#elif __has_include("GameNotification.h")
+#include "GameNotification.h"
+#endif
 
 auto GameNotificationHud::NULL_GAME_NOTIFICATION_owner() -> GameNotificationHud* { static std::unique_ptr<GameNotificationHud> value(new GameNotificationHud(BasicHudFactory::getInstance()->TOPCENTER, BasicHudFactory::getInstance()->HORIZONTAL, 0, BasicColorFactory::getInstance()->RED)); return value.get(); }
 GameNotificationHud* GameNotificationHud::NULL_GAME_NOTIFICATION = GameNotificationHud::NULL_GAME_NOTIFICATION_owner();

@@ -57,7 +57,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#if !__has_include("org/allbinary/media/audio/Sound.h") && __has_include("Sound.h")
+#include "Sound.h"
+#else
 class Sound;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

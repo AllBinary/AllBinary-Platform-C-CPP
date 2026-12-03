@@ -55,4 +55,5 @@ void AccelerometerSensorUpdateProcessor_staticInit(void);
 void AccelerometerSensorUpdateProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_GYRO_ACCELEROMETERSENSORUPDATEPROCESSOR_H

@@ -71,7 +71,6 @@ GenericTrackingLayerCircularStaticPool::GenericTrackingLayerCircularStaticPool()
                         
                         
                         return GenericTrackingLayerCircularStaticPool::SINGLETON;
-    
 }
 
 

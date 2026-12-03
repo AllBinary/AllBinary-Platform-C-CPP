@@ -26,6 +26,7 @@ void EarlySoundsFactory_register(void) {
     }
     registered = true;
     java_register_class("EarlySoundsFactory", "BaseSoundsFactory");
+    java_register_method("EarlySoundsFactory", "<new>", (void*) EarlySoundsFactory_new);
     java_register_method("EarlySoundsFactory", "getSoundInterfaceArray", (void*) EarlySoundsFactory_getSoundInterfaceArray);
 }
 

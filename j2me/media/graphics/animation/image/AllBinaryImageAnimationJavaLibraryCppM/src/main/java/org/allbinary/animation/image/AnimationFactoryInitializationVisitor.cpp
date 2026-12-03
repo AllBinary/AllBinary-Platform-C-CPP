@@ -106,7 +106,6 @@ stringBuffer->appendint(this->height);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

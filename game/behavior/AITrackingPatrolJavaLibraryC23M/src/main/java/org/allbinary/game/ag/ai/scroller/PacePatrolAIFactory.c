@@ -29,6 +29,7 @@ void PacePatrolAIFactory_register(void) {
     }
     registered = true;
     java_register_class("PacePatrolAIFactory", nullptr);
+    java_register_method("PacePatrolAIFactory", "<new>", (void*) PacePatrolAIFactory_new);
     java_register_method("PacePatrolAIFactory", "getInstance", (void*) PacePatrolAIFactory_getInstance);
 }
 

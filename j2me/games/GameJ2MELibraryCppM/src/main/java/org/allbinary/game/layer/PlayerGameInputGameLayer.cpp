@@ -84,7 +84,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+        #if __has_include("org/allbinary/game/layer/AllBinaryGameLayer.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#elif __has_include("AllBinaryGameLayer.h")
+#include "AllBinaryGameLayer.h"
+#endif
 
 
 PlayerGameInputGameLayer::PlayerGameInputGameLayer(int32_t playerInputId) : AllBinaryGameLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0), new StaticViewPosition(0, 0, 0)){
@@ -112,7 +116,6 @@ this->logUtil->putF("Danger Danger Danger: Should Not Be Called Except For Testi
                         
                         
                         return this->playerGameInput;
-    
 }
 
 

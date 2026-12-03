@@ -81,6 +81,7 @@ public: HorizontalManeuverAI(AllBinaryLayer* ownerLayerInterface, GameInput* gam
 
     private: void drop();
 
+
 };
 
             

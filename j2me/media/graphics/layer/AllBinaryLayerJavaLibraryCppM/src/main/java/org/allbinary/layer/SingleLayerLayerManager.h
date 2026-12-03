@@ -51,7 +51,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/layer/LayerManager.h"
+#if !__has_include("org/allbinary/layer/LayerManagerNoDebug.h") && __has_include("LayerManagerNoDebug.h")
+#include "LayerManagerNoDebug.h"
+#else
 class LayerManagerNoDebug;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -60,6 +64,7 @@ class LayerManagerNoDebug;
 class SingleLayerLayerManager: public LayerManager {
 
 public: SingleLayerLayerManager();
+
 
 };
 

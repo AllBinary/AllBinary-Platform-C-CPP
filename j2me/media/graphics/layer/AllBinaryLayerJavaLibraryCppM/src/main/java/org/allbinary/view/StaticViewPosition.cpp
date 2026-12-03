@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/ViewPosition.h"
+        #if __has_include("org/allbinary/view/ViewPosition.h")
+#include "org/allbinary/view/ViewPosition.h"
+#elif __has_include("ViewPosition.h")
+#include "ViewPosition.h"
+#endif
 
 
 StaticViewPosition::StaticViewPosition(int32_t x, int32_t y, int32_t z) : ViewPosition(x, y, z){
@@ -73,7 +77,6 @@ StaticViewPosition::StaticViewPosition(int32_t x, int32_t y, int32_t z) : ViewPo
                         
                         
                         return this->getRawX();;
-    
 }
 
 
@@ -85,7 +88,6 @@ StaticViewPosition::StaticViewPosition(int32_t x, int32_t y, int32_t z) : ViewPo
                         
                         
                         return this->getRawY();;
-    
 }
 
 
@@ -97,7 +99,6 @@ StaticViewPosition::StaticViewPosition(int32_t x, int32_t y, int32_t z) : ViewPo
                         
                         
                         return this->getRawZ();;
-    
 }
 
 

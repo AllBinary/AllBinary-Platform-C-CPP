@@ -53,4 +53,5 @@ static inline int32_t IndexedAnimationInterface_getFrame(void* this) {
 #define IndexedAnimationInterface_previousFrame SequentialAnimationInterface_previousFrame
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_INDEXEDANIMATIONINTERFACE_H

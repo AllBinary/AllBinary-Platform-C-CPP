@@ -37,12 +37,6 @@ typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct TerrainEventHandler TerrainEventHandler;
 struct TerrainEventHandler {
@@ -95,6 +89,13 @@ void TerrainEventHandler_process(TerrainEventHandler* this, AllBinaryEventObject
 void TerrainEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TerrainEventHandler_register(void);
+
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTHANDLER_H

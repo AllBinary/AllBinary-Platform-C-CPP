@@ -25,6 +25,7 @@ void AboutCommandProcessor_register(void) {
     }
     registered = true;
     java_register_class("AboutCommandProcessor", nullptr);
+    java_register_method("AboutCommandProcessor", "<new>", (void*) AboutCommandProcessor_new);
     java_register_method("AboutCommandProcessor", "process", (void*) AboutCommandProcessor_process);
 }
 

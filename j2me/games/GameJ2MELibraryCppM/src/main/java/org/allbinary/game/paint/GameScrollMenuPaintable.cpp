@@ -79,8 +79,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/paint/BasicGameDemoPaintable.h"
+        #if __has_include("org/allbinary/game/paint/BasicGameDemoPaintable.h")
+#include "org/allbinary/game/paint/BasicGameDemoPaintable.h"
+#elif __has_include("BasicGameDemoPaintable.h")
+#include "BasicGameDemoPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/MainGameDemoStatePaintable.h")
 #include "org/allbinary/game/paint/MainGameDemoStatePaintable.h"
+#elif __has_include("MainGameDemoStatePaintable.h")
+#include "MainGameDemoStatePaintable.h"
+#endif
 
 
 GameScrollMenuPaintable::GameScrollMenuPaintable(Paintable* mainDemoStatePaintable, Paintable* ownershipPaintable, Paintable* helpPaintableInterface, BasicColor* basicColor) : BasicGameDemoPaintable(mainDemoStatePaintable, ownershipPaintable, helpPaintableInterface){
@@ -130,7 +138,7 @@ scrollSelectionForm->setButtonBasicColor(basicColor);
 
 
 
-
+        
                         for (
     int32_t index = scrollSelectionForm->size() -1;index >= 0; index--)
         {

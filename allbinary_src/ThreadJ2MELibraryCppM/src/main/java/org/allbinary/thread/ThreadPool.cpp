@@ -82,11 +82,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/NullRunnable.h"
+        #if __has_include("org/allbinary/thread/NullRunnable.h")
+#include "org/allbinary/thread/NullRunnable.h"
+#elif __has_include("NullRunnable.h")
+#include "NullRunnable.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPoolStrings.h")
 #include "org/allbinary/thread/ThreadPoolStrings.h"
+#elif __has_include("ThreadPoolStrings.h")
+#include "ThreadPoolStrings.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
 #include "org/allbinary/thread/ThreadObjectUtil.h"
+#elif __has_include("ThreadObjectUtil.h")
+#include "ThreadObjectUtil.h"
+#endif
+#if __has_include("org/allbinary/thread/PooledThread.h")
 #include "org/allbinary/thread/PooledThread.h"
+#elif __has_include("PooledThread.h")
+#include "PooledThread.h"
+#endif
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
 #include "org/allbinary/thread/PriorityRunnable.h"
+#elif __has_include("PriorityRunnable.h")
+#include "PriorityRunnable.h"
+#endif
 
 
 ThreadPool::ThreadPool(std::string poolName, int32_t numThreads, int32_t priority) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), NULL_RUNNABLE(NullRunnable::getInstance()), threadPoolStrings(ThreadPoolStrings::getInstance()), threadObjectUtil(ThreadObjectUtil::getInstance()), taskQueue(BasicArrayListUtil::getInstance()->getImmutableInstance()){
@@ -114,7 +134,7 @@ this->taskQueue= new BasicArrayListD();
 
 
 
-
+        
                         for (
     int32_t i = 0;i < this->numThreads; i++)
         {
@@ -178,7 +198,7 @@ pooledThread->start();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -199,7 +219,7 @@ break;
 }
 
 
-                        if(lowerPriorityRunnable == this->threadObjectUtil->NULL_PRIORITY_RUNNABLE)
+                        if((dynamic_cast<const void*>(lowerPriorityRunnable) == dynamic_cast<const void*>(this->threadObjectUtil->NULL_PRIORITY_RUNNABLE)))
                         
                                     {
                                     this->taskQueue->add(task);
@@ -285,7 +305,6 @@ this->notify();
                         
                         
                         return this->NULL_RUNNABLE;
-    
 
                                     }
                                 
@@ -303,7 +322,6 @@ this->wait();
                         
                         
                         return runnable;
-    
 
 
 }
@@ -386,7 +404,6 @@ this->notifyAll();
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -401,7 +418,6 @@ this->notifyAll();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -416,7 +432,6 @@ this->notifyAll();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -427,7 +442,6 @@ this->notifyAll();
                         
                         
                         return false;
-    
 }
 
 
@@ -466,7 +480,6 @@ this->taskQueue->clear();
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(this->poolName)->append(ThreadPool::ROOT_NAME)->appendint(this->threadID++));;
-    
 }
 
 

@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ImageCache ImageCache;
-#if __has_include("org/allbinary/image/ImageCache.h")
-#include "org/allbinary/image/ImageCache.h"
-#endif
 
 //OpenGLNoneOtherJavaLibrary
 typedef struct OpenGLImageCacheFactory OpenGLImageCacheFactory;
@@ -47,6 +44,10 @@ void OpenGLImageCacheFactory_initMethod(void);
 void OpenGLImageCacheFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLImageCacheFactory_register(void);
+
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#endif
 
 #if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"

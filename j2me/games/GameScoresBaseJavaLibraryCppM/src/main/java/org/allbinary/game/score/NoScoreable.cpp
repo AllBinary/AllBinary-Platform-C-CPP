@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/Scoreable.h"
+        #if __has_include("org/allbinary/game/score/Scoreable.h")
+#include "org/allbinary/game/score/Scoreable.h"
+#elif __has_include("Scoreable.h")
+#include "Scoreable.h"
+#endif
 
 auto NoScoreable::SINGLETON_owner() -> NoScoreable* { static std::unique_ptr<NoScoreable> value(new NoScoreable()); return value.get(); }
 NoScoreable* NoScoreable::SINGLETON = NoScoreable::SINGLETON_owner();
@@ -65,7 +69,6 @@ NoScoreable* NoScoreable::SINGLETON = NoScoreable::SINGLETON_owner();
                         
                         
                         return NoScoreable::SINGLETON;
-    
 }
 
 

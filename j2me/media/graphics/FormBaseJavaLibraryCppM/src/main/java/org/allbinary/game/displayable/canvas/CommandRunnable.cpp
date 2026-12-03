@@ -73,7 +73,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#elif __has_include("CommandFormInputProcessor.h")
+#include "CommandFormInputProcessor.h"
+#endif
 
 
 CommandRunnable::CommandRunnable(CommandFormInputProcessor* commandFormInputProcessor, Command* command) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){

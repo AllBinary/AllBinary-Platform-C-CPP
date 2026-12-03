@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ProcessPaintable ProcessPaintable;
-#if __has_include("org/allbinary/graphics/paint/ProcessPaintable.h")
-#include "org/allbinary/graphics/paint/ProcessPaintable.h"
-#endif
 
 typedef struct ProcessPaintableSingletonFactory ProcessPaintableSingletonFactory;
 struct ProcessPaintableSingletonFactory {
@@ -47,6 +44,10 @@ ProcessPaintable* ProcessPaintableSingletonFactory_getInstance(void);
 void ProcessPaintableSingletonFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ProcessPaintableSingletonFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/paint/ProcessPaintable.h")
+#include "org/allbinary/graphics/paint/ProcessPaintable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_PROCESSPAINTABLESINGLETONFACTORY_H

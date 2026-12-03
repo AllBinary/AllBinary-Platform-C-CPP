@@ -57,7 +57,11 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LurchRotationAI;
+        #if !__has_include("org/allbinary/game/ag/ai/LurchRotationAI.h") && __has_include("LurchRotationAI.h")
+#include "LurchRotationAI.h"
+#else
+class LurchRotationAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

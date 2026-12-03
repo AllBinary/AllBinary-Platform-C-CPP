@@ -220,4 +220,5 @@ void VectorRotationAnimation_staticInit(void);
 void VectorRotationAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_VECTORROTATIONANIMATION_H

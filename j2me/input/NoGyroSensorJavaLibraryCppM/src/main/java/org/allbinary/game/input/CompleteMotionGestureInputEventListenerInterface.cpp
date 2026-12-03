@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+        #if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
+#include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#elif __has_include("CompleteMotionGestureInputEvent.h")
+#include "CompleteMotionGestureInputEvent.h"
+#endif
 
 //Interface - declared in the header
 

@@ -60,4 +60,5 @@ void PointsLayerCircularStaticPool_staticInit(void);
 void PointsLayerCircularStaticPool_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTSLAYERCIRCULARSTATICPOOL_H

@@ -57,7 +57,11 @@ class PrimitiveIntUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/BottomToTopImageAnimation.h") && __has_include("BottomToTopImageAnimation.h")
+#include "BottomToTopImageAnimation.h"
+#else
 class BottomToTopImageAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,6 +74,7 @@ public: BottomToTopImageAnimationFactory(Image* image, AnimationBehaviorFactory*
                 //@Throws(Exception.constructor)
             
     public: Animation* getInstance(int32_t instanceId);
+
 
 };
 

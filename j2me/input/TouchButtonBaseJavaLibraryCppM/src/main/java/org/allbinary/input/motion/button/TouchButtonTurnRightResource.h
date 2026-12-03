@@ -64,6 +64,7 @@ class TouchButtonTurnRightResource: public TouchButtonResource {
 
 private: TouchButtonTurnRightResource();
 
+
 };
 
             

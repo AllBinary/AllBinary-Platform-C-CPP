@@ -41,4 +41,5 @@ void HealthVectorData_staticInit(void);
 void HealthVectorData_register(void);
 
 
+
 #endif // ORG_ALLBINARY_AG_GAME_VECTOR_HEALTHVECTORDATA_H

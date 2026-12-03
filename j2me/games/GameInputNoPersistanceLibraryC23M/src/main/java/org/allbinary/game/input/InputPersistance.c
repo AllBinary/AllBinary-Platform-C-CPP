@@ -77,7 +77,7 @@ InputPersistance* InputPersistance_new(const char* name) {
 
 // throws Exception
 void InputPersistance_loadAll(InputPersistance* this, AbeClientInformationInterface* abeClientInformation) {
-        RecordStore* recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId(this, abeClientInformation), true);
+        RecordStore* recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId((void*) this, abeClientInformation), true);
         RecordEnumeration* recordEnum = RecordStore_enumerateRecords(recordStore, (NullRecordFilter_staticInit(), NullRecordFilter_NULL_RECORD_FILTER), (NullRecordComparator_staticInit(), NullRecordComparator_NULL_RECORD_COMPARATOR), true);
         ABHashtable* hashtable = nullptr;
         StringMaker* stringBuffer = StringMaker_new();
@@ -98,7 +98,7 @@ void InputPersistance_loadAll(InputPersistance* this, AbeClientInformationInterf
 // throws Exception
 void InputPersistance_save(InputPersistance* this, AbeClientInformationInterface* abeClientInformation, ABHashtable* hashtable) {
         PreLogUtil_put(java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->base.persistanceStrings->NOT_SAVING), StringUtil_toString(StringUtil_getInstance(), hashtable))), this, this->base.commonStrings->SAVE);
-        RecordStore* recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId(this, abeClientInformation), true);
+        RecordStore* recordStore = RecordStore_openRecordStore(BasicPersitance_getRecordId((void*) this, abeClientInformation), true);
         Input* gameActionInput = nullptr;
         BasicArrayList* list = nullptr;
         Input* input = nullptr;

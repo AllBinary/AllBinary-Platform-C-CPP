@@ -23,6 +23,7 @@ void CenterStaticViewPositionFactory_register(void) {
     }
     registered = true;
     java_register_class("CenterStaticViewPositionFactory", nullptr);
+    java_register_method("CenterStaticViewPositionFactory", "<new>", (void*) CenterStaticViewPositionFactory_new);
     java_register_method("CenterStaticViewPositionFactory", "getInstance", (void*) CenterStaticViewPositionFactory_getInstance);
 }
 

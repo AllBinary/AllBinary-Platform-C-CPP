@@ -82,7 +82,6 @@ PrimitiveLongSingleton* PrimitiveLongSingleton::instance = PrimitiveLongSingleto
                         
                         
                         return PrimitiveLongSingleton::instance;
-    
 }
 
 
@@ -95,7 +94,7 @@ PrimitiveLongSingleton* PrimitiveLongSingleton::instance = PrimitiveLongSingleto
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -110,7 +109,6 @@ PrimitiveLongSingleton* PrimitiveLongSingleton::instance = PrimitiveLongSingleto
                         
                         
                         return this->NUMBER_ARRAY[index];
-    
 
                                     }
                                 

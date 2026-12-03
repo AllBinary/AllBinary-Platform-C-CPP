@@ -42,4 +42,5 @@ static inline PartInterface* PartFactoryInterface_getInstance(void* this, AllBin
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_PART_PARTFACTORYINTERFACE_H

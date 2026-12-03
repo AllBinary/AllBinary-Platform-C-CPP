@@ -27,7 +27,7 @@ void MotionGestureInput_init(MotionGestureInput* this, int32_t id, const char* n
     MotionGestureInput_register();
         Input_init(&this->base, id, name);
         InputFactory* inputFactory = InputFactory_getInstance();
-        InputFactory_add(inputFactory, Input_getId(this), this);
+        InputFactory_add(inputFactory, Input_getId((void*) this), this);
 }
 
 MotionGestureInput* MotionGestureInput_new(int32_t id, const char* name) {

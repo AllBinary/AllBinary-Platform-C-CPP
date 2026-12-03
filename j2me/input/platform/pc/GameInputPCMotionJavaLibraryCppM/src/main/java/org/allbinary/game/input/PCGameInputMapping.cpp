@@ -72,8 +72,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PCKeyFactory.h"
+        #if __has_include("org/allbinary/game/input/PCKeyFactory.h")
+#include "org/allbinary/game/input/PCKeyFactory.h"
+#elif __has_include("PCKeyFactory.h")
+#include "PCKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 
 
 PCGameInputMapping::PCGameInputMapping() : PersistentInputMapping(GamePersistanceStrings::getInstance()->SAVED_INPUT_CONFIGURATION_RECORD_ID){
@@ -117,7 +125,7 @@ this->save(abeClientInformation);
 
     auto PCGameInputMapping::isDelete(Input* input) -> bool{
 
-                        if(input == PCKeyFactory::getInstance()->DEL)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(PCKeyFactory::getInstance()->DEL)))
                         
                                     {
                                     
@@ -127,7 +135,6 @@ this->save(abeClientInformation);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -139,7 +146,6 @@ this->save(abeClientInformation);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -154,7 +160,6 @@ this->save(abeClientInformation);
                         
                         
                         return false;
-    
 }
 
 

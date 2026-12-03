@@ -37,6 +37,7 @@ void LimitCommandsVisitor_register(void) {
     }
     registered = true;
     java_register_class("LimitCommandsVisitor", "Visitor");
+    java_register_method("LimitCommandsVisitor", "<new>", (void*) LimitCommandsVisitor_new);
     java_register_method("LimitCommandsVisitor", "visit", (void*) LimitCommandsVisitor_visit);
 }
 

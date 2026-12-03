@@ -64,4 +64,5 @@ static inline void BoundsVisitorInterface_minY(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_BOUNDS_BOUNDSVISITORINTERFACE_H

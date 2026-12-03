@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/time/StupidTimer.h"
+        #if __has_include("org/allbinary/time/StupidTimer.h")
+#include "org/allbinary/time/StupidTimer.h"
+#elif __has_include("StupidTimer.h")
+#include "StupidTimer.h"
+#endif
 
 
 LicenseStupidTimerFactory::LicenseStupidTimerFactory() {
@@ -70,7 +74,6 @@ StupidTimer* LicenseStupidTimerFactory::instance = LicenseStupidTimerFactory::in
                         
                         
                         return LicenseStupidTimerFactory::instance;
-    
 }
 
 

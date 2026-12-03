@@ -33,16 +33,7 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct BasicDecimal BasicDecimal;
 typedef struct AxisMathVectorUtil AxisMathVectorUtil;
 typedef struct AngleFactory AngleFactory;
-#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
-#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
-#endif
 #include "org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface.h"
-#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
-#include "org/allbinary/logic/math/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/logic/math/vector/AxisMathVectorUtil.h")
-#include "org/allbinary/logic/math/vector/AxisMathVectorUtil.h"
-#endif
 #include "org/allbinary/physics/movement/Movement.h"
 
 typedef struct BasicConstantVelocityMovement BasicConstantVelocityMovement;
@@ -82,6 +73,16 @@ BasicDecimal* BasicConstantVelocityMovement_getSpeedBasicDecimal(BasicConstantVe
 void BasicConstantVelocityMovement_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicConstantVelocityMovement_register(void);
+
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/vector/AxisMathVectorUtil.h")
+#include "org/allbinary/logic/math/vector/AxisMathVectorUtil.h"
+#endif
 
 #if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
 #include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"

@@ -60,9 +60,21 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/pathfinding/PathGeneratorInterface.h"
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingInfo.h") && __has_include("PathFindingInfo.h")
+#include "PathFindingInfo.h"
+#else
 class PathFindingInfo;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h") && __has_include("GeographicPathFinderBase.h")
+#include "GeographicPathFinderBase.h"
+#else
 class GeographicPathFinderBase;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h") && __has_include("MultipassState.h")
+#include "MultipassState.h"
+#else
 class MultipassState;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

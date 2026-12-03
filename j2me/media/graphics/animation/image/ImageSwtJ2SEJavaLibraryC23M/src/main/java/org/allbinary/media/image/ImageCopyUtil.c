@@ -20,6 +20,30 @@
 #include "org/microemu/device/swt/SwtMutableImage.h"
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
 
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
 
 static ImageCopyUtil* ImageCopyUtil_instance;
 
@@ -183,8 +207,8 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
             if (Image_getType(originalImage) >= (OpenGLESImage_staticInit(), OpenGLESImage_TYPE)) {
                 OpenGLESImage* openGLESImage = SwtOpenGLESImageBridge_getOpenGLESImage(originalImage);
                 OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;
-                int32_t openGLWidth = JAVA_CALL(openGLESImage->openGLBitmap, getWidth);
-                int32_t openGLHeight = JAVA_CALL(openGLESImage->openGLBitmap, getHeight);
+                int32_t openGLWidth = ((int32_t (*)(const void*, ...)) java_method_of((openGLESImage->openGLBitmap), "getWidth"))((openGLESImage->openGLBitmap));
+                int32_t openGLHeight = ((int32_t (*)(const void*, ...)) java_method_of((openGLESImage->openGLBitmap), "getHeight"))((openGLESImage->openGLBitmap));
                 openGLESImageProperties->scaleX2 = ((((float) width)) / ((float) openGLWidth));
                 openGLESImageProperties->scaleX = openGLESImageProperties->scaleX2;
                 openGLESImageProperties->scaleY2 = ((((float) height)) / ((float) openGLHeight));
@@ -204,7 +228,7 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                 openGLESImageProperties->scaleX = openGLESImageProperties->scaleX2;
                 openGLESImageProperties->scaleY2 = ((((float) height)) / ((float) OpenGLESImage_getHeight(openGLESImage)));
                 openGLESImageProperties->scaleY = openGLESImageProperties->scaleY2;
-                if (JAVA_CALL(Image_getName(image), startsWith, this->INFORMATION)) {
+                if (((bool (*)(const void*, ...)) java_method_of((Image_getName(image)), "startsWith"))((Image_getName(image)), this->INFORMATION)) {
                     openGLESImage->openGLESImageTranslate = OpenGLESDeviceImageTranslate_new();
                     OpenGLESDeviceImageTranslate* openGLESDeviceImageTranslate = ((OpenGLESDeviceImageTranslate*) openGLESImage->openGLESImageTranslate);
                     openGLESDeviceImageTranslate->translateX = DisplayInfoSingleton_getLastWidth(displayInfoSingleton) / 1.4f / openGLESImageProperties->scaleX;
@@ -214,12 +238,12 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                 } else {
                     openGLESImageProperties->scaleX = openGLESImageProperties->scaleX * 0.75f;
                     openGLESImageProperties->scaleY = openGLESImageProperties->scaleY * 0.75f;
-                    if (JAVA_CALL(Image_getName(image), startsWith, this->LEADERBOARD)) {
+                    if (((bool (*)(const void*, ...)) java_method_of((Image_getName(image)), "startsWith"))((Image_getName(image)), this->LEADERBOARD)) {
                         openGLESImage->openGLESImageTranslate = OpenGLESDeviceImageTranslate_new();
                         OpenGLESDeviceImageTranslate* openGLESDeviceImageTranslate = ((OpenGLESDeviceImageTranslate*) openGLESImage->openGLESImageTranslate);
                         openGLESDeviceImageTranslate->translateX = -DisplayInfoSingleton_getLastWidth(displayInfoSingleton) / 40 / openGLESImageProperties->scaleX;
                     }
-                    if (JAVA_CALL(Image_getName(image), startsWith, this->LEADERBOARD)) {
+                    if (((bool (*)(const void*, ...)) java_method_of((Image_getName(image)), "startsWith"))((Image_getName(image)), this->LEADERBOARD)) {
                     } else {
                         openGLESImageProperties->scaleX = 1.0f;
                         openGLESImageProperties->scaleY = 1.0f;

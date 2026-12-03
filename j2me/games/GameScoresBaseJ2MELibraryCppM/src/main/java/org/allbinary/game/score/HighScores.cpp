@@ -71,8 +71,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresInterface.h"
+        #if __has_include("org/allbinary/game/score/HighScoresInterface.h")
+#include "org/allbinary/game/score/HighScoresInterface.h"
+#elif __has_include("HighScoresInterface.h")
+#include "HighScoresInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScore.h")
 #include "org/allbinary/game/score/HighScore.h"
+#elif __has_include("HighScore.h")
+#include "HighScore.h"
+#endif
 
 
 HighScores::HighScores(std::string name, std::string heading, std::string columnTwoHeading) : orderedHighScoresList(new BasicArrayListD()){
@@ -99,7 +107,6 @@ this->orderedHighScoresList= orderedHighScoresList;
                         
                         
                         return this->orderedHighScoresList;
-    
 }
 
 
@@ -111,7 +118,6 @@ this->orderedHighScoresList= orderedHighScoresList;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -123,7 +129,6 @@ this->orderedHighScoresList= orderedHighScoresList;
                         
                         
                         return this->getList()->size();;
-    
 }
 
 
@@ -141,7 +146,6 @@ this->orderedHighScoresList->add(newHighScore);
                         
                         
                         return this->heading;
-    
 }
 
 
@@ -153,7 +157,6 @@ this->orderedHighScoresList->add(newHighScore);
                         
                         
                         return this->columnOneHeading;
-    
 }
 
 
@@ -165,7 +168,6 @@ this->orderedHighScoresList->add(newHighScore);
                         
                         
                         return this->columnTwoHeading;
-    
 }
 
 
@@ -179,7 +181,6 @@ this->orderedHighScoresList->add(newHighScore);
                         
                         
                         return false;
-    
 }
 
 
@@ -204,7 +205,6 @@ stringBuffer->appendint(this->orderedHighScoresList->size());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

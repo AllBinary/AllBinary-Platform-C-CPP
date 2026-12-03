@@ -105,6 +105,7 @@ public: ImageArrayAnimation(std::vector<Image*> imageArray, AnimationBehavior* a
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
 
+
 };
 
             

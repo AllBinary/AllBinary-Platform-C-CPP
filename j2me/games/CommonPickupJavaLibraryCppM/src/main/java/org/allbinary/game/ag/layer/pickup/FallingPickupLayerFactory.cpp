@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/pickup/FallingPickupLayer.h"
+        #if __has_include("org/allbinary/game/ag/layer/pickup/FallingPickupLayer.h")
+#include "org/allbinary/game/ag/layer/pickup/FallingPickupLayer.h"
+#elif __has_include("FallingPickupLayer.h")
+#include "FallingPickupLayer.h"
+#endif
 
 
 FallingPickupLayerFactory::FallingPickupLayerFactory() {
@@ -81,7 +85,6 @@ FallingPickupLayerFactory::FallingPickupLayerFactory() {
                         
                         
                         return new FallingPickupLayer(RemoteInfo::REMOTE_INFO);
-    
 }
 
 

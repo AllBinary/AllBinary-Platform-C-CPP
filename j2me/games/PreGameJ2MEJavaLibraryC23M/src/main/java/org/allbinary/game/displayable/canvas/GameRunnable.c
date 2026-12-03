@@ -25,6 +25,7 @@ void GameRunnable_register(void) {
     }
     registered = true;
     java_register_class("GameRunnable", nullptr);
+    java_register_method("GameRunnable", "<new>", (void*) GameRunnable_new);
     java_register_method("GameRunnable", "run", (void*) GameRunnable_run);
     java_register_method("GameRunnable", "processLoopSleep", (void*) GameRunnable_processLoopSleep);
 }

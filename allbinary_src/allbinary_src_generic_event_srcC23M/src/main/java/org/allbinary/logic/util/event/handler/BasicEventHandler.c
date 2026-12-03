@@ -45,6 +45,7 @@ void BasicEventHandler_register(void) {
     }
     registered = true;
     java_register_class("BasicEventHandler", nullptr);
+    java_register_method("BasicEventHandler", "<new>", (void*) BasicEventHandler_new);
     java_register_method("BasicEventHandler", "toString", (void*) BasicEventHandler_toString);
     java_register_method("BasicEventHandler", "removeAllListeners", (void*) BasicEventHandler_removeAllListeners);
     java_register_method("BasicEventHandler", "addListenerSingleThreaded", (void*) BasicEventHandler_addListenerSingleThreaded);

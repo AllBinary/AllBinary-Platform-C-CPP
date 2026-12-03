@@ -44,4 +44,5 @@ void AndroidInfoFactory_staticInit(void);
 void AndroidInfoFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANDROID_ANDROIDINFOFACTORY_H

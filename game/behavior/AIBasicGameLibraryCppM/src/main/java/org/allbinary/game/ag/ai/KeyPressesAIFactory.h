@@ -60,8 +60,16 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class MultiKeyPressesAI;
+        #if !__has_include("org/allbinary/game/ag/ai/MultiKeyPressesAI.h") && __has_include("MultiKeyPressesAI.h")
+#include "MultiKeyPressesAI.h"
+#else
+class MultiKeyPressesAI;
+#endif
+#if !__has_include("org/allbinary/game/ag/ai/KeyPressesAI.h") && __has_include("KeyPressesAI.h")
+#include "KeyPressesAI.h"
+#else
 class KeyPressesAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

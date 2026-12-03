@@ -23,6 +23,7 @@ void ImageCompleteUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageCompleteUtil", nullptr);
+    java_register_method("ImageCompleteUtil", "<new>", (void*) ImageCompleteUtil_new);
     java_register_method("ImageCompleteUtil", "waitForImage", (void*) ImageCompleteUtil_waitForImage);
 }
 

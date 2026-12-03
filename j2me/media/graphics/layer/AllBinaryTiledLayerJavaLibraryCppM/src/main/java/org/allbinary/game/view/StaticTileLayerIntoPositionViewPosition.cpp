@@ -89,7 +89,6 @@ StaticTileLayerIntoPositionViewPosition::StaticTileLayerIntoPositionViewPosition
                         
                         
                         return ViewPosition::getX() -StaticTileLayerIntoPositionViewPosition::tiledLayer->getXP();
-    
 }
 
 
@@ -101,7 +100,6 @@ StaticTileLayerIntoPositionViewPosition::StaticTileLayerIntoPositionViewPosition
                         
                         
                         return ViewPosition::getY() -StaticTileLayerIntoPositionViewPosition::tiledLayer->getYP();
-    
 }
 
 
@@ -113,7 +111,6 @@ StaticTileLayerIntoPositionViewPosition::StaticTileLayerIntoPositionViewPosition
                         
                         
                         return ViewPosition::getZ() -StaticTileLayerIntoPositionViewPosition::tiledLayer->getZP();
-    
 }
 
 

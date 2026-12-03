@@ -84,14 +84,46 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+        #if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#elif __has_include("ScrollSelectionForm.h")
+#include "ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#elif __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#elif __has_include("FormType.h")
+#include "FormType.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
 #include "org/allbinary/graphics/form/ItemIndexPaintable.h"
-//#include "org/allbinary/graphics/form/MultipleScrollSelectionFormRectPaintable.h"
+#elif __has_include("ItemIndexPaintable.h")
+#include "ItemIndexPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormRectPaintable.h")
+#include "org/allbinary/graphics/form/MultipleScrollSelectionFormRectPaintable.h"
+#elif __has_include("MultipleScrollSelectionFormRectPaintable.h")
+#include "MultipleScrollSelectionFormRectPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
-//#include "org/allbinary/graphics/form/MultipleScrollSelectionFormVerticalPaintable.h"
-//#include "org/allbinary/graphics/form/MultipleScrollSelectionFormHorizontalPaintable.h"
+#elif __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormVerticalPaintable.h")
+#include "org/allbinary/graphics/form/MultipleScrollSelectionFormVerticalPaintable.h"
+#elif __has_include("MultipleScrollSelectionFormVerticalPaintable.h")
+#include "MultipleScrollSelectionFormVerticalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormHorizontalPaintable.h")
+#include "org/allbinary/graphics/form/MultipleScrollSelectionFormHorizontalPaintable.h"
+#elif __has_include("MultipleScrollSelectionFormHorizontalPaintable.h")
+#include "MultipleScrollSelectionFormHorizontalPaintable.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -109,59 +141,6 @@ scrollSelectionForm->init(rectangle, formType);
                         
                         
                         return scrollSelectionForm;
-    
-}
-
-
-MultipleScrollSelectionHorizontalForm::MultipleScrollSelectionFormHorizontalPaintable::MultipleScrollSelectionFormHorizontalPaintable(MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm){
-this->multipleScrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto MultipleScrollSelectionHorizontalForm::MultipleScrollSelectionFormHorizontalPaintable::paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->multipleScrollSelectionForm->paintHorizontal(graphics, index, item, dx, dy);;
-    
-}
-
-
-MultipleScrollSelectionHorizontalForm::MultipleScrollSelectionFormVerticalPaintable::MultipleScrollSelectionFormVerticalPaintable(MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm){
-this->multipleScrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-                //@Throws(Exception.constructor)
-            
-    auto MultipleScrollSelectionHorizontalForm::MultipleScrollSelectionFormVerticalPaintable::paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) -> int32_t{
-
-
-
-                        //if statement needs to be on the same line and ternary does not work the same way.
-                        
-                        
-                        return this->multipleScrollSelectionForm->paintVertical(graphics, index, item, dx, dy);;
-    
-}
-
-
-MultipleScrollSelectionHorizontalForm::MultipleScrollSelectionFormRectPaintable::MultipleScrollSelectionFormRectPaintable(MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm){
-this->multipleScrollSelectionForm= multipleScrollSelectionForm;
-    
-}
-
-
-    auto MultipleScrollSelectionHorizontalForm::MultipleScrollSelectionFormRectPaintable::paint(Graphics* graphics) -> void{
-this->multipleScrollSelectionForm->fillRect(graphics);
-    
 }
 
 
@@ -180,7 +159,7 @@ MultipleScrollSelectionHorizontalForm::MultipleScrollSelectionHorizontalForm(std
                                     }
                                 
                         else {
-                            this->rectPaintable= javaInner(new MultipleScrollSelectionFormRectPaintable(this), this);
+                            this->rectPaintable= new MultipleScrollSelectionFormRectPaintable(this);
     
 
                         }
@@ -205,25 +184,25 @@ ScrollSelectionForm::init(rectangle, formType);
     FormTypeFactory* formTypeFactory = FormTypeFactory::getInstance();;
     
 
-                        if(formType == formTypeFactory->HORIZONTAL_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->HORIZONTAL_FORM)))
                         
                                     {
-                                    this->multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= javaInner(new MultipleScrollSelectionFormHorizontalPaintable(this), this);
+                                    this->multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= new MultipleScrollSelectionFormHorizontalPaintable(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->VERTICAL_CENTER_FORM)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->VERTICAL_CENTER_FORM)))
                         
                                     {
-                                    this->multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= javaInner(new MultipleScrollSelectionFormVerticalPaintable(this), this);
+                                    this->multipleScrollSelectionHorizontalFormTypeItemIndexPaintable= new MultipleScrollSelectionFormVerticalPaintable(this);
     
 
                                     }
                                 
                              else 
-                        if(formType == formTypeFactory->NULL_FORM_TYPE)
+                        if((dynamic_cast<const void*>(formType) == dynamic_cast<const void*>(formTypeFactory->NULL_FORM_TYPE)))
                         
                                     {
                                     
@@ -269,7 +248,6 @@ dx= dx2;
                         
                         
                         return dx;
-    
 }
 
 
@@ -287,7 +265,6 @@ this->paintable->paint(graphics, index, dx, dy);
                         
                         
                         return dx;
-    
 }
 
 
@@ -299,7 +276,6 @@ this->paintable->paint(graphics, index, dx, dy);
                         
                         
                         return this->getSelectedIndex();;
-    
 }
 
 
@@ -330,7 +306,7 @@ graphics->drawString(this->getTitle(), this->x, this->y -this->fontHeight, 0);
 
 
 
-
+        
                         for (
     int32_t index = start;index < size; index++)
         {

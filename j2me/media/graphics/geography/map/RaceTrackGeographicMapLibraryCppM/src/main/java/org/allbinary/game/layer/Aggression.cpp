@@ -79,7 +79,6 @@ this->setDrops(drops);
                         
                         
                         return this->ram;
-    
 }
 
 
@@ -97,7 +96,6 @@ this->ram= ram;
                         
                         
                         return this->projectile;
-    
 }
 
 
@@ -115,7 +113,6 @@ this->projectile= projectile;
                         
                         
                         return this->drops;
-    
 }
 
 

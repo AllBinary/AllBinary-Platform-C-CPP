@@ -62,8 +62,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ThreadObjectUtil;
+        #if !__has_include("org/allbinary/thread/ThreadObjectUtil.h") && __has_include("ThreadObjectUtil.h")
+#include "ThreadObjectUtil.h"
+#else
+class ThreadObjectUtil;
+#endif
+#if !__has_include("org/allbinary/thread/ThreadPool.h") && __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#else
 class ThreadPool;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -84,6 +92,7 @@ public: PooledThread(ThreadPool* threadPool);
     private: const std::string INTERRUPT_EXCEPTION = "Exit InterruptedException";
 
     public: void run();
+
 
 };
 

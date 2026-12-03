@@ -22,6 +22,7 @@ void NullDemoPaintable_register(void) {
     }
     registered = true;
     java_register_class("NullDemoPaintable", nullptr);
+    java_register_method("NullDemoPaintable", "<new>", (void*) NullDemoPaintable_new);
     java_register_method("NullDemoPaintable", "showGamePaintable", (void*) NullDemoPaintable_showGamePaintable);
 }
 

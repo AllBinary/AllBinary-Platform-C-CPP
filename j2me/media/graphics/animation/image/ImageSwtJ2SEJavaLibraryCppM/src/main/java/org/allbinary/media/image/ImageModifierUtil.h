@@ -47,7 +47,7 @@ class OpenGLESImage;
 class LogUtil;
 class CommonStrings;
 class PreLogUtil;
-class ImageData;
+class EclipseImageData;
 class SwtImmutableImage;
 class SwtMutableImage;
 
@@ -68,7 +68,16 @@ class SwtMutableImage;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageCopyUtil;
+        #if !__has_include("org/allbinary/media/image/ImageCopyUtil.h") && __has_include("ImageCopyUtil.h")
+#include "ImageCopyUtil.h"
+#else
+class ImageCopyUtil;
+#endif
+#if !__has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h") && __has_include("SwtOpenGLESImageBridge.h")
+#include "SwtOpenGLESImageBridge.h"
+#else
+class SwtOpenGLESImageBridge;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -146,8 +155,8 @@ class ImageModifierUtil
 #if __has_include(<org/allbinary/logic/communication/log/PreLogUtil.h>)
 #include <org/allbinary/logic/communication/log/PreLogUtil.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/ImageData.h>)
-#include <org/eclipse/swt/graphics/ImageData.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseImageData.h>)
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
 #endif
 #if __has_include(<org/microemu/device/swt/SwtImmutableImage.h>)
 #include <org/microemu/device/swt/SwtImmutableImage.h>
@@ -157,6 +166,9 @@ class ImageModifierUtil
 #endif
 #if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
 #include "org/allbinary/media/image/ImageCopyUtil.h"
+#endif
+#if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
 #endif
 
         #endif

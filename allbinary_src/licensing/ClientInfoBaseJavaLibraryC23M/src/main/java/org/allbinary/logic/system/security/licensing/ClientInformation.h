@@ -39,15 +39,6 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
-#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
 
 // This is the information sent to the license server
@@ -111,6 +102,16 @@ const char* ClientInformation_toShortString(ClientInformation* this);
 void ClientInformation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ClientInformation_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"

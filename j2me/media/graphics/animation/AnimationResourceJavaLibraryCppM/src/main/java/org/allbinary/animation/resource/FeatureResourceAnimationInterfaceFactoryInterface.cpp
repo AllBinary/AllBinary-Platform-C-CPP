@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/resource/ResourceAnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/resource/ResourceAnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/resource/ResourceAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ResourceAnimationInterfaceFactoryInterface.h")
+#include "ResourceAnimationInterfaceFactoryInterface.h"
+#endif
 
 //Interface - declared in the header
 

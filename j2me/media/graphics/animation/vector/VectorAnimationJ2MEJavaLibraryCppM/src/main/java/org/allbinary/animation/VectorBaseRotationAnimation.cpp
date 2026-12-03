@@ -74,9 +74,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/RotationAnimation.h"
+        #if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
+#elif __has_include("RotationAnimation.h")
+#include "RotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationInterface.h")
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#elif __has_include("VectorAnimationInterface.h")
+#include "VectorAnimationInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
 VectorBaseRotationAnimation::VectorBaseRotationAnimation(AngleInfo* angleInfo, std::vector<std::vector<std::vector<int32_t>>> currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) : RotationAnimation(angleInfo, CircularIndexUtil::createInstance(360 /angleInfo->getAngleIncrementInfo()->getAngleIncrement()), animationBehavior), currentPoints(NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY_ARRAY){
@@ -103,7 +115,6 @@ this->setBasicColorP(basicColor);
                         
                         
                         return this->getSize();;
-    
 }
 
 
@@ -115,7 +126,6 @@ this->setBasicColorP(basicColor);
                         
                         
                         return this->circularIndexUtil->getIndex();;
-    
 }
 
 
@@ -145,7 +155,6 @@ this->circularIndexUtil->previous();
                         
                         
                         return this->currentPoints.size();
-    
 }
 
 
@@ -161,7 +170,6 @@ this->circularIndexUtil->previous();
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -238,7 +246,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "paintVectors", &e);
                         
                         
                         return this->currentPoints[frame];
-    
 }
 
 
@@ -258,7 +265,6 @@ this->circularIndexUtil= CircularIndexUtil::createInstance(this->currentPoints.s
                         
                         
                         return RotationAnimation::getBasicColorP();;
-    
 }
 
 

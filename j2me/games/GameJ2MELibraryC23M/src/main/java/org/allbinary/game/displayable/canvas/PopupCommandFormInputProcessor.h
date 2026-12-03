@@ -129,4 +129,5 @@ void PopupCommandFormInputProcessor_staticInit(void);
 void PopupCommandFormInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPCOMMANDFORMINPUTPROCESSOR_H

@@ -31,6 +31,7 @@ void DestroyedLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("DestroyedLayerProcessor", "BasicLayerProcessor");
+    java_register_method("DestroyedLayerProcessor", "<new>", (void*) DestroyedLayerProcessor_new);
     java_register_method("DestroyedLayerProcessor", "process", (void*) DestroyedLayerProcessor_process);
 }
 
@@ -59,7 +60,7 @@ BasicLayerProcessor* DestroyedLayerProcessor_getInstance(void) {
 
 // throws Exception
 void DestroyedLayerProcessor_process(DestroyedLayerProcessor* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        BasicArrayList* list = BasicLayerProcessor_getList(this);
+        BasicArrayList* list = BasicLayerProcessor_getList((void*) this);
         int32_t size = BasicArrayList_size(list);
         DestroyedEventHandler* destroyedEventHandler = DestroyedEventHandler_getInstance();
         DestroyEventCircularStaticPool* destroyEventCircularStaticPool = DestroyEventCircularStaticPool_getInstance();

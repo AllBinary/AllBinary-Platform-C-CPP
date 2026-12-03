@@ -118,7 +118,6 @@ SimpleFileUtil* SimpleFileUtil::instance = SimpleFileUtil::instance_owner();
                         
                         
                         return SimpleFileUtil::instance;
-    
 }
 
 
@@ -130,7 +129,6 @@ SimpleFileUtil* SimpleFileUtil::instance = SimpleFileUtil::instance_owner();
                         
                         
                         return NullOutputStream::NULL_OUTPUT_STREAM;
-    
 }
 
 
@@ -142,7 +140,6 @@ SimpleFileUtil* SimpleFileUtil::instance = SimpleFileUtil::instance_owner();
                         
                         
                         return NullWriter::NULL_WRITER;
-    
 }
 
 
@@ -154,7 +151,6 @@ SimpleFileUtil* SimpleFileUtil::instance = SimpleFileUtil::instance_owner();
                         
                         
                         return NullReader::NULL_READER;
-    
 }
 
 
@@ -166,7 +162,6 @@ SimpleFileUtil* SimpleFileUtil::instance = SimpleFileUtil::instance_owner();
                         
                         
                         return this->loadFileAsListReturnLine(inputStream, max, byteArray1, 0);;
-    
 }
 
 
@@ -187,7 +182,6 @@ SimpleFileUtil* SimpleFileUtil::instance = SimpleFileUtil::instance_owner();
                         
                         
                         return stringList;
-    
 
                                     }
                                 
@@ -224,7 +218,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->AD
                         
                         
                         return stringList;
-    
 
                                     }
                                 
@@ -290,7 +283,6 @@ index++;
                         
                         
                         return stringList;
-    
 }
 
 
@@ -304,7 +296,7 @@ index++;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -319,7 +311,6 @@ stringMaker->append(stringArray[index]);
                         
                         
                         return JavaString::valueOf(stringMaker);;
-    
 }
 
 

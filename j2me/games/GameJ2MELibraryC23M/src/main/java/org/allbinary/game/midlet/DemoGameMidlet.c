@@ -131,7 +131,7 @@ DemoGameMidlet* DemoGameMidlet_new(ClientInformationFactory* clientInformationFa
 
 // throws Exception
 bool DemoGameMidlet_isContinue(DemoGameMidlet* this) {
-        ABHashtable* hashtable = AllBinaryMidlet_getStartStateHashtable(this);
+        ABHashtable* hashtable = AllBinaryMidlet_getStartStateHashtable((void*) this);
         if (hashtable != nullptr && Hashtable_size(hashtable) > 0) {
             return true;
         } else {
@@ -160,7 +160,7 @@ GameCanvasRunnableInterface* DemoGameMidlet_createGameCanvasRunnable(DemoGameMid
 
 // throws Exception
 GameCanvasRunnableInterface* DemoGameMidlet_createGameCanvasRunnableInterface(DemoGameMidlet* this) {
-        return DemoGameMidlet_createGameCanvasRunnable(this, GameMidlet_createGameLayerManager(this));
+        return DemoGameMidlet_createGameCanvasRunnable(this, GameMidlet_createGameLayerManager((void*) this));
 }
 
 
@@ -189,8 +189,8 @@ void DemoGameMidlet_createGame(DemoGameMidlet* this) {
         LogUtil_putF(this->base.base.base.logUtil, this->base.base.base.commonStrings->START, this, CREATE_GAME);
         ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
         ProgressCanvas_start(progressCanvas);
-        ABHashtable* hashtable = AllBinaryMidlet_getStartStateHashtable(this);
-        AllBinaryMidlet_setStartStateHashtable(this, StdUtil_getInstance()->NULL_TABLE);
+        ABHashtable* hashtable = AllBinaryMidlet_getStartStateHashtable((void*) this);
+        AllBinaryMidlet_setStartStateHashtable((void*) this, StdUtil_getInstance()->NULL_TABLE);
         ThreadPool_runTask(PrimaryThreadPool_getInstance(), CreateGameRunnable_new(this, hashtable));
         LogUtil_putF(this->base.base.base.logUtil, this->base.base.base.commonStrings->END, this, CREATE_GAME);
 }

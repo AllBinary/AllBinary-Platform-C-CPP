@@ -64,7 +64,11 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class InputToGameKeyMapping;
+        #if !__has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h") && __has_include("InputToGameKeyMapping.h")
+#include "InputToGameKeyMapping.h"
+#else
+class InputToGameKeyMapping;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

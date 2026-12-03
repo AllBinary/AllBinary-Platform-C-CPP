@@ -91,9 +91,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
+        #if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h")
+#include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
+#elif __has_include("BaseSecretComposite.h")
+#include "BaseSecretComposite.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h")
 #include "org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h"
+#elif __has_include("KeySpecFactory.h")
+#include "KeySpecFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/SecretComposite.h")
 #include "org/allbinary/logic/system/security/crypt/jcehelper/SecretComposite.h"
+#elif __has_include("SecretComposite.h")
+#include "SecretComposite.h"
+#endif
 
 
 AbCrypt::AbCrypt(std::string algorithm) : tsUtil(TsUtil::getInstance()), secretComposite(BaseSecretComposite::NULL_SECRET_COMPOSITE){
@@ -158,7 +170,6 @@ PreLogUtil::putOE("init Failed", this, commonStrings->INIT, &e);
                         
                         
                         return this->secretComposite->encrypt(array);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -172,7 +183,6 @@ PreLogUtil::putOE("Encrypt Failed", this, "encrypt", &e);
                         
                         
                         return NullUtil::getInstance()->NULL_BYTE_ARRAY;
-    
 }
 
 }
@@ -188,7 +198,6 @@ PreLogUtil::putOE("Encrypt Failed", this, "encrypt", &e);
                         
                         
                         return this->secretComposite->decrypt(array);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -202,7 +211,6 @@ PreLogUtil::putOE("decrypt Failed", this, "decrypt", &e);
                         
                         
                         return NullUtil::getInstance()->NULL_BYTE_ARRAY;
-    
 }
 
 }

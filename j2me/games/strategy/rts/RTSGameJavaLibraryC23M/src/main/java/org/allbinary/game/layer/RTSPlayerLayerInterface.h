@@ -35,12 +35,16 @@ typedef struct DestroyedEventListenerInterface DestroyedEventListenerInterface;
 typedef struct PlayerGameInputCompositeInterface PlayerGameInputCompositeInterface;
 typedef struct TickableInterface TickableInterface;
 typedef struct Sound Sound;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHudCompositeInterface.h"
 #include "org/allbinary/game/input/BuildMenuCompositeInterface.h"
 #include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
 #include "org/allbinary/game/tick/TickableInterface.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RTSPlayerLayerInterface RTSPlayerLayerInterface;
 struct RTSPlayerLayerInterface {
@@ -85,6 +89,20 @@ static inline bool RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompos
 #define RTSPlayerLayerInterface_getRTSLayer2LogHelper PathFindingLayerInterface_getRTSLayer2LogHelper
 #define RTSPlayerLayerInterface_setTarget PathFindingLayerInterface_setTarget
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_RTSPLAYERLAYERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_RTSPLAYERLAYERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_RTSPLAYERLAYERINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHudCompositeInterface.h"
+#include "org/allbinary/game/input/BuildMenuCompositeInterface.h"
+#include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
+#include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#include "org/allbinary/game/tick/TickableInterface.h"
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+
+
 #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
 #endif
@@ -92,4 +110,5 @@ static inline bool RTSPlayerLayerInterface_implmentsArtificialIntelligenceCompos
 #include "org/allbinary/game/layer/capital/Capital.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_RTSPLAYERLAYERINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_RTSPLAYERLAYERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

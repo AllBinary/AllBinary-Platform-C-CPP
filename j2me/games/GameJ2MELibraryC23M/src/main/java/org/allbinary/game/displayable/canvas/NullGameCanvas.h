@@ -814,4 +814,5 @@ void NullGameCanvas_staticInit(void);
 void NullGameCanvas_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLGAMECANVAS_H

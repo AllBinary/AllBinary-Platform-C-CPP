@@ -70,6 +70,7 @@ class ChangedGameFeatureListener: public BaseChangedGameFeatureListener {
         
     public: bool isChangedGameConfiguration(GameConfiguration* gameConfiguration);
 
+
 };
 
             

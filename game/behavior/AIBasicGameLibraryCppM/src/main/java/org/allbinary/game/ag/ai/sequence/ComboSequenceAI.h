@@ -72,6 +72,7 @@ public: ComboSequenceAI(std::vector<ArtificialIntelligenceInterface*> artificial
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

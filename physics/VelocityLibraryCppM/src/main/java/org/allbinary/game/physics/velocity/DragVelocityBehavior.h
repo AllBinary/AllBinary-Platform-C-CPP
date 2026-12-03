@@ -52,7 +52,11 @@ class BasicDecimal;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+#if !__has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h") && __has_include("BasicVelocityProperties.h")
+#include "BasicVelocityProperties.h"
+#else
 class BasicVelocityProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -72,6 +76,7 @@ class DragVelocityBehavior: public VelocityBehaviorBase {
     public: void reduceX(BasicVelocityProperties* velocityProperties, int32_t nominator, int32_t denominator);
 
     public: void reduceY(BasicVelocityProperties* velocityProperties, int32_t nominator, int32_t denominator);
+
 
 };
 

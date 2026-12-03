@@ -124,7 +124,6 @@ this->offsetY= offsetY;
                         
                         
                         return Animation::getBasicColorP();;
-    
 }
 
 

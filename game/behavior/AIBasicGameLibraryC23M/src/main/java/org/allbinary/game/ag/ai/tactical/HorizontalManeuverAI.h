@@ -88,4 +88,5 @@ void HorizontalManeuverAI_staticInit(void);
 void HorizontalManeuverAI_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_TACTICAL_HORIZONTALMANEUVERAI_H

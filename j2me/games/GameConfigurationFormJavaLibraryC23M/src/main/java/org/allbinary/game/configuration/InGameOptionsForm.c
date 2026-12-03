@@ -74,9 +74,9 @@ InGameOptionsForm* InGameOptionsForm_new(CommandListener* commandListener, const
 
 
 void InGameOptionsForm_initCommands(InGameOptionsForm* this, CommandListener* cmdListener) {
-        CommandForm_removeAllCommands(this);
-        CommandForm_addCommand(this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
-        CommandForm_addCommand(this, (InGameOptionsForm_staticInit(), InGameOptionsForm_DEFAULT));
-        Displayable_setCommandListener(this, cmdListener);
+        CommandForm_removeAllCommands((void*) this);
+        CommandForm_addCommand((void*) this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
+        CommandForm_addCommand((void*) this, (InGameOptionsForm_staticInit(), InGameOptionsForm_DEFAULT));
+        Displayable_setCommandListener((void*) this, cmdListener);
 }
 

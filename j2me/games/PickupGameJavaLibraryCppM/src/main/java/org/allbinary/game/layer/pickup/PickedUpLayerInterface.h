@@ -51,7 +51,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PickedUpLayerInterfaceFactoryInterface;
+        #if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h") && __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#else
+class PickedUpLayerInterfaceFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

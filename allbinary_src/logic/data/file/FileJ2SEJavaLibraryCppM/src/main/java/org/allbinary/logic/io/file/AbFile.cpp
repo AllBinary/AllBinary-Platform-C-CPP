@@ -82,7 +82,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/file/AbFileInterface.h"
+        #if __has_include("org/allbinary/logic/io/file/AbFileInterface.h")
+#include "org/allbinary/logic/io/file/AbFileInterface.h"
+#elif __has_include("AbFileInterface.h")
+#include "AbFileInterface.h"
+#endif
 
 AbFile* AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInstance()->EMPTY_STRING);
 
@@ -96,7 +100,6 @@ AbFile* AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInsta
                         
                         
                         return new AbFile(new File(file->getFile(), childPathName));
-    
 }
 
 
@@ -110,7 +113,6 @@ AbFile* AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInsta
                         
                         
                         return new AbFile(new File((new AbPath(filePath, StringUtil::getInstance()->EMPTY_STRING))->toFileSystemString()));
-    
 }
 
 
@@ -124,7 +126,6 @@ AbFile* AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInsta
                         
                         
                         return new AbFile(new File((new AbPath(filePath, StringUtil::getInstance()->EMPTY_STRING))->toFileSystemString(), fileName));
-    
 }
 
 
@@ -136,7 +137,6 @@ AbFile* AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInsta
                         
                         
                         return new AbFile(new File(abPath->toFileSystemString()));
-    
 }
 
 
@@ -148,7 +148,6 @@ AbFile* AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInsta
                         
                         
                         return new AbFile(new File(filePath));
-    
 }
 
 
@@ -166,7 +165,6 @@ this->file= file;
                         
                         
                         return this->file;
-    
 }
 
 
@@ -178,7 +176,6 @@ this->file= file;
                         
                         
                         return this->file->getName();;
-    
 }
 
 
@@ -190,7 +187,6 @@ this->file= file;
                         
                         
                         return this->file->getParent();;
-    
 }
 
 
@@ -201,8 +197,7 @@ this->file= file;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->file->getParentFile();;
-    
+                        return JavaBoxes::toObject(this->file->getParentFile());
 }
 
 
@@ -214,7 +209,6 @@ this->file= file;
                         
                         
                         return this->file->getPath();;
-    
 }
 
 
@@ -226,7 +220,6 @@ this->file= file;
                         
                         
                         return this->file->isAbsolute();;
-    
 }
 
 
@@ -238,7 +231,6 @@ this->file= file;
                         
                         
                         return this->file->getAbsolutePath();;
-    
 }
 
 
@@ -249,8 +241,7 @@ this->file= file;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->file->getAbsoluteFile();;
-    
+                        return JavaBoxes::toObject(this->file->getAbsoluteFile());
 }
 
 
@@ -264,7 +255,6 @@ this->file= file;
                         
                         
                         return this->file->getCanonicalPath();;
-    
 }
 
 
@@ -277,8 +267,7 @@ this->file= file;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->file->getCanonicalFile();;
-    
+                        return JavaBoxes::toObject(this->file->getCanonicalFile());
 }
 
 
@@ -290,7 +279,6 @@ this->file= file;
                         
                         
                         return this->file->toURI();;
-    
 }
 
 
@@ -302,7 +290,6 @@ this->file= file;
                         
                         
                         return this->file->canRead();;
-    
 }
 
 
@@ -314,7 +301,6 @@ this->file= file;
                         
                         
                         return this->file->canWrite();;
-    
 }
 
 
@@ -326,7 +312,6 @@ this->file= file;
                         
                         
                         return this->file->exists();;
-    
 }
 
 
@@ -338,7 +323,6 @@ this->file= file;
                         
                         
                         return this->file->isDirectory();;
-    
 }
 
 
@@ -350,7 +334,6 @@ this->file= file;
                         
                         
                         return this->file->isFile();;
-    
 }
 
 
@@ -362,7 +345,6 @@ this->file= file;
                         
                         
                         return this->file->isHidden();;
-    
 }
 
 
@@ -374,7 +356,6 @@ this->file= file;
                         
                         
                         return this->file->lastModified();;
-    
 }
 
 
@@ -386,7 +367,6 @@ this->file= file;
                         
                         
                         return this->file->length();;
-    
 }
 
 
@@ -400,7 +380,6 @@ this->file= file;
                         
                         
                         return this->file->createNewFile();;
-    
 }
 
 
@@ -414,7 +393,6 @@ this->file= file;
                         
                         
                         return this->file->delete_();;
-    
 }
 
 
@@ -432,7 +410,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->list();;
-    
 }
 
 
@@ -444,7 +421,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->list(filter);;
-    
 }
 
 
@@ -456,7 +432,6 @@ this->file->deleteOnExit();
                         
                         
                         return JavaBoxes::unbox<std::vector<Object*>>(this->file->listFiles());
-    
 }
 
 
@@ -468,7 +443,6 @@ this->file->deleteOnExit();
                         
                         
                         return JavaBoxes::unbox<std::vector<Object*>>(this->file->listFiles(filter));
-    
 }
 
 
@@ -480,7 +454,6 @@ this->file->deleteOnExit();
                         
                         
                         return JavaBoxes::unbox<std::vector<Object*>>(this->file->listFiles(filter));
-    
 }
 
 
@@ -492,7 +465,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->mkdir();;
-    
 }
 
 
@@ -504,7 +476,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->mkdirs();;
-    
 }
 
 
@@ -516,7 +487,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->renameTo(dest->getFile());;
-    
 }
 
 
@@ -528,7 +498,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setLastModified(time);;
-    
 }
 
 
@@ -540,7 +509,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setReadOnly();;
-    
 }
 
 
@@ -552,7 +520,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setExecutable(writable, ownerOnly);;
-    
 }
 
 
@@ -564,7 +531,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setWritable(writable);;
-    
 }
 
 
@@ -576,7 +542,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setReadable(readable, ownerOnly);;
-    
 }
 
 
@@ -588,7 +553,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setReadable(readable);;
-    
 }
 
 
@@ -600,7 +564,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setExecutable(executable, ownerOnly);;
-    
 }
 
 
@@ -612,7 +575,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->setExecutable(executable);;
-    
 }
 
 
@@ -624,7 +586,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->canExecute();;
-    
 }
 
 
@@ -636,7 +597,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->getTotalSpace();;
-    
 }
 
 
@@ -648,7 +608,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->getFreeSpace();;
-    
 }
 
 
@@ -660,7 +619,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->getUsableSpace();;
-    
 }
 
 
@@ -672,7 +630,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->compareTo(pathname);;
-    
 }
 
 
@@ -684,7 +641,6 @@ this->file->deleteOnExit();
                         
                         
                         return TsUtil::getInstance()->equalsNotstring(this->file, obj);;
-    
 }
 
 
@@ -696,7 +652,6 @@ this->file->deleteOnExit();
                         
                         
                         return this->file->hashCode();;
-    
 }
 
 
@@ -708,7 +663,6 @@ this->file->deleteOnExit();
                         
                         
                         return JavaString::valueOf(this->file);;
-    
 }
 
 

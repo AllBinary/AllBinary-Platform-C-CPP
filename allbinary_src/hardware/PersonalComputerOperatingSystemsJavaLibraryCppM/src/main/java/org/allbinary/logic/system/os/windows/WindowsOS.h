@@ -64,6 +64,7 @@ public: WindowsOS();
 
     public: bool isAutoHide();
 
+
 };
 
             

@@ -39,7 +39,6 @@
 class Command;
 class CommandListener;
 class Graphics;
-class J2MEUtil;
 class GameInfo;
 class GameCommandsFactory;
 #include <org/allbinary/game/displayable/canvas/GameCommandCanvas.h>
@@ -60,12 +59,10 @@ class BasicColorFactory;
 class NullPaintable;
 class Paintable;
 class SimpleTextPaintable;
-class LogUtil;
+
 class StringMaker;
-class CommonStrings;
-#include <org/allbinary/thread/ARunnable.h>
+
 class SecondaryThreadPool;
-class ABSystemWrapper;
 
 
 
@@ -84,7 +81,12 @@ class ABSystemWrapper;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if !__has_include("org/allbinary/game/score/displayable/HighScoreRunnable.h") && __has_include("HighScoreRunnable.h")
+#include "HighScoreRunnable.h"
+#else
+class HighScoreRunnable;
+#endif
+
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -113,7 +115,7 @@ class HighScoresCanvas: public GameCommandCanvas, public virtual HighScoresResul
 
     private: Command* currentCommand;
 
-    private: bool hasPainted = false;
+    public: bool hasPainted = false;
 
 public: HighScoresCanvas(CommandListener* commandListener, AllBinaryGameLayerManager* allBinaryGameLayerManager, GameInfo* gameInfo, HighScoresPaintable* paintable, HighScoresFactoryInterface* highScoresFactoryInterface, HighScoresCanvasInputProcessorFactoryInterface* highScoresCanvasInputProcessorFactoryInterface);
 
@@ -139,6 +141,7 @@ public: HighScoresCanvas(CommandListener* commandListener, AllBinaryGameLayerMan
 
     private: void setPaintable(Paintable* paintable);
 
+
 };
 
             
@@ -157,9 +160,6 @@ public: HighScoresCanvas(CommandListener* commandListener, AllBinaryGameLayerMan
 #endif
 #if __has_include(<javax/microedition/lcdui/Graphics.h>)
 #include <javax/microedition/lcdui/Graphics.h>
-#endif
-#if __has_include(<org/allbinary/J2MEUtil.h>)
-#include <org/allbinary/J2MEUtil.h>
 #endif
 #if __has_include(<org/allbinary/game/GameInfo.h>)
 #include <org/allbinary/game/GameInfo.h>
@@ -221,23 +221,16 @@ public: HighScoresCanvas(CommandListener* commandListener, AllBinaryGameLayerMan
 #if __has_include(<org/allbinary/graphics/paint/SimpleTextPaintable.h>)
 #include <org/allbinary/graphics/paint/SimpleTextPaintable.h>
 #endif
-#if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
-#include <org/allbinary/logic/communication/log/LogUtil.h>
-#endif
+
 #if __has_include(<org/allbinary/logic/string/StringMaker.h>)
 #include <org/allbinary/logic/string/StringMaker.h>
 #endif
-#if __has_include(<org/allbinary/string/CommonStrings.h>)
-#include <org/allbinary/string/CommonStrings.h>
-#endif
-#if __has_include(<org/allbinary/thread/ARunnable.h>)
-#include <org/allbinary/thread/ARunnable.h>
-#endif
+
 #if __has_include(<org/allbinary/thread/SecondaryThreadPool.h>)
 #include <org/allbinary/thread/SecondaryThreadPool.h>
 #endif
-#if __has_include(<org/allbinary/logic/ABSystemWrapper.h>)
-#include <org/allbinary/logic/ABSystemWrapper.h>
+#if __has_include("org/allbinary/game/score/displayable/HighScoreRunnable.h")
+#include "org/allbinary/game/score/displayable/HighScoreRunnable.h"
 #endif
 
         #endif

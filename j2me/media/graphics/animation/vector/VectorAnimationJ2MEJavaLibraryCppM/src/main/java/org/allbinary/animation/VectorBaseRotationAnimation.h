@@ -62,7 +62,11 @@ class CircularIndexUtil;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/RotationAnimation.h"
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -101,6 +105,11 @@ public: VectorBaseRotationAnimation(AngleInfo* angleInfo, std::vector<std::vecto
     public: BasicColor* getBasicColorP();
 
     public: void setBasicColorP(BasicColor* basicColor);
+
+    public: using RotationAnimation::reset;
+    public: void reset() override { return RotationAnimation::reset(); } //inherited interface method
+    public: using RotationAnimation::paintThreedXYZ;
+    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z) override { return RotationAnimation::paintThreedXYZ(graphics, x, y, z); } //inherited interface method
 
 };
 

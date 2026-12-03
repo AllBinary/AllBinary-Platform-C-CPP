@@ -109,7 +109,6 @@ this->text= text;
                         
                         
                         return this->text;
-    
 }
 
 
@@ -127,7 +126,6 @@ this->label= label;
                         
                         
                         return this->label;
-    
 }
 
 
@@ -139,7 +137,6 @@ this->label= label;
                         
                         
                         return GameConfigurationTextInput::hashtable;
-    
 }
 
 

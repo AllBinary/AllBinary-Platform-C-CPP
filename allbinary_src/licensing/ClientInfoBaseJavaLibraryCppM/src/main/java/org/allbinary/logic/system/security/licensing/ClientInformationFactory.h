@@ -55,7 +55,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ClientInformation;
+        #if !__has_include("org/allbinary/logic/system/security/licensing/ClientInformation.h") && __has_include("ClientInformation.h")
+#include "ClientInformation.h"
+#else
+class ClientInformation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

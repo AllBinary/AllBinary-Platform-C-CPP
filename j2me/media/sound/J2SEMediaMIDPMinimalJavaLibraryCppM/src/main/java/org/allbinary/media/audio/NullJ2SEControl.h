@@ -32,7 +32,7 @@
             #include "java/lang/String.h"
 
         
-#include <javax/sound/sampled/Control.h>
+#include <javax/sound/sampled/SampledControl.h>
 
 
 
@@ -51,15 +51,20 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Type;
+        #if !__has_include("org/allbinary/media/audio/Type.h") && __has_include("Type.h")
+#include "Type.h"
+#else
+class Type;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
-class NullJ2SEControl: public Control {
+class NullJ2SEControl: public SampledControl {
 
 public: NullJ2SEControl(Type* type);
+
 
 };
 
@@ -71,8 +76,8 @@ public: NullJ2SEControl(Type* type);
         
         #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ALLBINARY_MEDIA_AUDIO_NULLJ2SECONTROL_H_COMPLETE)
         #define ORG_ALLBINARY_MEDIA_AUDIO_NULLJ2SECONTROL_H_COMPLETE
-        #if __has_include(<javax/sound/sampled/Control.h>)
-#include <javax/sound/sampled/Control.h>
+        #if __has_include(<javax/sound/sampled/SampledControl.h>)
+#include <javax/sound/sampled/SampledControl.h>
 #endif
 #if __has_include("org/allbinary/media/audio/Type.h")
 #include "org/allbinary/media/audio/Type.h"

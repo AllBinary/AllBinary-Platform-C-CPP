@@ -20,6 +20,7 @@ void SWTUtil_register(void) {
     }
     registered = true;
     java_register_class("SWTUtil", nullptr);
+    java_register_method("SWTUtil", "<new>", (void*) SWTUtil_new);
 }
 
 void SWTUtil_init(SWTUtil* this) {

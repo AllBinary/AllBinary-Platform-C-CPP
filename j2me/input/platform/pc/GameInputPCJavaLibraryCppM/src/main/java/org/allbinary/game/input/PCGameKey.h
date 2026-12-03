@@ -52,7 +52,11 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/Input.h"
+#if !__has_include("org/allbinary/game/input/InputFactory.h") && __has_include("InputFactory.h")
+#include "InputFactory.h"
+#else
 class InputFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -65,6 +69,7 @@ class PCGameKey: public Input {
 public: PCGameKey(int32_t keyCode, std::string name);
 
     public: std::string toString();
+
 
 };
 

@@ -102,9 +102,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSLayer.h"
+        #if __has_include("org/allbinary/game/layer/RTSLayer.h")
+#include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/FakeLayerManager.h")
 #include "org/allbinary/game/layer/FakeLayerManager.h"
+#elif __has_include("FakeLayerManager.h")
+#include "FakeLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#elif __has_include("AllBinaryGameLayerManager.h")
+#include "AllBinaryGameLayerManager.h"
+#endif
 
 
 RTSLayerUtil::RTSLayerUtil() : logUtil(LogUtil::getInstance()), groupCommonFactory(GroupCommonFactory::getInstance()), MAX_RELOAD_TIME(Integer.MAX_VALUE /100000) {
@@ -120,7 +132,6 @@ RTSLayerUtil* RTSLayerUtil::instance = RTSLayerUtil::instance_owner();
                         
                         
                         return RTSLayerUtil::instance;
-    
 }
 
 
@@ -156,7 +167,6 @@ RTSLayerUtil* RTSLayerUtil::instance = RTSLayerUtil::instance_owner();
                         
                         
                         return newWeaponProperties;
-    
 }
 
 
@@ -175,7 +185,7 @@ rtsLayer->setLevel(rtsLayer->getLevel() -1);
 
 
 
-
+        
                         for (
     int32_t index = size;--index >= 0; )
         {
@@ -205,7 +215,7 @@ rtsLayer->setLevel(rtsLayer->getLevel() +1);
 
 
 
-
+        
                         for (
     int32_t index = size;--index >= 0; )
         {
@@ -228,7 +238,6 @@ rtsLayer->select();
                         
                         
                         return ((cost *cost *cost) /(cost *1000));
-    
 }
 
 
@@ -245,7 +254,6 @@ cost= this->getCostExponential(cost);
                         
                         
                         return static_cast<int32_t>(cost);
-    
 }
 
 
@@ -268,7 +276,7 @@ cost= this->getCostExponential(cost);
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -287,7 +295,6 @@ total += this->getWeaponPropertiesCost(weaponProperties);
                         
                         
                         return total;
-    
 }
 
 
@@ -316,7 +323,7 @@ total += this->getWeaponPropertiesCost(weaponProperties);
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -343,7 +350,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Total Cost:
                         
                         
                         return downgradeCost;
-    
 }
 
 
@@ -372,7 +378,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Total Cost:
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
@@ -397,7 +403,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Total Cost:
                         
                         
                         return upgradeCost;
-    
 }
 
 
@@ -410,7 +415,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Total Cost:
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -450,7 +455,6 @@ hashtable->put(this->groupCommonFactory->ID, BasicGroupFactory::getInstance()->N
                         
                         
                         return hashtable;
-    
 }
 
 

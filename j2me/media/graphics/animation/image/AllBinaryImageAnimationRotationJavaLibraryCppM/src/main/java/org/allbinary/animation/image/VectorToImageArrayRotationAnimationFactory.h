@@ -69,7 +69,11 @@ class VectorInfo;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h") && __has_include("AdjustedImageArrayRotationAnimation.h")
+#include "AdjustedImageArrayRotationAnimation.h"
+#else
 class AdjustedImageArrayRotationAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -94,6 +98,7 @@ public: VectorToImageArrayRotationAnimationFactory(VectorInfo* vectorInfo, Basic
     /*protected*/ public: int32_t getAngleIncrement();
 
     public: void setInitialScale(ScaleProperties* scaleProperties);
+
 
 };
 

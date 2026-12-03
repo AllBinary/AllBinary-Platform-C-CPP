@@ -59,8 +59,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColor.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#elif __has_include("BasicColor.h")
+#include "BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#elif __has_include("BasicColorFactory.h")
+#include "BasicColorFactory.h"
+#endif
 
 auto SmallBasicColorCacheFactory::instance_owner() -> SmallBasicColorCacheFactory* { static std::unique_ptr<SmallBasicColorCacheFactory> value(new SmallBasicColorCacheFactory()); return value.get(); }
 SmallBasicColorCacheFactory* SmallBasicColorCacheFactory::instance = SmallBasicColorCacheFactory::instance_owner();
@@ -73,7 +81,6 @@ SmallBasicColorCacheFactory* SmallBasicColorCacheFactory::instance = SmallBasicC
                         
                         
                         return SmallBasicColorCacheFactory::instance;
-    
 }
 
 
@@ -98,7 +105,7 @@ this->colorIndex++;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->SIZE; index++)
         {
@@ -113,7 +120,6 @@ this->colorIndex++;
                         
                         
                         return this->BASIC_COLOR_ARRAY[index];
-    
 
                                     }
                                 
@@ -133,7 +139,6 @@ this->add(basicColor);
                         
                         
                         return basicColor;
-    
 }
 
 

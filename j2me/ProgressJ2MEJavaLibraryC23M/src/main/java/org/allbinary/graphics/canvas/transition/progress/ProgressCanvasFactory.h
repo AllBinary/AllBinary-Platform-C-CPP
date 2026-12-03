@@ -49,6 +49,7 @@ void ProgressCanvasFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ProgressCanvasFactory_register(void);
 
+
 #if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
 #endif

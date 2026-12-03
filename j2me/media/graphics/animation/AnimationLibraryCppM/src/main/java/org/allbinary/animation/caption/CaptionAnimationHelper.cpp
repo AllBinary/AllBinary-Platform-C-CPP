@@ -79,8 +79,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
+        #if __has_include("org/allbinary/animation/caption/CaptionAnimationHelperBase.h")
+#include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
+#elif __has_include("CaptionAnimationHelperBase.h")
+#include "CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/CaptionAnimation.h")
 #include "org/allbinary/animation/caption/CaptionAnimation.h"
+#elif __has_include("CaptionAnimation.h")
+#include "CaptionAnimation.h"
+#endif
 
 
 CaptionAnimationHelper::CaptionAnimationHelper(Animation* captionAnimation, int32_t captionDx, int32_t captionDy, int32_t dx, int32_t dy) : timeHelper(new TimeDelayHelper(620)), textAnimation(new TextAnimation(StringUtil::getInstance()->EMPTY_STRING, AnimationBehavior::getInstance())), animation(NullAnimationFactory::getFactoryInstance()->getInstance(0)){
@@ -101,7 +109,6 @@ this->captionAnimation= new CaptionAnimation(captionAnimation, this->textAnimati
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -113,7 +120,6 @@ this->captionAnimation= new CaptionAnimation(captionAnimation, this->textAnimati
                         
                         
                         return false;
-    
 
                         }
                             

@@ -35,6 +35,7 @@ void DragVelocityBehavior_register(void) {
     }
     registered = true;
     java_register_class("DragVelocityBehavior", "VelocityBehaviorBase");
+    java_register_method("DragVelocityBehavior", "<new>", (void*) DragVelocityBehavior_new);
     java_register_method("DragVelocityBehavior", "reduce", (void*) DragVelocityBehavior_reduce);
     java_register_method("DragVelocityBehavior", "reduceX", (void*) DragVelocityBehavior_reduceX);
     java_register_method("DragVelocityBehavior", "reduceY", (void*) DragVelocityBehavior_reduceY);

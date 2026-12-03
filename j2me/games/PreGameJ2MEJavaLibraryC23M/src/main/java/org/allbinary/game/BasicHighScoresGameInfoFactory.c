@@ -25,6 +25,7 @@ void BasicHighScoresGameInfoFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicHighScoresGameInfoFactory", nullptr);
+    java_register_method("BasicHighScoresGameInfoFactory", "<new>", (void*) BasicHighScoresGameInfoFactory_new);
 }
 
 static void BasicHighScoresGameInfoFactory_initFields(BasicHighScoresGameInfoFactory* this) {

@@ -30,9 +30,6 @@ typedef struct Animation Animation;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct IndexedAnimation IndexedAnimation;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/animation/IndexedAnimation.h"
 
 typedef struct SimultaneousCompoundIndexedAnimation SimultaneousCompoundIndexedAnimation;
@@ -142,6 +139,10 @@ void SimultaneousCompoundIndexedAnimation_setAnimationInterfaceArray(Simultaneou
 void SimultaneousCompoundIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SimultaneousCompoundIndexedAnimation_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXEDANIMATION_H

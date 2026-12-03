@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageArrayAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageArrayAnimation.h")
+#include "org/allbinary/animation/image/ImageArrayAnimation.h"
+#elif __has_include("ImageArrayAnimation.h")
+#include "ImageArrayAnimation.h"
+#endif
 
 
 ImageArraySingletonAnimationInterfaceFactory::ImageArraySingletonAnimationInterfaceFactory(std::vector<Image*> imageArray) : SingletonAnimationInterfaceFactory(new ImageArrayAnimation(imageArray, AnimationBehavior::getInstance())){

@@ -80,4 +80,5 @@ void CustomGPoint_staticInit(void);
 void CustomGPoint_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_CUSTOMGPOINT_H

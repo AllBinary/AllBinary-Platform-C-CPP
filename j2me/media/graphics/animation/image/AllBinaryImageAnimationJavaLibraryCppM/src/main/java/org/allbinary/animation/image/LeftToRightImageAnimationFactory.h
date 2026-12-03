@@ -58,8 +58,16 @@ class AnimationBehaviorFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/LeftToRightImageAnimation.h") && __has_include("LeftToRightImageAnimation.h")
+#include "LeftToRightImageAnimation.h"
+#else
 class LeftToRightImageAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/image/AdjustedLeftToRightImageAnimation.h") && __has_include("AdjustedLeftToRightImageAnimation.h")
+#include "AdjustedLeftToRightImageAnimation.h"
+#else
 class AdjustedLeftToRightImageAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -72,6 +80,7 @@ public: LeftToRightImageAnimationFactory(Image* image, std::vector<int32_t> sequ
                 //@Throws(Exception.constructor)
             
     public: Animation* getInstance(int32_t instanceId);
+
 
 };
 

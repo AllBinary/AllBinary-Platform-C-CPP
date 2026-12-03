@@ -60,8 +60,16 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LogFormatUtil;
+        #if !__has_include("org/allbinary/logic/communication/log/LogFormatUtil.h") && __has_include("LogFormatUtil.h")
+#include "LogFormatUtil.h"
+#else
+class LogFormatUtil;
+#endif
+#if !__has_include("org/allbinary/logic/communication/log/Log.h") && __has_include("Log.h")
+#include "Log.h"
+#else
 class Log;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AudioContentTypeData;
+        #if !__has_include("org/allbinary/audio/AudioContentTypeData.h") && __has_include("AudioContentTypeData.h")
+#include "AudioContentTypeData.h"
+#else
+class AudioContentTypeData;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

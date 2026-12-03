@@ -32,9 +32,6 @@ typedef struct ForcedLogUtil ForcedLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 #include "org/allbinary/game/health/HealthInterface.h"
-#if __has_include("org/allbinary/game/health/HealthListenerInterface.h")
-#include "org/allbinary/game/health/HealthListenerInterface.h"
-#endif
 
 typedef struct Health Health;
 struct Health {
@@ -78,6 +75,10 @@ const char* Health_toString(Health* this);
 void Health_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Health_register(void);
+
+#if __has_include("org/allbinary/game/health/HealthListenerInterface.h")
+#include "org/allbinary/game/health/HealthListenerInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTH_H

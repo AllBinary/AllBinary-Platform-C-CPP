@@ -89,7 +89,7 @@ void LurchRotationAI_init(LurchRotationAI* this, AllBinaryLayer* ownerLayerInter
     LurchRotationAI_register();
         LurchAI_init(&this->base, ownerLayerInterface, gameInput);
         LurchRotationAI_initFields(this);
-        RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         this->rotationAnimationInterface = RotationAnimationInterfaceCompositeInterface_getRotationAnimationInterface(rotationAnimationInterfaceCompositeInterface);
         LurchRotationAI_update(this);
 }
@@ -111,12 +111,12 @@ static void LurchRotationAI_update(LurchRotationAI* this) {
         if (this->base.currentRelativeAngle == 0) {
             RotationAnimationInterface* rotationAnimationInterface = ((RotationAnimationInterface*) this->rotationAnimationInterface);
             AngleIncrementInfo* angleIncrementInfo = AngleInfo_getAngleIncrementInfo(RotationAnimationInterface_getAngleInfoP(rotationAnimationInterface));
-            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
             RotationAnimationInterfaceCompositeInterface_setFrame(rotationAnimationInterfaceCompositeInterface, Integer_intValue(angleIncrementInfo->RIGHT_FRAME));
         } else if (this->base.currentRelativeAngle == 180) {
             RotationAnimationInterface* rotationAnimationInterface = ((RotationAnimationInterface*) this->rotationAnimationInterface);
             AngleIncrementInfo* angleIncrementInfo = AngleInfo_getAngleIncrementInfo(RotationAnimationInterface_getAngleInfoP(rotationAnimationInterface));
-            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+            RotationAnimationInterfaceCompositeInterface* rotationAnimationInterfaceCompositeInterface = ((RotationAnimationInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
             RotationAnimationInterfaceCompositeInterface_setFrame(rotationAnimationInterfaceCompositeInterface, Integer_intValue(angleIncrementInfo->LEFT_FRAME));
         }
 }

@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/GameType.h"
+        #if __has_include("org/allbinary/game/GameType.h")
+#include "org/allbinary/game/GameType.h"
+#elif __has_include("GameType.h")
+#include "GameType.h"
+#endif
 
 
 GameTypeFactory::GameTypeFactory() : NULL_GAME_TYPE_ARRAY({}), NONE(new GameType(StringUtil::getInstance()->NULL_STRING)), SINGLE_PLAYER(new GameType("Single Player")), MULTI_PLAYER(new GameType("Multi Player")), BOT(new GameType("Artificial Player")) {
@@ -75,7 +79,6 @@ GameTypeFactory* GameTypeFactory::instance = GameTypeFactory::instance_owner();
                         
                         
                         return GameTypeFactory::instance;
-    
 }
 
 

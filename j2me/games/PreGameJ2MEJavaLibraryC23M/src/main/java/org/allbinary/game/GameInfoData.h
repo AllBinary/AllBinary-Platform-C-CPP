@@ -50,4 +50,5 @@ void GameInfoData_staticInit(void);
 void GameInfoData_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_GAMEINFODATA_H

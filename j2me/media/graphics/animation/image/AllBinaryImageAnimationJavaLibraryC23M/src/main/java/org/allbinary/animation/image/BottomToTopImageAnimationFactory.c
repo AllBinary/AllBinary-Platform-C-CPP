@@ -44,7 +44,7 @@ BottomToTopImageAnimationFactory* BottomToTopImageAnimationFactory_new(Image* im
 
 // throws Exception
 Animation* BottomToTopImageAnimationFactory_getInstance(BottomToTopImageAnimationFactory* this, int32_t instanceId) {
-        Image* scaledImage = AnimationFactoryImageScaleUtil_createImage(this->base.animationFactoryImageScaleUtil, BaseImageAnimationFactory_getImage(this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
+        Image* scaledImage = AnimationFactoryImageScaleUtil_createImage(this->base.animationFactoryImageScaleUtil, BaseImageAnimationFactory_getImage((void*) this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
         return BottomToTopImageAnimation_new(scaledImage, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
 }
 

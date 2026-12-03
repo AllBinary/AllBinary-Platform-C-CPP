@@ -27,6 +27,7 @@ void GameInitializedEventHandler_register(void) {
     }
     registered = true;
     java_register_class("GameInitializedEventHandler", "BasicEventHandler");
+    java_register_method("GameInitializedEventHandler", "<new>", (void*) GameInitializedEventHandler_new);
     java_register_method("GameInitializedEventHandler", "process", (void*) GameInitializedEventHandler_process);
 }
 

@@ -75,16 +75,12 @@ KeyValueFactory* KeyValueFactory::instance = KeyValueFactory::instance_owner();
                         
                         
                         return KeyValueFactory::instance;
-    
 }
 
 
     auto KeyValueFactory::get(std::string key) -> std::string{
 
-    std::string value = JavaBoxes::unbox<std::string>(this->MAP->get(key));;
-    
-
-                        if(false)
+                        if(!this->MAP->containsKey(key))
                         
                                     {
                                     
@@ -94,7 +90,6 @@ KeyValueFactory* KeyValueFactory::instance = KeyValueFactory::instance_owner();
                         
                         
                         return key;
-    
 
                                     }
                                 
@@ -104,8 +99,7 @@ KeyValueFactory* KeyValueFactory::instance = KeyValueFactory::instance_owner();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return value;
-    
+                        return JavaBoxes::unbox<std::string>(this->MAP->get(key));
 }
 
 

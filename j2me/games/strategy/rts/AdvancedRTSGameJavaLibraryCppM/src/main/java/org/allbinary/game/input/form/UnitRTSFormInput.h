@@ -84,8 +84,16 @@ class GeographicMapCompositeInterface;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/form/RTSFormInput.h"
+#if !__has_include("org/allbinary/game/input/form/AssignWaypointsUtil.h") && __has_include("AssignWaypointsUtil.h")
+#include "AssignWaypointsUtil.h"
+#else
 class AssignWaypointsUtil;
+#endif
+#if !__has_include("org/allbinary/game/input/form/PlayersSingletonFactory.h") && __has_include("PlayersSingletonFactory.h")
+#include "PlayersSingletonFactory.h"
+#else
 class PlayersSingletonFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -112,6 +120,7 @@ public: UnitRTSFormInput(std::vector<Group*> groupInterface);
                 //@Throws(Exception.constructor)
             
     private: void attemptBuild(RTSLayer* associatedRtsLayer, RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface, int32_t itemIndex);
+
 
 };
 

@@ -89,9 +89,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapInterface.h"
+#elif __has_include("RaceTrackGeographicMapInterface.h")
+#include "RaceTrackGeographicMapInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h"
+#elif __has_include("RaceTrackInfo.h")
+#include "RaceTrackInfo.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#elif __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#endif
 
 
 BaseRaceTrackGeographicMap::BaseRaceTrackGeographicMap(RaceTrackInfo* raceTrackInfo, RaceTrackData* raceTrackData, AllBinaryTiledLayer* tiledLayer, BasicGeographicMap* miniGeographicMap, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory) : BasicGeographicMap(raceTrackInfo->getId(), raceTrackInfo->getName(), raceTrackData->getCellTypeIdToGeographicMapCellTypeArray(), tiledLayer, raceTrackInfo->getForegroundBasicColor(), raceTrackInfo->getBackgroundBasicColor(), geographicMapCellPositionFactoryInterface, geographicMapCellPositionBaseFactory, geographicMapCellTypeFactory), logUtil(LogUtil::getInstance()){
@@ -161,7 +173,6 @@ this->logUtil->putF(commonStrings->EXCEPTION, this, commonStrings->CONSTRUCTOR);
                         
                         
                         return this->raceTrackInfo;
-    
 }
 
 
@@ -185,7 +196,6 @@ this->miniGeographicMap= miniBasicGeographicMap;
                         
                         
                         return this->miniGeographicMap;
-    
 }
 
 
@@ -197,7 +207,6 @@ this->miniGeographicMap= miniBasicGeographicMap;
                         
                         
                         return this->raceTrackData;
-    
 }
 
 
@@ -215,7 +224,6 @@ this->raceTrackData= raceTrackData;
                         
                         
                         return BasicGeographicMap::getId();;
-    
 }
 
 
@@ -227,7 +235,6 @@ this->raceTrackData= raceTrackData;
                         
                         
                         return BasicGeographicMap::getName();;
-    
 }
 
 
@@ -245,7 +252,6 @@ BasicGeographicMap::reset();
                         
                         
                         return BasicGeographicMap::getAllBinaryTiledLayer();;
-    
 }
 
 
@@ -257,7 +263,6 @@ BasicGeographicMap::reset();
                         
                         
                         return BasicGeographicMap::getCellTypeFromMapCellTypeInt(cellTypeId);;
-    
 }
 
 
@@ -271,7 +276,6 @@ BasicGeographicMap::reset();
                         
                         
                         return BasicGeographicMap::getCellTypeAt(cellPosition);;
-    
 }
 
 
@@ -283,7 +287,6 @@ BasicGeographicMap::reset();
                         
                         
                         return BasicGeographicMap::getForegroundBasicColor();;
-    
 }
 
 
@@ -295,7 +298,6 @@ BasicGeographicMap::reset();
                         
                         
                         return BasicGeographicMap::getBackgroundBasicColor();;
-    
 }
 
 

@@ -30,9 +30,6 @@ typedef struct HighScoresResultsListener HighScoresResultsListener;
 typedef struct HighScoresHelperBaseInterface HighScoresHelperBaseInterface;
 typedef struct GameInfo GameInfo;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/game/score/HighScoresFactoryInterface.h"
 
 typedef struct HighScoresBase HighScoresBase;
@@ -57,6 +54,10 @@ HighScoresHelperBaseInterface* HighScoresBase_createHighScoresHelper(HighScoresB
 void HighScoresBase_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoresBase_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESBASE_H

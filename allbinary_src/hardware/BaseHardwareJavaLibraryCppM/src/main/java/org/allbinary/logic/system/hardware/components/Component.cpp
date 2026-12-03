@@ -70,7 +70,6 @@ this->name= componentName;
                         
                         
                         return this->name;
-    
 }
 
 

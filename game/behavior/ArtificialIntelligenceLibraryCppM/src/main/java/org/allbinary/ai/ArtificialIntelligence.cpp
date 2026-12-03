@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+        #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
+#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+#elif __has_include("ArtificialIntelligenceInterface.h")
+#include "ArtificialIntelligenceInterface.h"
+#endif
 
 auto ArtificialIntelligence::instance_owner() -> ArtificialIntelligence* { static std::unique_ptr<ArtificialIntelligence> value(new ArtificialIntelligence()); return value.get(); }
 ArtificialIntelligence* ArtificialIntelligence::instance = ArtificialIntelligence::instance_owner();
@@ -72,7 +76,6 @@ ArtificialIntelligence* ArtificialIntelligence::instance = ArtificialIntelligenc
                         
                         
                         return ArtificialIntelligence::instance;
-    
 }
 
 
@@ -94,7 +97,6 @@ ArtificialIntelligence::ArtificialIntelligence(){
                         
                         
                         return 1;
-    
 }
 
 

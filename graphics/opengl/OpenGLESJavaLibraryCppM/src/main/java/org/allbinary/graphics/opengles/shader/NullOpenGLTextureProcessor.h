@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLObject3dProcessor;
+        #if !__has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h") && __has_include("OpenGLObject3dProcessor.h")
+#include "OpenGLObject3dProcessor.h"
+#else
+class OpenGLObject3dProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

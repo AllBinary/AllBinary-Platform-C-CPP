@@ -76,6 +76,7 @@ public: BasicPaintablesCanvas(CommandListener* cmdListener, std::string name, Al
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

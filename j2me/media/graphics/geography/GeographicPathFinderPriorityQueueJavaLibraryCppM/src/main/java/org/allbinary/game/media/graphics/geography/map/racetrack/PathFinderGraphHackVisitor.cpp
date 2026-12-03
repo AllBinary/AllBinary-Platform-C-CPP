@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h"
+        #if __has_include("org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h")
+#include "org/allbinary/game/media/graphics/geography/map/racetrack/BasePathFinderGraphVisitor.h"
+#elif __has_include("BasePathFinderGraphVisitor.h")
+#include "BasePathFinderGraphVisitor.h"
+#endif
 //1.4.2
 
 PathFinderGraphHackVisitor::PathFinderGraphHackVisitor(BasicGeographicMap* geographicMapInterface, int32_t edgeMinimum, int32_t minPathWeight, int32_t maxPathWeight) : BasePathFinderGraphVisitor(geographicMapInterface, edgeMinimum, minPathWeight, maxPathWeight){
@@ -125,7 +129,6 @@ this->fixOverPassEdges(graph);
                         
                         
                         return false;
-    
 }
 
 

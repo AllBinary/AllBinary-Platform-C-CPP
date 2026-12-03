@@ -69,8 +69,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#elif __has_include("CommandFormInputProcessor.h")
+#include "CommandFormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#elif __has_include("GameCommandCanvas.h")
+#include "GameCommandCanvas.h"
+#endif
 
 
 ImmediateCommandFormInputProcessor::ImmediateCommandFormInputProcessor(BasicArrayList* gameKeyEventList, int32_t playerInputId, GameCommandCanvas* gameCommandCanvas, ScrollSelectionForm* form) : CommandFormInputProcessor(gameKeyEventList, playerInputId, gameCommandCanvas, form), timeHelper(new TimeDelayHelper(25)){

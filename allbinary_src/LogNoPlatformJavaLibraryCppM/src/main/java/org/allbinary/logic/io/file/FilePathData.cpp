@@ -69,7 +69,6 @@ FilePathData* FilePathData::instance = FilePathData::instance_owner();
                         
                         
                         return FilePathData::instance;
-    
 }
 
 

@@ -63,7 +63,11 @@ class PrimitiveIntUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SpriteIndexedAnimation;
+        #if !__has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h") && __has_include("SpriteIndexedAnimation.h")
+#include "SpriteIndexedAnimation.h"
+#else
+class SpriteIndexedAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -84,6 +88,7 @@ public: ColorCompositeSpriteIndexedAnimationFactory(Image* image, std::vector<Ba
                 //@Throws(Exception.constructor)
             
     public: Animation* getInstanceAnimation(Animation* animationInterface);
+
 
 };
 

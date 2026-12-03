@@ -64,7 +64,11 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameConfigurationSingleton;
+        #if !__has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h") && __has_include("GameConfigurationSingleton.h")
+#include "GameConfigurationSingleton.h"
+#else
+class GameConfigurationSingleton;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

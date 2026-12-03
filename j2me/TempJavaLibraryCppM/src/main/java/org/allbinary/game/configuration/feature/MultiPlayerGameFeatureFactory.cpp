@@ -52,7 +52,6 @@ MultiPlayerGameFeatureFactory* MultiPlayerGameFeatureFactory::instance = MultiPl
                         
                         
                         return MultiPlayerGameFeatureFactory::instance;
-    
 }
 
 

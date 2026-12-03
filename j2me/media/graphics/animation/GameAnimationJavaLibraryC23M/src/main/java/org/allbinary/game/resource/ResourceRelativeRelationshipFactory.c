@@ -35,6 +35,7 @@ void ResourceRelativeRelationshipFactory_register(void) {
     }
     registered = true;
     java_register_class("ResourceRelativeRelationshipFactory", nullptr);
+    java_register_method("ResourceRelativeRelationshipFactory", "<new>", (void*) ResourceRelativeRelationshipFactory_new);
     java_register_method("ResourceRelativeRelationshipFactory", "init", (void*) ResourceRelativeRelationshipFactory_initMethod);
     java_register_method("ResourceRelativeRelationshipFactory", "getResourceRelativeRelationshipList", (void*) ResourceRelativeRelationshipFactory_getResourceRelativeRelationshipList);
     java_register_method("ResourceRelativeRelationshipFactory", "addResourceRelativeRelationship", (void*) ResourceRelativeRelationshipFactory_addResourceRelativeRelationship);

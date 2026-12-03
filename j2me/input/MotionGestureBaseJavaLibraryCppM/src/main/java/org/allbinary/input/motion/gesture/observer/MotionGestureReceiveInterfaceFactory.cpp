@@ -60,9 +60,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/observer/ResolveCompleteMotionGestureListener.h"
+        #if __has_include("org/allbinary/input/motion/gesture/observer/ResolveCompleteMotionGestureListener.h")
+#include "org/allbinary/input/motion/gesture/observer/ResolveCompleteMotionGestureListener.h"
+#elif __has_include("ResolveCompleteMotionGestureListener.h")
+#include "ResolveCompleteMotionGestureListener.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/NullCompleteMotionGestureReceiver.h")
 #include "org/allbinary/input/motion/gesture/observer/NullCompleteMotionGestureReceiver.h"
+#elif __has_include("NullCompleteMotionGestureReceiver.h")
+#include "NullCompleteMotionGestureReceiver.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h")
 #include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+#elif __has_include("CompleteMotionGestureListenerInterface.h")
+#include "CompleteMotionGestureListenerInterface.h"
+#endif
 
 
 MotionGestureReceiveInterfaceFactory::MotionGestureReceiveInterfaceFactory() {
@@ -83,7 +95,6 @@ MotionGestureReceiveInterfaceFactory::MotionGestureReceiveInterfaceFactory() {
                         
                         
                         return new NullCompleteMotionGestureReceiver();
-    
 
                                     }
                                 
@@ -95,7 +106,6 @@ MotionGestureReceiveInterfaceFactory::MotionGestureReceiveInterfaceFactory() {
                         
                         
                         return new ResolveCompleteMotionGestureListener();
-    
 
                         }
                             

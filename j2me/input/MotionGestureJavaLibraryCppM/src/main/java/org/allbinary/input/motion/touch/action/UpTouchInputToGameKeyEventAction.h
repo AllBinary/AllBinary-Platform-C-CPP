@@ -69,6 +69,7 @@ class UpTouchInputToGameKeyEventAction: public GameKeyCompleteMotionGestureInput
 
 private: UpTouchInputToGameKeyEventAction();
 
+
 };
 
             

@@ -56,7 +56,11 @@ class StringMaker;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CommonButtons;
+        #if !__has_include("org/allbinary/input/motion/button/CommonButtons.h") && __has_include("CommonButtons.h")
+#include "CommonButtons.h"
+#else
+class CommonButtons;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

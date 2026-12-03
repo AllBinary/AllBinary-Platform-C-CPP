@@ -24,6 +24,7 @@ void ChangedGameFeatureListener_register(void) {
     }
     registered = true;
     java_register_class("ChangedGameFeatureListener", "BaseChangedGameFeatureListener");
+    java_register_method("ChangedGameFeatureListener", "<new>", (void*) ChangedGameFeatureListener_new);
     java_register_method("ChangedGameFeatureListener", "isChangedGameConfiguration", (void*) ChangedGameFeatureListener_isChangedGameConfiguration);
 }
 

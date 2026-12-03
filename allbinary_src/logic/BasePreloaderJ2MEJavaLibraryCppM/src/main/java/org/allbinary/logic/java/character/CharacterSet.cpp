@@ -68,7 +68,6 @@ CharacterSet::CharacterSet(){
                         
                         
                         return "Default Character Set: Empty Implementation";
-    
 }
 
 

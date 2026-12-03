@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/direction/DirectionFactory.h"
+        #if __has_include("org/allbinary/direction/DirectionFactory.h")
+#include "org/allbinary/direction/DirectionFactory.h"
+#elif __has_include("DirectionFactory.h")
+#include "DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/direction/Direction.h")
 #include "org/allbinary/direction/Direction.h"
+#elif __has_include("Direction.h")
+#include "Direction.h"
+#endif
 
 auto DirectionUtil::instance_owner() -> DirectionUtil* { static std::unique_ptr<DirectionUtil> value(new DirectionUtil()); return value.get(); }
 DirectionUtil* DirectionUtil::instance = DirectionUtil::instance_owner();
@@ -76,7 +84,6 @@ DirectionUtil* DirectionUtil::instance = DirectionUtil::instance_owner();
                         
                         
                         return DirectionUtil::instance;
-    
 }
 
 
@@ -114,7 +121,6 @@ this->directionArray2[directionFactory->DOWN->getValue()]= angleFactory->DOWN;
                         
                         
                         return this->directionArray2[direction->getValue()];
-    
 }
 
 
@@ -126,7 +132,6 @@ this->directionArray2[directionFactory->DOWN->getValue()]= angleFactory->DOWN;
                         
                         
                         return this->directionArray[direction->getValue()];
-    
 }
 
 

@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NullPaintable;
+        #if !__has_include("org/allbinary/graphics/paint/NullPaintable.h") && __has_include("NullPaintable.h")
+#include "NullPaintable.h"
+#else
+class NullPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/paint/Paintable.h") && __has_include("Paintable.h")
+#include "Paintable.h"
+#else
 class Paintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

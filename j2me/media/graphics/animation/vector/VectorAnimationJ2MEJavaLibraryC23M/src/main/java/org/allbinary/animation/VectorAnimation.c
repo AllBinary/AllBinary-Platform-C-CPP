@@ -115,7 +115,7 @@ void VectorAnimation_setBasicColorP(VectorAnimation* this, BasicColor* basicColo
         if (VectorAnimation_getBasicColorP(this) == nullptr || BasicColor_intValue(VectorAnimation_getBasicColorP(this)) != BasicColor_intValue(basicColor)) {
             changed = true;
         }
-        Animation_setBasicColorP((&this->base), basicColor);
+        Animation_setBasicColorP((void*) (&this->base), basicColor);
         if (changed) {
             VectorAnimation_updateModifiers(this);
         }
@@ -124,10 +124,10 @@ void VectorAnimation_setBasicColorP(VectorAnimation* this, BasicColor* basicColo
 
 void VectorAnimation_changeBasicColor(VectorAnimation* this, BasicColor* basicColor) {
         bool changed = false;
-        if (Animation_getChangeBasicColor(this) == nullptr || BasicColor_intValue(Animation_getChangeBasicColor(this)) != BasicColor_intValue(basicColor)) {
+        if (Animation_getChangeBasicColor((void*) this) == nullptr || BasicColor_intValue(Animation_getChangeBasicColor((void*) this)) != BasicColor_intValue(basicColor)) {
             changed = true;
         }
-        Animation_changeBasicColor((&this->base), basicColor);
+        Animation_changeBasicColor((void*) (&this->base), basicColor);
         if (changed) {
             VectorAnimation_updateModifiers(this);
         }
@@ -139,7 +139,7 @@ void VectorAnimation_setAlpha(VectorAnimation* this, int32_t alpha) {
         if (this->base.base.alphaP != alpha) {
             changed = true;
         }
-        Animation_setAlpha((&this->base), alpha);
+        Animation_setAlpha((void*) (&this->base), alpha);
         if (changed) {
             VectorAnimation_updateModifiers(this);
         }
@@ -242,6 +242,6 @@ void VectorAnimation_setPoints(VectorAnimation* this, int32_t*** currentPoints) 
 
 
 BasicColor* VectorAnimation_getBasicColorP(VectorAnimation* this) {
-        return Animation_getBasicColorP((&this->base));
+        return Animation_getBasicColorP((void*) (&this->base));
 }
 

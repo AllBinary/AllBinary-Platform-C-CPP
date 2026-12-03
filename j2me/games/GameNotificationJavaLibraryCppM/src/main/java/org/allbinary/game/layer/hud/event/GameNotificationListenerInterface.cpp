@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+        #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#elif __has_include("GameNotificationEvent.h")
+#include "GameNotificationEvent.h"
+#endif
 
 //Interface - declared in the header
 

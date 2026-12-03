@@ -59,8 +59,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/event/LayerManagerEventListenerInterface.h"
+        #if __has_include("org/allbinary/layer/event/LayerManagerEventListenerInterface.h")
+#include "org/allbinary/layer/event/LayerManagerEventListenerInterface.h"
+#elif __has_include("LayerManagerEventListenerInterface.h")
+#include "LayerManagerEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/event/LayerManagerEvent.h")
 #include "org/allbinary/layer/event/LayerManagerEvent.h"
+#elif __has_include("LayerManagerEvent.h")
+#include "LayerManagerEvent.h"
+#endif
 
 
 LayerManagerEventListener::LayerManagerEventListener() {

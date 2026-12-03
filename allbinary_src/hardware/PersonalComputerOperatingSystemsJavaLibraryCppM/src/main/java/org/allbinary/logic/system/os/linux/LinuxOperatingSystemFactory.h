@@ -62,7 +62,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LinuxOS;
+        #if !__has_include("org/allbinary/logic/system/os/linux/LinuxOS.h") && __has_include("LinuxOS.h")
+#include "LinuxOS.h"
+#else
+class LinuxOS;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

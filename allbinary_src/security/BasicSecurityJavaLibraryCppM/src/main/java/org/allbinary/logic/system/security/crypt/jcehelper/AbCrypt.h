@@ -67,9 +67,21 @@ class BouncyCastleProvider;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BaseSecretComposite;
+        #if !__has_include("org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h") && __has_include("BaseSecretComposite.h")
+#include "BaseSecretComposite.h"
+#else
+class BaseSecretComposite;
+#endif
+#if !__has_include("org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h") && __has_include("KeySpecFactory.h")
+#include "KeySpecFactory.h"
+#else
 class KeySpecFactory;
+#endif
+#if !__has_include("org/allbinary/logic/system/security/crypt/jcehelper/SecretComposite.h") && __has_include("SecretComposite.h")
+#include "SecretComposite.h"
+#else
 class SecretComposite;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

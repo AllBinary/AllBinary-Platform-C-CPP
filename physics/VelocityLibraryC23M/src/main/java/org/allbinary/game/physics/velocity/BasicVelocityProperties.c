@@ -45,6 +45,7 @@ void BasicVelocityProperties_register(void) {
     }
     registered = true;
     java_register_class("BasicVelocityProperties", nullptr);
+    java_register_method("BasicVelocityProperties", "<new>", (void*) BasicVelocityProperties_new);
     java_register_method("BasicVelocityProperties", "zero", (void*) BasicVelocityProperties_zero);
     java_register_method("BasicVelocityProperties", "getVelocityXBasicDecimalP", (void*) BasicVelocityProperties_getVelocityXBasicDecimalP);
     java_register_method("BasicVelocityProperties", "getVelocityYBasicDecimalP", (void*) BasicVelocityProperties_getVelocityYBasicDecimalP);

@@ -24,6 +24,7 @@ void BaseSoundsFactory_register(void) {
     }
     registered = true;
     java_register_class("BaseSoundsFactory", nullptr);
+    java_register_method("BaseSoundsFactory", "<new>", (void*) BaseSoundsFactory_new);
     java_register_method("BaseSoundsFactory", "init", (void*) BaseSoundsFactory_initMethod);
     java_register_method("BaseSoundsFactory", "getSoundInterfaceArray", (void*) BaseSoundsFactory_getSoundInterfaceArray);
     java_register_method("BaseSoundsFactory", "setInitialized", (void*) BaseSoundsFactory_setInitialized);

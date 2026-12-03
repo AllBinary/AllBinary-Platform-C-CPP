@@ -79,7 +79,6 @@ ArrayUtil* ArrayUtil::instance = ArrayUtil::instance_owner();
                         
                         
                         return ArrayUtil::instance;
-    
 }
 
 
@@ -91,7 +90,6 @@ ArrayUtil* ArrayUtil::instance = ArrayUtil::instance_owner();
                         
                         
                         return this->copyOfType(original, newLength, Class::forType(typeid(original)));;
-    
 }
 
 
@@ -108,7 +106,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -125,7 +122,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -142,7 +138,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -159,7 +154,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -176,7 +170,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -193,7 +186,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -210,7 +202,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -227,7 +218,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -244,7 +234,6 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
                         
                         
                         return copy;
-    
 }
 
 
@@ -261,7 +250,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
 
 
-
+        
                         for (
     int32_t index = 0;index <= size; index++)
         {
@@ -292,14 +281,14 @@ intArray[length -index]= temp;
 
 
 
-
+        
                         for (
     int32_t y = 0;y <= length /2; y++)
         {
 
 
 
-
+        
                         for (
     int32_t x = 0;x < width; x++)
         {
@@ -336,7 +325,7 @@ intArray[rowIndex +x]= temp;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < endIndex; index++)
         {
@@ -345,7 +334,7 @@ stringBuffer->append(commonSeps->BRACE_OPEN);
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < endIndex2; index2++)
         {
@@ -368,7 +357,6 @@ stringBuffer->append(commonSeps->NEW_LINE);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -382,7 +370,7 @@ stringBuffer->append(commonSeps->NEW_LINE);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < objectArray.size(); index++)
         {
@@ -399,7 +387,6 @@ stringBuffer->append(commonSeps->COMMA_SEP);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -413,7 +400,7 @@ stringBuffer->append(commonSeps->COMMA_SEP);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < byteArray.size(); index++)
         {
@@ -430,7 +417,6 @@ stringBuffer->append(commonSeps->COMMA_SEP);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

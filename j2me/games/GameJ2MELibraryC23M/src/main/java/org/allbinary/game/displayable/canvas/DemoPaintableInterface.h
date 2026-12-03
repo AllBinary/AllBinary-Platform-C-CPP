@@ -39,4 +39,5 @@ static inline void DemoPaintableInterface_showGamePaintable(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOPAINTABLEINTERFACE_H

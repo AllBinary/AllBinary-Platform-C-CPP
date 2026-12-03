@@ -54,10 +54,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameKeyFactory;
+        #if !__has_include("org/allbinary/game/input/GameKeyFactory.h") && __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#else
+class GameKeyFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/GameKey.h") && __has_include("GameKey.h")
+#include "GameKey.h"
+#else
 class GameKey;
+#endif
+#if !__has_include("org/allbinary/game/input/InputFactory.h") && __has_include("InputFactory.h")
+#include "InputFactory.h"
+#else
 class InputFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/Input.h") && __has_include("Input.h")
+#include "Input.h"
+#else
 class Input;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

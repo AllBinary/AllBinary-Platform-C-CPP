@@ -116,7 +116,6 @@ this->canvas= canvas;
                         
                         
                         return dynamic_cast<MyCanvas*>(this->canvas);
-    
 }
 
 
@@ -130,7 +129,6 @@ this->canvas= canvas;
                         
                         
                         return  -1;
-    
 }
 
 

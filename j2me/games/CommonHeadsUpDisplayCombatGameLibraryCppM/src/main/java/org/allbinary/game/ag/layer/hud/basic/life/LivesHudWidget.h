@@ -88,6 +88,7 @@ public: LivesHudWidget(Animation* animationInterface, Life* lifeInterface, int32
 
     public: Life* getLifeInterface();
 
+
 };
 
             

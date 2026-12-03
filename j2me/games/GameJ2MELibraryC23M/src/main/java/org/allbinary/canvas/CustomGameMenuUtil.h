@@ -46,4 +46,5 @@ void CustomGameMenuUtil_staticInit(void);
 void CustomGameMenuUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_CANVAS_CUSTOMGAMEMENUUTIL_H

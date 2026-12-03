@@ -45,4 +45,5 @@ void PlatformBitmapBaseFactory_staticInit(void);
 void PlatformBitmapBaseFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_PLATFORM_GRAPHICS_PLATFORMBITMAPBASEFACTORY_H

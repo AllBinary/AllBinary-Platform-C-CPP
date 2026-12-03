@@ -51,7 +51,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/GameInputProcessor.h"
+#if !__has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h") && __has_include("ScrollMapPlayerGameInput.h")
+#include "ScrollMapPlayerGameInput.h"
+#else
 class ScrollMapPlayerGameInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -62,6 +66,7 @@ class ScrollMapGameInputProcessor: public GameInputProcessor {
     /*protected*/ public: ScrollMapPlayerGameInput* scrollMapPlayerGameInput;
 
 public: ScrollMapGameInputProcessor(ScrollMapPlayerGameInput* scrollMapPlayerGameInput);
+
 
 };
 

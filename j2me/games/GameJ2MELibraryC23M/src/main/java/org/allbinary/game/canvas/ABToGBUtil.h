@@ -28,12 +28,6 @@
 typedef struct Canvas Canvas;
 typedef struct NullCanvas NullCanvas;
 typedef struct AllBinaryGameLayerManager AllBinaryGameLayerManager;
-#if __has_include("javax/microedition/lcdui/Canvas.h")
-#include "javax/microedition/lcdui/Canvas.h"
-#endif
-#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
-#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
-#endif
 
 typedef struct ABToGBUtil ABToGBUtil;
 struct ABToGBUtil {
@@ -50,6 +44,13 @@ ABToGBUtil* ABToGBUtil_getInstance(void);
 void ABToGBUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ABToGBUtil_register(void);
+
+#if __has_include("javax/microedition/lcdui/Canvas.h")
+#include "javax/microedition/lcdui/Canvas.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CANVAS_ABTOGBUTIL_H

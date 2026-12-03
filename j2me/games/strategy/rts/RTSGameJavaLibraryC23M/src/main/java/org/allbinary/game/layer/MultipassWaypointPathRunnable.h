@@ -36,20 +36,12 @@ typedef struct MultipassState MultipassState;
 typedef struct PathFindingInfo PathFindingInfo;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
-#include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
-#include "org/allbinary/util/BasicArrayListUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Runnable.h"
 #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FirstRunnable FirstRunnable;
 typedef struct SecondRunnable SecondRunnable;
@@ -117,3 +109,26 @@ void MultipassWaypointPathRunnable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_MULTIPASSWAYPOINTPATHRUNNABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_MULTIPASSWAYPOINTPATHRUNNABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_MULTIPASSWAYPOINTPATHRUNNABLE_H_AFTER_STRUCT
+
+#include "java/lang/Runnable.h"
+#include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_MULTIPASSWAYPOINTPATHRUNNABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -20,6 +20,7 @@ void NullRecordStore_register(void) {
     }
     registered = true;
     java_register_class("NullRecordStore", "RecordStore");
+    java_register_method("NullRecordStore", "<new>", (void*) NullRecordStore_new);
 }
 
 void NullRecordStore_init(NullRecordStore* this) {

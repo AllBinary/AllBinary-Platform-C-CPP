@@ -69,7 +69,6 @@ BasicTopViewGeographicMapStrings* BasicTopViewGeographicMapStrings::instance = B
                         
                         
                         return BasicTopViewGeographicMapStrings::instance;
-    
 }
 
 

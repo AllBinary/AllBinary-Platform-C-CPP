@@ -160,7 +160,6 @@ this->myFontProcessor= this->updateMyFontProcessor;
                         
                         
                         return this->primitiveLongUtil;
-    
 }
 
 
@@ -178,7 +177,6 @@ this->animationInterface= animationInterface;
                         
                         
                         return this->animationInterface;
-    
 }
 
 
@@ -196,7 +194,6 @@ this->name= name;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -216,7 +213,6 @@ this->setColor(basicColor->intValue());
                         
                         
                         return this->basicColor;
-    
 }
 
 
@@ -234,7 +230,6 @@ this->color= color;
                         
                         
                         return this->color;
-    
 }
 
 
@@ -246,7 +241,6 @@ this->color= color;
                         
                         
                         return this->width;
-    
 }
 
 
@@ -264,7 +258,6 @@ this->height= height;
                         
                         
                         return this->height;
-    
 }
 
 
@@ -276,7 +269,6 @@ this->height= height;
                         
                         
                         return this->x;
-    
 }
 
 

@@ -84,6 +84,7 @@ public: ConstantVelocityNotifyViewChangeMovement();
 
     public: void stop();
 
+
 };
 
             

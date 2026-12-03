@@ -86,25 +86,11 @@ void NullLayer_paint(NullLayer* this, Graphics* graphics);
 #ifndef NullLayer_toStringAppend
 #define NullLayer_toStringAppend Layer_toStringAppend
 #endif
-#ifndef NullLayer_setSize
-#define NullLayer_setSize Layer_setSize
-#endif
-#ifndef NullLayer_getX
-#define NullLayer_getX Layer_getX
-#endif
-#ifndef NullLayer_getY
-#define NullLayer_getY Layer_getY
-#endif
-#ifndef NullLayer_move
-#define NullLayer_move Layer_move
-#endif
-#ifndef NullLayer_setPosition
-#define NullLayer_setPosition Layer_setPosition
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void NullLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullLayer_register(void);
+
 
 
 #endif // ORG_ALLBINARY_LAYER_NULLLAYER_H

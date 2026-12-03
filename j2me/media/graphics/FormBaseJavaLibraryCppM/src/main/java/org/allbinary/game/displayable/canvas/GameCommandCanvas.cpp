@@ -211,10 +211,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/MenuListener.h")
+#include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#elif __has_include("MenuListener.h")
+#include "MenuListener.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h"
+#elif __has_include("NoMenuInputProcessor.h")
+#include "NoMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#elif __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/ImmediateCommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/ImmediateCommandFormInputProcessor.h"
+#elif __has_include("ImmediateCommandFormInputProcessor.h")
+#include "ImmediateCommandFormInputProcessor.h"
+#endif
 
 
 GameCommandCanvas::GameCommandCanvas(CommandListener* cmdListener, std::string name, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : MyCanvas(name, CanvasStrings::getInstance()->EMPTY_CHILD_NAME_LIST), repaintProcessor(ScreenRepaintProcessorFactory::getInstance()->create(this)), gameInputStrings(GameInputStrings::getInstance()), inputToGameKeyMapping(PlatformInputMappingFactory::getInstance()->getPersistentInputMappingInstance()->getInputMapping()), gameKeyFactory(GameKeyFactory::getInstance()), gameKeyEventFactory(GameKeyEventFactory::getInstance()), downGameKeyEventHandler(DownGameKeyEventHandler::getInstance()), upGameKeyEventHandler(UpGameKeyEventHandler::getInstance()), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), menuInputProcessor(NoMenuInputProcessor::getInstance()), menuPaintable(NullPaintable::getInstance()), menuForm(PaintableForm::getNullPaintableForm()), isSingleKeyRepeatableProcessing(Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_REPEAT_PRESS)){
@@ -237,7 +253,7 @@ this->backgroundColor= this->backgroundBasicColor->intValue();
 this->initCommands(cmdListener);
     
 
-                        if(cmdListener != NullCommandListener::NULL_COMMAND_LISTENER)
+                        if((dynamic_cast<const void*>(cmdListener) != dynamic_cast<const void*>(NullCommandListener::NULL_COMMAND_LISTENER)))
                         
                                     {
                                     
@@ -357,7 +373,6 @@ this->repaintBehavior->onChangeRepaint(this);
                         
                         
                         return CommandCurrentSelectionFormFactory::getInstance(StringUtil::getInstance()->EMPTY_STRING, items, rectangle, FormTypeFactory::getInstance()->VERTICAL_CENTER_FORM, 15, false, this->backgroundBasicColor, this->foregroundBasicColor);;
-    
 }
 
 
@@ -381,7 +396,6 @@ this->repaintBehavior->onChangeRepaint(this);
                         
                         
                         return rectangle;
-    
 }
 
 
@@ -425,7 +439,6 @@ this->repaintProcessor->process();
                         
                         
                         return GameCommandCanvas::id;
-    
 }
 
 
@@ -481,7 +494,7 @@ this->removeGameKeyEvent(keyCode, deviceId, false);
     GameKey* gameKey = this->inputToGameKeyMapping->getInstanceForCanvas(this, keyCode);;
     
 
-                        if(gameKey != this->gameKeyFactory->NONE)
+                        if((dynamic_cast<const void*>(gameKey) != dynamic_cast<const void*>(this->gameKeyFactory->NONE)))
                         
                                     {
                                     
@@ -518,7 +531,7 @@ this->logUtil->put("Key Event Error", this, this->gameInputStrings->ADD_KEY_EVEN
     GameKey* gameKey = this->inputToGameKeyMapping->getInstanceForCanvas(this, keyCode);;
     
 
-                        if(gameKey != this->gameKeyFactory->NONE)
+                        if((dynamic_cast<const void*>(gameKey) != dynamic_cast<const void*>(this->gameKeyFactory->NONE)))
                         
                                     {
                                     
@@ -572,7 +585,6 @@ this->menuInputProcessor= menuInputProcessor;
                         
                         
                         return this->menuInputProcessor;
-    
 }
 
 

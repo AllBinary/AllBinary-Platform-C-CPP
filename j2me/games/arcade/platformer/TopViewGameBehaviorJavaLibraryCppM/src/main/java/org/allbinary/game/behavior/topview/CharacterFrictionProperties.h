@@ -73,6 +73,7 @@ public: CharacterFrictionProperties(int32_t airFriction, int32_t waterFriction, 
 
     public: int32_t getCOLLISION_FRICTION_NOMINATOR();
 
+
 };
 
             

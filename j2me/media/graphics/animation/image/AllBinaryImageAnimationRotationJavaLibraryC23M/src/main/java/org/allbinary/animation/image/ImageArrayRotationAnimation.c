@@ -74,7 +74,7 @@ ImageArrayRotationAnimation* ImageArrayRotationAnimation_new(Image** imageArray,
 static void ImageArrayRotationAnimation_initImageArray(ImageArrayRotationAnimation* this, Image** imageArray, AngleInfo* angleInfo, int32_t totalAngle) {
         this->expectedTotalFrames = totalAngle / ((int32_t) AngleIncrementInfo_getAngleIncrement(AngleInfo_getAngleIncrementInfo(this->base.base.angleInfo)));
         AngleInfo_adjustAngle(this->base.base.angleInfo, 0);
-        if (this->expectedTotalFrames != RotationAnimation_getSize(this)) {
+        if (this->expectedTotalFrames != RotationAnimation_getSize((void*) this)) {
             java_throw(java_exception_new("Exception", "Wrong Number of Frames"));
         }
 }

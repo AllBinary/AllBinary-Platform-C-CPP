@@ -57,7 +57,11 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/PlayerGameInput.h"
+#if !__has_include("org/allbinary/game/input/GameInputProcessorInterface.h") && __has_include("GameInputProcessorInterface.h")
+#include "GameInputProcessorInterface.h"
+#else
 class GameInputProcessorInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -77,6 +81,7 @@ public: GameInputProcessorComposite(std::string name, GameInputProcessorInterfac
     private: const std::string NAME_LABEL = " GameInputProcessorInterface: ";
 
     public: std::string toString();
+
 
 };
 

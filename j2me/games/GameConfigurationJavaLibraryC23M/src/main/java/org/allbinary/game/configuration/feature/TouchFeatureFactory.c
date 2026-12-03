@@ -23,6 +23,7 @@ void TouchFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("TouchFeatureFactory", nullptr);
+    java_register_method("TouchFeatureFactory", "<new>", (void*) TouchFeatureFactory_new);
 }
 
 static void TouchFeatureFactory_initFields(TouchFeatureFactory* this) {

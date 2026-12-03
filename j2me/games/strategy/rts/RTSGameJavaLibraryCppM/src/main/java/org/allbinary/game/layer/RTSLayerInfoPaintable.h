@@ -55,7 +55,11 @@ class NullInitUpdatePaintable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SelectionHudPaintable;
+        #if !__has_include("org/allbinary/game/layer/SelectionHudPaintable.h") && __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#else
+class SelectionHudPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +78,7 @@ public: RTSLayerInfoPaintable();
     public: void updateRTSLayerInfoInit(InitUpdatePaintable* hudPaintable);
 
     public: void updateRTSLayerInfoSelection(SelectionHudPaintable* hudPaintable);
+
 
 };
 

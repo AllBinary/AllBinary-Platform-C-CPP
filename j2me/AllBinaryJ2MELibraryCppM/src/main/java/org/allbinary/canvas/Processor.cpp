@@ -71,7 +71,6 @@ Processor* Processor::SINGLETON = Processor::SINGLETON_owner();
                         
                         
                         return Processor::SINGLETON;
-    
 }
 
 

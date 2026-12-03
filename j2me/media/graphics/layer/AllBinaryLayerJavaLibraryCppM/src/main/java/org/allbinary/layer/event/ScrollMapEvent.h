@@ -79,6 +79,7 @@ public: template<typename BoxElement> ScrollMapEvent(const std::vector<BoxElemen
 
     public: void setDxDy(int32_t dx, int32_t dy);
 
+
 };
 
             

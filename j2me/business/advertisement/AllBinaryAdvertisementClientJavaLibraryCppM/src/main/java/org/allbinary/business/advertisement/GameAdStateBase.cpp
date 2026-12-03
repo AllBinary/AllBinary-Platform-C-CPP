@@ -73,8 +73,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/advertisement/AdConfiguration.h"
+        #if __has_include("org/allbinary/business/advertisement/AdConfiguration.h")
+#include "org/allbinary/business/advertisement/AdConfiguration.h"
+#elif __has_include("AdConfiguration.h")
+#include "AdConfiguration.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
 #include "org/allbinary/business/advertisement/Advertisements.h"
+#elif __has_include("Advertisements.h")
+#include "Advertisements.h"
+#endif
 
 
 GameAdStateBase::GameAdStateBase(AdConfiguration* adConfiguration) : advertisementsP(new Advertisements()){
@@ -105,7 +113,6 @@ this->init();
                         
                         
                         return false;
-    
 }
 
 
@@ -117,7 +124,6 @@ this->init();
                         
                         
                         return false;
-    
 }
 
 
@@ -173,7 +179,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return false;
-    
 }
 
 
@@ -185,7 +190,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return this->advertisementsP;
-    
 }
 
 
@@ -197,7 +201,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return this->adConfigurationP;
-    
 }
 
 
@@ -209,7 +212,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return false;
-    
 }
 
 
@@ -227,7 +229,6 @@ this->okayToShowAdsP= okayToShowAds;
                         
                         
                         return this->okayToShowAdsP;
-    
 }
 
 
@@ -239,7 +240,6 @@ this->okayToShowAdsP= okayToShowAds;
                         
                         
                         return false;
-    
 }
 
 

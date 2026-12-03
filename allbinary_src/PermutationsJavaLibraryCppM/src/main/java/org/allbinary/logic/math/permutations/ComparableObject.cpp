@@ -76,7 +76,6 @@ ComparableObject::ComparableObject() {
                         
                         
                         return  -1;
-    
 
                                     }
                                 
@@ -91,7 +90,6 @@ ComparableObject::ComparableObject() {
                         
                         
                         return 1;
-    
 
                                     }
                                 
@@ -102,7 +100,6 @@ ComparableObject::ComparableObject() {
                         
                         
                         return 0;
-    
 }
 
 

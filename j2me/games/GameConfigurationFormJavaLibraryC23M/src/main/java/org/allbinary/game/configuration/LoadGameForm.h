@@ -39,9 +39,6 @@ typedef struct CommandForm CommandForm;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/MIDPUtil.h")
-#include "org/allbinary/MIDPUtil.h"
-#endif
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"
 #include "java/lang/Integer.h"
 
@@ -285,6 +282,10 @@ int32_t LoadGameForm_getSelectedText(LoadGameForm* this);
 void LoadGameForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LoadGameForm_register(void);
+
+#if __has_include("org/allbinary/MIDPUtil.h")
+#include "org/allbinary/MIDPUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_LOADGAMEFORM_H

@@ -23,6 +23,7 @@ void PlatformBitmapBaseFactory_register(void) {
     }
     registered = true;
     java_register_class("PlatformBitmapBaseFactory", nullptr);
+    java_register_method("PlatformBitmapBaseFactory", "<new>", (void*) PlatformBitmapBaseFactory_new);
     java_register_method("PlatformBitmapBaseFactory", "createBitmap", (void*) PlatformBitmapBaseFactory_createBitmap);
 }
 

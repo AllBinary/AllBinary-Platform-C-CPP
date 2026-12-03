@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DirectionalInterface;
+        #if !__has_include("org/allbinary/direction/DirectionalInterface.h") && __has_include("DirectionalInterface.h")
+#include "DirectionalInterface.h"
+#else
+class DirectionalInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

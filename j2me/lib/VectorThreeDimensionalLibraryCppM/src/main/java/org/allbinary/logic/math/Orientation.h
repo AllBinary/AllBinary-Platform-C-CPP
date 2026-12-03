@@ -53,7 +53,11 @@ class StringMaker;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicDecimal;
+        #if !__has_include("org/allbinary/logic/math/BasicDecimal.h") && __has_include("BasicDecimal.h")
+#include "BasicDecimal.h"
+#else
+class BasicDecimal;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

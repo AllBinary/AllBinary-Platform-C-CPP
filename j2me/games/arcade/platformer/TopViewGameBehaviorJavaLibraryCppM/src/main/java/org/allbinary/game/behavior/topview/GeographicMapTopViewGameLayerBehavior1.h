@@ -65,7 +65,11 @@ class SimpleGeographicMapCellPositionFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/behavior/topview/GeographicMapTopViewLayerBehavior.h"
+#if !__has_include("org/allbinary/game/behavior/topview/TopViewCharacterInterface.h") && __has_include("TopViewCharacterInterface.h")
+#include "TopViewCharacterInterface.h"
+#else
 class TopViewCharacterInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -123,6 +127,8 @@ public: GeographicMapTopViewGameLayerBehavior1(int32_t maxGravityActionIndex, bo
             
     public: void right(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, VelocityProperties* velocityProperties, AllBinaryLayer* layer);
 
+
+    public: using GeographicMapTopViewLayerBehavior::gravity;
 };
 
             

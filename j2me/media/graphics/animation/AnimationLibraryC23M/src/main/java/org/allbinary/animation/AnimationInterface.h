@@ -48,4 +48,5 @@ static inline void AnimationInterface_paintThreedXYZ(void* this, Graphics* graph
 #define AnimationInterface_paintXY LocationPaintableInterface_paintXY
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACE_H

@@ -52,6 +52,7 @@ void RightTouchInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("RightTouchInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("RightTouchInputToGameKeyEventAction", "<new>", (void*) RightTouchInputToGameKeyEventAction_new);
 }
 
 

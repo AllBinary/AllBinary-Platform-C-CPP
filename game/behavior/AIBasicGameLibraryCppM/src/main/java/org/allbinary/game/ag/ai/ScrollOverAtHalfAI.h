@@ -70,6 +70,7 @@ public: ScrollOverAtHalfAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameI
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

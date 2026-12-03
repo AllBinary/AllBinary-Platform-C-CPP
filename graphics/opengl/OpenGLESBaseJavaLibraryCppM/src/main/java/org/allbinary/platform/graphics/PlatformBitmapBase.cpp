@@ -81,7 +81,6 @@ PlatformBitmapBase* PlatformBitmapBase::NULL_PLATFORM_BITMAP_BASE = PlatformBitm
                         
                         
                         return 0;
-    
 }
 
 
@@ -93,7 +92,6 @@ PlatformBitmapBase* PlatformBitmapBase::NULL_PLATFORM_BITMAP_BASE = PlatformBitm
                         
                         
                         return 0;
-    
 }
 
 
@@ -105,7 +103,6 @@ PlatformBitmapBase* PlatformBitmapBase::NULL_PLATFORM_BITMAP_BASE = PlatformBitm
                         
                         
                         return NullImage::NULL_IMAGE;
-    
 }
 
 

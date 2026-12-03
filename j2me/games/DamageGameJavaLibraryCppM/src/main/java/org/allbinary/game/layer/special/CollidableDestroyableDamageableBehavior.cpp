@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+        #if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#elif __has_include("CollidableDestroyableDamageableLayer.h")
+#include "CollidableDestroyableDamageableLayer.h"
+#endif
 
 
 CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehavior(bool collidable) : CollidableBaseBehavior(collidable), damageUtil(DamageUtil::getInstance()){
@@ -94,7 +98,6 @@ CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehavior
                         
                         
                         return CollidableBaseBehavior::isCollision(ownerLayer, collisionLayer);;
-    
 
                                     }
                                 
@@ -105,7 +108,6 @@ CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehavior
                         
                         
                         return false;
-    
 }
 
 
@@ -133,7 +135,6 @@ ForcedLogUtil::log("No Longer Used", this);
                         
                         
                         return false;
-    
 }
 
 

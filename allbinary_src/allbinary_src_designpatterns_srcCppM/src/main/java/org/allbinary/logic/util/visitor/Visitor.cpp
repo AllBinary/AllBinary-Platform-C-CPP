@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/visitor/VisitorInterface.h"
+        #if __has_include("org/allbinary/logic/util/visitor/VisitorInterface.h")
+#include "org/allbinary/logic/util/visitor/VisitorInterface.h"
+#elif __has_include("VisitorInterface.h")
+#include "VisitorInterface.h"
+#endif
 
 
 Visitor::Visitor() : nullUtil(NullUtil::getInstance()) {
@@ -73,7 +77,6 @@ Visitor* Visitor::instance = Visitor::instance_owner();
                         
                         
                         return JavaBoxes::toObject(this->nullUtil->NULL_OBJECT);
-    
 }
 
 
@@ -85,7 +88,6 @@ Visitor* Visitor::instance = Visitor::instance_owner();
                         
                         
                         return Visitor::instance;
-    
 }
 
 

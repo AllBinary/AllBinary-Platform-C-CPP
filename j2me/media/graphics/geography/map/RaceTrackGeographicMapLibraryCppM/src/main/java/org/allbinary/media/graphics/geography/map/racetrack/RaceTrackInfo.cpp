@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h"
+#elif __has_include("RaceTrackFrictionProperties.h")
+#include "RaceTrackFrictionProperties.h"
+#endif
 
 
 RaceTrackInfo::RaceTrackInfo(int32_t id, std::string name, RaceTrackFrictionProperties* raceTrackFrictionProperties, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, int32_t qualifyTime, int32_t worstContinuePosition, int32_t totalLaps){
@@ -90,7 +94,6 @@ this->totalLaps= totalLaps;
                         
                         
                         return this->id;
-    
 }
 
 
@@ -108,7 +111,6 @@ this->id= id;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -126,7 +128,6 @@ this->name= name;
                         
                         
                         return this->qualifyTime;
-    
 }
 
 
@@ -144,7 +145,6 @@ this->qualifyTime= qualifyTime;
                         
                         
                         return this->worstContinuePosition;
-    
 }
 
 
@@ -162,7 +162,6 @@ this->worstContinuePosition= worstContinuePosition;
                         
                         
                         return this->totalLaps;
-    
 }
 
 
@@ -180,7 +179,6 @@ this->totalLaps= totalLaps;
                         
                         
                         return this->foregroundBasicColor;
-    
 }
 
 
@@ -198,7 +196,6 @@ this->foregroundBasicColor= foregroundBasicColor;
                         
                         
                         return this->backgroundBasicColor;
-    
 }
 
 
@@ -216,7 +213,6 @@ this->backgroundBasicColor= backgroundBasicColor;
                         
                         
                         return this->raceTrackFrictionProperties;
-    
 }
 
 

@@ -77,7 +77,6 @@ ItemIndexPaintable* ItemIndexPaintable::instance = ItemIndexPaintable::instance_
                         
                         
                         return ItemIndexPaintable::instance;
-    
 }
 
 
@@ -91,7 +90,6 @@ ItemIndexPaintable* ItemIndexPaintable::instance = ItemIndexPaintable::instance_
                         
                         
                         return 0;
-    
 }
 
 

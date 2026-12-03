@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TextChangeListener;
+        #if !__has_include("org/allbinary/animation/text/TextChangeListener.h") && __has_include("TextChangeListener.h")
+#include "TextChangeListener.h"
+#else
+class TextChangeListener;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

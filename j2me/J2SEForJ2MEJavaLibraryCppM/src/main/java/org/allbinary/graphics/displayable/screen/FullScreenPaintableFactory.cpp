@@ -75,7 +75,6 @@ FullScreenPaintableFactory* FullScreenPaintableFactory::instance = FullScreenPai
                         
                         
                         return FullScreenPaintableFactory::instance;
-    
 }
 
 

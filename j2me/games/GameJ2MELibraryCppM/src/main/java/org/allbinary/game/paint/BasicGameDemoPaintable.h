@@ -83,6 +83,7 @@ public: BasicGameDemoPaintable(Paintable* mainDemoStatePaintable, Paintable* own
 
     /*protected*/ public: Paintable* getMainDemoStatePaintable();
 
+
 };
 
             

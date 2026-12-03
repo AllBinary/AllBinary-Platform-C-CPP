@@ -72,7 +72,6 @@ NotificationUtil* NotificationUtil::SINGLETON = NotificationUtil::SINGLETON_owne
                         
                         
                         return NotificationUtil::SINGLETON;
-    
 }
 
 

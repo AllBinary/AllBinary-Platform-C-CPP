@@ -18,6 +18,7 @@ void ABVector_register(void) {
     }
     registered = true;
     java_register_class("ABVector", "Vector");
+    java_register_method("ABVector", "<new>", (void*) ABVector_new);
 }
 
 void ABVector_init(ABVector* this) {

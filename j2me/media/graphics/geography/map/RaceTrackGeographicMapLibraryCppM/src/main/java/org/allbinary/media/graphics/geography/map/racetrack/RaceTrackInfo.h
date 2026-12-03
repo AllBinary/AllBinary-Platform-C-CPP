@@ -55,7 +55,11 @@ class BasicColor;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RaceTrackFrictionProperties;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h") && __has_include("RaceTrackFrictionProperties.h")
+#include "RaceTrackFrictionProperties.h"
+#else
+class RaceTrackFrictionProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

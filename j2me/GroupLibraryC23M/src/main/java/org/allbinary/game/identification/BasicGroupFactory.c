@@ -29,6 +29,7 @@ void BasicGroupFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicGroupFactory", nullptr);
+    java_register_method("BasicGroupFactory", "<new>", (void*) BasicGroupFactory_new);
 }
 
 static void BasicGroupFactory_initFields(BasicGroupFactory* this) {

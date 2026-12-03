@@ -139,11 +139,11 @@ int32_t** SVGAsJSONSimpleLoader_load(SVGAsJSONSimpleLoader* this, const char* sv
             for (int32_t index = 0; index < size; index++) {
                 const char* key = ((const char*) objectArray[index]);
                 void* value = JSONObject_opt(svg, key);
-                if (java_object_equals(this->shapeTypeFactory->KEY_LINE, key)) {
+                if (java_object_equals(this->shapeTypeFactory->KEY_LINE, JAVA_BOX(key))) {
                     SVGAsJSONSimpleLoader_addShapes(this, pointVector, value, this->shapeTypeFactory->LINE);
-                } else if (ShapeTypeFactory_equals(this->shapeTypeFactory, key)) {
+                } else if (java_object_equals(this->shapeTypeFactory, JAVA_BOX(key))) {
                     SVGAsJSONSimpleLoader_addShapes(this, pointVector, value, this->shapeTypeFactory->CIRCLE);
-                } else if (java_object_equals(this->shapeTypeFactory->KEY_RECT, key) || java_object_equals(this->shapeTypeFactory->KEY_RECTANGLE, key)) {
+                } else if (java_object_equals(this->shapeTypeFactory->KEY_RECT, JAVA_BOX(key)) || java_object_equals(this->shapeTypeFactory->KEY_RECTANGLE, JAVA_BOX(key))) {
                     SVGAsJSONSimpleLoader_addShapes(this, pointVector, value, this->shapeTypeFactory->RECTANGLE);
                 }
             }
@@ -195,7 +195,7 @@ static void SVGAsJSONSimpleLoader_addCircle(SVGAsJSONSimpleLoader* this, BasicAr
         int32_t cy = SVGAsJSONSimpleLoader_readInt(this, circle, this->KEY_CY);
         int32_t radius = SVGAsJSONSimpleLoader_readInt(this, circle, this->KEY_R);
         for (int32_t index = 0; index <= this->CIRCLE_SEGMENTS; index++) {
-            double angle = ((Math_staticInit(), Math_PI) * 2.0 * index) / this->CIRCLE_SEGMENTS;
+            double angle = ((Math_staticInit(), Math_PI) * 2.0 * ((double) index)) / ((double) this->CIRCLE_SEGMENTS);
             int32_t x = ((int32_t) ((int64_t) llround(((double) cx) + (cos(angle) * ((double) radius)))));
             int32_t y = ((int32_t) ((int64_t) llround(((double) cy) + (sin(angle) * ((double) radius)))));
             SVGAsJSONSimpleLoader_addPoint(this, pointVector, x, y);

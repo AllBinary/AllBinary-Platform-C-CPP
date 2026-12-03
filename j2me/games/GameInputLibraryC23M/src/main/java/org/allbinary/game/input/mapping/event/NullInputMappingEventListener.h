@@ -49,4 +49,5 @@ void NullInputMappingEventListener_staticInit(void);
 void NullInputMappingEventListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_EVENT_NULLINPUTMAPPINGEVENTLISTENER_H

@@ -78,7 +78,7 @@ Animation* SimpleWeaponLayer_createDestroyed(void) {
 void SimpleWeaponLayer_init(SimpleWeaponLayer* this, const char* name, RemoteInfo* remoteInfo, int32_t multiPlayerType, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) {
     SimpleWeaponLayer_register();
         WeaponLayer_init(&this->base, name, remoteInfo, multiPlayerType, movement, animationInterface, destroyedAnimationInterface, rectangle, viewPosition);
-        WeaponLayer_setCollidableInferface(this, CollidableWeaponBehavior_new(true));
+        WeaponLayer_setCollidableInferface((void*) this, CollidableWeaponBehavior_new(true));
 }
 
 SimpleWeaponLayer* SimpleWeaponLayer_new(const char* name, RemoteInfo* remoteInfo, int32_t multiPlayerType, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) {

@@ -56,8 +56,16 @@ class ViewPositionFactoryInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class MineCountedPickedUpLayerInterfaceFactory;
+        #if !__has_include("org/allbinary/game/ag/layer/weapon/mine/MineCountedPickedUpLayerInterfaceFactory.h") && __has_include("MineCountedPickedUpLayerInterfaceFactory.h")
+#include "MineCountedPickedUpLayerInterfaceFactory.h"
+#else
+class MineCountedPickedUpLayerInterfaceFactory;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayerFactory.h") && __has_include("MineLayerFactory.h")
+#include "MineLayerFactory.h"
+#else
 class MineLayerFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

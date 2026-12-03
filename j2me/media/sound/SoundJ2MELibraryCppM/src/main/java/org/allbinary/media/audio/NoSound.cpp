@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Sound.h"
+        #if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#elif __has_include("Sound.h")
+#include "Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#elif __has_include("NoPlayer.h")
+#include "NoPlayer.h"
+#endif
 
 
     auto NoSound::getInstance() -> NoSound*{
@@ -67,7 +75,6 @@
                         
                         
                         return NoSound::instance;
-    
 }
 
 auto NoSound::instance_owner() -> NoSound* { static std::unique_ptr<NoSound> value(new NoSound()); return value.get(); }

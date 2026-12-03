@@ -63,7 +63,6 @@ this->customGPoint= new CustomGPoint(0, 0, 0);
                         
                         
                         return this->playerId;
-    
 }
 
 
@@ -75,7 +74,6 @@ this->customGPoint= new CustomGPoint(0, 0, 0);
                         
                         
                         return this->customGPoint;
-    
 }
 
 
@@ -87,7 +85,6 @@ this->customGPoint= new CustomGPoint(0, 0, 0);
                         
                         
                         return this->rz;
-    
 }
 
 
@@ -105,7 +102,6 @@ this->rz= rz;
                         
                         
                         return this->rightTrigger;
-    
 }
 
 
@@ -123,7 +119,6 @@ this->rightTrigger= rightTrigger;
                         
                         
                         return this->leftTrigger;
-    
 }
 
 

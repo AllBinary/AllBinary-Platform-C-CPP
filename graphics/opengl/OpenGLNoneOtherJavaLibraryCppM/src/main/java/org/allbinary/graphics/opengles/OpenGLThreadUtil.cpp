@@ -55,7 +55,6 @@ OpenGLThreadUtil* OpenGLThreadUtil::instance = OpenGLThreadUtil::instance_owner(
                         
                         
                         return OpenGLThreadUtil::instance;
-    
 }
 
 

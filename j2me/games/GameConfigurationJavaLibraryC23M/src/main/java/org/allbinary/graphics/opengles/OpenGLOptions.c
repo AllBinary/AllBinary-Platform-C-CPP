@@ -36,6 +36,7 @@ void OpenGLOptions_register(void) {
     }
     registered = true;
     java_register_class("OpenGLOptions", nullptr);
+    java_register_method("OpenGLOptions", "<new>", (void*) OpenGLOptions_new);
     java_register_method("OpenGLOptions", "init", (void*) OpenGLOptions_initMethod);
 }
 

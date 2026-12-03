@@ -29,9 +29,6 @@ typedef struct BaseSecretComposite BaseSecretComposite;
 typedef struct ByteUtil ByteUtil;
 #include "javax/crypto/Cipher.h"
 #include "javax/crypto/SecretKey.h"
-#if __has_include("org/allbinary/logic/java/byteutil/ByteUtil.h")
-#include "org/allbinary/logic/java/byteutil/ByteUtil.h"
-#endif
 #include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
 
 typedef struct SecretComposite SecretComposite;
@@ -58,6 +55,10 @@ int8_t* SecretComposite_decrypt(SecretComposite* this, int8_t* array);
 void SecretComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SecretComposite_register(void);
+
+#if __has_include("org/allbinary/logic/java/byteutil/ByteUtil.h")
+#include "org/allbinary/logic/java/byteutil/ByteUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_SECRETCOMPOSITE_H

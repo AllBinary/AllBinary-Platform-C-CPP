@@ -23,6 +23,7 @@ void LogConfigTypes_register(void) {
     }
     registered = true;
     java_register_class("LogConfigTypes", nullptr);
+    java_register_method("LogConfigTypes", "<new>", (void*) LogConfigTypes_new);
 }
 
 

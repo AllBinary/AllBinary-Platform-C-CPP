@@ -60,6 +60,7 @@ class AllBinaryMagneticFieldSensor: public AllBinarySensor {
 
 /*protected*/ public: AllBinaryMagneticFieldSensor();
 
+
 };
 
             

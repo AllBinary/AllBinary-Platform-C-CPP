@@ -99,7 +99,6 @@ this->scoreString= std::to_string(this->score);
                         
                         
                         return this->id;
-    
 }
 
 
@@ -111,7 +110,6 @@ this->scoreString= std::to_string(this->score);
                         
                         
                         return this->name;
-    
 }
 
 
@@ -123,7 +121,6 @@ this->scoreString= std::to_string(this->score);
                         
                         
                         return this->score;
-    
 }
 
 
@@ -147,7 +144,6 @@ outputStream->writeLong(this->getScore());
                         
                         
                         return byteArrayOutputStream->toByteArray();;
-    
 }
 
 
@@ -159,7 +155,6 @@ outputStream->writeLong(this->getScore());
                         
                         
                         return this->gameInfo;
-    
 }
 
 
@@ -171,7 +166,6 @@ outputStream->writeLong(this->getScore());
                         
                         
                         return this->scoreString;
-    
 }
 
 
@@ -192,7 +186,6 @@ this->name= name;
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(this->name)->append(commonSeps->COLON)->appendlong(this->score)->append(commonSeps->FORWARD_SLASH)->append(this->scoreString));;
-    
 }
 
 

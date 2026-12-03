@@ -50,4 +50,5 @@ void SpecialMessageUtil_staticInit(void);
 void SpecialMessageUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_CANVAS_SPECIALMESSAGEUTIL_H

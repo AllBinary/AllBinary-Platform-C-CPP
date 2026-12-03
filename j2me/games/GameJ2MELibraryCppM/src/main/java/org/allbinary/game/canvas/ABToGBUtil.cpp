@@ -78,7 +78,6 @@ ABToGBUtil* ABToGBUtil::instance = ABToGBUtil::instance_owner();
                         
                         
                         return ABToGBUtil::instance;
-    
 }
 
 

@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+        #if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#elif __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#endif
 
 
     auto AdvancedRTSProperties::createPropertiesSimulated() -> AdvancedRTSProperties*{
@@ -89,7 +93,6 @@
                         
                         
                         return new AdvancedRTSProperties(NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER, AllBinaryNoVibration::NO_VIBRATION, 0, new WaypointBehaviorBase());
-    
 }
 
 
@@ -101,7 +104,6 @@
                         
                         
                         return new AdvancedRTSProperties(ShakeAnimationListenerFactory::getInstance(), AllBinaryVibration::getInstance(), JavaBoxes::value<int32_t>(GameConfigurationCentral::getInstance()->VIBRATION->getValue()) *100, new WaypointBehaviorBase());
-    
 }
 
 

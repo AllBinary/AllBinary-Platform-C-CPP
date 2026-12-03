@@ -85,7 +85,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
 
 
     auto NullGameCanvas::createNull() -> NullGameCanvas*{
@@ -98,7 +102,6 @@
                         
                         
                         return new NullGameCanvas(AllBinaryGameLayerManager::getNullInstance());
-    
 
                 //: 
 } catch(Exception& e) 
@@ -133,7 +136,6 @@ Object* NullGameCanvas::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<NullGameCanvas*>(NullGameCanvas::instance);
-    
 }
 
 
@@ -154,7 +156,6 @@ nullGameCanvas->setTitle(NullGameCanvas::NO_GAME);
                         
                         
                         return nullGameCanvas;
-    
 }
 
 
@@ -179,7 +180,6 @@ AllBinaryGameCanvas::setWait(1200);
                         
                         
                         return false;
-    
 }
 
 
@@ -198,7 +198,6 @@ this->runningNull= running;
                         
                         
                         return this->runningNull;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -260,7 +259,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->RU
                         
                         
                         return NullGameCanvas::TYPE;
-    
 }
 
 

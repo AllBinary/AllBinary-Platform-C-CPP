@@ -31,18 +31,6 @@ typedef struct GPointCircularPool GPointCircularPool;
 typedef struct TouchButtonRecognizer TouchButtonRecognizer;
 typedef struct MotionGestureRecognizer MotionGestureRecognizer;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/graphics/GPointCircularPool.h")
-#include "org/allbinary/graphics/GPointCircularPool.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/TouchButtonRecognizer.h")
-#include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
-#endif
-#if __has_include("org/allbinary/input/motion/gesture/MotionGestureRecognizer.h")
-#include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/input/motion/MotionRecognizer.h"
 
 typedef struct AllMotionRecognizer AllMotionRecognizer;
@@ -79,6 +67,19 @@ MotionGestureRecognizer* AllMotionRecognizer_getMotionGestureRecognizer(AllMotio
 void AllMotionRecognizer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllMotionRecognizer_register(void);
+
+#if __has_include("org/allbinary/graphics/GPointCircularPool.h")
+#include "org/allbinary/graphics/GPointCircularPool.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonRecognizer.h")
+#include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureRecognizer.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/input/motion/gesture/MotionGestureRecognizer.h")
 #include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"

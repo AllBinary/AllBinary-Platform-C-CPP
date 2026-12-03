@@ -30,6 +30,7 @@ void Intermission_register(void) {
     }
     registered = true;
     java_register_class("Intermission", nullptr);
+    java_register_method("Intermission", "<new>", (void*) Intermission_new);
     java_register_method("Intermission", "setListener", (void*) Intermission_setListener);
     java_register_method("Intermission", "getTimeDelayHelper", (void*) Intermission_getTimeDelayHelper);
     java_register_method("Intermission", "setEnabled", (void*) Intermission_setEnabled);

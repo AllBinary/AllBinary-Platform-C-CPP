@@ -77,7 +77,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h"
+        #if __has_include("org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h")
+#include "org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h"
+#elif __has_include("AboutCommandProcessor.h")
+#include "AboutCommandProcessor.h"
+#endif
 
 
 WebCommandProcessor::WebCommandProcessor() : logUtil(LogUtil::getInstance()), aboutCommandProcessor(AboutCommandProcessor::getInstance()), list(new BasicArrayListD()) {
@@ -93,7 +97,6 @@ WebCommandProcessor* WebCommandProcessor::instance = WebCommandProcessor::instan
                         
                         
                         return WebCommandProcessor::instance;
-    
 }
 
 

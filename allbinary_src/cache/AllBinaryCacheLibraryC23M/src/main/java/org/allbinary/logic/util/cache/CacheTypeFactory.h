@@ -13,9 +13,6 @@
 #include "allbinary_java.h"
 typedef struct CacheType CacheType;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/logic/util/cache/CacheType.h")
-#include "org/allbinary/logic/util/cache/CacheType.h"
-#endif
 
 typedef struct CacheTypeFactory CacheTypeFactory;
 struct CacheTypeFactory {
@@ -34,6 +31,10 @@ CacheTypeFactory* CacheTypeFactory_getInstance(void);
 void CacheTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CacheTypeFactory_register(void);
+
+#if __has_include("org/allbinary/logic/util/cache/CacheType.h")
+#include "org/allbinary/logic/util/cache/CacheType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHETYPEFACTORY_H

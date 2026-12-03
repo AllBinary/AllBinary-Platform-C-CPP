@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/weapon/mine/MineCountedPickedUpLayerInterfaceFactory.h"
+        #if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineCountedPickedUpLayerInterfaceFactory.h")
+#include "org/allbinary/game/ag/layer/weapon/mine/MineCountedPickedUpLayerInterfaceFactory.h"
+#elif __has_include("MineCountedPickedUpLayerInterfaceFactory.h")
+#include "MineCountedPickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayerFactory.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineLayerFactory.h"
+#elif __has_include("MineLayerFactory.h")
+#include "MineLayerFactory.h"
+#endif
 
 
 MineLayerCircularStaticPool::MineLayerCircularStaticPool() {
@@ -89,7 +97,6 @@ MineLayerCircularStaticPool::WEAPON_LAYER_CIRCULAR_STATIC_POOL->initAllBinaryLay
                         
                         
                         return MineLayerCircularStaticPool::WEAPON_LAYER_CIRCULAR_STATIC_POOL;
-    
 }
 
 

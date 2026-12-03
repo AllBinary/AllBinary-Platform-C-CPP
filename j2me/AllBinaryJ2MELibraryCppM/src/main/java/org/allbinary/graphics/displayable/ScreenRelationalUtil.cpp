@@ -45,7 +45,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+        #if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#elif __has_include("DisplayInfoSingleton.h")
+#include "DisplayInfoSingleton.h"
+#endif
 
 
 ScreenRelationalUtil::ScreenRelationalUtil() {
@@ -61,7 +65,6 @@ ScreenRelationalUtil* ScreenRelationalUtil::instance = ScreenRelationalUtil::ins
                         
                         
                         return ScreenRelationalUtil::instance;
-    
 }
 
 
@@ -73,7 +76,6 @@ ScreenRelationalUtil* ScreenRelationalUtil::instance = ScreenRelationalUtil::ins
                         
                         
                         return this->getScaleWH(image->getWidth(), image->getHeight());;
-    
 }
 
 
@@ -85,7 +87,6 @@ ScreenRelationalUtil* ScreenRelationalUtil::instance = ScreenRelationalUtil::ins
                         
                         
                         return this->getScaleWHA(aWidth, aHeight, 20);;
-    
 }
 
 
@@ -124,7 +125,6 @@ ScreenRelationalUtil* ScreenRelationalUtil::instance = ScreenRelationalUtil::ins
                         
                         
                         return scale;
-    
 }
 
 
@@ -136,7 +136,6 @@ ScreenRelationalUtil* ScreenRelationalUtil::instance = ScreenRelationalUtil::ins
                         
                         
                         return static_cast<int32_t>((this->getScaleWH(aWidth, aHeight) *aHeight));
-    
 }
 
 
@@ -148,7 +147,6 @@ ScreenRelationalUtil* ScreenRelationalUtil::instance = ScreenRelationalUtil::ins
                         
                         
                         return static_cast<int32_t>((this->getScaleWHA(aWidth, aHeight, add) *aHeight));
-    
 }
 
 

@@ -70,7 +70,7 @@ TerrainPatrolAI* TerrainPatrolAI_new(ABHashtable* hashtable, AllBinaryLayer* own
 
 
 void TerrainPatrolAI_update(TerrainPatrolAI* this) {
-        BasePatrolAI_update((&this->base));
+        BasePatrolAI_update((void*) (&this->base));
         TerrainPatrolAI_changeDirectionIfCliffReached(this);
 }
 
@@ -83,7 +83,7 @@ static void TerrainPatrolAI_changeDirectionIfCliffReached(TerrainPatrolAI* this)
             BasicTerrainInfo* basicTerrainInfo = TerrainEvent_getBasicTerrainInfo(terrainEvent);
             Angle* angle = BasicTerrainInfo_getAngle(basicTerrainInfo);
             if (angle == this->DOWN) {
-                BasePatrolAI_nextDirection(this);
+                BasePatrolAI_nextDirection((void*) this);
                 if (!this->base.isFollowLimitedByTerrain) {
                     LogUtil_putF(this->base.base.base.logUtil, "Following Limited", this, "onTerrainEvent");
                     this->base.isFollowLimitedByTerrain = true;

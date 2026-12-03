@@ -83,4 +83,5 @@ void LastDisplayChangeEventHandler_staticInit(void);
 void LastDisplayChangeEventHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_EVENT_LASTDISPLAYCHANGEEVENTHANDLER_H

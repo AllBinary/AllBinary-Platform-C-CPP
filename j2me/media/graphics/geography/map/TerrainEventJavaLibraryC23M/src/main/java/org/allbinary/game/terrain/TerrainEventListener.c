@@ -31,6 +31,7 @@ void TerrainEventListener_register(void) {
     }
     registered = true;
     java_register_class("TerrainEventListener", nullptr);
+    java_register_method("TerrainEventListener", "<new>", (void*) TerrainEventListener_new);
     java_register_method("TerrainEventListener", "onEvent", (void*) TerrainEventListener_onEvent);
     java_register_method("TerrainEventListener", "onTerrainEvent", (void*) TerrainEventListener_onTerrainEvent);
     java_register_method("TerrainEventListener", "getList", (void*) TerrainEventListener_getList);

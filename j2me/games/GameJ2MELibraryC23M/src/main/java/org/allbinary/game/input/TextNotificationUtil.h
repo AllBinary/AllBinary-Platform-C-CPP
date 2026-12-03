@@ -33,9 +33,6 @@ typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct ErrorSound ErrorSound;
 typedef struct PrimaryPlayerQueueFactory PrimaryPlayerQueueFactory;
 typedef struct SelectSound SelectSound;
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
-#endif
 #include "java/lang/Integer.h"
 #include "java/lang/Boolean.h"
 
@@ -63,6 +60,10 @@ void TextNotificationUtil_fire(TextNotificationUtil* this, const char* message);
 void TextNotificationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TextNotificationUtil_register(void);
+
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_TEXTNOTIFICATIONUTIL_H

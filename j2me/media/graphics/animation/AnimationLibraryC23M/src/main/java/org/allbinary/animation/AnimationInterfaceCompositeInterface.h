@@ -40,4 +40,5 @@ static inline Animation* AnimationInterfaceCompositeInterface_getAnimationInterf
 }
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACECOMPOSITEINTERFACE_H

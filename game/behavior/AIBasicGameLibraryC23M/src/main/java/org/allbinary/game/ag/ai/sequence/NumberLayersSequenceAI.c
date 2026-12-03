@@ -49,9 +49,9 @@ NumberLayersSequenceAI* NumberLayersSequenceAI_new(int32_t numberOfEnemiesLeft, 
 
 // throws Exception
 void NumberLayersSequenceAI_processAI(NumberLayersSequenceAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        if (SequenceAI_getIndex(this) == 0) {
+        if (SequenceAI_getIndex((void*) this) == 0) {
             if (LayerManager_getSize(allBinaryLayerManager) < this->numberOfLayersLeft) {
-                SequenceAI_setIndex(this, 1);
+                SequenceAI_setIndex((void*) this, 1);
             }
         }
         SequenceAI_processAI((&this->base), allBinaryLayerManager);

@@ -40,4 +40,5 @@ static inline void LayerInterfaceVisitor_visit(void* this, AllBinaryLayer* layer
 }
 
 
+
 #endif // ORG_ALLBINARY_LAYER_LAYERINTERFACEVISITOR_H

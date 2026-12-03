@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/tracking/TrackingEventFactory.h"
+        #if __has_include("org/allbinary/game/tracking/TrackingEventFactory.h")
+#include "org/allbinary/game/tracking/TrackingEventFactory.h"
+#elif __has_include("TrackingEventFactory.h")
+#include "TrackingEventFactory.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
 #include "org/allbinary/game/tracking/TrackingEvent.h"
+#elif __has_include("TrackingEvent.h")
+#include "TrackingEvent.h"
+#endif
 
 
 TrackingEventCircularStaticPool::TrackingEventCircularStaticPool() : EVENT_POOL(new AllBinaryEventCircularPool(20)) {
@@ -79,7 +87,6 @@ TrackingEventCircularStaticPool* TrackingEventCircularStaticPool::instance = Tra
                         
                         
                         return TrackingEventCircularStaticPool::instance;
-    
 }
 
 
@@ -105,7 +112,6 @@ trackingEvent->setLayerInterfaceForCircularStaticPool(layerInterface);
                         
                         
                         return trackingEvent;
-    
 }
 
 

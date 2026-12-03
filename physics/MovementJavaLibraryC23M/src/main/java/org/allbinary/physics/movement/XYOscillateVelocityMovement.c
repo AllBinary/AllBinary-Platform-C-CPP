@@ -115,17 +115,17 @@ void XYOscillateVelocityMovement_process(XYOscillateVelocityMovement* this, AllB
         BasicConstantVelocityMovement_process((&this->base), layer);
         if (this->oscillate < this->oscillateMin) {
             this->oscillatePositive = true;
-            BasicDecimal_addint(BasicVelocityProperties_getVelocityYBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties(this)), 3000);
+            BasicDecimal_addint(BasicVelocityProperties_getVelocityYBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties((void*) this)), 3000);
         } else if (this->oscillate > this->oscillateMax) {
             this->oscillatePositive = false;
-            BasicDecimal_subtractint(BasicVelocityProperties_getVelocityYBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties(this)), 3000);
+            BasicDecimal_subtractint(BasicVelocityProperties_getVelocityYBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties((void*) this)), 3000);
         }
         if (this->oscillatePositive) {
             this->oscillate++;
-            BasicDecimal_addint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties(this)), 5000);
+            BasicDecimal_addint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties((void*) this)), 5000);
         } else {
             this->oscillate--;
-            BasicDecimal_subtractint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties(this)), 5000);
+            BasicDecimal_subtractint(BasicVelocityProperties_getVelocityXBasicDecimalP(BasicConstantVelocityMovement_getVelocityProperties((void*) this)), 5000);
         }
 }
 

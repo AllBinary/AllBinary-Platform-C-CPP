@@ -56,10 +56,26 @@ class JsType;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class EnumerationUtil;
+        #if !__has_include("org/allbinary/util/EnumerationUtil.h") && __has_include("EnumerationUtil.h")
+#include "EnumerationUtil.h"
+#else
+class EnumerationUtil;
+#endif
+#if !__has_include("org/allbinary/util/ABHashtable.h") && __has_include("ABHashtable.h")
+#include "ABHashtable.h"
+#else
 template<typename T1, typename T2> class ABHashtable;
+#endif
+#if !__has_include("org/allbinary/util/BasicArrayListS.h") && __has_include("BasicArrayListS.h")
+#include "BasicArrayListS.h"
+#else
 class BasicArrayListS;
+#endif
+#if !__has_include("org/allbinary/util/BasicArrayList.h") && __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#else
 class BasicArrayList;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

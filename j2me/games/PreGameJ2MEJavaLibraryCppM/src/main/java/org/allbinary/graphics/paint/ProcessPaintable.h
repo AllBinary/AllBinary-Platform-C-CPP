@@ -64,6 +64,7 @@ class ProcessPaintable: public Paintable {
         
     public: void process();
 
+
 };
 
             

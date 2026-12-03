@@ -51,4 +51,5 @@ void DestroyableBaseBehavior_staticInit(void);
 void DestroyableBaseBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYABLEBASEBEHAVIOR_H

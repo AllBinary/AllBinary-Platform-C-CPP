@@ -70,7 +70,11 @@ class TimeDelayHelper;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchButtonsMappingPaintable;
+        #if !__has_include("org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h") && __has_include("TouchButtonsMappingPaintable.h")
+#include "TouchButtonsMappingPaintable.h"
+#else
+class TouchButtonsMappingPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -105,6 +109,7 @@ public: TouchButtonsPaintableComposite(InputMappingInterface* inputMappingInterf
     public: void onCompleteMotionGestureInputEvent(CompleteMotionGestureInputEvent* completeMotionGestureInputEvent);
 
     public: void process();
+
 
 };
 

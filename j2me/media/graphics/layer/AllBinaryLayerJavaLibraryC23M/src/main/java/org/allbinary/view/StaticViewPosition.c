@@ -42,16 +42,16 @@ StaticViewPosition* StaticViewPosition_new(int32_t x, int32_t y, int32_t z) {
 
 
 int32_t StaticViewPosition_getX(StaticViewPosition* this) {
-        return GPoint_getRawX(this);
+        return GPoint_getRawX((void*) this);
 }
 
 
 int32_t StaticViewPosition_getY(StaticViewPosition* this) {
-        return GPoint_getRawY(this);
+        return GPoint_getRawY((void*) this);
 }
 
 
 int32_t StaticViewPosition_getZ(StaticViewPosition* this) {
-        return GPoint_getRawZ(this);
+        return GPoint_getRawZ((void*) this);
 }
 

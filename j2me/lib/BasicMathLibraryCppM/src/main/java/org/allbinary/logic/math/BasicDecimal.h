@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ScaleFactorFactory;
+        #if !__has_include("org/allbinary/logic/math/ScaleFactorFactory.h") && __has_include("ScaleFactorFactory.h")
+#include "ScaleFactorFactory.h"
+#else
+class ScaleFactorFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

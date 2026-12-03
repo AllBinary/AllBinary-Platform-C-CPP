@@ -53,7 +53,11 @@ class JsMethod;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/color/BasicColorCompositeSetterInterface.h"
+#if !__has_include("org/allbinary/graphics/color/BasicColor.h") && __has_include("BasicColor.h")
+#include "BasicColor.h"
+#else
 class BasicColor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

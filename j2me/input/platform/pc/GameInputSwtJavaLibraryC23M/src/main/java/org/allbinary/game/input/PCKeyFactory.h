@@ -30,9 +30,6 @@ typedef struct Input Input;
 typedef struct PositionStrings PositionStrings;
 typedef struct CommonPhoneStrings CommonPhoneStrings;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/game/input/PCGameKey.h")
-#include "org/allbinary/game/input/PCGameKey.h"
-#endif
 
 typedef struct PCKeyFactory PCKeyFactory;
 struct PCKeyFactory {
@@ -143,6 +140,10 @@ bool PCKeyFactory_isEnter(PCKeyFactory* this, Input* input);
 void PCKeyFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PCKeyFactory_register(void);
+
+#if __has_include("org/allbinary/game/input/PCGameKey.h")
+#include "org/allbinary/game/input/PCGameKey.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_PCKEYFACTORY_H

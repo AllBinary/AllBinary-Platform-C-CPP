@@ -108,8 +108,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#elif __has_include("OpenGLFeatureFactory.h")
+#include "OpenGLFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#elif __has_include("OpenGLFeature.h")
+#include "OpenGLFeature.h"
+#endif
 
 auto OpenGLCapabilities::instance_owner() -> OpenGLCapabilities* { static std::unique_ptr<OpenGLCapabilities> value(new OpenGLCapabilities()); return value.get(); }
 OpenGLCapabilities* OpenGLCapabilities::instance = OpenGLCapabilities::instance_owner();
@@ -122,7 +130,6 @@ OpenGLCapabilities* OpenGLCapabilities::instance = OpenGLCapabilities::instance_
                         
                         
                         return OpenGLCapabilities::instance;
-    
 }
 
 
@@ -138,7 +145,6 @@ OpenGLCapabilities::OpenGLCapabilities() : logUtil(LogUtil::getInstance()), stri
                         
                         
                         return this->initialized;
-    
 }
 
 
@@ -260,7 +266,7 @@ this->glExtensions= gl->glGetString(GL10::GL_EXTENSIONS);
                                     }
                                 
 
-                        if(JavaString::indexOf(this->glRenderer.toLowerCase(), "pixelflinger") >= 0)
+                        if(JavaString::indexOf(JavaString::toLowerCase(this->glRenderer), "pixelflinger") >= 0)
                         
                                     {
                                     this->acceleratedString= JavaString::valueOf("Probably Not for ") +JavaString::valueOf(this->glRenderer);
@@ -472,7 +478,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, METHOD_NAME, &e);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -484,7 +489,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, METHOD_NAME, &e);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -501,7 +505,6 @@ this->requireInitialization();
                         
                         
                         return this->glExtensionDrawTexture;
-    
 }
 
 
@@ -513,7 +516,6 @@ this->requireInitialization();
                         
                         
                         return this->glExtensionGPUShader100;
-    
 }
 
 
@@ -527,7 +529,6 @@ this->requireInitialization();
                         
                         
                         return this->glExtensionGPUShader4;
-    
 }
 
 
@@ -541,7 +542,6 @@ this->requireInitialization();
                         
                         
                         return this->glVersion;
-    
 }
 
 
@@ -555,7 +555,6 @@ this->requireInitialization();
                         
                         
                         return this->glVersionString;
-    
 }
 
 
@@ -569,7 +568,6 @@ this->requireInitialization();
                         
                         
                         return this->glShaderVersionString;
-    
 }
 
 
@@ -583,7 +581,6 @@ this->requireInitialization();
                         
                         
                         return this->glThreedDrawTexture;
-    
 }
 
 
@@ -597,7 +594,6 @@ this->requireInitialization();
                         
                         
                         return this->glRenderer;
-    
 }
 
 
@@ -611,7 +607,6 @@ this->requireInitialization();
                         
                         
                         return this->vertexBufferObjectSupport;
-    
 }
 
 
@@ -629,7 +624,6 @@ this->requireInitialization();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -640,7 +634,6 @@ this->requireInitialization();
                         
                         
                         return false;
-    
 }
 
 
@@ -703,7 +696,7 @@ stringBuffer->append(" GL_EXTENSIONS: ");
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -731,7 +724,6 @@ PreLogUtil::putOE(commonStrings->EXCEPTION, this, commonStrings->TOSTRING, &e);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

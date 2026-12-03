@@ -73,7 +73,6 @@ RaceTrackRoadsGeographicMapCellHistoryFactory::RaceTrackRoadsGeographicMapCellHi
                         
                         
                         return RaceTrackRoadsGeographicMapCellHistoryFactory::geographicMapCellHistory;
-    
 }
 
 

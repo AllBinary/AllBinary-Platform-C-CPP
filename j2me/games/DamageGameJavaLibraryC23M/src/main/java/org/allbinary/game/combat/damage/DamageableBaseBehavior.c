@@ -25,6 +25,7 @@ void DamageableBaseBehavior_register(void) {
     }
     registered = true;
     java_register_class("DamageableBaseBehavior", nullptr);
+    java_register_method("DamageableBaseBehavior", "<new>", (void*) DamageableBaseBehavior_new);
     java_register_method("DamageableBaseBehavior", "getName", (void*) DamageableBaseBehavior_getName);
     java_register_method("DamageableBaseBehavior", "damage", (void*) DamageableBaseBehavior_damage);
     java_register_method("DamageableBaseBehavior", "getDamage", (void*) DamageableBaseBehavior_getDamage);

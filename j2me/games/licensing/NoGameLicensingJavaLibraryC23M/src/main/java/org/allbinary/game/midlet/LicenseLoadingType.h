@@ -43,4 +43,5 @@ void LicenseLoadingType_staticInit(void);
 void LicenseLoadingType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_LICENSELOADINGTYPE_H

@@ -32,9 +32,6 @@ typedef struct Features Features;
 typedef struct GameFeatureFactory GameFeatureFactory;
 typedef struct OpenGLFeatureUtil OpenGLFeatureUtil;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/game/collision/CollisionProcessor.h")
-#include "org/allbinary/game/collision/CollisionProcessor.h"
-#endif
 
 typedef struct LayerCollisionUtil LayerCollisionUtil;
 struct LayerCollisionUtil {
@@ -55,6 +52,10 @@ bool LayerCollisionUtil_isCollision(LayerCollisionUtil* this, AllBinaryLayer* my
 void LayerCollisionUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerCollisionUtil_register(void);
+
+#if __has_include("org/allbinary/game/collision/CollisionProcessor.h")
+#include "org/allbinary/game/collision/CollisionProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COLLISION_LAYERCOLLISIONUTIL_H

@@ -44,7 +44,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+        #if __has_include("org/allbinary/animation/vector/RectangleFilledAnimation.h")
+#include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+#elif __has_include("RectangleFilledAnimation.h")
+#include "RectangleFilledAnimation.h"
+#endif
 
 
 ARectangleFilledAnimation::ARectangleFilledAnimation() : RectangleFilledAnimation(0, 0, BasicColorFactory::getInstance()->BLACK){

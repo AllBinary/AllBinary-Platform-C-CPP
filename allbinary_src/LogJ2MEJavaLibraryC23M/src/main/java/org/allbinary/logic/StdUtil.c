@@ -27,6 +27,7 @@ void StdUtil_register(void) {
     }
     registered = true;
     java_register_class("StdUtil", nullptr);
+    java_register_method("StdUtil", "<new>", (void*) StdUtil_new);
     java_register_method("StdUtil", "createStack", (void*) StdUtil_createStack);
     java_register_method("StdUtil", "createVector", (void*) StdUtil_createVector);
     java_register_method("StdUtil", "createHashtable", (void*) StdUtil_createHashtable);

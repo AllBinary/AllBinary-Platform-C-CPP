@@ -159,7 +159,6 @@ this->player->start();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -171,7 +170,6 @@ this->player->start();
                         
                         
                         return false;
-    
 
                         }
                             
@@ -198,7 +196,6 @@ this->movieIndexedAnimationInterface->setFrame(index);
                         
                         
                         return this->movieIndexedAnimationInterface->getFrame();;
-    
 }
 
 
@@ -210,7 +207,6 @@ this->movieIndexedAnimationInterface->setFrame(index);
                         
                         
                         return this->movieIndexedAnimationInterface->getSize();;
-    
 }
 
 
@@ -226,7 +222,6 @@ this->movieIndexedAnimationInterface->setFrame(index);
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 

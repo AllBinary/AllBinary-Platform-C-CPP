@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/GameMidlet.h"
+        #if __has_include("org/allbinary/game/midlet/GameMidlet.h")
+#include "org/allbinary/game/midlet/GameMidlet.h"
+#elif __has_include("GameMidlet.h")
+#include "GameMidlet.h"
+#endif
 
 
 DemoSetup::DemoSetup() {

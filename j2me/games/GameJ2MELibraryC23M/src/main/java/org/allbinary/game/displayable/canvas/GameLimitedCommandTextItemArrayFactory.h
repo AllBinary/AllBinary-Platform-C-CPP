@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct CommandTextItemArrayFactory CommandTextItemArrayFactory;
 typedef struct LimitCommandsVisitor LimitCommandsVisitor;
-#if __has_include("org/allbinary/graphics/form/item/CommandTextItemArrayFactory.h")
-#include "org/allbinary/graphics/form/item/CommandTextItemArrayFactory.h"
-#endif
 
 typedef struct GameLimitedCommandTextItemArrayFactory GameLimitedCommandTextItemArrayFactory;
 struct GameLimitedCommandTextItemArrayFactory {
@@ -47,6 +44,10 @@ CommandTextItemArrayFactory* GameLimitedCommandTextItemArrayFactory_getCommandTe
 void GameLimitedCommandTextItemArrayFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameLimitedCommandTextItemArrayFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/form/item/CommandTextItemArrayFactory.h")
+#include "org/allbinary/graphics/form/item/CommandTextItemArrayFactory.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/form/item/CommandTextItemArrayFactory.h")
 #include "org/allbinary/graphics/form/item/CommandTextItemArrayFactory.h"

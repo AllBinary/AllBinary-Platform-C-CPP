@@ -51,8 +51,8 @@ CustomGravityConstantVelocityMovement* CustomGravityConstantVelocityMovement_new
 // throws Exception
 void CustomGravityConstantVelocityMovement_process(CustomGravityConstantVelocityMovement* this, AllBinaryGameLayer* layer) {
         BasicConstantVelocityMovement_process((&this->base), layer);
-        GravityUtil_process(this->gravityUtil, BasicConstantVelocityMovement_getVelocityProperties(this), this->customGravity);
-        VelocityProperties* velocityProperties = ((VelocityProperties*) BasicConstantVelocityMovement_getVelocityProperties(this));
+        GravityUtil_process(this->gravityUtil, BasicConstantVelocityMovement_getVelocityProperties((void*) this), this->customGravity);
+        VelocityProperties* velocityProperties = ((VelocityProperties*) BasicConstantVelocityMovement_getVelocityProperties((void*) this));
         VelocityProperties_limitMaxYForwardVelocity(velocityProperties);
 }
 

@@ -45,4 +45,5 @@ void OpenGLImageSpecificFactory_staticInit(void);
 void OpenGLImageSpecificFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGESPECIFICFACTORY_H

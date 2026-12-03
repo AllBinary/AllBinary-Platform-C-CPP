@@ -94,7 +94,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -105,7 +104,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 }
 
 
@@ -126,7 +124,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -137,7 +134,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 }
 
 
@@ -155,7 +151,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -166,7 +161,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 }
 
 
@@ -182,7 +176,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -193,7 +186,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 }
 
 
@@ -211,7 +203,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -222,7 +213,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 }
 
 
@@ -234,7 +224,6 @@ this->setStartTimeTNT();
                         
                         
                         return System.currentTimeMillis() -this->startTime;
-    
 }
 
 
@@ -246,7 +235,6 @@ this->setStartTimeTNT();
                         
                         
                         return currentTime -this->startTime;
-    
 }
 
 
@@ -262,7 +250,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -274,7 +261,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 
                         }
                             
@@ -293,7 +279,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -305,7 +290,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 
                         }
                             
@@ -326,7 +310,6 @@ this->startTime= startTime;
                         
                         
                         return this->startTime;
-    
 }
 
 
@@ -362,7 +345,6 @@ this->setStartTimeTNT();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -373,7 +355,6 @@ this->setStartTimeTNT();
                         
                         
                         return false;
-    
 }
 
 
@@ -398,7 +379,6 @@ this->setStartTimeTNT();
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(commonLabels->START)->appendlong(this->startTime)->append(commonLabels->CURRENT)->appendlong(currentTime)->append(commonLabels->ELAPSED)->append(elapsedAsString));;
-    
 
                                     }
                                 
@@ -410,7 +390,6 @@ this->setStartTimeTNT();
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 
                         }
                             
@@ -441,7 +420,6 @@ this->setStartTimeTNT();
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(commonLabels->START)->appendlong(this->startTime)->append(commonLabels->CURRENT)->appendlong(currentTime)->append(commonLabels->ELAPSED)->append(elapsedAsString));;
-    
 
                                     }
                                 
@@ -453,7 +431,6 @@ this->setStartTimeTNT();
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 
                         }
                             

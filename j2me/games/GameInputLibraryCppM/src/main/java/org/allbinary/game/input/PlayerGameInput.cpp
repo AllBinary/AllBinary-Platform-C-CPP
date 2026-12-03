@@ -81,8 +81,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/GameInput.h"
+        #if __has_include("org/allbinary/game/input/GameInput.h")
+#include "org/allbinary/game/input/GameInput.h"
+#elif __has_include("GameInput.h")
+#include "GameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputStrings.h")
 #include "org/allbinary/game/input/GameInputStrings.h"
+#elif __has_include("GameInputStrings.h")
+#include "GameInputStrings.h"
+#endif
 
 
 PlayerGameInput::PlayerGameInput(BasicArrayList* gameKeyEventList, BasicArrayList* removalGameKeyEventList, int32_t playerInputId) : GameInput(gameKeyEventList, removalGameKeyEventList), gameInputStrings(GameInputStrings::getInstance()){
@@ -155,7 +163,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return this->playerInputId;
-    
 }
 
 

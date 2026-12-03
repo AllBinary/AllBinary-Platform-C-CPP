@@ -29,13 +29,7 @@ typedef struct IntermissionInterface IntermissionInterface;
 typedef struct NullIntermissionEnableListener NullIntermissionEnableListener;
 typedef struct IntermissionEnableListenerInterface IntermissionEnableListenerInterface;
 typedef struct TimeDelayHelper TimeDelayHelper;
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/game/IntermissionInterface.h"
-#if __has_include("org/allbinary/game/IntermissionEnableListenerInterface.h")
-#include "org/allbinary/game/IntermissionEnableListenerInterface.h"
-#endif
 
 typedef struct Intermission Intermission;
 struct Intermission {
@@ -63,6 +57,13 @@ bool Intermission_isEnabled(Intermission* this);
 void Intermission_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Intermission_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/game/IntermissionEnableListenerInterface.h")
+#include "org/allbinary/game/IntermissionEnableListenerInterface.h"
+#endif
 
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"

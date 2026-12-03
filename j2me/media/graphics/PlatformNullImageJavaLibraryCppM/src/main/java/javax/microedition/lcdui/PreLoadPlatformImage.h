@@ -67,6 +67,7 @@ class PreLoadPlatformImage: public PlatformImage {
             
     public: PreLoadPlatformImage();
         
+
 };
 
             

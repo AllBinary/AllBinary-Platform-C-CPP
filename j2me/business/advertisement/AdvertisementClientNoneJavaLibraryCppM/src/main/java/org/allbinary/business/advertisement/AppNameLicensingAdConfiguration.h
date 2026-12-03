@@ -49,6 +49,7 @@ class AppNameLicensingAdConfiguration: public AdConfiguration {
 
 public: AppNameLicensingAdConfiguration();
 
+
 };
 
             

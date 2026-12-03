@@ -29,10 +29,11 @@ typedef struct PathFindingNodeCostInfoFactoryBase PathFindingNodeCostInfoFactory
 typedef struct PathFindingNodeCostInfo PathFindingNodeCostInfo;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
-#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
-#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathFindingNodeCostInfoFactory PathFindingNodeCostInfoFactory;
 struct PathFindingNodeCostInfoFactory {
@@ -62,3 +63,16 @@ void PathFindingNodeCostInfoFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHFINDINGNODECOSTINFOFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

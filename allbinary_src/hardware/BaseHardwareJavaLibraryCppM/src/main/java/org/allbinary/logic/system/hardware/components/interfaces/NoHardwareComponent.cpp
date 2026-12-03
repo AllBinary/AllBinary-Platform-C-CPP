@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
+        #if __has_include("org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h")
+#include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
+#elif __has_include("HardwareComponentInterface.h")
+#include "HardwareComponentInterface.h"
+#endif
 
 
 NoHardwareComponent::NoHardwareComponent() {
@@ -73,7 +77,6 @@ NoHardwareComponent* NoHardwareComponent::instance = NoHardwareComponent::instan
                         
                         
                         return NoHardwareComponent::instance;
-    
 }
 
 
@@ -89,7 +92,6 @@ NoHardwareComponent* NoHardwareComponent::instance = NoHardwareComponent::instan
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -100,7 +102,6 @@ NoHardwareComponent* NoHardwareComponent::instance = NoHardwareComponent::instan
                         
                         
                         return false;
-    
 }
 
 
@@ -112,7 +113,6 @@ NoHardwareComponent* NoHardwareComponent::instance = NoHardwareComponent::instan
                         
                         
                         return StringUtil::getInstance()->NULL_STRING;
-    
 }
 
 

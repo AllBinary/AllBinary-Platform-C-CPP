@@ -60,22 +60,11 @@ typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct ErrorSound ErrorSound;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
-#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
-#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
-#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
-#endif
-#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
-#include "org/allbinary/logic/util/visitor/Visitor.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/PlayerGameInput.h"
-#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
-#include "org/allbinary/game/input/GameInputProcessor.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SelectedRTSLayersPlayerGameInput SelectedRTSLayersPlayerGameInput;
 struct SelectedRTSLayersPlayerGameInput {
@@ -138,6 +127,30 @@ void SelectedRTSLayersPlayerGameInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SelectedRTSLayersPlayerGameInput_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/PlayerGameInput.h"
+
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
+#include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
+#include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
+#if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
+#include "org/allbinary/logic/util/visitor/Visitor.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
+#include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
@@ -145,4 +158,5 @@ void SelectedRTSLayersPlayerGameInput_register(void);
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUT_H
+#endif // ORG_ALLBINARY_GAME_INPUT_SELECTEDRTSLAYERSPLAYERGAMEINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickupLayer.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickupLayer.h")
+#include "org/allbinary/game/layer/pickup/PickupLayer.h"
+#elif __has_include("PickupLayer.h")
+#include "PickupLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#elif __has_include("PickedUpLayerInterface.h")
+#include "PickedUpLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#elif __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#endif
 
 auto PickupLayerCircularStaticPool::SINGLETON_owner() -> PickupLayerCircularStaticPool* { static std::unique_ptr<PickupLayerCircularStaticPool> value(new PickupLayerCircularStaticPool()); return value.get(); }
 PickupLayerCircularStaticPool* PickupLayerCircularStaticPool::SINGLETON = PickupLayerCircularStaticPool::SINGLETON_owner();
@@ -76,7 +88,6 @@ PickupLayerCircularStaticPool::PickupLayerCircularStaticPool(){
                         
                         
                         return PickupLayerCircularStaticPool::SINGLETON;
-    
 }
 
 
@@ -97,7 +108,6 @@ pickupLayer->init(pickedUpLayerInterfaceFactoryInterface, pickedUpLayerInterface
                         
                         
                         return pickupLayer;
-    
 }
 
 

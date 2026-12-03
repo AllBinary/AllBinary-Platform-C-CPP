@@ -65,9 +65,9 @@ ImageRotationAnimationFactory* ImageRotationAnimationFactory_new(Image* image, i
 Animation* ImageRotationAnimationFactory_getInstance(ImageRotationAnimationFactory* this, int32_t instanceId) {
         if (this->base.animationFactoryInitializationVisitor->dx != 0 || this->base.animationFactoryInitializationVisitor->dy != 0) {
             AnimationFactoryImageScaleUtil_processAdjust(this->base.animationFactoryImageScaleUtil, this);
-            return AdjustedImageBaseRotationAnimation_new(BaseImageAnimationFactory_getImage(this), AngleInfo_getInstance(this->angleIncrement), AngleFactory_getInstance()->TOTAL_ANGLE, this->base.animationFactoryInitializationVisitor->dx, this->base.animationFactoryInitializationVisitor->dy, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
+            return AdjustedImageBaseRotationAnimation_new(BaseImageAnimationFactory_getImage((void*) this), AngleInfo_getInstance(this->angleIncrement), AngleFactory_getInstance()->TOTAL_ANGLE, this->base.animationFactoryInitializationVisitor->dx, this->base.animationFactoryInitializationVisitor->dy, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
         } else {
-            return ImageBaseRotationAnimation_new(BaseImageAnimationFactory_getImage(this), AngleInfo_getInstance(this->angleIncrement), AngleFactory_getInstance()->TOTAL_ANGLE, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
+            return ImageBaseRotationAnimation_new(BaseImageAnimationFactory_getImage((void*) this), AngleInfo_getInstance(this->angleIncrement), AngleFactory_getInstance()->TOTAL_ANGLE, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
         }
 }
 

@@ -30,7 +30,11 @@ typedef struct GameGraphicsResourceUtil GameGraphicsResourceUtil;
 typedef struct AndroidUtil AndroidUtil;
 typedef struct GraphicsFeatureFactory GraphicsFeatureFactory;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/resources/BasicGameResources.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeologicalGameResources GeologicalGameResources;
 struct GeologicalGameResources {
@@ -54,8 +58,18 @@ void GeologicalGameResources_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GeologicalGameResources_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGAMERESOURCES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGAMERESOURCES_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGAMERESOURCES_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/resources/BasicGameResources.h"
+
+
 #if __has_include("org/allbinary/game/layer/resources/BasicGameResources.h")
 #include "org/allbinary/game/layer/resources/BasicGameResources.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGAMERESOURCES_H
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALGAMERESOURCES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

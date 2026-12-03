@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/MultipassState.h"
+#elif __has_include("MultipassState.h")
+#include "MultipassState.h"
+#endif
 
 
 GeographicPathFinderBase::GeographicPathFinderBase() : commonStrings(CommonStrings::getInstance()) {

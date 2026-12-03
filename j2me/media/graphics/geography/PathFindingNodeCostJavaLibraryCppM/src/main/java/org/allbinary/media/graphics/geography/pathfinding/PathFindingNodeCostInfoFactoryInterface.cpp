@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h"
+#elif __has_include("PathFindingNodeCostInfoFactoryBaseInterface.h")
+#include "PathFindingNodeCostInfoFactoryBaseInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#elif __has_include("PathFindingNodeCostInfo.h")
+#include "PathFindingNodeCostInfo.h"
+#endif
 
 //Interface - declared in the header
 

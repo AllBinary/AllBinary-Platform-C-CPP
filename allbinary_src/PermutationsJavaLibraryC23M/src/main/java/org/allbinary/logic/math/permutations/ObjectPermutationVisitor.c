@@ -61,7 +61,7 @@ ObjectPermutationVisitor* ObjectPermutationVisitor_new(void** data) {
 void* ObjectPermutationVisitor_visit(ObjectPermutationVisitor* this, void* anyType) {
         StringMaker_delete(this->stringBuilder, 0, StringMaker_length(this->stringBuilder));
         ObjectPermutationVisitor_print(this, this->data, this->stringBuilder);
-        return NullUtil_getInstance()->NULL_OBJECT;
+        return JAVA_BOX(NullUtil_getInstance()->NULL_OBJECT);
 }
 
 

@@ -29,6 +29,7 @@ void PrimitiveLongSingleton_register(void) {
     }
     registered = true;
     java_register_class("PrimitiveLongSingleton", nullptr);
+    java_register_method("PrimitiveLongSingleton", "<new>", (void*) PrimitiveLongSingleton_new);
     java_register_method("PrimitiveLongSingleton", "getNumberFromChar", (void*) PrimitiveLongSingleton_getNumberFromChar);
 }
 

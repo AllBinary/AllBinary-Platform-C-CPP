@@ -84,6 +84,7 @@ public: HighScoresCanvasInputProcessor(HighScoresCanvas* highScoresCanvas);
 
     public: HighScoresCanvas* getHighScoresCanvas();
 
+
 };
 
             

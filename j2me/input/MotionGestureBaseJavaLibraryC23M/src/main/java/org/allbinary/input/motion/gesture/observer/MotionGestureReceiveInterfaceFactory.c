@@ -24,6 +24,7 @@ void MotionGestureReceiveInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("MotionGestureReceiveInterfaceFactory", nullptr);
+    java_register_method("MotionGestureReceiveInterfaceFactory", "<new>", (void*) MotionGestureReceiveInterfaceFactory_new);
 }
 
 void MotionGestureReceiveInterfaceFactory_init(MotionGestureReceiveInterfaceFactory* this) {

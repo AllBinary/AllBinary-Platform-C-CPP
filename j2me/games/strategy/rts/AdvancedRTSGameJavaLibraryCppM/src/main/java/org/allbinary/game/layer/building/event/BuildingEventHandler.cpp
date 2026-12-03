@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h")
+#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
+#elif __has_include("BuildingEventListenerInterface.h")
+#include "BuildingEventListenerInterface.h"
+#endif
 
 auto BuildingEventHandler::eventHandler_owner() -> BuildingEventHandler* { static std::unique_ptr<BuildingEventHandler> value(new BuildingEventHandler()); return value.get(); }
 BuildingEventHandler* BuildingEventHandler::eventHandler = BuildingEventHandler::eventHandler_owner();
@@ -83,7 +87,6 @@ BuildingEventHandler::BuildingEventHandler(){
                         
                         
                         return BuildingEventHandler::eventHandler;
-    
 }
 
 

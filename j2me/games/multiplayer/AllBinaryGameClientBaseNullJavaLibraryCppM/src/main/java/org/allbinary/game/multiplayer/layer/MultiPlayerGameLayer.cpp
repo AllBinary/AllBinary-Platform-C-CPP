@@ -66,9 +66,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h"
+        #if __has_include("org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h")
+#include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h"
+#elif __has_include("MultiPlayerGameLayerInterface.h")
+#include "MultiPlayerGameLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/RemoteInfo.h")
 #include "org/allbinary/game/multiplayer/layer/RemoteInfo.h"
+#elif __has_include("RemoteInfo.h")
+#include "RemoteInfo.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h")
 #include "org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h"
+#elif __has_include("MultiplayerBehavior.h")
+#include "MultiplayerBehavior.h"
+#endif
 
 
 MultiPlayerGameLayer::MultiPlayerGameLayer(RemoteInfo* remoteInfo, std::vector<Group*> groupInterface, std::string name, Rectangle* layerInfo, ViewPositionBase* viewPosition) : CollidableDestroyableDamageableLayer(groupInterface, name, layerInfo, viewPosition){
@@ -89,7 +101,6 @@ MultiPlayerGameLayer::MultiPlayerGameLayer(RemoteInfo* remoteInfo, std::vector<G
                         
                         
                         return MultiplayerBehavior::NULL_MULTIPLAYER_BEHAVIOR;
-    
 }
 
 
@@ -109,7 +120,6 @@ MultiPlayerGameLayer::MultiPlayerGameLayer(RemoteInfo* remoteInfo, std::vector<G
                         
                         
                         return 0;
-    
 }
 
 

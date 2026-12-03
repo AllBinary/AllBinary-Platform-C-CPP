@@ -84,7 +84,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
+        #if __has_include("org/allbinary/game/physics/velocity/BasicVelocityInterface.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
+#elif __has_include("BasicVelocityInterface.h")
+#include "BasicVelocityInterface.h"
+#endif
 
 
 BasicVelocityProperties::BasicVelocityProperties() : logUtil(LogUtil::getInstance()), axisMathVectorUtil(AxisMathVectorUtil::getInstance()), directionUtil(DirectionUtil::getInstance()){
@@ -115,7 +119,6 @@ this->velocityZBasicDecimal->setint(0);
                         
                         
                         return this->velocityXBasicDecimal;
-    
 }
 
 
@@ -127,7 +130,6 @@ this->velocityZBasicDecimal->setint(0);
                         
                         
                         return this->velocityYBasicDecimal;
-    
 }
 
 
@@ -139,7 +141,6 @@ this->velocityZBasicDecimal->setint(0);
                         
                         
                         return this->velocityZBasicDecimal;
-    
 }
 
 
@@ -297,7 +298,6 @@ stringBuffer->append(stringUtil->toString(this->velocityZBasicDecimal));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

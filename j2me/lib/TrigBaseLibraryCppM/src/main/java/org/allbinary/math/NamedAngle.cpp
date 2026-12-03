@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/Angle.h"
+        #if __has_include("org/allbinary/math/Angle.h")
+#include "org/allbinary/math/Angle.h"
+#elif __has_include("Angle.h")
+#include "Angle.h"
+#endif
 
 
 NamedAngle::NamedAngle(int16_t angle, std::string name) : Angle(angle){

@@ -90,6 +90,7 @@ class AllBinaryVisualDebugVibration: public AllBinaryVibrationME, public virtual
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

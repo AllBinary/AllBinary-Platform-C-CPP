@@ -29,12 +29,6 @@ typedef struct EGLConfig EGLConfig;
 typedef struct GL10 GL10;
 typedef struct RendererStrings RendererStrings;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/graphics/opengles/renderer/RendererStrings.h")
-#include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct ShaderUpdater ShaderUpdater;
 struct ShaderUpdater {
@@ -53,6 +47,13 @@ void ShaderUpdater_onSurfaceCreated(ShaderUpdater* this, GL10* gl, EGLConfig* eg
 void ShaderUpdater_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ShaderUpdater_register(void);
+
+#if __has_include("org/allbinary/graphics/opengles/renderer/RendererStrings.h")
+#include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERUPDATER_H

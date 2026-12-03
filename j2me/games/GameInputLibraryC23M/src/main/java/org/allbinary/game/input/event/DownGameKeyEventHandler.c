@@ -32,6 +32,7 @@ void DownGameKeyEventHandler_register(void) {
     }
     registered = true;
     java_register_class("DownGameKeyEventHandler", "DownGameKeyEventHandlerBase");
+    java_register_method("DownGameKeyEventHandler", "<new>", (void*) DownGameKeyEventHandler_new);
     java_register_method("DownGameKeyEventHandler", "getInstanceForDevice", (void*) DownGameKeyEventHandler_getInstanceForDevice);
     java_register_method("DownGameKeyEventHandler", "getInstanceForPlayer", (void*) DownGameKeyEventHandler_getInstanceForPlayer);
     java_register_method("DownGameKeyEventHandler", "removeAllListeners", (void*) DownGameKeyEventHandler_removeAllListeners);

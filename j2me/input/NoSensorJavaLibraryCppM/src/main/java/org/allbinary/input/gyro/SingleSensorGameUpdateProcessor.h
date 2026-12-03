@@ -80,6 +80,7 @@ class SingleSensorGameUpdateProcessor: public SensorGameUpdateProcessor {
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void sendNotifications(BoxValue anyType) { return sendNotifications(JavaBoxes::toObject(anyType)); }
     public: template<typename BoxElement> void sendNotifications(const std::vector<BoxElement>& anyType) { return sendNotifications(JavaBoxes::toObject(anyType)); }
 
+
 };
 
             

@@ -31,16 +31,7 @@ typedef struct CacheableInterface CacheableInterface;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/logic/util/cache/PoolInterface.h"
-#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
-#include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
-#endif
 
 typedef struct AbstractArrayListPool AbstractArrayListPool;
 struct AbstractArrayListPool {
@@ -68,6 +59,16 @@ void AbstractArrayListPool_addArray(AbstractArrayListPool* this, CacheableInterf
 void AbstractArrayListPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbstractArrayListPool_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
+#include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_ABSTRACTARRAYLISTPOOL_H

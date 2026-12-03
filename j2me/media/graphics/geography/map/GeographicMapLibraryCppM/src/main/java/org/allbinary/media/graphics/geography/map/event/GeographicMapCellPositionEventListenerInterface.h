@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCellPositionEvent;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h") && __has_include("GeographicMapCellPositionEvent.h")
+#include "GeographicMapCellPositionEvent.h"
+#else
+class GeographicMapCellPositionEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

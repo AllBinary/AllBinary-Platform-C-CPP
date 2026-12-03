@@ -31,17 +31,8 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct LogUtil LogUtil;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/IndexedAnimationInterface.h"
-#if __has_include("org/allbinary/animation/AnimationBehavior.h")
-#include "org/allbinary/animation/AnimationBehavior.h"
-#endif
 
 typedef struct IndexedAnimation IndexedAnimation;
 struct IndexedAnimation {
@@ -145,6 +136,16 @@ int32_t IndexedAnimation_getHeight(IndexedAnimation* this);
 void IndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void IndexedAnimation_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
+#include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_INDEXEDANIMATION_H

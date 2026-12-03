@@ -43,4 +43,5 @@ void ScreenRepaintUtil_staticInit(void);
 void ScreenRepaintUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_SCREENREPAINTUTIL_H

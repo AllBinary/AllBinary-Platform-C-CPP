@@ -24,6 +24,7 @@ void ThirdPartyStoreFactory_register(void) {
     }
     registered = true;
     java_register_class("ThirdPartyStoreFactory", nullptr);
+    java_register_method("ThirdPartyStoreFactory", "<new>", (void*) ThirdPartyStoreFactory_new);
 }
 
 

@@ -43,4 +43,5 @@ void ScrollSelectionFormNoneFactory_staticInit(void);
 void ScrollSelectionFormNoneFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_SCROLLSELECTIONFORMNONEFACTORY_H

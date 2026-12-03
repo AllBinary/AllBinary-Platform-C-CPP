@@ -77,7 +77,6 @@ ShaderManager* ShaderManager::instance = ShaderManager::instance_owner();
                         
                         
                         return ShaderManager::instance;
-    
 }
 
 
@@ -97,7 +96,6 @@ this->GL_FRAGMENT_SHADER= GL_FRAGMENT_SHADER;
                         
                         
                         return  -1;
-    
 }
 
 
@@ -109,7 +107,6 @@ this->GL_FRAGMENT_SHADER= GL_FRAGMENT_SHADER;
                         
                         
                         return  -1;
-    
 }
 
 

@@ -40,4 +40,5 @@ static inline void BasicLayerProcessorInterface_process(void* this, AllBinaryLay
 }
 
 
+
 #endif // ORG_ALLBINARY_LAYER_BASICLAYERPROCESSORINTERFACE_H

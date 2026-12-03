@@ -102,6 +102,7 @@ public: BuildingAdvancedRTSFormInput(std::vector<Group*> groupInterface, bool is
             
     /*protected*/ public: void add(RTSPlayerLayerInterface* rtsPlayerLayerInterface, AllBinaryLayerManager* layerManager, RTSLayer* layerInterface);
 
+
 };
 
             

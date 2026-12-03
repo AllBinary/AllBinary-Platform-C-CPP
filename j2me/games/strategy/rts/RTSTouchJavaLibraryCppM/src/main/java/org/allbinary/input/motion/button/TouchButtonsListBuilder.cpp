@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+        #if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
+#include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#elif __has_include("BaseTouchInput.h")
+#include "BaseTouchInput.h"
+#endif
 
 
 TouchButtonsListBuilder::TouchButtonsListBuilder() : baseTouchInputList(new BasicArrayListD()) {
@@ -74,7 +78,7 @@ TouchButtonsListBuilder::TouchButtonsListBuilder() : baseTouchInputList(new Basi
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

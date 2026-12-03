@@ -32,6 +32,7 @@ void AboutPaintableFactory_register(void) {
     }
     registered = true;
     java_register_class("AboutPaintableFactory", nullptr);
+    java_register_method("AboutPaintableFactory", "<new>", (void*) AboutPaintableFactory_new);
 }
 
 static void AboutPaintableFactory_initFields(AboutPaintableFactory* this) {

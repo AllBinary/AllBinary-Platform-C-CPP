@@ -21,6 +21,7 @@ void HealLayerFactory_register(void) {
     }
     registered = true;
     java_register_class("HealLayerFactory", nullptr);
+    java_register_method("HealLayerFactory", "<new>", (void*) HealLayerFactory_new);
     java_register_method("HealLayerFactory", "getInstance", (void*) HealLayerFactory_getInstance);
 }
 

@@ -77,7 +77,6 @@ AnalogControllerConfigurationFactory* AnalogControllerConfigurationFactory::inst
                         
                         
                         return AnalogControllerConfigurationFactory::instance;
-    
 }
 
 
@@ -93,7 +92,6 @@ AnalogControllerConfigurationFactory::AnalogControllerConfigurationFactory() : S
                         
                         
                         return this->available;
-    
 }
 
 

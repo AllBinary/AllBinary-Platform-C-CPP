@@ -44,4 +44,5 @@ void AnalogControllerVisitor_staticInit(void);
 void AnalogControllerVisitor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_ANALOGCONTROLLERVISITOR_H

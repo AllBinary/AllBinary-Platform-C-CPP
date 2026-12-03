@@ -30,7 +30,11 @@ typedef struct GameGraphicsResourceUtil GameGraphicsResourceUtil;
 typedef struct AndroidUtil AndroidUtil;
 typedef struct GraphicsFeatureFactory GraphicsFeatureFactory;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/resources/BasicGameResources.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Unit2DecalGameResources Unit2DecalGameResources;
 struct Unit2DecalGameResources {
@@ -54,8 +58,18 @@ void Unit2DecalGameResources_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Unit2DecalGameResources_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNIT2DECALGAMERESOURCES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_UNIT_UNIT2DECALGAMERESOURCES_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_UNIT_UNIT2DECALGAMERESOURCES_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/resources/BasicGameResources.h"
+
+
 #if __has_include("org/allbinary/game/layer/resources/BasicGameResources.h")
 #include "org/allbinary/game/layer/resources/BasicGameResources.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNIT2DECALGAMERESOURCES_H
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNIT2DECALGAMERESOURCES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

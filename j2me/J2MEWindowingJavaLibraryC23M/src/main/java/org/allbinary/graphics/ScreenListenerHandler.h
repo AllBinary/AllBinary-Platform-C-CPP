@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct ScreenEmptyListener ScreenEmptyListener;
 typedef struct ScreenListenerInterface ScreenListenerInterface;
-#if __has_include("org/allbinary/graphics/ScreenListenerInterface.h")
-#include "org/allbinary/graphics/ScreenListenerInterface.h"
-#endif
 
 typedef struct ScreenListenerHandler ScreenListenerHandler;
 struct ScreenListenerHandler {
@@ -51,6 +48,10 @@ void ScreenListenerHandler_fire(ScreenListenerHandler* this);
 void ScreenListenerHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScreenListenerHandler_register(void);
+
+#if __has_include("org/allbinary/graphics/ScreenListenerInterface.h")
+#include "org/allbinary/graphics/ScreenListenerInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_SCREENLISTENERHANDLER_H

@@ -43,7 +43,7 @@ PointsLayerCircularStaticPool* PointsLayerCircularStaticPool_new(AllBinaryLayerF
 
 // throws Exception
 void PointsLayerCircularStaticPool_visit(PointsLayerCircularStaticPool* this, AllBinaryLayer* sourceLayerInterface) {
-        PointsLayer* pointsLayer = ((PointsLayer*) BaseCircularPool_getNextInstance(this));
+        PointsLayer* pointsLayer = ((PointsLayer*) BaseCircularPool_getNextInstance((void*) this));
         ScoreableInterface* scoreableInterface = ((ScoreableInterface*) sourceLayerInterface);
         PointsLayer_visit(pointsLayer, scoreableInterface);
 }

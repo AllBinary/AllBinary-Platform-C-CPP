@@ -43,4 +43,5 @@ void BasicColorUtilFactory_staticInit(void);
 void BasicColorUtilFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLORUTILFACTORY_H

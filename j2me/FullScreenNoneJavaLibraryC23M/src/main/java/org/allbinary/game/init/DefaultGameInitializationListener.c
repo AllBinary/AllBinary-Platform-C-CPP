@@ -36,6 +36,7 @@ void DefaultGameInitializationListener_register(void) {
     }
     registered = true;
     java_register_class("DefaultGameInitializationListener", nullptr);
+    java_register_method("DefaultGameInitializationListener", "<new>", (void*) DefaultGameInitializationListener_new);
     java_register_method("DefaultGameInitializationListener", "onEvent", (void*) DefaultGameInitializationListener_onEvent);
     java_register_method("DefaultGameInitializationListener", "onGameInitialized", (void*) DefaultGameInitializationListener_onGameInitialized);
 }

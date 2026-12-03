@@ -40,7 +40,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class FixedPoint;
+        #if !__has_include("org/allbinary/animation/FixedPoint.h") && __has_include("FixedPoint.h")
+#include "FixedPoint.h"
+#else
+class FixedPoint;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

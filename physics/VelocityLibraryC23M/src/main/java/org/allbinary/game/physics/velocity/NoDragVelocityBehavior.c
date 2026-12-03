@@ -21,6 +21,7 @@ void NoDragVelocityBehavior_register(void) {
     }
     registered = true;
     java_register_class("NoDragVelocityBehavior", "VelocityBehaviorBase");
+    java_register_method("NoDragVelocityBehavior", "<new>", (void*) NoDragVelocityBehavior_new);
 }
 
 void NoDragVelocityBehavior_init(NoDragVelocityBehavior* this) {

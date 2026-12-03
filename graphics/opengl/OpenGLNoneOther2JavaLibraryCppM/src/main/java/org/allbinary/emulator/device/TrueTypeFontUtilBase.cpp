@@ -68,7 +68,6 @@ TrueTypeFontUtilBase::TrueTypeFontUtilBase(int32_t scale){
                         
                         
                         return  -1;
-    
 }
 
 
@@ -80,7 +79,6 @@ TrueTypeFontUtilBase::TrueTypeFontUtilBase(int32_t scale){
                         
                         
                         return  -1;
-    
 }
 
 

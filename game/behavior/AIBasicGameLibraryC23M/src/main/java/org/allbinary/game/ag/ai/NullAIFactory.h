@@ -32,9 +32,6 @@ typedef struct GameInput GameInput;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct ABHashtable ABHashtable;
 #include "org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/game/ag/ai/NullAI.h")
-#include "org/allbinary/game/ag/ai/NullAI.h"
-#endif
 
 typedef struct NullAIFactory NullAIFactory;
 struct NullAIFactory {
@@ -53,6 +50,10 @@ ArtificialIntelligenceInterface* NullAIFactory_getInstance0(void);
 void NullAIFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullAIFactory_register(void);
+
+#if __has_include("org/allbinary/game/ag/ai/NullAI.h")
+#include "org/allbinary/game/ag/ai/NullAI.h"
+#endif
 
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"

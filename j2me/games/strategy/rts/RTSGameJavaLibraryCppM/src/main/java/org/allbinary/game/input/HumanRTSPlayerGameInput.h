@@ -98,8 +98,21 @@ class ViewPositionBase;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/RTSPlayerGameInput.h"
+#if !__has_include("org/allbinary/game/input/LayerPositionFinderInterface.h") && __has_include("LayerPositionFinderInterface.h")
+#include "LayerPositionFinderInterface.h"
+#else
 class LayerPositionFinderInterface;
+#endif
+#if !__has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h") && __has_include("SelectRTSLayerVisitorFactoryInterface.h")
+#include "SelectRTSLayerVisitorFactoryInterface.h"
+#else
 class SelectRTSLayerVisitorFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/game/input/AllBinaryEventObject.h") && __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#else
+class AllBinaryEventObject;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -182,6 +195,9 @@ public: HumanRTSPlayerGameInput(AllBinaryGameCanvas* gameCanvas, BasicArrayList*
     private: CollidableDestroyableDamageableLayer* getSelectedRtsLayer();
 
     private: void setSelectedRtsLayer(CollidableDestroyableDamageableLayer* selectedRtsLayer);
+
+    public: using RTSPlayerGameInput::onEvent;
+    public: void onEvent(AllBinaryEventObject* eventObject) override { return RTSPlayerGameInput::onEvent(eventObject); } //inherited interface method
 
 };
 
@@ -336,6 +352,9 @@ public: HumanRTSPlayerGameInput(AllBinaryGameCanvas* gameCanvas, BasicArrayList*
 #endif
 #if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/AllBinaryEventObject.h")
+#include "org/allbinary/game/input/AllBinaryEventObject.h"
 #endif
 
         #endif

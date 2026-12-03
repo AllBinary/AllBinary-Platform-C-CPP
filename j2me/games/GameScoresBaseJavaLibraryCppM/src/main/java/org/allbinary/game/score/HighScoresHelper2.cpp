@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresHelperBase.h"
+        #if __has_include("org/allbinary/game/score/HighScoresHelperBase.h")
+#include "org/allbinary/game/score/HighScoresHelperBase.h"
+#elif __has_include("HighScoresHelperBase.h")
+#include "HighScoresHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/NullHighScoresSingletonFactory.h")
 #include "org/allbinary/game/score/NullHighScoresSingletonFactory.h"
+#elif __has_include("NullHighScoresSingletonFactory.h")
+#include "NullHighScoresSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
 
 
 HighScoresHelper2::HighScoresHelper2() : circularIndexUtil(CircularIndexUtil::createInstanceAt(0, 0)), selectedHighScores(NullHighScoresSingletonFactory::getInstance()) {
@@ -79,7 +91,6 @@ this->selectedHighScores= selectedHighScores;
                         
                         
                         return this->selectedHighScores;
-    
 }
 
 
@@ -107,7 +118,6 @@ this->selectHighScores();
                         
                         
                         return ;
-    
 
                                     }
                                 

@@ -22,6 +22,7 @@ void NoAccelerometerSensor_register(void) {
     }
     registered = true;
     java_register_class("NoAccelerometerSensor", "AllBinaryOrientationSensor");
+    java_register_method("NoAccelerometerSensor", "<new>", (void*) NoAccelerometerSensor_new);
     java_register_method("NoAccelerometerSensor", "getOrientation", (void*) NoAccelerometerSensor_getOrientation);
     java_register_method("NoAccelerometerSensor", "onSensorChange", (void*) NoAccelerometerSensor_onSensorChange);
 }

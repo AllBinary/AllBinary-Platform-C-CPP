@@ -32,19 +32,11 @@ typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
 typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
-#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimpleGeographicMap SimpleGeographicMap;
 struct SimpleGeographicMap {
@@ -87,6 +79,27 @@ void SimpleGeographicMap_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SimpleGeographicMap_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_SIMPLEGEOGRAPHICMAP_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_SIMPLEGEOGRAPHICMAP_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_SIMPLEGEOGRAPHICMAP_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#endif
+
 #if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
 #endif
@@ -94,4 +107,5 @@ void SimpleGeographicMap_register(void);
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_SIMPLEGEOGRAPHICMAP_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_SIMPLEGEOGRAPHICMAP_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

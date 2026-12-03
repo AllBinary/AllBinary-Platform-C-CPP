@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
+#elif __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#endif
 
 
 TiledLayerFactory::TiledLayerFactory() {
@@ -76,7 +80,6 @@ TiledLayerFactory::TiledLayerFactory() {
                         
                         
                         return new TiledLayer(mapArray[0].size(), mapArray.size(), raceTrackData->getTileSetImage(), raceTrackData->getCellWidth(), raceTrackData->getCellHeight());
-    
 }
 
 
@@ -91,7 +94,6 @@ TiledLayerFactory::TiledLayerFactory() {
                         
                         
                         return new TiledLayer(mapArray[0].size(), mapArray.size(), raceTrackData->getMiniTileSetImage(), raceTrackData->getMiniCellWidth(), raceTrackData->getMiniCellHeight());
-    
 }
 
 

@@ -57,4 +57,5 @@ void BufferedLineReader_staticInit(void);
 void BufferedLineReader_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_IO_BUFFEREDLINEREADER_H

@@ -83,4 +83,5 @@ void ScrolledMotionGesturesHandler_staticInit(void);
 void ScrolledMotionGesturesHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_SCROLLEDMOTIONGESTURESHANDLER_H

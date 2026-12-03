@@ -21,6 +21,7 @@ void NoShakeAnimationListener_register(void) {
     }
     registered = true;
     java_register_class("NoShakeAnimationListener", "ShakeAnimationListener");
+    java_register_method("NoShakeAnimationListener", "<new>", (void*) NoShakeAnimationListener_new);
 }
 
 void NoShakeAnimationListener_init(NoShakeAnimationListener* this) {

@@ -56,7 +56,11 @@ class KeyValueDrawCharArray;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeologicalGeographicMapCellPosition;
+        #if !__has_include("org/allbinary/game/layer/geological/resources/GeologicalGeographicMapCellPosition.h") && __has_include("GeologicalGeographicMapCellPosition.h")
+#include "GeologicalGeographicMapCellPosition.h"
+#else
+class GeologicalGeographicMapCellPosition;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -77,6 +81,7 @@ public: GeologicalResourceInfoHudPaintable();
     public: void updateSelectionInfo();
 
     public: void paint(Graphics* graphics);
+
 
 };
 

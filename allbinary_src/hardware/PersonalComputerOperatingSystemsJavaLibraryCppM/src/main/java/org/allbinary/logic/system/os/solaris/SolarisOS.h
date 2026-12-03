@@ -64,6 +64,7 @@ public: SolarisOS();
 
     public: bool isAutoHide();
 
+
 };
 
             

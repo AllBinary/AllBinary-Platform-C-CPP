@@ -29,12 +29,6 @@ typedef struct PrimitiveLongSingleton PrimitiveLongSingleton;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
 typedef struct GameTickTimeDelayHelper GameTickTimeDelayHelper;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
-#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
-#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-#endif
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
-#include "org/allbinary/time/GameTickTimeDelayHelper.h"
-#endif
 
 typedef struct HudTimer HudTimer;
 struct HudTimer {
@@ -73,6 +67,13 @@ int32_t HudTimer_getCurrentTotalDigits(HudTimer* this);
 void HudTimer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HudTimer_register(void);
+
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_TIME_HUDTIMER_H

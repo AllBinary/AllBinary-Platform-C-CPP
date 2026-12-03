@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct StupidTimer StupidTimer;
-#if __has_include("org/allbinary/time/StupidTimer.h")
-#include "org/allbinary/time/StupidTimer.h"
-#endif
 
 typedef struct RendererInitializedStupidTimerFactory RendererInitializedStupidTimerFactory;
 struct RendererInitializedStupidTimerFactory {
@@ -44,6 +41,10 @@ StupidTimer* RendererInitializedStupidTimerFactory_getInstance(void);
 void RendererInitializedStupidTimerFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RendererInitializedStupidTimerFactory_register(void);
+
+#if __has_include("org/allbinary/time/StupidTimer.h")
+#include "org/allbinary/time/StupidTimer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_TIME_RENDERERINITIALIZEDSTUPIDTIMERFACTORY_H

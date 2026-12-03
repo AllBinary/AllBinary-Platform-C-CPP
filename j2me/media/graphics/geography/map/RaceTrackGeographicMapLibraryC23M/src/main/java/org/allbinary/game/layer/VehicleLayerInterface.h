@@ -32,8 +32,12 @@ typedef struct LayerInterface LayerInterface;
 typedef struct BasicDecimal BasicDecimal;
 typedef struct GeographicMapCellHistory GeographicMapCellHistory;
 typedef struct GeographicMapCellPositionTracking GeographicMapCellPositionTracking;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/LayerInterface.h"
 #include "org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VehicleLayerInterface VehicleLayerInterface;
 struct VehicleLayerInterface {
@@ -103,6 +107,16 @@ static inline void VehicleLayerInterface_setGeographicMapCellHistoryArray(void* 
 }
 #define VehicleLayerInterface_getVehicleProperties VehiclePropertiesCompositeInterface_getVehicleProperties
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_VEHICLELAYERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_VEHICLELAYERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_VEHICLELAYERINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/LayerInterface.h"
+#include "org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h"
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
@@ -116,4 +130,5 @@ static inline void VehicleLayerInterface_setGeographicMapCellHistoryArray(void* 
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPositionTracking.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_VEHICLELAYERINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_VEHICLELAYERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -22,6 +22,7 @@ void BouncyCastleProvider_register(void) {
     }
     registered = true;
     java_register_class("BouncyCastleProvider", "Provider");
+    java_register_method("BouncyCastleProvider", "<new>", (void*) BouncyCastleProvider_new);
     java_register_method("BouncyCastleProvider", "setParameter", (void*) BouncyCastleProvider_setParameter);
 }
 

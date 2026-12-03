@@ -150,6 +150,7 @@ void CurrentDisplayableFactory_register(void) {
     }
     registered = true;
     java_register_class("CurrentDisplayableFactory", nullptr);
+    java_register_method("CurrentDisplayableFactory", "<new>", (void*) CurrentDisplayableFactory_new);
     java_register_method("CurrentDisplayableFactory", "setMyCanvas", (void*) CurrentDisplayableFactory_setMyCanvas);
     java_register_method("CurrentDisplayableFactory", "setDisplayable", (void*) CurrentDisplayableFactory_setDisplayable);
     java_register_method("CurrentDisplayableFactory", "setOpenGlReadydisplayable", (void*) CurrentDisplayableFactory_setOpenGlReadydisplayable);

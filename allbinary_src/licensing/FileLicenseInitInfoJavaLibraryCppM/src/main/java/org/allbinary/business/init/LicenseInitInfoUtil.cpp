@@ -100,7 +100,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/init/LicenseInitInfo.h"
+        #if __has_include("org/allbinary/business/init/LicenseInitInfo.h")
+#include "org/allbinary/business/init/LicenseInitInfo.h"
+#elif __has_include("LicenseInitInfo.h")
+#include "LicenseInitInfo.h"
+#endif
 
 
 LicenseInitInfoUtil::LicenseInitInfoUtil() : logUtil(LogUtil::getInstance()), stringUtil(StringUtil::getInstance()), filePath(this->stringUtil->EMPTY_STRING) {
@@ -116,7 +120,6 @@ LicenseInitInfoUtil* LicenseInitInfoUtil::instance = LicenseInitInfoUtil::instan
                         
                         
                         return LicenseInitInfoUtil::instance;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
@@ -164,7 +167,7 @@ dataOutputStream->writeInt(numberOfLicenseServers);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < numberOfLicenseServers; index++)
         {
@@ -203,7 +206,6 @@ FileStreamFactory::getInstance()->delete_(this->filePath, this->INITFILENAME);
                         
                         
                         return this->readAgain(0);;
-    
 }
 
 
@@ -265,7 +267,7 @@ initInfo->setLicenseId((new WeakCrypt(1))->decrypt(licenseIdDecoded));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < numberOfLicenseServers; index++)
         {
@@ -286,7 +288,6 @@ this->logUtil->putF(JavaString::valueOf(NEXT_FILE) +JavaString::valueOf(initInfo
                         
                         
                         return initInfo;
-    
 
                                     }
                                 
@@ -333,7 +334,6 @@ this->logUtil->put(JavaString::valueOf("LicenseInitInfo Read Retry: ") +JavaStri
                         
                         
                         return this->filePath;
-    
 }
 
 

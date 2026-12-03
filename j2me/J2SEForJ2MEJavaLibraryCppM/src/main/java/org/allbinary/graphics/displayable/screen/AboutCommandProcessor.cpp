@@ -78,7 +78,6 @@ AboutCommandProcessor* AboutCommandProcessor::instance = AboutCommandProcessor::
                         
                         
                         return AboutCommandProcessor::instance;
-    
 }
 
 

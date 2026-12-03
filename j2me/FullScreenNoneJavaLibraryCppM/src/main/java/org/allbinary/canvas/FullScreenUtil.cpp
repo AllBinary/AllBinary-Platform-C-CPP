@@ -83,7 +83,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return FullScreenUtil::instance;
-    
 }
 
 
@@ -126,7 +125,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -137,7 +135,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return false;
-    
 }
 
 
@@ -149,7 +146,6 @@ FullScreenUtil* FullScreenUtil::instance = FullScreenUtil::instance_owner();
                         
                         
                         return this->isScreenChange(false);;
-    
 }
 
 

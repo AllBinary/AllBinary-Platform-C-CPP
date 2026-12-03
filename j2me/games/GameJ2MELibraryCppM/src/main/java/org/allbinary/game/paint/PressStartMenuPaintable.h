@@ -101,6 +101,7 @@ public: PressStartMenuPaintable();
 
     private: bool isFlash();
 
+
 };
 
             

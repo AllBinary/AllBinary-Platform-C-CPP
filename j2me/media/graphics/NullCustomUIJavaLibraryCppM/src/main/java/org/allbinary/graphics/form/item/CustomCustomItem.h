@@ -57,6 +57,7 @@ class CustomCustomItem: public ABCustomItem, public virtual UpdateMyFontInterfac
 
     public: void updateMeasurement(Graphics* graphics);
 
+
 };
 
             

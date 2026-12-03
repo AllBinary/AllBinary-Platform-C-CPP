@@ -45,4 +45,5 @@ static inline void MyCommandInterface_removeAllCommands(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_COMMAND_MYCOMMANDINTERFACE_H

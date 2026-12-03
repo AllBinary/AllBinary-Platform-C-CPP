@@ -46,4 +46,5 @@ void StringValidationJSEUtil_staticInit(void);
 void StringValidationJSEUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_STRING_STRINGVALIDATIONJSEUTIL_H

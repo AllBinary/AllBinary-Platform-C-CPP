@@ -37,6 +37,7 @@ void BasicArrayListUtil_register(void) {
     }
     registered = true;
     java_register_class("BasicArrayListUtil", nullptr);
+    java_register_method("BasicArrayListUtil", "<new>", (void*) BasicArrayListUtil_new);
     java_register_method("BasicArrayListUtil", "getRandom", (void*) BasicArrayListUtil_getRandom);
     java_register_method("BasicArrayListUtil", "getRandomIndex", (void*) BasicArrayListUtil_getRandomIndex);
     java_register_method("BasicArrayListUtil", "reverse", (void*) BasicArrayListUtil_reverse);
@@ -69,7 +70,7 @@ BasicArrayListUtil* BasicArrayListUtil_getInstance(void) {
 
 void* BasicArrayListUtil_getRandom(BasicArrayListUtil* this, BasicArrayList* list) {
         int32_t i_random = BasicArrayListUtil_getRandomIndex(this, list);
-        return list->objectArray[i_random];
+        return JAVA_BOX(list->objectArray[i_random]);
 }
 
 

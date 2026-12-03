@@ -84,7 +84,6 @@ AllBinaryCollisionManager::AllBinaryCollisionManager(){
                         
                         
                         return AllBinaryCollisionManager::allBinaryCollisionManager;
-    
 }
 
 
@@ -97,7 +96,7 @@ AllBinaryCollisionManager::AllBinaryCollisionManager(){
 
 
 
-
+        
                         for (
     int32_t index = startIndex +1;index < size; index++)
         {

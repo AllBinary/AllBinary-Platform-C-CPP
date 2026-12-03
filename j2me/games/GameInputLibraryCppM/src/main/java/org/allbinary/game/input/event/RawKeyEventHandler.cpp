@@ -74,7 +74,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/RawKeyEventListener.h"
+        #if __has_include("org/allbinary/game/input/event/RawKeyEventListener.h")
+#include "org/allbinary/game/input/event/RawKeyEventListener.h"
+#elif __has_include("RawKeyEventListener.h")
+#include "RawKeyEventListener.h"
+#endif
 
 auto RawKeyEventHandler::instance_owner() -> RawKeyEventHandler* { static std::unique_ptr<RawKeyEventHandler> value(new RawKeyEventHandler()); return value.get(); }
 RawKeyEventHandler* RawKeyEventHandler::instance = RawKeyEventHandler::instance_owner();
@@ -87,7 +91,6 @@ RawKeyEventHandler* RawKeyEventHandler::instance = RawKeyEventHandler::instance_
                         
                         
                         return RawKeyEventHandler::instance;
-    
 }
 
 
@@ -113,7 +116,7 @@ this->eventListenerInterfaceList= new BasicArrayListD();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -216,7 +219,6 @@ eventListenerInterface->onEventRaw(keyCode, deviceId, repeated);
                         
                         
                         return this->eventListenerInterfaceList;
-    
 }
 
 
@@ -267,7 +269,6 @@ index++;
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

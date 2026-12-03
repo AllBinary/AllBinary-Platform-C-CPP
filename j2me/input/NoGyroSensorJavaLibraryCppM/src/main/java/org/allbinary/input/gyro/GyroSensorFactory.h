@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryOrientationSensor;
+        #if !__has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h") && __has_include("AllBinaryOrientationSensor.h")
+#include "AllBinaryOrientationSensor.h"
+#else
+class AllBinaryOrientationSensor;
+#endif
+#if !__has_include("org/allbinary/input/gyro/NoGyroSensor.h") && __has_include("NoGyroSensor.h")
+#include "NoGyroSensor.h"
+#else
 class NoGyroSensor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

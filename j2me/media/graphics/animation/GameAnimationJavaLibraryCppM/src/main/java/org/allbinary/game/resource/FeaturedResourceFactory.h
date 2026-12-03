@@ -65,7 +65,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ResourceLoadingLevelFactory;
+        #if !__has_include("org/allbinary/game/resource/ResourceLoadingLevelFactory.h") && __has_include("ResourceLoadingLevelFactory.h")
+#include "ResourceLoadingLevelFactory.h"
+#else
+class ResourceLoadingLevelFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

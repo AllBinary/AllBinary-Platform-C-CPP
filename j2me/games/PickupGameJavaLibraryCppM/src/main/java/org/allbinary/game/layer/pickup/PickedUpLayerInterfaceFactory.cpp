@@ -58,9 +58,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h"
+#elif __has_include("PickedUpLayerInterfaceFactoryBase.h")
+#include "PickedUpLayerInterfaceFactoryBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#elif __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
 #include "org/allbinary/game/layer/pickup/IconLayer.h"
+#elif __has_include("IconLayer.h")
+#include "IconLayer.h"
+#endif
 
 
 PickedUpLayerInterfaceFactory::PickedUpLayerInterfaceFactory(PickedUpLayerType* pickeUpLayerType, IconLayer* iconLayer, Animation* animationInterface){
@@ -81,7 +93,6 @@ this->iconLayer= iconLayer;
                         
                         
                         return this->iconLayer;
-    
 }
 
 
@@ -93,7 +104,6 @@ this->iconLayer= iconLayer;
                         
                         
                         return this->animationInterface;
-    
 }
 
 
@@ -105,7 +115,6 @@ this->iconLayer= iconLayer;
                         
                         
                         return this->pickedUpLayerType;
-    
 }
 
 

@@ -23,6 +23,7 @@ void GameKeyUtil_register(void) {
     }
     registered = true;
     java_register_class("GameKeyUtil", nullptr);
+    java_register_method("GameKeyUtil", "<new>", (void*) GameKeyUtil_new);
     java_register_method("GameKeyUtil", "isDirectionKey", (void*) GameKeyUtil_isDirectionKey);
 }
 

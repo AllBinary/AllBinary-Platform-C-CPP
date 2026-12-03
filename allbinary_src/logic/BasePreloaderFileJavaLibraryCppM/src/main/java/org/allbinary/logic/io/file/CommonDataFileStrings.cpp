@@ -69,7 +69,6 @@ CommonDataFileStrings* CommonDataFileStrings::instance = CommonDataFileStrings::
                         
                         
                         return CommonDataFileStrings::instance;
-    
 }
 
 

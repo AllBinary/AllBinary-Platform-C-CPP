@@ -76,8 +76,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/path/AbPathData.h"
+        #if __has_include("org/allbinary/logic/io/path/AbPathData.h")
+#include "org/allbinary/logic/io/path/AbPathData.h"
+#elif __has_include("AbPathData.h")
+#include "AbPathData.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/PathUtil.h")
 #include "org/allbinary/logic/io/path/PathUtil.h"
+#elif __has_include("PathUtil.h")
+#include "PathUtil.h"
+#endif
 
 
     auto AbPath::createAbPath() -> AbPath*{
@@ -93,7 +101,6 @@
                         
                         
                         return new AbPath(EMPTY_STRING, EMPTY_STRING);
-    
 
                 //: 
 } catch(Exception& ex) 
@@ -113,7 +120,7 @@ AbPath::AbPath(std::string aPath, std::string name) : commonSeps(CommonSeps::get
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;
     
 
-                        if(!stringValidationUtil->isEmpty(aPath))
+                        if(!JavaString::isEmpty(stringValidationUtil, aPath))
                         
                                     {
                                     this->schema= this->getSchema(aPath);
@@ -129,7 +136,7 @@ this->path= this->abPathUtil->adjustEnd(this->abPathUtil->adjust(this->getPathFr
                             this->init();
     
 
-                        if(!stringValidationUtil->isEmpty(name))
+                        if(!JavaString::isEmpty(stringValidationUtil, name))
                         
                                     {
                                     this->nameP= name;
@@ -170,7 +177,6 @@ this->nameP= this->EMPTY_STRING;
                         
                         
                         return JavaString::substring(aPath, 0, beginIndex);;
-    
 
                                     }
                                 
@@ -183,7 +189,6 @@ this->hasSchemaP= false;
                         
                         
                         return this->EMPTY_STRING;
-    
 }
 
 
@@ -195,7 +200,6 @@ this->hasSchemaP= false;
                         
                         
                         return this->hasSchemaP;
-    
 }
 
 
@@ -263,7 +267,6 @@ tempPath= JavaString::substring(tempPath, beginIndex, tempPath.size());
                         
                         
                         return tempPath;
-    
 }
 
 
@@ -281,7 +284,6 @@ this->nameP= name;
                         
                         
                         return this->nameP;
-    
 }
 
 
@@ -311,7 +313,6 @@ stringBuffer->append(this->nameP);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -343,7 +344,6 @@ stringBuffer->append(this->nameP);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 
                                     }
                                 
@@ -355,7 +355,6 @@ stringBuffer->append(this->nameP);
                         
                         
                         return FilePathUtil::adjust(this->getPath()) +this->nameP;
-    
 
                         }
                             
@@ -370,7 +369,6 @@ stringBuffer->append(this->nameP);
                         
                         
                         return this->path;
-    
 }
 
 

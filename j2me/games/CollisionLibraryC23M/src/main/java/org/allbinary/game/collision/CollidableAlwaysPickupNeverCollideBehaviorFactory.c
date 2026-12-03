@@ -25,6 +25,7 @@ void CollidableAlwaysPickupNeverCollideBehaviorFactory_register(void) {
     }
     registered = true;
     java_register_class("CollidableAlwaysPickupNeverCollideBehaviorFactory", "CollidableBaseBehaviorFactory");
+    java_register_method("CollidableAlwaysPickupNeverCollideBehaviorFactory", "<new>", (void*) CollidableAlwaysPickupNeverCollideBehaviorFactory_new);
     java_register_method("CollidableAlwaysPickupNeverCollideBehaviorFactory", "createBehavior", (void*) CollidableAlwaysPickupNeverCollideBehaviorFactory_createBehavior);
 }
 

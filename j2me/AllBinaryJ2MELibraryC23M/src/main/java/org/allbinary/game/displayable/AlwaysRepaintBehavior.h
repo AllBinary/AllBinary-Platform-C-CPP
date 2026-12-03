@@ -58,4 +58,5 @@ void AlwaysRepaintBehavior_staticInit(void);
 void AlwaysRepaintBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_ALWAYSREPAINTBEHAVIOR_H

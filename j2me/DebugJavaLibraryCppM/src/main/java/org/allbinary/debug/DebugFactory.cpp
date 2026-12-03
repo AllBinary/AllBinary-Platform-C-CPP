@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/debug/NoDebug.h"
+        #if __has_include("org/allbinary/debug/NoDebug.h")
+#include "org/allbinary/debug/NoDebug.h"
+#elif __has_include("NoDebug.h")
+#include "NoDebug.h"
+#endif
+#if __has_include("org/allbinary/debug/DebugInterface.h")
 #include "org/allbinary/debug/DebugInterface.h"
+#elif __has_include("DebugInterface.h")
+#include "DebugInterface.h"
+#endif
 
 
 DebugFactory::DebugFactory() {
@@ -69,7 +77,6 @@ DebugFactory::DebugFactory() {
                         
                         
                         return NoDebug::getInstance();;
-    
 }
 
 

@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GameTickTimeDelayHelper GameTickTimeDelayHelper;
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
-#include "org/allbinary/time/GameTickTimeDelayHelper.h"
-#endif
 
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 struct GameTickTimeDelayHelperFactory {
@@ -47,6 +44,10 @@ void GameTickTimeDelayHelperFactory_init(GameTickTimeDelayHelperFactory* this);
 void GameTickTimeDelayHelperFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameTickTimeDelayHelperFactory_register(void);
+
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_TIME_GAMETICKTIMEDELAYHELPERFACTORY_H

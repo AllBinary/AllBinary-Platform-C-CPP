@@ -24,6 +24,7 @@ void LurchRotationAIFactory_register(void) {
     }
     registered = true;
     java_register_class("LurchRotationAIFactory", nullptr);
+    java_register_method("LurchRotationAIFactory", "<new>", (void*) LurchRotationAIFactory_new);
     java_register_method("LurchRotationAIFactory", "getInstance", (void*) LurchRotationAIFactory_getInstance);
 }
 

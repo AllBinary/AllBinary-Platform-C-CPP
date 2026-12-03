@@ -54,8 +54,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CapitalEventListenerInterface;
+        #if !__has_include("org/allbinary/game/layer/capital/event/CapitalEventListenerInterface.h") && __has_include("CapitalEventListenerInterface.h")
+#include "CapitalEventListenerInterface.h"
+#else
+class CapitalEventListenerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/capital/event/CapitalEvent.h") && __has_include("CapitalEvent.h")
+#include "CapitalEvent.h"
+#else
 class CapitalEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +76,7 @@ public: CapitalEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

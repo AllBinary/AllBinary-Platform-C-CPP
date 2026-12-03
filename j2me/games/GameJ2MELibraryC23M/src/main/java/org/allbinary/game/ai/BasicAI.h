@@ -38,22 +38,7 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/ai/ArtificialIntelligence.h"
-#if __has_include("org/allbinary/game/input/GameInput.h")
-#include "org/allbinary/game/input/GameInput.h"
-#endif
 #include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
-#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
-#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
-#endif
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct BasicAI BasicAI;
@@ -104,6 +89,22 @@ int32_t BasicAI_getSourceId(BasicAI* this);
 void BasicAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicAI_register(void);
+
+#if __has_include("org/allbinary/game/input/GameInput.h")
+#include "org/allbinary/game/input/GameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
+#include "org/allbinary/game/input/event/GameKeyEventFactory.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/GameInput.h")
 #include "org/allbinary/game/input/GameInput.h"

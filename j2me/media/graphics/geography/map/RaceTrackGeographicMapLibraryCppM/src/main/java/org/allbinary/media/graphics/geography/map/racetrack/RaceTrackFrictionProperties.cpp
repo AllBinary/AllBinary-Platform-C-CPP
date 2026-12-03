@@ -75,7 +75,6 @@ this->GROUND_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -groundF
                         
                         
                         return this->ROAD_FRICTION_NOMINATOR;
-    
 }
 
 
@@ -87,7 +86,6 @@ this->GROUND_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -groundF
                         
                         
                         return this->GROUND_FRICTION_NOMINATOR;
-    
 }
 
 

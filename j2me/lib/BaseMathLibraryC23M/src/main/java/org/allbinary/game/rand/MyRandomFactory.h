@@ -32,9 +32,6 @@ typedef struct CommonSeps CommonSeps;
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
-#if __has_include("org/allbinary/logic/math/MathUtil.h")
-#include "org/allbinary/logic/math/MathUtil.h"
-#endif
 #include "java/lang/System.h"
 #include "java/lang/Integer.h"
 
@@ -75,6 +72,10 @@ void MyRandomFactory_main(const char** args);
 void MyRandomFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MyRandomFactory_register(void);
+
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
+#include "org/allbinary/logic/math/MathUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_RAND_MYRANDOMFACTORY_H

@@ -47,4 +47,5 @@ void TouchScreenType_staticInit(void);
 void TouchScreenType_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHSCREENTYPE_H

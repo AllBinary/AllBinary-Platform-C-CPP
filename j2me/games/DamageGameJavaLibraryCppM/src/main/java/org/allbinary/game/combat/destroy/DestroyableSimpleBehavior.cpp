@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
+        #if __has_include("org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h")
+#include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
+#elif __has_include("DestroyableBaseBehavior.h")
+#include "DestroyableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h")
 #include "org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h"
+#elif __has_include("DestroyedLayerProcessor.h")
+#include "DestroyedLayerProcessor.h"
+#endif
 
 
 DestroyableSimpleBehavior::DestroyableSimpleBehavior(CollidableCompositeLayer* ownerLayer){
@@ -73,7 +81,6 @@ this->ownerLayer= ownerLayer;
                         
                         
                         return this->destroyed;
-    
 }
 
 

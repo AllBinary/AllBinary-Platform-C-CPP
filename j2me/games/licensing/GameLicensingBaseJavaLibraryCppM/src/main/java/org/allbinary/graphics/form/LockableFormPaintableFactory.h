@@ -53,9 +53,21 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#if !__has_include("org/allbinary/graphics/form/LockablePaintable.h") && __has_include("LockablePaintable.h")
+#include "LockablePaintable.h"
+#else
 class LockablePaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ItemPaintable.h") && __has_include("ItemPaintable.h")
+#include "ItemPaintable.h"
+#else
 class ItemPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/PaintableForm.h") && __has_include("PaintableForm.h")
+#include "PaintableForm.h"
+#else
 class PaintableForm;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,6 +82,7 @@ public: LockableFormPaintableFactory(int32_t lockedIndex);
                 //@Throws(Exception.constructor)
             
     public: ItemPaintable* getInstanceItemPaintable(PaintableForm* paintableForm);
+
 
 };
 

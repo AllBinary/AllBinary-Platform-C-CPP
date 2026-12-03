@@ -29,9 +29,6 @@ typedef struct Direction Direction;
 typedef struct StringMaker StringMaker;
 typedef struct CommonPhoneStrings CommonPhoneStrings;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/direction/Direction.h")
-#include "org/allbinary/direction/Direction.h"
-#endif
 
 typedef struct DirectionFactory DirectionFactory;
 struct DirectionFactory {
@@ -63,6 +60,10 @@ void DirectionFactory_init(DirectionFactory* this);
 void DirectionFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DirectionFactory_register(void);
+
+#if __has_include("org/allbinary/direction/Direction.h")
+#include "org/allbinary/direction/Direction.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_DIRECTION_DIRECTIONFACTORY_H

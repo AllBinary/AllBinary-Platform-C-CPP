@@ -91,7 +91,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/scroller/BasePatrolAI.h")
+#include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+#elif __has_include("BasePatrolAI.h")
+#include "BasePatrolAI.h"
+#endif
 
 
 FlockingAI::FlockingAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : BasicAI(ownerLayerInterface, gameInput){
@@ -136,7 +140,7 @@ this->allowedDistance= allowedDistance;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -180,7 +184,7 @@ farAllbinaryLayer= allBinaryLayer;
                         
                                     {
                                     
-                        if(farAllbinaryLayer != AllBinaryLayer::NULL_ALLBINARY_LAYER)
+                        if((dynamic_cast<const void*>(farAllbinaryLayer) != dynamic_cast<const void*>(AllBinaryLayer::NULL_ALLBINARY_LAYER)))
                         
                                     {
                                     ownerLayerInterface= this->getOwnerLayerInterface();
@@ -253,7 +257,6 @@ farAllbinaryLayer= allBinaryLayer;
                         
                         
                         return totalDistance;
-    
 }
 
 

@@ -112,8 +112,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/BaseScalable.h"
+        #if __has_include("org/allbinary/graphics/displayable/BaseScalable.h")
+#include "org/allbinary/graphics/displayable/BaseScalable.h"
+#elif __has_include("BaseScalable.h")
+#include "BaseScalable.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/ScalableListener.h")
 #include "org/allbinary/graphics/displayable/ScalableListener.h"
+#elif __has_include("ScalableListener.h")
+#include "ScalableListener.h"
+#endif
 
 auto DisplayInfoSingleton::SINGLETON_owner() -> DisplayInfoSingleton* { static std::unique_ptr<DisplayInfoSingleton> value(new DisplayInfoSingleton()); return value.get(); }
 DisplayInfoSingleton* DisplayInfoSingleton::SINGLETON = DisplayInfoSingleton::SINGLETON_owner();
@@ -126,7 +134,6 @@ DisplayInfoSingleton* DisplayInfoSingleton::SINGLETON = DisplayInfoSingleton::SI
                         
                         
                         return DisplayInfoSingleton::SINGLETON;
-    
 }
 
 
@@ -137,7 +144,7 @@ DisplayInfoSingleton::DisplayInfoSingleton() : logUtil(LogUtil::getInstance()), 
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -175,7 +182,6 @@ this->full[index]= 0;
                         
                         
                         return this->lastHalf;
-    
 }
 
 
@@ -187,7 +193,6 @@ this->full[index]= 0;
                         
                         
                         return this->last;
-    
 }
 
 
@@ -199,7 +204,6 @@ this->full[index]= 0;
                         
                         
                         return this->full;
-    
 }
 
 
@@ -211,7 +215,6 @@ this->full[index]= 0;
                         
                         
                         return this->scaleLargestTo;
-    
 }
 
 
@@ -383,7 +386,6 @@ this->add(this->SET_LAST_SIZE_METHOD_NAME);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -395,7 +397,6 @@ this->add(this->SET_LAST_SIZE_METHOD_NAME);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -410,7 +411,6 @@ this->add(this->SET_LAST_SIZE_METHOD_NAME);
                         
                         
                         return this->isPortraitWH(this->last[this->WIDTH], this->last[this->HEIGHT]);;
-    
 }
 
 
@@ -653,7 +653,6 @@ this->add(this->commonStrings->UPDATE);
                         
                         
                         return this->toStringAppend(stringBuffer);;
-    
 }
 
 
@@ -709,7 +708,7 @@ stringBuffer->appendint(this->lastHalf[this->HEIGHT]);
 stringBuffer->append(this->commonSeps->SPACE);
     
 stringBuffer->append(this->isPortrait()
-                        ?       
+                        ?
                                 this->PORTRAIT
                                 :
 
@@ -722,7 +721,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -734,7 +732,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->top;
-    
 }
 
 
@@ -746,7 +743,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->left;
-    
 }
 
 
@@ -758,7 +754,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->last[this->WIDTH];
-    
 }
 
 
@@ -770,7 +765,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->last[this->HEIGHT];
-    
 }
 
 
@@ -782,7 +776,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->lastHalf[this->WIDTH];
-    
 }
 
 
@@ -794,7 +787,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->lastHalf[this->HEIGHT];
-    
 }
 
 
@@ -806,7 +798,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->last[this->CUSTOM_WIDTH];
-    
 }
 
 
@@ -818,7 +809,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->last[this->CUSTOM_HEIGHT];
-    
 }
 
 
@@ -830,7 +820,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->last[this->WIDTH];
-    
 }
 
 
@@ -842,7 +831,6 @@ stringBuffer->append(this->isPortrait()
                         
                         
                         return this->last[this->HEIGHT];
-    
 }
 
 
@@ -872,7 +860,6 @@ this->scalableListener= scalableListener;
                         
                         
                         return this->scalableListener;
-    
 }
 
 
@@ -884,7 +871,6 @@ this->scalableListener= scalableListener;
                         
                         
                         return this->ratio;
-    
 }
 
 
@@ -896,7 +882,6 @@ this->scalableListener= scalableListener;
                         
                         
                         return this->displayRatio;
-    
 }
 
 
@@ -914,7 +899,6 @@ this->left= left;
                         
                         
                         return this->xOffset;
-    
 }
 
 
@@ -926,7 +910,6 @@ this->left= left;
                         
                         
                         return this->yOffset;
-    
 }
 
 

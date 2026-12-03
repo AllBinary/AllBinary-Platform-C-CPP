@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct MathUtil MathUtil;
-#if __has_include("org/allbinary/logic/math/MathUtil.h")
-#include "org/allbinary/logic/math/MathUtil.h"
-#endif
 
 typedef struct DistanceUtil DistanceUtil;
 struct DistanceUtil {
@@ -46,6 +43,10 @@ int32_t DistanceUtil_getDistance(DistanceUtil* this, int32_t x1, int32_t y1, int
 void DistanceUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DistanceUtil_register(void);
+
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
+#include "org/allbinary/logic/math/MathUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MATH_DISTANCEUTIL_H

@@ -67,7 +67,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/CellPosition.h"
+        #if __has_include("org/allbinary/graphics/CellPosition.h")
+#include "org/allbinary/graphics/CellPosition.h"
+#elif __has_include("CellPosition.h")
+#include "CellPosition.h"
+#endif
 
 auto CellPositionFactory::SINGLETON_owner() -> CellPositionFactory* { static std::unique_ptr<CellPositionFactory> value(new CellPositionFactory()); return value.get(); }
 CellPositionFactory* CellPositionFactory::SINGLETON = CellPositionFactory::SINGLETON_owner();
@@ -80,7 +84,6 @@ CellPositionFactory* CellPositionFactory::SINGLETON = CellPositionFactory::SINGL
                         
                         
                         return CellPositionFactory::SINGLETON;
-    
 }
 
 
@@ -114,14 +117,14 @@ this->rows= rows;
 
 
 
-
+        
                         for (
     int32_t column = 0;column < columns; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < rows; row++)
         {
@@ -144,7 +147,6 @@ this->createInstance(column, row);
                         
                         
                         return this->cellPositionArray[i_column][i_row];
-    
 
                 //: 
 } catch(Exception& e) 
@@ -161,7 +163,6 @@ this->logUtil->put(JavaString::valueOf((new StringMaker())->append("columns: ")-
                         
                         
                         return this->NONE;
-    
 }
 
 }
@@ -191,7 +192,6 @@ this->cellPositionArray[i_column][i_row]= cellPositionCanBeNull;
                         
                         
                         return cellPositionCanBeNull;
-    
 }
 
 
@@ -203,7 +203,6 @@ this->cellPositionArray[i_column][i_row]= cellPositionCanBeNull;
                         
                         
                         return this->columns;
-    
 }
 
 
@@ -215,7 +214,6 @@ this->cellPositionArray[i_column][i_row]= cellPositionCanBeNull;
                         
                         
                         return this->rows;
-    
 }
 
 

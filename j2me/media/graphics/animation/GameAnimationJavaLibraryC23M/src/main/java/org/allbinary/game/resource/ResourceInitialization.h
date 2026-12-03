@@ -42,4 +42,5 @@ void ResourceInitialization_staticInit(void);
 void ResourceInitialization_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_RESOURCE_RESOURCEINITIALIZATION_H

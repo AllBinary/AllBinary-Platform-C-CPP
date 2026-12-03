@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/rts/technology/event/TechEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/rts/technology/event/TechEventListenerInterface.h")
+#include "org/allbinary/game/rts/technology/event/TechEventListenerInterface.h"
+#elif __has_include("TechEventListenerInterface.h")
+#include "TechEventListenerInterface.h"
+#endif
 
 auto TechEventHandler::eventHandler_owner() -> TechEventHandler* { static std::unique_ptr<TechEventHandler> value(new TechEventHandler()); return value.get(); }
 TechEventHandler* TechEventHandler::eventHandler = TechEventHandler::eventHandler_owner();
@@ -79,7 +83,6 @@ TechEventHandler::TechEventHandler(){
                         
                         
                         return TechEventHandler::eventHandler;
-    
 }
 
 

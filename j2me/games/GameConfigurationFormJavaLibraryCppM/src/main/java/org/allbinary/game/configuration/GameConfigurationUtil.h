@@ -61,11 +61,31 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameConfigurationSingleton;
+        #if !__has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h") && __has_include("GameConfigurationSingleton.h")
+#include "GameConfigurationSingleton.h"
+#else
+class GameConfigurationSingleton;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfiguration.h") && __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#else
 class GameConfiguration;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameOptionsForm.h") && __has_include("GameOptionsForm.h")
+#include "GameOptionsForm.h"
+#else
 class GameOptionsForm;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfigurationGauge.h") && __has_include("GameConfigurationGauge.h")
+#include "GameConfigurationGauge.h"
+#else
 class GameConfigurationGauge;
+#endif
+#if !__has_include("org/allbinary/game/configuration/GameConfigurationCentral.h") && __has_include("GameConfigurationCentral.h")
+#include "GameConfigurationCentral.h"
+#else
 class GameConfigurationCentral;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

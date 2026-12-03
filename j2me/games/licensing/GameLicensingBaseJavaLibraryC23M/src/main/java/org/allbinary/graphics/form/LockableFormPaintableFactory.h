@@ -57,4 +57,5 @@ void LockableFormPaintableFactory_staticInit(void);
 void LockableFormPaintableFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_LOCKABLEFORMPAINTABLEFACTORY_H

@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+        #if __has_include("org/allbinary/layer/AllBinaryLayerFactoryInterface.h")
+#include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#elif __has_include("AllBinaryLayerFactoryInterface.h")
+#include "AllBinaryLayerFactoryInterface.h"
+#endif
 
 
 AllBinaryLayerCircularPool::AllBinaryLayerCircularPool(){
@@ -79,7 +83,7 @@ this->OBJECT_ARRAY= std::vector<Object*>(total);
 
 
 
-
+        
                         for (
     int32_t localIndex = 0;localIndex < total; localIndex++)
         {

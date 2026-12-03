@@ -29,6 +29,7 @@ void GameAdStateFactory_register(void) {
     }
     registered = true;
     java_register_class("GameAdStateFactory", nullptr);
+    java_register_method("GameAdStateFactory", "<new>", (void*) GameAdStateFactory_new);
     java_register_method("GameAdStateFactory", "getCurrentInstance", (void*) GameAdStateFactory_getCurrentInstance);
     java_register_method("GameAdStateFactory", "getInstanceForApp", (void*) GameAdStateFactory_getInstanceForApp);
     java_register_method("GameAdStateFactory", "isEnabled", (void*) GameAdStateFactory_isEnabled);

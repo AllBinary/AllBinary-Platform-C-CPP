@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CollisionType CollisionType;
-#if __has_include("org/allbinary/game/collision/CollisionType.h")
-#include "org/allbinary/game/collision/CollisionType.h"
-#endif
 
 typedef struct CollisionTypeFactory CollisionTypeFactory;
 struct CollisionTypeFactory {
@@ -47,6 +44,10 @@ CollisionTypeFactory* CollisionTypeFactory_getInstance(void);
 void CollisionTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollisionTypeFactory_register(void);
+
+#if __has_include("org/allbinary/game/collision/CollisionType.h")
+#include "org/allbinary/game/collision/CollisionType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLISIONTYPEFACTORY_H

@@ -35,4 +35,5 @@ struct BasicAnimationInterfaceFactoryInterface {
 void BasicAnimationInterfaceFactoryInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_BASICANIMATIONINTERFACEFACTORYINTERFACE_H

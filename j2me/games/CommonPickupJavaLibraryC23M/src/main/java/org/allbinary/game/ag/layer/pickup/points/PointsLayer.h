@@ -209,4 +209,5 @@ void PointsLayer_staticInit(void);
 void PointsLayer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTSLAYER_H

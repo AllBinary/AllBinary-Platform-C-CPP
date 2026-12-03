@@ -60,4 +60,5 @@ void ImageArraySingletonAnimationInterfaceFactory_staticInit(void);
 void ImageArraySingletonAnimationInterfaceFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYSINGLETONANIMATIONINTERFACEFACTORY_H

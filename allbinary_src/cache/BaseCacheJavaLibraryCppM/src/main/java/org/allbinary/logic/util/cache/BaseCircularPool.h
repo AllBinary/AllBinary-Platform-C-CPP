@@ -61,7 +61,11 @@ class JsProperty;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryObjectFactoryInterface;
+        #if !__has_include("org/allbinary/logic/util/cache/AllBinaryObjectFactoryInterface.h") && __has_include("AllBinaryObjectFactoryInterface.h")
+#include "AllBinaryObjectFactoryInterface.h"
+#else
+class AllBinaryObjectFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

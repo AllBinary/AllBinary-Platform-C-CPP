@@ -62,9 +62,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+        #if __has_include("org/allbinary/game/input/PlayerGameInputCompositeInterface.h")
+#include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#elif __has_include("PlayerGameInputCompositeInterface.h")
+#include "PlayerGameInputCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/NoPlayerGameInput.h")
 #include "org/allbinary/game/input/NoPlayerGameInput.h"
+#elif __has_include("NoPlayerGameInput.h")
+#include "NoPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
 
 
 NullPlayerGameInputComposite::NullPlayerGameInputComposite() {
@@ -80,7 +92,6 @@ NullPlayerGameInputComposite* NullPlayerGameInputComposite::NULL_PLAYER_GAME_INP
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -102,7 +113,6 @@ NullPlayerGameInputComposite* NullPlayerGameInputComposite::NULL_PLAYER_GAME_INP
                         
                         
                         return NoPlayerGameInput::getInstance();;
-    
 }
 
 

@@ -21,6 +21,7 @@ void ThreadPoolStrings_register(void) {
     }
     registered = true;
     java_register_class("ThreadPoolStrings", nullptr);
+    java_register_method("ThreadPoolStrings", "<new>", (void*) ThreadPoolStrings_new);
 }
 
 static void ThreadPoolStrings_initFields(ThreadPoolStrings* this) {

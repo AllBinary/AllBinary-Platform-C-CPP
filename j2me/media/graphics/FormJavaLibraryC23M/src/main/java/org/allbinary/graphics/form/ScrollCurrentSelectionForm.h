@@ -44,17 +44,8 @@ typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
 typedef struct ABCustomItem ABCustomItem;
-#if __has_include("org/allbinary/canvas/Processor.h")
-#include "org/allbinary/canvas/Processor.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
-#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
-#include "org/allbinary/graphics/form/ItemIndexDx.h"
-#endif
 
 typedef struct ScrollCurrentSelectionForm ScrollCurrentSelectionForm;
 struct ScrollCurrentSelectionForm {
@@ -209,6 +200,16 @@ void ScrollCurrentSelectionForm_paint(ScrollCurrentSelectionForm* this, Graphics
 void ScrollCurrentSelectionForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScrollCurrentSelectionForm_register(void);
+
+#if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
+#include "org/allbinary/graphics/form/ItemIndexDx.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_SCROLLCURRENTSELECTIONFORM_H

@@ -406,4 +406,5 @@ void MultiPlayerGameLayer_staticInit(void);
 void MultiPlayerGameLayer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MULTIPLAYER_LAYER_MULTIPLAYERGAMELAYER_H

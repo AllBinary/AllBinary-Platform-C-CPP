@@ -40,6 +40,7 @@ static inline Sprite* SpriteFactoryInterface_createSprite(void* this, Image* ima
     return ((__typeof__(((SpriteFactoryInterface*) nullptr)->createSprite)) java_method_of(this, "createSprite"))(this, image, frameWidth, frameHeight);
 }
 
+
 #if __has_include("javax/microedition/lcdui/game/Sprite.h")
 #include "javax/microedition/lcdui/game/Sprite.h"
 #endif

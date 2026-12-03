@@ -83,9 +83,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/GameMidlet.h"
+        #if __has_include("org/allbinary/game/midlet/GameMidlet.h")
+#include "org/allbinary/game/midlet/GameMidlet.h"
+#elif __has_include("GameMidlet.h")
+#include "GameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoRunnable.h")
 #include "org/allbinary/game/midlet/DemoRunnable.h"
+#elif __has_include("DemoRunnable.h")
+#include "DemoRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/CreateGameRunnable.h")
 #include "org/allbinary/game/midlet/CreateGameRunnable.h"
+#elif __has_include("CreateGameRunnable.h")
+#include "CreateGameRunnable.h"
+#endif
 
 
 DemoGameMidlet::DemoGameMidlet(ClientInformationFactory* clientInformationFactory) : GameMidlet(clientInformationFactory){
@@ -117,7 +129,6 @@ DemoGameMidlet::DemoGameMidlet(ClientInformationFactory* clientInformationFactor
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -129,7 +140,6 @@ DemoGameMidlet::DemoGameMidlet(ClientInformationFactory* clientInformationFactor
                         
                         
                         return false;
-    
 
                         }
                             
@@ -144,7 +154,6 @@ DemoGameMidlet::DemoGameMidlet(ClientInformationFactory* clientInformationFactor
                         
                         
                         return 1;
-    
 }
 
 
@@ -160,7 +169,6 @@ this->logUtil->putF(this->commonStrings->NOT_IMPLEMENTED, this, this->commonStri
                         
                         
                         return NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE;
-    
 }
 
 
@@ -185,7 +193,6 @@ this->logUtil->putF(this->commonStrings->NOT_IMPLEMENTED, this, this->commonStri
                         
                         
                         return this->createGameCanvasRunnable(this->createGameLayerManager());;
-    
 }
 
 
@@ -247,7 +254,6 @@ this->logUtil->putF(this->commonStrings->END, this, CREATE_GAME);
                         
                         
                         return true;
-    
 }
 
 

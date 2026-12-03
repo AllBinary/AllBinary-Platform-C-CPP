@@ -33,16 +33,7 @@ typedef struct VectorRotationAnimation VectorRotationAnimation;
 typedef struct Animation Animation;
 typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/animation/VectorExplosionGenerator.h")
-#include "org/allbinary/animation/VectorExplosionGenerator.h"
-#endif
-#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
-#include "org/allbinary/animation/AnimationBehaviorFactory.h"
-#endif
 
 typedef struct VectorExplosionAnimationFactory VectorExplosionAnimationFactory;
 struct VectorExplosionAnimationFactory {
@@ -66,6 +57,16 @@ Animation* VectorExplosionAnimationFactory_getInstanceAnimation(VectorExplosionA
 void VectorExplosionAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VectorExplosionAnimationFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorExplosionGenerator.h")
+#include "org/allbinary/animation/VectorExplosionGenerator.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
+#include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_VECTOREXPLOSIONANIMATIONFACTORY_H

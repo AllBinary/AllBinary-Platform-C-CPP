@@ -67,6 +67,7 @@ void BufferedWriterUtil_register(void) {
     }
     registered = true;
     java_register_class("BufferedWriterUtil", nullptr);
+    java_register_method("BufferedWriterUtil", "<new>", (void*) BufferedWriterUtil_new);
     java_register_method("BufferedWriterUtil", "overwrite", (void*) BufferedWriterUtil_overwrite3_1);
     java_register_method("BufferedWriterUtil", "overwrite@3_1", (void*) BufferedWriterUtil_overwrite3_1);
     java_register_method("BufferedWriterUtil", "overwrite@3_2", (void*) BufferedWriterUtil_overwrite3_2);

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+        #if __has_include("org/allbinary/game/physics/velocity/VelocityBehaviorBase.h")
+#include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+#elif __has_include("VelocityBehaviorBase.h")
+#include "VelocityBehaviorBase.h"
+#endif
 
 
 NoDragVelocityBehavior::NoDragVelocityBehavior() {

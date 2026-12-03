@@ -74,9 +74,16 @@ class JSONObject;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ShapeTypeFactory;
+        #if !__has_include("org/allbinary/animation/ShapeTypeFactory.h") && __has_include("ShapeTypeFactory.h")
+#include "ShapeTypeFactory.h"
+#else
+class ShapeTypeFactory;
+#endif
+#if !__has_include("org/allbinary/animation/ShapeType.h") && __has_include("ShapeType.h")
+#include "ShapeType.h"
+#else
 class ShapeType;
-class Number;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -234,9 +241,6 @@ class SVGAsJSONSimpleLoader
 #endif
 #if __has_include("org/allbinary/animation/ShapeType.h")
 #include "org/allbinary/animation/ShapeType.h"
-#endif
-#if __has_include("org/allbinary/animation/Number.h")
-#include "org/allbinary/animation/Number.h"
 #endif
 
         #endif

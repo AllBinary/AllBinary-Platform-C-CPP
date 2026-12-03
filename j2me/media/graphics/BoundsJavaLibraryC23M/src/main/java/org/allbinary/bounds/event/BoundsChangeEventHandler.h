@@ -82,6 +82,7 @@ void BoundsChangeEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BoundsChangeEventHandler_register(void);
 
+
 #if __has_include("org/allbinary/logic/util/event/handler/BasicEventHandler.h")
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
 #endif

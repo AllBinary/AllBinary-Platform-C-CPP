@@ -80,7 +80,6 @@ this->CRASH_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -crashFri
                         
                         
                         return this->TIRE_FRICTION_NOMINATOR;
-    
 }
 
 
@@ -92,7 +91,6 @@ this->CRASH_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -crashFri
                         
                         
                         return this->BRAKE_FRICTION_NOMINATOR;
-    
 }
 
 
@@ -104,7 +102,6 @@ this->CRASH_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -crashFri
                         
                         
                         return this->AIR_FRICTION_NOMINATOR;
-    
 }
 
 
@@ -116,7 +113,6 @@ this->CRASH_FRICTION_NOMINATOR= FrictionData::getFrictionDenominator() -crashFri
                         
                         
                         return this->CRASH_FRICTION_NOMINATOR;
-    
 }
 
 

@@ -65,4 +65,5 @@ void SpecialRightGameInputInterfaceProcessor_staticInit(void);
 void SpecialRightGameInputInterfaceProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALRIGHTGAMEINPUTINTERFACEPROCESSOR_H

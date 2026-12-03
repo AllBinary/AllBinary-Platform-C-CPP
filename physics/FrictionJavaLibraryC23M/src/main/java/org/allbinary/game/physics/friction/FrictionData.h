@@ -45,4 +45,5 @@ void FrictionData_staticInit(void);
 void FrictionData_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PHYSICS_FRICTION_FRICTIONDATA_H

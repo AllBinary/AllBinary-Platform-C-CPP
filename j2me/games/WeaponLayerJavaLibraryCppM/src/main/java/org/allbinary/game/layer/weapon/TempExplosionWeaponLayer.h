@@ -65,6 +65,7 @@ public: TempExplosionWeaponLayer(std::string name, Movement* movement, Animation
             
     public: void processTick(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

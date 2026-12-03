@@ -495,11 +495,11 @@ void GameInputMappingCanvas_close(GameInputMappingCanvas* this) {
 
 
 void GameInputMappingCanvas_initCommands(GameInputMappingCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
-        MyCanvas_addCommand(this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
-        MyCanvas_addCommand(this, (GameInputMappingCanvas_staticInit(), GameInputMappingCanvas_DEFAULT));
-        MyCanvas_addCommand(this, (GameInputMappingInstructionsCanvas_staticInit(), GameInputMappingInstructionsCanvas_DISPLAY));
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_removeAllCommands((void*) this);
+        MyCanvas_addCommand((void*) this, GameCommandsFactory_getInstance()->CLOSE_AND_SHOW_GAME_CANVAS);
+        MyCanvas_addCommand((void*) this, (GameInputMappingCanvas_staticInit(), GameInputMappingCanvas_DEFAULT));
+        MyCanvas_addCommand((void*) this, (GameInputMappingInstructionsCanvas_staticInit(), GameInputMappingInstructionsCanvas_DISPLAY));
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 
@@ -509,12 +509,12 @@ void GameInputMappingCanvas_keyPressed(GameInputMappingCanvas* this, int32_t key
 
 
 void GameInputMappingCanvas_keyReleased(GameInputMappingCanvas* this, int32_t keyCode) {
-        GameCommandCanvas_keyReleasedByDevice(this, keyCode, 0);
+        GameCommandCanvas_keyReleasedByDevice((void*) this, keyCode, 0);
 }
 
 
 void GameInputMappingCanvas_keyRepeated(GameInputMappingCanvas* this, int32_t keyCode) {
-        GameCommandCanvas_keyRepeatedByDevice(this, keyCode, 0);
+        GameCommandCanvas_keyRepeatedByDevice((void*) this, keyCode, 0);
 }
 
 

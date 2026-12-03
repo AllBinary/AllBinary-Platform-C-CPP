@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicUserRole BasicUserRole;
-#if __has_include("org/allbinary/business/user/role/BasicUserRole.h")
-#include "org/allbinary/business/user/role/BasicUserRole.h"
-#endif
 
 typedef struct BasicUserRoleFactory BasicUserRoleFactory;
 struct BasicUserRoleFactory {
@@ -64,6 +61,10 @@ BasicUserRoleFactory* BasicUserRoleFactory_getInstance(void);
 void BasicUserRoleFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicUserRoleFactory_register(void);
+
+#if __has_include("org/allbinary/business/user/role/BasicUserRole.h")
+#include "org/allbinary/business/user/role/BasicUserRole.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_BUSINESS_USER_ROLE_BASICUSERROLEFACTORY_H

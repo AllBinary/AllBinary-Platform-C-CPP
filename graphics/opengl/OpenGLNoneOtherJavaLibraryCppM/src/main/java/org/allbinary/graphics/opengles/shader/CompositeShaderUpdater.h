@@ -78,6 +78,8 @@ public: CompositeShaderUpdater(std::vector<std::string> uniformBlockArray, std::
 
     public: void onSurfaceDestroyed(GL10* gl);
 
+
+    public: using ShaderUpdater::onSurfaceCreated;
 };
 
             

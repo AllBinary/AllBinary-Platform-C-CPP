@@ -69,6 +69,7 @@ class LeftOrientationInputToGameKeyEventAction: public GameKeyCompleteMotionGest
 
 private: LeftOrientationInputToGameKeyEventAction();
 
+
 };
 
             

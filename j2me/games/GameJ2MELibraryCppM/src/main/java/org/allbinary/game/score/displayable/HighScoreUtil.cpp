@@ -162,7 +162,6 @@ this->highScoresFactoryInterface->fetchHighScores(this->gameInfo, this);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -175,7 +174,7 @@ this->highScoresFactoryInterface->fetchHighScores(this->gameInfo, this);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

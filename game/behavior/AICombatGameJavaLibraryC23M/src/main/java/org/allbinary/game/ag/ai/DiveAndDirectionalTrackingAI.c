@@ -184,9 +184,9 @@ void DiveAndDirectionalTrackingAI_init(DiveAndDirectionalTrackingAI* this, AllBi
         DiveAndDirectionalTrackingAI_initFields(this);
         this->aiVistor = visitor;
         this->artificialIntelligenceInterface = artificialIntelligenceInterface;
-        DirectionalCompositeInterface* directionalCompositeInterface = ((DirectionalCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        DirectionalCompositeInterface* directionalCompositeInterface = ((DirectionalCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         this->directionalInterface = DirectionalCompositeInterface_getDirectionalInterface(directionalCompositeInterface);
-        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface(this));
+        VelocityInterfaceCompositeInterface* velocityInterfaceCompositeInterface = ((VelocityInterfaceCompositeInterface*) BasicAI_getOwnerLayerInterface((void*) this));
         this->velocityInterface = VelocityInterfaceCompositeInterface_getVelocityProperties(velocityInterfaceCompositeInterface);
         BasicEventHandler_addListenerInterface(DestroyedEventHandler_getInstance(), this);
         DiveAndDirectionalTrackingAI_initMethod(this);
@@ -230,7 +230,7 @@ static void DiveAndDirectionalTrackingAI_target(DiveAndDirectionalTrackingAI* th
         TrackingEvent* lastTrackingEvent = ((TrackingEvent*) BasicArrayList_removeAt(this->list, 0));
         this->lastTrackingLayerInterface = TrackingEvent_getLayerInterface(lastTrackingEvent);
         AllBinaryLayer* layerInterface = this->lastTrackingLayerInterface;
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         Group** groupArray = AllBinaryLayer_getGroupInterface(layerInterface);
         Group** ownerGroupArray = AllBinaryLayer_getGroupInterface(ownerLayerInterface);
         if (groupArray == ownerGroupArray) {
@@ -271,7 +271,7 @@ static void DiveAndDirectionalTrackingAI_target(DiveAndDirectionalTrackingAI* th
 
 // throws Exception
 static void DiveAndDirectionalTrackingAI_verticalTargeting(DiveAndDirectionalTrackingAI* this, int32_t x) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         if (AllBinaryLayer_getXP(ownerLayerInterface) < x) {
             DiveAndDirectionalTrackingAI_moveRight(this);
         }
@@ -286,7 +286,7 @@ static void DiveAndDirectionalTrackingAI_verticalTargeting(DiveAndDirectionalTra
 
 // throws Exception
 static void DiveAndDirectionalTrackingAI_horizontalTargeting(DiveAndDirectionalTrackingAI* this, int32_t y) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         if (AllBinaryLayer_getYP(ownerLayerInterface) < y) {
             DiveAndDirectionalTrackingAI_moveDown(this);
         }
@@ -362,25 +362,25 @@ static void DiveAndDirectionalTrackingAI_drop(DiveAndDirectionalTrackingAI* this
 
 static bool DiveAndDirectionalTrackingAI_isBeyondTarget(DiveAndDirectionalTrackingAI* this) {
         if (this->directionOfTarget == this->directionFactory->DOWN) {
-            if (AllBinaryLayer_getYP(BasicAI_getOwnerLayerInterface(this)) > AllBinaryLayer_getYP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
+            if (AllBinaryLayer_getYP(BasicAI_getOwnerLayerInterface((void*) this)) > AllBinaryLayer_getYP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
                 return true;
             } else {
                 return false;
             }
         } else if (this->directionOfTarget == this->directionFactory->UP) {
-            if (AllBinaryLayer_getYP(BasicAI_getOwnerLayerInterface(this)) < AllBinaryLayer_getYP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
+            if (AllBinaryLayer_getYP(BasicAI_getOwnerLayerInterface((void*) this)) < AllBinaryLayer_getYP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
                 return true;
             } else {
                 return false;
             }
         } else if (this->directionOfTarget == this->directionFactory->RIGHT) {
-            if (AllBinaryLayer_getXP(BasicAI_getOwnerLayerInterface(this)) > AllBinaryLayer_getXP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
+            if (AllBinaryLayer_getXP(BasicAI_getOwnerLayerInterface((void*) this)) > AllBinaryLayer_getXP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
                 return true;
             } else {
                 return false;
             }
         } else if (this->directionOfTarget == this->directionFactory->LEFT) {
-            if (AllBinaryLayer_getXP(BasicAI_getOwnerLayerInterface(this)) < AllBinaryLayer_getXP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
+            if (AllBinaryLayer_getXP(BasicAI_getOwnerLayerInterface((void*) this)) < AllBinaryLayer_getXP(this->lastTrackingLayerInterface) + this->MIN_DISTANCE) {
                 return true;
             } else {
                 return false;
@@ -402,7 +402,7 @@ void DiveAndDirectionalTrackingAI_onMovement(DiveAndDirectionalTrackingAI* this,
 
 
 void DiveAndDirectionalTrackingAI_onDestroyed(DiveAndDirectionalTrackingAI* this, DestroyedEvent* destroyedEvent) {
-        if (BasicAI_getOwnerLayerInterface(this) == DestroyedEvent_getLayerInterface(destroyedEvent)) {
+        if (BasicAI_getOwnerLayerInterface((void*) this) == DestroyedEvent_getLayerInterface(destroyedEvent)) {
             BasicEventHandler_removeListener(TrackingEventHandler_getInstance(), this);
             DestroyedEventHandler_removeListener(DestroyedEventHandler_getInstance(), this);
         }
@@ -420,13 +420,13 @@ void DiveAndDirectionalTrackingAI_setLastDirection(DiveAndDirectionalTrackingAI*
 
 void DiveAndDirectionalTrackingAI_setLastKey(DiveAndDirectionalTrackingAI* this, int32_t lastKey) {
         BasicAI_setLastKey((&this->base), lastKey);
-        if (BasicAI_getLastKey(this) == (Canvas_staticInit(), Canvas_LEFT)) {
+        if (BasicAI_getLastKey((void*) this) == (Canvas_staticInit(), Canvas_LEFT)) {
             this->lastDirection = DirectionFactory_getInstance()->LEFT;
-        } else if (BasicAI_getLastKey(this) == (Canvas_staticInit(), Canvas_DOWN)) {
+        } else if (BasicAI_getLastKey((void*) this) == (Canvas_staticInit(), Canvas_DOWN)) {
             this->lastDirection = DirectionFactory_getInstance()->DOWN;
-        } else if (BasicAI_getLastKey(this) == (Canvas_staticInit(), Canvas_UP)) {
+        } else if (BasicAI_getLastKey((void*) this) == (Canvas_staticInit(), Canvas_UP)) {
             this->lastDirection = DirectionFactory_getInstance()->UP;
-        } else if (BasicAI_getLastKey(this) == (Canvas_staticInit(), Canvas_RIGHT)) {
+        } else if (BasicAI_getLastKey((void*) this) == (Canvas_staticInit(), Canvas_RIGHT)) {
             this->lastDirection = DirectionFactory_getInstance()->RIGHT;
         }
 }

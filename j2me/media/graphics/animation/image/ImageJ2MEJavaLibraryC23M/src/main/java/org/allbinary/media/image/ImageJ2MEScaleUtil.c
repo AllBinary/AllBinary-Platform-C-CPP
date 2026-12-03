@@ -25,6 +25,7 @@ void ImageJ2MEScaleUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageJ2MEScaleUtil", nullptr);
+    java_register_method("ImageJ2MEScaleUtil", "<new>", (void*) ImageJ2MEScaleUtil_new);
     java_register_method("ImageJ2MEScaleUtil", "scaleArray", (void*) ImageJ2MEScaleUtil_scaleArray);
     java_register_method("ImageJ2MEScaleUtil", "scale", (void*) ImageJ2MEScaleUtil_scale);
 }

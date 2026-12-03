@@ -73,7 +73,7 @@ LocalPlayerInputIdFactory::LocalPlayerInputIdFactory() : logUtil(LogUtil::getIns
 
 
 
-
+        
                         for (
     int32_t index = this->deviceIdToplayerId.size() -1;index >= 0; index--)
         {
@@ -92,7 +92,6 @@ this->deviceIdToplayerId[index]=  -1;
                         
                         
                         return LocalPlayerInputIdFactory::instance;
-    
 }
 
 
@@ -104,7 +103,6 @@ this->deviceIdToplayerId[index]=  -1;
                         
                         
                         return this->playerIdToDeviceId[playerInputId];
-    
 }
 
 
@@ -130,7 +128,6 @@ this->deviceIdToplayerId[index]=  -1;
                         
                         
                         return playerInputId;
-    
 
                                     }
                                 
@@ -141,7 +138,7 @@ this->deviceIdToplayerId[index]=  -1;
                             
 
 
-
+        
                         for (
     index= this->totalDevicesMapped -1; index >= 0; index--)
         {
@@ -156,7 +153,6 @@ this->deviceIdToplayerId[index]=  -1;
                         
                         
                         return index;
-    
 
                                     }
                                 
@@ -197,7 +193,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Added Devic
                         
                         
                         return index;
-    
 }
 
 
@@ -208,7 +203,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Added Devic
 
 
 
-
+        
                         for (
     int32_t index = this->totalDevicesMapped -1;index >= 0; index--)
         {
@@ -230,7 +225,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Added Devic
                         
                         
                         return total;
-    
 }
 
 
@@ -242,7 +236,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Added Devic
                         
                         
                         return this->playersInPlay[playerInputId];
-    
 }
 
 
@@ -270,7 +263,6 @@ this->playersInPlay[playerInputId]= false;
                         
                         
                         return this->playersInPlay;
-    
 }
 
 

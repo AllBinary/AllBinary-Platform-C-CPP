@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/sequence/SequenceAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/sequence/SequenceAI.h")
+#include "org/allbinary/game/ag/ai/sequence/SequenceAI.h"
+#elif __has_include("SequenceAI.h")
+#include "SequenceAI.h"
+#endif
 
 
 ComboSequenceAI::ComboSequenceAI(std::vector<ArtificialIntelligenceInterface*> artificialIntelligenceInterface, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : SequenceAI(artificialIntelligenceInterface, ownerLayerInterface, gameInput){
@@ -93,7 +97,7 @@ ComboSequenceAI::ComboSequenceAI(std::vector<ArtificialIntelligenceInterface*> a
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

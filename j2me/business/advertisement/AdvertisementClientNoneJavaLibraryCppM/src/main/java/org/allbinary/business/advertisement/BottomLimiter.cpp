@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/advertisement/GameAdStateFactory.h"
+        #if __has_include("org/allbinary/business/advertisement/GameAdStateFactory.h")
+#include "org/allbinary/business/advertisement/GameAdStateFactory.h"
+#elif __has_include("GameAdStateFactory.h")
+#include "GameAdStateFactory.h"
+#endif
 
 auto BottomLimiter::instance_owner() -> BottomLimiter* { static std::unique_ptr<BottomLimiter> value(new BottomLimiter()); return value.get(); }
 BottomLimiter* BottomLimiter::instance = BottomLimiter::instance_owner();
@@ -73,7 +77,6 @@ BottomLimiter* BottomLimiter::instance = BottomLimiter::instance_owner();
                         
                         
                         return BottomLimiter::instance;
-    
 }
 
 
@@ -124,7 +127,6 @@ this->bottom= displayInfo->getLastHeight() -this->deltaY;
                         
                         
                         return this->deltaY;
-    
 }
 
 
@@ -136,7 +138,6 @@ this->bottom= displayInfo->getLastHeight() -this->deltaY;
                         
                         
                         return this->bottom;
-    
 }
 
 

@@ -86,7 +86,6 @@ Object* RightTrackballInputToGameKeyEventAction::instance = NullUtil::getInstanc
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(RightTrackballInputToGameKeyEventAction::instance);
-    
 }
 
 

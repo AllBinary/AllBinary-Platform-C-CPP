@@ -51,8 +51,16 @@ class JsProperty;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ArrayUtil;
+        #if !__has_include("org/allbinary/util/ArrayUtil.h") && __has_include("ArrayUtil.h")
+#include "ArrayUtil.h"
+#else
+class ArrayUtil;
+#endif
+#if !__has_include("org/allbinary/util/BasicArrayListS.h") && __has_include("BasicArrayListS.h")
+#include "BasicArrayListS.h"
+#else
 class BasicArrayListS;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

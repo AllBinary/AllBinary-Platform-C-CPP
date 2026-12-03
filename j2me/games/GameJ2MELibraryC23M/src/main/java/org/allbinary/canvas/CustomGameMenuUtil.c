@@ -23,6 +23,7 @@ void CustomGameMenuUtil_register(void) {
     }
     registered = true;
     java_register_class("CustomGameMenuUtil", nullptr);
+    java_register_method("CustomGameMenuUtil", "<new>", (void*) CustomGameMenuUtil_new);
 }
 
 void CustomGameMenuUtil_init(CustomGameMenuUtil* this) {

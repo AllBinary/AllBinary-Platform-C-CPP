@@ -172,6 +172,7 @@ void SimultaneousCompoundRotationAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SimultaneousCompoundRotationAnimation_register(void);
 
+
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"
 #endif

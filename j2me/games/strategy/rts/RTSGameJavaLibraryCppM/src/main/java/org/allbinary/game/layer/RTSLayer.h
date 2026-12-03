@@ -105,15 +105,51 @@ class ViewPositionBase;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/RTSInterface.h"
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#if !__has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h") && __has_include("RTSLayer2LogHelper.h")
+#include "RTSLayer2LogHelper.h"
+#else
 class RTSLayer2LogHelper;
+#endif
+#if !__has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h") && __has_include("GeographicMapCellPositionAreaBase.h")
+#include "GeographicMapCellPositionAreaBase.h"
+#else
 class GeographicMapCellPositionAreaBase;
+#endif
+#if !__has_include("org/allbinary/game/layer/GeographicMapCellPositionArea.h") && __has_include("GeographicMapCellPositionArea.h")
+#include "GeographicMapCellPositionArea.h"
+#else
 class GeographicMapCellPositionArea;
+#endif
+#if !__has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h") && __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#else
 class AllBinaryTiledLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h") && __has_include("AllBinaryGameLayerManager.h")
+#include "AllBinaryGameLayerManager.h"
+#else
 class AllBinaryGameLayerManager;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h") && __has_include("RTSPlayerLayerInterface.h")
+#include "RTSPlayerLayerInterface.h"
+#else
 class RTSPlayerLayerInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSLayerUtil.h") && __has_include("RTSLayerUtil.h")
+#include "RTSLayerUtil.h"
+#else
 class RTSLayerUtil;
+#endif
+#if !__has_include("org/allbinary/game/layer/WaypointBehaviorBase.h") && __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#else
 class WaypointBehaviorBase;
+#endif
+#if !__has_include("org/allbinary/game/layer/SelectionHudPaintable.h") && __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#else
 class SelectionHudPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -406,6 +442,11 @@ class RTSLayer: public MultiPlayerGameLayer, public virtual TickableInterface, p
     public: void setFrame(int32_t index);
 
     public: void setRotationAnimationInterface(RotationAnimation* rotationAnimationInterface);
+
+    public: using MultiPlayerGameLayer::getName;
+    public: std::string getName() override { return MultiPlayerGameLayer::getName(); } //inherited interface method
+    public: using MultiPlayerGameLayer::getGroupInterface;
+    public: std::vector<Group*> getGroupInterface() override { return MultiPlayerGameLayer::getGroupInterface(); } //inherited interface method
 
 };
 

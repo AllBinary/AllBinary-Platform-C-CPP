@@ -24,6 +24,7 @@ void DomData_register(void) {
     }
     registered = true;
     java_register_class("DomData", nullptr);
+    java_register_method("DomData", "<new>", (void*) DomData_new);
 }
 
 

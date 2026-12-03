@@ -31,12 +31,6 @@ typedef struct AbPath AbPath;
 typedef struct FilePathData FilePathData;
 typedef struct StringUtil StringUtil;
 typedef struct StringValidationUtil StringValidationUtil;
-#if __has_include("org/allbinary/logic/io/file/FilePathData.h")
-#include "org/allbinary/logic/io/file/FilePathData.h"
-#endif
-#if __has_include("org/allbinary/logic/io/path/AbPathData.h")
-#include "org/allbinary/logic/io/path/AbPathData.h"
-#endif
 
 //Used to correct user input for paths
 typedef struct PathUtil PathUtil;
@@ -79,6 +73,13 @@ AbPath* PathUtil_removeNameFromPath(PathUtil* this, const char* path);
 void PathUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PathUtil_register(void);
+
+#if __has_include("org/allbinary/logic/io/file/FilePathData.h")
+#include "org/allbinary/logic/io/file/FilePathData.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/AbPathData.h")
+#include "org/allbinary/logic/io/path/AbPathData.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_PATH_PATHUTIL_H

@@ -39,4 +39,5 @@ static inline const char* NamedInterface_getName(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_LAYER_NAMEDINTERFACE_H

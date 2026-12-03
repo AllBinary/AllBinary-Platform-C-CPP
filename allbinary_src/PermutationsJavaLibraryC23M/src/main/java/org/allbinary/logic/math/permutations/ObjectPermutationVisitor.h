@@ -16,9 +16,6 @@ typedef struct NullUtil NullUtil;
 typedef struct StringMaker StringMaker;
 typedef struct Visitor Visitor;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/logic/string/StringMaker.h")
-#include "org/allbinary/logic/string/StringMaker.h"
-#endif
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "java/lang/System.h"
 
@@ -49,6 +46,10 @@ void ObjectPermutationVisitor_print3(ObjectPermutationVisitor* this, void** data
 void ObjectPermutationVisitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ObjectPermutationVisitor_register(void);
+
+#if __has_include("org/allbinary/logic/string/StringMaker.h")
+#include "org/allbinary/logic/string/StringMaker.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_MATH_PERMUTATIONS_OBJECTPERMUTATIONVISITOR_H

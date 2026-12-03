@@ -157,4 +157,5 @@ void SpecialAnimation_staticInit(void);
 void SpecialAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_SPECIAL_SPECIALANIMATION_H

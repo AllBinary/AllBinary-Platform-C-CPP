@@ -57,4 +57,5 @@ void DrawStringUtil_staticInit(void);
 void DrawStringUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DRAW_DRAWSTRINGUTIL_H

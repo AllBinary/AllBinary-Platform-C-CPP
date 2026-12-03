@@ -94,6 +94,7 @@ public: CollidableCompositeLayer(std::string name, Rectangle* layerInfo, ViewPos
 
     public: std::string toString();
 
+
 };
 
             

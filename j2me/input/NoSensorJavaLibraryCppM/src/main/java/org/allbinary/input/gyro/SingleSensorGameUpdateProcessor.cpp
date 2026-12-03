@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+        #if __has_include("org/allbinary/input/gyro/SensorGameUpdateProcessor.h")
+#include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+#elif __has_include("SensorGameUpdateProcessor.h")
+#include "SensorGameUpdateProcessor.h"
+#endif
 
 
 SingleSensorGameUpdateProcessor::SingleSensorGameUpdateProcessor() {

@@ -58,7 +58,11 @@ class IndexedAnimation;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AnimationFrameToImageUtil;
+        #if !__has_include("org/allbinary/image/AnimationFrameToImageUtil.h") && __has_include("AnimationFrameToImageUtil.h")
+#include "AnimationFrameToImageUtil.h"
+#else
+class AnimationFrameToImageUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

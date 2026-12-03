@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickupProcessorInterface.h")
+#include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
+#elif __has_include("PickupProcessorInterface.h")
+#include "PickupProcessorInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#elif __has_include("PickedUpLayerInterface.h")
+#include "PickedUpLayerInterface.h"
+#endif
 
 //Interface - declared in the header
 

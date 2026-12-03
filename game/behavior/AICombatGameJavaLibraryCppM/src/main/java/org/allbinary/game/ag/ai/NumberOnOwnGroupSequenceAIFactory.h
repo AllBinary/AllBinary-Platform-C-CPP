@@ -67,8 +67,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NumberInSameGroupSequence;
+        #if !__has_include("org/allbinary/game/ag/ai/NumberInSameGroupSequence.h") && __has_include("NumberInSameGroupSequence.h")
+#include "NumberInSameGroupSequence.h"
+#else
+class NumberInSameGroupSequence;
+#endif
+#if !__has_include("org/allbinary/game/ag/ai/NumberOnOwnGroupSequenceAI.h") && __has_include("NumberOnOwnGroupSequenceAI.h")
+#include "NumberOnOwnGroupSequenceAI.h"
+#else
 class NumberOnOwnGroupSequenceAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

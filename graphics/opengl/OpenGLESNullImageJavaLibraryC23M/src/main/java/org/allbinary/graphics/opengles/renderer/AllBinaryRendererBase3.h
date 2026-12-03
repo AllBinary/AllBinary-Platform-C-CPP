@@ -30,9 +30,6 @@ typedef struct Image Image;
 typedef struct OpenGLESImage OpenGLESImage;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct AllBinaryRendererBase3 AllBinaryRendererBase3;
 struct AllBinaryRendererBase3 {
@@ -50,6 +47,10 @@ void AllBinaryRendererBase3_add(AllBinaryRendererBase3* this, Image* image);
 void AllBinaryRendererBase3_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryRendererBase3_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_RENDERER_ALLBINARYRENDERERBASE3_H

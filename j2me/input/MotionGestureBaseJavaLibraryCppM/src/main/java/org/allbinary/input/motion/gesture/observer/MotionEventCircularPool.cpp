@@ -68,8 +68,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/observer/MotionEventFactory.h"
+        #if __has_include("org/allbinary/input/motion/gesture/observer/MotionEventFactory.h")
+#include "org/allbinary/input/motion/gesture/observer/MotionEventFactory.h"
+#elif __has_include("MotionEventFactory.h")
+#include "MotionEventFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+#elif __has_include("MotionGestureEvent.h")
+#include "MotionGestureEvent.h"
+#endif
 
 
     auto MotionEventCircularPool::createPool(int32_t id) -> MotionEventCircularPool*{
@@ -80,7 +88,6 @@
                         
                         
                         return new MotionEventCircularPool(id);
-    
 }
 
 
@@ -101,7 +108,6 @@ this->eventPool->initAllBinaryEventCircularPool(new MotionEventFactory(this->eve
                         
                         
                         return dynamic_cast<MotionGestureEvent*>(this->eventPool->getInstance(motionGestureInput->getId() -this->MIN));
-    
 }
 
 

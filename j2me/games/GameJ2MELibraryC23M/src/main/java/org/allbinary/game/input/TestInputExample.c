@@ -28,6 +28,7 @@ void TestInputExample_register(void) {
     }
     registered = true;
     java_register_class("TestInputExample", nullptr);
+    java_register_method("TestInputExample", "<new>", (void*) TestInputExample_new);
     java_register_method("TestInputExample", "up", (void*) TestInputExample_up);
     java_register_method("TestInputExample", "down", (void*) TestInputExample_down);
     java_register_method("TestInputExample", "left", (void*) TestInputExample_left);

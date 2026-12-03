@@ -103,7 +103,7 @@ void GeographicMapCellPositionEventHandler_fireEvent(GeographicMapCellPositionEv
                 MiniMapLayer* miniMapLayer = ((MiniMapLayer*) BasicArrayList_get(this->list, index));
                 MiniMapLayer_onGeographicMapCellPositionEvent(miniMapLayer, ((GeographicMapCellPositionEvent*) eventObject));
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                LogUtil_put(this->base.logUtil, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
         BasicEventHandler_fireEvent((&this->base), eventObject);
@@ -119,7 +119,7 @@ void GeographicMapCellPositionEventHandler_fireRemoveEvent(GeographicMapCellPosi
                 MiniMapLayer* miniMapLayer = ((MiniMapLayer*) BasicArrayList_get(this->list, index));
                 MiniMapLayer_onRemoveGeographicMapCellPositionEvent(miniMapLayer, ((GeographicMapCellPositionEvent*) eventObject));
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                LogUtil_put(this->base.logUtil, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
         EventListenerInterface* eventListenerInterface = nullptr;
@@ -131,7 +131,7 @@ void GeographicMapCellPositionEventHandler_fireRemoveEvent(GeographicMapCellPosi
                 geographicMapCellPositionEventListenerInterface = (((GeographicMapCellPositionEventListenerInterface*) eventListenerInterface));
                 GeographicMapCellPositionEventListenerInterface_onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEventListenerInterface, ((GeographicMapCellPositionEvent*) eventObject));
             } JAVA_CATCH(Exception, e) {
-                JAVA_CALL(this->base.logUtil, put, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
+                LogUtil_put(this->base.logUtil, this->base.commonStrings->EXCEPTION, this, EventStrings_getInstance()->FIRE_EVENT, e);
             } JAVA_END_TRY;
         }
 }

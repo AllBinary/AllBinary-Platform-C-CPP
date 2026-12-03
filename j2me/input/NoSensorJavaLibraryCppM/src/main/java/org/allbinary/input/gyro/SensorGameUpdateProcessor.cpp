@@ -81,7 +81,6 @@ this->inputSensor= inputSensor;
                         
                         
                         return this->inputSensor;
-    
 }
 
 
@@ -109,7 +108,6 @@ this->inputSensor= inputSensor;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -121,7 +119,6 @@ this->inputSensor= inputSensor;
                         
                         
                         return true;
-    
 
                         }
                             

@@ -29,12 +29,6 @@ typedef struct PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFact
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
-#include "org/allbinary/util/BasicArrayListUtil.h"
-#endif
 
 typedef struct DropLayerFactory DropLayerFactory;
 struct DropLayerFactory {
@@ -64,6 +58,13 @@ BasicArrayList* DropLayerFactory_getList(DropLayerFactory* this);
 void DropLayerFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DropLayerFactory_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
 
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"

@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GraphicsFeature GraphicsFeature;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/game/configuration/feature/GraphicsFeature.h")
-#include "org/allbinary/game/configuration/feature/GraphicsFeature.h"
-#endif
 
 typedef struct GraphicsFeatureFactory GraphicsFeatureFactory;
 struct GraphicsFeatureFactory {
@@ -56,6 +53,10 @@ void GraphicsFeatureFactory_init(GraphicsFeatureFactory* this);
 void GraphicsFeatureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GraphicsFeatureFactory_register(void);
+
+#if __has_include("org/allbinary/game/configuration/feature/GraphicsFeature.h")
+#include "org/allbinary/game/configuration/feature/GraphicsFeature.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GRAPHICSFEATUREFACTORY_H

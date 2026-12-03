@@ -44,6 +44,7 @@ void LicenseCheckRunnableFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LicenseCheckRunnableFactory_register(void);
 
+
 #if __has_include("org/allbinary/thread/ABRunnable.h")
 #include "org/allbinary/thread/ABRunnable.h"
 #endif

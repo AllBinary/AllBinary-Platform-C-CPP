@@ -61,4 +61,5 @@ void LifeLayerCircularStaticPool_staticInit(void);
 void LifeLayerCircularStaticPool_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERCIRCULARSTATICPOOL_H

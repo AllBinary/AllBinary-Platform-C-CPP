@@ -127,7 +127,7 @@ RTSFormInput::RTSFormInput(std::vector<Group*> groupInterfaceArray) : logUtil(Lo
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -174,7 +174,6 @@ this->hashtable->put(DirectionFactory::getInstance()->NAME, DirectionFactory::ge
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -197,7 +196,6 @@ this->hashtable->put(DirectionFactory::getInstance()->NAME, DirectionFactory::ge
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -237,7 +235,6 @@ this->setAllBinaryGameLayerManager(dynamic_cast<AllBinaryGameLayerManager*>(laye
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -260,7 +257,6 @@ this->setAllBinaryGameLayerManager(dynamic_cast<AllBinaryGameLayerManager*>(laye
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -273,7 +269,6 @@ this->processStickyGameSpecific(associatedRtsLayer, rtsPlayerLayerInterface, lay
                         
                         
                         return true;
-    
 }
 
 
@@ -298,7 +293,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Point: ")->
                         
                         
                         return scrollSelectionForm->getSelectedItem(point);;
-    
 }
 
 
@@ -317,7 +311,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Point: ")->
                         
                         
                         return scrollSelectionForm->getSelectedIndexForPoint(point);;
-    
 }
 
 
@@ -348,7 +341,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Point: ")->
                         
                         
                         return dynamic_cast<RTSLayer*>(layerInterfaceFactoryInterface->getNextInstance(this->getHashtable(), cellPoint->getX(), cellPoint->getY(), cellPoint->getZ()));
-    
 
                                     }
                                 
@@ -359,7 +351,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Point: ")->
                         
                         
                         return CollidableDestroyableDamageableLayer::getNullInstance();;
-    
 }
 
 
@@ -371,7 +362,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Point: ")->
                         
                         
                         return this->selectedGeographicCellPosition;
-    
 }
 
 
@@ -391,7 +381,6 @@ this->selectedGeographicCellPosition= selectedGeographicCellPosition;
                         
                         
                         return this->stickyItemSelected;
-    
 }
 
 
@@ -409,7 +398,6 @@ this->stickyItemSelected= stickyItemSelected;
                         
                         
                         return this->selectedStickyItem;
-    
 }
 
 
@@ -427,7 +415,6 @@ this->selectedStickyItem= selectedStickyItem;
                         
                         
                         return this->selectedStickyItemIndex;
-    
 }
 
 
@@ -445,7 +432,6 @@ this->selectedStickyItemIndex= selectedStickyItemIndex;
                         
                         
                         return this->hashtable;
-    
 }
 
 

@@ -24,6 +24,7 @@ void RectangleCollisionPointUtil_register(void) {
     }
     registered = true;
     java_register_class("RectangleCollisionPointUtil", nullptr);
+    java_register_method("RectangleCollisionPointUtil", "<new>", (void*) RectangleCollisionPointUtil_new);
 }
 
 

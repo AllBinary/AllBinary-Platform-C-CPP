@@ -27,6 +27,7 @@ void MotionInputMappingEventListener_register(void) {
     }
     registered = true;
     java_register_class("MotionInputMappingEventListener", nullptr);
+    java_register_method("MotionInputMappingEventListener", "<new>", (void*) MotionInputMappingEventListener_new);
     java_register_method("MotionInputMappingEventListener", "onEvent", (void*) MotionInputMappingEventListener_onEvent);
     java_register_method("MotionInputMappingEventListener", "onInputMappingEvent", (void*) MotionInputMappingEventListener_onInputMappingEvent);
 }

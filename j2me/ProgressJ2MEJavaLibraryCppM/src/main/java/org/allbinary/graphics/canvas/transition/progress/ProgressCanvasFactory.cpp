@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+        #if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+#elif __has_include("ProgressCanvas.h")
+#include "ProgressCanvas.h"
+#endif
 
 
 ProgressCanvasFactory::ProgressCanvasFactory() {
@@ -93,7 +97,6 @@ ProgressCanvasFactory::ProgressCanvasFactory() {
                         
                         
                         return dynamic_cast<ProgressCanvas*>(ProgressCanvasFactory::PROGRESS_FORM_SCREEN);
-    
 }
 
 
@@ -105,7 +108,6 @@ ProgressCanvasFactory::ProgressCanvasFactory() {
                         
                         
                         return NullPaintable::getInstance();;
-    
 }
 
 

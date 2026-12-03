@@ -22,6 +22,7 @@ void HighScoresCanvasNoInputProcessorFactory_register(void) {
     }
     registered = true;
     java_register_class("HighScoresCanvasNoInputProcessorFactory", nullptr);
+    java_register_method("HighScoresCanvasNoInputProcessorFactory", "<new>", (void*) HighScoresCanvasNoInputProcessorFactory_new);
     java_register_method("HighScoresCanvasNoInputProcessorFactory", "getInstance", (void*) HighScoresCanvasNoInputProcessorFactory_getInstance);
 }
 

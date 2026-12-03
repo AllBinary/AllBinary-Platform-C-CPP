@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 
 typedef struct CollisionHelper CollisionHelper;
 struct CollisionHelper {
@@ -52,6 +49,10 @@ void CollisionHelper_setOwnerLayerInterface(CollisionHelper* this, AllBinaryLaye
 void CollisionHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollisionHelper_register(void);
+
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"

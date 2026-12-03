@@ -86,6 +86,8 @@ class NullReader: public Reader {
 
     public: void close();
 
+
+    public: using Reader::read;
 };
 
             

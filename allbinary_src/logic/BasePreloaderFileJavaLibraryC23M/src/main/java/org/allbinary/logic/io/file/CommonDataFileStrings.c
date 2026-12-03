@@ -21,6 +21,7 @@ void CommonDataFileStrings_register(void) {
     }
     registered = true;
     java_register_class("CommonDataFileStrings", nullptr);
+    java_register_method("CommonDataFileStrings", "<new>", (void*) CommonDataFileStrings_new);
 }
 
 static void CommonDataFileStrings_initFields(CommonDataFileStrings* this) {

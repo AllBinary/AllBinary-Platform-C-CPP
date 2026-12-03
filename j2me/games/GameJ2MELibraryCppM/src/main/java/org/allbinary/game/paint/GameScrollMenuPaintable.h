@@ -60,7 +60,11 @@ class AllBinaryEventObject;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/paint/BasicGameDemoPaintable.h"
+#if !__has_include("org/allbinary/game/paint/MainGameDemoStatePaintable.h") && __has_include("MainGameDemoStatePaintable.h")
+#include "MainGameDemoStatePaintable.h"
+#else
 class MainGameDemoStatePaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +79,7 @@ public: GameScrollMenuPaintable(Paintable* mainDemoStatePaintable, Paintable* ow
     public: void onEvent(AllBinaryEventObject* eventObject);
 
     /*protected*/ public: void setColor(BasicColor* basicColor);
+
 
 };
 

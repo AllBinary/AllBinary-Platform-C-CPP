@@ -34,16 +34,7 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct CommonLabels CommonLabels;
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
-#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
-#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
-#endif
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
-#if __has_include("org/allbinary/string/CommonLabels.h")
-#include "org/allbinary/string/CommonLabels.h"
-#endif
 
 typedef struct MotionGestureEvent MotionGestureEvent;
 struct MotionGestureEvent {
@@ -87,6 +78,16 @@ int32_t MotionGestureEvent_getId(MotionGestureEvent* this);
 void MotionGestureEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionGestureEvent_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#endif
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"

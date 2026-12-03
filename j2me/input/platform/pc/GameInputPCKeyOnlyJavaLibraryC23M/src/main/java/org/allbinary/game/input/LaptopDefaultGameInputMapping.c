@@ -26,13 +26,14 @@ void LaptopDefaultGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("LaptopDefaultGameInputMapping", "PersistentInputMapping");
+    java_register_method("LaptopDefaultGameInputMapping", "<new>", (void*) LaptopDefaultGameInputMapping_new);
 }
 
 
 void LaptopDefaultGameInputMapping_init(LaptopDefaultGameInputMapping* this) {
     LaptopDefaultGameInputMapping_register();
         PersistentInputMapping_init(&this->base, GamePersistanceStrings_getInstance()->DEFAULT_INPUT_MAPPING_RECORD_ID);
-        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping(this);
+        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping((void*) this);
         PCKeyFactory* pcKeyFactory = PCKeyFactory_getInstance();
         GameKeyFactory* gameKeyFactory = GameKeyFactory_getInstance();
         InputToGameKeyMapping_add(inputToGameKeyMapping, gameKeyFactory->FIRE, pcKeyFactory->ENTER);

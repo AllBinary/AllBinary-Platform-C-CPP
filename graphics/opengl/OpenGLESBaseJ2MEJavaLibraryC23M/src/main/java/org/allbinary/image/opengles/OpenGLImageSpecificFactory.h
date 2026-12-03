@@ -29,9 +29,6 @@ typedef struct OpenGLImageFactory OpenGLImageFactory;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
-#if __has_include("org/allbinary/image/opengles/OpenGLImageFactory.h")
-#include "org/allbinary/image/opengles/OpenGLImageFactory.h"
-#endif
 
 typedef struct OpenGLImageSpecificFactory OpenGLImageSpecificFactory;
 struct OpenGLImageSpecificFactory {
@@ -52,6 +49,10 @@ OpenGLImageFactory* OpenGLImageSpecificFactory_getImageFactory(OpenGLImageSpecif
 void OpenGLImageSpecificFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLImageSpecificFactory_register(void);
+
+#if __has_include("org/allbinary/image/opengles/OpenGLImageFactory.h")
+#include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGESPECIFICFACTORY_H

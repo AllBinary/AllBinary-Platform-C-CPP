@@ -64,7 +64,7 @@ GameInputProcessorComposite* GameInputProcessorComposite_new(const char* name, G
 // synchronized
 void GameInputProcessorComposite_update(GameInputProcessorComposite* this) {
         JAVA_TRY {
-            BasicArrayList* list = GameInput_getGameKeyEventList(this);
+            BasicArrayList* list = GameInput_getGameKeyEventList((void*) this);
             GameInputProcessorInterface_onInput(this->gameInputProcessorInterface, list);
         } JAVA_CATCH(Exception, e) {
             LogUtil_put(this->base.base.logUtil, this->base.base.commonStrings->EXCEPTION, this, this->base.base.commonStrings->UPDATE, e);

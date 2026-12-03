@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFinderGraphVisitorBase.h"
+#elif __has_include("PathFinderGraphVisitorBase.h")
+#include "PathFinderGraphVisitorBase.h"
+#endif
 
 
 PathFinderGraphVisitorFactoryBase::PathFinderGraphVisitorFactoryBase() {

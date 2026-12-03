@@ -20,6 +20,7 @@ void SolarisOS_register(void) {
     }
     registered = true;
     java_register_class("SolarisOS", "GenericOperatingSystem");
+    java_register_method("SolarisOS", "<new>", (void*) SolarisOS_new);
     java_register_method("SolarisOS", "isAutoHide", (void*) SolarisOS_isAutoHide);
 }
 

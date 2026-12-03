@@ -61,7 +61,11 @@ class LogUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CryptInterface;
+        #if !__has_include("org/allbinary/init/crypt/jcehelper/CryptInterface.h") && __has_include("CryptInterface.h")
+#include "CryptInterface.h"
+#else
+class CryptInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

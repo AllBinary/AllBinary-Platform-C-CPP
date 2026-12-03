@@ -54,12 +54,13 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchScreenFactory.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchScreenFactory.h")
+#include "org/allbinary/input/motion/button/TouchScreenFactory.h"
+#elif __has_include("TouchScreenFactory.h")
+#include "TouchScreenFactory.h"
+#endif
 
-
-TouchScreenTypeFactory::TouchScreenTypeFactory() {
-        }
-        auto TouchScreenTypeFactory::instance_owner() -> TouchScreenTypeFactory* { static std::unique_ptr<TouchScreenTypeFactory> value(new TouchScreenTypeFactory()); return value.get(); }
+auto TouchScreenTypeFactory::instance_owner() -> TouchScreenTypeFactory* { static std::unique_ptr<TouchScreenTypeFactory> value(new TouchScreenTypeFactory()); return value.get(); }
 TouchScreenTypeFactory* TouchScreenTypeFactory::instance = TouchScreenTypeFactory::instance_owner();
 
     auto TouchScreenTypeFactory::getInstance() -> TouchScreenTypeFactory*{
@@ -70,11 +71,10 @@ TouchScreenTypeFactory* TouchScreenTypeFactory::instance = TouchScreenTypeFactor
                         
                         
                         return TouchScreenTypeFactory::instance;
-    
 }
 
 
-    auto TouchScreenTypeFactory::TouchScreenTypeFactory_() -> void{
+TouchScreenTypeFactory::TouchScreenTypeFactory(){
 
     TouchScreenFactory* touchScreenFactory = TouchScreenFactory::getInstance();;
     

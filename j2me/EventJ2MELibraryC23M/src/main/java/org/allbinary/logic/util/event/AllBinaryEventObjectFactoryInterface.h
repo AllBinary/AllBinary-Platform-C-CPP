@@ -40,4 +40,5 @@ static inline AllBinaryEventObject* AllBinaryEventObjectFactoryInterface_getInst
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_ALLBINARYEVENTOBJECTFACTORYINTERFACE_H

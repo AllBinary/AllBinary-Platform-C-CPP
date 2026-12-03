@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/AllBinarySensorListener.h"
+        #if __has_include("org/allbinary/input/AllBinarySensorListener.h")
+#include "org/allbinary/input/AllBinarySensorListener.h"
+#elif __has_include("AllBinarySensorListener.h")
+#include "AllBinarySensorListener.h"
+#endif
 
 auto AllBinarySensor::NULL_ALLBINARY_SENSOR_owner() -> AllBinarySensor* { static std::unique_ptr<AllBinarySensor> value(new AllBinarySensor()); return value.get(); }
 AllBinarySensor* AllBinarySensor::NULL_ALLBINARY_SENSOR = AllBinarySensor::NULL_ALLBINARY_SENSOR_owner();
@@ -98,7 +102,6 @@ AllBinarySensor::max= max;
                         
                         
                         return AllBinarySensor::max;
-    
 }
 
 
@@ -110,7 +113,6 @@ AllBinarySensor::max= max;
                         
                         
                         return AllBinarySensor::getMax();;
-    
 }
 
 

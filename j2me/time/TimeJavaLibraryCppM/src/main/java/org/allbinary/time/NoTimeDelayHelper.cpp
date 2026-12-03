@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/time/TimeDelayHelper.h"
+        #if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#elif __has_include("TimeDelayHelper.h")
+#include "TimeDelayHelper.h"
+#endif
 
 auto NoTimeDelayHelper::SINGLETON_owner() -> NoTimeDelayHelper* { static std::unique_ptr<NoTimeDelayHelper> value(new NoTimeDelayHelper()); return value.get(); }
 NoTimeDelayHelper* NoTimeDelayHelper::SINGLETON = NoTimeDelayHelper::SINGLETON_owner();
@@ -75,7 +79,6 @@ NoTimeDelayHelper::NoTimeDelayHelper() : TimeDelayHelper(0){
                         
                         
                         return true;
-    
 }
 
 
@@ -87,7 +90,6 @@ NoTimeDelayHelper::NoTimeDelayHelper() : TimeDelayHelper(0){
                         
                         
                         return true;
-    
 }
 
 
@@ -99,7 +101,6 @@ NoTimeDelayHelper::NoTimeDelayHelper() : TimeDelayHelper(0){
                         
                         
                         return true;
-    
 }
 
 
@@ -111,7 +112,6 @@ NoTimeDelayHelper::NoTimeDelayHelper() : TimeDelayHelper(0){
                         
                         
                         return true;
-    
 }
 
 

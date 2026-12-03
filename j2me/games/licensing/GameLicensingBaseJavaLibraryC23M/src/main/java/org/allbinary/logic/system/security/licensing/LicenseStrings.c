@@ -21,6 +21,7 @@ void LicenseStrings_register(void) {
     }
     registered = true;
     java_register_class("LicenseStrings", nullptr);
+    java_register_method("LicenseStrings", "<new>", (void*) LicenseStrings_new);
 }
 
 static void LicenseStrings_initFields(LicenseStrings* this) {

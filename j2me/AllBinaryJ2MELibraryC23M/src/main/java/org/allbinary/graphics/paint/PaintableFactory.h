@@ -44,4 +44,5 @@ void PaintableFactory_staticInit(void);
 void PaintableFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLEFACTORY_H

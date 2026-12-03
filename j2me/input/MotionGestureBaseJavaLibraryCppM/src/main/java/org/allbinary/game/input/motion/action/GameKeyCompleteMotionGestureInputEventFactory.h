@@ -57,7 +57,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameKeyCompleteMotionGestureInputEvent;
+        #if !__has_include("org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h") && __has_include("GameKeyCompleteMotionGestureInputEvent.h")
+#include "GameKeyCompleteMotionGestureInputEvent.h"
+#else
+class GameKeyCompleteMotionGestureInputEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

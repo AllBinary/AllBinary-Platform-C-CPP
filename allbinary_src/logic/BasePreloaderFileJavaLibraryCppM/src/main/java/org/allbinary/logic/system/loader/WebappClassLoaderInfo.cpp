@@ -82,7 +82,6 @@ WebappClassLoaderInfo::classLoader= classLoader;
                         
                         
                         return dynamic_cast<ClassLoader*>(WebappClassLoaderInfo::classLoader);
-    
 }
 
 

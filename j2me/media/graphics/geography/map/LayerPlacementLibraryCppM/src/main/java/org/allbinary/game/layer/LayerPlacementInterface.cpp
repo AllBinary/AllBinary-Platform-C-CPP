@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/LayerPlacementType.h"
+        #if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
+#include "org/allbinary/game/layer/LayerPlacementType.h"
+#elif __has_include("LayerPlacementType.h")
+#include "LayerPlacementType.h"
+#endif
 
 //Interface - declared in the header
 

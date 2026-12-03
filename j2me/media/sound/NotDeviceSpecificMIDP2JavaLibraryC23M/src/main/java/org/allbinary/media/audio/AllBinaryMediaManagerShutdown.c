@@ -25,6 +25,7 @@ void AllBinaryMediaManagerShutdown_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryMediaManagerShutdown", nullptr);
+    java_register_method("AllBinaryMediaManagerShutdown", "<new>", (void*) AllBinaryMediaManagerShutdown_new);
 }
 
 void AllBinaryMediaManagerShutdown_init(AllBinaryMediaManagerShutdown* this) {

@@ -81,4 +81,5 @@ void GameConfigurationPersistanceSingleton_staticInit(void);
 void GameConfigurationPersistanceSingleton_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_GAMECONFIGURATIONPERSISTANCESINGLETON_H

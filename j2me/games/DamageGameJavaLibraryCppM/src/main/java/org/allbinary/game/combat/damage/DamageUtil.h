@@ -58,7 +58,11 @@ class StringMaker;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DamageableInterface;
+        #if !__has_include("org/allbinary/game/combat/damage/DamageableInterface.h") && __has_include("DamageableInterface.h")
+#include "DamageableInterface.h"
+#else
+class DamageableInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

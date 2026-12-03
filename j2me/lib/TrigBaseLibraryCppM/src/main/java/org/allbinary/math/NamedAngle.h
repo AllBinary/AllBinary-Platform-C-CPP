@@ -65,6 +65,7 @@ class NamedAngle: public Angle {
 
 public: NamedAngle(int16_t angle, std::string name);
 
+
 };
 
             

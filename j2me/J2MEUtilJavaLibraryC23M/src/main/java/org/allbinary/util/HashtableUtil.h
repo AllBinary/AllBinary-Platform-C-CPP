@@ -31,9 +31,6 @@ typedef struct BasicArrayListS BasicArrayListS;
 typedef struct BasicArrayList BasicArrayList;
 #include "java/util/Enumeration.h"
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/util/EnumerationUtil.h")
-#include "org/allbinary/util/EnumerationUtil.h"
-#endif
 
 typedef struct HashtableUtil HashtableUtil;
 struct HashtableUtil {
@@ -55,6 +52,10 @@ BasicArrayList* HashtableUtil_getKeysAsList(HashtableUtil* this, ABHashtable* ha
 void HashtableUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HashtableUtil_register(void);
+
+#if __has_include("org/allbinary/util/EnumerationUtil.h")
+#include "org/allbinary/util/EnumerationUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_UTIL_HASHTABLEUTIL_H

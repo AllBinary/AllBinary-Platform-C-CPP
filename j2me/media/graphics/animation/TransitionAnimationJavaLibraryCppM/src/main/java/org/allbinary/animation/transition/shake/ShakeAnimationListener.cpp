@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/transition/shake/ShakeEvent.h"
+        #if __has_include("org/allbinary/animation/transition/shake/ShakeEvent.h")
+#include "org/allbinary/animation/transition/shake/ShakeEvent.h"
+#elif __has_include("ShakeEvent.h")
+#include "ShakeEvent.h"
+#endif
 
 
 ShakeAnimationListener::ShakeAnimationListener() {
@@ -84,7 +88,6 @@ ShakeAnimationListener::ShakeAnimationListener() {
                         
                         
                         return 0;
-    
 }
 
 

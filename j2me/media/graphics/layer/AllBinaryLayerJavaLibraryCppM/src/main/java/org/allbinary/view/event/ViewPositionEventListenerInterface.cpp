@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/event/ViewPositionEvent.h"
+        #if __has_include("org/allbinary/view/event/ViewPositionEvent.h")
+#include "org/allbinary/view/event/ViewPositionEvent.h"
+#elif __has_include("ViewPositionEvent.h")
+#include "ViewPositionEvent.h"
+#endif
 
 //Interface - declared in the header
 

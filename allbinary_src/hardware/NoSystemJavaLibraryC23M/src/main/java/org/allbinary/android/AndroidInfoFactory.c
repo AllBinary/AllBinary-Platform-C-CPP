@@ -22,6 +22,7 @@ void AndroidInfoFactory_register(void) {
     }
     registered = true;
     java_register_class("AndroidInfoFactory", nullptr);
+    java_register_method("AndroidInfoFactory", "<new>", (void*) AndroidInfoFactory_new);
     java_register_method("AndroidInfoFactory", "getVersion", (void*) AndroidInfoFactory_getVersion);
 }
 

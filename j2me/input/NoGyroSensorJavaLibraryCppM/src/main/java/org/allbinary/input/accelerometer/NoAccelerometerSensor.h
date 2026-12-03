@@ -69,6 +69,7 @@ public: NoAccelerometerSensor();
 
     public: void onSensorChange();
 
+
 };
 
             

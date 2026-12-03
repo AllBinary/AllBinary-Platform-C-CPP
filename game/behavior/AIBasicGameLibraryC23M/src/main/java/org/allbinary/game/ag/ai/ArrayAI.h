@@ -30,9 +30,6 @@ typedef struct GameInput GameInput;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct BasicAI BasicAI;
-#if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
-#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
-#endif
 #include "org/allbinary/game/ai/BasicAI.h"
 
 typedef struct ArrayAI ArrayAI;
@@ -85,6 +82,10 @@ ArtificialIntelligenceInterface** ArrayAI_getArtificialIntelligenceInterface(Arr
 void ArrayAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ArrayAI_register(void);
+
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
+#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_ARRAYAI_H

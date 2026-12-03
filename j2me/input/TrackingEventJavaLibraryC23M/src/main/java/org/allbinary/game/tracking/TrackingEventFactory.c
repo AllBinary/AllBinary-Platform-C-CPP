@@ -23,6 +23,7 @@ void TrackingEventFactory_register(void) {
     }
     registered = true;
     java_register_class("TrackingEventFactory", nullptr);
+    java_register_method("TrackingEventFactory", "<new>", (void*) TrackingEventFactory_new);
     java_register_method("TrackingEventFactory", "getInstance", (void*) TrackingEventFactory_getInstance);
 }
 

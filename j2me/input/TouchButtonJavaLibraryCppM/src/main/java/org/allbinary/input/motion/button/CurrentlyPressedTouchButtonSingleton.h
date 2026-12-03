@@ -54,7 +54,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchButtonInput;
+        #if !__has_include("org/allbinary/input/motion/button/TouchButtonInput.h") && __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#else
+class TouchButtonInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

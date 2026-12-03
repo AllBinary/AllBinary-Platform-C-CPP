@@ -83,4 +83,5 @@ void BasicMotionGesturesHandler_staticInit(void);
 void BasicMotionGesturesHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_BASICMOTIONGESTURESHANDLER_H

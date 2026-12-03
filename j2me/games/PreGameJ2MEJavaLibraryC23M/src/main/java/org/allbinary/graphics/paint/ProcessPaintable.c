@@ -20,6 +20,7 @@ void ProcessPaintable_register(void) {
     }
     registered = true;
     java_register_class("ProcessPaintable", "Paintable");
+    java_register_method("ProcessPaintable", "<new>", (void*) ProcessPaintable_new);
     java_register_method("ProcessPaintable", "process", (void*) ProcessPaintable_process);
 }
 

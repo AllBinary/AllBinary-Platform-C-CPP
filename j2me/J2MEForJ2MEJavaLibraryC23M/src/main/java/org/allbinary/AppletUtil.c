@@ -20,6 +20,7 @@ void AppletUtil_register(void) {
     }
     registered = true;
     java_register_class("AppletUtil", nullptr);
+    java_register_method("AppletUtil", "<new>", (void*) AppletUtil_new);
 }
 
 

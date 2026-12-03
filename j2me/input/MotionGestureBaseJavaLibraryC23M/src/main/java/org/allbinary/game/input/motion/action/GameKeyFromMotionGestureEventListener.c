@@ -39,6 +39,7 @@ void GameKeyFromMotionGestureEventListener_register(void) {
     }
     registered = true;
     java_register_class("GameKeyFromMotionGestureEventListener", "CompleteMotionGestureInputEventListener");
+    java_register_method("GameKeyFromMotionGestureEventListener", "<new>", (void*) GameKeyFromMotionGestureEventListener_new);
     java_register_method("GameKeyFromMotionGestureEventListener", "onEvent", (void*) GameKeyFromMotionGestureEventListener_onEvent);
     java_register_method("GameKeyFromMotionGestureEventListener", "onCompleteMotionGestureInputEvent", (void*) GameKeyFromMotionGestureEventListener_onCompleteMotionGestureInputEvent);
 }

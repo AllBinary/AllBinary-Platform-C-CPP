@@ -357,22 +357,86 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
+#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#elif __has_include("GameCanvasRunnableInterface.h")
+#include "GameCanvasRunnableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/MenuListener.h")
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#elif __has_include("MenuListener.h")
+#include "MenuListener.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoPaintableInterface.h")
 #include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+#elif __has_include("DemoPaintableInterface.h")
+#include "DemoPaintableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/FormUtil.h")
 #include "org/allbinary/game/displayable/canvas/FormUtil.h"
+#elif __has_include("FormUtil.h")
+#include "FormUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/NullGameCanvas.h"
+#elif __has_include("NullGameCanvas.h")
+#include "NullGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h"
+#elif __has_include("NoMenuInputProcessor.h")
+#include "NoMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#elif __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoGameStartupRunnable.h")
 #include "org/allbinary/game/displayable/canvas/DemoGameStartupRunnable.h"
+#elif __has_include("DemoGameStartupRunnable.h")
+#include "DemoGameStartupRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h"
+#elif __has_include("NullWaitGameRunnable.h")
+#include "NullWaitGameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#elif __has_include("GameRunnable.h")
+#include "GameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameInputMappingCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameInputMappingCanvas.h"
+#elif __has_include("GameInputMappingCanvas.h")
+#include "GameInputMappingCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoLimitedCommandTextItemArrayFactory.h")
 #include "org/allbinary/game/displayable/canvas/DemoLimitedCommandTextItemArrayFactory.h"
+#elif __has_include("DemoLimitedCommandTextItemArrayFactory.h")
+#include "DemoLimitedCommandTextItemArrayFactory.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#elif __has_include("CommandFormInputProcessor.h")
+#include "CommandFormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoCanvasProgressUtil.h")
 #include "org/allbinary/game/displayable/canvas/DemoCanvasProgressUtil.h"
+#elif __has_include("DemoCanvasProgressUtil.h")
+#include "DemoCanvasProgressUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoGameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/DemoGameRunnable.h"
+#elif __has_include("DemoGameRunnable.h")
+#include "DemoGameRunnable.h"
+#endif
 
 
 DemoCanvas::DemoCanvas(AbeClientInformationInterface* abeClientInformation, CommandListener* commandListener, HighScoresFactoryInterface* highScoresFactoryInterface, Paintable* paintable, InitUpdatePaintable* overlayPaintable, BasicBuildGameInitializerFactory* gameInitializationInterfaceFactoryInterface, bool isContinue) : RunnableCanvas(commandListener, CurrentDisplayableFactory::getInstance()->DEFAULT_CHILD_NAME_LIST, true), basicColorFactory(BasicColorFactory::getInstance()), myCommandsFactory(MyCommandsFactory::getInstance()), gameAdStateFactory(GameAdStateFactory::getInstance()), gameInputStrings(GameInputStrings::getInstance()), gameStateFactory(GameStateFactory::getInstance()), threadFactoryUtil(ThreadFactoryUtil::getInstance()), formUtil(FormUtil::getInstance()), fullscreenPaintable(FullScreenPaintableFactory::getInstance()->paintable), basicGameDemoPaintable(StatePaintableFactory::getInstance()), specialAnimationInterface(SpecialAnimation::getInstance()), paintedSpecialAnimationInterface(SpecialAnimation::getInstance()), fullScreenUtil(FullScreenUtil::getInstance()), gameCanvas(NullGameCanvas::getInstance()), highScoresHelper(new HighScoresHelper()), realHighScoresPaintable(new HighScoresPaintable()), highScoresPaintable(NullPaintable::getInstance()), canvasThread(NullThread::NULL_THREAD), timeDelayHelper(new TimeDelayHelper(6000)), basicColor(this->basicColorFactory->RED), menuInputProcessor(NoMenuInputProcessor::getInstance()), menuForm(ScrollSelectionForm::getNullScrollSelectionForm()), defaultPaintableInterface(NullPaintable::getInstance()), paintableInterface(NullPaintable::getInstance()), progressPaintable(ProgressCanvasFactory::getLazyInstance()), tempWait(NullWaitGameRunnable::getInstance()->WAIT), inputToGameKeyMapping(PlatformInputMappingFactory::getInstance()->getPersistentInputMappingInstance()->getInputMapping()), gameRunnable(NullWaitGameRunnable::getInstance()), isSingleKeyRepeatableProcessing(Features::getInstance()->isFeature(InputFeatureFactory::getInstance()->SINGLE_KEY_REPEAT_PRESS)), NONE(GameKeyFactory::getInstance()->NONE), gameKeyEventFactory(GameKeyEventFactory::getInstance()), baseGameStatistics(GameStatisticsFactory::getInstance()){
@@ -490,7 +554,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->canvasStrings->ON
                         
                         
                         return commandArray;
-    
 
                                     }
                                 
@@ -569,7 +632,6 @@ commandList->add(gameCommandsFactory->DISPLAY_ABOUT);
                         
                         
                         return commandArray;
-    
 
                         }
                             
@@ -588,7 +650,7 @@ this->removeAllCommands();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -693,7 +755,6 @@ GameKeyEventHandler::getInstance()->removeListener(this->getMenuInputProcessor()
                         
                         
                         return DemoCanvas::id;
-    
 }
 
 
@@ -747,7 +808,7 @@ this->removeGameKeyEvent(keyCode, false);
     GameKey* gameKey = this->inputToGameKeyMapping->getInstanceForCanvas(this, keyCode);;
     
 
-                        if(gameKey != this->NONE)
+                        if((dynamic_cast<const void*>(gameKey) != dynamic_cast<const void*>(this->NONE)))
                         
                                     {
                                     
@@ -791,7 +852,7 @@ this->logUtil->put("Key Event Error", this, this->gameInputStrings->ADD_KEY_EVEN
     GameKey* gameKey = this->inputToGameKeyMapping->getInstanceForCanvas(this, keyCode);;
     
 
-                        if(gameKey != this->NONE)
+                        if((dynamic_cast<const void*>(gameKey) != dynamic_cast<const void*>(this->NONE)))
                         
                                     {
                                     
@@ -857,7 +918,6 @@ this->setPaused(false);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -869,7 +929,6 @@ this->setPaused(false);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -886,7 +945,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->common
                         
                         
                         return false;
-    
 }
 
 
@@ -910,7 +968,6 @@ this->logUtil->putF("Trying to continue a demo lol - only continue a game canvas
                         
                         
                         return this->stdUtil->NULL_TABLE;
-    
 }
 
 
@@ -926,7 +983,6 @@ this->logUtil->putF("Trying to save the AI lol", this, "getCurrentStateHashtable
                         
                         
                         return this->stdUtil->NULL_TABLE;
-    
 }
 
 
@@ -1340,7 +1396,6 @@ this->setPaintableInterface(this->getDefaultPaintableInterface());
                         
                         
                         return !this->demoGameRunnable->isRunning() && this->gameCanvas->isInitialized();
-    
 }
 
 
@@ -1596,7 +1651,6 @@ this->stopGameDemo();
                         
                         
                         return this->gameStateFactory->PLAYING_GAME_STATE;
-    
 }
 
 
@@ -1608,7 +1662,6 @@ this->stopGameDemo();
                         
                         
                         return this->gameCanvas;
-    
 }
 
 
@@ -1627,7 +1680,6 @@ this->stopGameDemo();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -1642,7 +1694,6 @@ this->stopGameDemo();
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -1653,7 +1704,6 @@ this->stopGameDemo();
                         
                         
                         return true;
-    
 }
 
 
@@ -1665,7 +1715,6 @@ this->stopGameDemo();
                         
                         
                         return this->state;
-    
 }
 
 
@@ -1685,7 +1734,6 @@ this->logUtil->putF("Wow the AI got a high score!", this, "isHighScoreSubmitted"
                         
                         
                         return false;
-    
 }
 
 
@@ -1697,7 +1745,6 @@ this->logUtil->putF("Wow the AI got a high score!", this, "isHighScoreSubmitted"
                         
                         
                         return this->realHighScoresPaintable;
-    
 }
 
 
@@ -1717,7 +1764,6 @@ this->specialAnimationInterface= specialAnimationInterface;
                         
                         
                         return this->specialAnimationInterface;
-    
 }
 
 
@@ -1735,7 +1781,6 @@ this->paintableInterface= paintableInterface;
                         
                         
                         return this->paintableInterface;
-    
 }
 
 
@@ -1753,7 +1798,6 @@ this->defaultPaintableInterface= defaultPaintableInterface;
                         
                         
                         return this->defaultPaintableInterface;
-    
 }
 
 
@@ -1765,7 +1809,6 @@ this->defaultPaintableInterface= defaultPaintableInterface;
                         
                         
                         return this->highScoresFactoryInterface;
-    
 }
 
 
@@ -1783,7 +1826,6 @@ this->menuInputProcessor= menuInputProcessor;
                         
                         
                         return this->menuInputProcessor;
-    
 }
 
 
@@ -1795,7 +1837,6 @@ this->menuInputProcessor= menuInputProcessor;
                         
                         
                         return this->menuForm;
-    
 }
 
 
@@ -1813,7 +1854,6 @@ this->menuForm= menuForm;
                         
                         
                         return this->initialized;
-    
 }
 
 
@@ -1825,7 +1865,6 @@ this->menuForm= menuForm;
                         
                         
                         return this->overlayPaintable;
-    
 }
 
 
@@ -1843,7 +1882,6 @@ this->basicGameDemoPaintable= basicGameDemoPaintable;
                         
                         
                         return this->basicGameDemoPaintable;
-    
 }
 
 
@@ -1861,7 +1899,6 @@ this->tempWait= tempWait;
                         
                         
                         return this->tempWait;
-    
 }
 
 
@@ -1873,7 +1910,6 @@ this->tempWait= tempWait;
                         
                         
                         return OpenGLFeatureUtil::getInstance()->isAnyThreed() || SWTUtil::isSWT;
-    
 }
 
 
@@ -1895,7 +1931,6 @@ this->tempWait= tempWait;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -1907,7 +1942,6 @@ this->tempWait= tempWait;
                         
                         
                         return this->isRunning();;
-    
 
                         }
                             
@@ -1922,7 +1956,6 @@ this->tempWait= tempWait;
                         
                         
                         return this->gameInitializationInterfaceFactoryInterface;
-    
 }
 
 
@@ -1934,7 +1967,6 @@ this->tempWait= tempWait;
                         
                         
                         return DemoCanvas::TYPE;
-    
 }
 
 
@@ -1946,7 +1978,6 @@ this->tempWait= tempWait;
                         
                         
                         return RunnableCanvas::getTitle();;
-    
 }
 
 
@@ -1958,7 +1989,6 @@ this->tempWait= tempWait;
                         
                         
                         return RunnableCanvas::isPaused();;
-    
 }
 
 

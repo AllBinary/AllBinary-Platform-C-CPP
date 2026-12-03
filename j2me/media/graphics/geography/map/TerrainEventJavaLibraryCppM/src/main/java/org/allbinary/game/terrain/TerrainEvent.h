@@ -55,7 +55,11 @@ class StringMaker;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicTerrainInfo;
+        #if !__has_include("org/allbinary/game/terrain/BasicTerrainInfo.h") && __has_include("BasicTerrainInfo.h")
+#include "BasicTerrainInfo.h"
+#else
+class BasicTerrainInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -77,6 +81,7 @@ public: template<typename BoxElement> TerrainEvent(const std::vector<BoxElement>
     public: void setBasicTerrainInfo(BasicTerrainInfo* basicTerrainInfo);
 
     public: void setBasicTerrainInfoForCircularStaticPool(BasicTerrainInfo* basicTerrainInfo);
+
 
 };
 

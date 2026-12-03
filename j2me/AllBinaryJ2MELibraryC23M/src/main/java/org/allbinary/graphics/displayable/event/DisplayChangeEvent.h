@@ -51,4 +51,5 @@ void DisplayChangeEvent_staticInit(void);
 void DisplayChangeEvent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_EVENT_DISPLAYCHANGEEVENT_H

@@ -72,9 +72,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/CompleteMotionGestureInputEventListener.h"
+        #if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListener.h")
+#include "org/allbinary/game/input/CompleteMotionGestureInputEventListener.h"
+#elif __has_include("CompleteMotionGestureInputEventListener.h")
+#include "CompleteMotionGestureInputEventListener.h"
+#endif
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#elif __has_include("CompleteMotionGestureInputEvent.h")
+#include "CompleteMotionGestureInputEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+#elif __has_include("CompleteMotionGestureInputEventListenerInterface.h")
+#include "CompleteMotionGestureInputEventListenerInterface.h"
+#endif
 
 auto CompleteMotionGestureInputEventHandler::SINGLETON_owner() -> CompleteMotionGestureInputEventHandler* { static std::unique_ptr<CompleteMotionGestureInputEventHandler> value(new CompleteMotionGestureInputEventHandler()); return value.get(); }
 CompleteMotionGestureInputEventHandler* CompleteMotionGestureInputEventHandler::SINGLETON = CompleteMotionGestureInputEventHandler::SINGLETON_owner();
@@ -87,7 +99,6 @@ CompleteMotionGestureInputEventHandler* CompleteMotionGestureInputEventHandler::
                         
                         
                         return CompleteMotionGestureInputEventHandler::SINGLETON;
-    
 }
 
 
@@ -130,7 +141,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

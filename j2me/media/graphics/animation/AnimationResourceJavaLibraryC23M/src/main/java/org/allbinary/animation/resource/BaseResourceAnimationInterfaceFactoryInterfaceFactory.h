@@ -37,15 +37,6 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 #include "org/allbinary/animation/resource/FeatureResourceAnimationInterfaceFactoryInterface.h"
 
 typedef struct BaseResourceAnimationInterfaceFactoryInterfaceFactory BaseResourceAnimationInterfaceFactoryInterfaceFactory;
@@ -104,6 +95,16 @@ bool BaseResourceAnimationInterfaceFactoryInterfaceFactory_isInitialized(BaseRes
 void BaseResourceAnimationInterfaceFactoryInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseResourceAnimationInterfaceFactoryInterfaceFactory_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
 
 #if __has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"

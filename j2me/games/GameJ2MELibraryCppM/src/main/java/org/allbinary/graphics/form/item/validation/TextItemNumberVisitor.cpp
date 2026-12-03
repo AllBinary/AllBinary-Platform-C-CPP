@@ -102,7 +102,6 @@ TextItemNumberVisitor::TextItemNumberVisitor() : logUtil(LogUtil::getInstance())
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->TRUE);
-    
 
                                     }
                                 
@@ -129,7 +128,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->VISIT, &e);
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->FALSE);
-    
 
                         }
                             
@@ -144,7 +142,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->VISIT, &e);
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->FALSE);
-    
 
                         }
                             

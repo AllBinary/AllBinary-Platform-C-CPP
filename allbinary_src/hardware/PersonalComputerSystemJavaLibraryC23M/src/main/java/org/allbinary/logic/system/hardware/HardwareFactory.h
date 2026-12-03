@@ -53,4 +53,5 @@ void HardwareFactory_staticInit(void);
 void HardwareFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREFACTORY_H

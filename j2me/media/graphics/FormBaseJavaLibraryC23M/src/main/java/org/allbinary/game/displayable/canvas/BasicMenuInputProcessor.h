@@ -33,14 +33,8 @@ typedef struct BaseMotionGestureEventListener BaseMotionGestureEventListener;
 typedef struct MotionGestureEvent MotionGestureEvent;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("javax/microedition/lcdui/Canvas.h")
-#include "javax/microedition/lcdui/Canvas.h"
-#endif
 #include "org/allbinary/game/input/PlayerGameInput.h"
 #include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct BasicMenuInputProcessor BasicMenuInputProcessor;
 struct BasicMenuInputProcessor {
@@ -117,6 +111,13 @@ int32_t BasicMenuInputProcessor_processInputList(BasicMenuInputProcessor* this);
 void BasicMenuInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicMenuInputProcessor_register(void);
+
+#if __has_include("javax/microedition/lcdui/Canvas.h")
+#include "javax/microedition/lcdui/Canvas.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/displayable/MyCanvas.h")
 #include "org/allbinary/graphics/displayable/MyCanvas.h"

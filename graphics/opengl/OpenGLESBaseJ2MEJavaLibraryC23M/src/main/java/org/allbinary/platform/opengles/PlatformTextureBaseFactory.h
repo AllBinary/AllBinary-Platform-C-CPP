@@ -28,9 +28,6 @@
 typedef struct GL10 GL10;
 typedef struct Image Image;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
 struct PlatformTextureBaseFactory {
@@ -47,6 +44,10 @@ void PlatformTextureBaseFactory_load(PlatformTextureBaseFactory* this, GL10* gl,
 void PlatformTextureBaseFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlatformTextureBaseFactory_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_PLATFORM_OPENGLES_PLATFORMTEXTUREBASEFACTORY_H

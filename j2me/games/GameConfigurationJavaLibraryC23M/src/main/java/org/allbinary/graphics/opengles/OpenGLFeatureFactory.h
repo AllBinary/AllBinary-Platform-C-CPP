@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OpenGLFeature OpenGLFeature;
-#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
-#include "org/allbinary/graphics/opengles/OpenGLFeature.h"
-#endif
 
 typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 struct OpenGLFeatureFactory {
@@ -68,6 +65,10 @@ void OpenGLFeatureFactory_init(OpenGLFeatureFactory* this);
 void OpenGLFeatureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLFeatureFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
+#include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLFEATUREFACTORY_H

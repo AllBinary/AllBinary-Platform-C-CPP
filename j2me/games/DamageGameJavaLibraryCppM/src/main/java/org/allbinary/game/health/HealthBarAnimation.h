@@ -79,6 +79,7 @@ public: HealthBarAnimation(AllBinaryLayer* layerInterface, int32_t location);
 
     /*protected*/ public: int32_t getY();
 
+
 };
 
             

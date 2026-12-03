@@ -64,9 +64,21 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NullHighScoresSingletonFactory;
+        #if !__has_include("org/allbinary/game/score/NullHighScoresSingletonFactory.h") && __has_include("NullHighScoresSingletonFactory.h")
+#include "NullHighScoresSingletonFactory.h"
+#else
+class NullHighScoresSingletonFactory;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScores.h") && __has_include("HighScores.h")
+#include "HighScores.h"
+#else
 class HighScores;
+#endif
+#if !__has_include("org/allbinary/game/score/HighScore.h") && __has_include("HighScore.h")
+#include "HighScore.h"
+#else
 class HighScore;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -99,6 +111,7 @@ public: HighScoresPaintable();
     public: BasicColor* getBasicColorP();
 
     public: void setHighScores(HighScores* highScores);
+
 
 };
 

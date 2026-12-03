@@ -25,6 +25,7 @@ void DemoCanvasProgressUtil_register(void) {
     }
     registered = true;
     java_register_class("DemoCanvasProgressUtil", nullptr);
+    java_register_method("DemoCanvasProgressUtil", "<new>", (void*) DemoCanvasProgressUtil_new);
 }
 
 void DemoCanvasProgressUtil_init(DemoCanvasProgressUtil* this) {

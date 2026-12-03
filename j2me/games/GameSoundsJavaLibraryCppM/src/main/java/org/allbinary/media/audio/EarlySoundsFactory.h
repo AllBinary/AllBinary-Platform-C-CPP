@@ -55,9 +55,21 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/audio/BaseSoundsFactory.h"
+#if !__has_include("org/allbinary/media/audio/Sound.h") && __has_include("Sound.h")
+#include "Sound.h"
+#else
 class Sound;
+#endif
+#if !__has_include("org/allbinary/media/audio/SelectSound.h") && __has_include("SelectSound.h")
+#include "SelectSound.h"
+#else
 class SelectSound;
+#endif
+#if !__has_include("org/allbinary/media/audio/ErrorSound.h") && __has_include("ErrorSound.h")
+#include "ErrorSound.h"
+#else
 class ErrorSound;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -77,6 +89,7 @@ class EarlySoundsFactory: public BaseSoundsFactory {
                 //@Throws(Exception.constructor)
             
     public: std::vector<Sound*> getSoundInterfaceArray();
+
 
 };
 

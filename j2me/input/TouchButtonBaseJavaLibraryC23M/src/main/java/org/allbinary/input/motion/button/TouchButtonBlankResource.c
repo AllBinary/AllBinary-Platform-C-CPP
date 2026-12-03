@@ -23,6 +23,7 @@ void TouchButtonBlankResource_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonBlankResource", "TouchButtonResource");
+    java_register_method("TouchButtonBlankResource", "<new>", (void*) TouchButtonBlankResource_new);
 }
 
 

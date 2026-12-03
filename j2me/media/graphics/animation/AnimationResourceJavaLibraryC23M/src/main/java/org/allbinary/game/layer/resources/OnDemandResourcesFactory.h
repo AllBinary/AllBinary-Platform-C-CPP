@@ -45,4 +45,5 @@ void OnDemandResourcesFactory_staticInit(void);
 void OnDemandResourcesFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDRESOURCESFACTORY_H

@@ -85,6 +85,7 @@ public: AdjustedImageArrayAnimation(std::vector<Image*> imageArray, int32_t dx, 
 
     public: int32_t getDy();
 
+
 };
 
             

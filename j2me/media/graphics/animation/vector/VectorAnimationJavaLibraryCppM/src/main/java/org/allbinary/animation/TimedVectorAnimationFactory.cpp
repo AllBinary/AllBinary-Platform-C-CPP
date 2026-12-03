@@ -59,10 +59,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/VectorAnimationFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/VectorAnimationFactoryInterface.h")
+#include "org/allbinary/animation/VectorAnimationFactoryInterface.h"
+#elif __has_include("VectorAnimationFactoryInterface.h")
+#include "VectorAnimationFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/TimedVectorAnimation.h")
 #include "org/allbinary/animation/TimedVectorAnimation.h"
+#elif __has_include("TimedVectorAnimation.h")
+#include "TimedVectorAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimation.h")
 #include "org/allbinary/animation/VectorAnimation.h"
+#elif __has_include("VectorAnimation.h")
+#include "VectorAnimation.h"
+#endif
 
 
 TimedVectorAnimationFactory::TimedVectorAnimationFactory() {
@@ -76,7 +92,6 @@ TimedVectorAnimationFactory::TimedVectorAnimationFactory() {
                         
                         
                         return new TimedVectorAnimation(points, basicColor, AnimationBehavior::getInstance());
-    
 }
 
 

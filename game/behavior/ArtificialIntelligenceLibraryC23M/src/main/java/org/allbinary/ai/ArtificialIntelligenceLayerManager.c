@@ -20,6 +20,7 @@ void ArtificialIntelligenceLayerManager_register(void) {
     }
     registered = true;
     java_register_class("ArtificialIntelligenceLayerManager", "LayerManager");
+    java_register_method("ArtificialIntelligenceLayerManager", "<new>", (void*) ArtificialIntelligenceLayerManager_new);
 }
 
 

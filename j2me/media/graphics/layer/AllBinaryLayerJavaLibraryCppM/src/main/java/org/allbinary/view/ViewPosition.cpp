@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/ViewPositionBase.h"
+        #if __has_include("org/allbinary/view/ViewPositionBase.h")
+#include "org/allbinary/view/ViewPositionBase.h"
+#elif __has_include("ViewPositionBase.h")
+#include "ViewPositionBase.h"
+#endif
 
 
     auto ViewPosition::getInstanceD() -> ViewPosition*{
@@ -68,7 +72,6 @@
                         
                         
                         return new ViewPosition(0, 0, 0);
-    
 }
 
 
@@ -90,7 +93,6 @@ ViewPosition::ViewPosition(int32_t x, int32_t y, int32_t z) : ViewPositionBase(x
                         
                         
                         return this->allbinaryLayer->getXP();;
-    
 }
 
 
@@ -102,7 +104,6 @@ ViewPosition::ViewPosition(int32_t x, int32_t y, int32_t z) : ViewPositionBase(x
                         
                         
                         return this->allbinaryLayer->getYP();;
-    
 }
 
 
@@ -114,7 +115,6 @@ ViewPosition::ViewPosition(int32_t x, int32_t y, int32_t z) : ViewPositionBase(x
                         
                         
                         return this->allbinaryLayer->getZP();;
-    
 }
 
 
@@ -126,7 +126,6 @@ ViewPosition::ViewPosition(int32_t x, int32_t y, int32_t z) : ViewPositionBase(x
                         
                         
                         return this->getX() +this->allbinaryLayer->getWidth();
-    
 }
 
 
@@ -138,7 +137,6 @@ ViewPosition::ViewPosition(int32_t x, int32_t y, int32_t z) : ViewPositionBase(x
                         
                         
                         return this->getY() +this->allbinaryLayer->getHeight();
-    
 }
 
 
@@ -150,7 +148,6 @@ ViewPosition::ViewPosition(int32_t x, int32_t y, int32_t z) : ViewPositionBase(x
                         
                         
                         return static_cast<int32_t>((this->getZ() +this->allbinaryLayer->getDepth()));
-    
 }
 
 

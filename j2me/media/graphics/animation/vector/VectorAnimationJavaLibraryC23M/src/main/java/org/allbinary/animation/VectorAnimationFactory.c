@@ -23,6 +23,7 @@ void VectorAnimationFactory_register(void) {
     }
     registered = true;
     java_register_class("VectorAnimationFactory", nullptr);
+    java_register_method("VectorAnimationFactory", "<new>", (void*) VectorAnimationFactory_new);
     java_register_method("VectorAnimationFactory", "getInstance", (void*) VectorAnimationFactory_getInstance);
 }
 

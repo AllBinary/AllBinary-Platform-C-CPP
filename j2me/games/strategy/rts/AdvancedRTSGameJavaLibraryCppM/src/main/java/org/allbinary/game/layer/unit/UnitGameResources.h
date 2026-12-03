@@ -92,6 +92,7 @@ class UnitGameResources: public BasicGameResources {
             
     /*protected*/ public: std::string getString();
 
+
 };
 
             

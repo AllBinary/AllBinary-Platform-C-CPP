@@ -56,8 +56,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/AngleFactory.h"
+        #if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#elif __has_include("AngleFactory.h")
+#include "AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
 #include "org/allbinary/math/AngleIncrementInfo.h"
+#elif __has_include("AngleIncrementInfo.h")
+#include "AngleIncrementInfo.h"
+#endif
 
 
 AngleIncrementInfoFactory::AngleIncrementInfoFactory() : angleIncrementInfo(std::vector<AngleIncrementInfo*>(static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE))) {
@@ -73,7 +81,6 @@ AngleIncrementInfoFactory* AngleIncrementInfoFactory::instance = AngleIncrementI
                         
                         
                         return AngleIncrementInfoFactory::instance;
-    
 }
 
 
@@ -104,7 +111,6 @@ this->angleIncrementInfo[halfAngleIncrement]= angleIncrementInfo;
                         
                         
                         return angleIncrementInfo;
-    
 
                                     }
                                 
@@ -121,7 +127,6 @@ this->angleIncrementInfo[halfAngleIncrement]= angleIncrementInfo;
                         
                         
                         return angleIncrementInfo;
-    
 }
 
 

@@ -72,7 +72,6 @@ UnitWaypointStrings* UnitWaypointStrings::instance = UnitWaypointStrings::instan
                         
                         
                         return UnitWaypointStrings::instance;
-    
 }
 
 

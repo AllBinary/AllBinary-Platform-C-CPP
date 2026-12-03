@@ -87,7 +87,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/paint/help/HelpPaintable.h"
+        #if __has_include("org/allbinary/game/paint/help/HelpPaintable.h")
+#include "org/allbinary/game/paint/help/HelpPaintable.h"
+#elif __has_include("HelpPaintable.h")
+#include "HelpPaintable.h"
+#endif
 
 
 BasicInputMappingHelpPaintable::BasicInputMappingHelpPaintable(std::vector<GameInputMapping*> gameInputMappingArray, BasicColor* basicColor) : HelpPaintable("Help Screen", BasicColorFactory::getInstance()->BLACK, basicColor), NONE(GameKeyFactory::getInstance()->NONE){
@@ -132,7 +136,7 @@ this->update(this->NONE, this->NONE);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -172,7 +176,7 @@ HelpPaintable::setInputInfoP(keyInfo);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -226,7 +230,6 @@ stringBuffer->append(AND);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

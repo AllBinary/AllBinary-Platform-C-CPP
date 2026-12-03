@@ -64,11 +64,19 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+        #if __has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h")
+#include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+#elif __has_include("CurrentlyPressedTouchButtonSingleton.h")
+#include "CurrentlyPressedTouchButtonSingleton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#elif __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#endif
 
 
-CurrentlyPressedTouchButtonSingletonDebug::CurrentlyPressedTouchButtonSingletonDebug() : string(StringUtil::getInstance()->EMPTY_STRING), listString(StringUtil::getInstance()->EMPTY_STRING), append_(StringUtil::getInstance()->EMPTY_STRING) {
+CurrentlyPressedTouchButtonSingletonDebug::CurrentlyPressedTouchButtonSingletonDebug() : string(StringUtil::getInstance()->EMPTY_STRING), listString(StringUtil::getInstance()->EMPTY_STRING), appendText(StringUtil::getInstance()->EMPTY_STRING) {
         }
         auto CurrentlyPressedTouchButtonSingletonDebug::instanceC_owner() -> CurrentlyPressedTouchButtonSingletonDebug* { static std::unique_ptr<CurrentlyPressedTouchButtonSingletonDebug> value(new CurrentlyPressedTouchButtonSingletonDebug()); return value.get(); }
 CurrentlyPressedTouchButtonSingletonDebug* CurrentlyPressedTouchButtonSingletonDebug::instanceC = CurrentlyPressedTouchButtonSingletonDebug::instanceC_owner();
@@ -81,11 +89,10 @@ CurrentlyPressedTouchButtonSingletonDebug* CurrentlyPressedTouchButtonSingletonD
                         
                         
                         return CurrentlyPressedTouchButtonSingletonDebug::instanceC;
-    
 }
 
 
-    auto CurrentlyPressedTouchButtonSingletonDebug::appendTouchButtonInput(std::string append_, TouchButtonInput* touchButtonInput) -> void{
+    auto CurrentlyPressedTouchButtonSingletonDebug::appendTouchButtonInput(std::string append, TouchButtonInput* touchButtonInput) -> void{
 
     StringMaker* stringBuffer = new StringMaker();;
     
@@ -93,27 +100,27 @@ stringBuffer->append(JavaString::valueOf(touchButtonInput));
     
 stringBuffer->append(CommonSeps::getInstance()->SPACE);
     
-stringBuffer->append(append_);
+stringBuffer->append(append);
     
-this->append_= JavaString::valueOf(stringBuffer);
+this->appendText= JavaString::valueOf(stringBuffer);
     
-this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->append_));
+this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->appendText));
     
 }
 
 
-    auto CurrentlyPressedTouchButtonSingletonDebug::append(std::string append_) -> void{
-this->append_= JavaString::valueOf((new StringMaker())->append(this->append_)->append(append_));
+    auto CurrentlyPressedTouchButtonSingletonDebug::append(std::string append) -> void{
+this->appendText= JavaString::valueOf((new StringMaker())->append(this->appendText)->append(append));
     
-this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->append_));
+this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->appendText));
     
 }
 
 
     auto CurrentlyPressedTouchButtonSingletonDebug::clearLog(int32_t x, int32_t y) -> void{
-this->append_= JavaString::valueOf((new StringMaker())->append(GPoint::toStringStatic(x, y, 0))->append(CommonSeps::getInstance()->SPACE));
+this->appendText= JavaString::valueOf((new StringMaker())->append(GPoint::toStringStatic(x, y, 0))->append(CommonSeps::getInstance()->SPACE));
     
-this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->append_));
+this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->appendText));
     
 }
 
@@ -160,7 +167,7 @@ this->appendTouchButtonInput(this->PRESSED_AND_NOT_FIRED, touchButtonInput);
     
 this->listString= JavaString::valueOf(this->list);
     
-this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->append_));
+this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->appendText));
     
 
 
@@ -169,7 +176,6 @@ this->string= JavaString::valueOf((new StringMaker())->append(this->listString)-
                         
                         
                         return touchButtonInput;
-    
 }
 
 
@@ -179,7 +185,7 @@ this->string= JavaString::valueOf((new StringMaker())->append(this->listString)-
     
 this->listString= JavaString::valueOf(this->list);
     
-this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->append_));
+this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->appendText));
     
 
 
@@ -188,7 +194,6 @@ this->string= JavaString::valueOf((new StringMaker())->append(this->listString)-
                         
                         
                         return isRemoved;
-    
 }
 
 
@@ -197,7 +202,7 @@ CurrentlyPressedTouchButtonSingleton::add(touchButtonInput);
     
 this->listString= JavaString::valueOf(this->list);
     
-this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->append_));
+this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->appendText));
     
 }
 
@@ -210,7 +215,6 @@ this->string= JavaString::valueOf((new StringMaker())->append(this->listString)-
                         
                         
                         return this->string;
-    
 }
 
 

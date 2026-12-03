@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LicenseLoadingType;
+        #if !__has_include("org/allbinary/game/midlet/LicenseLoadingType.h") && __has_include("LicenseLoadingType.h")
+#include "LicenseLoadingType.h"
+#else
+class LicenseLoadingType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

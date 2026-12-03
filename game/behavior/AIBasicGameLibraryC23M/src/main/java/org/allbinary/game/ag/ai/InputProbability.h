@@ -29,9 +29,6 @@ typedef struct StdUtil StdUtil;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct InputProbability InputProbability;
@@ -63,6 +60,10 @@ ABHashtable* InputProbability_toHashtable(InputProbability* this);
 void InputProbability_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputProbability_register(void);
+
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"

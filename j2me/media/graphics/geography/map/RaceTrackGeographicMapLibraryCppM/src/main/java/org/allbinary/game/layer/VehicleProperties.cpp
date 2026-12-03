@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/VehicleFrictionProperties.h"
+        #if __has_include("org/allbinary/game/layer/VehicleFrictionProperties.h")
+#include "org/allbinary/game/layer/VehicleFrictionProperties.h"
+#elif __has_include("VehicleFrictionProperties.h")
+#include "VehicleFrictionProperties.h"
+#endif
 
 
 VehicleProperties::VehicleProperties(VelocityProperties* velocityProperties, VehicleFrictionProperties* vehicleFrictionProperties){
@@ -76,7 +80,6 @@ this->vehicleFrictionProperties= vehicleFrictionProperties;
                         
                         
                         return this->vehicleFrictionProperties;
-    
 }
 
 
@@ -94,7 +97,6 @@ this->vehicleFrictionProperties= vehicleFrictionProperties;
                         
                         
                         return this->velocityProperties;
-    
 }
 
 

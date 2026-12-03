@@ -53,30 +53,6 @@ typedef struct BasicArrayListD BasicArrayListD;
 #include "java/io/DataInputStream.h"
 #include "java/io/EOFException.h"
 #include "java/io/IOException.h"
-#if __has_include("javax/microedition/rms/RecordComparator.h")
-#include "javax/microedition/rms/RecordComparator.h"
-#endif
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
-#if __has_include("org/allbinary/game/GameInfo.h")
-#include "org/allbinary/game/GameInfo.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
-#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
-#endif
-#if __has_include("org/allbinary/persistance/PlatformRecordIdUtil.h")
-#include "org/allbinary/persistance/PlatformRecordIdUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 #include "org/allbinary/game/score/HighScores.h"
 
 typedef struct RecordStoreHighScores RecordStoreHighScores;
@@ -136,6 +112,31 @@ const char* RecordStoreHighScores_toString(RecordStoreHighScores* this);
 void RecordStoreHighScores_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RecordStoreHighScores_register(void);
+
+#if __has_include("javax/microedition/rms/RecordComparator.h")
+#include "javax/microedition/rms/RecordComparator.h"
+#endif
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#endif
+#if __has_include("org/allbinary/persistance/PlatformRecordIdUtil.h")
+#include "org/allbinary/persistance/PlatformRecordIdUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_RECORDSTOREHIGHSCORES_H

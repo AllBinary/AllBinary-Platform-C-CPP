@@ -51,6 +51,7 @@ static inline ABHashtable* FeatureResourceAnimationInterfaceFactoryInterface_get
 #define FeatureResourceAnimationInterfaceFactoryInterface_isFeature GameFeatureControlledInterface_isFeature
 #define FeatureResourceAnimationInterfaceFactoryInterface_isLoadingLevel GameFeatureControlledInterface_isLoadingLevel
 
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif

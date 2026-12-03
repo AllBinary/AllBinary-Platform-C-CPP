@@ -58,8 +58,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
+#elif __has_include("RaceTrackGeographicMapCellType.h")
+#include "RaceTrackGeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.h"
+#elif __has_include("RaceTrackGeographicMapCellTypes.h")
+#include "RaceTrackGeographicMapCellTypes.h"
+#endif
 
 auto RaceTrackGeographicMapCellTypeFactory::instanceC_owner() -> RaceTrackGeographicMapCellTypeFactory* { static std::unique_ptr<RaceTrackGeographicMapCellTypeFactory> value(new RaceTrackGeographicMapCellTypeFactory()); return value.get(); }
 RaceTrackGeographicMapCellTypeFactory* RaceTrackGeographicMapCellTypeFactory::instanceC = RaceTrackGeographicMapCellTypeFactory::instanceC_owner();
@@ -72,7 +80,6 @@ RaceTrackGeographicMapCellTypeFactory* RaceTrackGeographicMapCellTypeFactory::in
                         
                         
                         return RaceTrackGeographicMapCellTypeFactory::instanceC;
-    
 }
 
 
@@ -107,7 +114,6 @@ this->DEFAULT_FINISH_LINE_ROAD_CELL_TYPE= raceTrackGeographicMapCellTypes->DEFAU
                         
                         
                         return this->START_LINE_ROAD_CELL_TYPE->getType();;
-    
 }
 
 
@@ -119,7 +125,6 @@ this->DEFAULT_FINISH_LINE_ROAD_CELL_TYPE= raceTrackGeographicMapCellTypes->DEFAU
                         
                         
                         return this->FINISH_LINE_ROAD_CELL_TYPE->getType();;
-    
 }
 
 
@@ -131,13 +136,12 @@ this->DEFAULT_FINISH_LINE_ROAD_CELL_TYPE= raceTrackGeographicMapCellTypes->DEFAU
                         
                         
                         return this->EMPTY_CELL_TYPE->getType();;
-    
 }
 
 
     auto RaceTrackGeographicMapCellTypeFactory::isPath(GeographicMapCellType* cellType) -> bool{
 
-                        if(cellType != this->EMPTY_CELL_TYPE && cellType != this->EASY_CELL_TYPE)
+                        if((dynamic_cast<const void*>(cellType) != dynamic_cast<const void*>(this->EMPTY_CELL_TYPE)) && (dynamic_cast<const void*>(cellType) != dynamic_cast<const void*>(this->EASY_CELL_TYPE)))
                         
                                     {
                                     
@@ -147,7 +151,6 @@ this->DEFAULT_FINISH_LINE_ROAD_CELL_TYPE= raceTrackGeographicMapCellTypes->DEFAU
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -158,7 +161,6 @@ this->DEFAULT_FINISH_LINE_ROAD_CELL_TYPE= raceTrackGeographicMapCellTypes->DEFAU
                         
                         
                         return false;
-    
 }
 
 

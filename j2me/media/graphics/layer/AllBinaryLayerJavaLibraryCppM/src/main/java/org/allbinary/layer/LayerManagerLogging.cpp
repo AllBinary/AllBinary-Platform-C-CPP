@@ -71,9 +71,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/LayerManagerLoggingBase.h"
+        #if __has_include("org/allbinary/layer/LayerManagerLoggingBase.h")
+#include "org/allbinary/layer/LayerManagerLoggingBase.h"
+#elif __has_include("LayerManagerLoggingBase.h")
+#include "LayerManagerLoggingBase.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManager.h")
 #include "org/allbinary/layer/LayerManager.h"
+#elif __has_include("LayerManager.h")
+#include "LayerManager.h"
+#endif
 
 
 LayerManagerLogging::LayerManagerLogging() : logUtil(LogUtil::getInstance()), stringBuilder(new StringMaker()) {
@@ -89,7 +101,6 @@ LayerManagerLogging* LayerManagerLogging::instance = LayerManagerLogging::instan
                         
                         
                         return LayerManagerLogging::instance;
-    
 }
 
 
@@ -200,7 +211,7 @@ this->stringBuilder->appendint(size)->append(commonSeps->COLON_SEP);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

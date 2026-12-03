@@ -62,11 +62,16 @@ class AbFileNativeUtil;
         
 class AbFileInputStream: public FileInputStream {
 
+                //@Throws(FileNotFoundException.constructor)
+            
+    public: static AbFileInputStream* createFromAbFile(AbFile* file);
+
+                //@Throws(FileNotFoundException.constructor)
+            
+    public: static AbFileInputStream* createFromFile(File* file);
+
 public: AbFileInputStream(std::string name);
 
-public: AbFileInputStream(AbFile* file);
-
-/*protected*/ public: AbFileInputStream(File* file);
 
 };
 

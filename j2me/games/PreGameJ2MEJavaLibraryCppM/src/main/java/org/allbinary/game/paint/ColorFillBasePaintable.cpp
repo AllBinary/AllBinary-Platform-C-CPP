@@ -91,7 +91,6 @@ this->setColor(JavaBoxes::value<int32_t>(this->getBasicColorP()));
                         
                         
                         return this->basicColor;
-    
 }
 
 
@@ -103,7 +102,6 @@ this->setColor(JavaBoxes::value<int32_t>(this->getBasicColorP()));
                         
                         
                         return this->colorP;
-    
 }
 
 

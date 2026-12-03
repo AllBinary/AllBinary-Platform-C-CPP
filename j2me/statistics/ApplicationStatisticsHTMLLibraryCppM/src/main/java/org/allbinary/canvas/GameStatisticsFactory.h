@@ -74,6 +74,7 @@ class StringMaker;
 
     /*actual*/ public: std::string toString();
 
+
 };
 
             

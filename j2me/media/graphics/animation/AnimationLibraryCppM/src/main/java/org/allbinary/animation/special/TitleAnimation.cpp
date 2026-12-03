@@ -83,7 +83,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/special/SpecialAnimation.h"
+        #if __has_include("org/allbinary/animation/special/SpecialAnimation.h")
+#include "org/allbinary/animation/special/SpecialAnimation.h"
+#elif __has_include("SpecialAnimation.h")
+#include "SpecialAnimation.h"
+#endif
 
 
     auto TitleAnimation::createAnimation(std::vector<IndexedAnimation*> animationInterfaceArray, std::vector<BasicColor*> basicColorArray, std::vector<int32_t> dxArray, std::vector<int32_t> dyArray, int32_t y, int32_t width) -> TitleAnimation*{
@@ -94,7 +98,6 @@
                         
                         
                         return new TitleAnimation(animationInterfaceArray, basicColorArray, dxArray, dyArray, y, width, new IndexedAnimationBehavior(1, 250));
-    
 }
 
 
@@ -174,7 +177,6 @@ this->lastFrameStartTime= currentTime;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -186,7 +188,6 @@ this->lastFrameStartTime= currentTime;
                         
                         
                         return true;
-    
 
                         }
                             
@@ -205,7 +206,6 @@ this->lastFrameStartTime= currentTime;
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -217,7 +217,6 @@ this->lastFrameStartTime= currentTime;
                         
                         
                         return this->animationInterfaceArray[0]->getSize();;
-    
 }
 
 
@@ -229,7 +228,6 @@ this->lastFrameStartTime= currentTime;
                         
                         
                         return this->animationInterfaceArray[0]->getFrame();;
-    
 }
 
 
@@ -237,7 +235,7 @@ this->lastFrameStartTime= currentTime;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->sizeP; index++)
         {
@@ -269,7 +267,7 @@ indexedAnimationBehavior->reset();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->sizeP; index++)
         {
@@ -310,7 +308,7 @@ this->paintXY(graphics, x, y);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->sizeP; index++)
         {

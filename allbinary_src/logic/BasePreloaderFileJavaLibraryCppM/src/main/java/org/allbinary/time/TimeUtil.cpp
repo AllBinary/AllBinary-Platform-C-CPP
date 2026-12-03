@@ -74,7 +74,6 @@ TimeUtil* TimeUtil::instance = TimeUtil::instance_owner();
                         
                         
                         return TimeUtil::instance;
-    
 }
 
 
@@ -96,7 +95,7 @@ calendar->set(year, month, day, hour, 0);
 }
 
 
-    auto TimeUtil::setCalendar(Calendar* calendar, std::string yearString, std::string monthString, std::string dayString, std::string hourString, std::string minuteString, std::string secondString) -> void{
+    auto TimeUtil::setCalendarWithTime(Calendar* calendar, std::string yearString, std::string monthString, std::string dayString, std::string hourString, std::string minuteString, std::string secondString) -> void{
 
     int32_t year = (Integer.valueOf(yearString));;
     
@@ -161,7 +160,6 @@ this->setExpirationCalendar(TimeUtil::calendar, yearString, monthString, dayStri
                         
                         
                         return timeDelta -time;
-    
 }
 
 

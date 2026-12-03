@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class HealthListenerInterface;
+        #if !__has_include("org/allbinary/game/health/HealthListenerInterface.h") && __has_include("HealthListenerInterface.h")
+#include "HealthListenerInterface.h"
+#else
+class HealthListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -23,6 +23,7 @@ void ExceptionUtil_register(void) {
     }
     registered = true;
     java_register_class("ExceptionUtil", nullptr);
+    java_register_method("ExceptionUtil", "<new>", (void*) ExceptionUtil_new);
     java_register_method("ExceptionUtil", "getStackTrace", (void*) ExceptionUtil_getStackTrace);
 }
 

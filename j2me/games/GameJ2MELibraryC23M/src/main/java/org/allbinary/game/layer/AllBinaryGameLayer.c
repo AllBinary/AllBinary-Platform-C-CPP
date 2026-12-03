@@ -144,9 +144,9 @@ void AllBinaryGameLayer_onViewPositionChangeEvent(AllBinaryGameLayer* this) {
 // throws Exception
 void AllBinaryGameLayer_onChangeEvent(AllBinaryGameLayer* this, ViewPositionEvent* layerManagerEvent) {
         if (GameLayerUtil_isOnScreen(this)) {
-            AllBinaryLayer_setVisible(this, true);
+            AllBinaryLayer_setVisible((void*) this, true);
         } else {
-            AllBinaryLayer_setVisible(this, false);
+            AllBinaryLayer_setVisible((void*) this, false);
         }
 }
 
@@ -157,22 +157,22 @@ void AllBinaryGameLayer_paintFirst(AllBinaryGameLayer* this, Graphics* graphics)
 
 
 void AllBinaryGameLayer_paintDebug(AllBinaryGameLayer* this, Graphics* graphics) {
-        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition(this);
+        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition((void*) this);
         int32_t viewX = GPoint_getX(viewPosition);
         int32_t viewY = GPoint_getY(viewPosition);
         BasicColorSetUtil_setBasicColorP(this->basicSetColorUtil, graphics, this->RED);
-        Graphics_drawRect(graphics, viewX, viewY, AllBinaryLayer_getWidth(this), AllBinaryLayer_getHeight(this));
+        Graphics_drawRect(graphics, viewX, viewY, AllBinaryLayer_getWidth((void*) this), AllBinaryLayer_getHeight((void*) this));
 }
 
 
 void AllBinaryGameLayer_setWidth(AllBinaryGameLayer* this, int32_t width) {
-        Layer_setLayerWidth((&this->base), width);
-        AllBinaryLayer_setHalfWidth(this, width >> 1);
+        Layer_setLayerWidth((void*) (&this->base), width);
+        AllBinaryLayer_setHalfWidth((void*) this, width >> 1);
 }
 
 
 void AllBinaryGameLayer_setHeight(AllBinaryGameLayer* this, int32_t height) {
-        Layer_setLayerHeight((&this->base), height);
-        AllBinaryLayer_setHalfHeight(this, height >> 1);
+        Layer_setLayerHeight((void*) (&this->base), height);
+        AllBinaryLayer_setHalfHeight((void*) this, height >> 1);
 }
 

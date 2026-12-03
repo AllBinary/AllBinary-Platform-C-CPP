@@ -35,17 +35,8 @@ typedef struct SpecialGameInputFactory SpecialGameInputFactory;
 typedef struct SpecialGameInputInterface SpecialGameInputInterface;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
-#include "org/allbinary/game/input/GameKeyFactory.h"
-#endif
 #include "org/allbinary/game/input/PlayerGameInput.h"
-#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
-#include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
-#endif
 // #include "org/allbinary/logic/string/StringMaker.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct CheatGameInputProcessor CheatGameInputProcessor;
 struct CheatGameInputProcessor {
@@ -113,6 +104,16 @@ void CheatGameInputProcessor_update(CheatGameInputProcessor* this);
 void CheatGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CheatGameInputProcessor_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
+#include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
+#include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_CHEATGAMEINPUTPROCESSOR_H

@@ -46,4 +46,5 @@ void ViewPositionFactory_staticInit(void);
 void ViewPositionFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VIEW_VIEWPOSITIONFACTORY_H

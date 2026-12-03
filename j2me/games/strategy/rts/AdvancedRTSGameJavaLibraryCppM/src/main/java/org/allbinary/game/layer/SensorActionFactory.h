@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SensorAction;
+        #if !__has_include("org/allbinary/game/layer/SensorAction.h") && __has_include("SensorAction.h")
+#include "SensorAction.h"
+#else
+class SensorAction;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

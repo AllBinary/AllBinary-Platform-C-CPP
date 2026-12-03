@@ -94,7 +94,7 @@ this->artificialIntelligenceInterfaceArray= artificialIntelligenceInterface;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -113,7 +113,6 @@ this->artificialIntelligenceInterfaceArray[index]->processAI(allBinaryLayerManag
                         
                         
                         return this->artificialIntelligenceInterfaceArray;
-    
 }
 
 

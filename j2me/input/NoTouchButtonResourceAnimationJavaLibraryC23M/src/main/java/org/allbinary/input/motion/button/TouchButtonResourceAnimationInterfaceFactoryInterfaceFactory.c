@@ -77,7 +77,7 @@ void TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_initMethod(Tou
 
 // throws Exception
 void TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_initImageCache(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory* this, ImageCache* imageCache, int32_t level) {
-        if (BaseResourceAnimationInterfaceFactoryInterfaceFactory_isInitialized(this)) {
+        if (BaseResourceAnimationInterfaceFactoryInterfaceFactory_isInitialized((void*) this)) {
             return;
         }
         BaseResourceAnimationInterfaceFactoryInterfaceFactory_initMethod((&this->base), level);

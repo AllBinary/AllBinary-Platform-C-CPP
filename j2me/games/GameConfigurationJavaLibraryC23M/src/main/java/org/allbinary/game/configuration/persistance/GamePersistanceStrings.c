@@ -21,6 +21,7 @@ void GamePersistanceStrings_register(void) {
     }
     registered = true;
     java_register_class("GamePersistanceStrings", nullptr);
+    java_register_method("GamePersistanceStrings", "<new>", (void*) GamePersistanceStrings_new);
 }
 
 static void GamePersistanceStrings_initFields(GamePersistanceStrings* this) {

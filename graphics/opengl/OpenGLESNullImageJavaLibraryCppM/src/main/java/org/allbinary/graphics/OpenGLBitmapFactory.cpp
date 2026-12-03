@@ -20,8 +20,6 @@
             #include "java/lang/String.h"
 
         
-            #include "java/lang/Object.h"
-        
 #include <java/io/IOException.h>
 
       
@@ -58,11 +56,19 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        //#include "org/allbinary/graphics/Config.h"
+        #if __has_include("org/allbinary/graphics/OpenGLBitmapConfig.h")
+#include "org/allbinary/graphics/OpenGLBitmapConfig.h"
+#elif __has_include("OpenGLBitmapConfig.h")
+#include "OpenGLBitmapConfig.h"
+#endif
+#if __has_include("org/allbinary/graphics/OpenGLBitmap.h")
 #include "org/allbinary/graphics/OpenGLBitmap.h"
+#elif __has_include("OpenGLBitmap.h")
+#include "OpenGLBitmap.h"
+#endif
 
 
-OpenGLBitmapFactory::OpenGLBitmapFactory() : ARGB_8888(javaInner(new Config(NullUtil::getInstance()->NULL_OBJECT), this)) {
+OpenGLBitmapFactory::OpenGLBitmapFactory() : ARGB_8888(new OpenGLBitmapConfig(NullUtil::getInstance()->NULL_OBJECT)) {
         }
         auto OpenGLBitmapFactory::instance_owner() -> OpenGLBitmapFactory* { static std::unique_ptr<OpenGLBitmapFactory> value(new OpenGLBitmapFactory()); return value.get(); }
 OpenGLBitmapFactory* OpenGLBitmapFactory::instance = OpenGLBitmapFactory::instance_owner();
@@ -75,17 +81,10 @@ OpenGLBitmapFactory* OpenGLBitmapFactory::instance = OpenGLBitmapFactory::instan
                         
                         
                         return OpenGLBitmapFactory::instance;
-    
 }
 
 
-OpenGLBitmapFactory::Config::Config(Object* bitmapConfig){
-this->bitmapConfig= bitmapConfig;
-    
-}
-
-
-    auto OpenGLBitmapFactory::createBitmap(int32_t width, int32_t height, OpenGLBitmapFactory::Config* config) -> OpenGLBitmap*{
+    auto OpenGLBitmapFactory::createBitmap(int32_t width, int32_t height, OpenGLBitmapConfig* config) -> OpenGLBitmap*{
 
 
 
@@ -93,7 +92,6 @@ this->bitmapConfig= bitmapConfig;
                         
                         
                         return new OpenGLBitmap(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 
@@ -107,7 +105,6 @@ this->bitmapConfig= bitmapConfig;
                         
                         
                         return new OpenGLBitmap(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 
@@ -119,7 +116,6 @@ this->bitmapConfig= bitmapConfig;
                         
                         
                         return new OpenGLBitmap(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 

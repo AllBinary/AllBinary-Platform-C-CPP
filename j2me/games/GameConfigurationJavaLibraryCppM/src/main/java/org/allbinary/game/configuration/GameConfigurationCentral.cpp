@@ -91,7 +91,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameConfiguration.h"
+        #if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
+#include "org/allbinary/game/configuration/GameConfiguration.h"
+#elif __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#endif
 
 Object* GameConfigurationCentral::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -112,7 +116,6 @@ Object* GameConfigurationCentral::SINGLETON = NullUtil::getInstance()->NULL_OBJE
                         
                         
                         return dynamic_cast<GameConfigurationCentral*>(GameConfigurationCentral::SINGLETON);
-    
 }
 
 
@@ -221,7 +224,6 @@ this->gameControlFidelity= gameControlFidelity;
                         
                         
                         return this->gameControlFidelity;
-    
 }
 
 
@@ -343,7 +345,6 @@ stringBuffer->appendint(JavaBoxes::value<int32_t>(this->MAX_LAYERS->getValue()))
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

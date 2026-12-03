@@ -20,6 +20,7 @@ void TouchButtonVisitor_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonVisitor", nullptr);
+    java_register_method("TouchButtonVisitor", "<new>", (void*) TouchButtonVisitor_new);
     java_register_method("TouchButtonVisitor", "process", (void*) TouchButtonVisitor_process);
 }
 

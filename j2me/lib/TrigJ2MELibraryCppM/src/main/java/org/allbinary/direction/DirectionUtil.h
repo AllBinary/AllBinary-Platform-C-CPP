@@ -56,8 +56,16 @@ class AngleFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DirectionFactory;
+        #if !__has_include("org/allbinary/direction/DirectionFactory.h") && __has_include("DirectionFactory.h")
+#include "DirectionFactory.h"
+#else
+class DirectionFactory;
+#endif
+#if !__has_include("org/allbinary/direction/Direction.h") && __has_include("Direction.h")
+#include "Direction.h"
+#else
 class Direction;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

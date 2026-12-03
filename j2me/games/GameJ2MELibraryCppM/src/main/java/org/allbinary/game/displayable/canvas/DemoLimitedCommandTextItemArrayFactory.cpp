@@ -75,7 +75,6 @@ DemoLimitedCommandTextItemArrayFactory* DemoLimitedCommandTextItemArrayFactory::
                         
                         
                         return DemoLimitedCommandTextItemArrayFactory::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ DemoLimitedCommandTextItemArrayFactory* DemoLimitedCommandTextItemArrayFactory::
                         
                         
                         return this->commandTextItemArrayFactory;
-    
 }
 
 

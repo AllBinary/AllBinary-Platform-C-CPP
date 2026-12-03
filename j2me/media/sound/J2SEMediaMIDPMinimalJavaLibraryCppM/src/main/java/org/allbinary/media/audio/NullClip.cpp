@@ -53,13 +53,13 @@
 #include <javax/sound/sampled/Clip.h>
 
       
-#include <javax/sound/sampled/Control.h>
+#include <javax/sound/sampled/SampledControl.h>
 
       
-#include <javax/sound/sampled/Control/Type.h>
+#include <javax/sound/sampled/SampledControl/Type.h>
 
       
-#include <javax/sound/sampled/Line/Info.h>
+#include <javax/sound/sampled/DataLine/Info.h>
 
       
 #include <javax/sound/sampled/LineListener.h>
@@ -86,8 +86,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/NullJ2SEControl.h"
+        #if __has_include("org/allbinary/media/audio/NullJ2SEControl.h")
+#include "org/allbinary/media/audio/NullJ2SEControl.h"
+#elif __has_include("NullJ2SEControl.h")
+#include "NullJ2SEControl.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullAudioFormat.h")
 #include "org/allbinary/media/audio/NullAudioFormat.h"
+#elif __has_include("NullAudioFormat.h")
+#include "NullAudioFormat.h"
+#endif
 
 
 NullClip::NullClip() {
@@ -115,7 +123,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0;
-    
 }
 
 
@@ -127,7 +134,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0;
-    
 }
 
 
@@ -171,7 +177,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return false;
-    
 }
 
 
@@ -183,7 +188,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return false;
-    
 }
 
 
@@ -195,7 +199,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return NullAudioFormat::NULL_AUDIO_FORMAT;
-    
 }
 
 
@@ -207,7 +210,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0;
-    
 }
 
 
@@ -219,7 +221,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0;
-    
 }
 
 
@@ -231,7 +232,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0;
-    
 }
 
 
@@ -243,7 +243,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0;
-    
 }
 
 
@@ -255,7 +254,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0;
-    
 }
 
 
@@ -267,7 +265,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return 0.0;
-    
 }
 
 
@@ -279,7 +276,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return new Info(this->getClass(), NullAudioFormat::NULL_AUDIO_FORMAT);
-    
 }
 
 
@@ -301,11 +297,10 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return false;
-    
 }
 
 
-    auto NullClip::getControls() -> std::vector<Control*>{
+    auto NullClip::getControls() -> std::vector<SampledControl*>{
 
 
 
@@ -313,7 +308,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return {};
-    
 }
 
 
@@ -325,11 +319,10 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return false;
-    
 }
 
 
-    auto NullClip::getControl(Type* control) -> Control*{
+    auto NullClip::getControl(Type* control) -> SampledControl*{
 
 
 
@@ -337,7 +330,6 @@ NullJ2SEControl* NullClip::NULL_CONTROL = NullClip::NULL_CONTROL_owner();
                         
                         
                         return NullClip::NULL_CONTROL;
-    
 }
 
 

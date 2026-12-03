@@ -141,26 +141,26 @@ MineLayer* MineLayer_new(ViewPositionBase* viewPosition) {
 
 
 void MineLayer_initXYZ(MineLayer* this, int32_t x, int32_t y, int32_t z) {
-        AllBinaryLayer_setPosition(this, x + 5, y + 5, z);
+        AllBinaryLayer_setPosition((void*) this, x + 5, y + 5, z);
         ViewPositionEventHandler_addListener(this->viewPositionEventHandler, ((AllBinaryLayer*) this));
         PlayerQueue_add(SecondaryPlayerQueueFactory_getInstance(), DropWeaponSound_getInstance());
 }
 
 
 void MineLayer_damage(MineLayer* this, int32_t damage, int32_t damageType) {
-        this->base.base.totalDamage = WeaponLayer_getInitDamage(this) + 1;
+        this->base.base.totalDamage = WeaponLayer_getInitDamage((void*) this) + 1;
 }
 
 
 int32_t MineLayer_getDamage(MineLayer* this, int32_t damageType) {
-        WeaponLayer_getDamage((&this->base), damageType);
-        return WeaponLayer_getInitDamage(this);
+        WeaponLayer_getDamage((void*) (&this->base), damageType);
+        return WeaponLayer_getInitDamage((void*) this);
 }
 
 
 void MineLayer_setDestroyed(MineLayer* this, bool destroyed) {
-        WeaponLayer_setDestroyed((&this->base), destroyed);
-        if (WeaponLayer_isDestroyed(this)) {
+        WeaponLayer_setDestroyed((void*) (&this->base), destroyed);
+        if (WeaponLayer_isDestroyed((void*) this)) {
             ViewPositionEventHandler_removeListener(this->viewPositionEventHandler, this);
         }
 }

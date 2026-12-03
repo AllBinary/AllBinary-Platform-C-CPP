@@ -66,7 +66,6 @@ TouchButtonResource* TouchButtonUpgradeResource::instance = new TouchButtonUpgra
                         
                         
                         return TouchButtonUpgradeResource::instance;
-    
 }
 
 

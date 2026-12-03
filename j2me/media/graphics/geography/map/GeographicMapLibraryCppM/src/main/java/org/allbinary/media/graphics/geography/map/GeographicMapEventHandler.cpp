@@ -84,7 +84,6 @@ GeographicMapEventHandler* GeographicMapEventHandler::instance = GeographicMapEv
                         
                         
                         return GeographicMapEventHandler::instance;
-    
 }
 
 
@@ -125,7 +124,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

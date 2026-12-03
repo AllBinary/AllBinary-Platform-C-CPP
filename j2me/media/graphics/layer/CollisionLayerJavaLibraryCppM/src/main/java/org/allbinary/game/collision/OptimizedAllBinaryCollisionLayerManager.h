@@ -61,6 +61,7 @@ class OptimizedAllBinaryCollisionLayerManager: public LayerManager {
 
 public: OptimizedAllBinaryCollisionLayerManager();
 
+
 };
 
             

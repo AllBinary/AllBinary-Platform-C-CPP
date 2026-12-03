@@ -77,7 +77,7 @@
         
 
 PathFindingNode::PathFindingNode(Object* parent, GeographicMapCellPosition* geographicMapCellPosition) : parent(NullUtil::getInstance()->NULL_OBJECT), geographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION){
-this->parent= parent;
+this->parent= JavaBoxes::toObject(parent);
     
 this->setGeographicMapCellPositionP(geographicMapCellPosition);
     
@@ -104,7 +104,6 @@ this->setGeographicMapCellPositionP(geographicMapCellPosition);
                         
                         
                         return dynamic_cast<PathFindingNode*>(this->parent);
-    
 }
 
 
@@ -149,7 +148,6 @@ pathFindingNode= pathFindingNode->getParentP();
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

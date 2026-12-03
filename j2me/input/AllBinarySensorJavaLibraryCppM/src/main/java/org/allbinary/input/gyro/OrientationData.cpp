@@ -70,7 +70,6 @@ OrientationData::OrientationData(){
                         
                         
                         return OrientationData::SINGLETON;
-    
 }
 
 

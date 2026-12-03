@@ -35,15 +35,6 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "java/awt/Desktop.h"
 #include "java/net/URI.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h")
-#include "org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h"
-#endif
 
 typedef struct WebCommandProcessor WebCommandProcessor;
 struct WebCommandProcessor {
@@ -63,6 +54,16 @@ void WebCommandProcessor_process(WebCommandProcessor* this, CommandListener* mid
 void WebCommandProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void WebCommandProcessor_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h")
+#include "org/allbinary/graphics/displayable/screen/AboutCommandProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_WEBCOMMANDPROCESSOR_H

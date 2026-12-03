@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
 
 typedef struct GameTickDisplayInfoSingleton GameTickDisplayInfoSingleton;
 struct GameTickDisplayInfoSingleton {
@@ -58,6 +55,10 @@ int32_t GameTickDisplayInfoSingleton_getLastHalfHeight(GameTickDisplayInfoSingle
 void GameTickDisplayInfoSingleton_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameTickDisplayInfoSingleton_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_GAMETICKDISPLAYINFOSINGLETON_H

@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/AngleFactory.h"
+        #if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#elif __has_include("AngleFactory.h")
+#include "AngleFactory.h"
+#endif
 
 auto FrameUtil::instance_owner() -> FrameUtil* { static std::unique_ptr<FrameUtil> value(new FrameUtil()); return value.get(); }
 FrameUtil* FrameUtil::instance = FrameUtil::instance_owner();
@@ -76,7 +80,6 @@ FrameUtil* FrameUtil::instance = FrameUtil::instance_owner();
                         
                         
                         return FrameUtil::instance;
-    
 }
 
 
@@ -92,7 +95,6 @@ FrameUtil::FrameUtil(){
                         
                         
                         return this->adjustAngleToFrameAngle(static_cast<int32_t>(angle)) /angleIncrement;
-    
 }
 
 
@@ -107,7 +109,6 @@ FrameUtil::FrameUtil(){
                         
                         
                         return this->adjustAngleToFrameAngle(frameAngle);;
-    
 }
 
 
@@ -154,7 +155,6 @@ currentAngle= (currentAngle +angleFactory->TOTAL_ANGLE);
                         
                         
                         return currentAngle;
-    
 }
 
 

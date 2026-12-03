@@ -29,6 +29,7 @@ void NoButtonsBuilder_register(void) {
     }
     registered = true;
     java_register_class("NoButtonsBuilder", "BaseTouchInput");
+    java_register_method("NoButtonsBuilder", "<new>", (void*) NoButtonsBuilder_new);
     java_register_method("NoButtonsBuilder", "getList", (void*) NoButtonsBuilder_getList);
 }
 

@@ -67,6 +67,7 @@ public: NullAI();
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

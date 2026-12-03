@@ -77,6 +77,7 @@ public: XYOscillateVelocityMovement(BasicDecimal* speedBasicDecimal, int32_t osc
             
     public: void process(AllBinaryGameLayer* layer);
 
+
 };
 
             

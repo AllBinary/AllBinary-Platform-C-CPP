@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
+        #if __has_include("org/allbinary/game/configuration/event/GameInitializedListenerInterface.h")
+#include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
+#elif __has_include("GameInitializedListenerInterface.h")
+#include "GameInitializedListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h")
 #include "org/allbinary/game/configuration/event/GameInitializedEvent.h"
+#elif __has_include("GameInitializedEvent.h")
+#include "GameInitializedEvent.h"
+#endif
 
 auto GameInitializedEventHandler::gameKeyEventHandler_owner() -> GameInitializedEventHandler* { static std::unique_ptr<GameInitializedEventHandler> value(new GameInitializedEventHandler()); return value.get(); }
 GameInitializedEventHandler* GameInitializedEventHandler::gameKeyEventHandler = GameInitializedEventHandler::gameKeyEventHandler_owner();
@@ -81,7 +89,6 @@ GameInitializedEventHandler::GameInitializedEventHandler(){
                         
                         
                         return GameInitializedEventHandler::gameKeyEventHandler;
-    
 }
 
 

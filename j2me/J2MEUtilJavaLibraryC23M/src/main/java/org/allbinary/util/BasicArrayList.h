@@ -21,9 +21,6 @@ typedef struct CommonSeps CommonSeps;
 // #include "jsinterop/annotations/JsConstructor.h"
 // #include "jsinterop/annotations/JsProperty.h"
 #include "java/lang/System.h"
-#if __has_include("org/allbinary/util/ArrayUtil.h")
-#include "org/allbinary/util/ArrayUtil.h"
-#endif
 
 //This is a very fast and simple resizable list.
 typedef struct BasicArrayList BasicArrayList;
@@ -87,6 +84,10 @@ const char* BasicArrayList_toString(BasicArrayList* this);
 void BasicArrayList_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicArrayList_register(void);
+
+#if __has_include("org/allbinary/util/ArrayUtil.h")
+#include "org/allbinary/util/ArrayUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_UTIL_BASICARRAYLIST_H

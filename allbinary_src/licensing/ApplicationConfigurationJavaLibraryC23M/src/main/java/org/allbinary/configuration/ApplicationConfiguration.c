@@ -68,6 +68,7 @@ void ApplicationConfiguration_register(void) {
     }
     registered = true;
     java_register_class("ApplicationConfiguration", nullptr);
+    java_register_method("ApplicationConfiguration", "<new>", (void*) ApplicationConfiguration_new);
     java_register_method("ApplicationConfiguration", "read", (void*) ApplicationConfiguration_read);
     java_register_method("ApplicationConfiguration", "write", (void*) ApplicationConfiguration_write);
     java_register_method("ApplicationConfiguration", "update", (void*) ApplicationConfiguration_update);

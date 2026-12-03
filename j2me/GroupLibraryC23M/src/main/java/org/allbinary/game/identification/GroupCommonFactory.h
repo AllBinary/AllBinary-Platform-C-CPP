@@ -49,4 +49,5 @@ void GroupCommonFactory_staticInit(void);
 void GroupCommonFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_IDENTIFICATION_GROUPCOMMONFACTORY_H

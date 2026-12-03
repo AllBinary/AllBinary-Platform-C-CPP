@@ -46,4 +46,5 @@ static inline void PickupBehaviorInterface_doPickupLayer(void* this, PickedUpLay
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPBEHAVIORINTERFACE_H

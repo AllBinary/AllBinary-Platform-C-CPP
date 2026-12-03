@@ -75,7 +75,7 @@ int32_t GameKeyCompleteMotionGestureInputEvent_getSourceId(GameKeyCompleteMotion
 
 void GameKeyCompleteMotionGestureInputEvent_update(GameKeyCompleteMotionGestureInputEvent* this) {
         JAVA_TRY {
-            GameKeyCompleteMotionGestureInputEvent_setGameKey(this, InputToGameKeyMapping_getInstance(this->inputToGameKeyMapping, Input_getId(CompleteMotionGestureInputEvent_getMotionGestureInput(this))));
+            GameKeyCompleteMotionGestureInputEvent_setGameKey(this, InputToGameKeyMapping_getInstance(this->inputToGameKeyMapping, Input_getId(CompleteMotionGestureInputEvent_getMotionGestureInput((void*) this))));
             GameKeyCompleteMotionGestureInputEvent_setGameKeyEvent(this, GameKeyEventFactory_getInstanceForInput(this->gameKeyEventFactory, this, GameKeyCompleteMotionGestureInputEvent_getGameKey(this)));
         } JAVA_CATCH(Exception, e) {
             CommonStrings* commonStrings = CommonStrings_getInstance();

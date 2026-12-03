@@ -51,4 +51,5 @@ void PlatformShaderComposite_staticInit(void);
 void PlatformShaderComposite_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_PLATFORMSHADERCOMPOSITE_H

@@ -34,9 +34,6 @@ typedef struct InGameFeatureChoiceGroups InGameFeatureChoiceGroups;
 typedef struct BasicColor BasicColor;
 typedef struct CommandForm CommandForm;
 typedef struct StringUtil StringUtil;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"
 
 typedef struct InGameOptionsForm InGameOptionsForm;
@@ -275,6 +272,10 @@ void InGameOptionsForm_initCommands(InGameOptionsForm* this, CommandListener* cm
 void InGameOptionsForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InGameOptionsForm_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_INGAMEOPTIONSFORM_H

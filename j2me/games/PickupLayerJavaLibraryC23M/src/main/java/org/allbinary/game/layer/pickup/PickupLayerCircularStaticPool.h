@@ -58,4 +58,5 @@ void PickupLayerCircularStaticPool_staticInit(void);
 void PickupLayerCircularStaticPool_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPLAYERCIRCULARSTATICPOOL_H

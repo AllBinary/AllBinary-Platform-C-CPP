@@ -102,16 +102,56 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonBlankResource.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonBlankResource.h")
+#include "org/allbinary/input/motion/button/TouchButtonBlankResource.h"
+#elif __has_include("TouchButtonBlankResource.h")
+#include "TouchButtonBlankResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonResource.h"
+#elif __has_include("TouchButtonResource.h")
+#include "TouchButtonResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonGenericActionResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonGenericActionResource.h"
+#elif __has_include("TouchButtonGenericActionResource.h")
+#include "TouchButtonGenericActionResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStartResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStartResource.h"
+#elif __has_include("TouchButtonStartResource.h")
+#include "TouchButtonStartResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonUpResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonUpResource.h"
+#elif __has_include("TouchButtonUpResource.h")
+#include "TouchButtonUpResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonDownResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonDownResource.h"
+#elif __has_include("TouchButtonDownResource.h")
+#include "TouchButtonDownResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonTurnLeftResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonTurnLeftResource.h"
+#elif __has_include("TouchButtonTurnLeftResource.h")
+#include "TouchButtonTurnLeftResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonTurnRightResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonTurnRightResource.h"
+#elif __has_include("TouchButtonTurnRightResource.h")
+#include "TouchButtonTurnRightResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h"
+#elif __has_include("TouchButtonStrafeLeftResource.h")
+#include "TouchButtonStrafeLeftResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h"
+#elif __has_include("TouchButtonStrafeRightResource.h")
+#include "TouchButtonStrafeRightResource.h"
+#endif
 
 
     auto TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory::createFactory() -> TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory*{
@@ -122,7 +162,6 @@
                         
                         
                         return new TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory("TouchButton Animations");
-    
 }
 
 
@@ -158,7 +197,6 @@ this->initImageCache(ImageCacheFactory::getInstance(), level);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -355,7 +393,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -367,7 +404,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return BaseResourceAnimationInterfaceFactoryInterfaceFactory::isLoadingLevel(level);;
-    
 
                         }
                             
@@ -386,7 +422,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -398,7 +433,6 @@ BaseResourceAnimationInterfaceFactoryInterfaceFactory::init(level);
                         
                         
                         return false;
-    
 
                         }
                             

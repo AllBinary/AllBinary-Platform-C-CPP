@@ -38,8 +38,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLESNullGraphicsFactory;
+        #if !__has_include("org/allbinary/device/OpenGLESNullGraphicsFactory.h") && __has_include("OpenGLESNullGraphicsFactory.h")
+#include "OpenGLESNullGraphicsFactory.h"
+#else
+class OpenGLESNullGraphicsFactory;
+#endif
+#if !__has_include("org/allbinary/device/OpenGLESGraphics.h") && __has_include("OpenGLESGraphics.h")
+#include "OpenGLESGraphics.h"
+#else
 class OpenGLESGraphics;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

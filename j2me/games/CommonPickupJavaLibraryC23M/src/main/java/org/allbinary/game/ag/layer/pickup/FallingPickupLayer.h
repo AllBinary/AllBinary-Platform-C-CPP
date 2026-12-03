@@ -440,4 +440,5 @@ void FallingPickupLayer_staticInit(void);
 void FallingPickupLayer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYER_H

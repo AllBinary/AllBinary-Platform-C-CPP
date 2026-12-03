@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/path/AbPath.h"
+        #if __has_include("org/allbinary/logic/io/path/AbPath.h")
+#include "org/allbinary/logic/io/path/AbPath.h"
+#elif __has_include("AbPath.h")
+#include "AbPath.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/AbPathData.h")
 #include "org/allbinary/logic/io/path/AbPathData.h"
+#elif __has_include("AbPathData.h")
+#include "AbPathData.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/PathUtil.h")
 #include "org/allbinary/logic/io/path/PathUtil.h"
+#elif __has_include("PathUtil.h")
+#include "PathUtil.h"
+#endif
 
 
 AbFilePath::AbFilePath(std::string aPath) : AbPath(StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING){

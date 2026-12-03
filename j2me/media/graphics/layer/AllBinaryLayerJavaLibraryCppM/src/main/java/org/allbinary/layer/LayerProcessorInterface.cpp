@@ -54,10 +54,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/BasicLayerProcessorInterface.h"
+        #if __has_include("org/allbinary/layer/BasicLayerProcessorInterface.h")
+#include "org/allbinary/layer/BasicLayerProcessorInterface.h"
+#elif __has_include("BasicLayerProcessorInterface.h")
+#include "BasicLayerProcessorInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManager.h")
 #include "org/allbinary/layer/LayerManager.h"
+#elif __has_include("LayerManager.h")
+#include "LayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayerManager.h")
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#elif __has_include("AllBinaryLayerManager.h")
+#include "AllBinaryLayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
 
 //Interface - declared in the header
 

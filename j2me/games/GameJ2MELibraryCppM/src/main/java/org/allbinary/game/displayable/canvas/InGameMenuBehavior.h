@@ -54,8 +54,16 @@ class DisplayChangeEvent;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/displayable/canvas/BaseMenuBehavior.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h") && __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#else
 class AllBinaryGameCanvas;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/GameCanvasNonBotPaintable.h") && __has_include("GameCanvasNonBotPaintable.h")
+#include "GameCanvasNonBotPaintable.h"
+#else
 class GameCanvasNonBotPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -91,6 +99,7 @@ class InGameMenuBehavior: public BaseMenuBehavior {
     public: void popupMenu(AllBinaryGameCanvas* allBinaryGameCanvas);
 
     public: void closeMenu(AllBinaryGameCanvas* allBinaryGameCanvas);
+
 
 };
 

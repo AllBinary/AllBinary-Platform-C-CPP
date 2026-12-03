@@ -80,6 +80,7 @@ public: AdjustedSpriteIndexedAnimation(Sprite* sprite, Image* image, std::vector
 
     public: void paint(Graphics* g);
 
+
 };
 
             

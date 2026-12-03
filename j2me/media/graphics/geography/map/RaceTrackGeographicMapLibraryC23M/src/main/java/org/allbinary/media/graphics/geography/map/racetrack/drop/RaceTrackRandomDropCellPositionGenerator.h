@@ -37,10 +37,11 @@ typedef struct GPoint GPoint;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
-#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
-#include "org/allbinary/game/rand/MyRandomFactory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackRandomDropCellPositionGenerator RaceTrackRandomDropCellPositionGenerator;
 struct RaceTrackRandomDropCellPositionGenerator {
@@ -88,3 +89,16 @@ void RaceTrackRandomDropCellPositionGenerator_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKRANDOMDROPCELLPOSITIONGENERATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKRANDOMDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKRANDOMDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/racetrack/drop/RaceTrackDropCellPositionGenerator.h"
+
+#if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
+#include "org/allbinary/game/rand/MyRandomFactory.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_DROP_RACETRACKRANDOMDROPCELLPOSITIONGENERATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

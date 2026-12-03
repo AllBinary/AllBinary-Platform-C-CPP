@@ -92,8 +92,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+        #if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#elif __has_include("ScrollCurrentSelectionForm.h")
+#include "ScrollCurrentSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#elif __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#endif
 
 
 CommandCurrentSelectionForm::CommandCurrentSelectionForm(std::string title, std::vector<ABCustomItem*> items, int32_t border, bool moveForSmallScreen, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : ScrollCurrentSelectionForm(title, items, ItemPaintableFactory::getInstance(), border,  -3, moveForSmallScreen, backgroundBasicColor, foregroundBasicColor), selectedAnimationArray(std::vector<Animation*>(16)), unSelectedAnimationArray(std::vector<Animation*>(16)){
@@ -125,7 +133,7 @@ ScrollCurrentSelectionForm::updateMeasurement(graphics);
 
 
 
-
+        
                         for (
     int32_t index = this->selectedAnimationArray.size();--index >= 0; )
         {
@@ -136,7 +144,7 @@ this->selectedAnimationArray[index]= nullAnimation;
 
 
 
-
+        
                         for (
     int32_t index = this->unSelectedAnimationArray.size();--index >= 0; )
         {
@@ -151,7 +159,7 @@ this->unSelectedAnimationArray[index]= nullAnimation;
 
 
 
-
+        
                         for (
     int32_t index = items.size();--index >= 0; )
         {
@@ -229,7 +237,7 @@ adjustedBorder= 4;
 
 
 
-
+        
                         for (
     int32_t index = items.size();--index >= 0; )
         {
@@ -363,7 +371,6 @@ rectangleAdjustedAnimation->setBasicColorP(buttonColor);
                         
                         
                         return commandTextItem->getCommand();;
-    
 }
 
 
@@ -380,7 +387,6 @@ this->addAt(result, item);
                         
                         
                         return result;
-    
 }
 
 
@@ -430,7 +436,6 @@ this->selectedAnimationArray[index]->paintXY(graphics, x, y);
                         
                         
                         return ScrollCurrentSelectionForm::paintItem(graphics, index, item, x, y);;
-    
 }
 
 
@@ -446,7 +451,6 @@ this->unSelectedAnimationArray[index]->paintXY(graphics, x, y);
                         
                         
                         return ScrollCurrentSelectionForm::paintUnselectedItem(graphics, index, item, x, y);;
-    
 }
 
 

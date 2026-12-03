@@ -47,4 +47,5 @@ void TouchButtonFireResource_staticInit(void);
 void TouchButtonFireResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONFIRERESOURCE_H

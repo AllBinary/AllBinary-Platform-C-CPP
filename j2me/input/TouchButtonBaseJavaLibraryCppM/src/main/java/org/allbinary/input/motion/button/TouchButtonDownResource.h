@@ -64,6 +64,7 @@ class TouchButtonDownResource: public TouchButtonResource {
 
 private: TouchButtonDownResource();
 
+
 };
 
             

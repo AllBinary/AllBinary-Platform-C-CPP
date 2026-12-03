@@ -47,4 +47,5 @@ void AndroidUtil_staticInit(void);
 void AndroidUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANDROIDUTIL_H

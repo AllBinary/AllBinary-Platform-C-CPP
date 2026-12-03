@@ -195,17 +195,61 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSInterface.h"
+        #if __has_include("org/allbinary/game/layer/RTSInterface.h")
+#include "org/allbinary/game/layer/RTSInterface.h"
+#elif __has_include("RTSInterface.h")
+#include "RTSInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h")
 #include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#elif __has_include("RTSLayer2LogHelper.h")
+#include "RTSLayer2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
 #include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#elif __has_include("GeographicMapCellPositionAreaBase.h")
+#include "GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionArea.h")
 #include "org/allbinary/game/layer/GeographicMapCellPositionArea.h"
+#elif __has_include("GeographicMapCellPositionArea.h")
+#include "GeographicMapCellPositionArea.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#elif __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#elif __has_include("AllBinaryGameLayerManager.h")
+#include "AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#elif __has_include("RTSPlayerLayerInterface.h")
+#include "RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
 #include "org/allbinary/game/layer/RTSLayerUtil.h"
+#elif __has_include("RTSLayerUtil.h")
+#include "RTSLayerUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#elif __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#elif __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -224,7 +268,6 @@
                         
                         
                         return new RTSLayer(RemoteInfo::REMOTE_INFO, GroupFactory::getInstance()->NULL_GROUP_ARRAY, StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING, Health::NULL_HEALTH, NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory::getFactoryInstance(), RectangleFactory::SINGLETON, 0, 0, new TileLayerPositionIntoViewPosition());
-    
 }
 
 
@@ -358,7 +401,6 @@ this->selected= selected;
                         
                         
                         return this->selected;
-    
 }
 
 
@@ -370,7 +412,6 @@ this->selected= selected;
                         
                         
                         return this->percentCompleteP;
-    
 }
 
 
@@ -382,7 +423,6 @@ this->selected= selected;
                         
                         
                         return ScrollSelectionForm::getNullScrollSelectionForm();;
-    
 }
 
 
@@ -480,7 +520,6 @@ this->getAnimationInterface()->paintXY(graphics, viewX, viewY);
                         
                         
                         return RTSLayer::id;
-    
 }
 
 
@@ -508,7 +547,6 @@ this->rtsLayerUtil->upgrade(this);
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -520,7 +558,6 @@ this->rtsLayerUtil->upgrade(this);
                         
                         
                         return true;
-    
 
                         }
                             
@@ -558,7 +595,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return true;
-    
 }
 
 
@@ -570,7 +606,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return this->rtsLayerUtil->getCost(this);;
-    
 }
 
 
@@ -582,7 +617,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return this->rtsLayerUtil->getDowngradeCost(this);;
-    
 }
 
 
@@ -594,7 +628,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return this->rtsLayerUtil->getUpgradeCost(this);;
-    
 }
 
 
@@ -610,7 +643,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -622,7 +654,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return false;
-    
 
                         }
                             
@@ -641,7 +672,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -653,7 +683,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return false;
-    
 
                         }
                             
@@ -668,7 +697,6 @@ this->getHudPaintable()->updateInfo();
                         
                         
                         return this->level;
-    
 }
 
 
@@ -686,7 +714,6 @@ this->level= level;
                         
                         
                         return this->verticleBuildAnimationInterface;
-    
 }
 
 
@@ -698,7 +725,6 @@ this->level= level;
                         
                         
                         return this->animationInterface;
-    
 }
 
 
@@ -748,7 +774,6 @@ waypointBehaviorBase->setTargetWithDistance(dynamic_cast<PathFindingLayerInterfa
                         
                         
                         return this->maxLevel;
-    
 }
 
 
@@ -766,7 +791,6 @@ this->maxLevel= maxLevel;
                         
                         
                         return this->healthInterface;
-    
 }
 
 
@@ -784,7 +808,6 @@ this->healthInterface= healthInterface;
                         
                         
                         return this->rtsFormInput;
-    
 }
 
 
@@ -798,7 +821,6 @@ this->healthInterface= healthInterface;
                         
                         
                         return this->destroyed;
-    
 }
 
 
@@ -829,7 +851,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->geographicMapCellPositionAreaBase->getOccupyingGeographicMapCellPositionList();;
-    
 }
 
 
@@ -841,7 +862,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->geographicMapCellPositionAreaBase;
-    
 }
 
 
@@ -853,7 +873,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return true;
-    
 }
 
 
@@ -889,7 +908,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->rtsLayer2LogHelper;
-    
 }
 
 
@@ -901,7 +919,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->waypointLogHelperP;
-    
 }
 
 
@@ -913,7 +930,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->waypoint2LogHelperP;
-    
 }
 
 
@@ -925,7 +941,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->waypointRunnableLogHelperP;
-    
 }
 
 
@@ -937,7 +952,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return false;
-    
 }
 
 
@@ -958,7 +972,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->showMoreCaptionStates;
-    
 }
 
 
@@ -1046,7 +1059,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return false;
-    
 }
 
 
@@ -1069,7 +1081,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return false;
-    
 }
 
 
@@ -1085,7 +1096,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return 1;
-    
 }
 
 
@@ -1097,7 +1107,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return 4;
-    
 }
 
 
@@ -1113,7 +1122,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -1124,7 +1132,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return false;
-    
 }
 
 
@@ -1136,7 +1143,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return true;
-    
 }
 
 
@@ -1148,7 +1154,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return true;
-    
 }
 
 
@@ -1160,7 +1165,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return this->rootName;
-    
 }
 
 
@@ -1172,7 +1176,6 @@ ViewPositionEventHandler::getInstance()->removeListener(this);
                         
                         
                         return dynamic_cast<RotationAnimation*>(this->indexedButShouldBeRotationAnimationInterface);
-    
 }
 
 

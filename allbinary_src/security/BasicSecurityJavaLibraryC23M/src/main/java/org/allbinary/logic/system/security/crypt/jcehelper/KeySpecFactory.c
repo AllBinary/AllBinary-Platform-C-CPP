@@ -26,6 +26,7 @@ void KeySpecFactory_register(void) {
     }
     registered = true;
     java_register_class("KeySpecFactory", nullptr);
+    java_register_method("KeySpecFactory", "<new>", (void*) KeySpecFactory_new);
     java_register_method("KeySpecFactory", "getInstance@3", (void*) KeySpecFactory_getInstance3);
 }
 

@@ -72,7 +72,6 @@ AnimationEventHandler::AnimationEventHandler(){
                         
                         
                         return AnimationEventHandler::eventHandler;
-    
 }
 
 

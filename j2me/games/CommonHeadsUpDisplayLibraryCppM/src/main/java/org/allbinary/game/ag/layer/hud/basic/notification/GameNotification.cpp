@@ -122,7 +122,6 @@ this->colorList->clear();
                         
                         
                         return this->stringList->size();;
-    
 }
 
 

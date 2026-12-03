@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "javax/microedition/lcdui/Image.h"
+        #if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#elif __has_include("Image.h")
+#include "Image.h"
+#endif
 
 
 NullImage::NullImage() {

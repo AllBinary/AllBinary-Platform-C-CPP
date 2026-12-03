@@ -75,7 +75,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return TsUtil::instance;
-    
 }
 
 
@@ -87,7 +86,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return Double.longBitsToDouble(bits);;
-    
 }
 
 
@@ -99,7 +97,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return Float.intBitsToFloat(bits);;
-    
 }
 
 
@@ -111,7 +108,6 @@ TsUtil* TsUtil::instance = TsUtil::instance_owner();
                         
                         
                         return anyType->hashCode();;
-    
 }
 
 
@@ -134,7 +130,6 @@ anyType->wait(timeoutMillis);
                         
                         
                         return a.compare(b);;
-    
 }
 
 

@@ -66,12 +66,36 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Feature;
+        #if !__has_include("org/allbinary/game/configuration/feature/Feature.h") && __has_include("Feature.h")
+#include "Feature.h"
+#else
+class Feature;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h") && __has_include("GameFeatureFactory.h")
+#include "GameFeatureFactory.h"
+#else
 class GameFeatureFactory;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/InputFeatureFactory.h") && __has_include("InputFeatureFactory.h")
+#include "InputFeatureFactory.h"
+#else
 class InputFeatureFactory;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/SensorFeatureFactory.h") && __has_include("SensorFeatureFactory.h")
+#include "SensorFeatureFactory.h"
+#else
 class SensorFeatureFactory;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/TouchFeatureFactory.h") && __has_include("TouchFeatureFactory.h")
+#include "TouchFeatureFactory.h"
+#else
 class TouchFeatureFactory;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/MainFeatureFactory.h") && __has_include("MainFeatureFactory.h")
+#include "MainFeatureFactory.h"
+#else
 class MainFeatureFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

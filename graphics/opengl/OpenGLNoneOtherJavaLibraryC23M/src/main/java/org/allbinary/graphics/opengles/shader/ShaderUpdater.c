@@ -26,6 +26,7 @@ void ShaderUpdater_register(void) {
     }
     registered = true;
     java_register_class("ShaderUpdater", nullptr);
+    java_register_method("ShaderUpdater", "<new>", (void*) ShaderUpdater_new);
     java_register_method("ShaderUpdater", "onSurfaceCreated", (void*) ShaderUpdater_onSurfaceCreated);
 }
 

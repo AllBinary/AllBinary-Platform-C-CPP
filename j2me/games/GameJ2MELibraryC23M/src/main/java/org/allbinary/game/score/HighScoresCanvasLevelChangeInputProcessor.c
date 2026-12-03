@@ -180,17 +180,17 @@ void HighScoresCanvasLevelChangeInputProcessor_close(HighScoresCanvasLevelChange
 
 // synchronized
 void HighScoresCanvasLevelChangeInputProcessor_update(HighScoresCanvasLevelChangeInputProcessor* this) {
-        BasicArrayList* list = GameInput_getGameKeyEventList(this);
+        BasicArrayList* list = GameInput_getGameKeyEventList((void*) this);
         int32_t size = BasicArrayList_size(list);
         for (int32_t index = 0; index < size; index++) {
             void* anyType = list->objectArray[index];
             int32_t key = GameKeyEventUtil_getKey(anyType);
             if (key == (Canvas_staticInit(), Canvas_RIGHT)) {
-                GameInfo_nextGameLevel(HighScoresCanvas_getGameInfo(HighScoresCanvasInputProcessor_getHighScoresCanvas(this)));
+                GameInfo_nextGameLevel(HighScoresCanvas_getGameInfo(HighScoresCanvasInputProcessor_getHighScoresCanvas((void*) this)));
             } else if (key == (Canvas_staticInit(), Canvas_LEFT)) {
-                GameInfo_previousGameLevel(HighScoresCanvas_getGameInfo(HighScoresCanvasInputProcessor_getHighScoresCanvas(this)));
+                GameInfo_previousGameLevel(HighScoresCanvas_getGameInfo(HighScoresCanvasInputProcessor_getHighScoresCanvas((void*) this)));
             }
-            HighScoresCanvas_executeUpdate(HighScoresCanvasInputProcessor_getHighScoresCanvas(this));
+            HighScoresCanvas_executeUpdate(HighScoresCanvasInputProcessor_getHighScoresCanvas((void*) this));
         }
         BasicArrayList_clear(list);
 }

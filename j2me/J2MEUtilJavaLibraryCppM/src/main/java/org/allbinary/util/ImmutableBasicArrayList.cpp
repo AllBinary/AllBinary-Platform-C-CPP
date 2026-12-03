@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/util/BasicArrayListS.h"
+        #if __has_include("org/allbinary/util/BasicArrayListS.h")
+#include "org/allbinary/util/BasicArrayListS.h"
+#elif __has_include("BasicArrayListS.h")
+#include "BasicArrayListS.h"
+#endif
 
 
 ImmutableBasicArrayList::ImmutableBasicArrayList(std::string name, int32_t size) : BasicArrayListS(size){
@@ -85,7 +89,6 @@ ForcedLogUtil::log(this->name, this);
                         
                         
                         return true;
-    
 }
 
 
@@ -103,7 +106,6 @@ ForcedLogUtil::log(this->name, this);
                         
                         
                         return this->name;
-    
 }
 
 

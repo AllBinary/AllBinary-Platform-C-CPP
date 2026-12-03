@@ -185,14 +185,46 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/RTSLayer.h"
+        #if __has_include("org/allbinary/game/layer/RTSLayer.h")
+#include "org/allbinary/game/layer/RTSLayer.h"
+#elif __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/NullPathFindingLayer.h")
 #include "org/allbinary/game/layer/NullPathFindingLayer.h"
+#elif __has_include("NullPathFindingLayer.h")
+#include "NullPathFindingLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AdvancedRTSProperties.h")
 #include "org/allbinary/game/layer/AdvancedRTSProperties.h"
+#elif __has_include("AdvancedRTSProperties.h")
+#include "AdvancedRTSProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#elif __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/AdvancedRTSPlayerLayerInterface.h"
+#elif __has_include("AdvancedRTSPlayerLayerInterface.h")
+#include "AdvancedRTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSPlayerLayerInterface.h")
 #include "org/allbinary/game/layer/RTSPlayerLayerInterface.h"
+#elif __has_include("RTSPlayerLayerInterface.h")
+#include "RTSPlayerLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerUtil.h")
 #include "org/allbinary/game/layer/RTSLayerUtil.h"
+#elif __has_include("RTSLayerUtil.h")
+#include "RTSLayerUtil.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -211,7 +243,6 @@
                         
                         
                         return new AdvancedRTSGameLayer(RemoteInfo::REMOTE_INFO, NullPathFindingLayer::NULL_PATH_FINDING_LAYER, AdvancedRTSProperties::createPropertiesSimulated(), GroupFactory::getInstance()->NULL_GROUP_ARRAY, StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING, Health::NULL_HEALTH, NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory::getFactoryInstance(), RectangleFactory::SINGLETON, 0, 0, new TileLayerPositionIntoViewPosition());
-    
 }
 
 
@@ -312,7 +343,6 @@ RTSLayerUtil::getInstance()->destroyAndClear(this->getWaypointBehavior()->getOwn
                         
                         
                         return this->parentLayer;
-    
 }
 
 
@@ -330,7 +360,6 @@ this->parentLayer= parentLayer;
                         
                         
                         return dynamic_cast<WaypointBehaviorBase*>(this->waypointBehaviorBase);
-    
 }
 
 
@@ -348,7 +377,6 @@ this->waypointBehaviorBase= unitWaypointHelper;
                         
                         
                         return this->waypointLogHelperP;
-    
 }
 
 
@@ -360,7 +388,6 @@ this->waypointBehaviorBase= unitWaypointHelper;
                         
                         
                         return this->waypoint2LogHelperP;
-    
 }
 
 
@@ -372,7 +399,6 @@ this->waypointBehaviorBase= unitWaypointHelper;
                         
                         
                         return this->waypointRunnableLogHelperP;
-    
 }
 
 
@@ -395,7 +421,6 @@ this->waypointBehaviorBase= unitWaypointHelper;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -409,7 +434,6 @@ this->waypointBehaviorBase= unitWaypointHelper;
                         
                         
                         return false;
-    
 }
 
 
@@ -425,7 +449,6 @@ this->waypointBehaviorBase= unitWaypointHelper;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -436,7 +459,6 @@ this->waypointBehaviorBase= unitWaypointHelper;
                         
                         
                         return false;
-    
 }
 
 
@@ -459,7 +481,7 @@ this->waypointBehaviorBase= unitWaypointHelper;
     GameKeyEventFactory* gameKeyEventFactory = GameKeyEventFactory::getInstance();;
     
 
-                        if(buildingDirection == DirectionFactory::getInstance()->UP)
+                        if((dynamic_cast<const void*>(buildingDirection) == dynamic_cast<const void*>(DirectionFactory::getInstance()->UP)))
                         
                                     {
                                     this->rtsLayer2LogHelper->buildingAbove(this);
@@ -483,7 +505,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -506,7 +527,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -517,7 +537,7 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                                     }
                                 
                              else 
-                        if(buildingDirection == DirectionFactory::getInstance()->DOWN)
+                        if((dynamic_cast<const void*>(buildingDirection) == dynamic_cast<const void*>(DirectionFactory::getInstance()->DOWN)))
                         
                                     {
                                     this->rtsLayer2LogHelper->buildingDown(this);
@@ -541,7 +561,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -564,7 +583,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -575,7 +593,7 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                                     }
                                 
                              else 
-                        if(buildingDirection == DirectionFactory::getInstance()->LEFT)
+                        if((dynamic_cast<const void*>(buildingDirection) == dynamic_cast<const void*>(DirectionFactory::getInstance()->LEFT)))
                         
                                     {
                                     this->rtsLayer2LogHelper->buildingLeft();
@@ -599,7 +617,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -622,7 +639,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -633,7 +649,7 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                                     }
                                 
                              else 
-                        if(buildingDirection == DirectionFactory::getInstance()->RIGHT)
+                        if((dynamic_cast<const void*>(buildingDirection) == dynamic_cast<const void*>(DirectionFactory::getInstance()->RIGHT)))
                         
                                     {
                                     this->rtsLayer2LogHelper->buildingRight();
@@ -657,7 +673,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -680,7 +695,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -698,7 +712,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                         }
                             
@@ -709,7 +722,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return false;
-    
 }
 
 
@@ -731,7 +743,6 @@ this->geographicMapCellPositionAreaBase->update(geographicMapInterface);
                         
                         
                         return this->geographicMapCellPositionAreaBase->getSurroundingGeographicMapCellPositionList();;
-    
 }
 
 

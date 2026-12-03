@@ -30,12 +30,6 @@ typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
-#include "org/allbinary/util/BasicArrayListUtil.h"
-#endif
 #include "org/allbinary/logic/util/cache/IndexedBasicArrayListCache.h"
 
 typedef struct KeylessBasicArrayListCache KeylessBasicArrayListCache;
@@ -79,6 +73,13 @@ const char* KeylessBasicArrayListCache_log(KeylessBasicArrayListCache* this);
 void KeylessBasicArrayListCache_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void KeylessBasicArrayListCache_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

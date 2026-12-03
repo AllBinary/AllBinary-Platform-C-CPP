@@ -121,6 +121,7 @@ static inline int32_t GameCanvasRunnableInterface_getType(void* this) {
 #define GameCanvasRunnableInterface_setGameState GameStateCompositeInterface_setGameState
 #define GameCanvasRunnableInterface_getGameState GameStateCompositeInterface_getGameState
 
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif

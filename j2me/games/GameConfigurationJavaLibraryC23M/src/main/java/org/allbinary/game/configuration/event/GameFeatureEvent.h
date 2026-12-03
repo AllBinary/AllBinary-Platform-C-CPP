@@ -56,4 +56,5 @@ void GameFeatureEvent_staticInit(void);
 void GameFeatureEvent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_GAMEFEATUREEVENT_H

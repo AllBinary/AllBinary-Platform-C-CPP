@@ -59,9 +59,21 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NoHardware;
+        #if !__has_include("org/allbinary/logic/system/hardware/NoHardware.h") && __has_include("NoHardware.h")
+#include "NoHardware.h"
+#else
+class NoHardware;
+#endif
+#if !__has_include("org/allbinary/logic/system/hardware/HardwareInterface.h") && __has_include("HardwareInterface.h")
+#include "HardwareInterface.h"
+#else
 class HardwareInterface;
+#endif
+#if !__has_include("org/allbinary/logic/system/hardware/HardwareFactory.h") && __has_include("HardwareFactory.h")
+#include "HardwareFactory.h"
+#else
 class HardwareFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

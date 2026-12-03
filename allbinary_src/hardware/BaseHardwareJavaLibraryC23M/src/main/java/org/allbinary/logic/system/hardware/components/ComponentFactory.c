@@ -26,6 +26,7 @@ void ComponentFactory_register(void) {
     }
     registered = true;
     java_register_class("ComponentFactory", nullptr);
+    java_register_method("ComponentFactory", "<new>", (void*) ComponentFactory_new);
 }
 
 static void ComponentFactory_initFields(ComponentFactory* this) {

@@ -71,6 +71,7 @@ public: RelativeLayerRelationship(AllBinaryLayer* layer, GPoint* point, BasicArr
 
     public: int32_t getZ();
 
+
 };
 
             

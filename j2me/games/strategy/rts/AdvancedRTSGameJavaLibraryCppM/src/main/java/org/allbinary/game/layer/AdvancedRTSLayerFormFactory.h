@@ -60,8 +60,16 @@ class ItemArraySingletonFactoryInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RTSScrollSelectionFormFactory;
+        #if !__has_include("org/allbinary/game/layer/RTSScrollSelectionFormFactory.h") && __has_include("RTSScrollSelectionFormFactory.h")
+#include "RTSScrollSelectionFormFactory.h"
+#else
+class RTSScrollSelectionFormFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/RTSLayer.h") && __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#else
 class RTSLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -76,6 +84,7 @@ class AdvancedRTSLayerFormFactory: public RTSLayerFormFactory {
 /*protected*/ public: AdvancedRTSLayerFormFactory(std::string label, ItemArraySingletonFactoryInterface* itemArrayFactoryInterface);
 
     public: ScrollSelectionForm* getInstance(RTSLayer* rtsLayer);
+
 
 };
 

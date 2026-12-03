@@ -29,6 +29,7 @@ void BooleanUtil_register(void) {
     }
     registered = true;
     java_register_class("BooleanUtil", nullptr);
+    java_register_method("BooleanUtil", "<new>", (void*) BooleanUtil_new);
     java_register_method("BooleanUtil", "getFromString", (void*) BooleanUtil_getFromString);
     java_register_method("BooleanUtil", "isStringBoolean", (void*) BooleanUtil_isStringBoolean);
     java_register_method("BooleanUtil", "toStringFromBooleanArray", (void*) BooleanUtil_toStringFromBooleanArray);

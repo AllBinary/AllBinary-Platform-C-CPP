@@ -83,7 +83,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
+#include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#elif __has_include("GameCommandCanvas.h")
+#include "GameCommandCanvas.h"
+#endif
 
 auto GameInputMappingInstructionsCanvas::DISPLAY_owner() -> Command* { static std::unique_ptr<Command> value(new Command("Help", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, 1)); return value.get(); }
 Command* GameInputMappingInstructionsCanvas::DISPLAY = GameInputMappingInstructionsCanvas::DISPLAY_owner();

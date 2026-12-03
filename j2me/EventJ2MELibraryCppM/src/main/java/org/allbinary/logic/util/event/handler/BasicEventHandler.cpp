@@ -92,7 +92,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h"
+        #if __has_include("org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h")
+#include "org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h"
+#elif __has_include("BasicEventHandlerInterface.h")
+#include "BasicEventHandlerInterface.h"
+#endif
 
 
 BasicEventHandler::BasicEventHandler() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), eventStrings(EventStrings::getInstance()){
@@ -117,7 +121,7 @@ this->eventListenerInterfaceList= new BasicArrayListD();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -140,7 +144,7 @@ this->addListenerInterface(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -240,7 +244,6 @@ eventListenerInterface->onEvent(eventObject);
                         
                         
                         return this->eventListenerInterfaceList;
-    
 }
 
 
@@ -288,7 +291,6 @@ index++;
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

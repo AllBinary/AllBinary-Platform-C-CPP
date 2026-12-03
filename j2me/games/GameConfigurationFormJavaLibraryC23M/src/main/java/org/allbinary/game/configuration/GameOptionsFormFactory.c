@@ -29,6 +29,7 @@ void GameOptionsFormFactory_register(void) {
     }
     registered = true;
     java_register_class("GameOptionsFormFactory", nullptr);
+    java_register_method("GameOptionsFormFactory", "<new>", (void*) GameOptionsFormFactory_new);
     java_register_method("GameOptionsFormFactory", "init", (void*) GameOptionsFormFactory_initMethod);
 }
 

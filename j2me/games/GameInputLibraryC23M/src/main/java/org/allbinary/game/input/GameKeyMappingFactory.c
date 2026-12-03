@@ -35,6 +35,7 @@ void GameKeyMappingFactory_register(void) {
     }
     registered = true;
     java_register_class("GameKeyMappingFactory", nullptr);
+    java_register_method("GameKeyMappingFactory", "<new>", (void*) GameKeyMappingFactory_new);
     java_register_method("GameKeyMappingFactory", "getGameKey", (void*) GameKeyMappingFactory_getGameKey);
     java_register_method("GameKeyMappingFactory", "setGameKey", (void*) GameKeyMappingFactory_setGameKey);
 }

@@ -40,18 +40,6 @@ typedef struct Sound Sound;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct ABHashtable ABHashtable;
 #include "org/allbinary/game/ai/BasicAI.h"
-#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
-#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
-#endif
-#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
-#include "org/allbinary/media/audio/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/media/audio/Sound.h")
-#include "org/allbinary/media/audio/Sound.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "java/lang/Integer.h"
 
 typedef struct HorizontalScreenPatrolAI HorizontalScreenPatrolAI;
@@ -112,6 +100,19 @@ void HorizontalScreenPatrolAI_nextDirection(HorizontalScreenPatrolAI* this);
 void HorizontalScreenPatrolAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HorizontalScreenPatrolAI_register(void);
+
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
+#include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_HORIZONTALSCREENPATROLAI_H

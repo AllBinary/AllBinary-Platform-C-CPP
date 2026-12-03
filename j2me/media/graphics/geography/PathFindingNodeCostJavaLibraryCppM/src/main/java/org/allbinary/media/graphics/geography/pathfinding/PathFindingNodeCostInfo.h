@@ -58,7 +58,11 @@ class CommonLabels;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PathFindingNodeCostInfoData;
+        #if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoData.h") && __has_include("PathFindingNodeCostInfoData.h")
+#include "PathFindingNodeCostInfoData.h"
+#else
+class PathFindingNodeCostInfoData;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

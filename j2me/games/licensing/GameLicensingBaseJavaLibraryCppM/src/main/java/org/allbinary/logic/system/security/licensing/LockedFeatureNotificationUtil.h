@@ -62,7 +62,11 @@ class PrimaryPlayerQueueFactory;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LicenseStrings;
+        #if !__has_include("org/allbinary/logic/system/security/licensing/LicenseStrings.h") && __has_include("LicenseStrings.h")
+#include "LicenseStrings.h"
+#else
+class LicenseStrings;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

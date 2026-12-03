@@ -38,19 +38,7 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct NullUtil NullUtil;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
-#include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
-#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-#endif
 #include "org/allbinary/game/part/PartInterface.h"
 
 typedef struct CountedLayerInterfaceFactoryPart CountedLayerInterfaceFactoryPart;
@@ -104,6 +92,19 @@ void CountedLayerInterfaceFactoryPart_setCountedPickedUpLayerInterfaceFactory(Co
 void CountedLayerInterfaceFactoryPart_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CountedLayerInterfaceFactoryPart_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
+#include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

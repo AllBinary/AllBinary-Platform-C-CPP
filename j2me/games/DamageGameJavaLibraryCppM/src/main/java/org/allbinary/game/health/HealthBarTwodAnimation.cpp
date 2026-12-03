@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/health/HealthBarAnimation.h"
+        #if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
+#include "org/allbinary/game/health/HealthBarAnimation.h"
+#elif __has_include("HealthBarAnimation.h")
+#include "HealthBarAnimation.h"
+#endif
 
 
 HealthBarTwodAnimation::HealthBarTwodAnimation(AllBinaryLayer* layerInterface, int32_t location) : HealthBarAnimation(layerInterface, location){

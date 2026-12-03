@@ -52,6 +52,7 @@ void LeftTouchInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("LeftTouchInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("LeftTouchInputToGameKeyEventAction", "<new>", (void*) LeftTouchInputToGameKeyEventAction_new);
 }
 
 

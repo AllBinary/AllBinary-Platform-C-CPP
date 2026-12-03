@@ -69,7 +69,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/pickup/life/LifeLayer.h"
+        #if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayer.h")
+#include "org/allbinary/game/ag/layer/pickup/life/LifeLayer.h"
+#elif __has_include("LifeLayer.h")
+#include "LifeLayer.h"
+#endif
 
 
 LifeLayerCircularStaticPool::LifeLayerCircularStaticPool(AllBinaryLayerFactoryInterface* allbinaryLayerFactoryInterface, int32_t total){

@@ -33,7 +33,7 @@ class MyFontProcessor;
 class UpdateMyFontProcessor;
 class ABCustomItem;
 class NullPaintable;
-#include <org/allbinary/graphics/paint/Paintable.h>
+class Paintable;
 class PreLogUtil;
 class StringMaker;
 
@@ -55,79 +55,52 @@ class StringMaker;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#if !__has_include("org/allbinary/graphics/form/ItemPaintableFactory.h") && __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#else
 class ItemPaintableFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormType.h") && __has_include("FormType.h")
+#include "FormType.h"
+#else
 class FormType;
-#include "org/allbinary/graphics/form/ItemIndexPaintable.h"
-//class MultipleScrollSelectionFormRectPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/ItemIndexPaintable.h") && __has_include("ItemIndexPaintable.h")
+#include "ItemIndexPaintable.h"
+#else
+class ItemIndexPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormRectPaintable.h") && __has_include("MultipleScrollSelectionFormRectPaintable.h")
+#include "MultipleScrollSelectionFormRectPaintable.h"
+#else
+class MultipleScrollSelectionFormRectPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/FormTypeFactory.h") && __has_include("FormTypeFactory.h")
+#include "FormTypeFactory.h"
+#else
 class FormTypeFactory;
-//class MultipleScrollSelectionFormVerticalPaintable;
-//class MultipleScrollSelectionFormHorizontalPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormVerticalPaintable.h") && __has_include("MultipleScrollSelectionFormVerticalPaintable.h")
+#include "MultipleScrollSelectionFormVerticalPaintable.h"
+#else
+class MultipleScrollSelectionFormVerticalPaintable;
+#endif
+#if !__has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormHorizontalPaintable.h") && __has_include("MultipleScrollSelectionFormHorizontalPaintable.h")
+#include "MultipleScrollSelectionFormHorizontalPaintable.h"
+#else
+class MultipleScrollSelectionFormHorizontalPaintable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
         
 class MultipleScrollSelectionHorizontalForm: public ScrollSelectionForm, public virtual UpdateMyFontInterface {
-public: class MultipleScrollSelectionFormHorizontalPaintable;
-public: class MultipleScrollSelectionFormVerticalPaintable;
-public: class MultipleScrollSelectionFormRectPaintable;
 
                 //@Throws(Exception.constructor)
             
     public: static ScrollSelectionForm* createForm(std::string title, std::vector<ABCustomItem*> items, Rectangle* rectangle, FormType* formType, int32_t border, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor);
 
-//inner= member=true isStatic=
-public: class MultipleScrollSelectionFormHorizontalPaintable: public ItemIndexPaintable {
-
-    public: MultipleScrollSelectionHorizontalForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm;
-
-public: MultipleScrollSelectionFormHorizontalPaintable(MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class MultipleScrollSelectionFormVerticalPaintable: public ItemIndexPaintable {
-
-    public: MultipleScrollSelectionHorizontalForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm;
-
-public: MultipleScrollSelectionFormVerticalPaintable(MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm);
-
-                //@Throws(Exception.constructor)
-            
-    public: int32_t paint(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
-
-};
-
-            
-//inner= member=true isStatic=
-public: class MultipleScrollSelectionFormRectPaintable: public Paintable {
-
-    public: MultipleScrollSelectionHorizontalForm* outer = nullptr;
-/*Static stuff is not allowed for CPP inner classes*//**/
-
-
-    private: MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm;
-
-public: MultipleScrollSelectionFormRectPaintable(MultipleScrollSelectionHorizontalForm* multipleScrollSelectionForm);
-
-    public: void paint(Graphics* graphics);
-
-};
-
-            
     private: Paintable* rectPaintable;
 
     private: ItemIndexPaintable* multipleScrollSelectionHorizontalFormTypeItemIndexPaintable;
@@ -142,7 +115,7 @@ public: MultipleScrollSelectionFormRectPaintable(MultipleScrollSelectionHorizont
 
 public: MultipleScrollSelectionHorizontalForm(std::string title, std::vector<ABCustomItem*> items, ItemPaintableFactory* formPaintableFactory, int32_t border, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor);
 
-    private: void fillRect(Graphics* graphics);
+    public: void fillRect(Graphics* graphics);
 
                 //@Throws(Exception.constructor)
             
@@ -152,15 +125,16 @@ public: MultipleScrollSelectionHorizontalForm(std::string title, std::vector<ABC
 
                 //@Throws(Exception.constructor)
             
-    private: int32_t paintHorizontal(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
+    public: int32_t paintHorizontal(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
 
                 //@Throws(Exception.constructor)
             
-    private: int32_t paintVertical(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
+    public: int32_t paintVertical(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy);
 
     public: int32_t getStartIndex();
 
     public: void paint(Graphics* graphics);
+
 
 };
 
@@ -226,8 +200,17 @@ public: MultipleScrollSelectionHorizontalForm(std::string title, std::vector<ABC
 #if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
 #include "org/allbinary/graphics/form/ItemIndexPaintable.h"
 #endif
+#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormRectPaintable.h")
+#include "org/allbinary/graphics/form/MultipleScrollSelectionFormRectPaintable.h"
+#endif
 #if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormVerticalPaintable.h")
+#include "org/allbinary/graphics/form/MultipleScrollSelectionFormVerticalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/MultipleScrollSelectionFormHorizontalPaintable.h")
+#include "org/allbinary/graphics/form/MultipleScrollSelectionFormHorizontalPaintable.h"
 #endif
 
         #endif

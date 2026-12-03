@@ -23,6 +23,7 @@ void BaseScalable_register(void) {
     }
     registered = true;
     java_register_class("BaseScalable", nullptr);
+    java_register_method("BaseScalable", "<new>", (void*) BaseScalable_new);
     java_register_method("BaseScalable", "getRatio", (void*) BaseScalable_getRatio);
     java_register_method("BaseScalable", "getLeft", (void*) BaseScalable_getLeft);
     java_register_method("BaseScalable", "getTop", (void*) BaseScalable_getTop);

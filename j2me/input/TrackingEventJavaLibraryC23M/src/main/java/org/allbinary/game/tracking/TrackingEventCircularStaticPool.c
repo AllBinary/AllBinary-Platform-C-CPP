@@ -27,6 +27,7 @@ void TrackingEventCircularStaticPool_register(void) {
     }
     registered = true;
     java_register_class("TrackingEventCircularStaticPool", nullptr);
+    java_register_method("TrackingEventCircularStaticPool", "<new>", (void*) TrackingEventCircularStaticPool_new);
     java_register_method("TrackingEventCircularStaticPool", "init", (void*) TrackingEventCircularStaticPool_initMethod);
     java_register_method("TrackingEventCircularStaticPool", "getNextInstance", (void*) TrackingEventCircularStaticPool_getNextInstance);
 }

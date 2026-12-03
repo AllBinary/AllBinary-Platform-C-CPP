@@ -76,7 +76,6 @@ GameKeyUtil* GameKeyUtil::instance = GameKeyUtil::instance_owner();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -88,7 +87,6 @@ GameKeyUtil* GameKeyUtil::instance = GameKeyUtil::instance_owner();
                         
                         
                         return false;
-    
 
                         }
                             
@@ -103,7 +101,6 @@ GameKeyUtil* GameKeyUtil::instance = GameKeyUtil::instance_owner();
                         
                         
                         return GameKeyUtil::instance;
-    
 }
 
 

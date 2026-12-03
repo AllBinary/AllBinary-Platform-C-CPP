@@ -59,4 +59,5 @@ void NullInitUpdatePaintable_staticInit(void);
 void NullInitUpdatePaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_NULLINITUPDATEPAINTABLE_H

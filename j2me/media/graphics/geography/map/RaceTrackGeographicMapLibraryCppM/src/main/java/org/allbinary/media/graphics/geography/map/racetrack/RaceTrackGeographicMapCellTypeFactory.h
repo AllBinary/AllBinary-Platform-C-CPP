@@ -52,8 +52,16 @@ class GeographicMapCellType;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RaceTrackGeographicMapCellType;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h") && __has_include("RaceTrackGeographicMapCellType.h")
+#include "RaceTrackGeographicMapCellType.h"
+#else
+class RaceTrackGeographicMapCellType;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypes.h") && __has_include("RaceTrackGeographicMapCellTypes.h")
+#include "RaceTrackGeographicMapCellTypes.h"
+#else
 class RaceTrackGeographicMapCellTypes;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -97,6 +105,7 @@ public: RaceTrackGeographicMapCellTypeFactory();
     public: int32_t getEmptyType();
 
     public: bool isPath(GeographicMapCellType* cellType);
+
 
 };
 

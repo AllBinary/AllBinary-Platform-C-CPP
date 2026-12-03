@@ -95,7 +95,6 @@ MyRandomFactory* MyRandomFactory::instance = MyRandomFactory::instance_owner();
                         
                         
                         return MyRandomFactory::instance;
-    
 }
 
 
@@ -122,7 +121,6 @@ this->rand= new Random(seed);
                         
                         
                         return static_cast<int32_t>((this->rand->nextInt() /div));
-    
 }
 
 
@@ -134,7 +132,6 @@ this->rand= new Random(seed);
                         
                         
                         return this->mathUtil->abs(this->getNextInt(range));;
-    
 }
 
 
@@ -150,7 +147,6 @@ this->rand= new Random(seed);
                         
                         
                         return 0;
-    
 
                                     }
                                 
@@ -162,7 +158,6 @@ this->rand= new Random(seed);
                         
                         
                         return this->mathUtil->abs(this->getNextInt(range));;
-    
 
                         }
                             
@@ -191,7 +186,7 @@ this->shuffleTotal(intArray, intArray.size() *7);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < shuffleTotal; index++)
         {
@@ -235,7 +230,7 @@ this->shuffle2Total(intArray, intArray2, intArray.size() *7);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < shuffleTotal; index++)
         {
@@ -276,7 +271,7 @@ intArray2[randomIndex2]= value2;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size2; index++)
         {
@@ -300,7 +295,7 @@ stringBuilder->delete_(0, stringBuilder->length());
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -315,7 +310,7 @@ randomFactory->shuffle2(intArray, intArray2);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -330,7 +325,7 @@ stringBuilder->delete_(0, stringBuilder->length());
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -346,7 +341,7 @@ System.out.println(JavaString::valueOf(stringBuilder));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -355,7 +350,7 @@ found= false;
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size; index2++)
         {

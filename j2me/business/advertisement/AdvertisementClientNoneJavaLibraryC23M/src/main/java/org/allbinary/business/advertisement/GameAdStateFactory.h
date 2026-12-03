@@ -16,9 +16,6 @@ typedef struct AppNameLicensingAdConfiguration AppNameLicensingAdConfiguration;
 typedef struct GameAdStateBase GameAdStateBase;
 typedef struct GameAdState GameAdState;
 typedef struct SoftwareInformation SoftwareInformation;
-#if __has_include("org/allbinary/game/GameAdState.h")
-#include "org/allbinary/game/GameAdState.h"
-#endif
 #include "org/allbinary/business/advertisement/GameAdStateFactoryInterface.h"
 
 typedef struct GameAdStateFactory GameAdStateFactory;
@@ -43,6 +40,10 @@ bool GameAdStateFactory_isEnabled(GameAdStateFactory* this);
 void GameAdStateFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameAdStateFactory_register(void);
+
+#if __has_include("org/allbinary/game/GameAdState.h")
+#include "org/allbinary/game/GameAdState.h"
+#endif
 
 #if __has_include("org/allbinary/game/GameAdState.h")
 #include "org/allbinary/game/GameAdState.h"

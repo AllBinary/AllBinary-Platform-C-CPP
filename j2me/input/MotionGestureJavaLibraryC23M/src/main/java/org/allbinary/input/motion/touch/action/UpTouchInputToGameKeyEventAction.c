@@ -52,6 +52,7 @@ void UpTouchInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("UpTouchInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("UpTouchInputToGameKeyEventAction", "<new>", (void*) UpTouchInputToGameKeyEventAction_new);
 }
 
 

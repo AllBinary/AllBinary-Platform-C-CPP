@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/CachePolicy.h"
+        #if __has_include("org/allbinary/logic/util/cache/CachePolicy.h")
+#include "org/allbinary/logic/util/cache/CachePolicy.h"
+#elif __has_include("CachePolicy.h")
+#include "CachePolicy.h"
+#endif
 
 
 CachePolicyFactory::CachePolicyFactory() : MAX_TIME_THOUSAND_MAX(new CachePolicy(this->NAME, Long.MAX_VALUE, 1000)), THIRTY_MINUTES_TEN_THOUSAND_MAX(new CachePolicy(this->NAME, 1000 *60 *30, 10000)), THIRTY_MINUTES_FIFTY_THOUSAND_MAX(new CachePolicy(this->NAME, 1000 *60 *30, 100000)), ONE_MINUTE_FIVE_MAX(new CachePolicy(this->NAME, 1000 *60 *1, 5)), ONE_MINUTE_TEN_MAX(new CachePolicy(this->NAME, 1000 *60 *1, 10)), ONE_MINUTE_ONE_HUNDRED_MAX(new CachePolicy(this->NAME, 1000 *60 *1, 100)) {
@@ -72,7 +76,6 @@ CachePolicyFactory* CachePolicyFactory::instance = CachePolicyFactory::instance_
                         
                         
                         return CachePolicyFactory::instance;
-    
 }
 
 

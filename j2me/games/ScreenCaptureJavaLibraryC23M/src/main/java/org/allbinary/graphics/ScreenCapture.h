@@ -46,4 +46,5 @@ void ScreenCapture_staticInit(void);
 void ScreenCapture_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_SCREENCAPTURE_H

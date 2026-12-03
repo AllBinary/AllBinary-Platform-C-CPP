@@ -33,6 +33,7 @@ void HealLayer_register(void) {
     }
     registered = true;
     java_register_class("HealLayer", "AllBinaryLayer");
+    java_register_method("HealLayer", "<new>", (void*) HealLayer_new);
     java_register_method("HealLayer", "paint", (void*) HealLayer_paint);
     java_register_method("HealLayer", "visit", (void*) HealLayer_visit);
 }

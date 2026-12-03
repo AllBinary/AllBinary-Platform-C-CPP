@@ -25,6 +25,7 @@ void OpenGLESImageExclusionUtil_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESImageExclusionUtil", nullptr);
+    java_register_method("OpenGLESImageExclusionUtil", "<new>", (void*) OpenGLESImageExclusionUtil_new);
     java_register_method("OpenGLESImageExclusionUtil", "isCustomScaling", (void*) OpenGLESImageExclusionUtil_isCustomScaling);
 }
 

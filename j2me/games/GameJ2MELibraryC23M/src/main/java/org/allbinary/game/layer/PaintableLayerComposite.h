@@ -30,9 +30,6 @@ typedef struct Paintable Paintable;
 typedef struct PaintableInterface PaintableInterface;
 typedef struct Layer Layer;
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/layer/Layer.h")
-#include "org/allbinary/layer/Layer.h"
-#endif
 
 typedef struct PaintableLayerComposite PaintableLayerComposite;
 struct PaintableLayerComposite {
@@ -57,6 +54,10 @@ void PaintableLayerComposite_paintThreed(PaintableLayerComposite* this, Graphics
 void PaintableLayerComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PaintableLayerComposite_register(void);
+
+#if __has_include("org/allbinary/layer/Layer.h")
+#include "org/allbinary/layer/Layer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_PAINTABLELAYERCOMPOSITE_H

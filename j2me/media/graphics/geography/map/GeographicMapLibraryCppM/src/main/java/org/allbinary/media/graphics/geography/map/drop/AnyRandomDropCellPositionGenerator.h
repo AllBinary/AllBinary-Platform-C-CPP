@@ -88,6 +88,7 @@ class AnyRandomDropCellPositionGenerator: public BaseDropCellPositionGenerator {
             
     public: void processTick(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

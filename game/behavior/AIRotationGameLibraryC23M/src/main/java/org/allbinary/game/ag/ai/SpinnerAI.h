@@ -83,4 +83,5 @@ void SpinnerAI_staticInit(void);
 void SpinnerAI_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_SPINNERAI_H

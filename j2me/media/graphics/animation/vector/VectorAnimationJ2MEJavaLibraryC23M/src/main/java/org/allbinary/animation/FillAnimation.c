@@ -71,10 +71,10 @@ FillAnimation* FillAnimation_new(int32_t* pixelBuffer, int32_t width, int32_t he
 
 void FillAnimation_setBasicColorP(FillAnimation* this, BasicColor* basicColor) {
         bool changed = false;
-        if (Animation_getBasicColorP(this) == nullptr || BasicColor_intValue(Animation_getBasicColorP(this)) != BasicColor_intValue(basicColor)) {
+        if (Animation_getBasicColorP((void*) this) == nullptr || BasicColor_intValue(Animation_getBasicColorP((void*) this)) != BasicColor_intValue(basicColor)) {
             changed = true;
         }
-        Animation_setBasicColorP((&this->base), basicColor);
+        Animation_setBasicColorP((void*) (&this->base), basicColor);
         if (changed) {
             FillAnimation_updateModifiers(this);
         }
@@ -83,10 +83,10 @@ void FillAnimation_setBasicColorP(FillAnimation* this, BasicColor* basicColor) {
 
 void FillAnimation_changeBasicColor(FillAnimation* this, BasicColor* basicColor) {
         bool changed = false;
-        if (Animation_getChangeBasicColor(this) == nullptr || BasicColor_intValue(Animation_getChangeBasicColor(this)) != BasicColor_intValue(basicColor)) {
+        if (Animation_getChangeBasicColor((void*) this) == nullptr || BasicColor_intValue(Animation_getChangeBasicColor((void*) this)) != BasicColor_intValue(basicColor)) {
             changed = true;
         }
-        Animation_changeBasicColor((&this->base), basicColor);
+        Animation_changeBasicColor((void*) (&this->base), basicColor);
         if (changed) {
             FillAnimation_updateModifiers(this);
         }
@@ -98,7 +98,7 @@ void FillAnimation_setAlpha(FillAnimation* this, int32_t alpha) {
         if (this->base.base.alphaP != alpha) {
             changed = true;
         }
-        Animation_setAlpha((&this->base), alpha);
+        Animation_setAlpha((void*) (&this->base), alpha);
         if (changed) {
             FillAnimation_updateModifiers(this);
         }

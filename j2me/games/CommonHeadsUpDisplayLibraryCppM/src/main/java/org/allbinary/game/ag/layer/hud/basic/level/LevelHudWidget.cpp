@@ -77,7 +77,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/level/LEVEL.h")
+#include "org/allbinary/game/ag/layer/hud/basic/level/LEVEL.h"
+#elif __has_include("LEVEL.h")
+#include "LEVEL.h"
+#endif
+
 
                 //@Throws(Exception.constructor)
             
@@ -89,7 +94,6 @@
                         
                         
                         return new LevelHudWidget(maxlevel, location, direction);
-    
 }
 
 
@@ -184,7 +188,6 @@ this->update();
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -196,7 +199,6 @@ this->update();
                         
                         
                         return true;
-    
 
                         }
                             

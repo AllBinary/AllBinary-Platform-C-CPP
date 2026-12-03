@@ -29,9 +29,6 @@ typedef struct TextField TextField;
 typedef struct StdUtil StdUtil;
 typedef struct StringUtil StringUtil;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 
 typedef struct GameConfigurationTextInput GameConfigurationTextInput;
 struct GameConfigurationTextInput {
@@ -63,6 +60,10 @@ ABHashtable* GameConfigurationTextInput_getHashtable(void);
 void GameConfigurationTextInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameConfigurationTextInput_register(void);
+
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
 
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"

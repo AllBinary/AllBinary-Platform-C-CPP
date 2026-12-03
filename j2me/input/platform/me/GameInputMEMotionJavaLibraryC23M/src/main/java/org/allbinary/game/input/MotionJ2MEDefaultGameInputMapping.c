@@ -39,13 +39,14 @@ void MotionJ2MEDefaultGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("MotionJ2MEDefaultGameInputMapping", "PersistentInputMapping");
+    java_register_method("MotionJ2MEDefaultGameInputMapping", "<new>", (void*) MotionJ2MEDefaultGameInputMapping_new);
 }
 
 
 void MotionJ2MEDefaultGameInputMapping_init(MotionJ2MEDefaultGameInputMapping* this) {
     MotionJ2MEDefaultGameInputMapping_register();
         PersistentInputMapping_init(&this->base, GamePersistanceStrings_getInstance()->DEFAULT_INPUT_MAPPING_RECORD_ID);
-        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping(this);
+        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping((void*) this);
         GameKeyFactory* gameKeyFactory = GameKeyFactory_getInstance();
         InputToGameKeyMapping_add(inputToGameKeyMapping, gameKeyFactory->UP, gameKeyFactory->KEY_NUM2);
         InputToGameKeyMapping_add(inputToGameKeyMapping, gameKeyFactory->LEFT, gameKeyFactory->KEY_NUM4);

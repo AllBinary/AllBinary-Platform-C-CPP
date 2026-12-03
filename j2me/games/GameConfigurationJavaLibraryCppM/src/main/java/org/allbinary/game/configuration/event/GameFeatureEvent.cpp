@@ -79,7 +79,6 @@ this->whatChanged= whatChanged;
                         
                         
                         return this->whatChanged;
-    
 }
 
 
@@ -90,8 +89,7 @@ this->whatChanged= whatChanged;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->getSource();;
-    
+                        return JavaBoxes::toObject(this->getSource());
 }
 
 

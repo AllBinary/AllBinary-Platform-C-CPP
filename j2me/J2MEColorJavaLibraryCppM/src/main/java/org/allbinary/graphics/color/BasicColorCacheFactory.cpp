@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColor.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#elif __has_include("BasicColor.h")
+#include "BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#elif __has_include("BasicColorFactory.h")
+#include "BasicColorFactory.h"
+#endif
 
 auto BasicColorCacheFactory::instance_owner() -> BasicColorCacheFactory* { static std::unique_ptr<BasicColorCacheFactory> value(new BasicColorCacheFactory()); return value.get(); }
 BasicColorCacheFactory* BasicColorCacheFactory::instance = BasicColorCacheFactory::instance_owner();
@@ -76,7 +84,6 @@ BasicColorCacheFactory* BasicColorCacheFactory::instance = BasicColorCacheFactor
                         
                         
                         return BasicColorCacheFactory::instance;
-    
 }
 
 
@@ -115,7 +122,6 @@ this->hashtable->put(integer, basicColor);
                         
                         
                         return basicColor;
-    
 }
 
 

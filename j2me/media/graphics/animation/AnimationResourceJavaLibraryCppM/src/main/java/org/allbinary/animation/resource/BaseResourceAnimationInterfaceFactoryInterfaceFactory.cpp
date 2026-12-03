@@ -91,7 +91,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/resource/FeatureResourceAnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/resource/FeatureResourceAnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/resource/FeatureResourceAnimationInterfaceFactoryInterface.h"
+#elif __has_include("FeatureResourceAnimationInterfaceFactoryInterface.h")
+#include "FeatureResourceAnimationInterfaceFactoryInterface.h"
+#endif
 
 
 BaseResourceAnimationInterfaceFactoryInterfaceFactory::BaseResourceAnimationInterfaceFactoryInterfaceFactory(std::string name, ABHashtable<Object*, Object*>* hashtable, ABHashtable<Object*, Object*>* rectangleHashtable, ABHashtable<Object*, Object*>* rectangleArrayHashtable) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){
@@ -114,7 +118,6 @@ this->name= name;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -176,7 +179,6 @@ this->hashtable->put(resource, animationInterfaceFactoryInterface);
                         
                         
                         return NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY;
-    
 
                                     }
                                 
@@ -187,7 +189,6 @@ this->hashtable->put(resource, animationInterfaceFactoryInterface);
                         
                         
                         return dynamic_cast<BasicAnimationInterfaceFactoryInterface*>(basicAnimationInterfaceFactoryInterfaceCanBeNull);
-    
 }
 
 
@@ -210,7 +211,6 @@ this->hashtable->put(resource, animationInterfaceFactoryInterface);
                         
                         
                         return RectangleFactory::SINGLETON;
-    
 
                                     }
                                 
@@ -221,7 +221,6 @@ this->hashtable->put(resource, animationInterfaceFactoryInterface);
                         
                         
                         return dynamic_cast<Rectangle*>(rectangleCanBeNull);
-    
 }
 
 
@@ -255,7 +254,6 @@ this->rectangleHashtable->put(resource, rectangle);
                         
                         
                         return rectangleArrayOfArrays;
-    
 
                                     }
                                 
@@ -267,7 +265,6 @@ this->rectangleHashtable->put(resource, rectangle);
                         
                         
                         return RectangleFactory::ARRAY_OF_ARRAYS;
-    
 
                         }
                             
@@ -290,7 +287,6 @@ this->rectangleArrayOfArraysHashtable->put(resource, rectangleArrayOfArrays);
                         
                         
                         return false;
-    
 }
 
 
@@ -309,7 +305,6 @@ this->rectangleArrayOfArraysHashtable->put(resource, rectangleArrayOfArrays);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -321,7 +316,6 @@ this->rectangleArrayOfArraysHashtable->put(resource, rectangleArrayOfArrays);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -336,7 +330,6 @@ this->rectangleArrayOfArraysHashtable->put(resource, rectangleArrayOfArrays);
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(this->getClass()->getName())->append(CommonSeps::getInstance()->SEMICOLON)->append(CommonSeps::getInstance()->SPACE)->append(this->name));;
-    
 }
 
 
@@ -348,7 +341,6 @@ this->rectangleArrayOfArraysHashtable->put(resource, rectangleArrayOfArrays);
                         
                         
                         return this->hashtable;
-    
 }
 
 
@@ -360,7 +352,6 @@ this->rectangleArrayOfArraysHashtable->put(resource, rectangleArrayOfArrays);
                         
                         
                         return this->rectangleHashtable;
-    
 }
 
 
@@ -372,7 +363,6 @@ this->rectangleArrayOfArraysHashtable->put(resource, rectangleArrayOfArrays);
                         
                         
                         return this->rectangleArrayOfArraysHashtable;
-    
 }
 
 
@@ -390,7 +380,6 @@ this->initialized= initialized;
                         
                         
                         return this->initialized;
-    
 }
 
 

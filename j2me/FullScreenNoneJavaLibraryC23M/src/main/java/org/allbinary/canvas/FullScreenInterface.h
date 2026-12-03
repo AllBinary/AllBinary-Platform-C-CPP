@@ -35,4 +35,5 @@ struct FullScreenInterface {
 void FullScreenInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_CANVAS_FULLSCREENINTERFACE_H

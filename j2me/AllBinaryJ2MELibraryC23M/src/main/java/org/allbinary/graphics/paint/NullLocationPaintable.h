@@ -47,4 +47,5 @@ void NullLocationPaintable_staticInit(void);
 void NullLocationPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_NULLLOCATIONPAINTABLE_H

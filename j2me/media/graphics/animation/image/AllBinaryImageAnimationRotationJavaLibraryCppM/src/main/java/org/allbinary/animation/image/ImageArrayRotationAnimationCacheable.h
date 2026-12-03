@@ -59,7 +59,11 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h") && __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#else
 class ImageArrayRotationAnimationInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +79,7 @@ public: template<typename BoxElement> ImageArrayRotationAnimationCacheable(const
     public: Object* getKey();
 
     public: std::string toString();
+
 
 };
 

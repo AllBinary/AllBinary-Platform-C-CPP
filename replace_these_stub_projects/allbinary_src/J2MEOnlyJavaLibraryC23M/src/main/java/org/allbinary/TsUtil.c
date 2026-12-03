@@ -43,6 +43,7 @@ void TsUtil_register(void) {
     }
     registered = true;
     java_register_class("TsUtil", nullptr);
+    java_register_method("TsUtil", "<new>", (void*) TsUtil_new);
     java_register_method("TsUtil", "hashCode", (void*) TsUtil_hashCode);
     java_register_method("TsUtil", "waitFor", (void*) TsUtil_waitFor);
     java_register_method("TsUtil", "getRecord", (void*) TsUtil_getRecord);

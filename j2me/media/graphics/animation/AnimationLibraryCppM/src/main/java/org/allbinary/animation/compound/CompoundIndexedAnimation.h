@@ -111,6 +111,7 @@ public: CompoundIndexedAnimation(std::vector<Animation*> animationInterfaceArray
             
     public: void set(GL* gl);
 
+
 };
 
             

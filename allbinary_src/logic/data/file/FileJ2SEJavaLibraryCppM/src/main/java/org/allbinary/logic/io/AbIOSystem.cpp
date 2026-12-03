@@ -69,7 +69,6 @@ AbIOSystem* AbIOSystem::instance = AbIOSystem::instance_owner();
                         
                         
                         return AbIOSystem::instance;
-    
 }
 
 
@@ -81,7 +80,6 @@ AbIOSystem* AbIOSystem::instance = AbIOSystem::instance_owner();
                         
                         
                         return this->type;
-    
 }
 
 
@@ -97,7 +95,6 @@ AbIOSystem* AbIOSystem::instance = AbIOSystem::instance_owner();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -109,7 +106,6 @@ AbIOSystem* AbIOSystem::instance = AbIOSystem::instance_owner();
                         
                         
                         return false;
-    
 
                         }
                             

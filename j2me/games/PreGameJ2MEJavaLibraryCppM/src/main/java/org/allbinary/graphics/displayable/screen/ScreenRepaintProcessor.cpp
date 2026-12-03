@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/screen/ScreenRepaintUtil.h"
+        #if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintUtil.h")
+#include "org/allbinary/graphics/displayable/screen/ScreenRepaintUtil.h"
+#elif __has_include("ScreenRepaintUtil.h")
+#include "ScreenRepaintUtil.h"
+#endif
 
 
 ScreenRepaintProcessor::ScreenRepaintProcessor(Displayable* displayable){

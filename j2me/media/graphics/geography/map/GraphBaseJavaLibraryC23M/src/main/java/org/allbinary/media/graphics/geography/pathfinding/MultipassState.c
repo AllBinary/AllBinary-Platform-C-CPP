@@ -18,6 +18,7 @@ void MultipassState_register(void) {
     }
     registered = true;
     java_register_class("MultipassState", nullptr);
+    java_register_method("MultipassState", "<new>", (void*) MultipassState_new);
 }
 
 static void MultipassState_initFields(MultipassState* this) {

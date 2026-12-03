@@ -84,7 +84,7 @@ VectorToImageArrayRotationAnimationFactory* VectorToImageArrayRotationAnimationF
 void VectorToImageArrayRotationAnimationFactory_initMethod(VectorToImageArrayRotationAnimationFactory* this) {
         AngleFactory* angleFactory = AngleFactory_getInstance();
         this->angleIncrement = ((int32_t) angleFactory->TOTAL_ANGLE) / GameConfigurationCentral_getGameControlFidelity(GameConfigurationCentral_getInstance());
-        this->imageArray = ImageToRotationImageArrayUtil_generate(ImageToRotationImageArrayUtil_getInstance(), BaseImageAnimationFactory_getImage(this), VectorToImageArrayRotationAnimationFactory_getAngleIncrement(this), ((int32_t) angleFactory->TOTAL_ANGLE));
+        this->imageArray = ImageToRotationImageArrayUtil_generate(ImageToRotationImageArrayUtil_getInstance(), BaseImageAnimationFactory_getImage((void*) this), VectorToImageArrayRotationAnimationFactory_getAngleIncrement(this), ((int32_t) angleFactory->TOTAL_ANGLE));
 }
 
 

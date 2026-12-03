@@ -55,9 +55,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+        #if __has_include("org/allbinary/game/collision/CollidableNeverCollideBehavior.h")
+#include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+#elif __has_include("CollidableNeverCollideBehavior.h")
+#include "CollidableNeverCollideBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionTypeFactory.h")
 #include "org/allbinary/game/collision/CollisionTypeFactory.h"
+#elif __has_include("CollisionTypeFactory.h")
+#include "CollisionTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionType.h")
 #include "org/allbinary/game/collision/CollisionType.h"
+#elif __has_include("CollisionType.h")
+#include "CollisionType.h"
+#endif
 
 
 CollidableAlwaysPickupNeverCollideBehavior::CollidableAlwaysPickupNeverCollideBehavior() : CollidableNeverCollideBehavior(true){
@@ -78,7 +90,6 @@ CollidableAlwaysPickupNeverCollideBehavior::CollidableAlwaysPickupNeverCollideBe
                         
                         
                         return CollisionTypeFactory::getInstance()->PICKUP;
-    
 }
 
 

@@ -22,6 +22,7 @@ void TouchJ2ME_register(void) {
     }
     registered = true;
     java_register_class("TouchJ2ME", nullptr);
+    java_register_method("TouchJ2ME", "<new>", (void*) TouchJ2ME_new);
     java_register_method("TouchJ2ME", "pointerDragged", (void*) TouchJ2ME_pointerDragged);
     java_register_method("TouchJ2ME", "pointerPressed", (void*) TouchJ2ME_pointerPressed);
     java_register_method("TouchJ2ME", "pointerReleased", (void*) TouchJ2ME_pointerReleased);

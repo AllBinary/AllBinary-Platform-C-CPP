@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+        #if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
+#include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#elif __has_include("CompositeShaderUpdater.h")
+#include "CompositeShaderUpdater.h"
+#endif
 
 
 SimpleCompositeShaderUpdater::SimpleCompositeShaderUpdater(std::vector<std::string> uniformBlockArray, std::vector<std::string> uniformArray, std::vector<std::string> attributeArray, std::vector<int32_t> attributeHandleArray) : CompositeShaderUpdater(uniformBlockArray, uniformArray, attributeArray, attributeHandleArray){

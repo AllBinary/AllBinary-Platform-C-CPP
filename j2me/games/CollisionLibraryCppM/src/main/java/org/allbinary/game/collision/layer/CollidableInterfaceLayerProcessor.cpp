@@ -69,8 +69,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/layer/CollidableInterfaceLayerManager.h"
+        #if __has_include("org/allbinary/game/collision/layer/CollidableInterfaceLayerManager.h")
+#include "org/allbinary/game/collision/layer/CollidableInterfaceLayerManager.h"
+#elif __has_include("CollidableInterfaceLayerManager.h")
+#include "CollidableInterfaceLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/collision/layer/AllBinaryCollisionManager.h")
 #include "org/allbinary/game/collision/layer/AllBinaryCollisionManager.h"
+#elif __has_include("AllBinaryCollisionManager.h")
+#include "AllBinaryCollisionManager.h"
+#endif
 
 
 CollidableInterfaceLayerProcessor::CollidableInterfaceLayerProcessor() : LayerProcessor(new CollidableInterfaceLayerManager()){
@@ -113,7 +121,6 @@ CollidableInterfaceLayerProcessor::CollidableInterfaceLayerProcessor() : LayerPr
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -125,7 +132,6 @@ CollidableInterfaceLayerProcessor::CollidableInterfaceLayerProcessor() : LayerPr
                         
                         
                         return false;
-    
 
                         }
                             

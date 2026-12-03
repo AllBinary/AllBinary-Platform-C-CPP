@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/vector/CircleAnimation.h"
+        #if __has_include("org/allbinary/animation/vector/CircleAnimation.h")
+#include "org/allbinary/animation/vector/CircleAnimation.h"
+#elif __has_include("CircleAnimation.h")
+#include "CircleAnimation.h"
+#endif
 
 
     auto AdjustedCircleAnimation::createAnimation(int32_t width, int32_t height, int32_t xAdjustment, int32_t yAdjustment, BasicColor* basicColor) -> AdjustedCircleAnimation*{
@@ -77,7 +81,6 @@ adjustedCircleAnimation->initXY(xAdjustment, yAdjustment);
                         
                         
                         return adjustedCircleAnimation;
-    
 }
 
 
@@ -94,7 +97,6 @@ adjustedCircleAnimation->init(innerWidth);
                         
                         
                         return adjustedCircleAnimation;
-    
 }
 
 

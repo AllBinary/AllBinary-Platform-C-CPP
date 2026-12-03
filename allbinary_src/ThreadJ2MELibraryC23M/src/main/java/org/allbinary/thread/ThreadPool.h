@@ -36,26 +36,8 @@ typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "java/lang/Thread.h"
 #include "java/lang/Runnable.h"
-#if __has_include("org/allbinary/thread/NullRunnable.h")
-#include "org/allbinary/thread/NullRunnable.h"
-#endif
-#if __has_include("org/allbinary/thread/ThreadPoolStrings.h")
-#include "org/allbinary/thread/ThreadPoolStrings.h"
-#endif
-#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
-#include "org/allbinary/thread/ThreadObjectUtil.h"
-#endif
 
 typedef struct ThreadPool ThreadPool;
 struct ThreadPool {
@@ -112,6 +94,25 @@ const char* ThreadPool_createName(ThreadPool* this);
 void ThreadPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ThreadPool_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/thread/NullRunnable.h")
+#include "org/allbinary/thread/NullRunnable.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPoolStrings.h")
+#include "org/allbinary/thread/ThreadPoolStrings.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
+#include "org/allbinary/thread/ThreadObjectUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_THREAD_THREADPOOL_H

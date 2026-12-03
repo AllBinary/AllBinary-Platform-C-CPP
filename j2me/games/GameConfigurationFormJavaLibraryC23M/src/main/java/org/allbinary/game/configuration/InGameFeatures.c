@@ -147,6 +147,7 @@ void InGameFeatures_register(void) {
     }
     registered = true;
     java_register_class("InGameFeatures", "Init");
+    java_register_method("InGameFeatures", "<new>", (void*) InGameFeatures_new);
     java_register_method("InGameFeatures", "init", (void*) InGameFeatures_initMethod);
     java_register_method("InGameFeatures", "addToInGameMenu", (void*) InGameFeatures_addToInGameMenu);
     java_register_method("InGameFeatures", "isAny", (void*) InGameFeatures_isAny);

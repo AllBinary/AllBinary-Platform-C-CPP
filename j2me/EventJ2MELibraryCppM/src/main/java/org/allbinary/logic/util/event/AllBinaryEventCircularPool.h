@@ -54,7 +54,11 @@ class CircularIndexUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryEventObjectFactoryInterface;
+        #if !__has_include("org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h") && __has_include("AllBinaryEventObjectFactoryInterface.h")
+#include "AllBinaryEventObjectFactoryInterface.h"
+#else
+class AllBinaryEventObjectFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -65,6 +69,7 @@ class AllBinaryEventCircularPool: public BaseCircularPool {
 public: AllBinaryEventCircularPool(int32_t max);
 
     public: void initAllBinaryEventCircularPool(AllBinaryEventObjectFactoryInterface* allBinaryEventObjectFactoryInterface);
+
 
 };
 

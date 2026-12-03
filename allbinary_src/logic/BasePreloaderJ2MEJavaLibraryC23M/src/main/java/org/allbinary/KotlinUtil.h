@@ -31,4 +31,5 @@ void KotlinUtil_staticInit(void);
 void KotlinUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_KOTLINUTIL_H

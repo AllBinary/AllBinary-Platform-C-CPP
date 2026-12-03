@@ -85,14 +85,46 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/pickup/PickupBehaviorInterface.h"
+        #if __has_include("org/allbinary/game/layer/pickup/PickupBehaviorInterface.h")
+#include "org/allbinary/game/layer/pickup/PickupBehaviorInterface.h"
+#elif __has_include("PickupBehaviorInterface.h")
+#include "PickupBehaviorInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickupProcessorInterface.h")
 #include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
+#elif __has_include("PickupProcessorInterface.h")
+#include "PickupProcessorInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#elif __has_include("PickedUpLayerInterfaceFactoryInterface.h")
+#include "PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#elif __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
+#elif __has_include("PickedUpLayerTypeFactory.h")
+#include "PickedUpLayerTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h"
+#elif __has_include("CountedPickedUpLayerInterfaceFactoryInterface.h")
+#include "CountedPickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#elif __has_include("PickedUpLayerInterface.h")
+#include "PickedUpLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#elif __has_include("CountedPickedUpLayerInterfaceFactory.h")
+#include "CountedPickedUpLayerInterfaceFactory.h"
+#endif
 
 Object* PickupBehavior::NULL_PICKUP_BEHAVIOR = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -113,7 +145,6 @@ Object* PickupBehavior::NULL_PICKUP_BEHAVIOR = NullUtil::getInstance()->NULL_OBJ
                         
                         
                         return dynamic_cast<PickupBehavior*>(PickupBehavior::NULL_PICKUP_BEHAVIOR);
-    
 }
 
 
@@ -167,7 +198,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "doPickup", &e);
     PickedUpLayerTypeFactory* pickedUpLayerTypeFactory = PickedUpLayerTypeFactory::getInstance();;
     
 
-                        if(pickedUpLayerType == pickedUpLayerTypeFactory->BEAM || pickedUpLayerType == pickedUpLayerTypeFactory->MINE || pickedUpLayerType == pickedUpLayerTypeFactory->PROJECTILE || pickedUpLayerType == pickedUpLayerTypeFactory->ENHANCEMENT)
+                        if((dynamic_cast<const void*>(pickedUpLayerType) == dynamic_cast<const void*>(pickedUpLayerTypeFactory->BEAM)) || (dynamic_cast<const void*>(pickedUpLayerType) == dynamic_cast<const void*>(pickedUpLayerTypeFactory->MINE)) || (dynamic_cast<const void*>(pickedUpLayerType) == dynamic_cast<const void*>(pickedUpLayerTypeFactory->PROJECTILE)) || (dynamic_cast<const void*>(pickedUpLayerType) == dynamic_cast<const void*>(pickedUpLayerTypeFactory->ENHANCEMENT)))
                         
                                     {
                                     this->add(dynamic_cast<CountedPickedUpLayerInterfaceFactoryInterface*>(pickedUpLayerInterfaceFactoryInterface));
@@ -188,7 +219,7 @@ collidableDestroyableDamageableLayer->addPart(pickedUpLayerInterfaceFactoryInter
                                     }
                                 
                              else 
-                        if(pickedUpLayerType == pickedUpLayerTypeFactory->NONE)
+                        if((dynamic_cast<const void*>(pickedUpLayerType) == dynamic_cast<const void*>(pickedUpLayerTypeFactory->NONE)))
                         
                                     {
                                     
@@ -259,7 +290,7 @@ countedLayerInterfaceFactory->setTotal(countedLayerInterfaceFactory->getTotal() 
 
 
 
-
+        
                         for (
     int32_t index = this->countedIndex;index < size; index++)
         {
@@ -270,7 +301,7 @@ countedPickedUpLayerInterfaceFactory= nextCountedLayerInterfaceFactory->getCount
 
 
 
-
+        
                         for (
     int32_t index2 = pickedUpLayerTypeArray.size();--index2 >= 0; )
         {
@@ -289,7 +320,6 @@ countedPickedUpLayerInterfaceFactory= nextCountedLayerInterfaceFactory->getCount
                         
                         
                         return nextCountedLayerInterfaceFactory;
-    
 
                                     }
                                 
@@ -307,7 +337,6 @@ countedPickedUpLayerInterfaceFactory= nextCountedLayerInterfaceFactory->getCount
                         
                         
                         return CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY;
-    
 }
 
 
@@ -332,7 +361,7 @@ countedPickedUpLayerInterfaceFactory= nextCountedLayerInterfaceFactory->getCount
 
 
 
-
+        
                         for (
     int32_t index = this->countedIndex;index < size; index++)
         {
@@ -353,7 +382,6 @@ nextCountedLayerInterfaceFactory= dynamic_cast<CountedLayerInterfaceFactoryPart*
                         
                         
                         return nextCountedLayerInterfaceFactory;
-    
 
                                     }
                                 
@@ -375,7 +403,6 @@ nextCountedLayerInterfaceFactory= dynamic_cast<CountedLayerInterfaceFactoryPart*
                         
                         
                         return CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY;
-    
 }
 
 
@@ -387,7 +414,6 @@ nextCountedLayerInterfaceFactory= dynamic_cast<CountedLayerInterfaceFactoryPart*
                         
                         
                         return this->countedIndex;
-    
 }
 
 

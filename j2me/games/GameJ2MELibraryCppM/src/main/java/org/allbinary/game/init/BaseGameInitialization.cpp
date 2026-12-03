@@ -112,7 +112,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/init/GameInitializationInterface.h"
+        #if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
+#include "org/allbinary/game/init/GameInitializationInterface.h"
+#elif __has_include("GameInitializationInterface.h")
+#include "GameInitializationInterface.h"
+#endif
 
 auto BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION_owner() -> BaseGameInitialization* { static std::unique_ptr<BaseGameInitialization> value(new BaseGameInitialization({}, 0)); return value.get(); }
 BaseGameInitialization* BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION = BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION_owner();
@@ -274,7 +278,6 @@ this->allLoaded= true;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -289,7 +292,6 @@ this->allLoaded= true;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -300,7 +302,6 @@ this->allLoaded= true;
                         
                         
                         return false;
-    
 }
 
 
@@ -333,7 +334,6 @@ this->gameInitialized= gameInitialized;
                         
                         
                         return this->gameInitialized;
-    
 }
 
 
@@ -345,7 +345,6 @@ this->gameInitialized= gameInitialized;
                         
                         
                         return this->portion;
-    
 }
 
 
@@ -363,7 +362,6 @@ this->initialized= initialized;
                         
                         
                         return this->initialized;
-    
 }
 
 

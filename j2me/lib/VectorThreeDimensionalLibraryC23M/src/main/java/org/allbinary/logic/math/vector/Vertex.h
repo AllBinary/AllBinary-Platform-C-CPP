@@ -29,9 +29,6 @@ typedef struct BasicDecimal BasicDecimal;
 typedef struct StringMaker StringMaker;
 typedef struct PositionStrings PositionStrings;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
-#include "org/allbinary/logic/math/BasicDecimal.h"
-#endif
 
 typedef struct Vertex Vertex;
 struct Vertex {
@@ -52,6 +49,10 @@ const char* Vertex_toString(Vertex* this);
 void Vertex_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Vertex_register(void);
+
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_MATH_VECTOR_VERTEX_H

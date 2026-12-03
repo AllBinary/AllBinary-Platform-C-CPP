@@ -58,9 +58,21 @@ class PoolInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageArrayRotationAnimationCacheableInterfaceFactory;
+        #if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimationCacheableInterfaceFactory.h") && __has_include("ImageArrayRotationAnimationCacheableInterfaceFactory.h")
+#include "ImageArrayRotationAnimationCacheableInterfaceFactory.h"
+#else
+class ImageArrayRotationAnimationCacheableInterfaceFactory;
+#endif
+#if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h") && __has_include("ImageArrayRotationAnimationInfo.h")
+#include "ImageArrayRotationAnimationInfo.h"
+#else
 class ImageArrayRotationAnimationInfo;
+#endif
+#if !__has_include("org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h") && __has_include("ImageArrayRotationAnimationCacheable.h")
+#include "ImageArrayRotationAnimationCacheable.h"
+#else
 class ImageArrayRotationAnimationCacheable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -80,6 +92,7 @@ public: ImageArrayRotationAnimationPool(CacheableInterfaceFactoryInterface* cach
     public: CacheableInterface* remove(const std::string& key) { return remove(JavaString::box(key)); }
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> CacheableInterface* remove(BoxValue key) { return remove(JavaBoxes::toObject(key)); }
     public: template<typename BoxElement> CacheableInterface* remove(const std::vector<BoxElement>& key) { return remove(JavaBoxes::toObject(key)); }
+
 
 };
 

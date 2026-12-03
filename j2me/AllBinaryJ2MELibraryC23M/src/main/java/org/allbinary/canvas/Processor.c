@@ -23,6 +23,7 @@ void Processor_register(void) {
     }
     registered = true;
     java_register_class("Processor", nullptr);
+    java_register_method("Processor", "<new>", (void*) Processor_new);
     java_register_method("Processor", "process", (void*) Processor_process);
     java_register_method("Processor", "processt", (void*) Processor_processt);
 }

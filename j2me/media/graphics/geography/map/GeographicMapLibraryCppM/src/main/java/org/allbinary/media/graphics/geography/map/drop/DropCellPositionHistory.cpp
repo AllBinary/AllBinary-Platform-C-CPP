@@ -84,7 +84,6 @@ DropCellPositionHistory* DropCellPositionHistory::SINGLETON = DropCellPositionHi
                         
                         
                         return DropCellPositionHistory::SINGLETON;
-    
 }
 
 
@@ -100,7 +99,7 @@ this->layerList->add(layerInterface);
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -170,7 +169,6 @@ this->layerList->clear();
                         
                         
                         return this->positionList->contains(cellPosition);;
-    
 }
 
 
@@ -178,7 +176,7 @@ this->layerList->clear();
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -193,7 +191,6 @@ this->layerList->clear();
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -206,7 +203,6 @@ this->layerList->clear();
                         
                         
                         return false;
-    
 }
 
 
@@ -217,7 +213,7 @@ this->layerList->clear();
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -234,7 +230,6 @@ cellPosition= dynamic_cast<CellPosition*>(list->get(index));
                         
                         
                         return cellPosition;
-    
 
                                     }
                                 
@@ -247,7 +242,6 @@ cellPosition= dynamic_cast<CellPosition*>(list->get(index));
                         
                         
                         return this->cellPositionFactory->NONE;
-    
 }
 
 
@@ -266,7 +260,6 @@ cellPosition= dynamic_cast<CellPosition*>(list->get(index));
                         
                         
                         return dynamic_cast<AllBinaryLayer*>(this->layerList->get(index));
-    
 
                                     }
                                 
@@ -278,7 +271,6 @@ cellPosition= dynamic_cast<CellPosition*>(list->get(index));
                         
                         
                         return AllBinaryLayer::NULL_ALLBINARY_LAYER;
-    
 
                         }
                             

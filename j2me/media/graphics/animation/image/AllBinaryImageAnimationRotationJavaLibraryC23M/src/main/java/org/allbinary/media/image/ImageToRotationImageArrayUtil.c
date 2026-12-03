@@ -25,6 +25,7 @@ void ImageToRotationImageArrayUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageToRotationImageArrayUtil", nullptr);
+    java_register_method("ImageToRotationImageArrayUtil", "<new>", (void*) ImageToRotationImageArrayUtil_new);
     java_register_method("ImageToRotationImageArrayUtil", "generate", (void*) ImageToRotationImageArrayUtil_generate);
 }
 

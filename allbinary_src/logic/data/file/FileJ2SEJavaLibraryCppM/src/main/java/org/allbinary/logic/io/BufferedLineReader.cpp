@@ -90,7 +90,19 @@ this->tmpIn= new BufferedReader(new FileReader(AbFileNativeUtil::get(file)));
                         
                         
                         return this->tmpIn->readLine();;
-    
+}
+
+
+                //@Throws(Exception.constructor)
+            
+    auto BufferedLineReader::ready() -> bool{
+
+
+
+                        //if statement needs to be on the same line and ternary does not work the same way.
+                        
+                        
+                        return this->tmpIn->ready();;
 }
 
 
@@ -102,7 +114,6 @@ this->tmpIn= new BufferedReader(new FileReader(AbFileNativeUtil::get(file)));
                         
                         
                         return 0;
-    
 }
 
 
@@ -114,7 +125,6 @@ this->tmpIn= new BufferedReader(new FileReader(AbFileNativeUtil::get(file)));
                         
                         
                         return 0;
-    
 }
 
 

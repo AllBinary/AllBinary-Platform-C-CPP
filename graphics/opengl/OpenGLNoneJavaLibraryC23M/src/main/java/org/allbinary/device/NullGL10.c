@@ -118,6 +118,7 @@ void NullGL10_register(void) {
     }
     registered = true;
     java_register_class("NullGL10", nullptr);
+    java_register_method("NullGL10", "<new>", (void*) NullGL10_new);
     java_register_method("NullGL10", "glActiveTexture", (void*) NullGL10_glActiveTexture);
     java_register_method("NullGL10", "glAlphaFunc", (void*) NullGL10_glAlphaFunc);
     java_register_method("NullGL10", "glBindTexture", (void*) NullGL10_glBindTexture);

@@ -23,6 +23,7 @@ void NullIndexedAnimationInner_register(void) {
     }
     registered = true;
     java_register_class("NullIndexedAnimationInner", "NullIndexedAnimation");
+    java_register_method("NullIndexedAnimationInner", "<new>", (void*) NullIndexedAnimationInner_new);
     java_register_method("NullIndexedAnimationInner", "paintXY", (void*) NullIndexedAnimationInner_paintXY);
 }
 

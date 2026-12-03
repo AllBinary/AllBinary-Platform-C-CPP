@@ -51,7 +51,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SpecialGameInputInterface;
+        #if !__has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h") && __has_include("SpecialGameInputInterface.h")
+#include "SpecialGameInputInterface.h"
+#else
+class SpecialGameInputInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -62,6 +66,7 @@ class SpecialGameInputInterfaceProcessor: public GameInputProcessor {
     /*protected*/ public: SpecialGameInputInterface* specialGameInputInterface;
 
 public: SpecialGameInputInterfaceProcessor(SpecialGameInputInterface* collidableDestroyableDamageableLayer);
+
 
 };
 

@@ -83,7 +83,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+        #if __has_include("org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h")
+#include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+#elif __has_include("CompleteMotionGestureListenerInterface.h")
+#include "CompleteMotionGestureListenerInterface.h"
+#endif
 
 
 ResolveCompleteMotionGestureListener::ResolveCompleteMotionGestureListener() : logUtil(LogUtil::getInstance()){
@@ -112,7 +116,7 @@ CompleteMotionGestureInputEventHandler::getInstance()->addListener(new GameKeyFr
 
 
 
-
+        
                         for (
     int32_t index = size -1;index >= 0; index--)
         {

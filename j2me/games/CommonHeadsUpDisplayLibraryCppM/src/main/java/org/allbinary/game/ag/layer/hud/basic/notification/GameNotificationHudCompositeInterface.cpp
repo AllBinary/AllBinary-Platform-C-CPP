@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h")
+#include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+#elif __has_include("GameNotificationHud.h")
+#include "GameNotificationHud.h"
+#endif
 
 //Interface - declared in the header
 

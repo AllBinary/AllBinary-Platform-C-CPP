@@ -20,6 +20,7 @@ void CollisionProcessor_register(void) {
     }
     registered = true;
     java_register_class("CollisionProcessor", nullptr);
+    java_register_method("CollisionProcessor", "<new>", (void*) CollisionProcessor_new);
     java_register_method("CollisionProcessor", "isCollision", (void*) CollisionProcessor_isCollision);
 }
 

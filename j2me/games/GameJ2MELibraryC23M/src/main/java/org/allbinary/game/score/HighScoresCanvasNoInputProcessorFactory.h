@@ -46,4 +46,5 @@ void HighScoresCanvasNoInputProcessorFactory_staticInit(void);
 void HighScoresCanvasNoInputProcessorFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASNOINPUTPROCESSORFACTORY_H

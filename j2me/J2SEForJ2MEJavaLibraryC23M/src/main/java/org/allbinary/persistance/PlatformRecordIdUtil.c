@@ -40,6 +40,7 @@ void PlatformRecordIdUtil_register(void) {
     }
     registered = true;
     java_register_class("PlatformRecordIdUtil", nullptr);
+    java_register_method("PlatformRecordIdUtil", "<new>", (void*) PlatformRecordIdUtil_new);
     java_register_method("PlatformRecordIdUtil", "getRecordId", (void*) PlatformRecordIdUtil_getRecordId);
 }
 

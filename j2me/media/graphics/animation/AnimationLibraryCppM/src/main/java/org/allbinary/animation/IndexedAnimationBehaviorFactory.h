@@ -51,8 +51,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#if !__has_include("org/allbinary/animation/IndexedAnimationBehavior.h") && __has_include("IndexedAnimationBehavior.h")
+#include "IndexedAnimationBehavior.h"
+#else
 class IndexedAnimationBehavior;
+#endif
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +75,7 @@ class IndexedAnimationBehaviorFactory: public AnimationBehaviorFactory {
 public: IndexedAnimationBehaviorFactory(int32_t loopTotal, int64_t frameDelayTime);
 
     public: AnimationBehavior* getOrCreateInstance();
+
 
 };
 

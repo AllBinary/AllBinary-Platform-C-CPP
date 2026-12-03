@@ -64,7 +64,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
+#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#elif __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#endif
 
 auto NoMenuInputProcessor::SINGLETON_owner() -> NoMenuInputProcessor* { static std::unique_ptr<NoMenuInputProcessor> value(new NoMenuInputProcessor()); return value.get(); }
 NoMenuInputProcessor* NoMenuInputProcessor::SINGLETON = NoMenuInputProcessor::SINGLETON_owner();
@@ -77,7 +81,6 @@ NoMenuInputProcessor* NoMenuInputProcessor::SINGLETON = NoMenuInputProcessor::SI
                         
                         
                         return NoMenuInputProcessor::SINGLETON;
-    
 }
 
 

@@ -82,6 +82,7 @@ private: Unit2DecalGameResources();
             
     /*protected*/ public: std::string getString();
 
+
 };
 
             

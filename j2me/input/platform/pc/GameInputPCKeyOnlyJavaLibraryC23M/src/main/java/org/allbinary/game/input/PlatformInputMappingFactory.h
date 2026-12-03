@@ -29,12 +29,6 @@ typedef struct LaptopGameInputMapping LaptopGameInputMapping;
 typedef struct PersistentInputMapping PersistentInputMapping;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
-#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct PlatformInputMappingFactory PlatformInputMappingFactory;
 struct PlatformInputMappingFactory {
@@ -53,6 +47,13 @@ PersistentInputMapping* PlatformInputMappingFactory_getPersistentInputMappingIns
 void PlatformInputMappingFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlatformInputMappingFactory_register(void);
+
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"

@@ -31,9 +31,6 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct StringValidationUtil StringValidationUtil;
 typedef struct Visitor Visitor;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 
 typedef struct TextItemNumberVisitor TextItemNumberVisitor;
@@ -57,6 +54,10 @@ void* TextItemNumberVisitor_visit(TextItemNumberVisitor* this, void* anyType);
 void TextItemNumberVisitor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TextItemNumberVisitor_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_TEXTITEMNUMBERVISITOR_H

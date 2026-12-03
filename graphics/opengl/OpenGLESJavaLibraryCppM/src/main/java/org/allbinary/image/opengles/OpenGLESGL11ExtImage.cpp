@@ -89,7 +89,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLESImage.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
+#include "org/allbinary/image/opengles/OpenGLESImage.h"
+#elif __has_include("OpenGLESImage.h")
+#include "OpenGLESImage.h"
+#endif
 //Many devices don't support this even though it is supposed to
 
 OpenGLESGL11ExtImage::OpenGLESGL11ExtImage(Image* image, PlatformBitmapBaseFactory* bitmapFactory, PlatformTextureBaseFactory* textureFactory) : OpenGLESImage(image, bitmapFactory, textureFactory), logUtil(LogUtil::getInstance()){
@@ -101,7 +105,7 @@ OpenGLESGL11ExtImage::OpenGLESGL11ExtImage(Image* image, PlatformBitmapBaseFacto
                     
 this->onDisplayChangeEvent(DisplayInfoSingleton::getInstance()->displayChangeEvent);
     
-this->rectangle= {0,this->getHeight(), this->getWidth(),  -this->getHeight();};
+this->rectangle= {0,this->getHeight(), this->getWidth(), -this->getHeight()};
     
 }
 

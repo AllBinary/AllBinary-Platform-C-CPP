@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NoThirdPartyStore;
+        #if !__has_include("org/allbinary/thirdparty/store/NoThirdPartyStore.h") && __has_include("NoThirdPartyStore.h")
+#include "NoThirdPartyStore.h"
+#else
+class NoThirdPartyStore;
+#endif
+#if !__has_include("org/allbinary/thirdparty/store/ThirdPartyStore.h") && __has_include("ThirdPartyStore.h")
+#include "ThirdPartyStore.h"
+#else
 class ThirdPartyStore;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/StatePaintable.h"
+        #if __has_include("org/allbinary/graphics/paint/StatePaintable.h")
+#include "org/allbinary/graphics/paint/StatePaintable.h"
+#elif __has_include("StatePaintable.h")
+#include "StatePaintable.h"
+#endif
 
 
 StatePaintableFactory::StatePaintableFactory() {
@@ -70,7 +74,6 @@ StatePaintable* StatePaintableFactory::instance = StatePaintableFactory::instanc
                         
                         
                         return StatePaintableFactory::instance;
-    
 }
 
 

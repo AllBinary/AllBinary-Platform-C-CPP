@@ -69,7 +69,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageFactory;
+        #if !__has_include("org/allbinary/image/ImageFactory.h") && __has_include("ImageFactory.h")
+#include "ImageFactory.h"
+#else
+class ImageFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

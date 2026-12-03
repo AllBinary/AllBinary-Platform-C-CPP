@@ -46,4 +46,5 @@ void GameDifficultyFactory_staticInit(void);
 void GameDifficultyFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_GAMEDIFFICULTYFACTORY_H

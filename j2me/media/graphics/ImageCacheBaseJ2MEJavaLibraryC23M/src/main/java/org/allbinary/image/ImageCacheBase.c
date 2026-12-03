@@ -72,6 +72,7 @@ void ImageCacheBase_register(void) {
     }
     registered = true;
     java_register_class("ImageCacheBase", nullptr);
+    java_register_method("ImageCacheBase", "<new>", (void*) ImageCacheBase_new);
     java_register_method("ImageCacheBase", "getImage", (void*) ImageCacheBase_getImage);
     java_register_method("ImageCacheBase", "releaseAll", (void*) ImageCacheBase_releaseAll);
     java_register_method("ImageCacheBase", "getIndexWH", (void*) ImageCacheBase_getIndexWH);

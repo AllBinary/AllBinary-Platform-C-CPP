@@ -32,9 +32,6 @@ typedef struct GameCommandsFactory GameCommandsFactory;
 typedef struct BasicColor BasicColor;
 typedef struct CommandForm CommandForm;
 typedef struct ABSystemWrapper ABSystemWrapper;
-#if __has_include("org/allbinary/MIDPUtil.h")
-#include "org/allbinary/MIDPUtil.h"
-#endif
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"
 #include "java/lang/Long.h"
 
@@ -276,6 +273,10 @@ void SaveGameForm_initCommands(SaveGameForm* this, CommandListener* cmdListener)
 void SaveGameForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SaveGameForm_register(void);
+
+#if __has_include("org/allbinary/MIDPUtil.h")
+#include "org/allbinary/MIDPUtil.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/displayable/screen/CommandForm.h")
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"

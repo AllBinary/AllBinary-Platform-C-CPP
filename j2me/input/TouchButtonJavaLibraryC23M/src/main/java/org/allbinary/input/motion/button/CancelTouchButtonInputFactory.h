@@ -29,9 +29,6 @@ typedef struct TouchButtonInput TouchButtonInput;
 typedef struct BasicTouchInputFactory BasicTouchInputFactory;
 typedef struct InputFactory InputFactory;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
-#include "org/allbinary/input/motion/button/TouchButtonInput.h"
-#endif
 
 typedef struct CancelTouchButtonInputFactory CancelTouchButtonInputFactory;
 struct CancelTouchButtonInputFactory {
@@ -52,6 +49,10 @@ TouchButtonInput* CancelTouchButtonInputFactory_getCancel(CancelTouchButtonInput
 void CancelTouchButtonInputFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CancelTouchButtonInputFactory_register(void);
+
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_CANCELTOUCHBUTTONINPUTFACTORY_H

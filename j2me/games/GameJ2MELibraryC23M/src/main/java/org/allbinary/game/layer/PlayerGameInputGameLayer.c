@@ -54,7 +54,7 @@ void PlayerGameInputGameLayer_init(PlayerGameInputGameLayer* this, int32_t playe
     PlayerGameInputGameLayer_register();
         AllBinaryGameLayer_init(&this->base, StringUtil_getInstance()->EMPTY_STRING, Rectangle_new(PointFactory_getInstance()->ZERO_ZERO, 0, 0), StaticViewPosition_new(0, 0, 0));
         PlayerGameInputGameLayer_initFields(this);
-        this->playerGameInput = PlayerGameInput_new(AllBinaryGameLayer_getGameKeyEventList(this), BasicArrayListD_new(), playerInputId);
+        this->playerGameInput = PlayerGameInput_new(AllBinaryGameLayer_getGameKeyEventList((void*) this), BasicArrayListD_new(), playerInputId);
         CanvasStrings* canvasStrings = CanvasStrings_getInstance();
         LogUtil_putF(this->base.base.base.logUtil, "Danger Danger Danger: Should Not Be Called Except For Testing Input", this, canvasStrings->PAINT);
 }

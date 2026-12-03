@@ -41,27 +41,6 @@ typedef struct Rectangle Rectangle;
 typedef struct LogUtil LogUtil;
 typedef struct RectangleCollisionUtil RectangleCollisionUtil;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
-#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
-#include "org/allbinary/math/RectangleCollisionUtil.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
-#include "org/allbinary/input/motion/button/TouchButtonInput.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h")
-#include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/ReleaseHelper.h")
-#include "org/allbinary/input/motion/button/ReleaseHelper.h"
-#endif
 
 typedef struct TouchButtonRecognizer TouchButtonRecognizer;
 struct TouchButtonRecognizer {
@@ -89,6 +68,28 @@ bool TouchButtonRecognizer_pressTouchButtonInput(TouchButtonRecognizer* this, in
 void TouchButtonRecognizer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchButtonRecognizer_register(void);
+
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
+#include "org/allbinary/math/RectangleCollisionUtil.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
+#include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h")
+#include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/ReleaseHelper.h")
+#include "org/allbinary/input/motion/button/ReleaseHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONRECOGNIZER_H

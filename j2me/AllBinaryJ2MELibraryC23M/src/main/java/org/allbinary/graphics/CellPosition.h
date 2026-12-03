@@ -62,4 +62,5 @@ void CellPosition_staticInit(void);
 void CellPosition_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_CELLPOSITION_H

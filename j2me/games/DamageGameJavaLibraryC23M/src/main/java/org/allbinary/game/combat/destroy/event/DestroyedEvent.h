@@ -32,12 +32,6 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 
 typedef struct DestroyedEvent DestroyedEvent;
@@ -72,6 +66,13 @@ const char* DestroyedEvent_toString(DestroyedEvent* this);
 void DestroyedEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DestroyedEvent_register(void);
+
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"

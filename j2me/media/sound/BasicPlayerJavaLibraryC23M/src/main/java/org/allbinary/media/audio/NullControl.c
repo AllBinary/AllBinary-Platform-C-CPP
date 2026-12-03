@@ -18,6 +18,7 @@ void NullControl_register(void) {
     }
     registered = true;
     java_register_class("NullControl", nullptr);
+    java_register_method("NullControl", "<new>", (void*) NullControl_new);
 }
 
 void NullControl_init(NullControl* this) {

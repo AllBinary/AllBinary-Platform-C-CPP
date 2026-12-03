@@ -34,9 +34,6 @@ typedef struct NullUtil NullUtil;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
-#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
-#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
-#endif
 
 typedef struct LevelHudWidget LevelHudWidget;
 struct LevelHudWidget {
@@ -150,6 +147,10 @@ void LevelHudWidget_paintThreed(LevelHudWidget* this, Graphics* graphics);
 void LevelHudWidget_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LevelHudWidget_register(void);
+
+#if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
+#include "org/allbinary/logic/math/PrimitiveLongUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_LEVEL_LEVELHUDWIDGET_H

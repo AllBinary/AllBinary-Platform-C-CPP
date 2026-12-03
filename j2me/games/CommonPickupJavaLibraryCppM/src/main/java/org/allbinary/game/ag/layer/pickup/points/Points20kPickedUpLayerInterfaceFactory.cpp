@@ -81,9 +81,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h"
+        #if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h")
+#include "org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h"
+#elif __has_include("PointsLayerCircularStaticPool.h")
+#include "PointsLayerCircularStaticPool.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayerFactory.h")
 #include "org/allbinary/game/ag/layer/pickup/points/PointsLayerFactory.h"
+#elif __has_include("PointsLayerFactory.h")
+#include "PointsLayerFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsResources.h")
 #include "org/allbinary/game/ag/layer/pickup/points/PointsResources.h"
+#elif __has_include("PointsResources.h")
+#include "PointsResources.h"
+#endif
 
 PickedUpLayerInterfaceFactoryInterface* Points20kPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
@@ -113,7 +125,6 @@ Points20kPickedUpLayerInterfaceFactory::Points20kPickedUpLayerInterfaceFactory()
                         
                         
                         return 1;
-    
 }
 
 
@@ -125,7 +136,6 @@ Points20kPickedUpLayerInterfaceFactory::Points20kPickedUpLayerInterfaceFactory()
                         
                         
                         return Points20kPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface;
-    
 }
 
 

@@ -91,7 +91,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h"
+        #if __has_include("org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h")
+#include "org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h"
+#elif __has_include("AnimationFactoryInitializationVisitor.h")
+#include "AnimationFactoryInitializationVisitor.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -104,7 +108,6 @@
                         
                         
                         return new BaseImageAnimationFactory(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory);
-    
 }
 
 
@@ -138,7 +141,6 @@ this->animationFactoryInitializationVisitor->dy= dy;
                         
                         
                         return NullAnimationFactory::getFactoryInstance()->getInstance(instanceId);;
-    
 }
 
 
@@ -150,7 +152,6 @@ this->animationFactoryInitializationVisitor->dy= dy;
                         
                         
                         return this->image;
-    
 }
 
 
@@ -162,7 +163,6 @@ this->animationFactoryInitializationVisitor->dy= dy;
                         
                         
                         return this->sequenceArray;
-    
 }
 
 
@@ -195,7 +195,6 @@ this->scaleProperties->scaleHeight= static_cast<int32_t>((this->animationFactory
                         
                         
                         return this->animationFactoryInitializationVisitor;
-    
 }
 
 
@@ -207,7 +206,6 @@ this->scaleProperties->scaleHeight= static_cast<int32_t>((this->animationFactory
                         
                         
                         return this->scaleProperties;
-    
 }
 
 
@@ -238,7 +236,6 @@ stringBuffer->append(JavaString::valueOf(this->animationFactoryInitializationVis
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

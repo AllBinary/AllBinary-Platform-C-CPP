@@ -61,7 +61,6 @@ FontDebugBase* FontDebugBase::instanceBase = FontDebugBase::instanceBase_owner()
                         
                         
                         return FontDebugBase::instanceBase;
-    
 }
 
 

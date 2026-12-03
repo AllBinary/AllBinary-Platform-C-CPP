@@ -34,6 +34,7 @@ void TrackballMotionGestureFactory_register(void) {
     }
     registered = true;
     java_register_class("TrackballMotionGestureFactory", nullptr);
+    java_register_method("TrackballMotionGestureFactory", "<new>", (void*) TrackballMotionGestureFactory_new);
 }
 
 static void TrackballMotionGestureFactory_initFields(TrackballMotionGestureFactory* this) {

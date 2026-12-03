@@ -67,7 +67,11 @@ class CommonSeps;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AnimationFactoryInitializationVisitor;
+        #if !__has_include("org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h") && __has_include("AnimationFactoryInitializationVisitor.h")
+#include "AnimationFactoryInitializationVisitor.h"
+#else
+class AnimationFactoryInitializationVisitor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

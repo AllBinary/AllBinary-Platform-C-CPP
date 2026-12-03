@@ -47,4 +47,5 @@ void OpenGLOptions_staticInit(void);
 void OpenGLOptions_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLOPTIONS_H

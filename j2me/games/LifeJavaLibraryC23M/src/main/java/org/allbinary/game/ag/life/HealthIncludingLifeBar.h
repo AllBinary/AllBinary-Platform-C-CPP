@@ -34,20 +34,8 @@ typedef struct HealthInterface HealthInterface;
 typedef struct HealthListenerInterface HealthListenerInterface;
 typedef struct Paintable Paintable;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
-#include "org/allbinary/game/health/HealthBarAnimation.h"
-#endif
-#if __has_include("org/allbinary/game/health/HealthInterface.h")
-#include "org/allbinary/game/health/HealthInterface.h"
-#endif
 #include "org/allbinary/game/health/HealthListenerInterface.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
-#if __has_include("org/allbinary/game/ag/life/Life.h")
-#include "org/allbinary/game/ag/life/Life.h"
-#endif
 
 typedef struct HealthIncludingLifeBar HealthIncludingLifeBar;
 struct HealthIncludingLifeBar {
@@ -80,6 +68,19 @@ void HealthIncludingLifeBar_paintThreed(HealthIncludingLifeBar* this, Graphics* 
 void HealthIncludingLifeBar_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HealthIncludingLifeBar_register(void);
+
+#if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
+#include "org/allbinary/game/health/HealthBarAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthInterface.h")
+#include "org/allbinary/game/health/HealthInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/game/ag/life/Life.h")
+#include "org/allbinary/game/ag/life/Life.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_LIFE_HEALTHINCLUDINGLIFEBAR_H

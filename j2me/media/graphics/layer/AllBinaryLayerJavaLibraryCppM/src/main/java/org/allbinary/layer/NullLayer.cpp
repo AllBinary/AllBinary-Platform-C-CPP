@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/Layer.h"
+        #if __has_include("org/allbinary/layer/Layer.h")
+#include "org/allbinary/layer/Layer.h"
+#elif __has_include("Layer.h")
+#include "Layer.h"
+#endif
 
 auto NullLayer::instance_owner() -> NullLayer* { static std::unique_ptr<NullLayer> value(new NullLayer()); return value.get(); }
 NullLayer* NullLayer::instance = NullLayer::instance_owner();
@@ -68,7 +72,6 @@ NullLayer* NullLayer::instance = NullLayer::instance_owner();
                         
                         
                         return NullLayer::instance;
-    
 }
 
 

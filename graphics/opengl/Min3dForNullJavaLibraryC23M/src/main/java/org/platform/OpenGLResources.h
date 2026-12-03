@@ -11,7 +11,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/InputStream.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLResources OpenGLResources;
 struct OpenGLResources {
@@ -44,3 +48,13 @@ void OpenGLResources_register(void);
 
 
 #endif // ORG_PLATFORM_OPENGLRESOURCES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_PLATFORM_OPENGLRESOURCES_H_AFTER_STRUCT
+#define ORG_PLATFORM_OPENGLRESOURCES_H_AFTER_STRUCT
+
+#include "java/io/InputStream.h"
+
+
+
+#endif // ORG_PLATFORM_OPENGLRESOURCES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

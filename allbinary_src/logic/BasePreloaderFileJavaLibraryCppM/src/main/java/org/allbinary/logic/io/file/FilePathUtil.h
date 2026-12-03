@@ -54,7 +54,11 @@ class StringValidationUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class FilePathData;
+        #if !__has_include("org/allbinary/logic/io/file/FilePathData.h") && __has_include("FilePathData.h")
+#include "FilePathData.h"
+#else
+class FilePathData;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

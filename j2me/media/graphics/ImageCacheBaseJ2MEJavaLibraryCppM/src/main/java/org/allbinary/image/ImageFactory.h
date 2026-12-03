@@ -38,6 +38,7 @@
         
 #include <java/io/InputStream.h>
 class Image;
+class MIDPUtil;
 
 
 
@@ -108,6 +109,9 @@ class ImageFactory
 #endif
 #if __has_include(<javax/microedition/lcdui/Image.h>)
 #include <javax/microedition/lcdui/Image.h>
+#endif
+#if __has_include(<org/allbinary/MIDPUtil.h>)
+#include <org/allbinary/MIDPUtil.h>
 #endif
 
         #endif

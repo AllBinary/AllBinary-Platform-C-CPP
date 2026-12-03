@@ -94,21 +94,16 @@ BasicGeographicMapUtil* BasicGeographicMapUtil_getInstance(void) {
 int32_t BasicGeographicMapUtil_getBorderingRow(BasicGeographicMapUtil* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition) {
         int32_t LOCATION_CHANGE = 1;
         switch (direction) {
-            case 0: {
+            case 0:
                 return CellPosition_getRow(oldGeographicMapCellPosition);
-            }
-            case 1: {
+            case 1:
                 return CellPosition_getRow(oldGeographicMapCellPosition);
-            }
-            case 2: {
+            case 2:
                 return CellPosition_getRow(oldGeographicMapCellPosition) + LOCATION_CHANGE;
-            }
-            case 3: {
+            case 3:
                 return CellPosition_getRow(oldGeographicMapCellPosition) - LOCATION_CHANGE;
-            }
-            default: {
+            default:
                 java_throw(java_exception_new("Exception", "Only Four Directions"));
-            }
         }
 }
 
@@ -117,21 +112,16 @@ int32_t BasicGeographicMapUtil_getBorderingRow(BasicGeographicMapUtil* this, int
 int32_t BasicGeographicMapUtil_getBorderingColumn(BasicGeographicMapUtil* this, int32_t direction, GeographicMapCellPosition* oldGeographicMapCellPosition) {
         int32_t LOCATION_CHANGE = 1;
         switch (direction) {
-            case 0: {
+            case 0:
                 return CellPosition_getColumn(oldGeographicMapCellPosition) - LOCATION_CHANGE;
-            }
-            case 1: {
+            case 1:
                 return CellPosition_getColumn(oldGeographicMapCellPosition) + LOCATION_CHANGE;
-            }
-            case 2: {
+            case 2:
                 return CellPosition_getColumn(oldGeographicMapCellPosition);
-            }
-            case 3: {
+            case 3:
                 return CellPosition_getColumn(oldGeographicMapCellPosition);
-            }
-            default: {
+            default:
                 java_throw(java_exception_new("Exception", "Only Four Directions"));
-            }
         }
 }
 

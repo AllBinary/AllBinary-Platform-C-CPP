@@ -44,10 +44,17 @@ void NullOutputStream_write4(NullOutputStream* this, int8_t* b, int32_t off, int
 
 void NullOutputStream_close(NullOutputStream* this);
 #define NullOutputStream_write(...) JAVA_OVERLOADED(NullOutputStream_write, __VA_ARGS__)
+#ifndef NullOutputStream_flush
+#define NullOutputStream_flush OutputStream_flush
+#endif
+#ifndef NullOutputStream_nullOutputStream
+#define NullOutputStream_nullOutputStream OutputStream_nullOutputStream
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void NullOutputStream_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullOutputStream_register(void);
+
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_NULLOUTPUTSTREAM_H

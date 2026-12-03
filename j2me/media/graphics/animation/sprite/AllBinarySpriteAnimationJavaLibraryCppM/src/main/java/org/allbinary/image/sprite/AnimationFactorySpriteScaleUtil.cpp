@@ -110,7 +110,6 @@ AnimationFactorySpriteScaleUtil* AnimationFactorySpriteScaleUtil::instance = Ani
                         
                         
                         return AnimationFactorySpriteScaleUtil::instance;
-    
 }
 
 
@@ -220,7 +219,6 @@ sprite= spriteFactory->createSprite(scaledImage, width, height);
                         
                         
                         return sprite;
-    
 }
 
 

@@ -57,7 +57,7 @@ static void BasicTopViewGeographicMapCellType_initFields(BasicTopViewGeographicM
 
 BasicTopViewGeographicMapCellType* BasicTopViewGeographicMapCellType_createType(const char* name, int32_t type, int32_t cost) {
         BasicArrayList* types = BasicArrayListS_new(1);
-        BasicArrayList_add(types, type);
+        BasicArrayList_add(types, JAVA_BOX(type));
         return BasicTopViewGeographicMapCellType_new(name, types, cost);
 }
 
@@ -70,7 +70,7 @@ void BasicTopViewGeographicMapCellType_init(BasicTopViewGeographicMapCellType* t
         int32_t typeAsInteger = 0;
         int32_t type = 0;
         for (int32_t index = 0; index < size; index++) {
-            typeAsInteger = (((int32_t) BasicArrayList_get(types, index)));
+            typeAsInteger = (((int32_t) java_unbox_int64_nullable(BasicArrayList_get(types, index))));
             type = Integer_intValue(typeAsInteger);
             if (GeographicMapCellTypeFactory_getGeographicMapCellTypeArray(GeographicMapCellTypeFactory_getInstance())[type] == nullptr) {
                 RaceTrackGeographicMapCellType_new(name, type, cost, 0);

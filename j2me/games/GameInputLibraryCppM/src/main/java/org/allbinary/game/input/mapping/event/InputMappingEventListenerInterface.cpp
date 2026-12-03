@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
+        #if __has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h")
+#include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
+#elif __has_include("InputMappingEvent.h")
+#include "InputMappingEvent.h"
+#endif
 
 //Interface - declared in the header
 

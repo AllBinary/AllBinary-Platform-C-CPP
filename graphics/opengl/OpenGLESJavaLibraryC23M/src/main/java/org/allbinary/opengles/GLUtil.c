@@ -36,7 +36,7 @@ void GLUtil_register(void) {
 
 static void GLUtil_initFields(GLUtil* this) {
     this->BYTES_PER_FLOAT = 4;
-    this->NULL_FLOAT_BUFFER = JAVA_CALL(ByteBuffer_allocateDirect(0), asFloatBuffer);
+    this->NULL_FLOAT_BUFFER = ByteBuffer_asFloatBuffer(ByteBuffer_allocateDirect(0));
 }
 
 void GLUtil_init(GLUtil* this) {
@@ -82,12 +82,12 @@ FloatBuffer* GLUtil_makeFloatBuffer4(GLUtil* this, float p_a, float p_b, float p
 
 
 FloatBuffer* GLUtil_makeFloatBuffer(GLUtil* this, ByteBuffer* byteBuffer) {
-        ByteBuffer* b = ByteBuffer_allocateDirect(ByteBuffer_limit(byteBuffer) * this->BYTES_PER_FLOAT);
+        ByteBuffer* b = ByteBuffer_allocateDirect(Buffer_limit((void*) byteBuffer) * this->BYTES_PER_FLOAT);
         ByteBuffer_order(b, ByteOrder_nativeOrder());
         FloatBuffer* buffer = ByteBuffer_asFloatBuffer(b);
         int32_t unsigned_ = 0;
         float v = 0.0f;
-        while (ByteBuffer_hasRemaining(byteBuffer)) {
+        while (Buffer_hasRemaining(byteBuffer)) {
             unsigned_ = (((int32_t) ByteBuffer_get(byteBuffer))) & 0xFF;
             v = (((float) unsigned_)) / 255.0f;
             FloatBuffer_put(buffer, v);

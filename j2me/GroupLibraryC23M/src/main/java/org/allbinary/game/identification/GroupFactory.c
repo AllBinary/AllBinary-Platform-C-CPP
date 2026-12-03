@@ -36,6 +36,7 @@ void GroupFactory_register(void) {
     }
     registered = true;
     java_register_class("GroupFactory", nullptr);
+    java_register_method("GroupFactory", "<new>", (void*) GroupFactory_new);
     java_register_method("GroupFactory", "getNextGroup", (void*) GroupFactory_getNextGroup);
     java_register_method("GroupFactory", "getNextGroupByName", (void*) GroupFactory_getNextGroupByName);
     java_register_method("GroupFactory", "init", (void*) GroupFactory_initMethod);

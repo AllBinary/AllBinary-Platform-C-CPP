@@ -39,14 +39,8 @@ typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "org/allbinary/animation/IndexedAnimation.h"
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 // #include "org/allbinary/logic/string/StringMaker.h"
-#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
-#include "org/allbinary/animation/text/TextChangeListener.h"
-#endif
 
 typedef struct TextAnimation TextAnimation;
 struct TextAnimation {
@@ -177,6 +171,13 @@ int32_t TextAnimation_getFontHeight(TextAnimation* this);
 void TextAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TextAnimation_register(void);
+
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
+#include "org/allbinary/animation/text/TextChangeListener.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_TEXTANIMATION_H

@@ -131,6 +131,7 @@ public: CompoundRotationAnimation(std::vector<RotationAnimation*> animationInter
             
     public: void set(GL* gl);
 
+
 };
 
             

@@ -55,8 +55,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class InputMappingEventListenerInterface;
+        #if !__has_include("org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h") && __has_include("InputMappingEventListenerInterface.h")
+#include "InputMappingEventListenerInterface.h"
+#else
+class InputMappingEventListenerInterface;
+#endif
+#if !__has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h") && __has_include("InputMappingEvent.h")
+#include "InputMappingEvent.h"
+#else
 class InputMappingEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +82,7 @@ private: InputMappingEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

@@ -56,8 +56,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/CollidableBaseBehaviorFactoryInterface.h"
+        #if __has_include("org/allbinary/game/collision/CollidableBaseBehaviorFactoryInterface.h")
+#include "org/allbinary/game/collision/CollidableBaseBehaviorFactoryInterface.h"
+#elif __has_include("CollidableBaseBehaviorFactoryInterface.h")
+#include "CollidableBaseBehaviorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#elif __has_include("CollidableBaseBehavior.h")
+#include "CollidableBaseBehavior.h"
+#endif
 
 
 CollidableBaseBehaviorFactory::CollidableBaseBehaviorFactory() {

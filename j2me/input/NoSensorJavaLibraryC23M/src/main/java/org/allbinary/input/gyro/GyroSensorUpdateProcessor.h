@@ -50,4 +50,5 @@ void GyroSensorUpdateProcessor_staticInit(void);
 void GyroSensorUpdateProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_GYRO_GYROSENSORUPDATEPROCESSOR_H

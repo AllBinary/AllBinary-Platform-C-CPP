@@ -33,12 +33,6 @@ typedef struct Graphics Graphics;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct FontDebugFactory FontDebugFactory;
 typedef struct StringUtil StringUtil;
-#if __has_include("javax/microedition/lcdui/Font.h")
-#include "javax/microedition/lcdui/Font.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/FontDebugFactory.h")
-#include "org/allbinary/graphics/font/FontDebugFactory.h"
-#endif
 #include "org/allbinary/animation/text/TextAnimation.h"
 #include "org/allbinary/animation/text/TextInterface.h"
 
@@ -177,6 +171,13 @@ int32_t CustomTextAnimation_getFontHeight(CustomTextAnimation* this);
 void CustomTextAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomTextAnimation_register(void);
+
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/FontDebugFactory.h")
+#include "org/allbinary/graphics/font/FontDebugFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTANIMATION_H

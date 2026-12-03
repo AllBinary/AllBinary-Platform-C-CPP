@@ -80,10 +80,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/ThrustAIVisitorFactory.h"
+        #if __has_include("org/allbinary/game/ag/ai/ThrustAIVisitorFactory.h")
+#include "org/allbinary/game/ag/ai/ThrustAIVisitorFactory.h"
+#elif __has_include("ThrustAIVisitorFactory.h")
+#include "ThrustAIVisitorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/BasicProbabilityAIDataFactory.h")
 #include "org/allbinary/game/ag/ai/BasicProbabilityAIDataFactory.h"
+#elif __has_include("BasicProbabilityAIDataFactory.h")
+#include "BasicProbabilityAIDataFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/LastKeyAIVisitorFactory.h")
 #include "org/allbinary/game/ag/ai/LastKeyAIVisitorFactory.h"
+#elif __has_include("LastKeyAIVisitorFactory.h")
+#include "LastKeyAIVisitorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h")
 #include "org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h"
+#elif __has_include("DiveAndDirectionalTrackingAI.h")
+#include "DiveAndDirectionalTrackingAI.h"
+#endif
 
 
 DiveAndDirectionalTrackingAIFactory::DiveAndDirectionalTrackingAIFactory() {
@@ -101,7 +117,7 @@ DiveAndDirectionalTrackingAIFactory::DiveAndDirectionalTrackingAIFactory() {
                                 )
                         
                                     {
-                                    visitorCanBeNull= ThrustAIVisitorFactory::getInstance();
+                                    visitorCanBeNull= JavaBoxes::toObject(ThrustAIVisitorFactory::getInstance());
     
 
                                     }
@@ -121,7 +137,6 @@ hashtable2->put(BasicAI::AI_VISITOR, LastKeyAIVisitorFactory::getInstance());
                         
                         
                         return new DiveAndDirectionalTrackingAI(ownerLayerInterface, artificialIntelligenceInterface, gameInput, dynamic_cast<Visitor*>(visitorCanBeNull));
-    
 }
 
 

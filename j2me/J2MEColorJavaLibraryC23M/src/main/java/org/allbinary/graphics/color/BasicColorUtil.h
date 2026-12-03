@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicColor BasicColor;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 
 typedef struct BasicColorUtil BasicColorUtil;
 struct BasicColorUtil {
@@ -55,6 +52,10 @@ int32_t BasicColorUtil_invert(BasicColorUtil* this, int32_t color);
 void BasicColorUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicColorUtil_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLORUTIL_H

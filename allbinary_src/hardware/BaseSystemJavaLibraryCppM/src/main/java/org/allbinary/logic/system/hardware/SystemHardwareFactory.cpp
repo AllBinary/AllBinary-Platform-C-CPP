@@ -71,9 +71,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/hardware/NoHardware.h"
+        #if __has_include("org/allbinary/logic/system/hardware/NoHardware.h")
+#include "org/allbinary/logic/system/hardware/NoHardware.h"
+#elif __has_include("NoHardware.h")
+#include "NoHardware.h"
+#endif
+#if __has_include("org/allbinary/logic/system/hardware/HardwareInterface.h")
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#elif __has_include("HardwareInterface.h")
+#include "HardwareInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/hardware/HardwareFactory.h")
 #include "org/allbinary/logic/system/hardware/HardwareFactory.h"
+#elif __has_include("HardwareFactory.h")
+#include "HardwareFactory.h"
+#endif
 
 auto SystemHardwareFactory::instance_owner() -> SystemHardwareFactory* { static std::unique_ptr<SystemHardwareFactory> value(new SystemHardwareFactory()); return value.get(); }
 SystemHardwareFactory* SystemHardwareFactory::instance = SystemHardwareFactory::instance_owner();
@@ -86,7 +98,6 @@ SystemHardwareFactory* SystemHardwareFactory::instance = SystemHardwareFactory::
                         
                         
                         return SystemHardwareFactory::instance;
-    
 }
 
 
@@ -123,7 +134,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CO
                         
                         
                         return this->hardwareInterface;
-    
 }
 
 
@@ -160,7 +170,6 @@ osBuffer->append("Hardware Info: \n");
                         
                         
                         return JavaString::valueOf(osBuffer);;
-    
 }
 
 

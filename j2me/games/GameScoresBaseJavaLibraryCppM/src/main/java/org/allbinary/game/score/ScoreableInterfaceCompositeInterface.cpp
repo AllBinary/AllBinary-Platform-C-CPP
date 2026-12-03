@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/Scoreable.h"
+        #if __has_include("org/allbinary/game/score/Scoreable.h")
+#include "org/allbinary/game/score/Scoreable.h"
+#elif __has_include("Scoreable.h")
+#include "Scoreable.h"
+#endif
 
 //Interface - declared in the header
 

@@ -101,6 +101,7 @@ public: CollidableWeaponBehavior(bool collidable);
 
     private: void setCollided(bool collided);
 
+
 };
 
             

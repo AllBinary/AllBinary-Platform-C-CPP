@@ -110,7 +110,7 @@ this->pointBasicArrayList= points;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -182,7 +182,7 @@ this->rotate(static_cast<int32_t>(angle->getValue()));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -249,7 +249,7 @@ this->pointBasicArrayList= newBasicArrayList;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -304,7 +304,6 @@ this->pointBasicArrayList= newBasicArrayList;
                         
                         
                         return this->pointBasicArrayList;
-    
 }
 
 

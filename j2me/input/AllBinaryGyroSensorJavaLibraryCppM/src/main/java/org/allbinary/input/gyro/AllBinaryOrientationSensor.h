@@ -66,6 +66,9 @@ class PrimitiveFloatUtil;
         
 class AllBinaryOrientationSensor: public AllBinarySensor {
 
+    private: static AllBinaryOrientationSensor* NULL_ALLBINARY_ORIENTATION_SENSOR_owner();
+    public: static AllBinaryOrientationSensor* NULL_ALLBINARY_ORIENTATION_SENSOR;
+
     /*protected*/ public: std::vector<float> sensorDataFloatArray;
 
     /*protected*/ public: CompleteMotionGestureInputEventListenerInterface* listener;
@@ -77,6 +80,7 @@ class AllBinaryOrientationSensor: public AllBinarySensor {
                 //@Throws(Exception.constructor)
             
     public: Orientation* getOrientation();
+
 
 };
 

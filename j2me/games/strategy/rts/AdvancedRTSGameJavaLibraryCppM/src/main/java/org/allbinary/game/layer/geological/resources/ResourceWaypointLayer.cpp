@@ -80,8 +80,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintableSingleton.h"
+        #if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintableSingleton.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintableSingleton.h"
+#elif __has_include("GeologicalResourceInfoHudPaintableSingleton.h")
+#include "GeologicalResourceInfoHudPaintableSingleton.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
+#elif __has_include("GeologicalResourceInfoHudPaintable.h")
+#include "GeologicalResourceInfoHudPaintable.h"
+#endif
 
 
 ResourceWaypointLayer::ResourceWaypointLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, std::vector<Group*> groupInterface, std::string rootName, std::string name, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, int32_t x, int32_t y) : WaypointLayer(remoteInfo, parentLayer, groupInterface, rootName, name, animationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y){
@@ -109,7 +117,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return rtsLayerHudPaintable;
-    
 }
 
 
@@ -124,7 +131,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return rtsLayerHudPaintable;
-    
 }
 
 

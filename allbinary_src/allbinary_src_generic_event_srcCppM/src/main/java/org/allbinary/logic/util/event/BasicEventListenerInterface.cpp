@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+        #if __has_include("org/allbinary/logic/util/event/EventListenerInterface.h")
+#include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#elif __has_include("EventListenerInterface.h")
+#include "EventListenerInterface.h"
+#endif
 
 //Interface - declared in the header
 

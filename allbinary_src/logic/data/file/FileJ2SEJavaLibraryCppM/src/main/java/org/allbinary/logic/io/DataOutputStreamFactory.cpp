@@ -59,9 +59,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/AbFileOutputStream.h"
+        #if __has_include("org/allbinary/logic/io/AbFileOutputStream.h")
+#include "org/allbinary/logic/io/AbFileOutputStream.h"
+#elif __has_include("AbFileOutputStream.h")
+#include "AbFileOutputStream.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbDataOutputStream.h")
 #include "org/allbinary/logic/io/AbDataOutputStream.h"
+#elif __has_include("AbDataOutputStream.h")
+#include "AbDataOutputStream.h"
+#endif
+#if __has_include("org/allbinary/logic/io/FileStreamFactory.h")
 #include "org/allbinary/logic/io/FileStreamFactory.h"
+#elif __has_include("FileStreamFactory.h")
+#include "FileStreamFactory.h"
+#endif
 
 
 DataOutputStreamFactory::DataOutputStreamFactory() {
@@ -77,7 +89,6 @@ DataOutputStreamFactory* DataOutputStreamFactory::instance = DataOutputStreamFac
                         
                         
                         return DataOutputStreamFactory::instance;
-    
 }
 
 
@@ -97,7 +108,6 @@ DataOutputStreamFactory* DataOutputStreamFactory::instance = DataOutputStreamFac
                         
                         
                         return idOutData;
-    
 }
 
 
@@ -120,7 +130,6 @@ DataOutputStreamFactory* DataOutputStreamFactory::instance = DataOutputStreamFac
                         
                         
                         return idOutData;
-    
 }
 
 

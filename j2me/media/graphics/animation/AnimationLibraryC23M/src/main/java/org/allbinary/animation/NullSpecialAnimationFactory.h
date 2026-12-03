@@ -59,4 +59,5 @@ void NullSpecialAnimationFactory_staticInit(void);
 void NullSpecialAnimationFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_NULLSPECIALANIMATIONFACTORY_H

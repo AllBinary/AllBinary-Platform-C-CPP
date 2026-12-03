@@ -50,4 +50,5 @@ void AppNameLicensingAdConfiguration_staticInit(void);
 void AppNameLicensingAdConfiguration_register(void);
 
 
+
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_APPNAMELICENSINGADCONFIGURATION_H

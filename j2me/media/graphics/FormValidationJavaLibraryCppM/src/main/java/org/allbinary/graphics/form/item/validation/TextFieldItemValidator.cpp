@@ -135,7 +135,6 @@ this->allowOnEmpty= allowOnEmpty;
                         
                         
                         return result;
-    
 }
 
 
@@ -191,7 +190,6 @@ this->allowOnEmpty= allowOnEmpty;
                         
                         
                         return list;
-    
 }
 
 

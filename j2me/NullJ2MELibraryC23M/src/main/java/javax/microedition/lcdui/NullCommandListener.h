@@ -33,4 +33,5 @@ void NullCommandListener_staticInit(void);
 void NullCommandListener_register(void);
 
 
+
 #endif // JAVAX_MICROEDITION_LCDUI_NULLCOMMANDLISTENER_H

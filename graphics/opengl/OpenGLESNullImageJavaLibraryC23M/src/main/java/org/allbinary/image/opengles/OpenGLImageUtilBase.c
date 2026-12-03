@@ -24,6 +24,7 @@ void OpenGLImageUtilBase_register(void) {
     }
     registered = true;
     java_register_class("OpenGLImageUtilBase", nullptr);
+    java_register_method("OpenGLImageUtilBase", "<new>", (void*) OpenGLImageUtilBase_new);
     java_register_method("OpenGLImageUtilBase", "paint", (void*) OpenGLImageUtilBase_paint4);
     java_register_method("OpenGLImageUtilBase", "paint@4", (void*) OpenGLImageUtilBase_paint4);
     java_register_method("OpenGLImageUtilBase", "paint@5", (void*) OpenGLImageUtilBase_paint5);

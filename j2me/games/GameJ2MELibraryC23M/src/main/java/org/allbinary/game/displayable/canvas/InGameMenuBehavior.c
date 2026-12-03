@@ -31,6 +31,7 @@ void InGameMenuBehavior_register(void) {
     }
     registered = true;
     java_register_class("InGameMenuBehavior", "BaseMenuBehavior");
+    java_register_method("InGameMenuBehavior", "<new>", (void*) InGameMenuBehavior_new);
     java_register_method("InGameMenuBehavior", "onDisplayChangeEvent", (void*) InGameMenuBehavior_onDisplayChangeEvent);
     java_register_method("InGameMenuBehavior", "initSpecialPaint", (void*) InGameMenuBehavior_initSpecialPaint);
     java_register_method("InGameMenuBehavior", "initMenu", (void*) InGameMenuBehavior_initMenu);

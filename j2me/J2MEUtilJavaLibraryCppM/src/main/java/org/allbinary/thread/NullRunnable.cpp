@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ARunnable.h"
+        #if __has_include("org/allbinary/thread/ARunnable.h")
+#include "org/allbinary/thread/ARunnable.h"
+#elif __has_include("ARunnable.h")
+#include "ARunnable.h"
+#endif
 
 auto NullRunnable::instance_owner() -> NullRunnable* { static std::unique_ptr<NullRunnable> value(new NullRunnable()); return value.get(); }
 NullRunnable* NullRunnable::instance = NullRunnable::instance_owner();
@@ -74,7 +78,6 @@ NullRunnable* NullRunnable::instance = NullRunnable::instance_owner();
                         
                         
                         return NullRunnable::instance;
-    
 }
 
 

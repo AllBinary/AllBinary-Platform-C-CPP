@@ -40,7 +40,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AnalogLocationInput;
+        #if !__has_include("org/allbinary/game/input/analog/AnalogLocationInput.h") && __has_include("AnalogLocationInput.h")
+#include "AnalogLocationInput.h"
+#else
+class AnalogLocationInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

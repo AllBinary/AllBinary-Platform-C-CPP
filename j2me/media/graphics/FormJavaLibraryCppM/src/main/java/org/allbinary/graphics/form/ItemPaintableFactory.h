@@ -53,7 +53,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/ItemPaintable.h"
+#if !__has_include("org/allbinary/graphics/form/PaintableForm.h") && __has_include("PaintableForm.h")
+#include "PaintableForm.h"
+#else
 class PaintableForm;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +77,7 @@ class ItemPaintableFactory: public ItemPaintable {
                 //@Throws(Exception.constructor)
             
     public: ItemPaintable* getInstanceItemPaintable(PaintableForm* paintableForm);
+
 
 };
 

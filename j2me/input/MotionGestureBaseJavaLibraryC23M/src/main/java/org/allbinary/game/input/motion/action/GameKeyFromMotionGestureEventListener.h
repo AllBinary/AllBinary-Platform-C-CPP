@@ -37,12 +37,6 @@ typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListener.h"
-#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
-#include "org/allbinary/game/input/event/GameKeyEvent.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct GameKeyFromMotionGestureEventListener GameKeyFromMotionGestureEventListener;
 struct GameKeyFromMotionGestureEventListener {
@@ -62,6 +56,13 @@ void GameKeyFromMotionGestureEventListener_onCompleteMotionGestureInputEvent(Gam
 void GameKeyFromMotionGestureEventListener_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyFromMotionGestureEventListener_register(void);
+
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_MOTION_ACTION_GAMEKEYFROMMOTIONGESTUREEVENTLISTENER_H

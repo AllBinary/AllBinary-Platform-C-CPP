@@ -31,6 +31,7 @@ void NullRotationAnimationFactory_register(void) {
     }
     registered = true;
     java_register_class("NullRotationAnimationFactory", nullptr);
+    java_register_method("NullRotationAnimationFactory", "<new>", (void*) NullRotationAnimationFactory_new);
     java_register_method("NullRotationAnimationFactory", "getInstance", (void*) NullRotationAnimationFactory_getInstance);
     java_register_method("NullRotationAnimationFactory", "getInstanceAnimation", (void*) NullRotationAnimationFactory_getInstanceAnimation);
     java_register_method("NullRotationAnimationFactory", "setInitialScale", (void*) NullRotationAnimationFactory_setInitialScale);

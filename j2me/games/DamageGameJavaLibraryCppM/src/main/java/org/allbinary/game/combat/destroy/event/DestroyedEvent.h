@@ -56,7 +56,11 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DestroyedEventHandler;
+        #if !__has_include("org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h") && __has_include("DestroyedEventHandler.h")
+#include "DestroyedEventHandler.h"
+#else
+class DestroyedEventHandler;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -79,6 +83,7 @@ public: DestroyedEvent(AllBinaryGameCanvas* combatGameCanvas);
     public: void setLayerInterfaceForCircularStaticPool(AllBinaryLayer* allBinaryLayerInterface);
 
     public: std::string toString();
+
 
 };
 

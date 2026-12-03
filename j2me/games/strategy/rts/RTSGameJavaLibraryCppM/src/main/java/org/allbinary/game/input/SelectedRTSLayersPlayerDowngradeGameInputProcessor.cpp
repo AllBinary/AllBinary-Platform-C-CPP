@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.h"
+        #if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.h")
+#include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInputProcessor.h"
+#elif __has_include("SelectedRTSLayersPlayerGameInputProcessor.h")
+#include "SelectedRTSLayersPlayerGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#elif __has_include("SelectedRTSLayersPlayerGameInput.h")
+#include "SelectedRTSLayersPlayerGameInput.h"
+#endif
 
 
 SelectedRTSLayersPlayerDowngradeGameInputProcessor::SelectedRTSLayersPlayerDowngradeGameInputProcessor(SelectedRTSLayersPlayerGameInput* selectedRTSLayersPlayerGameInput) : SelectedRTSLayersPlayerGameInputProcessor(selectedRTSLayersPlayerGameInput){

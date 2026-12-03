@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLImageCache.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLImageCache.h")
+#include "org/allbinary/image/opengles/OpenGLImageCache.h"
+#elif __has_include("OpenGLImageCache.h")
+#include "OpenGLImageCache.h"
+#endif
 //ImageCacheOpenGLESJavaLibrary
 
 OpenGLImageCacheFactory::OpenGLImageCacheFactory() {
@@ -72,7 +76,6 @@ OpenGLImageCacheFactory::OpenGLImageCacheFactory() {
                         
                         
                         return OpenGLImageCacheFactory::IMAGE_CACHE;
-    
 }
 
 

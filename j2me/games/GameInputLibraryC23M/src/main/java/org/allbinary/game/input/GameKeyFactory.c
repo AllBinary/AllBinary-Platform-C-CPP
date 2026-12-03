@@ -77,6 +77,7 @@ void GameKeyFactory_register(void) {
     }
     registered = true;
     java_register_class("GameKeyFactory", nullptr);
+    java_register_method("GameKeyFactory", "<new>", (void*) GameKeyFactory_new);
 }
 
 static void GameKeyFactory_initFields(GameKeyFactory* this) {

@@ -160,19 +160,71 @@ class BasicArrayListD;
         #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
 #include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/FormUtil.h") && __has_include("FormUtil.h")
+#include "FormUtil.h"
+#else
 class FormUtil;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/NullGameCanvas.h") && __has_include("NullGameCanvas.h")
+#include "NullGameCanvas.h"
+#else
 class NullGameCanvas;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h") && __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#else
 class AllBinaryGameCanvas;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h") && __has_include("NoMenuInputProcessor.h")
+#include "NoMenuInputProcessor.h"
+#else
 class NoMenuInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h") && __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#else
 class BasicMenuInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/DemoGameStartupRunnable.h") && __has_include("DemoGameStartupRunnable.h")
+#include "DemoGameStartupRunnable.h"
+#else
 class DemoGameStartupRunnable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h") && __has_include("NullWaitGameRunnable.h")
+#include "NullWaitGameRunnable.h"
+#else
 class NullWaitGameRunnable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/GameRunnable.h") && __has_include("GameRunnable.h")
+#include "GameRunnable.h"
+#else
 class GameRunnable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/GameInputMappingCanvas.h") && __has_include("GameInputMappingCanvas.h")
+#include "GameInputMappingCanvas.h"
+#else
 class GameInputMappingCanvas;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/DemoLimitedCommandTextItemArrayFactory.h") && __has_include("DemoLimitedCommandTextItemArrayFactory.h")
+#include "DemoLimitedCommandTextItemArrayFactory.h"
+#else
 class DemoLimitedCommandTextItemArrayFactory;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h") && __has_include("CommandFormInputProcessor.h")
+#include "CommandFormInputProcessor.h"
+#else
 class CommandFormInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/DemoCanvasProgressUtil.h") && __has_include("DemoCanvasProgressUtil.h")
+#include "DemoCanvasProgressUtil.h"
+#else
 class DemoCanvasProgressUtil;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/DemoGameRunnable.h") && __has_include("DemoGameRunnable.h")
+#include "DemoGameRunnable.h"
+#else
 class DemoGameRunnable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -462,6 +514,11 @@ public: DemoCanvas(AbeClientInformationInterface* abeClientInformation, CommandL
     public: std::string getTitle();
 
     public: bool isPaused();
+
+    public: using RunnableCanvas::isRunning;
+    public: bool isRunning() override { return RunnableCanvas::isRunning(); } //inherited interface method
+    public: using RunnableCanvas::setThread;
+    public: void setThread(Thread* thread) override { return RunnableCanvas::setThread(thread); } //inherited interface method
 
 };
 

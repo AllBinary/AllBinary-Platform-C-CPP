@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+        #if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
+#include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#elif __has_include("WeaponLayer.h")
+#include "WeaponLayer.h"
+#endif
 
 
 WeaponLayerCircularPool::WeaponLayerCircularPool(){
@@ -90,7 +94,6 @@ weaponLayer->init(sourceLayerInterface, angle, otherAngle, weaponProperties, sco
                         
                         
                         return weaponLayer;
-    
 }
 
 

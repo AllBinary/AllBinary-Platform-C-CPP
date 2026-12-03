@@ -58,4 +58,5 @@ void NoShakeAnimationListener_staticInit(void);
 void NoShakeAnimationListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_NOSHAKEANIMATIONLISTENER_H

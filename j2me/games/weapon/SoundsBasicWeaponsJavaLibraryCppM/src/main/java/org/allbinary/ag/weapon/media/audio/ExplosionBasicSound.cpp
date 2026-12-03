@@ -79,7 +79,6 @@ ExplosionBasicSound::ExplosionBasicSound() : CompositeSound("resource:/wav/explo
                         
                         
                         return ExplosionBasicSound::soundInterface;
-    
 }
 
 

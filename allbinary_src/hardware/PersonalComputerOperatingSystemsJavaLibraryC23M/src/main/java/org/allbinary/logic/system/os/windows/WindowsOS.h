@@ -74,4 +74,5 @@ void WindowsOS_staticInit(void);
 void WindowsOS_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_OS_WINDOWS_WINDOWSOS_H

@@ -78,9 +78,21 @@ class MusicThreadPool;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/audio/BasicPlayer.h"
+#if !__has_include("org/allbinary/media/audio/NullAudioFormat.h") && __has_include("NullAudioFormat.h")
+#include "NullAudioFormat.h"
+#else
 class NullAudioFormat;
+#endif
+#if !__has_include("org/allbinary/media/audio/NullClip.h") && __has_include("NullClip.h")
+#include "NullClip.h"
+#else
 class NullClip;
+#endif
+#if !__has_include("org/allbinary/media/audio/NullControl.h") && __has_include("NullControl.h")
+#include "NullControl.h"
+#else
 class NullControl;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -139,6 +151,7 @@ public: PCClipWavPlayer(InputStream* inputStream);
     public: int64_t getDuration();
 
     public: void update(LineEvent* event);
+
 
 };
 

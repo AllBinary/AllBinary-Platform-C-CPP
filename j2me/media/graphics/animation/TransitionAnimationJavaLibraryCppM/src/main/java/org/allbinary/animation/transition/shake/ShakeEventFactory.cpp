@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/transition/shake/ShakeEvent.h"
+        #if __has_include("org/allbinary/animation/transition/shake/ShakeEvent.h")
+#include "org/allbinary/animation/transition/shake/ShakeEvent.h"
+#elif __has_include("ShakeEvent.h")
+#include "ShakeEvent.h"
+#endif
 
 
 ShakeEventFactory::ShakeEventFactory() : MICRO(new ShakeEvent()), SMALL(new ShakeEvent()), MEDIUM(new ShakeEvent()), LARGE(new ShakeEvent()) {
@@ -70,7 +74,6 @@ ShakeEventFactory* ShakeEventFactory::instance = ShakeEventFactory::instance_own
                         
                         
                         return ShakeEventFactory::instance;
-    
 }
 
 

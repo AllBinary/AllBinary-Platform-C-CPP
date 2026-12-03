@@ -29,9 +29,6 @@ typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct Graphics Graphics;
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
-#if __has_include("org/allbinary/graphics/font/UpdateMyFontInterface.h")
-#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#endif
 
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
 struct UpdateMyFontProcessor {
@@ -60,6 +57,10 @@ void UpdateMyFontProcessor_process(UpdateMyFontProcessor* this, Graphics* graphi
 void UpdateMyFontProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UpdateMyFontProcessor_register(void);
+
+#if __has_include("org/allbinary/graphics/font/UpdateMyFontInterface.h")
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FONT_UPDATEMYFONTPROCESSOR_H

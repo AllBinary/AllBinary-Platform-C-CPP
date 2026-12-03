@@ -49,4 +49,5 @@ void UniformLightColorOpenGLProcessor_staticInit(void);
 void UniformLightColorOpenGLProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_UNIFORMLIGHTCOLOROPENGLPROCESSOR_H

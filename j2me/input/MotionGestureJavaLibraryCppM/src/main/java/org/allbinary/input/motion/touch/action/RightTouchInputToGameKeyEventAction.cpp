@@ -86,7 +86,6 @@ Object* RightTouchInputToGameKeyEventAction::instance = NullUtil::getInstance()-
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(RightTouchInputToGameKeyEventAction::instance);
-    
 }
 
 

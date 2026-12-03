@@ -35,4 +35,5 @@ struct MediaInterface {
 void MediaInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_MEDIAINTERFACE_H

@@ -28,6 +28,7 @@ void PATH_GLOBALS_register(void) {
     }
     registered = true;
     java_register_class("PATH_GLOBALS", nullptr);
+    java_register_method("PATH_GLOBALS", "<new>", (void*) PATH_GLOBALS_new);
 }
 
 static void PATH_GLOBALS_initFields(PATH_GLOBALS* this) {

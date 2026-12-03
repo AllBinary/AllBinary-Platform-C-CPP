@@ -144,7 +144,6 @@ this->lastKey= lastKey;
                         
                         
                         return this->lastKey;
-    
 }
 
 
@@ -156,7 +155,6 @@ this->lastKey= lastKey;
                         
                         
                         return this->ownerLayerInterface;
-    
 }
 
 
@@ -168,7 +166,6 @@ this->lastKey= lastKey;
                         
                         
                         return this->gameInput;
-    
 }
 
 
@@ -180,7 +177,6 @@ this->lastKey= lastKey;
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 
@@ -203,7 +199,6 @@ stringBuffer->append(CanvasUtil::getKeyName(this->getLastKey()));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -215,7 +210,6 @@ stringBuffer->append(CanvasUtil::getKeyName(this->getLastKey()));
                         
                         
                         return 1;
-    
 }
 
 

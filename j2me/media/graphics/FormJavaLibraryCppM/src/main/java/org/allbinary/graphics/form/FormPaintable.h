@@ -52,7 +52,11 @@ class Graphics;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PaintableForm;
+        #if !__has_include("org/allbinary/graphics/form/PaintableForm.h") && __has_include("PaintableForm.h")
+#include "PaintableForm.h"
+#else
+class PaintableForm;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +71,7 @@ public: FormPaintable(PaintableForm* form);
     public: void paint(Graphics* graphics);
 
     public: PaintableForm* getForm();
+
 
 };
 

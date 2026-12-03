@@ -29,12 +29,10 @@ typedef struct GeographicMapCellPositionEvent GeographicMapCellPositionEvent;
 typedef struct GeographicMapCellPositionEventHandler GeographicMapCellPositionEventHandler;
 typedef struct CellPositionFactory CellPositionFactory;
 typedef struct GeographicMapCellPositionTracking GeographicMapCellPositionTracking;
-#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h")
-#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h")
-#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapCellPositionEventUtil GeographicMapCellPositionEventUtil;
 struct GeographicMapCellPositionEventUtil {
@@ -59,3 +57,18 @@ void GeographicMapCellPositionEventUtil_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_EVENT_GEOGRAPHICMAPCELLPOSITIONEVENTUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_EVENT_GEOGRAPHICMAPCELLPOSITIONEVENTUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_EVENT_GEOGRAPHICMAPCELLPOSITIONEVENTUTIL_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h")
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h")
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEventHandler.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_EVENT_GEOGRAPHICMAPCELLPOSITIONEVENTUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

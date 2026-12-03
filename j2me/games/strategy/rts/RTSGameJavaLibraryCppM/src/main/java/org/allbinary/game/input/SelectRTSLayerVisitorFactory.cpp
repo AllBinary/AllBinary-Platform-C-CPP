@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+        #if __has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h")
+#include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
+#elif __has_include("SelectRTSLayerVisitorFactoryInterface.h")
+#include "SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectRTSLayerVisitor.h")
 #include "org/allbinary/game/input/SelectRTSLayerVisitor.h"
+#elif __has_include("SelectRTSLayerVisitor.h")
+#include "SelectRTSLayerVisitor.h"
+#endif
+#if __has_include("org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h")
 #include "org/allbinary/game/input/SelectedRTSLayersPlayerGameInput.h"
+#elif __has_include("SelectedRTSLayersPlayerGameInput.h")
+#include "SelectedRTSLayersPlayerGameInput.h"
+#endif
 
 auto SelectRTSLayerVisitorFactory::instance_owner() -> SelectRTSLayerVisitorFactory* { static std::unique_ptr<SelectRTSLayerVisitorFactory> value(new SelectRTSLayerVisitorFactory()); return value.get(); }
 SelectRTSLayerVisitorFactory* SelectRTSLayerVisitorFactory::instance = SelectRTSLayerVisitorFactory::instance_owner();
@@ -72,7 +84,6 @@ SelectRTSLayerVisitorFactory* SelectRTSLayerVisitorFactory::instance = SelectRTS
                         
                         
                         return SelectRTSLayerVisitorFactory::instance;
-    
 }
 
 
@@ -88,7 +99,6 @@ SelectRTSLayerVisitorFactory::SelectRTSLayerVisitorFactory(){
                         
                         
                         return new SelectRTSLayerVisitor();
-    
 }
 
 

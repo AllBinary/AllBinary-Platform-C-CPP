@@ -138,6 +138,7 @@ class SelectionHudPaintable: public InitUpdatePaintable, public virtual UpdateMy
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

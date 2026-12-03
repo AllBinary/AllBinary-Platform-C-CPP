@@ -54,4 +54,5 @@ static inline void ScalableListener_scale(void* this, float ratio) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCALABLELISTENER_H

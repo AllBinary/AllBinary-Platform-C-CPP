@@ -28,6 +28,78 @@
 #if __has_include("org/allbinary/thread/MusicThreadPool.h")
 #include "org/allbinary/thread/MusicThreadPool.h"
 #endif
+#if __has_include("org/allbinary/media/audio/Type.h")
+#include "org/allbinary/media/audio/Type.h"
+#endif
+#if __has_include("org/allbinary/thread/Type.h")
+#include "org/allbinary/thread/Type.h"
+#endif
+#if __has_include("javax/microedition/media/Type.h")
+#include "javax/microedition/media/Type.h"
+#endif
+#if __has_include("javax/microedition/media/Type.h")
+#include "javax/microedition/media/Type.h"
+#endif
+#if __has_include("javax/microedition/media/Type.h")
+#include "javax/microedition/media/Type.h"
+#endif
+#if __has_include("javax/sound/sampled/Type.h")
+#include "javax/sound/sampled/Type.h"
+#endif
+#if __has_include("javax/sound/sampled/Type.h")
+#include "javax/sound/sampled/Type.h"
+#endif
+#if __has_include("javax/sound/sampled/Type.h")
+#include "javax/sound/sampled/Type.h"
+#endif
+#if __has_include("javax/sound/sampled/Type.h")
+#include "javax/sound/sampled/Type.h"
+#endif
+#if __has_include("javax/sound/sampled/Type.h")
+#include "javax/sound/sampled/Type.h"
+#endif
+#if __has_include("javax/sound/sampled/Type.h")
+#include "javax/sound/sampled/Type.h"
+#endif
+#if __has_include("org/allbinary/logic/Type.h")
+#include "org/allbinary/logic/Type.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/Type.h")
+#include "org/allbinary/logic/communication/log/Type.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/Type.h")
+#include "org/allbinary/logic/communication/log/Type.h"
+#endif
+#if __has_include("org/allbinary/logic/string/Type.h")
+#include "org/allbinary/logic/string/Type.h"
+#endif
+#if __has_include("org/allbinary/thread/Type.h")
+#include "org/allbinary/thread/Type.h"
+#endif
+#if __has_include("java/util/Type.h")
+#include "java/util/Type.h"
+#elif __has_include("java/io/Type.h")
+#include "java/io/Type.h"
+#elif __has_include("java/lang/reflect/Type.h")
+#include "java/lang/reflect/Type.h"
+#elif __has_include("java/net/Type.h")
+#include "java/net/Type.h"
+#endif
+
+// Java anonymous class new ARunnable() { ... }
+typedef struct PCClipWavPlayer_Anon1 PCClipWavPlayer_Anon1;
+static void* PCClipWavPlayer_Anon1_alloc(void* outer_this);
+static void* PCClipWavPlayer_Anon1_initFields(void* java_self);
+
+// Java anonymous class new ARunnable() { ... }
+typedef struct PCClipWavPlayer_Anon2 PCClipWavPlayer_Anon2;
+static void* PCClipWavPlayer_Anon2_alloc(void* outer_this);
+static void* PCClipWavPlayer_Anon2_initFields(void* java_self);
+
+// Java anonymous class new ARunnable() { ... }
+typedef struct PCClipWavPlayer_Anon3 PCClipWavPlayer_Anon3;
+static void* PCClipWavPlayer_Anon3_alloc(void* outer_this);
+static void* PCClipWavPlayer_Anon3_initFields(void* java_self);
 
 
 
@@ -120,27 +192,15 @@ PCClipWavPlayer* PCClipWavPlayer_new(InputStream* inputStream) {
 
 
 void PCClipWavPlayer_close(PCClipWavPlayer* this) {
-        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ARunnable_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        void PCClipWavPlayer_run(PCClipWavPlayer* this) {
-                JAVA_TRY {
-                    PCClipWavPlayer_close2(this);
-                } JAVA_CATCH(Exception, e) {
-                    PreLogUtil_putOE(this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->PROCESS, e);
-                } JAVA_END_TRY;
-        }
-#endif
-);
+        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon1_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon1_initFields(java_anon_new); }));
 }
 
 
 // throws Exception
 static void PCClipWavPlayer_close2(PCClipWavPlayer* this) {
-        Clip_drain(this->clip);
-        Clip_flush(this->clip);
-        Clip_close(this->clip);
+        DataLine_drain(this->clip);
+        DataLine_flush(this->clip);
+        Line_close(this->clip);
 }
 
 
@@ -152,19 +212,7 @@ const char* PCClipWavPlayer_getContentType(PCClipWavPlayer* this) {
 // throws MediaException
 // synchronized
 void PCClipWavPlayer_start(PCClipWavPlayer* this) {
-        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ARunnable_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        void PCClipWavPlayer_run(PCClipWavPlayer* this) {
-                JAVA_TRY {
-                    PCClipWavPlayer_start2(this);
-                } JAVA_CATCH(Exception, e) {
-                    PreLogUtil_putOE(this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->PROCESS, e);
-                } JAVA_END_TRY;
-        }
-#endif
-);
+        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon2_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon2_initFields(java_anon_new); }));
 }
 
 
@@ -172,7 +220,7 @@ void PCClipWavPlayer_start(PCClipWavPlayer* this) {
 static void PCClipWavPlayer_start2(PCClipWavPlayer* this) {
         Clip_setFramePosition(this->clip, 0);
         Clip_loop(this->clip, BasicPlayer_getLoopCount((void*) this));
-        Clip_start(this->clip);
+        DataLine_start(this->clip);
         BasicPlayer_start((&this->base));
 }
 
@@ -180,7 +228,7 @@ static void PCClipWavPlayer_start2(PCClipWavPlayer* this) {
 // throws Exception
 static Clip* PCClipWavPlayer_create(PCClipWavPlayer* this, AudioInputStream* audioInputStream) {
         Clip* clip = AudioSystem_getClip();
-        Clip_addLineListener(clip, this);
+        Line_addLineListener(clip, this);
         Clip_open(clip, audioInputStream);
         return clip;
 }
@@ -189,25 +237,13 @@ static Clip* PCClipWavPlayer_create(PCClipWavPlayer* this, AudioInputStream* aud
 // throws MediaException
 // synchronized
 void PCClipWavPlayer_stop(PCClipWavPlayer* this) {
-        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ARunnable_new()
-#if 0 /* Java anonymous class body: implement it as a named struct */
-            
-
-        void PCClipWavPlayer_run(PCClipWavPlayer* this) {
-                JAVA_TRY {
-                    PCClipWavPlayer_stop2(this);
-                } JAVA_CATCH(Exception, e) {
-                    PreLogUtil_putOE(this->base.commonStrings->EXCEPTION, this, this->base.commonStrings->PROCESS, e);
-                } JAVA_END_TRY;
-        }
-#endif
-);
+        MusicThreadPool_runTask(MusicThreadPool_getInstance(), ({ void* java_anon_new = PCClipWavPlayer_Anon3_alloc(this); ARunnable_init((ARunnable*) java_anon_new); PCClipWavPlayer_Anon3_initFields(java_anon_new); }));
 }
 
 
 // throws Exception
 static void PCClipWavPlayer_stop2(PCClipWavPlayer* this) {
-        Clip_stop(this->clip);
+        DataLine_stop(this->clip);
         BasicPlayer_stop((&this->base));
 }
 
@@ -228,7 +264,7 @@ void PCClipWavPlayer_setVolume(PCClipWavPlayer* this, int32_t leftVolume, int32_
 
 
 static float PCClipWavPlayer_getVolume(PCClipWavPlayer* this) {
-        FloatControl* masterGainFloatControl = ((FloatControl*) Clip_getControl(this->clip, (FloatControl_staticInit(), FloatControl_Type)->MASTER_GAIN));
+        FloatControl* masterGainFloatControl = ((FloatControl*) Line_getControl(this->clip, (FloatControl_staticInit(), FloatControl_Type)->MASTER_GAIN));
         return ((float) pow(10.0f, FloatControl_getValue(masterGainFloatControl) / 20.0f));
 }
 
@@ -237,7 +273,7 @@ static void PCClipWavPlayer_setVolumeF(PCClipWavPlayer* this, float volume) {
         if (volume < 0.0f || volume > 1.0f) {
             java_throw(java_exception_new("IllegalArgumentException", java_concat("Volume: ", java_string_of(volume))));
         }
-        FloatControl* masterGainFloatControl = ((FloatControl*) Clip_getControl(this->clip, (FloatControl_staticInit(), FloatControl_Type)->MASTER_GAIN));
+        FloatControl* masterGainFloatControl = ((FloatControl*) Line_getControl(this->clip, (FloatControl_staticInit(), FloatControl_Type)->MASTER_GAIN));
         FloatControl_setValue(masterGainFloatControl, 20.0f * ((float) log10(volume)));
 }
 
@@ -248,12 +284,144 @@ int64_t PCClipWavPlayer_getDuration(PCClipWavPlayer* this) {
 
 
 void PCClipWavPlayer_update(PCClipWavPlayer* this, LineEvent* event) {
-        if (java_object_equals(LineEvent_getType(event), (LineEvent_staticInit(), LineEvent_Type)->STOP)) {
-            int32_t size = JAVA_CALL(this->base.listenersList, size);
+        if (java_object_equals(LineEvent_getType(event), JAVA_BOX((LineEvent_staticInit(), LineEvent_Type)->STOP))) {
+            int32_t size = ((int32_t) (intptr_t) JAVA_CALL(this->base.listenersList, size));
             for (int32_t index = 0; index < size; index++) {
                 PlayerListener* listener = ((PlayerListener*) JAVA_CALL(this->base.listenersList, get, size));
                 PlayerListener_playerUpdate(listener, this, (PlayerListener_staticInit(), PlayerListener_END_OF_MEDIA), nullptr);
             }
         }
+}
+
+struct PCClipWavPlayer_Anon1 {
+    ARunnable base;
+    void* outer_this;
+};
+
+struct PCClipWavPlayer_Anon2 {
+    ARunnable base;
+    void* outer_this;
+};
+
+struct PCClipWavPlayer_Anon3 {
+    ARunnable base;
+    void* outer_this;
+};
+
+static void PCClipWavPlayer_Anon1_run(void* java_self);
+static void PCClipWavPlayer_Anon2_run(void* java_self);
+static void PCClipWavPlayer_Anon3_run(void* java_self);
+
+static void PCClipWavPlayer_Anon1_run(void* java_self) {
+    PCClipWavPlayer_Anon1* java_anon = java_self;
+    (void) java_anon;
+    PCClipWavPlayer* this = java_anon->outer_this;
+    (void) this;
+                JAVA_TRY {
+                    PCClipWavPlayer_close2(this);
+                } JAVA_CATCH(Exception, e) {
+                    PreLogUtil_putOE(this->base.commonStrings->EXCEPTION, ((void*) java_anon), this->base.commonStrings->PROCESS, e);
+                } JAVA_END_TRY;
+}
+
+static void PCClipWavPlayer_Anon1_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PCClipWavPlayer_Anon1", "ARunnable");
+    java_register_method("PCClipWavPlayer_Anon1", "run", (void*) PCClipWavPlayer_Anon1_run);
+}
+
+static void* PCClipWavPlayer_Anon1_alloc(void* outer_this) {
+    PCClipWavPlayer_Anon1_register();
+    PCClipWavPlayer_Anon1* java_anon = java_object_alloc(sizeof(PCClipWavPlayer_Anon1), "PCClipWavPlayer_Anon1");
+    java_anon->outer_this = outer_this;
+    return java_anon;
+}
+
+static void* PCClipWavPlayer_Anon1_initFields(void* java_self) {
+    PCClipWavPlayer_Anon1* java_anon = java_self;
+    (void) java_anon;
+    PCClipWavPlayer* this = java_anon->outer_this;
+    (void) this;
+    return java_anon;
+}
+
+
+static void PCClipWavPlayer_Anon2_run(void* java_self) {
+    PCClipWavPlayer_Anon2* java_anon = java_self;
+    (void) java_anon;
+    PCClipWavPlayer* this = java_anon->outer_this;
+    (void) this;
+                JAVA_TRY {
+                    PCClipWavPlayer_start2(this);
+                } JAVA_CATCH(Exception, e) {
+                    PreLogUtil_putOE(this->base.commonStrings->EXCEPTION, ((void*) java_anon), this->base.commonStrings->PROCESS, e);
+                } JAVA_END_TRY;
+}
+
+static void PCClipWavPlayer_Anon2_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PCClipWavPlayer_Anon2", "ARunnable");
+    java_register_method("PCClipWavPlayer_Anon2", "run", (void*) PCClipWavPlayer_Anon2_run);
+}
+
+static void* PCClipWavPlayer_Anon2_alloc(void* outer_this) {
+    PCClipWavPlayer_Anon2_register();
+    PCClipWavPlayer_Anon2* java_anon = java_object_alloc(sizeof(PCClipWavPlayer_Anon2), "PCClipWavPlayer_Anon2");
+    java_anon->outer_this = outer_this;
+    return java_anon;
+}
+
+static void* PCClipWavPlayer_Anon2_initFields(void* java_self) {
+    PCClipWavPlayer_Anon2* java_anon = java_self;
+    (void) java_anon;
+    PCClipWavPlayer* this = java_anon->outer_this;
+    (void) this;
+    return java_anon;
+}
+
+
+static void PCClipWavPlayer_Anon3_run(void* java_self) {
+    PCClipWavPlayer_Anon3* java_anon = java_self;
+    (void) java_anon;
+    PCClipWavPlayer* this = java_anon->outer_this;
+    (void) this;
+                JAVA_TRY {
+                    PCClipWavPlayer_stop2(this);
+                } JAVA_CATCH(Exception, e) {
+                    PreLogUtil_putOE(this->base.commonStrings->EXCEPTION, ((void*) java_anon), this->base.commonStrings->PROCESS, e);
+                } JAVA_END_TRY;
+}
+
+static void PCClipWavPlayer_Anon3_register(void) {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    java_register_class("PCClipWavPlayer_Anon3", "ARunnable");
+    java_register_method("PCClipWavPlayer_Anon3", "run", (void*) PCClipWavPlayer_Anon3_run);
+}
+
+static void* PCClipWavPlayer_Anon3_alloc(void* outer_this) {
+    PCClipWavPlayer_Anon3_register();
+    PCClipWavPlayer_Anon3* java_anon = java_object_alloc(sizeof(PCClipWavPlayer_Anon3), "PCClipWavPlayer_Anon3");
+    java_anon->outer_this = outer_this;
+    return java_anon;
+}
+
+static void* PCClipWavPlayer_Anon3_initFields(void* java_self) {
+    PCClipWavPlayer_Anon3* java_anon = java_self;
+    (void) java_anon;
+    PCClipWavPlayer* this = java_anon->outer_this;
+    (void) this;
+    return java_anon;
 }
 

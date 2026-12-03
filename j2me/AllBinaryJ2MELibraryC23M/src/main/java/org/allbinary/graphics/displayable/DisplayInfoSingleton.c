@@ -205,6 +205,7 @@ void DisplayInfoSingleton_register(void) {
     }
     registered = true;
     java_register_class("DisplayInfoSingleton", nullptr);
+    java_register_method("DisplayInfoSingleton", "<new>", (void*) DisplayInfoSingleton_new);
     java_register_method("DisplayInfoSingleton", "getLastHalf", (void*) DisplayInfoSingleton_getLastHalf);
     java_register_method("DisplayInfoSingleton", "getLast", (void*) DisplayInfoSingleton_getLast);
     java_register_method("DisplayInfoSingleton", "getFull", (void*) DisplayInfoSingleton_getFull);

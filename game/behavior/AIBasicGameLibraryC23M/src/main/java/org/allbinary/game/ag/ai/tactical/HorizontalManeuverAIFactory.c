@@ -24,6 +24,7 @@ void HorizontalManeuverAIFactory_register(void) {
     }
     registered = true;
     java_register_class("HorizontalManeuverAIFactory", nullptr);
+    java_register_method("HorizontalManeuverAIFactory", "<new>", (void*) HorizontalManeuverAIFactory_new);
     java_register_method("HorizontalManeuverAIFactory", "getInstance", (void*) HorizontalManeuverAIFactory_getInstance);
 }
 

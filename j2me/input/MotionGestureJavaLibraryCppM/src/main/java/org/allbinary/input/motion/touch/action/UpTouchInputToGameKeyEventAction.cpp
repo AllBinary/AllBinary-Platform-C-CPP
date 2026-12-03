@@ -86,7 +86,6 @@ Object* UpTouchInputToGameKeyEventAction::instance = NullUtil::getInstance()->NU
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(UpTouchInputToGameKeyEventAction::instance);
-    
 }
 
 

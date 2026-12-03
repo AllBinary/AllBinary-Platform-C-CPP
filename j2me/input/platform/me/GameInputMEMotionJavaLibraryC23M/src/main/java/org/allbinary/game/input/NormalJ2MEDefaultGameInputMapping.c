@@ -25,13 +25,14 @@ void NormalJ2MEDefaultGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("NormalJ2MEDefaultGameInputMapping", "PersistentInputMapping");
+    java_register_method("NormalJ2MEDefaultGameInputMapping", "<new>", (void*) NormalJ2MEDefaultGameInputMapping_new);
 }
 
 
 void NormalJ2MEDefaultGameInputMapping_init(NormalJ2MEDefaultGameInputMapping* this) {
     NormalJ2MEDefaultGameInputMapping_register();
         PersistentInputMapping_init(&this->base, GamePersistanceStrings_getInstance()->DEFAULT_INPUT_MAPPING_RECORD_ID);
-        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping(this);
+        InputToGameKeyMapping* inputToGameKeyMapping = PersistentInputMapping_getInputMapping((void*) this);
         GameKeyFactory* gameKeyFactory = GameKeyFactory_getInstance();
         InputToGameKeyMapping_add(inputToGameKeyMapping, gameKeyFactory->UP, gameKeyFactory->KEY_NUM2);
         InputToGameKeyMapping_add(inputToGameKeyMapping, gameKeyFactory->LEFT, gameKeyFactory->KEY_NUM4);

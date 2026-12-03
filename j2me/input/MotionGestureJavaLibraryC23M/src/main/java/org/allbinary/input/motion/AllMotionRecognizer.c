@@ -34,6 +34,7 @@ void AllMotionRecognizer_register(void) {
     }
     registered = true;
     java_register_class("AllMotionRecognizer", "MotionRecognizer");
+    java_register_method("AllMotionRecognizer", "<new>", (void*) AllMotionRecognizer_new);
     java_register_method("AllMotionRecognizer", "processStartMotionEvent", (void*) AllMotionRecognizer_processStartMotionEvent);
     java_register_method("AllMotionRecognizer", "processEndMotionEvent", (void*) AllMotionRecognizer_processEndMotionEvent);
     java_register_method("AllMotionRecognizer", "processDraggedMotionEvent", (void*) AllMotionRecognizer_processDraggedMotionEvent);

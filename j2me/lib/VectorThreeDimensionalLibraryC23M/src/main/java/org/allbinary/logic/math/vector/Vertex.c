@@ -30,6 +30,7 @@ void Vertex_register(void) {
     }
     registered = true;
     java_register_class("Vertex", nullptr);
+    java_register_method("Vertex", "<new>", (void*) Vertex_new);
     java_register_method("Vertex", "toString", (void*) Vertex_toString);
 }
 

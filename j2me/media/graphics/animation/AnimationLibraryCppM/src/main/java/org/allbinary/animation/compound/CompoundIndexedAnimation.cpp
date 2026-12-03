@@ -77,7 +77,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+        #if __has_include("org/allbinary/animation/compound/CompoundAnimationInterface.h")
+#include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+#elif __has_include("CompoundAnimationInterface.h")
+#include "CompoundAnimationInterface.h"
+#endif
 
 
 CompoundIndexedAnimation::CompoundIndexedAnimation(std::vector<Animation*> animationInterfaceArray, AnimationBehavior* animationBehavior) : IndexedAnimation(animationBehavior){
@@ -114,7 +118,6 @@ indexedAnimation->setFrame(index);
                         
                         
                         return indexedAnimation->getFrame();;
-    
 }
 
 
@@ -129,7 +132,6 @@ indexedAnimation->setFrame(index);
                         
                         
                         return indexedAnimation->getSize();;
-    
 }
 
 
@@ -154,7 +156,6 @@ indexedAnimation->previousFrame();
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -186,7 +187,6 @@ this->animationInterfaceArray[this->circularIndexUtil->getIndex()]->paintThreedX
                         
                         
                         return dynamic_cast<IndexedAnimation*>(this->animationInterfaceArray[this->circularIndexUtil->getIndex()]);
-    
 }
 
 
@@ -231,7 +231,6 @@ this->setFrame(frame);
                         
                         
                         return this->animationInterfaceArray;
-    
 }
 
 
@@ -247,7 +246,7 @@ this->animationInterfaceArray= animationInterfaceArray;
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {

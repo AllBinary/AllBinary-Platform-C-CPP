@@ -12,9 +12,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OpenGLESGraphics OpenGLESGraphics;
-#if __has_include("org/allbinary/device/OpenGLESGraphics.h")
-#include "org/allbinary/device/OpenGLESGraphics.h"
-#endif
 
 typedef struct OpenGLESNullGraphicsFactory OpenGLESNullGraphicsFactory;
 struct OpenGLESNullGraphicsFactory {
@@ -30,6 +27,10 @@ OpenGLESGraphics* OpenGLESNullGraphicsFactory_getInstance(void);
 void OpenGLESNullGraphicsFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLESNullGraphicsFactory_register(void);
+
+#if __has_include("org/allbinary/device/OpenGLESGraphics.h")
+#include "org/allbinary/device/OpenGLESGraphics.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_DEVICE_OPENGLESNULLGRAPHICSFACTORY_H

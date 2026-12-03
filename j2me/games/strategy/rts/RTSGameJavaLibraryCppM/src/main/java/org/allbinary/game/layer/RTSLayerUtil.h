@@ -72,9 +72,21 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RTSLayer;
+        #if !__has_include("org/allbinary/game/layer/RTSLayer.h") && __has_include("RTSLayer.h")
+#include "RTSLayer.h"
+#else
+class RTSLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/FakeLayerManager.h") && __has_include("FakeLayerManager.h")
+#include "FakeLayerManager.h"
+#else
 class FakeLayerManager;
+#endif
+#if !__has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h") && __has_include("AllBinaryGameLayerManager.h")
+#include "AllBinaryGameLayerManager.h"
+#else
 class AllBinaryGameLayerManager;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -47,4 +47,5 @@ static inline void SalvoInterface_processScore(void* this, AllBinaryLayerManager
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_PART_WEAPON_SALVOINTERFACE_H

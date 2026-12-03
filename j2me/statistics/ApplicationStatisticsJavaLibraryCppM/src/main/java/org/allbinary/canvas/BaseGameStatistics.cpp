@@ -144,7 +144,6 @@ this->totalRefreshes++;
                         
                         
                         return time;
-    
 
                                     }
                                 
@@ -156,7 +155,6 @@ this->totalRefreshes++;
                         
                         
                         return 0;
-    
 
                         }
                             
@@ -171,7 +169,6 @@ this->totalRefreshes++;
                         
                         
                         return this->timeDelayHelper;
-    
 }
 
 
@@ -273,7 +270,6 @@ this->CHAR_ARRAY[3][1]= this->PLUS_CHAR;
                         
                         
                         return this->CHAR_ARRAY;
-    
 }
 
 
@@ -324,7 +320,6 @@ this->STRING_ARRAY[9]= string;
                         
                         
                         return this->STRING_ARRAY;
-    
 }
 
 
@@ -368,7 +363,6 @@ stringBuffer->append(CommonSeps::getInstance()->NEW_LINE);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -389,7 +383,6 @@ totalTime= (totalTime /1000);
                         
                         
                         return this->toStringAt(totalTime);;
-    
 
                                     }
                                 
@@ -401,7 +394,6 @@ totalTime= (totalTime /1000);
                         
                         
                         return this->NOT;
-    
 
                         }
                             

@@ -78,6 +78,7 @@ public: MusicThreadPool(std::string poolName, int32_t numThreads, int32_t priori
 
     /*protected*/ public: void completedTask(Runnable* task);
 
+
 };
 
             

@@ -56,7 +56,11 @@ class AllBinaryLayerManager;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OptimizedArtificialIntelligenceLayerManager;
+        #if !__has_include("org/allbinary/ai/OptimizedArtificialIntelligenceLayerManager.h") && __has_include("OptimizedArtificialIntelligenceLayerManager.h")
+#include "OptimizedArtificialIntelligenceLayerManager.h"
+#else
+class OptimizedArtificialIntelligenceLayerManager;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +77,7 @@ public: OptimizedArtificialIntelligenceLayerProcessorForCollidableLayer();
                 //@Throws(Exception.constructor)
             
     public: bool isProcessorLayer(AllBinaryLayer* layerInterface);
+
 
 };
 

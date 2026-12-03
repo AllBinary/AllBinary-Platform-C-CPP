@@ -50,4 +50,5 @@ void GameLayerUtil_staticInit(void);
 void GameLayerUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_GAMELAYERUTIL_H

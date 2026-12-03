@@ -53,7 +53,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/thread/ThreadPool.h"
+#if !__has_include("org/allbinary/thread/PriorityRunnable.h") && __has_include("PriorityRunnable.h")
+#include "PriorityRunnable.h"
+#else
 class PriorityRunnable;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +78,7 @@ public: PathFindingThreadPool(std::string poolName, int32_t numThreads, int32_t 
     /*protected*/ public: void startTask(Runnable* task);
 
     /*protected*/ public: void completedTask(Runnable* task);
+
 
 };
 

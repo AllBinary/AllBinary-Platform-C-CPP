@@ -73,7 +73,6 @@ TouchButtonsPaintableFactory::TouchButtonsPaintableFactory() {
                         
                         
                         return new Paintable();
-    
 }
 
 

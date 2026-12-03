@@ -325,10 +325,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/GameMidletStateFactory.h"
+        #if __has_include("org/allbinary/game/midlet/GameMidletStateFactory.h")
+#include "org/allbinary/game/midlet/GameMidletStateFactory.h"
+#elif __has_include("GameMidletStateFactory.h")
+#include "GameMidletStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/GameMidletEventHandler.h")
 #include "org/allbinary/game/midlet/GameMidletEventHandler.h"
+#elif __has_include("GameMidletEventHandler.h")
+#include "GameMidletEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#elif __has_include("DemoGameMidletEvent.h")
+#include "DemoGameMidletEvent.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletStateFactory.h")
 #include "org/allbinary/game/midlet/DemoGameMidletStateFactory.h"
+#elif __has_include("DemoGameMidletStateFactory.h")
+#include "DemoGameMidletStateFactory.h"
+#endif
 
 
 GameMidlet::GameMidlet(ClientInformationFactory* clientInformationFactory) : ProgressMidlet(clientInformationFactory), enumerationUtil(EnumerationUtil::getInstance()), basicColorFactory(BasicColorFactory::getInstance()), features(Features::getInstance()), midletStrings(MidletStrings::getInstance()), myCommandsFactory(MyCommandsFactory::getInstance()), gameStrings(GameStrings::getInstance()), gameAdStateFactory(GameAdStateFactory::getInstance()), gameStateFactory(GameStateFactory::getInstance()), tsUtil(TsUtil::getInstance()), COMMAND_ACTION(JavaString::valueOf((new StringMaker())->append("GameMidlet::")->append(this->midletStrings->COMMAND_ACTION))), aboutCommandProcessor(AboutCommandProcessor::getInstance()), webCommandProcessor(WebCommandProcessor::getInstance()), gameMidletStateFactory(GameMidletStateFactory::getInstance()), gameStartTimeHelper(new TimeDelayHelper(240)), fullScreenUtil(FullScreenUtil::getInstance()), allbinaryGameCanvasRunnableInterface(NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE), thread(NullThread::NULL_THREAD){
@@ -453,7 +469,7 @@ AllBinarySensorManager::getInstance()->init();
     GameCanvasRunnableInterface* gameCanvasRunnableInterface = this->allbinaryGameCanvasRunnableInterface;;
     
 
-                        if(gameCanvasRunnableInterface != NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)
+                        if((dynamic_cast<const void*>(gameCanvasRunnableInterface) != dynamic_cast<const void*>(NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)))
                         
                                     {
                                     gameCanvasRunnableInterface->unPause();
@@ -567,7 +583,7 @@ this->logUtil->putF(this->commonStrings->START, this, START_APP);
     Object* gameCanvasRunnableInterface = this->allbinaryGameCanvasRunnableInterface;;
     
 
-                        if(gameCanvasRunnableInterface == NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)
+                        if((dynamic_cast<const void*>(gameCanvasRunnableInterface) == dynamic_cast<const void*>(NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)))
                         
                                     {
                                     this->gameMidletStateFactory->setCurrentGameState(this->gameStateFactory->NO_GAME_STATE);
@@ -657,7 +673,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append(this->COMMAND_NA
     Object* gameCanvasRunnableInterface = allbinaryGameCanvasRunnableInterface;;
     
 
-                        if(command == gameCommandsFactory->SHOW_GAME_CANVAS)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->SHOW_GAME_CANVAS)))
                         
                                     {
                                     
@@ -675,7 +691,7 @@ this->unPauseAppBackground(false);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS)))
                         
                                     {
                                     
@@ -691,7 +707,7 @@ this->unPauseAppBackground(false);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->EXIT_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->EXIT_COMMAND)))
                         
                                     {
                                     
@@ -709,7 +725,7 @@ GameMidletEventHandler::getInstance()->fireEvent(new DemoGameMidletEvent(this, D
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->EXIT_WITHOUT_PROGRESS_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->EXIT_WITHOUT_PROGRESS_COMMAND)))
                         
                                     {
                                     this->exitProgress(false);
@@ -718,11 +734,11 @@ GameMidletEventHandler::getInstance()->fireEvent(new DemoGameMidletEvent(this, D
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->START_COMMAND || command == gameCommandsFactory->RESTART_COMMAND || command == gameCommandsFactory->CONTINUE_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->START_COMMAND)) || (dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->RESTART_COMMAND)) || (dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->CONTINUE_COMMAND)))
                         
                                     {
                                     
-                        if(this->gameMidletStateFactory->getCurrentGameState() != this->gameStateFactory->PLAYING_GAME_STATE || command == gameCommandsFactory->RESTART_COMMAND)
+                        if(this->gameMidletStateFactory->getCurrentGameState() != this->gameStateFactory->PLAYING_GAME_STATE || (dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->RESTART_COMMAND)))
                         
                                     {
                                     
@@ -730,7 +746,7 @@ GameMidletEventHandler::getInstance()->fireEvent(new DemoGameMidletEvent(this, D
                         
                                     {
                                     
-                        if(command == gameCommandsFactory->START_COMMAND && this->isDemoLoading())
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->START_COMMAND)) && this->isDemoLoading())
                         
                                     {
                                     this->logUtil->putF("Trying to Start Game Before Loading Complete", this, this->midletStrings->COMMAND_ACTION);
@@ -770,7 +786,7 @@ this->gameMidletStateFactory->setCurrentGameState(this->gameStateFactory->PLAYIN
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->BUY_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->BUY_COMMAND)))
                         
                                     {
                                     
@@ -801,7 +817,7 @@ this->gameMidletStateFactory->setCurrentGameState(this->gameStateFactory->PLAYIN
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->QUIT_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->QUIT_COMMAND)))
                         
                                     {
                                     
@@ -835,7 +851,7 @@ this->setDemo();
                                     }
                                 
                              else 
-                        if(command == this->myCommandsFactory->RESUME_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(this->myCommandsFactory->RESUME_COMMAND)))
                         
                                     {
                                     this->unPauseAppBackground(false);
@@ -844,7 +860,7 @@ this->setDemo();
                                     }
                                 
                              else 
-                        if(command == this->myCommandsFactory->PAUSE_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(this->myCommandsFactory->PAUSE_COMMAND)))
                         
                                     {
                                     this->pauseAppBackground(false);
@@ -853,7 +869,7 @@ this->setDemo();
                                     }
                                 
                              else 
-                        if(command == this->myCommandsFactory->SET_DISPLAYABLE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(this->myCommandsFactory->SET_DISPLAYABLE)))
                         
                                     {
                                     this->pauseAppBackground(false);
@@ -864,7 +880,7 @@ this->setDisplay(displayable);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->SET_MENU_DISPLAYABLE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->SET_MENU_DISPLAYABLE)))
                         
                                     {
                                     this->pauseAppBackground(false);
@@ -880,7 +896,7 @@ this->setDisplay(displayable);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->START_TRACE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->START_TRACE)))
                         
                                     {
                                     this->debugInterface->start();
@@ -896,7 +912,7 @@ gameCanvas->removeCommand(gameCommandsFactory->START_TRACE);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->STOP_TRACE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->STOP_TRACE)))
                         
                                     {
                                     this->pauseAppBackground(false);
@@ -916,7 +932,7 @@ gameCanvas->removeCommand(gameCommandsFactory->STOP_TRACE);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->DEFAULT_OPTIONS)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->DEFAULT_OPTIONS)))
                         
                                     {
                                     
@@ -937,7 +953,7 @@ gameCanvas->removeCommand(gameCommandsFactory->STOP_TRACE);
                                     }
                                 
                              else 
-                        if(command == GameInputMappingInstructionsCanvas::DISPLAY)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(GameInputMappingInstructionsCanvas::DISPLAY)))
                         
                                     {
                                     
@@ -987,7 +1003,7 @@ highScoresCanvas->updateCommand(command);
                                     }
                                 
                              else 
-                        if(command == HighScoreCommands::getInstance()->DISPLAY)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(HighScoreCommands::getInstance()->DISPLAY)))
                         
                                     {
                                     this->commandAction(gameCommandsFactory->SET_MENU_DISPLAYABLE, this->createHighScoresCanvas());
@@ -996,7 +1012,7 @@ highScoresCanvas->updateCommand(command);
                                     }
                                 
                              else 
-                        if(command == GameInputMappingInstructionsCanvas::CLOSE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(GameInputMappingInstructionsCanvas::CLOSE)))
                         
                                     {
                                     
@@ -1010,7 +1026,7 @@ this->commandAction(GameInputMappingCanvas::DISPLAY, NullCanvas::NULL_CANVAS);
                                     }
                                 
                              else 
-                        if(command == GameInputMappingCanvas::DISPLAY)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(GameInputMappingCanvas::DISPLAY)))
                         
                                     {
                                     
@@ -1028,7 +1044,7 @@ this->commandAction(gameCommandsFactory->SET_MENU_DISPLAYABLE, this->getInputMap
                                     }
                                 
                              else 
-                        if(command == GameInputMappingCanvas::DEFAULT)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(GameInputMappingCanvas::DEFAULT)))
                         
                                     {
                                     
@@ -1052,7 +1068,7 @@ gameInputMappingCanvas->setDefault();
                                     }
                                 
                              else 
-                        if(command == InGameOptionsForm::DISPLAY)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(InGameOptionsForm::DISPLAY)))
                         
                                     {
                                     this->pauseAppBackground(false);
@@ -1081,7 +1097,7 @@ this->commandAction(gameCommandsFactory->SET_MENU_DISPLAYABLE, inGameOptionsForm
                                     }
                                 
                              else 
-                        if(command == InGameOptionsForm::DEFAULT)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(InGameOptionsForm::DEFAULT)))
                         
                                     {
                                     
@@ -1093,7 +1109,7 @@ GameFeatureFormUtil::getInstance()->setDefault(inGameOptionsForm);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->DISPLAY_OPTIONS)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->DISPLAY_OPTIONS)))
                         
                                     {
                                     AllBinaryMediaManager::setMuted(true);
@@ -1115,7 +1131,7 @@ this->commandAction(gameCommandsFactory->SET_MENU_DISPLAYABLE, this->getGameOpti
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->CLOSE_OPTIONS)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->CLOSE_OPTIONS)))
                         
                                     {
                                     ResizableListenerHandler::getInstance()->fireEvent(false);
@@ -1152,7 +1168,7 @@ AllBinaryMediaManager::setMuted(false);
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->DISPLAY_LOAD_FORM)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->DISPLAY_LOAD_FORM)))
                         
                                     {
                                     this->pauseAppBackground(false);
@@ -1188,7 +1204,7 @@ this->commandAction(gameCommandsFactory->SET_MENU_DISPLAYABLE, this->getLoadGame
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->LOAD_FILE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->LOAD_FILE)))
                         
                                     {
                                     
@@ -1224,7 +1240,7 @@ PreLogUtil::put(JavaString::valueOf(BasicMotionGesturesHandler::getInstance()), 
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->DELETE_FILE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->DELETE_FILE)))
                         
                                     {
                                     
@@ -1255,7 +1271,7 @@ this->getLoadGameForm()->update();
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->SAVE)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->SAVE)))
                         
                                     {
                                     
@@ -1271,7 +1287,7 @@ this->unPauseAppBackground(false);
                                     }
                                 
                              else 
-                        if(command == HighScoreUtil::SUBMIT_TEXTBOX_COMMAND)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(HighScoreUtil::SUBMIT_TEXTBOX_COMMAND)))
                         
                                     {
                                     this->logUtil->putF("Submitted Score", this, this->COMMAND_ACTION);
@@ -1298,7 +1314,7 @@ this->commandAction(gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS, displayable
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->DISPLAY_ABOUT)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->DISPLAY_ABOUT)))
                         
                                     {
                                     this->aboutCommandProcessor->process(this, gameCommandsFactory->SET_MENU_DISPLAYABLE, this->getAboutCanvas());
@@ -1307,7 +1323,7 @@ this->commandAction(gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS, displayable
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->OPEN_WEB_URL)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->OPEN_WEB_URL)))
                         
                                     {
                                     this->webCommandProcessor->process(this, gameCommandsFactory->OPEN_WEB_URL, NullCanvas::NULL_CANVAS);
@@ -1316,7 +1332,7 @@ this->commandAction(gameCommandsFactory->CLOSE_AND_SHOW_GAME_CANVAS, displayable
                                     }
                                 
                              else 
-                        if(command == gameCommandsFactory->TOGGLE_KEYBOARD)
+                        if((dynamic_cast<const void*>(command) == dynamic_cast<const void*>(gameCommandsFactory->TOGGLE_KEYBOARD)))
                         
                                     {
                                     
@@ -1364,7 +1380,7 @@ this->updateFullScreen();
 this->logUtil->put(JavaString::valueOf((new StringMaker())->append(this->commonStrings->EXCEPTION_LABEL)->append(command->getLabel())), this, this->midletStrings->COMMAND_ACTION, &e);
     
 
-                        if(command != GameCommandsFactory::getInstance()->EXIT_COMMAND)
+                        if((dynamic_cast<const void*>(command) != dynamic_cast<const void*>(GameCommandsFactory::getInstance()->EXIT_COMMAND)))
                         
                                     {
                                     this->exitProgress(false);
@@ -1420,7 +1436,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return new GameInputMappingInstructionsCanvas(this, this->createGameLayerManager());
-    
 }
 
 
@@ -1434,7 +1449,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return new GameInputMappingCanvas(this->abeClientInformation, this, this->createGameLayerManager(), this->getHelpPaintable());
-    
 }
 
 
@@ -1448,7 +1462,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return new BasicPaintablesCanvas(this, CanvasStrings::getInstance()->ABOUT, this->createGameLayerManager(), AboutPaintableFactory::getInstance()->paintableArray);
-    
 }
 
 
@@ -1506,7 +1519,7 @@ GameEventHandlerUtil::removeAllListeners();
     GameCanvasRunnableInterface* gameCanvasRunnableInterface = this->allbinaryGameCanvasRunnableInterface;;
     
 
-                        if(gameCanvasRunnableInterface != NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)
+                        if((dynamic_cast<const void*>(gameCanvasRunnableInterface) != dynamic_cast<const void*>(NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)))
                         
                                     {
                                     this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Set Running False: ")->append(JavaString::valueOf(gameCanvasRunnableInterface))), this, this->gameStrings->STOP_GAME_CANVAS_RUNNABLE_INTERFACE);
@@ -1555,7 +1568,6 @@ this->logUtil->putF(this->commonStrings->END, this, this->gameStrings->STOP_GAME
                         
                         
                         return this->allbinaryGameCanvasRunnableInterface;
-    
 }
 
 
@@ -1576,7 +1588,6 @@ this->allbinaryGameCanvasRunnableInterface= gameCanvasRunnableInterface;
                         
                         
                         return new AllBinaryGameLayerManager(this->basicColorFactory->BLACK, this->basicColorFactory->WHITE, gameInfo);
-    
 }
 
 
@@ -1591,7 +1602,6 @@ this->allbinaryGameCanvasRunnableInterface= gameCanvasRunnableInterface;
                         
                         
                         return GameOptionsFormFactory::getInstance()->init(this, "Game Options", layerManager->getBackgroundBasicColor(), layerManager->getForegroundBasicColor());;
-    
 }
 
 
@@ -1632,7 +1642,7 @@ this->logUtil->putF(this->commonStrings->START, this, "getCurrentStateHashtable"
 
         while(this->enumerationUtil->hasMoreElements(enumeration))
         {
-key= this->enumerationUtil->nextElement(enumeration);
+key= JavaBoxes::toObject(this->enumerationUtil->nextElement(enumeration));
     
 hashtable->put(key, currentHashtable->get(key));
     
@@ -1648,7 +1658,6 @@ hashtable->put(key, currentHashtable->get(key));
                         
                         
                         return hashtable;
-    
 }
 
 
@@ -1666,7 +1675,6 @@ this->loadGameForm= loadGameForm;
                         
                         
                         return this->loadGameForm;
-    
 }
 
 
@@ -1684,7 +1692,6 @@ this->resized= resized;
                         
                         
                         return this->resized;
-    
 }
 
 
@@ -1700,7 +1707,6 @@ this->resized= resized;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -1727,7 +1733,6 @@ this->resized= resized;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -1741,7 +1746,6 @@ this->resized= resized;
                         
                         
                         return false;
-    
 }
 
 

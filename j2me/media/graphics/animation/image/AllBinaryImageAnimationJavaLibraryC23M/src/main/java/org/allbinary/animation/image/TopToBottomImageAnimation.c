@@ -49,8 +49,8 @@ void TopToBottomImageAnimation_init(TopToBottomImageAnimation* this, Image* imag
         ImageSegmentAnimation_init(&this->base, image, sequenceArray, animationBehavior);
         TopToBottomImageAnimation_initFields(this);
         this->currentHeight = 0;
-        if (ImageSegmentAnimation_getSequence(this)[0] == -1) {
-            TopToBottomImageAnimation_setFrame(this, ImageSegmentAnimation_getSize(this) - 1);
+        if (ImageSegmentAnimation_getSequence((void*) this)[0] == -1) {
+            TopToBottomImageAnimation_setFrame(this, ImageSegmentAnimation_getSize((void*) this) - 1);
         }
 }
 
@@ -62,7 +62,7 @@ TopToBottomImageAnimation* TopToBottomImageAnimation_new(Image* image, int32_t* 
 
 
 void TopToBottomImageAnimation_nextFrame(TopToBottomImageAnimation* this) {
-        if (ImageSegmentAnimation_getSequence(this)[0] == -1) {
+        if (ImageSegmentAnimation_getSequence((void*) this)[0] == -1) {
             ImageSegmentAnimation_previousFrame((&this->base));
         } else {
             ImageSegmentAnimation_nextFrame((&this->base));
@@ -72,7 +72,7 @@ void TopToBottomImageAnimation_nextFrame(TopToBottomImageAnimation* this) {
 
 
 void TopToBottomImageAnimation_previousFrame(TopToBottomImageAnimation* this) {
-        if (ImageSegmentAnimation_getSequence(this)[0] == -1) {
+        if (ImageSegmentAnimation_getSequence((void*) this)[0] == -1) {
             ImageSegmentAnimation_nextFrame((&this->base));
         } else {
             ImageSegmentAnimation_previousFrame((&this->base));
@@ -88,11 +88,11 @@ void TopToBottomImageAnimation_setFrame(TopToBottomImageAnimation* this, int32_t
 
 
 static void TopToBottomImageAnimation_update(TopToBottomImageAnimation* this) {
-        this->currentHeight = ImageSegmentAnimation_getDrawHeight(this) * ImageSegmentAnimation_getFrame(this) / ImageSegmentAnimation_getSize(this);
+        this->currentHeight = ImageSegmentAnimation_getDrawHeight((void*) this) * ImageSegmentAnimation_getFrame((void*) this) / ImageSegmentAnimation_getSize((void*) this);
 }
 
 
 void TopToBottomImageAnimation_paintXY(TopToBottomImageAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        Graphics_drawRegion(graphics, ImageAnimation_getImage(this), ImageSegmentAnimation_getStartX(this), ImageSegmentAnimation_getStartY(this), ImageSegmentAnimation_getDrawWidth(this), this->currentHeight, (Sprite_staticInit(), Sprite_TRANS_NONE), x, y, this->anchor);
+        Graphics_drawRegion(graphics, ImageAnimation_getImage((void*) this), ImageSegmentAnimation_getStartX((void*) this), ImageSegmentAnimation_getStartY((void*) this), ImageSegmentAnimation_getDrawWidth((void*) this), this->currentHeight, (Sprite_staticInit(), Sprite_TRANS_NONE), x, y, this->anchor);
 }
 

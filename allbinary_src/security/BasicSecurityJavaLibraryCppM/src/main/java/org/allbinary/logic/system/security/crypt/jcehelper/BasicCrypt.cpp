@@ -112,7 +112,6 @@ this->key= key;
                         
                         
                         return this->mutilate(array);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -126,7 +125,6 @@ PreLogUtil::putOE("Encrypt Failed", this, "encrypt", &e);
                         
                         
                         return NullUtil::getInstance()->NULL_BYTE_ARRAY;
-    
 }
 
 }
@@ -142,7 +140,6 @@ PreLogUtil::putOE("Encrypt Failed", this, "encrypt", &e);
                         
                         
                         return this->mutilate(array);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -156,7 +153,6 @@ PreLogUtil::putOE("decrypt Failed", this, "decrypt", &e);
                         
                         
                         return NullUtil::getInstance()->NULL_BYTE_ARRAY;
-    
 }
 
 }
@@ -169,7 +165,7 @@ PreLogUtil::putOE("decrypt Failed", this, "decrypt", &e);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->key.size(); index++)
         {
@@ -186,7 +182,6 @@ array= this->byteUtil->xor_(array, value);
                         
                         
                         return array;
-    
 }
 
 

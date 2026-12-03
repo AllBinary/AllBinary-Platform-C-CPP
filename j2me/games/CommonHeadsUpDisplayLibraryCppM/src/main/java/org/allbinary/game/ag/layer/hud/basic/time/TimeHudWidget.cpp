@@ -74,12 +74,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/hud/basic/time/Timer.h"
+        #if __has_include("org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h")
+#include "org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h"
+#elif __has_include("HudTimer.h")
+#include "HudTimer.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
             
-    auto TimeHudWidget::getInstance(int32_t location, int32_t direction, BasicColor* basicColor, Timer* timer) -> TimeHudWidget*{
+    auto TimeHudWidget::getInstance(int32_t location, int32_t direction, BasicColor* basicColor, HudTimer* timer) -> TimeHudWidget*{
 
 
 
@@ -87,11 +91,10 @@
                         
                         
                         return new TimeHudWidget(location, direction, 2, basicColor, timer);
-    
 }
 
 
-TimeHudWidget::TimeHudWidget(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor, Timer* timer) : BasicHud(location, direction, bufferZone, basicColor), TIME_CHAR_ARRAY({'T','i','m','e',' '}), string(PrimitiveLongSingleton::getInstance()->ZERO){
+TimeHudWidget::TimeHudWidget(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor, HudTimer* timer) : BasicHud(location, direction, bufferZone, basicColor), TIME_CHAR_ARRAY({'T','i','m','e',' '}), string(PrimitiveLongSingleton::getInstance()->ZERO){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -136,7 +139,7 @@ this->totalDigits= this->timer->getCurrentTotalDigits();
 }
 
 
-    auto TimeHudWidget::getTimer() -> Timer*{
+    auto TimeHudWidget::getTimer() -> HudTimer*{
 
 
 
@@ -144,7 +147,6 @@ this->totalDigits= this->timer->getCurrentTotalDigits();
                         
                         
                         return this->timer;
-    
 }
 
 

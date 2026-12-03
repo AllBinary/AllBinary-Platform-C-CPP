@@ -61,6 +61,7 @@ class UsernameValidator: public TextFieldItemValidator {
 
 public: UsernameValidator(ABTextFieldItem* textFieldItem, int32_t min, int32_t max, bool allowOnEmpty);
 
+
 };
 
             

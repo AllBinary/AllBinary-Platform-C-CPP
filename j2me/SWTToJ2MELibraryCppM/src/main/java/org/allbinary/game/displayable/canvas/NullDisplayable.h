@@ -58,6 +58,7 @@ private: NullDisplayable();
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

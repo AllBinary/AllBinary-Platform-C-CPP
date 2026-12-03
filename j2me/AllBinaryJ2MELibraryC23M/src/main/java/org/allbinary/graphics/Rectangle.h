@@ -29,9 +29,6 @@ typedef struct GPoint GPoint;
 typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
 
 typedef struct Rectangle Rectangle;
 struct Rectangle {
@@ -68,6 +65,10 @@ const char* Rectangle_toString(Rectangle* this);
 void Rectangle_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Rectangle_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_RECTANGLE_H

@@ -210,7 +210,7 @@ void HighScoreTextBox_init(HighScoreTextBox* this, HighScoresFactoryInterface* h
         GenericOperatingSystem* operatingSystemInterface = OperatingSystemFactory_getOperatingSystemInstance(OperatingSystemFactory_getInstance());
         if (GenericOperatingSystem_isOverScan(operatingSystemInterface)) {
             const char* username = InApplicationPurchaseFactory_getUserName(InApplicationPurchaseFactory_getInstance());
-            ABTextFieldItem_setString(CustomTextBox_getTextFieldItem(this), username);
+            ABTextFieldItem_setString(CustomTextBox_getTextFieldItem((void*) this), username);
         }
 }
 
@@ -222,17 +222,17 @@ HighScoreTextBox* HighScoreTextBox_new(HighScoresFactoryInterface* highScoresFac
 
 
 void HighScoreTextBox_initCommands(HighScoreTextBox* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
+        MyCanvas_removeAllCommands((void*) this);
         PostGameCommandFactory_addCommands(PostGameCommandFactory_getInstance(), this);
-        MyCanvas_addCommand(this, (HighScoreUtil_staticInit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_addCommand((void*) this, (HighScoreUtil_staticInit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 
 void HighScoreTextBox_open(HighScoreTextBox* this) {
         VirtualKeyboardEventHandler_open(this->virtualKeyboardEventHandler);
         this->paintable = NullPaintable_getInstance();
-        GameCommandCanvas_open((&this->base));
+        GameCommandCanvas_open((void*) (&this->base));
 }
 
 
@@ -241,8 +241,8 @@ void HighScoreTextBox_close(HighScoreTextBox* this) {
         VirtualKeyboardEventHandler_close(this->virtualKeyboardEventHandler);
         this->paintable = this->pleaseWait;
         RepaintBehavior_onChangeRepaint(this->base.base.repaintBehavior, this);
-        GameCommandCanvas_close((&this->base));
-        MyCanvas_removeCommand(this, (HighScoreUtil_staticInit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
+        GameCommandCanvas_close((void*) (&this->base));
+        MyCanvas_removeCommand((void*) this, (HighScoreUtil_staticInit(), HighScoreUtil_SUBMIT_TEXTBOX_COMMAND));
         HighScoreTextBox_update(this);
         if (this->submitted) {
             HighScoreUtil_saveHighScore(this->highScoreUtil);
@@ -255,9 +255,9 @@ void HighScoreTextBox_close(HighScoreTextBox* this) {
 
 // throws Exception
 void HighScoreTextBox_update(HighScoreTextBox* this) {
-        const char* name = ABTextFieldItem_getString(CustomTextBox_getTextFieldItem(this));
+        const char* name = ABTextFieldItem_getString(CustomTextBox_getTextFieldItem((void*) this));
         HighScoreUtil_update(this->highScoreUtil, name);
-        GameCommandCanvas_update((&this->base));
+        GameCommandCanvas_update((void*) (&this->base));
 }
 
 

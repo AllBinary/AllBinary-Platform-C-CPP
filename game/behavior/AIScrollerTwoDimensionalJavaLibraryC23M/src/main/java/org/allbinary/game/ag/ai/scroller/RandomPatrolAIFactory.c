@@ -24,6 +24,7 @@ void RandomPatrolAIFactory_register(void) {
     }
     registered = true;
     java_register_class("RandomPatrolAIFactory", nullptr);
+    java_register_method("RandomPatrolAIFactory", "<new>", (void*) RandomPatrolAIFactory_new);
     java_register_method("RandomPatrolAIFactory", "getInstance", (void*) RandomPatrolAIFactory_getInstance);
 }
 

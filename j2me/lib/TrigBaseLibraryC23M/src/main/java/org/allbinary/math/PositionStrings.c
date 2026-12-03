@@ -21,6 +21,7 @@ void PositionStrings_register(void) {
     }
     registered = true;
     java_register_class("PositionStrings", nullptr);
+    java_register_method("PositionStrings", "<new>", (void*) PositionStrings_new);
 }
 
 static void PositionStrings_initFields(PositionStrings* this) {

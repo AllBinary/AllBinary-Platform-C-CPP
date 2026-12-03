@@ -26,6 +26,7 @@ void RandomPatrolFlockingFiringAIFactory_register(void) {
     }
     registered = true;
     java_register_class("RandomPatrolFlockingFiringAIFactory", nullptr);
+    java_register_method("RandomPatrolFlockingFiringAIFactory", "<new>", (void*) RandomPatrolFlockingFiringAIFactory_new);
     java_register_method("RandomPatrolFlockingFiringAIFactory", "getInstance", (void*) RandomPatrolFlockingFiringAIFactory_getInstance);
 }
 

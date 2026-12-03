@@ -13,6 +13,30 @@
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #endif
 
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/Image.h")
+#include "org/eclipse/swt/graphics/Image.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
+#if __has_include("org/allbinary/media/image/org.h")
+#include "org/allbinary/media/image/org.h"
+#endif
 
 static ImageRotationUtil* ImageRotationUtil_instance;
 

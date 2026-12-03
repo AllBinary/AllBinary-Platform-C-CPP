@@ -45,4 +45,5 @@ static inline bool LockedUtilInterface_isLockedFeature(void* this, LockableFeatu
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_LOCKEDUTILINTERFACE_H

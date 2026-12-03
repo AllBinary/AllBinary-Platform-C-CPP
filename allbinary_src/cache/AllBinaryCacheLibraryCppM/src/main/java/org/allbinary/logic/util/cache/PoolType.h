@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CacheType;
+        #if !__has_include("org/allbinary/logic/util/cache/CacheType.h") && __has_include("CacheType.h")
+#include "CacheType.h"
+#else
+class CacheType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

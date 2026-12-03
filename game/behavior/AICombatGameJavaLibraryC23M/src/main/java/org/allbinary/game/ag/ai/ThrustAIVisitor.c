@@ -28,6 +28,7 @@ void ThrustAIVisitor_register(void) {
     }
     registered = true;
     java_register_class("ThrustAIVisitor", "Visitor");
+    java_register_method("ThrustAIVisitor", "<new>", (void*) ThrustAIVisitor_new);
     java_register_method("ThrustAIVisitor", "visit", (void*) ThrustAIVisitor_visit);
 }
 

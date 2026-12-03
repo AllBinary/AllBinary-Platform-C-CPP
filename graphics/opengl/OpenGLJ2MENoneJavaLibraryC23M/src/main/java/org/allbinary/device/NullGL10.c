@@ -20,6 +20,7 @@ void NullGL10_register(void) {
     }
     registered = true;
     java_register_class("NullGL10", nullptr);
+    java_register_method("NullGL10", "<new>", (void*) NullGL10_new);
 }
 
 void NullGL10_init(NullGL10* this) {

@@ -38,6 +38,7 @@ void AnalogInputBuilder_register(void) {
     }
     registered = true;
     java_register_class("AnalogInputBuilder", nullptr);
+    java_register_method("AnalogInputBuilder", "<new>", (void*) AnalogInputBuilder_new);
     java_register_method("AnalogInputBuilder", "disable", (void*) AnalogInputBuilder_disable);
     java_register_method("AnalogInputBuilder", "enable", (void*) AnalogInputBuilder_enable);
 }

@@ -87,7 +87,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Controllable2.h"
+        #if __has_include("org/allbinary/media/audio/Controllable2.h")
+#include "org/allbinary/media/audio/Controllable2.h"
+#elif __has_include("Controllable2.h")
+#include "Controllable2.h"
+#endif
 //BasicPlayer
 
 PlayerComposite::PlayerComposite(Player* player, int32_t repeatTime) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), timeElapsedHelper(new TimeDelayHelper(0)), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()){
@@ -131,7 +135,6 @@ this->player->deallocate();
                         
                         
                         return this->player->getContentType();;
-    
 }
 
 
@@ -143,7 +146,6 @@ this->player->deallocate();
                         
                         
                         return this->player->getDuration();;
-    
 }
 
 
@@ -155,7 +157,6 @@ this->player->deallocate();
                         
                         
                         return this->player->getMediaTime();;
-    
 }
 
 
@@ -199,7 +200,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "realize", &e);
                         
                         
                         return this->player->getState();;
-    
 }
 
 
@@ -219,7 +219,6 @@ this->player->setLoopCount(count);
                         
                         
                         return this->player->setMediaTime(now);;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -233,7 +232,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "setMediaTime", &e);
                         
                         
                         return  -1;
-    
 }
 
 }
@@ -286,7 +284,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "stop", &e);
                         
                         
                         return this->player->getControl(controlType);;
-    
 }
 
 
@@ -316,7 +313,6 @@ controllable2->setVolume(leftVolume, rightVolume);
                         
                         
                         return this->player;
-    
 }
 
 

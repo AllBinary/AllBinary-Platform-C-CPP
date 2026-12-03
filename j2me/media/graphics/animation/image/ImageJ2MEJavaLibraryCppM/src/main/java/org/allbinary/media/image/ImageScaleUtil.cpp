@@ -74,7 +74,6 @@ ImageScaleUtil* ImageScaleUtil::instance = ImageScaleUtil::instance_owner();
                         
                         
                         return ImageScaleUtil::instance;
-    
 }
 
 
@@ -92,7 +91,6 @@ ImageScaleUtil::ImageScaleUtil(){
                         
                         
                         return this->createImage3(imageCache, originalImage, scaleNominatorX, scaleDenominatorX, scaleNominatorY, scaleDenominatorY, cached, true);;
-    
 }
 
 
@@ -106,7 +104,6 @@ ImageScaleUtil::ImageScaleUtil(){
                         
                         
                         return originalImage;
-    
 }
 
 

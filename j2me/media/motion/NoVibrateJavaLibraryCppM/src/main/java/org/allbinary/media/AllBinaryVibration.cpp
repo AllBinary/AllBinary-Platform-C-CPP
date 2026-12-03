@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/AllBinaryVibrationME.h"
+        #if __has_include("org/allbinary/media/AllBinaryVibrationME.h")
+#include "org/allbinary/media/AllBinaryVibrationME.h"
+#elif __has_include("AllBinaryVibrationME.h")
+#include "AllBinaryVibrationME.h"
+#endif
+#if __has_include("org/allbinary/media/AllBinaryNoVibration.h")
 #include "org/allbinary/media/AllBinaryNoVibration.h"
+#elif __has_include("AllBinaryNoVibration.h")
+#include "AllBinaryNoVibration.h"
+#endif
 
 AllBinaryVibrationME* AllBinaryVibration::VIBRATION = AllBinaryNoVibration::NO_VIBRATION;
 
@@ -72,7 +80,6 @@ AllBinaryVibration::AllBinaryVibration(){
                         
                         
                         return AllBinaryVibration::VIBRATION;
-    
 }
 
 

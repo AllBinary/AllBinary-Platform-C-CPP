@@ -952,7 +952,7 @@ void StartCanvas_init(StartCanvas* this, AbeClientInformationInterface* abeClien
     StartCanvas_register();
         RunnableCanvas_init(&this->base, commandListener, CurrentDisplayableFactory_getInstance()->DEFAULT_CHILD_NAME_LIST, true);
         StartCanvas_initFields(this);
-        RunnableCanvas_setWait(this, NullWaitGameRunnable_getInstance()->WAIT);
+        RunnableCanvas_setWait((void*) this, NullWaitGameRunnable_getInstance()->WAIT);
         this->gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface;
         GameInitializationUtil_initDemo(GameInitializationUtil_getInstance(), abeClientInformation, this, gameInitializationInterfaceFactoryInterface);
         ResizableListenerHandler_fireEvent(ResizableListenerHandler_getInstance(), false);
@@ -961,7 +961,7 @@ void StartCanvas_init(StartCanvas* this, AbeClientInformationInterface* abeClien
         StartCanvas_setDefaultPaintableInterface(this, paintable);
         StartCanvas_setPaintableInterface(this, StartCanvas_getDefaultPaintableInterface(this));
         if (isContinue) {
-            MyCanvas_addCommand(this, GameCommandsFactory_getInstance()->CONTINUE_COMMAND);
+            MyCanvas_addCommand((void*) this, GameCommandsFactory_getInstance()->CONTINUE_COMMAND);
         }
         if (BaseChangedGameFeatureListener_isChangedFeature(ChangedGameFeatureListener_getInstance(), GameFeatureFactory_getInstance()->SOUND)) {
             StartCanvas_mediaInit(this);
@@ -1031,14 +1031,14 @@ void** StartCanvas_getCustomCommands(StartCanvas* this) {
 
 
 void StartCanvas_initCommands(StartCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
+        MyCanvas_removeAllCommands((void*) this);
         void** commandArray = StartCanvas_getCustomCommands(this);
         int32_t size = java_array_length(commandArray);
         for (int32_t index = 0; index < size; index++) {
-            MyCanvas_addCommand(this, ((Command*) commandArray[index]));
+            MyCanvas_addCommand((void*) this, ((Command*) commandArray[index]));
         }
         CustomGameMenuUtil_add(this);
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 
@@ -1147,14 +1147,14 @@ static void StartCanvas_removeGameKeyEvent(StartCanvas* this, int32_t keyCode, b
 // synchronized
 void StartCanvas_pause(StartCanvas* this) {
         StartCanvas_close(this);
-        MyCanvas_setPaused(this, true);
+        MyCanvas_setPaused((void*) this, true);
 }
 
 
 // synchronized
 void StartCanvas_unPause(StartCanvas* this) {
         StartCanvas_open(this);
-        MyCanvas_setPaused(this, false);
+        MyCanvas_setPaused((void*) this, false);
 }
 
 
@@ -1301,7 +1301,7 @@ void StartCanvas_process(StartCanvas* this) {
             if (indexedAnimationBehavior->loopIndex < 1) {
                 TimeDelayHelper_setStartTimeTNT(this->timeDelayHelper);
             }
-            DemoGameMidlet* demoGameMidlet = ((DemoGameMidlet*) MyCanvas_getCustomCommandListener(this));
+            DemoGameMidlet* demoGameMidlet = ((DemoGameMidlet*) MyCanvas_getCustomCommandListener((void*) this));
         }
 }
 
@@ -1324,14 +1324,14 @@ void StartCanvas_run(StartCanvas* this) {
         JAVA_TRY {
             ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
             ProgressCanvas_addNormalPortion(progressCanvas, 50, "Demo Thread");
-            RunnableCanvas_setCurrentThread(this);
+            RunnableCanvas_setCurrentThread((void*) this);
             StartCanvas_setRunning(this, true);
             if (Features_isFeature(this->features, MainFeatureFactory_getInstance()->LOAD_ONDEMAND)) {
                 ProgressCanvas_end(progressCanvas);
             } else {
                 ProgressCanvas_addNormalPortion(progressCanvas, 50, "Demo Thread Running");
             }
-            FullScreenUtil_initOnRun(this->fullScreenUtil, this, MyCanvas_getCustomCommandListener(this));
+            FullScreenUtil_initOnRun(this->fullScreenUtil, this, MyCanvas_getCustomCommandListener((void*) this));
             StartCanvas_initMenu(this);
             StartCanvas_initPostPaint(this);
             StartCanvas_updateDemoState(this);
@@ -1340,10 +1340,10 @@ void StartCanvas_run(StartCanvas* this) {
             }
             if (Features_isDefault(this->features, this->openGLFeatureFactory->OPENGL_AS_GAME_THREAD) || J2MEUtil_isHTML()) {
             } else {
-                while (RunnableCanvas_isRunning(this)) {
+                while (RunnableCanvas_isRunning((void*) this)) {
                     TimeDelayHelper_setStartTimeTNT(this->base.loopTimeHelper);
                     StartCanvas_processGame(this);
-                    RunnableCanvas_processLoopSleep(this);
+                    RunnableCanvas_processLoopSleep((void*) this);
                 }
                 StartCanvas_end(this);
             }
@@ -1509,7 +1509,7 @@ bool StartCanvas_isRunningInAnotherThread(StartCanvas* this) {
         if (Features_isDefault(features, openGLFeatureFactory->OPENGL_AS_GAME_THREAD)) {
             return true;
         } else {
-            return RunnableCanvas_isRunning(this);
+            return RunnableCanvas_isRunning((void*) this);
         }
 }
 
@@ -1520,12 +1520,12 @@ BasicBuildGameInitializerFactory* StartCanvas_getGameInitializationInterfaceFact
 
 
 const char* StartCanvas_getTitle(StartCanvas* this) {
-        return Displayable_getTitle((&this->base));
+        return Displayable_getTitle((void*) (&this->base));
 }
 
 
 bool StartCanvas_isPaused(StartCanvas* this) {
-        return MyCanvas_isPaused((&this->base));
+        return MyCanvas_isPaused((void*) (&this->base));
 }
 
 

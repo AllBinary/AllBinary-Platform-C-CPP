@@ -80,8 +80,8 @@ void ImageSegmentAnimation_init(ImageSegmentAnimation* this, Image* image, int32
         ImageSegmentAnimation_initFields(this);
         this->startX = 0;
         this->startY = 0;
-        this->drawWidth = Image_getWidth(ImageAnimation_getImage(this));
-        this->drawHeight = Image_getHeight(ImageAnimation_getImage(this));
+        this->drawWidth = Image_getWidth(ImageAnimation_getImage((void*) this));
+        this->drawHeight = Image_getHeight(ImageAnimation_getImage((void*) this));
         this->circularIndexUtil = CircularIndexUtil_createInstance(this->drawHeight);
         this->sequenceArray = sequenceArray;
 }

@@ -71,6 +71,7 @@ public: template<typename BoxElement> GameFeatureEvent(const std::vector<BoxElem
 
     public: Object* getGameOption();
 
+
 };
 
             

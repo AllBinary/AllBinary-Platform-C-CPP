@@ -84,6 +84,7 @@ void HighScoreNamePersistanceSingleton_register(void) {
     }
     registered = true;
     java_register_class("HighScoreNamePersistanceSingleton", nullptr);
+    java_register_method("HighScoreNamePersistanceSingleton", "<new>", (void*) HighScoreNamePersistanceSingleton_new);
     java_register_method("HighScoreNamePersistanceSingleton", "clear", (void*) HighScoreNamePersistanceSingleton_clear);
     java_register_method("HighScoreNamePersistanceSingleton", "deleteAll", (void*) HighScoreNamePersistanceSingleton_deleteAll);
     java_register_method("HighScoreNamePersistanceSingleton", "getRecordId", (void*) HighScoreNamePersistanceSingleton_getRecordId);
@@ -129,7 +130,7 @@ void HighScoreNamePersistanceSingleton_clear(HighScoreNamePersistanceSingleton* 
 void HighScoreNamePersistanceSingleton_deleteAll(HighScoreNamePersistanceSingleton* this, AbeClientInformationInterface* abeClientInformation, GameInfo* gameInfo) {
         int32_t size = BasicArrayList_size(this->nameBasicArrayList);
         for (int32_t index = 0; index < size; index++) {
-            int32_t integer = ((int32_t) this->nameBasicArrayList->objectArray[index]);
+            int32_t integer = ((int32_t) java_unbox_int64(this->nameBasicArrayList->objectArray[index]));
             HighScoreNamePersistanceSingleton_delete(this, abeClientInformation, gameInfo, Integer_intValue(integer));
         }
         HighScoreNamePersistanceSingleton_clear(this);
@@ -181,7 +182,7 @@ const char* HighScoreNamePersistanceSingleton_load(HighScoreNamePersistanceSingl
                     recordAsBytes = TsUtil_getRecord(this->tsUtil, recordStore, id);
                     byteArrayInputStream = ByteArrayInputStream_new(recordAsBytes);
                     inputStream = DataInputStream_new(byteArrayInputStream);
-                    while (DataInputStream_available(inputStream) > 0) {
+                    while (FilterInputStream_available(inputStream) > 0) {
                         this->name = DataInputStream_readUTF(inputStream);
                     }
                     BasicArrayList_add(this->nameBasicArrayList, JAVA_BOX(SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, id)));

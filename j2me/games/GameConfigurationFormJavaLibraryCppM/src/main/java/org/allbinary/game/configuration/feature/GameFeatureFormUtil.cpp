@@ -49,6 +49,9 @@
 #include <javax/microedition/lcdui/NullImage.h>
 
       
+#include <org/allbinary/MIDPUtil.h>
+
+      
 #include <org/allbinary/game/configuration/GameConfigurationGauge.h>
 
       
@@ -56,9 +59,6 @@
 
       
 #include <org/allbinary/graphics/displayable/screen/CommandForm.h>
-
-      
-#include <org/allbinary/logic/MEUtil.h>
 
       
 #include <org/allbinary/logic/communication/log/LogUtil.h>
@@ -97,12 +97,24 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/feature/Features.h"
+        #if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#elif __has_include("Features.h")
+#include "Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
 #include "org/allbinary/game/configuration/feature/Feature.h"
+#elif __has_include("Feature.h")
+#include "Feature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureUtil.h"
+#elif __has_include("GameFeatureUtil.h")
+#include "GameFeatureUtil.h"
+#endif
 
 
-GameFeatureFormUtil::GameFeatureFormUtil() : logUtil(LogUtil::getInstance()), meUtil(MEUtil::getInstance()) {
+GameFeatureFormUtil::GameFeatureFormUtil() : logUtil(LogUtil::getInstance()), meUtil(MIDPUtil::getInstance()) {
         }
         auto GameFeatureFormUtil::instance_owner() -> GameFeatureFormUtil* { static std::unique_ptr<GameFeatureFormUtil> value(new GameFeatureFormUtil()); return value.get(); }
 GameFeatureFormUtil* GameFeatureFormUtil::instance = GameFeatureFormUtil::instance_owner();
@@ -115,7 +127,6 @@ GameFeatureFormUtil* GameFeatureFormUtil::instance = GameFeatureFormUtil::instan
                         
                         
                         return GameFeatureFormUtil::instance;
-    
 }
 
 
@@ -144,7 +155,7 @@ GameFeatureFormUtil* GameFeatureFormUtil::instance = GameFeatureFormUtil::instan
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -175,7 +186,6 @@ choiceGroup->append(JavaString::valueOf(gameFeature), NullImage::NULL_IMAGE);
                         
                         
                         return choiceGroup;
-    
 }
 
 
@@ -201,7 +211,7 @@ choiceGroup->append(JavaString::valueOf(gameFeature), NullImage::NULL_IMAGE);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -227,7 +237,7 @@ this->meUtil->appendItem(form, this->getChoiceGroup(hashtable, name, option));
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

@@ -83,4 +83,5 @@ void DisplayChangeEventHandler_staticInit(void);
 void DisplayChangeEventHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_EVENT_DISPLAYCHANGEEVENTHANDLER_H

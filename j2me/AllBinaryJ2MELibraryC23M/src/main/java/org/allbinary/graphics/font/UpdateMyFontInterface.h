@@ -40,4 +40,5 @@ static inline void UpdateMyFontInterface_updateMeasurement(void* this, Graphics*
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FONT_UPDATEMYFONTINTERFACE_H

@@ -30,6 +30,7 @@ void NumberOnOwnGroupSequenceAIFactory_register(void) {
     }
     registered = true;
     java_register_class("NumberOnOwnGroupSequenceAIFactory", nullptr);
+    java_register_method("NumberOnOwnGroupSequenceAIFactory", "<new>", (void*) NumberOnOwnGroupSequenceAIFactory_new);
     java_register_method("NumberOnOwnGroupSequenceAIFactory", "getInstance", (void*) NumberOnOwnGroupSequenceAIFactory_getInstance);
 }
 
@@ -76,7 +77,7 @@ ArtificialIntelligenceInterface* NumberOnOwnGroupSequenceAIFactory_getInstance(N
         }
         int32_t* numberOnSameTeam = ((int32_t*) java_array_new(sizeof(int32_t), BasicArrayList_size(list)));
         for (int32_t index = 0; index < java_array_length(numberOnSameTeam); index++) {
-            numberOnSameTeam[index] = ((int32_t) list->objectArray[index]);
+            numberOnSameTeam[index] = ((int32_t) java_unbox_int64(list->objectArray[index]));
         }
         return NumberOnOwnGroupSequenceAI_new(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
 }

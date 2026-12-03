@@ -29,7 +29,11 @@ typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct CollisionType CollisionType;
 typedef struct CollisionTypeFactory CollisionTypeFactory;
 typedef struct CollidableDestroyableDamageableBehavior CollidableDestroyableDamageableBehavior;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CollidableRTSBehavior CollidableRTSBehavior;
 struct CollidableRTSBehavior {
@@ -55,3 +59,13 @@ void CollidableRTSBehavior_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_COLLIDABLERTSBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_COLLIDABLERTSBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_COLLIDABLERTSBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_COLLIDABLERTSBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

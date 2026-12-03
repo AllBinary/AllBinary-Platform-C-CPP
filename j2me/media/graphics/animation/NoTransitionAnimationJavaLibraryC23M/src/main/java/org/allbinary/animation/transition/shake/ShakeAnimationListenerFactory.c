@@ -21,6 +21,7 @@ void ShakeAnimationListenerFactory_register(void) {
     }
     registered = true;
     java_register_class("ShakeAnimationListenerFactory", nullptr);
+    java_register_method("ShakeAnimationListenerFactory", "<new>", (void*) ShakeAnimationListenerFactory_new);
 }
 
 void ShakeAnimationListenerFactory_init(ShakeAnimationListenerFactory* this) {

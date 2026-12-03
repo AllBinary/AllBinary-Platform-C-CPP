@@ -59,4 +59,5 @@ void InGameMenuBehavior_staticInit(void);
 void InGameMenuBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_INGAMEMENUBEHAVIOR_H

@@ -26,6 +26,7 @@ void SpriteFactory_register(void) {
     }
     registered = true;
     java_register_class("SpriteFactory", nullptr);
+    java_register_method("SpriteFactory", "<new>", (void*) SpriteFactory_new);
     java_register_method("SpriteFactory", "createSprite", (void*) SpriteFactory_createSprite);
 }
 

@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/Paintable.h"
+        #if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#elif __has_include("Paintable.h")
+#include "Paintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/InitUpdatePaintableInterface.h")
 #include "org/allbinary/graphics/paint/InitUpdatePaintableInterface.h"
+#elif __has_include("InitUpdatePaintableInterface.h")
+#include "InitUpdatePaintableInterface.h"
+#endif
 
 
 InitUpdatePaintable::InitUpdatePaintable(){

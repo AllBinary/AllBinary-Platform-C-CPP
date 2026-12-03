@@ -55,9 +55,21 @@ class NullUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class InputFactory;
+        #if !__has_include("org/allbinary/game/input/InputFactory.h") && __has_include("InputFactory.h")
+#include "InputFactory.h"
+#else
+class InputFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/GameKey.h") && __has_include("GameKey.h")
+#include "GameKey.h"
+#else
 class GameKey;
+#endif
+#if !__has_include("org/allbinary/game/input/GameKeyFactory.h") && __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#else
 class GameKeyFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

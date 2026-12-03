@@ -60,7 +60,7 @@ void CollidableDamageWeaponBehavior_init(CollidableDamageWeaponBehavior* this, b
         CollidableDestroyableDamageableBehavior_init(&this->base, collidable);
         CollidableDamageWeaponBehavior_initFields(this);
         CollidableDamageWeaponBehavior_setCollided(this, false);
-        CollidableBaseBehavior_setCollidable(this, true);
+        CollidableBaseBehavior_setCollidable((void*) this, true);
         this->collisionHelper = CollidableHelperFactory_getInstance();
 }
 

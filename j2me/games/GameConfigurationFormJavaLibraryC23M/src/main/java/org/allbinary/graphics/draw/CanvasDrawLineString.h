@@ -31,13 +31,7 @@ typedef struct Graphics Graphics;
 typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/graphics/draw/DrawStringUtil.h")
-#include "org/allbinary/graphics/draw/DrawStringUtil.h"
-#endif
 
 typedef struct CanvasDrawLineString CanvasDrawLineString;
 struct CanvasDrawLineString {
@@ -64,6 +58,13 @@ void CanvasDrawLineString_paint(CanvasDrawLineString* this, Graphics* graphics, 
 void CanvasDrawLineString_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CanvasDrawLineString_register(void);
+
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/draw/DrawStringUtil.h")
+#include "org/allbinary/graphics/draw/DrawStringUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DRAW_CANVASDRAWLINESTRING_H

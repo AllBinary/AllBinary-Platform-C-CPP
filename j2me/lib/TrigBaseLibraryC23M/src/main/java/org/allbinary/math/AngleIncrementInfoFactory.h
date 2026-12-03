@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct AngleIncrementInfo AngleIncrementInfo;
 typedef struct AngleFactory AngleFactory;
-#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
-#include "org/allbinary/math/AngleIncrementInfo.h"
-#endif
 
 typedef struct AngleIncrementInfoFactory AngleIncrementInfoFactory;
 struct AngleIncrementInfoFactory {
@@ -47,6 +44,10 @@ AngleIncrementInfo* AngleIncrementInfoFactory_getAt(AngleIncrementInfoFactory* t
 void AngleIncrementInfoFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AngleIncrementInfoFactory_register(void);
+
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MATH_ANGLEINCREMENTINFOFACTORY_H

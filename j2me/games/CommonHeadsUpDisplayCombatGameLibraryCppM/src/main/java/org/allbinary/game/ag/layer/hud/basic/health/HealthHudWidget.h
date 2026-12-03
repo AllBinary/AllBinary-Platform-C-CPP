@@ -104,6 +104,7 @@ public: HealthHudWidget(Animation* animationInterface, Health* healthInterface, 
 
     public: void paintThreed(Graphics* graphics);
 
+
 };
 
             

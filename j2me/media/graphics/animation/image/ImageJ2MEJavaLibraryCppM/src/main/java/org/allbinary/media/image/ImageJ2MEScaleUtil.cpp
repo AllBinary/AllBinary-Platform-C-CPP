@@ -73,7 +73,6 @@ ImageJ2MEScaleUtil* ImageJ2MEScaleUtil::instance = ImageJ2MEScaleUtil::instance_
                         
                         
                         return ImageJ2MEScaleUtil::instance;
-    
 }
 
 
@@ -90,7 +89,7 @@ ImageJ2MEScaleUtil::ImageJ2MEScaleUtil(){
 
 
 
-
+        
                         for (
     int32_t index = images.size();--index >= 0; )
         {
@@ -105,7 +104,6 @@ scaledImages[index]= this->scale(images[index], width, height);
                         
                         
                         return scaledImages;
-    
 }
 
 
@@ -144,7 +142,7 @@ image->getRGB(originalData, 0, image->getWidth(), 0, 0, image->getWidth(), image
 
 
 
-
+        
                         for (
     int32_t index = height;--index >= 0; )
         {
@@ -153,7 +151,7 @@ dy= (index *heightRatioFactor)>>3;
 
 
 
-
+        
                         for (
     int32_t index2 = width;--index2 >= 0; )
         {
@@ -175,7 +173,6 @@ scaledData[scaledIndex--]= originalData[(sourceWidth *dy) +dx];
                         
                         
                         return scaledImage;
-    
 }
 
 

@@ -23,6 +23,7 @@ void NullRunnable_register(void) {
     }
     registered = true;
     java_register_class("NullRunnable", "ARunnable");
+    java_register_method("NullRunnable", "<new>", (void*) NullRunnable_new);
 }
 
 

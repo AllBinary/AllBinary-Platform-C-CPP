@@ -48,7 +48,7 @@
         
 
 OpenGLBitmap::OpenGLBitmap(Object* bitmap){
-this->bitmap= bitmap;
+this->bitmap= JavaBoxes::toObject(bitmap);
     
 }
 

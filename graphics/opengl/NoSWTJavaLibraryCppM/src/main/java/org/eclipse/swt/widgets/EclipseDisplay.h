@@ -18,14 +18,12 @@
 
 
 
-        #ifndef ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_CPP
-        #define ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_CPP
+        #ifndef ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_H
+        #define ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_H
 
-        #ifndef JAVA_COMPLETE_TYPES
-        #define JAVA_COMPLETE_TYPES
-        #endif
         
-        #include "org/eclipse/swt/widgets/Display.h"
+        #pragma push_macro("JAVA_COMPLETE_TYPES")
+        #undef JAVA_COMPLETE_TYPES
         
 
             #include <cstdint>
@@ -55,14 +53,30 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+                                
+        #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
-Display::Display() {
-        }
         
-    auto Display::sleep() -> void{
-}
+class EclipseDisplay
+            : public virtual Object
+         {
 
 
+            
+    public: EclipseDisplay();
+        
+    public: void sleep();
+
+};
+
+            
 
 
-        #endif //ORG_ECLIPSE_SWT_WIDGETS_DISPLAY_CPP
+        #endif //ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_H
+
+        
+        #if defined(JAVA_COMPLETE_TYPES) && !defined(ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_H_COMPLETE)
+        #define ORG_ECLIPSE_SWT_WIDGETS_ECLIPSEDISPLAY_H_COMPLETE
+        
+        #endif
+    

@@ -53,9 +53,21 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGenerator.h") && __has_include("CustomMapGenerator.h")
+#include "CustomMapGenerator.h"
+#else
 class CustomMapGenerator;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h") && __has_include("CustomMapGeneratorBase.h")
+#include "CustomMapGeneratorBase.h"
+#else
 class CustomMapGeneratorBase;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMap.h") && __has_include("RaceTrackGeographicMap.h")
+#include "RaceTrackGeographicMap.h"
+#else
 class RaceTrackGeographicMap;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -70,6 +82,7 @@ class CustomMapGeneratorFactory: public CustomMapGeneratorBaseFactory {
                 //@Throws(Exception.constructor)
             
     public: CustomMapGeneratorBase* create(RaceTrackGeographicMap* raceTrackGeographicMap);
+
 
 };
 

@@ -126,6 +126,7 @@ void GameCommandsFactory_register(void) {
     }
     registered = true;
     java_register_class("GameCommandsFactory", nullptr);
+    java_register_method("GameCommandsFactory", "<new>", (void*) GameCommandsFactory_new);
 }
 
 static void GameCommandsFactory_initFields(GameCommandsFactory* this) {

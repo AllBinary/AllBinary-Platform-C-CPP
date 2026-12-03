@@ -26,6 +26,7 @@ void ModelViewProjection_register(void) {
     }
     registered = true;
     java_register_class("ModelViewProjection", nullptr);
+    java_register_method("ModelViewProjection", "<new>", (void*) ModelViewProjection_new);
     java_register_method("ModelViewProjection", "get", (void*) ModelViewProjection_get);
 }
 

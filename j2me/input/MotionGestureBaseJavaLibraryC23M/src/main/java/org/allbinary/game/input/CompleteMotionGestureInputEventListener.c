@@ -23,6 +23,7 @@ void CompleteMotionGestureInputEventListener_register(void) {
     }
     registered = true;
     java_register_class("CompleteMotionGestureInputEventListener", nullptr);
+    java_register_method("CompleteMotionGestureInputEventListener", "<new>", (void*) CompleteMotionGestureInputEventListener_new);
     java_register_method("CompleteMotionGestureInputEventListener", "onEvent", (void*) CompleteMotionGestureInputEventListener_onEvent);
     java_register_method("CompleteMotionGestureInputEventListener", "onCompleteMotionGestureInputEvent", (void*) CompleteMotionGestureInputEventListener_onCompleteMotionGestureInputEvent);
 }

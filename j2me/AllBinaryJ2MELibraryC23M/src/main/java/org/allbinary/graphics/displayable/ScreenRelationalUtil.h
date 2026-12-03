@@ -40,4 +40,5 @@ void ScreenRelationalUtil_staticInit(void);
 void ScreenRelationalUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREENRELATIONALUTIL_H

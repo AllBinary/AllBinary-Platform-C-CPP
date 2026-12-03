@@ -60,7 +60,11 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Life;
+        #if !__has_include("org/allbinary/game/ag/life/Life.h") && __has_include("Life.h")
+#include "Life.h"
+#else
+class Life;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -87,6 +91,7 @@ public: HealthIncludingLifeBar(AllBinaryLayer* layerInterface, Life* life, Healt
     public: void paint(Graphics* graphics);
 
     public: void paintThreed(Graphics* graphics);
+
 
 };
 

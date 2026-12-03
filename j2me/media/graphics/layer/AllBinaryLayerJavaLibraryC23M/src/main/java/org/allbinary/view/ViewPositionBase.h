@@ -81,4 +81,5 @@ void ViewPositionBase_staticInit(void);
 void ViewPositionBase_register(void);
 
 
+
 #endif // ORG_ALLBINARY_VIEW_VIEWPOSITIONBASE_H

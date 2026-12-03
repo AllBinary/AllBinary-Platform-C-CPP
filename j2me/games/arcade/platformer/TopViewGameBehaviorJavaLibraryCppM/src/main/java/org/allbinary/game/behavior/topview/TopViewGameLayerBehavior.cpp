@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/behavior/topview/InitialJumpBehavior.h"
+        #if __has_include("org/allbinary/game/behavior/topview/InitialJumpBehavior.h")
+#include "org/allbinary/game/behavior/topview/InitialJumpBehavior.h"
+#elif __has_include("InitialJumpBehavior.h")
+#include "InitialJumpBehavior.h"
+#endif
 
 
 TopViewGameLayerBehavior::TopViewGameLayerBehavior(int32_t maxGravityActionIndex){

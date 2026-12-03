@@ -24,6 +24,7 @@ void Visitor_register(void) {
     }
     registered = true;
     java_register_class("Visitor", nullptr);
+    java_register_method("Visitor", "<new>", (void*) Visitor_new);
     java_register_method("Visitor", "visit", (void*) Visitor_visit);
 }
 
@@ -44,7 +45,7 @@ Visitor* Visitor_new(void) {
 
 
 void* Visitor_visit(Visitor* this, void* anyType) {
-        return this->nullUtil->NULL_OBJECT;
+        return JAVA_BOX(this->nullUtil->NULL_OBJECT);
 }
 
 

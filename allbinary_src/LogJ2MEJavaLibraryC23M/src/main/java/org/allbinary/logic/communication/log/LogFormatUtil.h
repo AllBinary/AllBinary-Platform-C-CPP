@@ -32,21 +32,6 @@ typedef struct StringUtil StringUtil;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct TimeStampUtil TimeStampUtil;
-#if __has_include("org/allbinary/logic/NullUtil.h")
-#include "org/allbinary/logic/NullUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/java/exception/ExceptionUtil.h")
-#include "org/allbinary/logic/java/exception/ExceptionUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringUtil.h")
-#include "org/allbinary/logic/string/StringUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
-#if __has_include("org/allbinary/time/TimeStampUtil.h")
-#include "org/allbinary/time/TimeStampUtil.h"
-#endif
 
 //ActualPlatform
 typedef struct LogFormatUtil LogFormatUtil;
@@ -85,6 +70,22 @@ const char* LogFormatUtil_getO(LogFormatUtil* this, void* exception);
 void LogFormatUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LogFormatUtil_register(void);
+
+#if __has_include("org/allbinary/logic/NullUtil.h")
+#include "org/allbinary/logic/NullUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/java/exception/ExceptionUtil.h")
+#include "org/allbinary/logic/java/exception/ExceptionUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
+#if __has_include("org/allbinary/time/TimeStampUtil.h")
+#include "org/allbinary/time/TimeStampUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H

@@ -41,6 +41,7 @@ void TextItemUserIdentifierVisitor_register(void) {
     }
     registered = true;
     java_register_class("TextItemUserIdentifierVisitor", "Visitor");
+    java_register_method("TextItemUserIdentifierVisitor", "<new>", (void*) TextItemUserIdentifierVisitor_new);
     java_register_method("TextItemUserIdentifierVisitor", "visit", (void*) TextItemUserIdentifierVisitor_visit);
     java_register_method("TextItemUserIdentifierVisitor", "isLetter", (void*) TextItemUserIdentifierVisitor_isLetter);
 }

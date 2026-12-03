@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct CommonStrings CommonStrings;
 typedef struct LogFormatUtil LogFormatUtil;
-#if __has_include("org/allbinary/logic/communication/log/LogFormatUtil.h")
-#include "org/allbinary/logic/communication/log/LogFormatUtil.h"
-#endif
 
 typedef struct Log Log;
 struct Log {
@@ -60,6 +57,10 @@ const char* Log_toString(Log* this);
 void Log_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Log_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogFormatUtil.h")
+#include "org/allbinary/logic/communication/log/LogFormatUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOG_H

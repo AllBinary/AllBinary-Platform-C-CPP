@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AbPath;
+        #if !__has_include("org/allbinary/logic/io/path/AbPath.h") && __has_include("AbPath.h")
+#include "AbPath.h"
+#else
+class AbPath;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

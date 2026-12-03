@@ -24,6 +24,7 @@ void GameYouLoseSound_register(void) {
     }
     registered = true;
     java_register_class("GameYouLoseSound", "CompositeSound");
+    java_register_method("GameYouLoseSound", "<new>", (void*) GameYouLoseSound_new);
 }
 
 

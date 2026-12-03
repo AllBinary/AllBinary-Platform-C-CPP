@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/special/SpecialAnimationInterface.h"
+        #if __has_include("org/allbinary/animation/special/SpecialAnimationInterface.h")
+#include "org/allbinary/animation/special/SpecialAnimationInterface.h"
+#elif __has_include("SpecialAnimationInterface.h")
+#include "SpecialAnimationInterface.h"
+#endif
 
 auto SpecialAnimation::NULL_SPECIAL_ANIMATION_owner() -> SpecialAnimation* { static std::unique_ptr<SpecialAnimation> value(new SpecialAnimation(new IndexedAnimationBehavior(1, 250))); return value.get(); }
 SpecialAnimation* SpecialAnimation::NULL_SPECIAL_ANIMATION = SpecialAnimation::NULL_SPECIAL_ANIMATION_owner();
@@ -74,7 +78,6 @@ SpecialAnimation* SpecialAnimation::NULL_SPECIAL_ANIMATION = SpecialAnimation::N
                         
                         
                         return SpecialAnimation::NULL_SPECIAL_ANIMATION;
-    
 }
 
 
@@ -109,7 +112,6 @@ indexedAnimationBehavior->loopIndex++;
                         
                         
                         return false;
-    
 }
 
 

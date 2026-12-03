@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct CachePolicy CachePolicy;
 #include "java/lang/Long.h"
-#if __has_include("org/allbinary/logic/util/cache/CachePolicy.h")
-#include "org/allbinary/logic/util/cache/CachePolicy.h"
-#endif
 
 typedef struct CachePolicyFactory CachePolicyFactory;
 struct CachePolicyFactory {
@@ -51,6 +48,10 @@ CachePolicyFactory* CachePolicyFactory_getInstance(void);
 void CachePolicyFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CachePolicyFactory_register(void);
+
+#if __has_include("org/allbinary/logic/util/cache/CachePolicy.h")
+#include "org/allbinary/logic/util/cache/CachePolicy.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEPOLICYFACTORY_H

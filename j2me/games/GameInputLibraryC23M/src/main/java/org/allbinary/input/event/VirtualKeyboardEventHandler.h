@@ -33,9 +33,6 @@ typedef struct EventListenerInterface EventListenerInterface;
 typedef struct BasicEventHandler BasicEventHandler;
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
 #include "java/lang/Thread.h"
-#if __has_include("org/allbinary/input/event/VirtualKeyboardEvent.h")
-#include "org/allbinary/input/event/VirtualKeyboardEvent.h"
-#endif
 
 typedef struct VirtualKeyboardEventHandler VirtualKeyboardEventHandler;
 struct VirtualKeyboardEventHandler {
@@ -92,6 +89,10 @@ void VirtualKeyboardEventHandler_close(VirtualKeyboardEventHandler* this);
 void VirtualKeyboardEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VirtualKeyboardEventHandler_register(void);
+
+#if __has_include("org/allbinary/input/event/VirtualKeyboardEvent.h")
+#include "org/allbinary/input/event/VirtualKeyboardEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_EVENT_VIRTUALKEYBOARDEVENTHANDLER_H

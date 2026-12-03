@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct LayerInterfaceFactoryInterface LayerInterfaceFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CostLayerInterfaceFactoryInterface CostLayerInterfaceFactoryInterface;
 struct CostLayerInterfaceFactoryInterface {
@@ -42,3 +46,13 @@ static inline int32_t CostLayerInterfaceFactoryInterface_getCost(void* this) {
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_COSTLAYERINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_COSTLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_COSTLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_COSTLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

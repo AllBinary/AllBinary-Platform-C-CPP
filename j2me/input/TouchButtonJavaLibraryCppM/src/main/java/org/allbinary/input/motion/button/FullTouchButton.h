@@ -59,8 +59,16 @@ class Rectangle;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/input/motion/button/TouchButton.h"
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonInput.h") && __has_include("TouchButtonInput.h")
+#include "TouchButtonInput.h"
+#else
 class TouchButtonInput;
+#endif
+#if !__has_include("org/allbinary/input/motion/button/TouchButtonResource.h") && __has_include("TouchButtonResource.h")
+#include "TouchButtonResource.h"
+#else
 class TouchButtonResource;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -75,6 +83,7 @@ class FullTouchButton: public TouchButton {
 public: FullTouchButton(TouchButtonInput* touchButtonInput, Animation* animationInterface, Animation* hintAnimationInterface, Rectangle* rawRectangle, CellPosition* cellPosition, int32_t xBorder, int32_t yBorder);
 
     /*protected*/ public: void updateRectangle();
+
 
 };
 

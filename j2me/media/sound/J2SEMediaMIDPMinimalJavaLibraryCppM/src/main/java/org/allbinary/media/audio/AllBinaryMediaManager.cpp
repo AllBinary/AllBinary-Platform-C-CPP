@@ -104,10 +104,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Sounds.h"
+        #if __has_include("org/allbinary/media/audio/Sounds.h")
+#include "org/allbinary/media/audio/Sounds.h"
+#elif __has_include("Sounds.h")
+#include "Sounds.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
 #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#elif __has_include("SoundsFactoryInterface.h")
+#include "SoundsFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#elif __has_include("NoPlayer.h")
+#include "NoPlayer.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PCClipWavPlayer.h")
 #include "org/allbinary/media/audio/PCClipWavPlayer.h"
+#elif __has_include("PCClipWavPlayer.h")
+#include "PCClipWavPlayer.h"
+#endif
 //J2SEMediaMIDPMinimalJavaLibrary
 
 AllBinaryMediaManager::AllBinaryMediaManager(){
@@ -122,7 +138,6 @@ AllBinaryMediaManager::AllBinaryMediaManager(){
                         
                         
                         return false;
-    
 }
 
 
@@ -138,7 +153,6 @@ AllBinaryMediaManager::AllBinaryMediaManager(){
                         
                         
                         return true;
-    
 }
 
 
@@ -186,7 +200,6 @@ TsUtil::getInstance()->gc();
                         
                         
                         return AllBinaryMediaManager::createPlayerFromInputStream(new ByteArrayInputStream(NullUtil::getInstance()->NULL_BYTE_ARRAY), AudioContentTypeDataFactory::getInstance()->MIME_AUDIO_TONE->getName());;
-    
 
                                     }
                                 
@@ -209,7 +222,6 @@ TsUtil::getInstance()->gc();
                         
                         
                         return new PCClipWavPlayer(bufferedInputStream);
-    
 
                 //: 
 } catch(Exception& e) 
@@ -229,7 +241,6 @@ logUtil->put(commonString->EXCEPTION, AllBinaryMediaManager::THIS, CREATE_PLAYER
                         
                         
                         return NoPlayer::NO_PLAYER;
-    
 }
 
 
@@ -243,7 +254,6 @@ logUtil->put(commonString->EXCEPTION, AllBinaryMediaManager::THIS, CREATE_PLAYER
                         
                         
                         return NoPlayer::NO_PLAYER;
-    
 
                         }
                             
@@ -281,7 +291,6 @@ logUtil->put(commonString->EXCEPTION, AllBinaryMediaManager::THIS, CREATE_PLAYER
                         
                         
                         return true;
-    
 }
 
 

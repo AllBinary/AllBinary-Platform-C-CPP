@@ -41,4 +41,5 @@ static inline void GameInitializationInterface_initMethod(void* this, AbeClientI
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONINTERFACE_H

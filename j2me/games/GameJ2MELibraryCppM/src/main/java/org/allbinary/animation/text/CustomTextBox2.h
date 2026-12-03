@@ -65,6 +65,7 @@ class CustomTextBox2: public CustomTextBox {
 
 public: CustomTextBox2(CommandListener* cmdListener, std::string label, std::string text, int32_t maxSize, int32_t constraints, Font* font, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor);
 
+
 };
 
             

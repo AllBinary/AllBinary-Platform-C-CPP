@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ShakeEvent ShakeEvent;
-#if __has_include("org/allbinary/animation/transition/shake/ShakeEvent.h")
-#include "org/allbinary/animation/transition/shake/ShakeEvent.h"
-#endif
 
 typedef struct ShakeEventFactory ShakeEventFactory;
 struct ShakeEventFactory {
@@ -49,6 +46,10 @@ void ShakeEventFactory_initMethod(ShakeEventFactory* this);
 void ShakeEventFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ShakeEventFactory_register(void);
+
+#if __has_include("org/allbinary/animation/transition/shake/ShakeEvent.h")
+#include "org/allbinary/animation/transition/shake/ShakeEvent.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_SHAKEEVENTFACTORY_H

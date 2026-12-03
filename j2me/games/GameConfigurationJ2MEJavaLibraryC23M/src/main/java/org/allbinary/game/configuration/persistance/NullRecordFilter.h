@@ -45,4 +45,5 @@ void NullRecordFilter_staticInit(void);
 void NullRecordFilter_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_NULLRECORDFILTER_H

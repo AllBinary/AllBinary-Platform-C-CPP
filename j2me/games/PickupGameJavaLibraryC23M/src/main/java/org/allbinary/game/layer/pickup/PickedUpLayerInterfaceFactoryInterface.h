@@ -51,6 +51,7 @@ static inline Animation* PickedUpLayerInterfaceFactoryInterface_getAnimationInte
     return ((__typeof__(((PickedUpLayerInterfaceFactoryInterface*) nullptr)->getAnimationInterface)) java_method_of(this, "getAnimationInterface"))(this);
 }
 
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif

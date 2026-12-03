@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+        #if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
+#include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#elif __has_include("OpenGLObject3dProcessor.h")
+#include "OpenGLObject3dProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderComposite.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+#elif __has_include("ShaderComposite.h")
+#include "ShaderComposite.h"
+#endif
 
 
 UniformLightColorOpenGLProcessor::UniformLightColorOpenGLProcessor(ShaderComposite* shaderComposite, int32_t handleIndex){

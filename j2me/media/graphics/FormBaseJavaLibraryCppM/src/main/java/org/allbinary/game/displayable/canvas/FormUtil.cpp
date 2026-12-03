@@ -81,7 +81,6 @@ FormUtil* FormUtil::instance = FormUtil::instance_owner();
                         
                         
                         return FormUtil::instance;
-    
 }
 
 
@@ -102,7 +101,6 @@ FormUtil* FormUtil::instance = FormUtil::instance_owner();
                         
                         
                         return rectangle;
-    
 }
 
 

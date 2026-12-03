@@ -43,4 +43,5 @@ void ShakeEvent_staticInit(void);
 void ShakeEvent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_SHAKEEVENT_H

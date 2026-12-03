@@ -75,8 +75,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/destroy/event/DestroyedEvent.h"
+        #if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEvent.h")
+#include "org/allbinary/game/combat/destroy/event/DestroyedEvent.h"
+#elif __has_include("DestroyedEvent.h")
+#include "DestroyedEvent.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h")
 #include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
+#elif __has_include("DestroyedEventListenerInterface.h")
+#include "DestroyedEventListenerInterface.h"
+#endif
 
 auto DestroyedEventHandler::instance_owner() -> DestroyedEventHandler* { static std::unique_ptr<DestroyedEventHandler> value(new DestroyedEventHandler()); return value.get(); }
 DestroyedEventHandler* DestroyedEventHandler::instance = DestroyedEventHandler::instance_owner();
@@ -90,7 +98,6 @@ DestroyedEventHandler* DestroyedEventHandler::instance = DestroyedEventHandler::
                         
                         
                         return DestroyedEventHandler::instance;
-    
 }
 
 
@@ -135,7 +142,7 @@ BasicEventHandler::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = this->list->size();--index >= 0; )
         {

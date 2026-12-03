@@ -75,7 +75,6 @@ AbPathData* AbPathData::instance = AbPathData::instance_owner();
                         
                         
                         return AbPathData::instance;
-    
 }
 
 
@@ -101,7 +100,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return  -1;
-    
 
                                     }
                                 
@@ -116,7 +114,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return  -1;
-    
 
                                     }
                                 
@@ -127,7 +124,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return indexOfFileExtensionDelmiter;
-    
 }
 
 
@@ -154,7 +150,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return extension;
-    
 }
 
 
@@ -181,7 +176,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return extension;
-    
 }
 
 
@@ -209,7 +203,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return path;
-    
 
                                     }
                                 
@@ -227,7 +220,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return this->getNameFromPath(categoryName);;
-    
 
                                     }
                                 
@@ -242,7 +234,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return categoryName;
-    
 
                         }
                             
@@ -273,7 +264,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 
                                     }
                                 
@@ -288,7 +278,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return this->removeNameFromPath(JavaString::substring(path, 0, endIndex -1));;
-    
 
                                     }
                                 
@@ -303,7 +292,6 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         
                         
                         return pathWithoutName;
-    
 
                         }
                             

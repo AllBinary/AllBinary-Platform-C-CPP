@@ -91,4 +91,5 @@ void CurrentlyPressedTouchButtonSingletonDebug_staticInit(void);
 void CurrentlyPressedTouchButtonSingletonDebug_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_CURRENTLYPRESSEDTOUCHBUTTONSINGLETONDEBUG_H

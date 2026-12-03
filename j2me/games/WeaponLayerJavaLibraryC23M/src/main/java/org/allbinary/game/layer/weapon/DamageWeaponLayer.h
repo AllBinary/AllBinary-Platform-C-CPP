@@ -495,4 +495,5 @@ void DamageWeaponLayer_staticInit(void);
 void DamageWeaponLayer_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_DAMAGEWEAPONLAYER_H

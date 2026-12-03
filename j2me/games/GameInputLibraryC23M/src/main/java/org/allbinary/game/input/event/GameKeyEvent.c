@@ -83,7 +83,7 @@ GameKeyEvent* GameKeyEvent_new(void* anyType, int32_t sourceId, int32_t original
 
 
 void GameKeyEvent_initMethod(GameKeyEvent* this, void* anyType) {
-        AllBinaryEventObject_setSource(this, anyType);
+        AllBinaryEventObject_setSource((void*) this, anyType);
 }
 
 

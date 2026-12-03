@@ -22,6 +22,7 @@ void AbPathUtil_register(void) {
     }
     registered = true;
     java_register_class("AbPathUtil", nullptr);
+    java_register_method("AbPathUtil", "<new>", (void*) AbPathUtil_new);
 }
 
 static void AbPathUtil_initFields(AbPathUtil* this) {

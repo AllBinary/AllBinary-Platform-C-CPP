@@ -38,6 +38,7 @@ void GamePerformanceInitUpdatePaintable_register(void) {
     }
     registered = true;
     java_register_class("GamePerformanceInitUpdatePaintable", "InitUpdatePaintable");
+    java_register_method("GamePerformanceInitUpdatePaintable", "<new>", (void*) GamePerformanceInitUpdatePaintable_new);
     java_register_method("GamePerformanceInitUpdatePaintable", "updateMeasurement", (void*) GamePerformanceInitUpdatePaintable_updateMeasurement);
     java_register_method("GamePerformanceInitUpdatePaintable", "init", (void*) GamePerformanceInitUpdatePaintable_initMethod);
     java_register_method("GamePerformanceInitUpdatePaintable", "update", (void*) GamePerformanceInitUpdatePaintable_update);

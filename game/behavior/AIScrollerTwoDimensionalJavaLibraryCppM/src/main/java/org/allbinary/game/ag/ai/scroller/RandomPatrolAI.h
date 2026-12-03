@@ -80,6 +80,7 @@ public: RandomPatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer*
 
     /*protected*/ public: void nextDirection();
 
+
 };
 
             

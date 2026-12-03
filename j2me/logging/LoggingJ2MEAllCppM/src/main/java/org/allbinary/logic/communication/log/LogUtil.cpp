@@ -70,8 +70,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/communication/log/LogFormatUtil.h"
+        #if __has_include("org/allbinary/logic/communication/log/LogFormatUtil.h")
+#include "org/allbinary/logic/communication/log/LogFormatUtil.h"
+#elif __has_include("LogFormatUtil.h")
+#include "LogFormatUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/Log.h")
 #include "org/allbinary/logic/communication/log/Log.h"
+#elif __has_include("Log.h")
+#include "Log.h"
+#endif
 //ActualPlatform
 auto LogUtil::instance_owner() -> LogUtil* { static std::unique_ptr<LogUtil> value(new LogUtil()); return value.get(); }
 LogUtil* LogUtil::instance = LogUtil::instance_owner();
@@ -84,7 +92,6 @@ LogUtil* LogUtil::instance = LogUtil::instance_owner();
                         
                         
                         return LogUtil::instance;
-    
 }
 
 

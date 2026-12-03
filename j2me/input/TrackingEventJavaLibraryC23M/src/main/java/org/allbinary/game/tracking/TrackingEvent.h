@@ -29,9 +29,6 @@ typedef struct TrackingEventHandler TrackingEventHandler;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct StringMaker StringMaker;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 
 typedef struct TrackingEvent TrackingEvent;
@@ -65,6 +62,10 @@ const char* TrackingEvent_toString(TrackingEvent* this);
 void TrackingEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TrackingEvent_register(void);
+
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"

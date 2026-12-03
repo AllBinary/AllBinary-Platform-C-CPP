@@ -40,19 +40,19 @@
         
             #include "java/lang/Exception.h"
         
-#include <org/eclipse/swt/SWT.h>
+#include <org/eclipse/swt/EclipseSWT.h>
 
       
-#include <org/eclipse/swt/widgets/Canvas.h>
+#include <org/eclipse/swt/widgets/EclipseCanvas.h>
 
       
-#include <org/eclipse/swt/widgets/Composite.h>
+#include <org/eclipse/swt/widgets/EclipseComposite.h>
 
       
-#include <org/eclipse/swt/graphics/GC.h>
+#include <org/eclipse/swt/graphics/EclipseGC.h>
 
       
-#include <org/eclipse/swt/graphics/ImageData.h>
+#include <org/eclipse/swt/graphics/EclipseImageData.h>
 
       
 #include <org/allbinary/logic/communication/log/LogUtil.h>
@@ -70,19 +70,22 @@
 #include <org/allbinary/string/CommonLabels.h>
 
       
-#include <org/eclipse/swt/events/PaintEvent.h>
+#include <org/eclipse/swt/events/EclipsePaintEvent.h>
 
       
-#include <org/eclipse/swt/events/PaintListener.h>
+#include <org/eclipse/swt/events/EclipsePaintListener.h>
 
       
-#include <org/eclipse/swt/graphics/Transform.h>
+#include <org/eclipse/swt/graphics/EclipseTransform.h>
 
       
-#include <org/eclipse/swt/widgets/Display.h>
+#include <org/eclipse/swt/widgets/EclipseDisplay.h>
 
       
 #include <org/microemu/app/BareMain.h>
+
+      
+#include <org/eclipse/swt/graphics/EclipseImage.h>
 
       
 
@@ -103,8 +106,7 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/image/Image.h"
-
+        
 auto ImageUtil::instance_owner() -> ImageUtil* { static std::unique_ptr<ImageUtil> value(new ImageUtil()); return value.get(); }
 ImageUtil* ImageUtil::instance = ImageUtil::instance_owner();
 
@@ -116,7 +118,6 @@ ImageUtil* ImageUtil::instance = ImageUtil::instance_owner();
                         
                         
                         return ImageUtil::instance;
-    
 }
 
 
@@ -136,9 +137,9 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CO
 }
 
 
-    auto ImageUtil::create(int32_t width, int32_t height) -> org::eclipse::swt::graphics::Image*{
+    auto ImageUtil::create(int32_t width, int32_t height) -> EclipseImage*{
 
-    Display* display = BareMain::shell->getDisplay();;
+    EclipseDisplay* display = BareMain::shell->getDisplay();;
     
 
 
@@ -146,30 +147,29 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CO
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new org::eclipse::swt::graphics::Image(display, width, height);
-    
+                        return new EclipseImage(display, width, height);
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto ImageUtil::createBufferedImage(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray, int32_t percent, bool scale) -> std::vector<org::eclipse::swt::graphics::Image*>{
+    auto ImageUtil::createBufferedImage(std::vector<EclipseImage*> bufferedImageArray, int32_t percent, bool scale) -> std::vector<EclipseImage*>{
 
     int32_t size = bufferedImageArray.size();;
     
 
-    std::vector<org::eclipse::swt::graphics::Image*> scaledBufferedImageArray = std::vector<org::eclipse::swt::graphics::Image*>(size);;
+    std::vector<EclipseImage*> scaledBufferedImageArray = std::vector<EclipseImage*>(size);;
     
 
-    org::eclipse::swt::graphics::Image* bufferedImage;;
+    EclipseImage* bufferedImage;;
     
 
-    ImageData* imageData;;
+    EclipseImageData* imageData;;
     
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -194,29 +194,28 @@ scaledBufferedImageArray[index]= this->createBufferedImage5(bufferedImage, newWi
                         
                         
                         return scaledBufferedImageArray;
-    
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto ImageUtil::createBufferedImage2(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray, float percent, bool scale) -> std::vector<org::eclipse::swt::graphics::Image*>{
+    auto ImageUtil::createBufferedImage2(std::vector<EclipseImage*> bufferedImageArray, float percent, bool scale) -> std::vector<EclipseImage*>{
 
     int32_t size = bufferedImageArray.size();;
     
 
-    std::vector<org::eclipse::swt::graphics::Image*> scaledBufferedImageArray = std::vector<org::eclipse::swt::graphics::Image*>(size);;
+    std::vector<EclipseImage*> scaledBufferedImageArray = std::vector<EclipseImage*>(size);;
     
 
-    org::eclipse::swt::graphics::Image* bufferedImage;;
+    EclipseImage* bufferedImage;;
     
 
-    ImageData* imageData;;
+    EclipseImageData* imageData;;
     
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -241,23 +240,22 @@ scaledBufferedImageArray[index]= this->createBufferedImage5(bufferedImage, newWi
                         
                         
                         return scaledBufferedImageArray;
-    
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto ImageUtil::createBufferedImage3(std::vector<org::eclipse::swt::graphics::Image*> bufferedImageArray, int32_t width, int32_t height, bool scale) -> std::vector<org::eclipse::swt::graphics::Image*>{
+    auto ImageUtil::createBufferedImage3(std::vector<EclipseImage*> bufferedImageArray, int32_t width, int32_t height, bool scale) -> std::vector<EclipseImage*>{
 
     int32_t size = bufferedImageArray.size();;
     
 
-    std::vector<org::eclipse::swt::graphics::Image*> scaledBufferedImageArray = std::vector<org::eclipse::swt::graphics::Image*>(size);;
+    std::vector<EclipseImage*> scaledBufferedImageArray = std::vector<EclipseImage*>(size);;
     
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -272,13 +270,12 @@ scaledBufferedImageArray[index]= this->createBufferedImage5(bufferedImageArray[i
                         
                         
                         return scaledBufferedImageArray;
-    
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto ImageUtil::createBufferedImage4(org::eclipse::swt::graphics::Image* bufferedImage, int32_t newWidth, int32_t newHeight) -> org::eclipse::swt::graphics::Image*{
+    auto ImageUtil::createBufferedImage4(EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight) -> EclipseImage*{
 
 
 
@@ -286,13 +283,12 @@ scaledBufferedImageArray[index]= this->createBufferedImage5(bufferedImageArray[i
                         
                         
                         return this->createBufferedImage5(bufferedImage, newWidth, newHeight, true);;
-    
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto ImageUtil::createBufferedImage5(org::eclipse::swt::graphics::Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale) -> org::eclipse::swt::graphics::Image*{
+    auto ImageUtil::createBufferedImage5(EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale) -> EclipseImage*{
 
 
 
@@ -300,15 +296,14 @@ scaledBufferedImageArray[index]= this->createBufferedImage5(bufferedImageArray[i
                         
                         
                         return this->createBufferedImage6(bufferedImage, newWidth, newHeight, scale, false);;
-    
 }
 
 
                 //@Throws(Exception.constructor)
             
-    auto ImageUtil::createBufferedImage6(org::eclipse::swt::graphics::Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate) -> org::eclipse::swt::graphics::Image*{
+    auto ImageUtil::createBufferedImage6(EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate) -> EclipseImage*{
 
-    ImageData* imageData = bufferedImage->getImageData();;
+    EclipseImageData* imageData = bufferedImage->getImageData();;
     
 
     float width = imageData->width;;
@@ -367,13 +362,13 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Translate d
                                     }
                                 
 
-    org::eclipse::swt::graphics::Image* newBufferedImage = new org::eclipse::swt::graphics::Image(BareMain::shell->getDisplay(), newWidth, newHeight);;
+    EclipseImage* newBufferedImage = new EclipseImage(BareMain::shell->getDisplay(), newWidth, newHeight);;
     
 
-    GC* gc = new GC(newBufferedImage);;
+    EclipseGC* gc = new EclipseGC(newBufferedImage);;
     
 
-    Transform* affineTransform = new Transform(gc->getDevice());;
+    EclipseTransform* affineTransform = new EclipseTransform(gc->getDevice());;
     
 affineTransform->scale(ratioX, ratioY);
     
@@ -381,9 +376,9 @@ affineTransform->translate(dx, dy);
     
 gc->setTransform(affineTransform);
     
-gc->setAntialias(SWT::ON);
+gc->setAntialias(EclipseSWT::ON);
     
-gc->setInterpolation(SWT::HIGH);
+gc->setInterpolation(EclipseSWT::HIGH);
     
 gc->drawImage(bufferedImage, 0, 0, bufferedImage->getBounds()->width, bufferedImage->getBounds()->height, 0, 0, newWidth, newHeight);
     
@@ -396,18 +391,17 @@ gc->dispose();
                         
                         
                         return newBufferedImage;
-    
 }
 
 
-    auto ImageUtil::drawTransformedImage(org::eclipse::swt::graphics::Image* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height) -> Canvas*{
+    auto ImageUtil::drawTransformedImage(EclipseImage* image, EclipseComposite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height) -> EclipseCanvas*{
 
-    Canvas* imageCanvas = new Canvas(parent, SWT::NONE);;
+    EclipseCanvas* imageCanvas = new EclipseCanvas(parent, EclipseSWT::NONE);;
     
 imageCanvas->addPaintListener([&]() {
     static thread_local ImageUtil* anonymousOuter0 = nullptr;
     anonymousOuter0 = this;
-    static thread_local org::eclipse::swt::graphics::Image* anonymous0_image{};
+    static thread_local EclipseImage* anonymous0_image{};
     anonymous0_image = image;
     static thread_local int32_t anonymous0_dx{};
     anonymous0_dx = dx;
@@ -417,28 +411,28 @@ imageCanvas->addPaintListener([&]() {
     anonymous0_width = width;
     static thread_local int32_t anonymous0_height{};
     anonymous0_height = height;
-    class Anonymous0 : public PaintListener {
+    class Anonymous0 : public EclipsePaintListener {
     public:
-    using PaintListener::PaintListener;
+    using EclipsePaintListener::EclipsePaintListener;
     ImageUtil* outer = anonymousOuter0;
-    org::eclipse::swt::graphics::Image* image = anonymous0_image;
+    EclipseImage* image = anonymous0_image;
     int32_t dx = anonymous0_dx;
     int32_t dy = anonymous0_dy;
     int32_t width = anonymous0_width;
     int32_t height = anonymous0_height;
 
-    public: void paintControl(PaintEvent* event){
+    public: void paintControl(EclipsePaintEvent* event){
 
-    GC* gc = event->gc;;
+    EclipseGC* gc = event->gc;;
     
 
-    Transform* affineTransform = new Transform(gc->getDevice());;
+    EclipseTransform* affineTransform = new EclipseTransform(gc->getDevice());;
     
 affineTransform->translate(dx, dy);
     
-gc->setAntialias(SWT::ON);
+gc->setAntialias(EclipseSWT::ON);
     
-gc->setInterpolation(SWT::HIGH);
+gc->setInterpolation(EclipseSWT::HIGH);
     
 gc->drawImage(image, 0, 0, image->getBounds()->width, image->getBounds()->height, 0, 0, width, height);
     
@@ -455,11 +449,10 @@ gc->drawImage(image, 0, 0, image->getBounds()->width, image->getBounds()->height
                         
                         
                         return imageCanvas;
-    
 }
 
 
-    auto ImageUtil::toString(org::eclipse::swt::graphics::Image* bufferedImage) -> std::string{
+    auto ImageUtil::toString(EclipseImage* bufferedImage) -> std::string{
 
     CommonLabels* commonLabels = CommonLabels::getInstance();;
     
@@ -467,7 +460,7 @@ gc->drawImage(image, 0, 0, image->getBounds()->width, image->getBounds()->height
     StringMaker* stringBuffer = new StringMaker();;
     
 
-    ImageData* imageData = bufferedImage->getImageData();;
+    EclipseImageData* imageData = bufferedImage->getImageData();;
     
 stringBuffer->append(" org.eclipse.swt.graphics.Image: ");
     
@@ -490,7 +483,6 @@ stringBuffer->appendint(imageData->type);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

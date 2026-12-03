@@ -81,6 +81,7 @@ class BasicInputMappingHelpPaintable: public HelpPaintable {
 
     private: std::string get(BasicArrayList* keyList);
 
+
 };
 
             

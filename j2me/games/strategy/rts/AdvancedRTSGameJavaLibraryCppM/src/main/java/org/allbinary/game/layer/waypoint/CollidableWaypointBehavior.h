@@ -76,6 +76,7 @@ public: CollidableWaypointBehavior(bool collidable);
             
     public: void collideInterface(CollidableCompositeLayer* ownerLayer, CollidableInterfaceCompositeInterface* collidableInterface);
 
+
 };
 
             

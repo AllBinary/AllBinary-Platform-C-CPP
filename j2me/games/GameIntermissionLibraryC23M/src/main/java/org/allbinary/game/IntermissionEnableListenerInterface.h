@@ -39,4 +39,5 @@ static inline void IntermissionEnableListenerInterface_notifyIntermission(void* 
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_INTERMISSIONENABLELISTENERINTERFACE_H

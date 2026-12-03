@@ -61,10 +61,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#elif __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"
+#elif __has_include("BasicAnimationInterfaceFactoryInterface.h")
+#include "BasicAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
+#elif __has_include("NullAnimationFactory.h")
+#include "NullAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 
 BaseAnimationInterfaceFactoryInterfaceComposite::BaseAnimationInterfaceFactoryInterfaceComposite(std::vector<BasicAnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray){
@@ -83,7 +99,6 @@ this->basicAnimationInterfaceFactoryInterfaceArray= basicAnimationInterfaceFacto
                         
                         
                         return NullAnimationFactory::getFactoryInstance()->getInstance(0);;
-    
 }
 
 
@@ -95,7 +110,6 @@ this->basicAnimationInterfaceFactoryInterfaceArray= basicAnimationInterfaceFacto
                         
                         
                         return this->basicAnimationInterfaceFactoryInterfaceArray;
-    
 }
 
 

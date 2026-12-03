@@ -23,6 +23,7 @@ void PoolTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("PoolTypeFactory", nullptr);
+    java_register_method("PoolTypeFactory", "<new>", (void*) PoolTypeFactory_new);
 }
 
 static void PoolTypeFactory_initFields(PoolTypeFactory* this) {

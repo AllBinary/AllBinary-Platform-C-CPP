@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct NoDecimalTrigTable NoDecimalTrigTable;
-#if __has_include("org/allbinary/math/NoDecimalTrigTable.h")
-#include "org/allbinary/math/NoDecimalTrigTable.h"
-#endif
 
 typedef struct AxisMathVectorUtil AxisMathVectorUtil;
 struct AxisMathVectorUtil {
@@ -50,6 +47,10 @@ int64_t AxisMathVectorUtil_calculateZ(AxisMathVectorUtil* this, int64_t magnitud
 void AxisMathVectorUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AxisMathVectorUtil_register(void);
+
+#if __has_include("org/allbinary/math/NoDecimalTrigTable.h")
+#include "org/allbinary/math/NoDecimalTrigTable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_MATH_VECTOR_AXISMATHVECTORUTIL_H

@@ -39,4 +39,5 @@ static inline int64_t TimeFiredInterface_getLastFireTime(void* this) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_TIMEFIREDINTERFACE_H

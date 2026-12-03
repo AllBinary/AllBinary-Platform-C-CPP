@@ -53,7 +53,11 @@ class PathFindingNodeCostInfoData;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellTypeFactory.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h") && __has_include("RaceTrackGeographicMapCellType.h")
+#include "RaceTrackGeographicMapCellType.h"
+#else
 class RaceTrackGeographicMapCellType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +71,7 @@ class EmptyRaceRaceTrackGeographicMapCellTypeFactory: public RaceTrackGeographic
     public: static EmptyRaceRaceTrackGeographicMapCellTypeFactory* getInstance();
 
 private: EmptyRaceRaceTrackGeographicMapCellTypeFactory();
+
 
 };
 

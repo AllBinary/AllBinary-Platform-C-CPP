@@ -40,7 +40,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/device/OpenGLESGraphics.h"
+        #if __has_include("org/allbinary/device/OpenGLESGraphics.h")
+#include "org/allbinary/device/OpenGLESGraphics.h"
+#elif __has_include("OpenGLESGraphics.h")
+#include "OpenGLESGraphics.h"
+#endif
 
 
 OpenGLESNullGraphicsFactory::OpenGLESNullGraphicsFactory() {
@@ -56,7 +60,6 @@ OpenGLESGraphics* OpenGLESNullGraphicsFactory::instance = OpenGLESNullGraphicsFa
                         
                         
                         return OpenGLESNullGraphicsFactory::instance;
-    
 }
 
 

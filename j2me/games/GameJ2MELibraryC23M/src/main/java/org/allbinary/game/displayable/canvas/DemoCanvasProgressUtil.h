@@ -49,4 +49,5 @@ void DemoCanvasProgressUtil_staticInit(void);
 void DemoCanvasProgressUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOCANVASPROGRESSUTIL_H

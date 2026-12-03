@@ -57,4 +57,5 @@ void GraphicsFeature_staticInit(void);
 void GraphicsFeature_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GRAPHICSFEATURE_H

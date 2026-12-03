@@ -86,7 +86,6 @@ this->layer= layer;
                         
                         
                         return this->layer->getXP() +RelativeRelationship::getX();
-    
 }
 
 
@@ -98,7 +97,6 @@ this->layer= layer;
                         
                         
                         return this->layer->getYP() +RelativeRelationship::getY();
-    
 }
 
 
@@ -110,7 +108,6 @@ this->layer= layer;
                         
                         
                         return this->layer->getZP() +RelativeRelationship::getZ();
-    
 }
 
 

@@ -78,9 +78,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h"
+        #if __has_include("org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h")
+#include "org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h"
+#elif __has_include("HealLayerCircularStaticPool.h")
+#include "HealLayerCircularStaticPool.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/HealLayerFactory.h")
 #include "org/allbinary/game/ag/layer/pickup/health/HealLayerFactory.h"
+#elif __has_include("HealLayerFactory.h")
+#include "HealLayerFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/HealthResources.h")
 #include "org/allbinary/game/ag/layer/pickup/health/HealthResources.h"
+#elif __has_include("HealthResources.h")
+#include "HealthResources.h"
+#endif
 
 PickedUpLayerInterfaceFactoryInterface* HealPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
@@ -110,7 +122,6 @@ HealPickedUpLayerInterfaceFactory::HealPickedUpLayerInterfaceFactory() : PickedU
                         
                         
                         return 1;
-    
 }
 
 
@@ -122,7 +133,6 @@ HealPickedUpLayerInterfaceFactory::HealPickedUpLayerInterfaceFactory() : PickedU
                         
                         
                         return HealPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface;
-    
 }
 
 

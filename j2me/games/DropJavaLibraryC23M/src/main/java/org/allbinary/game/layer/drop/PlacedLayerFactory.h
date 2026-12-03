@@ -15,12 +15,6 @@ typedef struct AllBinaryLayerFactoryInterface AllBinaryLayerFactoryInterface;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
-#include "org/allbinary/util/BasicArrayListUtil.h"
-#endif
 
 typedef struct PlacedLayerFactory PlacedLayerFactory;
 struct PlacedLayerFactory {
@@ -48,6 +42,13 @@ void PlacedLayerFactory_add(PlacedLayerFactory* this, AllBinaryLayerFactoryInter
 void PlacedLayerFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlacedLayerFactory_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListUtil.h")
+#include "org/allbinary/util/BasicArrayListUtil.h"
+#endif
 
 #if __has_include("org/allbinary/layer/AllBinaryLayerFactoryInterface.h")
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"

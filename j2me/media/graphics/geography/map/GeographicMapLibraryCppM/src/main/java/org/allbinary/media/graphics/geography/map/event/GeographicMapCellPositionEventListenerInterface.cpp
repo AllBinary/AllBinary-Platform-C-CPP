@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h")
+#include "org/allbinary/media/graphics/geography/map/event/GeographicMapCellPositionEvent.h"
+#elif __has_include("GeographicMapCellPositionEvent.h")
+#include "GeographicMapCellPositionEvent.h"
+#endif
 
 //Interface - declared in the header
 

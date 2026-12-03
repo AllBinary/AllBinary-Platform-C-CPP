@@ -57,7 +57,7 @@ TrackingEvent* TrackingEvent_new(void* allBinaryLayerInterface) {
 
 
 void TrackingEvent_initMethod(TrackingEvent* this, void* anyType) {
-        AllBinaryEventObject_setSource(this, anyType);
+        AllBinaryEventObject_setSource((void*) this, anyType);
 }
 
 

@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct GPoint GPoint;
 typedef struct PointFactory PointFactory;
-#if __has_include("org/allbinary/graphics/GPoint.h")
-#include "org/allbinary/graphics/GPoint.h"
-#endif
 
 typedef struct Line Line;
 struct Line {
@@ -64,6 +61,10 @@ void Line_setP2(Line* this, GPoint* p2);
 void Line_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Line_register(void);
+
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_LINE_H

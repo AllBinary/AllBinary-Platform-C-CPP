@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+#elif __has_include("PathFindingNodeCostInfoFactoryBase.h")
+#include "PathFindingNodeCostInfoFactoryBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h"
+#elif __has_include("PathFindingNodeCostInfo.h")
+#include "PathFindingNodeCostInfo.h"
+#endif
 
 
 PathFindingNodeCostInfoFactory::PathFindingNodeCostInfoFactory(int32_t max){
@@ -118,7 +126,6 @@ pathFindingNodeCostInfo->setCalculatedTotalCost();
                         
                         
                         return pathFindingNodeCostInfo;
-    
 }
 
 
@@ -130,7 +137,6 @@ pathFindingNodeCostInfo->setCalculatedTotalCost();
                         
                         
                         return this->pathFindingNodeCostInfoAdjacencyList[geographicMapCellPosition->getId()][goingToFromGeographicMapCellPosition->getId()];
-    
 }
 
 
@@ -142,7 +148,6 @@ pathFindingNodeCostInfo->setCalculatedTotalCost();
                         
                         
                         return this->getInstance(comingFromGeographicMapCellPosition, geographicMapCellPosition)->totalCostP;
-    
 }
 
 

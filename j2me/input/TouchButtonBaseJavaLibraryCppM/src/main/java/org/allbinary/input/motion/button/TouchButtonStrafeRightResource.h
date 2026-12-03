@@ -64,6 +64,7 @@ class TouchButtonStrafeRightResource: public TouchButtonResource {
 
 private: TouchButtonStrafeRightResource();
 
+
 };
 
             

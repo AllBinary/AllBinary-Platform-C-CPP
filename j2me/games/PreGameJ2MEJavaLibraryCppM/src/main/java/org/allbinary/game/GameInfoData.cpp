@@ -66,7 +66,6 @@ GameInfoData* GameInfoData::instance = GameInfoData::instance_owner();
                         
                         
                         return GameInfoData::instance;
-    
 }
 
 

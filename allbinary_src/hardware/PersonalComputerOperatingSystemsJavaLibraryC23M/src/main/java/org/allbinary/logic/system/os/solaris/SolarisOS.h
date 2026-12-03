@@ -74,4 +74,5 @@ void SolarisOS_staticInit(void);
 void SolarisOS_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_OS_SOLARIS_SOLARISOS_H

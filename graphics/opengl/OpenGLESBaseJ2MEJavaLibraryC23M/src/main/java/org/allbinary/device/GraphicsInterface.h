@@ -41,4 +41,5 @@ static inline void GraphicsInterface_setFontDebug(void* this, Font* font, FontDe
 }
 
 
+
 #endif // ORG_ALLBINARY_DEVICE_GRAPHICSINTERFACE_H

@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
+        #if __has_include("org/allbinary/game/layer/capital/event/CapitalEvent.h")
+#include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
+#elif __has_include("CapitalEvent.h")
+#include "CapitalEvent.h"
+#endif
 
 //Interface - declared in the header
 

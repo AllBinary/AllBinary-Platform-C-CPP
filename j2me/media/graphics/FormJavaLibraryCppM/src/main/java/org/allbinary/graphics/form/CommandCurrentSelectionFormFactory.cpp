@@ -73,10 +73,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/ScrollSelectionFormNoneFactory.h"
+        #if __has_include("org/allbinary/graphics/form/ScrollSelectionFormNoneFactory.h")
+#include "org/allbinary/graphics/form/ScrollSelectionFormNoneFactory.h"
+#elif __has_include("ScrollSelectionFormNoneFactory.h")
+#include "ScrollSelectionFormNoneFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/CommandCurrentSelectionForm.h")
 #include "org/allbinary/graphics/form/CommandCurrentSelectionForm.h"
+#elif __has_include("CommandCurrentSelectionForm.h")
+#include "CommandCurrentSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#elif __has_include("ScrollSelectionForm.h")
+#include "ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#elif __has_include("FormType.h")
+#include "FormType.h"
+#endif
 
 
 CommandCurrentSelectionFormFactory::CommandCurrentSelectionFormFactory() {
@@ -101,7 +117,6 @@ scrollSelectionForm->init(rectangle, formType);
                         
                         
                         return scrollSelectionForm;
-    
 
                                     }
                                 
@@ -113,7 +128,6 @@ scrollSelectionForm->init(rectangle, formType);
                         
                         
                         return ScrollSelectionFormNoneFactory::getInstance();;
-    
 
                         }
                             

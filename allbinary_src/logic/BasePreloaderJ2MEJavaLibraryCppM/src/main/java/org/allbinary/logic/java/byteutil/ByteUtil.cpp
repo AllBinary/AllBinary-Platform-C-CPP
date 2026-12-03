@@ -68,7 +68,6 @@ ByteUtil* ByteUtil::instance = ByteUtil::instance_owner();
                         
                         
                         return ByteUtil::instance;
-    
 }
 
 
@@ -107,7 +106,6 @@ index++;
                         
                         
                         return bytes;
-    
 }
 
 
@@ -137,7 +135,6 @@ index++;
                         
                         
                         return bytes;
-    
 }
 
 
@@ -184,7 +181,6 @@ index++;
                         
                         
                         return this->xor_(array, mask);;
-    
 }
 
 
@@ -200,7 +196,6 @@ index++;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -214,7 +209,7 @@ index++;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -229,7 +224,6 @@ index++;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -242,7 +236,6 @@ index++;
                         
                         
                         return true;
-    
 }
 
 
@@ -264,7 +257,6 @@ stats[3]= oldByteArray.size();
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -282,7 +274,7 @@ stats[1]= 0;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -297,7 +289,6 @@ stats[1]= 0;
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -312,7 +303,6 @@ stats[1]++;
                         
                         
                         return true;
-    
 }
 
 

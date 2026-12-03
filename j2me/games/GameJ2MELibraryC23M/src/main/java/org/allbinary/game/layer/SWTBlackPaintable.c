@@ -26,6 +26,7 @@ void SWTBlackPaintable_register(void) {
     }
     registered = true;
     java_register_class("SWTBlackPaintable", "Paintable");
+    java_register_method("SWTBlackPaintable", "<new>", (void*) SWTBlackPaintable_new);
     java_register_method("SWTBlackPaintable", "paint", (void*) SWTBlackPaintable_paint);
 }
 

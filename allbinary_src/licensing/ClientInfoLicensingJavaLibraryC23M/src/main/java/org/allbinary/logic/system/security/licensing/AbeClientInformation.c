@@ -64,17 +64,17 @@ AbeClientInformation* AbeClientInformation_new(const char* name, const char* ver
 
 void AbeClientInformation_initMethod(AbeClientInformation* this) {
         JAVA_TRY {
-            ClientInformation_setOperatingSystemInterface(this, OperatingSystemFactory_getOperatingSystemInstance(OperatingSystemFactory_getInstance()));
+            ClientInformation_setOperatingSystemInterface((void*) this, OperatingSystemFactory_getOperatingSystemInstance(OperatingSystemFactory_getInstance()));
             LicenseInitInfo* licenseInitInfo = LicenseInitInfoUtil_read(LicenseInitInfoUtil_getInstance());
-            ClientInformation_setLicenseId(this, LicenseInitInfo_getLicenseId(licenseInitInfo));
-            ClientInformation_setLicenseServers(this, LicenseInitInfo_getServerList(licenseInitInfo));
+            ClientInformation_setLicenseId((void*) this, LicenseInitInfo_getLicenseId(licenseInitInfo));
+            ClientInformation_setLicenseServers((void*) this, LicenseInitInfo_getServerList(licenseInitInfo));
             StringValidationUtil* stringValidationUtil = StringValidationUtil_getInstance();
-            if (StringValidationUtil_isEmpty(stringValidationUtil, ClientInformation_getLicenseId(this))) {
+            if (StringValidationUtil_isEmpty(stringValidationUtil, ClientInformation_getLicenseId((void*) this))) {
                 const char* NONE = "No License Id";
-                ClientInformation_setLicenseId(this, NONE);
+                ClientInformation_setLicenseId((void*) this, NONE);
             }
             CommonStrings* commonStrings = CommonStrings_getInstance();
-            PreLogUtil_put(java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Special Name: "), ClientInformation_getSpecialName(this))), this, commonStrings->CONSTRUCTOR);
+            PreLogUtil_put(java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Special Name: "), ClientInformation_getSpecialName((void*) this))), this, commonStrings->CONSTRUCTOR);
         } JAVA_CATCH(Exception, e) {
             LogUtil* logUtil = LogUtil_getInstance();
             CommonStrings* commonStrings = CommonStrings_getInstance();

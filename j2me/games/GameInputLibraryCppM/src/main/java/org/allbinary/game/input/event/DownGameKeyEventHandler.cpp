@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h"
+        #if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h"
+#elif __has_include("DownGameKeyEventHandlerBase.h")
+#include "DownGameKeyEventHandlerBase.h"
+#endif
 
 auto DownGameKeyEventHandler::instance_owner() -> DownGameKeyEventHandler* { static std::unique_ptr<DownGameKeyEventHandler> value(new DownGameKeyEventHandler()); return value.get(); }
 DownGameKeyEventHandler* DownGameKeyEventHandler::instance = DownGameKeyEventHandler::instance_owner();
@@ -77,7 +81,6 @@ std::vector<DownGameKeyEventHandlerBase*> DownGameKeyEventHandler::instanceArray
                         
                         
                         return DownGameKeyEventHandler::instance;
-    
 }
 
 
@@ -92,7 +95,6 @@ std::vector<DownGameKeyEventHandlerBase*> DownGameKeyEventHandler::instanceArray
                         
                         
                         return DownGameKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -104,7 +106,6 @@ std::vector<DownGameKeyEventHandlerBase*> DownGameKeyEventHandler::instanceArray
                         
                         
                         return DownGameKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -118,7 +119,7 @@ DownGameKeyEventHandlerBase::removeAllListeners();
 
 
 
-
+        
                         for (
     int32_t index = DownGameKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -135,7 +136,7 @@ DownGameKeyEventHandlerBase::removeListenerSingleThreaded(eventListenerInterface
 
 
 
-
+        
                         for (
     int32_t index = DownGameKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -153,7 +154,7 @@ DownGameKeyEventHandlerBase::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = DownGameKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {

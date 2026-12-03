@@ -27,12 +27,6 @@
 #include "allbinary_java.h"
 typedef struct DamageableBaseBehavior DamageableBaseBehavior;
 typedef struct DestroyableBaseBehavior DestroyableBaseBehavior;
-#if __has_include("org/allbinary/game/combat/damage/DamageableBaseBehavior.h")
-#include "org/allbinary/game/combat/damage/DamageableBaseBehavior.h"
-#endif
-#if __has_include("org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h")
-#include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
-#endif
 
 typedef struct CombatBaseBehavior CombatBaseBehavior;
 struct CombatBaseBehavior {
@@ -60,6 +54,13 @@ void CombatBaseBehavior_setReadyForExplosion(CombatBaseBehavior* this, bool read
 void CombatBaseBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CombatBaseBehavior_register(void);
+
+#if __has_include("org/allbinary/game/combat/damage/DamageableBaseBehavior.h")
+#include "org/allbinary/game/combat/damage/DamageableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h")
+#include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
+#endif
 
 #if __has_include("org/allbinary/game/combat/damage/DamageableBaseBehavior.h")
 #include "org/allbinary/game/combat/damage/DamageableBaseBehavior.h"

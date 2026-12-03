@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#elif __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#endif
 
 
 GeographicMapCellTypeFactory::GeographicMapCellTypeFactory() : logUtil(LogUtil::getInstance()), geographicMapCellTypeArray(std::vector<GeographicMapCellType*>(512)) {
@@ -77,7 +81,6 @@ GeographicMapCellTypeFactory* GeographicMapCellTypeFactory::instance = Geographi
                         
                         
                         return GeographicMapCellTypeFactory::instance;
-    
 }
 
 
@@ -89,7 +92,6 @@ GeographicMapCellTypeFactory* GeographicMapCellTypeFactory::instance = Geographi
                         
                         
                         return this->geographicMapCellTypeArray[type];
-    
 }
 
 
@@ -101,7 +103,6 @@ GeographicMapCellTypeFactory* GeographicMapCellTypeFactory::instance = Geographi
                         
                         
                         return this->geographicMapCellTypeArray;
-    
 }
 
 

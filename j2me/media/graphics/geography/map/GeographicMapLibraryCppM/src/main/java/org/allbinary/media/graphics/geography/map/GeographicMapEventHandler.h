@@ -82,6 +82,8 @@ private: GeographicMapEventHandler();
 
     public: void fireEvent();
 
+
+    public: using BasicEventHandler::fireEvent;
 };
 
             

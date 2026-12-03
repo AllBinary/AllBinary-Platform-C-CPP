@@ -20,6 +20,7 @@ void PrimitiveArrayToString_register(void) {
     }
     registered = true;
     java_register_class("PrimitiveArrayToString", nullptr);
+    java_register_method("PrimitiveArrayToString", "<new>", (void*) PrimitiveArrayToString_new);
 }
 
 void PrimitiveArrayToString_init(PrimitiveArrayToString* this) {

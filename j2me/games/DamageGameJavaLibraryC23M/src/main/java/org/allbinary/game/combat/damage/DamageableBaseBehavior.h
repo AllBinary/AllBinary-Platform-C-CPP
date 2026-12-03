@@ -50,4 +50,5 @@ void DamageableBaseBehavior_staticInit(void);
 void DamageableBaseBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEBASEBEHAVIOR_H

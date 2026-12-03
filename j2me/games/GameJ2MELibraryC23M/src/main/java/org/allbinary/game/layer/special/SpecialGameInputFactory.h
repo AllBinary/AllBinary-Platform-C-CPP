@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct SpecialGameInput SpecialGameInput;
-#if __has_include("org/allbinary/game/layer/special/SpecialGameInput.h")
-#include "org/allbinary/game/layer/special/SpecialGameInput.h"
-#endif
 
 typedef struct SpecialGameInputFactory SpecialGameInputFactory;
 struct SpecialGameInputFactory {
@@ -43,6 +40,10 @@ void SpecialGameInputFactory_init(SpecialGameInputFactory* this);
 void SpecialGameInputFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SpecialGameInputFactory_register(void);
+
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInput.h")
+#include "org/allbinary/game/layer/special/SpecialGameInput.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALGAMEINPUTFACTORY_H

@@ -22,6 +22,7 @@ void SoundThreadPool_register(void) {
     }
     registered = true;
     java_register_class("SoundThreadPool", nullptr);
+    java_register_method("SoundThreadPool", "<new>", (void*) SoundThreadPool_new);
 }
 
 void SoundThreadPool_init(SoundThreadPool* this) {

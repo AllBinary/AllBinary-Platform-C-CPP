@@ -74,7 +74,6 @@ NullRecordComparator* NullRecordComparator::NULL_RECORD_COMPARATOR = NullRecordC
                         
                         
                         return 0;
-    
 }
 
 

@@ -35,4 +35,5 @@ struct HardwareFactoryInterface {
 void HardwareFactoryInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREFACTORYINTERFACE_H

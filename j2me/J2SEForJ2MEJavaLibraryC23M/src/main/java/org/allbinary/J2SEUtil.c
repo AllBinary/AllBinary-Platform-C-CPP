@@ -24,6 +24,7 @@ void J2SEUtil_register(void) {
     }
     registered = true;
     java_register_class("J2SEUtil", nullptr);
+    java_register_method("J2SEUtil", "<new>", (void*) J2SEUtil_new);
     java_register_method("J2SEUtil", "getHashMapAsArray", (void*) J2SEUtil_getHashMapAsArray);
     java_register_method("J2SEUtil", "getMapAsArray", (void*) J2SEUtil_getMapAsArray);
     java_register_method("J2SEUtil", "getSetAsArray", (void*) J2SEUtil_getSetAsArray);
@@ -46,13 +47,13 @@ J2SEUtil* J2SEUtil_getInstance(void) {
 
 
 void** J2SEUtil_getHashMapAsArray(J2SEUtil* this, HashMap* hashMap) {
-        void** objectArray = JAVA_CALL(HashMap_keySet(hashMap), toArray);
+        void** objectArray = Set_toArray(HashMap_keySet(hashMap));
         return objectArray;
 }
 
 
 void** J2SEUtil_getMapAsArray(J2SEUtil* this, Map* map) {
-        void** objectArray = JAVA_CALL(Map_keySet(map), toArray);
+        void** objectArray = Set_toArray(Map_keySet(map));
         return objectArray;
 }
 

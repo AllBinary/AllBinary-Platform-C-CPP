@@ -27,6 +27,7 @@ void OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_register(void) 
     }
     registered = true;
     java_register_class("OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer", "LayerProcessor");
+    java_register_method("OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer", "<new>", (void*) OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_new);
     java_register_method("OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer", "processAt", (void*) OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_processAt);
     java_register_method("OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer", "isProcessorLayer", (void*) OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_isProcessorLayer);
 }
@@ -49,7 +50,7 @@ void OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer_processAt(Optim
         CollidableCompositeLayer* collidableInterfaceCompositeInterface = ((CollidableCompositeLayer*) layerInterface);
         CollidableBaseBehavior* collidableBase = CollidableCompositeLayer_getCollidableInferface(collidableInterfaceCompositeInterface);
         if (CollidableBaseBehavior_isCollidable(collidableBase, collidableInterfaceCompositeInterface)) {
-            LayerManager* layerManager = LayerProcessor_getLayerManager(this);
+            LayerManager* layerManager = LayerProcessor_getLayerManager((void*) this);
             int32_t size = LayerManager_getSize(layerManager);
             CollidableCompositeLayer* collidableInterfaceCompositeInterface2 = nullptr;
             CollidableBaseBehavior* collidableBase2 = nullptr;

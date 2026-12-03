@@ -194,4 +194,5 @@ void AdjustedSpriteIndexedAnimation_staticInit(void);
 void AdjustedSpriteIndexedAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ADJUSTEDSPRITEINDEXEDANIMATION_H

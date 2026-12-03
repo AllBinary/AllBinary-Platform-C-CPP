@@ -24,6 +24,7 @@ void PointsUtil_register(void) {
     }
     registered = true;
     java_register_class("PointsUtil", nullptr);
+    java_register_method("PointsUtil", "<new>", (void*) PointsUtil_new);
     java_register_method("PointsUtil", "adjustXY", (void*) PointsUtil_adjustXY);
     java_register_method("PointsUtil", "adjust", (void*) PointsUtil_adjust3);
     java_register_method("PointsUtil", "adjust@3", (void*) PointsUtil_adjust3);

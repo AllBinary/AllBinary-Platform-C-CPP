@@ -21,6 +21,7 @@ void CommonStrings_register(void) {
     }
     registered = true;
     java_register_class("CommonStrings", nullptr);
+    java_register_method("CommonStrings", "<new>", (void*) CommonStrings_new);
 }
 
 static void CommonStrings_initFields(CommonStrings* this) {

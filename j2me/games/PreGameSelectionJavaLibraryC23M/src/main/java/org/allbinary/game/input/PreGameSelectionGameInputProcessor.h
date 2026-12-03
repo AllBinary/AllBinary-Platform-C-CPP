@@ -47,30 +47,13 @@ typedef struct SelectSound SelectSound;
 typedef struct ABRunnable ABRunnable;
 typedef struct ThreadObjectUtil ThreadObjectUtil;
 typedef struct TimeDelayHelper TimeDelayHelper;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/Processor.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
-#if __has_include("org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h")
-#include "org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h"
-#endif
-#if __has_include("org/allbinary/game/state/GameState.h")
-#include "org/allbinary/game/state/GameState.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/thread/ABRunnable.h")
-#include "org/allbinary/thread/ABRunnable.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/game/input/GameInputProcessorInterface.h"
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
-#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
-#include "org/allbinary/game/input/PlayerGameInput.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PreGameSelectionRunnable PreGameSelectionRunnable;
 typedef struct PreGameSelectionGameInputProcessor PreGameSelectionGameInputProcessor;
@@ -112,9 +95,72 @@ PlayerGameInput* PreGameSelectionGameInputProcessor_getPlayerGameInput(PreGameSe
 void PreGameSelectionGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PreGameSelectionGameInputProcessor_register(void);
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
+
+typedef struct PreGameSelectionRunnable PreGameSelectionRunnable;
+struct PreGameSelectionRunnable {
+    ABRunnable base;
+    PreGameSelectionGameInputProcessor* inputProcessor;
+    void* outer_this;
+};
+
+
+PreGameSelectionRunnable* PreGameSelectionRunnable_new(PreGameSelectionGameInputProcessor* inputProcessor);
+    
+void PreGameSelectionRunnable_init(PreGameSelectionRunnable* this, PreGameSelectionGameInputProcessor* inputProcessor);
+    
+void PreGameSelectionRunnable_run(PreGameSelectionRunnable* this);
+#define PreGameSelectionRunnable_new1 PreGameSelectionRunnable_new
+#define PreGameSelectionRunnable_init1 PreGameSelectionRunnable_init
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void PreGameSelectionRunnable_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void PreGameSelectionRunnable_register(void);
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_PREGAMESELECTIONGAMEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_PREGAMESELECTIONGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_PREGAMESELECTIONGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#endif
+#include "org/allbinary/canvas/Processor.h"
+#include "org/allbinary/game/input/GameInputProcessorInterface.h"
+#include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h")
+#include "org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/state/GameState.h")
+#include "org/allbinary/game/state/GameState.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
 
 #if __has_include("org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h")
 #include "org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_PREGAMESELECTIONGAMEINPUTPROCESSOR_H
+#endif // ORG_ALLBINARY_GAME_INPUT_PREGAMESELECTIONGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

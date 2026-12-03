@@ -90,7 +90,6 @@ GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEvent(s
                         
                         
                         return 0;
-    
 }
 
 
@@ -112,7 +111,6 @@ this->gameKeyEvent= gameKeyEvent;
                         
                         
                         return this->gameKeyEvent;
-    
 }
 
 
@@ -130,7 +128,6 @@ this->gameKey= gameKey;
                         
                         
                         return this->gameKey;
-    
 }
 
 

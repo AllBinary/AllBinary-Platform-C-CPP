@@ -40,7 +40,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
+#include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
+#elif __has_include("OpenGLProcessor.h")
+#include "OpenGLProcessor.h"
+#endif
 
 
 NullOpenGLProcessorFactory::NullOpenGLProcessorFactory() {
@@ -56,7 +60,6 @@ OpenGLProcessor* NullOpenGLProcessorFactory::instance = NullOpenGLProcessorFacto
                         
                         
                         return NullOpenGLProcessorFactory::instance;
-    
 }
 
 

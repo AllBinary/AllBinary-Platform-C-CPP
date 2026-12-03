@@ -82,13 +82,41 @@ class GeographicMapCompositeInterface;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/PlayerGameInput.h"
+#if !__has_include("org/allbinary/game/input/InputFactory.h") && __has_include("InputFactory.h")
+#include "InputFactory.h"
+#else
 class InputFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessor.h") && __has_include("GameInputProcessor.h")
+#include "GameInputProcessor.h"
+#else
 class GameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h") && __has_include("SelectRTSLayerVisitorFactoryInterface.h")
+#include "SelectRTSLayerVisitorFactoryInterface.h"
+#else
 class SelectRTSLayerVisitorFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/game/input/RTSPlayerGameInput.h") && __has_include("RTSPlayerGameInput.h")
+#include "RTSPlayerGameInput.h"
+#else
 class RTSPlayerGameInput;
+#endif
+#if !__has_include("org/allbinary/game/input/SelectedRTSLayersPlayerUpgradeGameInputProcessor.h") && __has_include("SelectedRTSLayersPlayerUpgradeGameInputProcessor.h")
+#include "SelectedRTSLayersPlayerUpgradeGameInputProcessor.h"
+#else
 class SelectedRTSLayersPlayerUpgradeGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/SelectedRTSLayersPlayerDowngradeGameInputProcessor.h") && __has_include("SelectedRTSLayersPlayerDowngradeGameInputProcessor.h")
+#include "SelectedRTSLayersPlayerDowngradeGameInputProcessor.h"
+#else
 class SelectedRTSLayersPlayerDowngradeGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/input/GameInputProcessorUtil.h") && __has_include("GameInputProcessorUtil.h")
+#include "GameInputProcessorUtil.h"
+#else
 class GameInputProcessorUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -163,6 +191,7 @@ public: SelectedRTSLayersPlayerGameInput(RTSLayerInfoPaintable* towerInfoPaintab
     public: BasicArrayList* getPaintSelectedRTSLayersList();
 
     public: BasicArrayList* getPreSelectedRTSLayersList();
+
 
 };
 

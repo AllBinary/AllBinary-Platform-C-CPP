@@ -86,4 +86,5 @@ void MotionJ2MEDefaultGameInputMapping_staticInit(void);
 void MotionJ2MEDefaultGameInputMapping_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_INPUT_MOTIONJ2MEDEFAULTGAMEINPUTMAPPING_H

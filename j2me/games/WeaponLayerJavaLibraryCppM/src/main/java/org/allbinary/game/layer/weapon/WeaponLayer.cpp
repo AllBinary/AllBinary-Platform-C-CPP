@@ -117,7 +117,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
+        #if __has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h")
+#include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
+#elif __has_include("CollidableWeaponBehavior.h")
+#include "CollidableWeaponBehavior.h"
+#endif
 
 
 WeaponLayer::WeaponLayer(std::string name, RemoteInfo* remoteInfo, int32_t multiPlayerType, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) : MultiPlayerGameLayer(remoteInfo, BasicGroupFactory::getInstance()->NONE_ARRAY, name, rectangle, viewPosition), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(0)), sourceLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER), scoreableInterface(NoScoreable::getInstance()), weaponProperties(WeaponProperties::NULL_WEAPON_PROPERTIES), collidableWeaponBehavior(CollidableWeaponBehavior::getNullInstance()){
@@ -298,7 +302,6 @@ this->totalDamage += this->weaponProperties->getDissipation();
                         
                         
                         return this->destroyed;
-    
 }
 
 
@@ -326,7 +329,6 @@ this->scoreableInterface->addPoints(GameConfigurationUtil::getInstance()->getCom
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -338,7 +340,6 @@ this->scoreableInterface->addPoints(GameConfigurationUtil::getInstance()->getCom
                         
                         
                         return false;
-    
 
                         }
                             
@@ -362,7 +363,6 @@ this->givePoints(total);
                         
                         
                         return total;
-    
 
                                     }
                                 
@@ -373,7 +373,6 @@ this->givePoints(total);
                         
                         
                         return 0;
-    
 }
 
 
@@ -402,7 +401,6 @@ DestroyedLayerProcessor::getInstance()->add(this);
                         
                         
                         return this->initDamage;
-    
 }
 
 
@@ -420,7 +418,6 @@ this->animationInterface= animationInterface;
                         
                         
                         return this->animationInterface;
-    
 }
 
 
@@ -432,7 +429,6 @@ this->animationInterface= animationInterface;
                         
                         
                         return this->initAnimationInterface;
-    
 }
 
 
@@ -450,7 +446,6 @@ this->initAnimationInterface= initAnimationInterface;
                         
                         
                         return this->destroyedAnimationInterface;
-    
 }
 
 
@@ -462,7 +457,6 @@ this->initAnimationInterface= initAnimationInterface;
                         
                         
                         return this->sourceLayerInterface;
-    
 }
 
 
@@ -498,7 +492,6 @@ this->animationInterface->paintThreedXYZ(graphics, viewPosition->getX() -this->g
                         
                         
                         return this->movement;
-    
 }
 
 
@@ -516,7 +509,6 @@ this->movement= movement;
                         
                         
                         return WeaponLayer::getStaticType();;
-    
 }
 
 
@@ -528,7 +520,6 @@ this->movement= movement;
                         
                         
                         return 0;
-    
 }
 
 
@@ -540,7 +531,6 @@ this->movement= movement;
                         
                         
                         return this->multiPlayerType;
-    
 }
 
 
@@ -558,7 +548,6 @@ this->weaponProperties= weaponProperties;
                         
                         
                         return this->weaponProperties;
-    
 }
 
 
@@ -570,7 +559,6 @@ this->weaponProperties= weaponProperties;
                         
                         
                         return true;
-    
 }
 
 

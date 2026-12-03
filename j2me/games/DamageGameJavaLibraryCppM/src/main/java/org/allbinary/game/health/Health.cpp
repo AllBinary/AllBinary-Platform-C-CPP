@@ -63,9 +63,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/health/HealthInterface.h"
+        #if __has_include("org/allbinary/game/health/HealthInterface.h")
+#include "org/allbinary/game/health/HealthInterface.h"
+#elif __has_include("HealthInterface.h")
+#include "HealthInterface.h"
+#endif
+#if __has_include("org/allbinary/game/health/NullHealthListener.h")
 #include "org/allbinary/game/health/NullHealthListener.h"
+#elif __has_include("NullHealthListener.h")
+#include "NullHealthListener.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthListenerInterface.h")
 #include "org/allbinary/game/health/HealthListenerInterface.h"
+#elif __has_include("HealthListenerInterface.h")
+#include "HealthListenerInterface.h"
+#endif
 
 auto Health::NULL_HEALTH_owner() -> Health* { static std::unique_ptr<Health> value(new Health(0)); return value.get(); }
 Health* Health::NULL_HEALTH = Health::NULL_HEALTH_owner();
@@ -118,7 +130,6 @@ this->setHealth(this->getMaxHealth());
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -130,7 +141,6 @@ this->setHealth(this->getMaxHealth());
                         
                         
                         return false;
-    
 
                         }
                             
@@ -162,7 +172,6 @@ ForcedLogUtil::log(JavaString::valueOf(stringBuffer), this);
                         
                         
                         return ;
-    
 
                                     }
                                 
@@ -186,7 +195,6 @@ this->setHealth(health);
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -198,7 +206,6 @@ this->setHealth(health);
                         
                         
                         return true;
-    
 
                         }
                             
@@ -213,7 +220,6 @@ this->setHealth(health);
                         
                         
                         return this->maxHealth;
-    
 }
 
 
@@ -270,7 +276,6 @@ this->maxHealth= maxHealth;
                         
                         
                         return this->health;
-    
 }
 
 
@@ -299,7 +304,6 @@ stringBuffer->appendint(this->maxHealth);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

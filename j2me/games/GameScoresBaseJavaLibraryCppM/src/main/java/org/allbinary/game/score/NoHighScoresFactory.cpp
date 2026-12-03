@@ -60,11 +60,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/HighScoresBase.h"
+        #if __has_include("org/allbinary/game/score/HighScoresBase.h")
+#include "org/allbinary/game/score/HighScoresBase.h"
+#elif __has_include("HighScoresBase.h")
+#include "HighScoresBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresResultsListener.h")
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
+#elif __has_include("HighScoresResultsListener.h")
+#include "HighScoresResultsListener.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBase.h")
 #include "org/allbinary/game/score/HighScoresHelperBase.h"
+#elif __has_include("HighScoresHelperBase.h")
+#include "HighScoresHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#elif __has_include("HighScoresHelperBaseInterface.h")
+#include "HighScoresHelperBaseInterface.h"
+#endif
 
 auto NoHighScoresFactory::instance_owner() -> NoHighScoresFactory* { static std::unique_ptr<NoHighScoresFactory> value(new NoHighScoresFactory()); return value.get(); }
 NoHighScoresFactory* NoHighScoresFactory::instance = NoHighScoresFactory::instance_owner();
@@ -77,7 +97,6 @@ NoHighScoresFactory* NoHighScoresFactory::instance = NoHighScoresFactory::instan
                         
                         
                         return NoHighScoresFactory::instance;
-    
 }
 
 
@@ -101,7 +120,6 @@ highScoresResultsListener->setHighScoresArray(this->NO_HIGH_SCORES);
                         
                         
                         return new HighScoresHelperBase();
-    
 }
 
 

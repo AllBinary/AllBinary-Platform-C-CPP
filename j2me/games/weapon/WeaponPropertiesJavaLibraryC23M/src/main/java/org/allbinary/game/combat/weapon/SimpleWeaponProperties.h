@@ -56,4 +56,5 @@ void SimpleWeaponProperties_staticInit(void);
 void SimpleWeaponProperties_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_COMBAT_WEAPON_SIMPLEWEAPONPROPERTIES_H

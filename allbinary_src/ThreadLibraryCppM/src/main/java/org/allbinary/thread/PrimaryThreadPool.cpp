@@ -62,7 +62,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ThreadPool.h"
+        #if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#elif __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#endif
 
 auto PrimaryThreadPool::THREAD_POOL_owner() -> ThreadPool* { static std::unique_ptr<ThreadPool> value(new ThreadPool("Primary", 1, ThreadPool::NORMAL_PRIORITY)); return value.get(); }
 ThreadPool* PrimaryThreadPool::THREAD_POOL = PrimaryThreadPool::THREAD_POOL_owner();
@@ -75,7 +79,6 @@ ThreadPool* PrimaryThreadPool::THREAD_POOL = PrimaryThreadPool::THREAD_POOL_owne
                         
                         
                         return PrimaryThreadPool::THREAD_POOL;
-    
 }
 
 

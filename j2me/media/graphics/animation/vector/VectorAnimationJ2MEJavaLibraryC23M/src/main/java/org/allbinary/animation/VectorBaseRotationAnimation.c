@@ -179,11 +179,11 @@ void VectorBaseRotationAnimation_setPoints(VectorBaseRotationAnimation* this, in
 
 
 BasicColor* VectorBaseRotationAnimation_getBasicColorP(VectorBaseRotationAnimation* this) {
-        return Animation_getBasicColorP((&this->base));
+        return Animation_getBasicColorP((void*) (&this->base));
 }
 
 
 void VectorBaseRotationAnimation_setBasicColorP(VectorBaseRotationAnimation* this, BasicColor* basicColor) {
-        Animation_setBasicColorP((&this->base), basicColor);
+        Animation_setBasicColorP((void*) (&this->base), basicColor);
 }
 

@@ -63,6 +63,7 @@ public: GameFeatureCanvas();
 
     /*protected*/ public: void paint(Graphics* graphics);
 
+
 };
 
             

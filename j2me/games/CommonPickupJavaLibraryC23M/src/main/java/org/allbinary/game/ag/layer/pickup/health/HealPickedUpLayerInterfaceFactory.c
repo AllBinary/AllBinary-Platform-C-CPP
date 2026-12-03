@@ -97,6 +97,7 @@ void HealPickedUpLayerInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("HealPickedUpLayerInterfaceFactory", "PickedUpLayerInterfaceFactory");
+    java_register_method("HealPickedUpLayerInterfaceFactory", "<new>", (void*) HealPickedUpLayerInterfaceFactory_new);
     java_register_method("HealPickedUpLayerInterfaceFactory", "getTotal", (void*) HealPickedUpLayerInterfaceFactory_getTotal);
     java_register_method("HealPickedUpLayerInterfaceFactory", "process", (void*) HealPickedUpLayerInterfaceFactory_process);
 }

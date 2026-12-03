@@ -61,7 +61,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageCreationUtil;
+        #if !__has_include("org/allbinary/media/image/ImageCreationUtil.h") && __has_include("ImageCreationUtil.h")
+#include "ImageCreationUtil.h"
+#else
+class ImageCreationUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

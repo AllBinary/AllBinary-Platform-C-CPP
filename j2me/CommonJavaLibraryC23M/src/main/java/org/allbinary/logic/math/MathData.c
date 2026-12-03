@@ -27,6 +27,7 @@ void MathData_register(void) {
     }
     registered = true;
     java_register_class("MathData", nullptr);
+    java_register_method("MathData", "<new>", (void*) MathData_new);
 }
 
 static void MathData_initFields(MathData* this) {

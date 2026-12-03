@@ -31,9 +31,6 @@ typedef struct NullPaintable NullPaintable;
 typedef struct LogUtil LogUtil;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct DemoGameBehavior DemoGameBehavior;
 struct DemoGameBehavior {
@@ -71,6 +68,10 @@ void DemoGameBehavior_setHighScore(DemoGameBehavior* this, AbeClientInformationI
 void DemoGameBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DemoGameBehavior_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOGAMEBEHAVIOR_H

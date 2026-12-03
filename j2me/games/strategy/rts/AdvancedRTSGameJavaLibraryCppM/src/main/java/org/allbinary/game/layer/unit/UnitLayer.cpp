@@ -152,7 +152,7 @@
 #include <org/allbinary/game/layer/AllBinaryTiledLayer.h>
 
       
-#include <org/allbinary/game/layer/CaptionResources.h>
+#include <org/allbinary/game/layer/LayerCaptionResources.h>
 
       
 #include <org/allbinary/game/layer/LinePathRelativeAnimation.h>
@@ -395,13 +395,25 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/unit/CollidableUnitBehavior.h"
+        #if __has_include("org/allbinary/game/layer/unit/CollidableUnitBehavior.h")
+#include "org/allbinary/game/layer/unit/CollidableUnitBehavior.h"
+#elif __has_include("CollidableUnitBehavior.h")
+#include "CollidableUnitBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitWaypointBehavior2.h")
 #include "org/allbinary/game/layer/unit/UnitWaypointBehavior2.h"
+#elif __has_include("UnitWaypointBehavior2.h")
+#include "UnitWaypointBehavior2.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/UnitWaypointBehavior.h")
 #include "org/allbinary/game/layer/unit/UnitWaypointBehavior.h"
+#elif __has_include("UnitWaypointBehavior.h")
+#include "UnitWaypointBehavior.h"
+#endif
 
 BasicArrayList* UnitLayer::partialPositionList = new BasicArrayListS(4);
 
-UnitLayer::UnitLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, std::vector<Group*> groupInterface, std::string rootName, std::string name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition) : AdvancedRTSGameLayer(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition), basicColorFactory(BasicColorFactory::getInstance()), groupCommonFactory(GroupCommonFactory::getInstance()), layerPartialCellPositionsUtil(LayerPartialCellPositionsUtil::getInstance()), layerDistanceUtil(LayerDistanceUtil::getInstance()), angleFactory(AngleFactory::getInstance()), cellPositionFactory(CellPositionFactory::getInstance()), accelerationBasicDecimal(new BasicDecimal(1600)), decelerationBasicDecimal(new BasicDecimal( -1000)), resourceAnimation(dynamic_cast<IndexedAnimation*>(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(0))), pathAnimation(NullAnimationFactory::getFactoryInstance()->getInstance(0)), captionAnimationHelper(new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(CaptionResources::getInstance()->RESOURCE)->getInstance(0),  -23,  -25, 6, 0)), rtsLogHelper(RTSLayerLogHelper::getInstance()), movementAngle(this->angleFactory->NOT_ANGLE), steeringInsideGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), sensorGeographicMapCellPositionList(new BasicArrayListD()), CAPITAL_EVENT(new CapitalEvent(this)){
+UnitLayer::UnitLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, std::vector<Group*> groupInterface, std::string rootName, std::string name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition) : AdvancedRTSGameLayer(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition), basicColorFactory(BasicColorFactory::getInstance()), groupCommonFactory(GroupCommonFactory::getInstance()), layerPartialCellPositionsUtil(LayerPartialCellPositionsUtil::getInstance()), layerDistanceUtil(LayerDistanceUtil::getInstance()), angleFactory(AngleFactory::getInstance()), cellPositionFactory(CellPositionFactory::getInstance()), accelerationBasicDecimal(new BasicDecimal(1600)), decelerationBasicDecimal(new BasicDecimal( -1000)), resourceAnimation(dynamic_cast<IndexedAnimation*>(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(0))), pathAnimation(NullAnimationFactory::getFactoryInstance()->getInstance(0)), captionAnimationHelper(new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LayerCaptionResources::getInstance()->RESOURCE)->getInstance(0),  -23,  -25, 6, 0)), rtsLogHelper(RTSLayerLogHelper::getInstance()), movementAngle(this->angleFactory->NOT_ANGLE), steeringInsideGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), sensorGeographicMapCellPositionList(new BasicArrayListD()), CAPITAL_EVENT(new CapitalEvent(this)){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -502,7 +514,7 @@ this->setWaypointBehavior(new UnitWaypointBehavior2(this, dynamic_cast<AdvancedR
     
 
     WaypointBase* waypoint = J2MEUtil::isHTML()
-                        ?       
+                        ?
                                 new MultipassNoCacheWaypoint(this, AttackSound::getInstance())
                                 :
 
@@ -626,14 +638,14 @@ this->sensorGeographicMapCellPositionList->add(currentGeographicMapCellPosition)
 
 
 
-
+        
                         for (
     int32_t index = lastColumn -1;index >= firstColumn; index--)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = lastRow -1;index2 >= firstRow; index2--)
         {
@@ -667,7 +679,6 @@ this->sensorGeographicMapCellPositionList->add(currentGeographicMapCellPosition)
                         
                         
                         return this->sensorGeographicMapCellPositionList;
-    
 }
 
 
@@ -743,7 +754,7 @@ this->rtsLogHelper->setClosestGeographicMapCellHistory(this, pathsList);
 
 
 
-
+        
                         for (
     int32_t index = pathsList->size() -1;index >= 0; index--)
         {
@@ -978,7 +989,6 @@ this->setPosition(point->getX() -this->getHalfWidth(), point->getY() -this->getH
                         
                         
                         return geographicMapCellPosition;
-    
 }
 
 
@@ -1089,7 +1099,7 @@ AdvancedRTSGameLayer::initInputProcessors();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -1252,7 +1262,6 @@ this->rtsLogHelper->turnTo(this, dx, dy, angleInfo, angle, this->movementAngle, 
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -1273,7 +1282,6 @@ this->rtsLogHelper->turnTo(this, dx, dy, angleInfo, angle, this->movementAngle, 
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -1290,7 +1298,6 @@ this->rtsLogHelper->turnTo(this, dx, dy, angleInfo, angle, this->movementAngle, 
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -1307,7 +1314,6 @@ this->rtsLogHelper->turnTo(this, dx, dy, angleInfo, angle, this->movementAngle, 
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -1324,7 +1330,6 @@ this->rtsLogHelper->turnTo(this, dx, dy, angleInfo, angle, this->movementAngle, 
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -1355,13 +1360,12 @@ this->rtsLogHelper->currentMoveEnded(this);
                         
                         
                         return true;
-    
 
                                     }
                                 
                         else {
                             
-                        if(nextUnvisitedPathGeographicMapCellPosition != SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)
+                        if((dynamic_cast<const void*>(nextUnvisitedPathGeographicMapCellPosition) != dynamic_cast<const void*>(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
                         
                                     {
                                     
@@ -1424,7 +1428,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -1441,7 +1444,6 @@ this->getGameKeyEventList()->add(gameKeyEventFactory->getInstanceForKey(this, Ca
                         
                         
                         return false;
-    
 
                         }
                             
@@ -1523,7 +1525,7 @@ this->rtsLogHelper->handle(this, this->movementAngle);
                                     
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -1638,7 +1640,7 @@ this->layerPartialCellPositionsUtil->getAllDXY(geographicMapInterface, this, sta
     GeographicMapCellPosition* cellPosition = dynamic_cast<GeographicMapCellPosition*>(DropCellPositionHistory::getInstance()->getCellPositionWithDrop(UnitLayer::getPartialpositionlist()));;
     
 
-                        if(cellPosition == this->cellPositionFactory->NONE)
+                        if((dynamic_cast<const void*>(cellPosition) == dynamic_cast<const void*>(this->cellPositionFactory->NONE)))
                         
                                     {
                                     
@@ -1779,7 +1781,6 @@ this->getUnitWaypointBehavior()->moveAwayFromBuilding(buildingLayer);
                         
                         
                         return this->vehicleProperties;
-    
 }
 
 
@@ -1812,7 +1813,6 @@ this->damageFloaters->add(damage);
                         
                         
                         return 0;
-    
 }
 
 
@@ -1899,7 +1899,6 @@ this->vibration->vibrate(this->duration *4, 0, 0);
                         
                         
                         return this->resourceLoad;
-    
 }
 
 
@@ -1974,7 +1973,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return rtsLayerHudPaintable;
-    
 }
 
 
@@ -1989,7 +1987,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return rtsLayerHudPaintable;
-    
 }
 
 
@@ -2001,7 +1998,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return 1;
-    
 }
 
 
@@ -2013,7 +2009,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return 1;
-    
 }
 
 
@@ -2025,7 +2020,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return dynamic_cast<UnitWaypointBehavior*>(this->getWaypointBehavior());
-    
 }
 
 
@@ -2037,7 +2031,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return this->trackingEvent;
-    
 }
 
 
@@ -2049,7 +2042,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return this->captionAnimationHelper;
-    
 }
 
 
@@ -2061,7 +2053,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return false;
-    
 }
 
 
@@ -2073,7 +2064,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return this->maxResourceLoad;
-    
 }
 
 
@@ -2085,7 +2075,6 @@ rtsLayerHudPaintable->setRtsLayer(this);
                         
                         
                         return UnitLayer::partialPositionList;
-    
 }
 
 

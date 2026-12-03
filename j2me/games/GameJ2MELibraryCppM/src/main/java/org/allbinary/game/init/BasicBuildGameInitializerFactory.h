@@ -53,8 +53,16 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/game/init/BaseGameInitialization.h") && __has_include("BaseGameInitialization.h")
+#include "BaseGameInitialization.h"
+#else
 class BaseGameInitialization;
+#endif
+#if !__has_include("org/allbinary/game/init/GameInitializationInterface.h") && __has_include("GameInitializationInterface.h")
+#include "GameInitializationInterface.h"
+#else
 class GameInitializationInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

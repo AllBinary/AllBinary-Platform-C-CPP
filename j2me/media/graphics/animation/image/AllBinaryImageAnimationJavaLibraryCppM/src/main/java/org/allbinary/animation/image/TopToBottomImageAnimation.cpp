@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageSegmentAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageSegmentAnimation.h")
+#include "org/allbinary/animation/image/ImageSegmentAnimation.h"
+#elif __has_include("ImageSegmentAnimation.h")
+#include "ImageSegmentAnimation.h"
+#endif
 
 
 TopToBottomImageAnimation::TopToBottomImageAnimation(Image* image, std::vector<int32_t> sequenceArray, AnimationBehavior* animationBehavior) : ImageSegmentAnimation(image, sequenceArray, animationBehavior), anchor(Anchor::TOP_LEFT){

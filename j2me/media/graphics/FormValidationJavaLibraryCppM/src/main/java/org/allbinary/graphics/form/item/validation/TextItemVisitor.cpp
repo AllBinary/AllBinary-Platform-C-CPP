@@ -81,7 +81,6 @@ TextItemVisitor::TextItemVisitor(){
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->TRUE);
-    
 
                                     }
                                 
@@ -93,7 +92,6 @@ TextItemVisitor::TextItemVisitor(){
                         
                         
                         return JavaBoxes::toObject(BooleanFactory::getInstance()->FALSE);
-    
 
                         }
                             

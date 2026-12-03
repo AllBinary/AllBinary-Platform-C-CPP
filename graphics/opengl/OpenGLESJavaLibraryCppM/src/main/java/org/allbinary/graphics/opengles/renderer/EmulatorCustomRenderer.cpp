@@ -76,7 +76,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
+        #if __has_include("org/allbinary/graphics/opengles/renderer/RendererStrings.h")
+#include "org/allbinary/graphics/opengles/renderer/RendererStrings.h"
+#elif __has_include("RendererStrings.h")
+#include "RendererStrings.h"
+#endif
 
 
 EmulatorCustomRenderer::EmulatorCustomRenderer() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), renderStrings(RendererStrings::getInstance()) {

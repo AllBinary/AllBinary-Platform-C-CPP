@@ -50,7 +50,7 @@ void RightToLeftImageAnimation_init(RightToLeftImageAnimation* this, Image* imag
     RightToLeftImageAnimation_register();
         ImageSegmentAnimation_init(&this->base, image, PrimitiveIntUtil_getArrayInstance(), animationBehavior);
         RightToLeftImageAnimation_initFields(this);
-        RightToLeftImageAnimation_setFrame(this, ImageSegmentAnimation_getSize(this) - 1);
+        RightToLeftImageAnimation_setFrame(this, ImageSegmentAnimation_getSize((void*) this) - 1);
 }
 
 RightToLeftImageAnimation* RightToLeftImageAnimation_new(Image* image, AnimationBehavior* animationBehavior) {
@@ -79,12 +79,12 @@ void RightToLeftImageAnimation_setFrame(RightToLeftImageAnimation* this, int32_t
 
 
 static void RightToLeftImageAnimation_update(RightToLeftImageAnimation* this) {
-        this->startWidth = ImageSegmentAnimation_getDrawWidth(this) * ImageSegmentAnimation_getFrame(this) / ImageSegmentAnimation_getSize(this);
-        this->currentWidth = ImageSegmentAnimation_getDrawWidth(this) - this->startWidth;
+        this->startWidth = ImageSegmentAnimation_getDrawWidth((void*) this) * ImageSegmentAnimation_getFrame((void*) this) / ImageSegmentAnimation_getSize((void*) this);
+        this->currentWidth = ImageSegmentAnimation_getDrawWidth((void*) this) - this->startWidth;
 }
 
 
 void RightToLeftImageAnimation_paintXY(RightToLeftImageAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        Graphics_drawRegion(graphics, ImageAnimation_getImage(this), this->startWidth, ImageSegmentAnimation_getStartY(this), this->currentWidth, ImageSegmentAnimation_getDrawHeight(this), (Sprite_staticInit(), Sprite_TRANS_NONE), x + this->startWidth, y, this->anchor);
+        Graphics_drawRegion(graphics, ImageAnimation_getImage((void*) this), this->startWidth, ImageSegmentAnimation_getStartY((void*) this), this->currentWidth, ImageSegmentAnimation_getDrawHeight((void*) this), (Sprite_staticInit(), Sprite_TRANS_NONE), x + this->startWidth, y, this->anchor);
 }
 

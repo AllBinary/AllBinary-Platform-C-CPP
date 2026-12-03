@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/capital/event/CapitalEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/layer/capital/event/CapitalEventListenerInterface.h")
+#include "org/allbinary/game/layer/capital/event/CapitalEventListenerInterface.h"
+#elif __has_include("CapitalEventListenerInterface.h")
+#include "CapitalEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEvent.h")
 #include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
+#elif __has_include("CapitalEvent.h")
+#include "CapitalEvent.h"
+#endif
 
 
 CapitalEventHandler::CapitalEventHandler(){

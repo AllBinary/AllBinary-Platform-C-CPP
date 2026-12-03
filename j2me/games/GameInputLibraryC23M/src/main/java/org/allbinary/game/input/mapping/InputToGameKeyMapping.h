@@ -39,12 +39,6 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
-#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
-#include "org/allbinary/game/input/GameKeyFactory.h"
-#endif
 #include "org/allbinary/game/input/mapping/InputMapping.h"
 
 typedef struct InputToGameKeyMapping InputToGameKeyMapping;
@@ -109,6 +103,13 @@ GameKey* InputToGameKeyMapping_getInstance(InputToGameKeyMapping* this, int32_t 
 void InputToGameKeyMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputToGameKeyMapping_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
+#include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
 
 #if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"

@@ -51,4 +51,5 @@ void TextItemVisitor_staticInit(void);
 void TextItemVisitor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_TEXTITEMVISITOR_H

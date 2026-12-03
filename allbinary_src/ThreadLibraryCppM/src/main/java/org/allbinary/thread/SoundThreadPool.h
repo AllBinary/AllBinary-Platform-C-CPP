@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ThreadPool;
+        #if !__has_include("org/allbinary/thread/ThreadPool.h") && __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#else
+class ThreadPool;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

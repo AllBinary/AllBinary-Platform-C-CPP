@@ -44,9 +44,6 @@ typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
 
 typedef struct PacePatrolAI PacePatrolAI;
@@ -123,6 +120,10 @@ void PacePatrolAI_setFiringDistance(PacePatrolAI* this, int32_t firingDistance);
 void PacePatrolAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PacePatrolAI_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_PACEPATROLAI_H

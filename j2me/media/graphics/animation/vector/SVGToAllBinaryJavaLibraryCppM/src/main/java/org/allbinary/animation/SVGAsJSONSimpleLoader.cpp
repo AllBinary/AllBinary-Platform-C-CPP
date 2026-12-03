@@ -96,9 +96,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/ShapeTypeFactory.h"
+        #if __has_include("org/allbinary/animation/ShapeTypeFactory.h")
+#include "org/allbinary/animation/ShapeTypeFactory.h"
+#elif __has_include("ShapeTypeFactory.h")
+#include "ShapeTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/ShapeType.h")
 #include "org/allbinary/animation/ShapeType.h"
-#include "org/allbinary/animation/Number.h"
+#elif __has_include("ShapeType.h")
+#include "ShapeType.h"
+#endif
 
 
 SVGAsJSONSimpleLoader::SVGAsJSONSimpleLoader() : graphicsStrings(GraphicsStrings::getInstance()), shapeTypeFactory(ShapeTypeFactory::getInstance()), KEY_X(PositionStrings::getInstance()->X), KEY_Y(PositionStrings::getInstance()->Y), EMPTY_POINTS(PrimitiveIntUtil::getTwoDimensionalArrayInstance()), SHAPE_SEPARATOR({1000,1000}) {
@@ -114,7 +121,6 @@ SVGAsJSONSimpleLoader* SVGAsJSONSimpleLoader::instance = SVGAsJSONSimpleLoader::
                         
                         
                         return SVGAsJSONSimpleLoader::instance;
-    
 }
 
 
@@ -132,7 +138,6 @@ SVGAsJSONSimpleLoader* SVGAsJSONSimpleLoader::instance = SVGAsJSONSimpleLoader::
                         
                         
                         return EMPTY_POINTS;
-    
 
                                     }
                                 
@@ -148,7 +153,7 @@ SVGAsJSONSimpleLoader* SVGAsJSONSimpleLoader::instance = SVGAsJSONSimpleLoader::
     JSONObject* svg = svgValue == 
                                     nullptr
                                 
-                        ?       
+                        ?
                                 root
                                 :
 
@@ -166,7 +171,7 @@ SVGAsJSONSimpleLoader* SVGAsJSONSimpleLoader::instance = SVGAsJSONSimpleLoader::
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -212,7 +217,6 @@ SVGAsJSONSimpleLoader* SVGAsJSONSimpleLoader::instance = SVGAsJSONSimpleLoader::
                         
                         
                         return this->toPoints(pointVector);;
-    
 
                 //: 
 } catch(JSONException& e) 
@@ -245,7 +249,7 @@ SVGAsJSONSimpleLoader* SVGAsJSONSimpleLoader::instance = SVGAsJSONSimpleLoader::
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -272,7 +276,7 @@ this->addShape(pointVector, array->opt(index), shapeType);
     JSONObject* shape = this->asObject(value, shapeType->getName());;
     
 
-                        if(shapeType == this->shapeTypeFactory->LINE)
+                        if((dynamic_cast<const void*>(shapeType) == dynamic_cast<const void*>(this->shapeTypeFactory->LINE)))
                         
                                     {
                                     this->addLine(pointVector, shape);
@@ -281,7 +285,7 @@ this->addShape(pointVector, array->opt(index), shapeType);
                                     }
                                 
                              else 
-                        if(shapeType == this->shapeTypeFactory->CIRCLE)
+                        if((dynamic_cast<const void*>(shapeType) == dynamic_cast<const void*>(this->shapeTypeFactory->CIRCLE)))
                         
                                     {
                                     this->addCircle(pointVector, shape);
@@ -325,7 +329,7 @@ this->addSeparator(pointVector);
 
 
 
-
+        
                         for (
     int32_t index = 0;index <= CIRCLE_SEGMENTS; index++)
         {
@@ -416,7 +420,6 @@ pointVector->add(std::vector<int32_t>{SHAPE_SEPARATOR[0],SHAPE_SEPARATOR[1]});
                         
                         
                         return this->toInt(value, key);;
-    
 }
 
 
@@ -437,7 +440,6 @@ pointVector->add(std::vector<int32_t>{SHAPE_SEPARATOR[0],SHAPE_SEPARATOR[1]});
                         
                         
                         return this->toInt(value, key);;
-    
 
                                     }
                                 
@@ -456,14 +458,13 @@ e.printStackTrace();
                         
                         
                         return defaultValue;
-    
 }
 
 
     auto SVGAsJSONSimpleLoader::toInt(Object* value, std::string key) -> int32_t{
 
                         if(
-                                        (dynamic_cast<const Number*>(value) != nullptr)
+                                        (dynamic_cast<const JavaNumber*>(value) != nullptr)
                                     )
                         
                                     {
@@ -473,14 +474,13 @@ e.printStackTrace();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return static_cast<int32_t>(Math::round((value).));
-    
+                        return static_cast<int32_t>(Math::round(JavaBoxes::value<double>((value))));
 
                                     }
                                 
 
                         if(
-                                        (dynamic_cast<const String*>(value) != nullptr)
+                                        (dynamic_cast<const JavaStringObject*>(value) != nullptr)
                                     )
                         
                                     {
@@ -491,7 +491,6 @@ e.printStackTrace();
                         
                         
                         return static_cast<int32_t>(Math::round(Double.parseDouble(JavaBoxes::unbox<std::string>(value))));
-    
 
                                     }
                                 
@@ -517,7 +516,6 @@ e.printStackTrace();
                         
                         
                         return dynamic_cast<JSONObject*>(value);
-    
 
                                     }
                                 
@@ -541,7 +539,6 @@ e.printStackTrace();
                         
                         
                         return EMPTY_POINTS;
-    
 
                                     }
                                 
@@ -551,7 +548,7 @@ e.printStackTrace();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < pointVector->size(); index++)
         {
@@ -573,7 +570,6 @@ points[index]= point;
                         
                         
                         return points;
-    
 }
 
 
@@ -595,7 +591,7 @@ points[index]= point;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -605,7 +601,7 @@ points[index]= point;
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {

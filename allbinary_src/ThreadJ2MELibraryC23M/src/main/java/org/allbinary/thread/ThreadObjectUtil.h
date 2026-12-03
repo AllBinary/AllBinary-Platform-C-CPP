@@ -16,9 +16,6 @@ typedef struct PriorityRunnable PriorityRunnable;
 typedef struct TsUtil TsUtil;
 #include "java/lang/Thread.h"
 #include "java/lang/Runnable.h"
-#if __has_include("org/allbinary/thread/PriorityRunnable.h")
-#include "org/allbinary/thread/PriorityRunnable.h"
-#endif
 
 typedef struct ThreadObjectUtil ThreadObjectUtil;
 struct ThreadObjectUtil {
@@ -42,6 +39,10 @@ void ThreadObjectUtil_processThread(ThreadObjectUtil* this, Runnable* runnable);
 void ThreadObjectUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ThreadObjectUtil_register(void);
+
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
+#include "org/allbinary/thread/PriorityRunnable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_THREAD_THREADOBJECTUTIL_H

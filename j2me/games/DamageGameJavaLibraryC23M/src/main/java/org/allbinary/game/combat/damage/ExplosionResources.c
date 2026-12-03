@@ -22,6 +22,7 @@ void ExplosionResources_register(void) {
     }
     registered = true;
     java_register_class("ExplosionResources", nullptr);
+    java_register_method("ExplosionResources", "<new>", (void*) ExplosionResources_new);
 }
 
 static void ExplosionResources_initFields(ExplosionResources* this) {

@@ -56,7 +56,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TouchButtonLocationHelper;
+        #if !__has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h") && __has_include("TouchButtonLocationHelper.h")
+#include "TouchButtonLocationHelper.h"
+#else
+class TouchButtonLocationHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

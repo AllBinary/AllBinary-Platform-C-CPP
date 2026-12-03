@@ -30,9 +30,6 @@ typedef struct AllBinaryGameLayer AllBinaryGameLayer;
 typedef struct GravityUtil GravityUtil;
 typedef struct VelocityProperties VelocityProperties;
 typedef struct BasicDecimal BasicDecimal;
-#if __has_include("org/allbinary/game/physics/acceleration/GravityUtil.h")
-#include "org/allbinary/game/physics/acceleration/GravityUtil.h"
-#endif
 #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
 
 typedef struct SimpleGravityVelocityMovement SimpleGravityVelocityMovement;
@@ -77,6 +74,10 @@ void SimpleGravityVelocityMovement_process(SimpleGravityVelocityMovement* this, 
 void SimpleGravityVelocityMovement_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SimpleGravityVelocityMovement_register(void);
+
+#if __has_include("org/allbinary/game/physics/acceleration/GravityUtil.h")
+#include "org/allbinary/game/physics/acceleration/GravityUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_SIMPLEGRAVITYVELOCITYMOVEMENT_H

@@ -21,6 +21,7 @@ void ScreenCapture_register(void) {
     }
     registered = true;
     java_register_class("ScreenCapture", nullptr);
+    java_register_method("ScreenCapture", "<new>", (void*) ScreenCapture_new);
     java_register_method("ScreenCapture", "saveFrame", (void*) ScreenCapture_saveFrame);
     java_register_method("ScreenCapture", "startRecording", (void*) ScreenCapture_startRecording);
     java_register_method("ScreenCapture", "endRecording", (void*) ScreenCapture_endRecording);

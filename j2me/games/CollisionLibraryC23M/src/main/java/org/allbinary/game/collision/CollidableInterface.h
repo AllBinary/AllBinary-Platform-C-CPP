@@ -60,4 +60,5 @@ static inline CollisionType* CollidableInterface_getCollisionTypeWith(void* this
 #define CollidableInterface_getName NamedInterface_getName
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEINTERFACE_H

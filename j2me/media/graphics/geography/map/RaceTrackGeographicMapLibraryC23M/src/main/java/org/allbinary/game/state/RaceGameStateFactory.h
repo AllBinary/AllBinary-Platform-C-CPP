@@ -28,9 +28,10 @@
 typedef struct GameStateFactory GameStateFactory;
 typedef struct GameState GameState;
 typedef struct NullUtil NullUtil;
-#if __has_include("org/allbinary/game/state/GameState.h")
-#include "org/allbinary/game/state/GameState.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceGameStateFactory RaceGameStateFactory;
 struct RaceGameStateFactory {
@@ -51,3 +52,15 @@ void RaceGameStateFactory_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_STATE_RACEGAMESTATEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_STATE_RACEGAMESTATEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_STATE_RACEGAMESTATEFACTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/game/state/GameState.h")
+#include "org/allbinary/game/state/GameState.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_STATE_RACEGAMESTATEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

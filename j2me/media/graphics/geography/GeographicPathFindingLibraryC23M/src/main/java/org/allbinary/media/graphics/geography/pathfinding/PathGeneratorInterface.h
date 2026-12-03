@@ -29,6 +29,10 @@ typedef struct PathFindingInfo PathFindingInfo;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellHistory GeographicMapCellHistory;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathGeneratorInterface PathGeneratorInterface;
 struct PathGeneratorInterface {
@@ -42,8 +46,17 @@ static inline BasicArrayList* PathGeneratorInterface_createList(void* this, Basi
     return ((__typeof__(((PathGeneratorInterface*) nullptr)->createList)) java_method_of(this, "createList"))(this, geographicMapInterface, geographicMapCellHistory, pathFindingInfo, totalPaths);
 }
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATORINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATORINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATORINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATORINTERFACE_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_PATHFINDING_PATHGENERATORINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -54,9 +54,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/Sound.h"
+        #if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#elif __has_include("Sound.h")
+#include "Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerComposite.h")
 #include "org/allbinary/media/audio/PlayerComposite.h"
+#elif __has_include("PlayerComposite.h")
+#include "PlayerComposite.h"
+#endif
+#if __has_include("org/allbinary/media/audio/AllBinaryMediaManager.h")
 #include "org/allbinary/media/audio/AllBinaryMediaManager.h"
+#elif __has_include("AllBinaryMediaManager.h")
+#include "AllBinaryMediaManager.h"
+#endif
 
 
 CompositeSound::CompositeSound(std::string resource) : Sound(resource){

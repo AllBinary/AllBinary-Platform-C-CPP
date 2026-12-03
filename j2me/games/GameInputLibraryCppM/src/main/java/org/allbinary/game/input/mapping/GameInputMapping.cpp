@@ -84,7 +84,6 @@ this->gameKey= gameKey;
                         
                         
                         return this->gameKey;
-    
 }
 
 
@@ -102,7 +101,6 @@ this->name= name;
                         
                         
                         return this->name;
-    
 }
 
 

@@ -23,6 +23,7 @@ void PostGameCommandFactory_register(void) {
     }
     registered = true;
     java_register_class("PostGameCommandFactory", nullptr);
+    java_register_method("PostGameCommandFactory", "<new>", (void*) PostGameCommandFactory_new);
     java_register_method("PostGameCommandFactory", "addCommands", (void*) PostGameCommandFactory_addCommands);
 }
 

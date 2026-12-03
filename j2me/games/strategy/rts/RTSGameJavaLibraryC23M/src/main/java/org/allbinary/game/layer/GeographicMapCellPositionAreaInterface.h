@@ -28,6 +28,10 @@
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapCellPositionAreaInterface GeographicMapCellPositionAreaInterface;
 struct GeographicMapCellPositionAreaInterface {
@@ -56,6 +60,14 @@ static inline void GeographicMapCellPositionAreaInterface_update(void* this, Bas
     ((__typeof__(((GeographicMapCellPositionAreaInterface*) nullptr)->update)) java_method_of(this, "update"))(this, geographicMapInterface);
 }
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHICMAPCELLPOSITIONAREAINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_GEOGRAPHICMAPCELLPOSITIONAREAINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_GEOGRAPHICMAPCELLPOSITIONAREAINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #endif
@@ -63,4 +75,5 @@ static inline void GeographicMapCellPositionAreaInterface_update(void* this, Bas
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHICMAPCELLPOSITIONAREAINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOGRAPHICMAPCELLPOSITIONAREAINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

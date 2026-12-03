@@ -22,6 +22,7 @@ void NoButtonsTouchInputFactory_register(void) {
     }
     registered = true;
     java_register_class("NoButtonsTouchInputFactory", nullptr);
+    java_register_method("NoButtonsTouchInputFactory", "<new>", (void*) NoButtonsTouchInputFactory_new);
 }
 
 void NoButtonsTouchInputFactory_init(NoButtonsTouchInputFactory* this) {

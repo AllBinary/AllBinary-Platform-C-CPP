@@ -65,4 +65,5 @@ void NoAllBinarySensor_staticInit(void);
 void NoAllBinarySensor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_NOALLBINARYSENSOR_H

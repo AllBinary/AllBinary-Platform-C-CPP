@@ -92,7 +92,6 @@ LevelLayersFinder* LevelLayersFinder::instance = LevelLayersFinder::instance_own
                         
                         
                         return LevelLayersFinder::instance;
-    
 }
 
 
@@ -142,7 +141,6 @@ cachedIntegerCanBeNull= smallIntegerSingletonFactory->getAt(integerCanBeNull);
                         
                         
                         return list;
-    
 }
 
 

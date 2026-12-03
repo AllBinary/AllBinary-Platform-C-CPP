@@ -43,6 +43,7 @@ void GameNotification_register(void) {
     }
     registered = true;
     java_register_class("GameNotification", nullptr);
+    java_register_method("GameNotification", "<new>", (void*) GameNotification_new);
     java_register_method("GameNotification", "add", (void*) GameNotification_add);
     java_register_method("GameNotification", "clear", (void*) GameNotification_clear);
     java_register_method("GameNotification", "getSize", (void*) GameNotification_getSize);

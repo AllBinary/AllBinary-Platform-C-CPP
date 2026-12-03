@@ -128,7 +128,7 @@ void MotionGestureRecognizer_processDraggedMotionEvent(MotionGestureRecognizer* 
         Line_setP1(this->line, this->previous);
         Line_setP2(this->line, current);
         int32_t minimumMotionGesture = MotionGestureConfiguration_getMinimumMotionGesture(MotionGestureConfigurationFactory_getInstance());
-        if (J2SEMath_abs(this->j2seMath, ((float) Line_getDeltaX(this->line))) < ((float) minimumMotionGesture) && J2SEMath_abs(this->j2seMath, ((float) Line_getDeltaY(this->line))) < ((float) minimumMotionGesture)) {
+        if (J2SEMath_abs(this->j2seMath, ((float) Line_getDeltaX(this->line))) < minimumMotionGesture && J2SEMath_abs(this->j2seMath, ((float) Line_getDeltaY(this->line))) < minimumMotionGesture) {
             this->intermediate = current;
             return;
         }

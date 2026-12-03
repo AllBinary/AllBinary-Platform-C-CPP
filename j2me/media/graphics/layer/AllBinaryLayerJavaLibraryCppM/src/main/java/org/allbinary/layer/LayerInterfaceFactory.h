@@ -64,9 +64,21 @@ class BasicArrayListUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Layer;
+        #if !__has_include("org/allbinary/layer/Layer.h") && __has_include("Layer.h")
+#include "Layer.h"
+#else
+class Layer;
+#endif
+#if !__has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h") && __has_include("LayerInterfaceFactoryInterface.h")
+#include "LayerInterfaceFactoryInterface.h"
+#else
 class LayerInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/layer/AllBinaryLayer.h") && __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#else
 class AllBinaryLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

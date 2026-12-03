@@ -84,9 +84,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/SoundStrings.h"
+        #if __has_include("org/allbinary/media/audio/SoundStrings.h")
+#include "org/allbinary/media/audio/SoundStrings.h"
+#elif __has_include("SoundStrings.h")
+#include "SoundStrings.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
 #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#elif __has_include("SoundsFactoryInterface.h")
+#include "SoundsFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#elif __has_include("Sound.h")
+#include "Sound.h"
+#endif
 
 
 Sounds::Sounds(SoundsFactoryInterface* soundsFactoryInterface) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), soundStrings(SoundStrings::getInstance()){
@@ -126,7 +138,7 @@ this->soundsFactoryInterface->init();
 
 
 
-
+        
                         for (
     int32_t i = 0;i < soundInterfaceArray.size(); i++)
         {
@@ -188,7 +200,7 @@ this->logUtil->putF(this->commonStrings->START, this, this->soundStrings->STOP_A
 
 
 
-
+        
                         for (
     int32_t index = 0;index < soundInterfaceArray.size(); index++)
         {
@@ -238,7 +250,7 @@ this->logUtil->putF(this->commonStrings->START, this, this->soundStrings->CLOSE_
 
 
 
-
+        
                         for (
     int32_t index = 0;index < soundInterfaceArray.size(); index++)
         {

@@ -27,12 +27,6 @@
 #include "allbinary_java.h"
 typedef struct StringUtil StringUtil;
 typedef struct TsUtil TsUtil;
-#if __has_include("org/allbinary/TsUtil.h")
-#include "org/allbinary/TsUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/string/StringUtil.h")
-#include "org/allbinary/logic/string/StringUtil.h"
-#endif
 
 typedef struct StringValidationUtil StringValidationUtil;
 struct StringValidationUtil {
@@ -68,6 +62,13 @@ bool StringValidationUtil_isEmpty(StringValidationUtil* this, const char* string
 void StringValidationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void StringValidationUtil_register(void);
+
+#if __has_include("org/allbinary/TsUtil.h")
+#include "org/allbinary/TsUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_STRING_STRINGVALIDATIONUTIL_H

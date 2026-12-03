@@ -70,6 +70,7 @@ public: ScrollOverAllowOutsideAtEndAI(AllBinaryLayer* ownerLayerInterface, GameI
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

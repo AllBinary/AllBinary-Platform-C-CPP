@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
+        #if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResource.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResource.h"
+#elif __has_include("GeologicalResource.h")
+#include "GeologicalResource.h"
+#endif
 
 
 GeologicalGeographicMapCellPosition::GeologicalGeographicMapCellPosition(int32_t column, int32_t row, int32_t columns, int32_t rows, int32_t width, int32_t height, GeologicalResource* geologicalResource) : GeographicMapCellPosition(column, row, columns, rows, width, height){
@@ -80,7 +84,6 @@ this->geologicalResource= geologicalResource;
                         
                         
                         return this->geologicalResource;
-    
 }
 
 

@@ -94,9 +94,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/NullHighScoresSingletonFactory.h"
+        #if __has_include("org/allbinary/game/score/NullHighScoresSingletonFactory.h")
+#include "org/allbinary/game/score/NullHighScoresSingletonFactory.h"
+#elif __has_include("NullHighScoresSingletonFactory.h")
+#include "NullHighScoresSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScore.h")
 #include "org/allbinary/game/score/HighScore.h"
+#elif __has_include("HighScore.h")
+#include "HighScore.h"
+#endif
 
 
 HighScoresPaintable::HighScoresPaintable() : displayInfoSingleton(DisplayInfoSingleton::getInstance()), myFontProcessor(new UpdateMyFontProcessor(this)), basicColor(BasicColorFactory::getInstance()->WHITE), highScores(NullHighScoresSingletonFactory::getInstance()), anchor(Anchor::TOP_LEFT){
@@ -228,7 +240,6 @@ this->basicColor= basicColor;
                         
                         
                         return this->basicColor;
-    
 }
 
 

@@ -30,6 +30,7 @@ void AllBinaryVibration_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryVibration", "AllBinaryVibrationME");
+    java_register_method("AllBinaryVibration", "<new>", (void*) AllBinaryVibration_new);
     java_register_method("AllBinaryVibration", "vibrate", (void*) AllBinaryVibration_vibrate);
 }
 

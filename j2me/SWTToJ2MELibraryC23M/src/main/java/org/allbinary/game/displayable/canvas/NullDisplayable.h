@@ -15,10 +15,11 @@ typedef struct Canvas Canvas;
 typedef struct Graphics Graphics;
 typedef struct BaseGameStatistics BaseGameStatistics;
 typedef struct GameStatisticsFactory GameStatisticsFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/Canvas.h"
-#if __has_include("org/allbinary/canvas/BaseGameStatistics.h")
-#include "org/allbinary/canvas/BaseGameStatistics.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //SWTToJ2ME
 typedef struct NullDisplayable NullDisplayable;
@@ -194,3 +195,16 @@ void NullDisplayable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/Canvas.h"
+
+#if __has_include("org/allbinary/canvas/BaseGameStatistics.h")
+#include "org/allbinary/canvas/BaseGameStatistics.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

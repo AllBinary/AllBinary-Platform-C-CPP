@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+        #if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#elif __has_include("BasicVelocityProperties.h")
+#include "BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/VelocityInterface.h")
 #include "org/allbinary/game/physics/velocity/VelocityInterface.h"
+#elif __has_include("VelocityInterface.h")
+#include "VelocityInterface.h"
+#endif
 
 auto VelocityProperties::NULL_VELOCITY_PROPERTIES_owner() -> VelocityProperties* { static std::unique_ptr<VelocityProperties> value(new VelocityProperties(0, 0)); return value.get(); }
 VelocityProperties* VelocityProperties::NULL_VELOCITY_PROPERTIES = VelocityProperties::NULL_VELOCITY_PROPERTIES_owner();
@@ -74,7 +82,6 @@ this->setMaxReverseVelocity(maxReverseVelocity);
                         
                         
                         return this->maxForwardVelocity;
-    
 }
 
 
@@ -92,7 +99,6 @@ this->maxForwardVelocity= maxForwardVelocity;
                         
                         
                         return this->maxReverseVelocity;
-    
 }
 
 
@@ -146,7 +152,6 @@ this->limitMaxXVelocity(this->getMaxReverseVelocity());
                         
                         
                         return this->isOverXYMaxVelocity(this->getMaxForwardVelocity());;
-    
 }
 
 
@@ -158,7 +163,6 @@ this->limitMaxXVelocity(this->getMaxReverseVelocity());
                         
                         
                         return this->isOverXYMaxVelocity(this->getMaxReverseVelocity());;
-    
 }
 
 
@@ -246,7 +250,6 @@ this->limitMaxNegativeYVelocity(maxVelocity);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -261,7 +264,6 @@ this->limitMaxNegativeYVelocity(maxVelocity);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -276,7 +278,6 @@ this->limitMaxNegativeYVelocity(maxVelocity);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -291,7 +292,6 @@ this->limitMaxNegativeYVelocity(maxVelocity);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -302,7 +302,6 @@ this->limitMaxNegativeYVelocity(maxVelocity);
                         
                         
                         return false;
-    
 }
 
 

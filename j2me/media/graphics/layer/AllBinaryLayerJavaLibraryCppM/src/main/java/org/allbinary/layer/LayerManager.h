@@ -48,9 +48,21 @@ class ABSystemWrapper;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LayerManagerLoggingBase;
+        #if !__has_include("org/allbinary/layer/LayerManagerLoggingBase.h") && __has_include("LayerManagerLoggingBase.h")
+#include "LayerManagerLoggingBase.h"
+#else
+class LayerManagerLoggingBase;
+#endif
+#if !__has_include("org/allbinary/layer/AllBinaryLayer.h") && __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#else
 class AllBinaryLayer;
+#endif
+#if !__has_include("org/allbinary/layer/Layer.h") && __has_include("Layer.h")
+#include "Layer.h"
+#else
 class Layer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

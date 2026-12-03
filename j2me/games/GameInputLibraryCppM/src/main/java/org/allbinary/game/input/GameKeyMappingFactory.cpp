@@ -59,9 +59,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/InputFactory.h"
+        #if __has_include("org/allbinary/game/input/InputFactory.h")
+#include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"
+#elif __has_include("GameKey.h")
+#include "GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
+#elif __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#endif
 
 Object* GameKeyMappingFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -82,7 +94,6 @@ Object* GameKeyMappingFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<GameKeyMappingFactory*>(GameKeyMappingFactory::instance);
-    
 }
 
 
@@ -149,7 +160,6 @@ this->setGameKey(gameKeyFactory->LEVEL_UP);
                         
                         
                         return this->intKeyToGameKey[key];
-    
 }
 
 

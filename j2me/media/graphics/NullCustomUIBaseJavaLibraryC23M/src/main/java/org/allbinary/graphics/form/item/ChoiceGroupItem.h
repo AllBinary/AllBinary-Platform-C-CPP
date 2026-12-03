@@ -26,4 +26,5 @@ void ChoiceGroupItem_staticInit(void);
 void ChoiceGroupItem_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_CHOICEGROUPITEM_H

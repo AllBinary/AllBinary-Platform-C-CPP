@@ -42,7 +42,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/FixedPoint.h"
+        #if __has_include("org/allbinary/animation/FixedPoint.h")
+#include "org/allbinary/animation/FixedPoint.h"
+#elif __has_include("FixedPoint.h")
+#include "FixedPoint.h"
+#endif
 
 
 PGUtil::PGUtil() {
@@ -58,7 +62,6 @@ PGUtil* PGUtil::instance = PGUtil::instance_owner();
                         
                         
                         return PGUtil::instance;
-    
 }
 
 
@@ -72,7 +75,7 @@ PGUtil* PGUtil::instance = PGUtil::instance_owner();
 
 
 
-
+        
                         for (
     int32_t i = 1;i <= steps; i++)
         {

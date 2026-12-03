@@ -23,6 +23,7 @@ void NullEventListener_register(void) {
     }
     registered = true;
     java_register_class("NullEventListener", nullptr);
+    java_register_method("NullEventListener", "<new>", (void*) NullEventListener_new);
     java_register_method("NullEventListener", "onEvent", (void*) NullEventListener_onEvent);
 }
 

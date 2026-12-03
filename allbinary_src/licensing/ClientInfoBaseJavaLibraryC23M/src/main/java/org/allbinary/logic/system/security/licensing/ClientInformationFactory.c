@@ -23,6 +23,7 @@ void ClientInformationFactory_register(void) {
     }
     registered = true;
     java_register_class("ClientInformationFactory", nullptr);
+    java_register_method("ClientInformationFactory", "<new>", (void*) ClientInformationFactory_new);
     java_register_method("ClientInformationFactory", "getInstance", (void*) ClientInformationFactory_getInstance);
 }
 

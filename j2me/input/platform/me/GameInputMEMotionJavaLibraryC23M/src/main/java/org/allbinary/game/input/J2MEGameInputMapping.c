@@ -42,6 +42,7 @@ void J2MEGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("J2MEGameInputMapping", "PersistentInputMapping");
+    java_register_method("J2MEGameInputMapping", "<new>", (void*) J2MEGameInputMapping_new);
     java_register_method("J2MEGameInputMapping", "init", (void*) J2MEGameInputMapping_initMethod);
     java_register_method("J2MEGameInputMapping", "isDelete", (void*) J2MEGameInputMapping_isDelete);
     java_register_method("J2MEGameInputMapping", "isSystemInput", (void*) J2MEGameInputMapping_isSystemInput);
@@ -65,9 +66,9 @@ void J2MEGameInputMapping_initMethod(J2MEGameInputMapping* this, AbeClientInform
         LogUtil_putF(this->base.logUtil, this->base.commonStrings->START, this, this->base.commonStrings->INIT);
         J2MEKeyFactory_initMethod(J2MEKeyFactory_getInstance());
         PersistentInputMapping_initMethod((&this->base), abeClientInformation);
-        if (PersistentInputMapping_getTotalMapped(this) == 0 || PersistentInputMapping_isDefaultNew(this)) {
-            InputToGameKeyMapping_addMapping(PersistentInputMapping_getInputMapping(this), PersistentInputMapping_getDefault(this));
-            PersistentInputMapping_save(this, abeClientInformation);
+        if (PersistentInputMapping_getTotalMapped((void*) this) == 0 || PersistentInputMapping_isDefaultNew((void*) this)) {
+            InputToGameKeyMapping_addMapping(PersistentInputMapping_getInputMapping((void*) this), PersistentInputMapping_getDefault((void*) this));
+            PersistentInputMapping_save((void*) this, abeClientInformation);
         }
 }
 

@@ -117,9 +117,9 @@ void PickupLayer_init(PickupLayer* this, const char* name, RemoteInfo* remoteInf
     PickupLayer_register();
         MultiPlayerGameLayer_init(&this->base, remoteInfo, BasicGroupFactory_getInstance()->NONE_ARRAY, name, rectangle, viewPosition);
         PickupLayer_initFields(this);
-        CollidableCompositeLayer_setCollidableInferface(this, CollidableAlwaysPickupNeverCollideBehaviorFactory_createBehavior(CollidableAlwaysPickupNeverCollideBehaviorFactory_getInstance()));
-        Layer_setLayerWidth(this, 10);
-        Layer_setLayerHeight(this, 10);
+        CollidableCompositeLayer_setCollidableInferface((void*) this, CollidableAlwaysPickupNeverCollideBehaviorFactory_createBehavior(CollidableAlwaysPickupNeverCollideBehaviorFactory_getInstance()));
+        Layer_setLayerWidth((void*) this, 10);
+        Layer_setLayerHeight((void*) this, 10);
         PickupLayer_initMethod(this, pickedUpLayerInterfaceFactoryInterface, animationInterface);
 }
 
@@ -138,12 +138,12 @@ void PickupLayer_initMethod(PickupLayer* this, PickedUpLayerInterfaceFactoryInte
 
 
 void PickupLayer_initXYZ(PickupLayer* this, int32_t x, int32_t y, int32_t z) {
-        AllBinaryLayer_setPosition(this, x, y, z);
+        AllBinaryLayer_setPosition((void*) this, x, y, z);
 }
 
 
 void PickupLayer_paint(PickupLayer* this, Graphics* graphics) {
-        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition(this);
+        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition((void*) this);
         int32_t viewX = GPoint_getX(viewPosition);
         int32_t viewY = GPoint_getY(viewPosition);
         Animation_paintXY(this->animationInterface, graphics, viewX, viewY);
@@ -151,7 +151,7 @@ void PickupLayer_paint(PickupLayer* this, Graphics* graphics) {
 
 
 void PickupLayer_paintThreed(PickupLayer* this, Graphics* graphics) {
-        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition(this);
+        ViewPositionBase* viewPosition = AllBinaryLayer_getViewPosition((void*) this);
         int32_t viewX = GPoint_getX(viewPosition);
         int32_t viewY = GPoint_getY(viewPosition);
         Animation_paintThreedXYZ(this->animationInterface, graphics, viewX, viewY, 3);

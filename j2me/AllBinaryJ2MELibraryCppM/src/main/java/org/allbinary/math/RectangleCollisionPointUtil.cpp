@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/RectangleCollisionUtil.h"
+        #if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
+#include "org/allbinary/math/RectangleCollisionUtil.h"
+#elif __has_include("RectangleCollisionUtil.h")
+#include "RectangleCollisionUtil.h"
+#endif
 
 
 RectangleCollisionPointUtil::RectangleCollisionPointUtil(){
@@ -77,7 +81,7 @@ RectangleCollisionPointUtil::RectangleCollisionPointUtil(){
 
 
 
-
+        
                         for (
     int32_t index = list->size();--index >= 0; )
         {
@@ -94,7 +98,6 @@ point= dynamic_cast<GPoint*>(list->objectArray[index]);
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -107,7 +110,6 @@ point= dynamic_cast<GPoint*>(list->objectArray[index]);
                         
                         
                         return true;
-    
 }
 
 
@@ -121,7 +123,7 @@ point= dynamic_cast<GPoint*>(list->objectArray[index]);
 
 
 
-
+        
                         for (
     int32_t index = list->size();--index >= 0; )
         {
@@ -138,7 +140,6 @@ point= dynamic_cast<GPoint*>(list->objectArray[index]);
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -151,7 +152,6 @@ point= dynamic_cast<GPoint*>(list->objectArray[index]);
                         
                         
                         return true;
-    
 }
 
 

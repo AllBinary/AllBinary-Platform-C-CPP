@@ -58,8 +58,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/form/item/ABTextItem.h"
+        #if __has_include("org/allbinary/graphics/form/item/ABTextItem.h")
+#include "org/allbinary/graphics/form/item/ABTextItem.h"
+#elif __has_include("ABTextItem.h")
+#include "ABTextItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABStringComponent.h")
 #include "org/allbinary/graphics/form/item/ABStringComponent.h"
+#elif __has_include("ABStringComponent.h")
+#include "ABStringComponent.h"
+#endif
 
 
 SelectableTextItem::SelectableTextItem(std::string label, int32_t layout, std::string altText, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : ABTextItem(label, layout, altText, backgroundBasicColor, foregroundBasicColor){
@@ -80,7 +88,6 @@ SelectableTextItem::SelectableTextItem(std::string label, int32_t layout, std::s
                         
                         
                         return true;
-    
 }
 
 

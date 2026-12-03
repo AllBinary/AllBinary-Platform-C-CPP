@@ -78,7 +78,6 @@ PreResourceImageUtil* PreResourceImageUtil::instance = PreResourceImageUtil::ins
                         
                         
                         return PreResourceImageUtil::instance;
-    
 }
 
 
@@ -90,7 +89,6 @@ PreResourceImageUtil* PreResourceImageUtil::instance = PreResourceImageUtil::ins
                         
                         
                         return image;
-    
 }
 
 

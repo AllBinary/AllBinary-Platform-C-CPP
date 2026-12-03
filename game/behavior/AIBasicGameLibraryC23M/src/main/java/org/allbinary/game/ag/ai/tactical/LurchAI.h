@@ -88,4 +88,5 @@ void LurchAI_staticInit(void);
 void LurchAI_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_TACTICAL_LURCHAI_H

@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
 
 auto GeographicMapDirectionUtil::instance_owner() -> GeographicMapDirectionUtil* { static std::unique_ptr<GeographicMapDirectionUtil> value(new GeographicMapDirectionUtil()); return value.get(); }
 GeographicMapDirectionUtil* GeographicMapDirectionUtil::instance = GeographicMapDirectionUtil::instance_owner();
@@ -81,7 +85,6 @@ GeographicMapDirectionUtil* GeographicMapDirectionUtil::instance = GeographicMap
                         
                         
                         return GeographicMapDirectionUtil::instance;
-    
 }
 
 
@@ -118,7 +121,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->LEFT;
-    
 
                                     }
                                 
@@ -133,7 +135,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->RIGHT;
-    
 
                                     }
                                 
@@ -148,7 +149,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->UP;
-    
 
                                     }
                                 
@@ -163,7 +163,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->DOWN;
-    
 
                                     }
                                 
@@ -178,7 +177,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->NO_DIRECTION;
-    
 
                                     }
                                 
@@ -201,7 +199,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->NOT_BORDERED_WITH;
-    
 }
 
 
@@ -238,7 +235,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->LEFT;
-    
 
                                     }
                                 
@@ -253,7 +249,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->RIGHT;
-    
 
                                     }
                                 
@@ -275,7 +270,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->UP;
-    
 
                                     }
                                 
@@ -290,7 +284,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->UP_LEFT;
-    
 
                                     }
                                 
@@ -305,7 +298,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->UP_RIGHT;
-    
 
                                     }
                                 
@@ -327,7 +319,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->DOWN;
-    
 
                                     }
                                 
@@ -342,7 +333,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->DOWN_LEFT;
-    
 
                                     }
                                 
@@ -357,7 +347,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->DOWN_RIGHT;
-    
 
                                     }
                                 
@@ -375,7 +364,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->NO_DIRECTION;
-    
 
                                     }
                                 
@@ -398,7 +386,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->NOT_BORDERED_WITH;
-    
 }
 
 
@@ -431,7 +418,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->LEFT;
-    
 
                                     }
                                 
@@ -446,7 +432,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->RIGHT;
-    
 
                                     }
                                 
@@ -461,7 +446,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->UP;
-    
 
                                     }
                                 
@@ -476,7 +460,6 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
                         
                         
                         return directionFactory->DOWN;
-    
 
                                     }
                                 
@@ -525,7 +508,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->NO_DIRECTION;
-    
 
                                     }
                                 
@@ -544,7 +526,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->LEFT;
-    
 
                                     }
                                 
@@ -559,7 +540,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->RIGHT;
-    
 
                                     }
                                 
@@ -581,7 +561,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->UP_LEFT;
-    
 
                                     }
                                 
@@ -596,7 +575,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->UP_RIGHT;
-    
 
                                     }
                                 
@@ -611,7 +589,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->UP;
-    
 
                                     }
                                 
@@ -633,7 +610,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->DOWN_LEFT;
-    
 
                                     }
                                 
@@ -648,7 +624,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->DOWN_RIGHT;
-    
 
                                     }
                                 
@@ -663,7 +638,6 @@ stringMaker->delete_(0, stringMaker->length());
                         
                         
                         return directionFactory->DOWN;
-    
 
                                     }
                                 

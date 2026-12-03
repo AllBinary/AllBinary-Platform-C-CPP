@@ -18,12 +18,6 @@ typedef struct ABCustomItem ABCustomItem;
 typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/graphics/form/CustomScreen.h"
 
 typedef struct ABCustomForm ABCustomForm;
@@ -72,6 +66,13 @@ const char* ABCustomForm_getTitle(ABCustomForm* this);
 void ABCustomForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ABCustomForm_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"

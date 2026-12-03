@@ -42,8 +42,6 @@
         
             #include "java/lang/Thread.h"
         
-            #include "java/lang/Runnable.h"
-        
 class ChoiceGroup;
 class CommandListener;
 class Font;
@@ -149,7 +147,7 @@ class TouchScreenFactory;
 class BasicMotionGesturesHandler;
 
 class ForcedLogUtil;
-class LogUtil;
+
 class PreLogUtil;
 class StringMaker;
 class StringUtil;
@@ -163,7 +161,7 @@ class PrimaryPlayerQueueFactory;
 class SecondaryPlayerQueueFactory;
 class SelectSound;
 class CommonSeps;
-class CommonStrings;
+
 class SecondaryThreadPool;
 class GameTickTimeDelayHelper;
 class GameTickTimeDelayHelperFactory;
@@ -194,31 +192,141 @@ class BasicArrayListUtil;
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
 #include "org/allbinary/game/displayable/canvas/PopupMenuInterface.h"
+#if !__has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnable.h") && __has_include("GameCanvasRunnable.h")
+#include "GameCanvasRunnable.h"
+#else
 class GameCanvasRunnable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/GameCanvasPauseRunnable.h") && __has_include("GameCanvasPauseRunnable.h")
+#include "GameCanvasPauseRunnable.h"
+#else
 class GameCanvasPauseRunnable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/FormUtil.h") && __has_include("FormUtil.h")
+#include "FormUtil.h"
+#else
 class FormUtil;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/MyFormUtil.h") && __has_include("MyFormUtil.h")
+#include "MyFormUtil.h"
+#else
 class MyFormUtil;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/EndGameInfo.h") && __has_include("EndGameInfo.h")
+#include "EndGameInfo.h"
+#else
 class EndGameInfo;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h") && __has_include("NoMenuInputProcessor.h")
+#include "NoMenuInputProcessor.h"
+#else
 class NoMenuInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h") && __has_include("BasicMenuInputProcessor.h")
+#include "BasicMenuInputProcessor.h"
+#else
 class BasicMenuInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/DemoGameBehavior.h") && __has_include("DemoGameBehavior.h")
+#include "DemoGameBehavior.h"
+#else
 class DemoGameBehavior;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/BaseMenuBehavior.h") && __has_include("BaseMenuBehavior.h")
+#include "BaseMenuBehavior.h"
+#else
 class BaseMenuBehavior;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/BaseGameBehavior.h") && __has_include("BaseGameBehavior.h")
+#include "BaseGameBehavior.h"
+#else
 class BaseGameBehavior;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/BasicPopupMenuPaintable.h") && __has_include("BasicPopupMenuPaintable.h")
+#include "BasicPopupMenuPaintable.h"
+#else
 class BasicPopupMenuPaintable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/PopupMenuInputProcessor.h") && __has_include("PopupMenuInputProcessor.h")
+#include "PopupMenuInputProcessor.h"
+#else
 class PopupMenuInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/InGameMenuBehavior.h") && __has_include("InGameMenuBehavior.h")
+#include "InGameMenuBehavior.h"
+#else
 class InGameMenuBehavior;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/GameLimitedCommandTextItemArrayFactory.h") && __has_include("GameLimitedCommandTextItemArrayFactory.h")
+#include "GameLimitedCommandTextItemArrayFactory.h"
+#else
 class GameLimitedCommandTextItemArrayFactory;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/PopupCommandFormInputProcessor.h") && __has_include("PopupCommandFormInputProcessor.h")
+#include "PopupCommandFormInputProcessor.h"
+#else
 class PopupCommandFormInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h") && __has_include("NullWaitGameRunnable.h")
+#include "NullWaitGameRunnable.h"
+#else
 class NullWaitGameRunnable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/GameProcessor.h") && __has_include("GameProcessor.h")
+#include "GameProcessor.h"
+#else
 class GameProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/CheatGameInputProcessor.h") && __has_include("CheatGameInputProcessor.h")
+#include "CheatGameInputProcessor.h"
+#else
 class CheatGameInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/EndGameProcessor.h") && __has_include("EndGameProcessor.h")
+#include "EndGameProcessor.h"
+#else
 class EndGameProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/StartIntermissionProcessor.h") && __has_include("StartIntermissionProcessor.h")
+#include "StartIntermissionProcessor.h"
+#else
 class StartIntermissionProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/EndGamePaintable.h") && __has_include("EndGamePaintable.h")
+#include "EndGamePaintable.h"
+#else
 class EndGamePaintable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/NullDemoPaintable.h") && __has_include("NullDemoPaintable.h")
+#include "NullDemoPaintable.h"
+#else
 class NullDemoPaintable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/DemoPaintableInterface.h") && __has_include("DemoPaintableInterface.h")
+#include "DemoPaintableInterface.h"
+#else
 class DemoPaintableInterface;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/GameCanvasInputProcessor.h") && __has_include("GameCanvasInputProcessor.h")
+#include "GameCanvasInputProcessor.h"
+#else
 class GameCanvasInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/FormInputProcessor.h") && __has_include("FormInputProcessor.h")
+#include "FormInputProcessor.h"
+#else
 class FormInputProcessor;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/SaveHighScoreRunnable.h") && __has_include("SaveHighScoreRunnable.h")
+#include "SaveHighScoreRunnable.h"
+#else
+class SaveHighScoreRunnable;
+#endif
+#if !__has_include("org/allbinary/game/displayable/canvas/Command.h") && __has_include("Command.h")
+#include "Command.h"
+#else
+class Command;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -807,6 +915,22 @@ public: AllBinaryGameCanvas(CommandListener* commandListener, AllBinaryGameLayer
 
     public: bool isPaused();
 
+    public: using RunnableCanvas::addCommand;
+    public: void addCommand(Command* cmd) override { return RunnableCanvas::addCommand(cmd); } //inherited interface method
+    public: using RunnableCanvas::getHeight;
+    public: int32_t getHeight() override { return RunnableCanvas::getHeight(); } //inherited interface method
+    public: using RunnableCanvas::getWidth;
+    public: int32_t getWidth() override { return RunnableCanvas::getWidth(); } //inherited interface method
+    public: using RunnableCanvas::removeCommand;
+    public: void removeCommand(Command* cmd) override { return RunnableCanvas::removeCommand(cmd); } //inherited interface method
+    public: using RunnableCanvas::setCommandListener;
+    public: void setCommandListener(CommandListener* l) override { return RunnableCanvas::setCommandListener(l); } //inherited interface method
+    public: using RunnableCanvas::isRunning;
+    public: bool isRunning() override { return RunnableCanvas::isRunning(); } //inherited interface method
+    public: using RunnableCanvas::setThread;
+    public: void setThread(Thread* thread) override { return RunnableCanvas::setThread(thread); } //inherited interface method
+
+    public: using RunnableCanvas::draw;
 };
 
             
@@ -1130,9 +1254,7 @@ public: AllBinaryGameCanvas(CommandListener* commandListener, AllBinaryGameLayer
 #if __has_include(<org/allbinary/logic/communication/log/ForcedLogUtil.h>)
 #include <org/allbinary/logic/communication/log/ForcedLogUtil.h>
 #endif
-#if __has_include(<org/allbinary/logic/communication/log/LogUtil.h>)
-#include <org/allbinary/logic/communication/log/LogUtil.h>
-#endif
+
 #if __has_include(<org/allbinary/logic/communication/log/PreLogUtil.h>)
 #include <org/allbinary/logic/communication/log/PreLogUtil.h>
 #endif
@@ -1172,9 +1294,7 @@ public: AllBinaryGameCanvas(CommandListener* commandListener, AllBinaryGameLayer
 #if __has_include(<org/allbinary/string/CommonSeps.h>)
 #include <org/allbinary/string/CommonSeps.h>
 #endif
-#if __has_include(<org/allbinary/string/CommonStrings.h>)
-#include <org/allbinary/string/CommonStrings.h>
-#endif
+
 #if __has_include(<org/allbinary/thread/SecondaryThreadPool.h>)
 #include <org/allbinary/thread/SecondaryThreadPool.h>
 #endif
@@ -1285,6 +1405,12 @@ public: AllBinaryGameCanvas(CommandListener* commandListener, AllBinaryGameLayer
 #endif
 #if __has_include("org/allbinary/game/displayable/canvas/FormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/FormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SaveHighScoreRunnable.h")
+#include "org/allbinary/game/displayable/canvas/SaveHighScoreRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/Command.h")
+#include "org/allbinary/game/displayable/canvas/Command.h"
 #endif
 
         #endif

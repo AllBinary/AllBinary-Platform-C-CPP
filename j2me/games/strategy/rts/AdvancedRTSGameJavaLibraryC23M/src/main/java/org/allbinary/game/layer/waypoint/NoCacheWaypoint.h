@@ -47,11 +47,12 @@ typedef struct PathFindingInfo PathFindingInfo;
 typedef struct PathGenerator PathGenerator;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
-#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
 #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoCacheWaypoint NoCacheWaypoint;
 struct NoCacheWaypoint {
@@ -105,6 +106,19 @@ void NoCacheWaypoint_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoCacheWaypoint_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_NOCACHEWAYPOINT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINT_NOCACHEWAYPOINT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINT_NOCACHEWAYPOINT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+
 #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
 #endif
@@ -112,4 +126,5 @@ void NoCacheWaypoint_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_NOCACHEWAYPOINT_H
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINT_NOCACHEWAYPOINT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

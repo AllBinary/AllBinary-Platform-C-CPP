@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/ImageCache.h"
+        #if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#elif __has_include("ImageCache.h")
+#include "ImageCache.h"
+#endif
 
 
 ImageCacheFactory::ImageCacheFactory() {
@@ -70,7 +74,6 @@ ImageCache* ImageCacheFactory::IMAGE_CACHE = ImageCacheFactory::IMAGE_CACHE_owne
                         
                         
                         return ImageCacheFactory::IMAGE_CACHE;
-    
 }
 
 

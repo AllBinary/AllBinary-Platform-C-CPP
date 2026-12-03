@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
+        #if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
+#elif __has_include("UpGameKeyEventHandlerBase.h")
+#include "UpGameKeyEventHandlerBase.h"
+#endif
 
 auto UpGameKeyEventHandler::instance_owner() -> UpGameKeyEventHandler* { static std::unique_ptr<UpGameKeyEventHandler> value(new UpGameKeyEventHandler()); return value.get(); }
 UpGameKeyEventHandler* UpGameKeyEventHandler::instance = UpGameKeyEventHandler::instance_owner();
@@ -77,7 +81,6 @@ std::vector<UpGameKeyEventHandlerBase*> UpGameKeyEventHandler::instanceArray =
                         
                         
                         return UpGameKeyEventHandler::instance;
-    
 }
 
 
@@ -92,7 +95,6 @@ std::vector<UpGameKeyEventHandlerBase*> UpGameKeyEventHandler::instanceArray =
                         
                         
                         return UpGameKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -104,7 +106,6 @@ std::vector<UpGameKeyEventHandlerBase*> UpGameKeyEventHandler::instanceArray =
                         
                         
                         return UpGameKeyEventHandler::instanceArray[playerInputId];
-    
 }
 
 
@@ -118,7 +119,7 @@ UpGameKeyEventHandlerBase::removeAllListeners();
 
 
 
-
+        
                         for (
     int32_t index = UpGameKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -135,7 +136,7 @@ UpGameKeyEventHandlerBase::removeListenerSingleThreaded(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = UpGameKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {
@@ -152,7 +153,7 @@ UpGameKeyEventHandlerBase::removeListener(eventListenerInterface);
 
 
 
-
+        
                         for (
     int32_t index = UpGameKeyEventHandler::instanceArray.size() -1;index >= 0; index--)
         {

@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct LastKeyAIVisitor LastKeyAIVisitor;
-#if __has_include("org/allbinary/game/ag/ai/LastKeyAIVisitor.h")
-#include "org/allbinary/game/ag/ai/LastKeyAIVisitor.h"
-#endif
 
 typedef struct LastKeyAIVisitorFactory LastKeyAIVisitorFactory;
 struct LastKeyAIVisitorFactory {
@@ -44,6 +41,10 @@ LastKeyAIVisitor* LastKeyAIVisitorFactory_getInstance(void);
 void LastKeyAIVisitorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LastKeyAIVisitorFactory_register(void);
+
+#if __has_include("org/allbinary/game/ag/ai/LastKeyAIVisitor.h")
+#include "org/allbinary/game/ag/ai/LastKeyAIVisitor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_LASTKEYAIVISITORFACTORY_H

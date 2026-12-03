@@ -27,6 +27,7 @@ void GameEventHandlerUtil_register(void) {
     }
     registered = true;
     java_register_class("GameEventHandlerUtil", nullptr);
+    java_register_method("GameEventHandlerUtil", "<new>", (void*) GameEventHandlerUtil_new);
 }
 
 void GameEventHandlerUtil_init(GameEventHandlerUtil* this) {

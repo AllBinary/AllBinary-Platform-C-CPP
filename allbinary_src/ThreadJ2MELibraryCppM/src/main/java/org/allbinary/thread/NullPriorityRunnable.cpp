@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/PriorityRunnable.h"
+        #if __has_include("org/allbinary/thread/PriorityRunnable.h")
+#include "org/allbinary/thread/PriorityRunnable.h"
+#elif __has_include("PriorityRunnable.h")
+#include "PriorityRunnable.h"
+#endif
 
 
 NullPriorityRunnable::NullPriorityRunnable() {
@@ -68,7 +72,6 @@ NullPriorityRunnable::NullPriorityRunnable() {
                         
                         
                         return 0;
-    
 }
 
 
@@ -80,7 +83,6 @@ NullPriorityRunnable::NullPriorityRunnable() {
                         
                         
                         return true;
-    
 }
 
 

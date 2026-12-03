@@ -34,9 +34,6 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/logic/math/MathUtil.h")
-#include "org/allbinary/logic/math/MathUtil.h"
-#endif
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 // #include "jsinterop/annotations/JsProperty.h"
@@ -73,6 +70,10 @@ int16_t NoDecimalTrigTable_antiTanDebug(NoDecimalTrigTable* this, int32_t screen
 void NoDecimalTrigTable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoDecimalTrigTable_register(void);
+
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
+#include "org/allbinary/logic/math/MathUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MATH_NODECIMALTRIGTABLE_H

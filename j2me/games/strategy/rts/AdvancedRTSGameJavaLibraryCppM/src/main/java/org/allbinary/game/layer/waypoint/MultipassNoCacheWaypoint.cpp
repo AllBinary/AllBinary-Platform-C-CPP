@@ -128,7 +128,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+        #if __has_include("org/allbinary/game/layer/waypoint/WaypointBase.h")
+#include "org/allbinary/game/layer/waypoint/WaypointBase.h"
+#elif __has_include("WaypointBase.h")
+#include "WaypointBase.h"
+#endif
 
 
 MultipassNoCacheWaypoint::MultipassNoCacheWaypoint(PathFindingLayerInterface* ownerLayer, Sound* sound) : WaypointBase(sound), logUtil(LogUtil::getInstance()){
@@ -177,7 +181,6 @@ WaypointBase::setAllBinaryGameLayerManager(allBinaryGameLayerManager);
                         
                         
                         return PathFindingInfo::NULL_PATH_FINDING_INFO;
-    
 
                                     }
                                 
@@ -196,7 +199,6 @@ WaypointBase::setAllBinaryGameLayerManager(allBinaryGameLayerManager);
                         
                         
                         return PathFindingInfo::NULL_PATH_FINDING_INFO;
-    
 
                                     }
                                 
@@ -246,7 +248,6 @@ customMapArray[endGeographicMapCellPosition->getRow()][endGeographicMapCellPosit
                         
                         
                         return pathFindingInfo;
-    
 }
 
 
@@ -270,7 +271,6 @@ customMapArray[endGeographicMapCellPosition->getRow()][endGeographicMapCellPosit
                         
                         
                         return BasicArrayListUtil::getInstance()->getImmutableInstance();;
-    
 
                                     }
                                 
@@ -308,7 +308,6 @@ customMapArray[endGeographicMapCellPosition->getRow()][endGeographicMapCellPosit
                         
                         
                         return list;
-    
 
                                     }
                                 
@@ -319,7 +318,6 @@ customMapArray[endGeographicMapCellPosition->getRow()][endGeographicMapCellPosit
                         
                         
                         return BasicArrayListUtil::getInstance()->getImmutableInstance();;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -336,7 +334,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "getPathsList", &e);
                         
                         
                         return BasicArrayListUtil::getInstance()->getImmutableInstance();;
-    
 }
 
 }
@@ -358,7 +355,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "getPathsList", &e);
                                     
 
 
-
+        
                         for (
     int32_t index = endList->size() -1;index >= 0; index--)
         {
@@ -386,7 +383,6 @@ endGeographicMapCellPosition= dynamic_cast<GeographicMapCellPosition*>(endList->
                         
                         
                         return endGeographicMapCellPosition;
-    
 }
 
 
@@ -422,7 +418,6 @@ this->getConnectedWaypointList()->clear();
                         
                         
                         return ;
-    
 
                                     }
                                 

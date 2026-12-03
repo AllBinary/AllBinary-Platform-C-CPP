@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/ProcessPaintable.h"
+        #if __has_include("org/allbinary/graphics/paint/ProcessPaintable.h")
+#include "org/allbinary/graphics/paint/ProcessPaintable.h"
+#elif __has_include("ProcessPaintable.h")
+#include "ProcessPaintable.h"
+#endif
 
 auto ProcessPaintableSingletonFactory::SINGLETON_owner() -> ProcessPaintable* { static std::unique_ptr<ProcessPaintable> value(new ProcessPaintable()); return value.get(); }
 ProcessPaintable* ProcessPaintableSingletonFactory::SINGLETON = ProcessPaintableSingletonFactory::SINGLETON_owner();
@@ -71,7 +75,6 @@ ProcessPaintableSingletonFactory::ProcessPaintableSingletonFactory(){
                         
                         
                         return ProcessPaintableSingletonFactory::SINGLETON;
-    
 }
 
 

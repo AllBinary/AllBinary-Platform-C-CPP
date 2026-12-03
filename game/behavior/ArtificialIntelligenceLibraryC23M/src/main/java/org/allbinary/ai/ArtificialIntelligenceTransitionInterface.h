@@ -39,4 +39,5 @@ static inline void ArtificialIntelligenceTransitionInterface_transition(void* th
 }
 
 
+
 #endif // ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCETRANSITIONINTERFACE_H

@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
+        #if __has_include("org/allbinary/game/physics/velocity/BasicVelocityInterface.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
+#elif __has_include("BasicVelocityInterface.h")
+#include "BasicVelocityInterface.h"
+#endif
 
 //Interface - declared in the header
 

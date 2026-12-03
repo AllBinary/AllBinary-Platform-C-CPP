@@ -21,6 +21,7 @@ void DiveAndDirectionalTrackingAICompositeVisitorFactory_register(void) {
     }
     registered = true;
     java_register_class("DiveAndDirectionalTrackingAICompositeVisitorFactory", nullptr);
+    java_register_method("DiveAndDirectionalTrackingAICompositeVisitorFactory", "<new>", (void*) DiveAndDirectionalTrackingAICompositeVisitorFactory_new);
     java_register_method("DiveAndDirectionalTrackingAICompositeVisitorFactory", "getInstance", (void*) DiveAndDirectionalTrackingAICompositeVisitorFactory_getInstance);
 }
 

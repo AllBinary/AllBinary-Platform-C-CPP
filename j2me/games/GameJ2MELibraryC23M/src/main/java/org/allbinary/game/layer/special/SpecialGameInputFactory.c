@@ -21,6 +21,7 @@ void SpecialGameInputFactory_register(void) {
     }
     registered = true;
     java_register_class("SpecialGameInputFactory", nullptr);
+    java_register_method("SpecialGameInputFactory", "<new>", (void*) SpecialGameInputFactory_new);
 }
 
 void SpecialGameInputFactory_init(SpecialGameInputFactory* this) {

@@ -42,7 +42,7 @@ ScrollOverAtEndAI* ScrollOverAtEndAI_new(AllBinaryLayer* ownerLayerInterface, Ga
 
 // throws Exception
 void ScrollOverAtEndAI_processAI(ScrollOverAtEndAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t x = AllBinaryLayer_getXP(ownerLayerInterface);
         int32_t y = AllBinaryLayer_getYP(ownerLayerInterface);
         int32_t width = AllBinaryLayer_getWidth(ownerLayerInterface);

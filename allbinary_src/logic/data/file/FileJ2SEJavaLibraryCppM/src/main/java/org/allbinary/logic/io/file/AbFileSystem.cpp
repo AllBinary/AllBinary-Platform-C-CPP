@@ -94,7 +94,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return AbFileSystem::instance;
-    
 }
 
 
@@ -109,7 +108,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return file->isDirectory() || file->isFile();
-    
 }
 
 
@@ -121,7 +119,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return (new File(path))->isDirectory();;
-    
 }
 
 
@@ -140,7 +137,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return file->list();;
-    
 
                                     }
                                 
@@ -152,7 +148,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return StringUtil::getInstance()->getArrayInstance();;
-    
 
                         }
                             
@@ -170,7 +165,6 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
                         
                         
                         return this->readAsString(fileName, bytes);;
-    
 }
 
 
@@ -193,7 +187,7 @@ AbFileSystem* AbFileSystem::instance = AbFileSystem::instance_owner();
             
     InputStream* idFile = new FileInputStream(fileName);;
     
-closeable= idFile;
+closeable= JavaBoxes::toObject(idFile);
     
 
     int32_t size = idFile->read(bytes);;
@@ -209,7 +203,6 @@ closeable= idFile;
                         
                         
                         return JavaString::fromChars(bytes, 0, size);
-    
 
                                     }
                                 
@@ -230,7 +223,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "readAsString", &e);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -258,7 +250,6 @@ inputStream->close();
                         
                         
                         return true;
-    
 
                 //: 
 } catch(Exception& e) 
@@ -272,7 +263,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->CL
                         
                         
                         return false;
-    
 }
 
 }

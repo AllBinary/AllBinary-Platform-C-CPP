@@ -210,7 +210,7 @@ this->positionList->removeAt(index);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -282,7 +282,7 @@ layerIndex= this->basicColorList->size() -1;
 
 
 
-
+        
                         for (
     int32_t index = length;--index >= 0; )
         {

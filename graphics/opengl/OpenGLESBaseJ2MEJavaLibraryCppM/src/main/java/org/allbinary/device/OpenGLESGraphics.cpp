@@ -62,8 +62,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/device/GraphicsInterface.h"
+        #if __has_include("org/allbinary/device/GraphicsInterface.h")
+#include "org/allbinary/device/GraphicsInterface.h"
+#elif __has_include("GraphicsInterface.h")
+#include "GraphicsInterface.h"
+#endif
+#if __has_include("org/allbinary/device/NullGL10.h")
 #include "org/allbinary/device/NullGL10.h"
+#elif __has_include("NullGL10.h")
+#include "NullGL10.h"
+#endif
 
 
 OpenGLESGraphics::OpenGLESGraphics() : commonStrings(CommonStrings::getInstance()), gl(NullGL10::NULL_GL10){
@@ -106,7 +114,6 @@ OpenGLESGraphics::OpenGLESGraphics() : commonStrings(CommonStrings::getInstance(
                         
                         
                         return this->gl;
-    
 }
 
 

@@ -85,4 +85,5 @@ void GameConfiguration_staticInit(void);
 void GameConfiguration_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATION_H

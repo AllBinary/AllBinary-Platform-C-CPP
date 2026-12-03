@@ -62,7 +62,11 @@ class ScaleProperties;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SimultaneousCompoundIndexAnimation;
+        #if !__has_include("org/allbinary/animation/compound/SimultaneousCompoundIndexAnimation.h") && __has_include("SimultaneousCompoundIndexAnimation.h")
+#include "SimultaneousCompoundIndexAnimation.h"
+#else
+class SimultaneousCompoundIndexAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

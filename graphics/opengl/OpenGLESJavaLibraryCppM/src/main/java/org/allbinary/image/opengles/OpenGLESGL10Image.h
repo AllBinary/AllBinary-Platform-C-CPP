@@ -64,9 +64,21 @@ class PlatformTextureBaseFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImageDraw.h") && __has_include("OpenGLESImageDraw.h")
+#include "OpenGLESImageDraw.h"
+#else
 class OpenGLESImageDraw;
+#endif
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h") && __has_include("OpenGLESImageProperties.h")
+#include "OpenGLESImageProperties.h"
+#else
 class OpenGLESImageProperties;
+#endif
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImageProcessor.h") && __has_include("OpenGLESImageProcessor.h")
+#include "OpenGLESImageProcessor.h"
+#else
 class OpenGLESImageProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -89,6 +101,7 @@ public: OpenGLESGL10Image(Image* image, PlatformBitmapBaseFactory* bitmapFactory
     public: void drawRegion(GL10* gl, int32_t viewHeight, float x_src, float y_src, float width, float height, int32_t x, int32_t y, int32_t z);
 
     public: void draw(GL10* gl, int32_t x, int32_t y, int32_t z);
+
 
 };
 

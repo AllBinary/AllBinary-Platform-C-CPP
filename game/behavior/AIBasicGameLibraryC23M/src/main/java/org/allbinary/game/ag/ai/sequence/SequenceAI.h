@@ -94,6 +94,7 @@ void SequenceAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SequenceAI_register(void);
 
+
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif

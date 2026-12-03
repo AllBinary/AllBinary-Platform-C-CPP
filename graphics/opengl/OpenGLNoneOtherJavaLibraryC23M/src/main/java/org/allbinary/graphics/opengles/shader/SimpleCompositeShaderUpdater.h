@@ -60,4 +60,5 @@ void SimpleCompositeShaderUpdater_staticInit(void);
 void SimpleCompositeShaderUpdater_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SIMPLECOMPOSITESHADERUPDATER_H

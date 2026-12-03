@@ -71,6 +71,7 @@ public: OverlayPaintable();
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

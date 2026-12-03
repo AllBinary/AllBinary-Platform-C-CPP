@@ -71,7 +71,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/scroller/RandomPatrolAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/scroller/RandomPatrolAI.h")
+#include "org/allbinary/game/ag/ai/scroller/RandomPatrolAI.h"
+#elif __has_include("RandomPatrolAI.h")
+#include "RandomPatrolAI.h"
+#endif
 
 
 RandomPatrolAIFactory::RandomPatrolAIFactory() {
@@ -87,7 +91,6 @@ RandomPatrolAIFactory::RandomPatrolAIFactory() {
                         
                         
                         return new RandomPatrolAI(hashtable, ownerLayerInterface, gameInput);
-    
 }
 
 

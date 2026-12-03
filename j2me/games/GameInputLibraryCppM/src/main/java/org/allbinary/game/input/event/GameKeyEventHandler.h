@@ -55,9 +55,21 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PressGameKeyEventHandler;
+        #if !__has_include("org/allbinary/game/input/event/PressGameKeyEventHandler.h") && __has_include("PressGameKeyEventHandler.h")
+#include "PressGameKeyEventHandler.h"
+#else
+class PressGameKeyEventHandler;
+#endif
+#if !__has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h") && __has_include("UpGameKeyEventHandler.h")
+#include "UpGameKeyEventHandler.h"
+#else
 class UpGameKeyEventHandler;
+#endif
+#if !__has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h") && __has_include("DownGameKeyEventHandler.h")
+#include "DownGameKeyEventHandler.h"
+#else
 class DownGameKeyEventHandler;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

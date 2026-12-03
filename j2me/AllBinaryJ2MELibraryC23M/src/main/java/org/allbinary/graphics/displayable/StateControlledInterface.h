@@ -39,4 +39,5 @@ static inline void StateControlledInterface_setState(void* this, int32_t state) 
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_STATECONTROLLEDINTERFACE_H

@@ -40,8 +40,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/IndexedAnimation.h"
+        #if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#elif __has_include("IndexedAnimation.h")
+#include "IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
 NullIndexedAnimation::NullIndexedAnimation(AnimationBehavior* animationBehavior) : IndexedAnimation(animationBehavior){
@@ -64,7 +72,6 @@ NullIndexedAnimation::NullIndexedAnimation(AnimationBehavior* animationBehavior)
                         
                         
                         return 0;
-    
 }
 
 

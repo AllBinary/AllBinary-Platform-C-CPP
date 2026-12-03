@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColor.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#elif __has_include("BasicColor.h")
+#include "BasicColor.h"
+#endif
 
 
 BasicColorArrayIndexer::BasicColorArrayIndexer(std::vector<BasicColor*> basicColorArray){
@@ -93,7 +97,6 @@ this->circularIndexUtil->next();
                         
                         
                         return this->basicColorArray[this->circularIndexUtil->getIndex()];
-    
 }
 
 
@@ -105,7 +108,6 @@ this->circularIndexUtil->next();
                         
                         
                         return this->basicColorArray;
-    
 }
 
 

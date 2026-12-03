@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+        #if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
+#include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#elif __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#endif
 
 
 TiledLayerUtil::TiledLayerUtil() {
@@ -70,7 +74,6 @@ TiledLayerUtil* TiledLayerUtil::instance = TiledLayerUtil::instance_owner();
                         
                         
                         return TiledLayerUtil::instance;
-    
 }
 
 
@@ -106,7 +109,6 @@ TiledLayerUtil* TiledLayerUtil::instance = TiledLayerUtil::instance_owner();
                         
                         
                         return newX;
-    
 }
 
 
@@ -142,7 +144,6 @@ TiledLayerUtil* TiledLayerUtil::instance = TiledLayerUtil::instance_owner();
                         
                         
                         return newY;
-    
 }
 
 
@@ -178,7 +179,6 @@ TiledLayerUtil* TiledLayerUtil::instance = TiledLayerUtil::instance_owner();
                         
                         
                         return newX;
-    
 }
 
 
@@ -214,7 +214,6 @@ TiledLayerUtil* TiledLayerUtil::instance = TiledLayerUtil::instance_owner();
                         
                         
                         return newY;
-    
 }
 
 

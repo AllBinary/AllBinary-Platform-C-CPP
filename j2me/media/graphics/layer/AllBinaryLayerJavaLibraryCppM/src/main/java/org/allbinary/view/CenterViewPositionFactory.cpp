@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/CenterStaticViewPositionFactory.h"
+        #if __has_include("org/allbinary/view/CenterStaticViewPositionFactory.h")
+#include "org/allbinary/view/CenterStaticViewPositionFactory.h"
+#elif __has_include("CenterStaticViewPositionFactory.h")
+#include "CenterStaticViewPositionFactory.h"
+#endif
 
 
 CenterViewPositionFactory::CenterViewPositionFactory() {

@@ -65,4 +65,5 @@ void StringMaker_staticInit(void);
 void StringMaker_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_STRING_STRINGMAKER_H

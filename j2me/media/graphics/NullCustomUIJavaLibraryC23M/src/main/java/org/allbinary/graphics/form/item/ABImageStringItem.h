@@ -26,4 +26,5 @@ void ABImageStringItem_staticInit(void);
 void ABImageStringItem_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABIMAGESTRINGITEM_H

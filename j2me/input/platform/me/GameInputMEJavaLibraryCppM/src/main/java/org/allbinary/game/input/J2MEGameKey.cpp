@@ -58,8 +58,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/Input.h"
+        #if __has_include("org/allbinary/game/input/Input.h")
+#include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
 
 
 J2MEGameKey::J2MEGameKey(int32_t key, std::string keyName) : Input(key, keyName){
@@ -95,7 +103,6 @@ inputFactory->add(id, this);
                         
                         
                         return JavaString::valueOf((new StringMaker())->append("J2MEGameKey: ")->append(Input::toString()));;
-    
 }
 
 
@@ -116,7 +123,6 @@ inputFactory->add(id, this);
                         
                         
                         return input->getName();;
-    
 
                                     }
                                 
@@ -128,7 +134,6 @@ inputFactory->add(id, this);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 
                         }
                             

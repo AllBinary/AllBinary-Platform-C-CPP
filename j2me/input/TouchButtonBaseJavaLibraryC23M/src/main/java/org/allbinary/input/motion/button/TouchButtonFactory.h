@@ -27,9 +27,6 @@
 #include "allbinary_java.h"
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct TouchButtonFactory TouchButtonFactory;
 struct TouchButtonFactory {
@@ -59,6 +56,10 @@ BasicArrayList* TouchButtonFactory_getList(TouchButtonFactory* this);
 void TouchButtonFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchButtonFactory_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

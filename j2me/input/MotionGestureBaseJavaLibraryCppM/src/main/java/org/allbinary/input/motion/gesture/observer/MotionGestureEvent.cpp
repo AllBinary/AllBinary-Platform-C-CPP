@@ -105,7 +105,6 @@ this->setMotionGesture(motionGesture);
                         
                         
                         return this->motionGesture;
-    
 }
 
 
@@ -123,7 +122,6 @@ this->motionGesture= motionGesture;
                         
                         
                         return this->previousPoint;
-    
 }
 
 
@@ -141,7 +139,6 @@ this->previousPoint= previousPoint;
                         
                         
                         return this->currentPoint;
-    
 }
 
 
@@ -179,7 +176,6 @@ stringBuffer->appendint(TsUtil::getInstance()->hashCode(this));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -191,7 +187,6 @@ stringBuffer->appendint(TsUtil::getInstance()->hashCode(this));
                         
                         
                         return this->id;
-    
 }
 
 

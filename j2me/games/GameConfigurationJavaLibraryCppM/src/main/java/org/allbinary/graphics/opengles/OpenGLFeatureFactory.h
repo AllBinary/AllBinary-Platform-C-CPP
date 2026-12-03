@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class OpenGLFeature;
+        #if !__has_include("org/allbinary/graphics/opengles/OpenGLFeature.h") && __has_include("OpenGLFeature.h")
+#include "OpenGLFeature.h"
+#else
+class OpenGLFeature;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

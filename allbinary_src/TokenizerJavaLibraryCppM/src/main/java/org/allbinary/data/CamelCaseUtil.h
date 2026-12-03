@@ -39,7 +39,7 @@
             #include "java/lang/Exception.h"
         
 class StringMaker;
-class StringUtil;
+
 class StringValidationUtil;
 class Tokenizer;
 class CommonSeps;
@@ -100,9 +100,7 @@ class CamelCaseUtil
         #if __has_include(<org/allbinary/logic/string/StringMaker.h>)
 #include <org/allbinary/logic/string/StringMaker.h>
 #endif
-#if __has_include(<org/allbinary/logic/string/StringUtil.h>)
-#include <org/allbinary/logic/string/StringUtil.h>
-#endif
+
 #if __has_include(<org/allbinary/logic/string/StringValidationUtil.h>)
 #include <org/allbinary/logic/string/StringValidationUtil.h>
 #endif

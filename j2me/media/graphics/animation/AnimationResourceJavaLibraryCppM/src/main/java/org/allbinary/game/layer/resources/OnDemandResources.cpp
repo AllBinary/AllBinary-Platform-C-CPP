@@ -95,7 +95,6 @@ OnDemandResources::OnDemandResources() : logUtil(LogUtil::getInstance()){
                         
                         
                         return 0;
-    
 }
 
 

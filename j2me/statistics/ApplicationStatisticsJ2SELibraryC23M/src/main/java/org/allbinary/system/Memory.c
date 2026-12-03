@@ -20,6 +20,7 @@ void Memory_register(void) {
     }
     registered = true;
     java_register_class("Memory", nullptr);
+    java_register_method("Memory", "<new>", (void*) Memory_new);
 }
 
 void Memory_init(Memory* this) {

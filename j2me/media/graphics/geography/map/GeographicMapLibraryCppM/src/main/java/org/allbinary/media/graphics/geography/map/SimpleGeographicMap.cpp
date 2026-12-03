@@ -72,9 +72,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellTypeFactory.h"
+#elif __has_include("GeographicMapCellTypeFactory.h")
+#include "GeographicMapCellTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellType.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellType.h"
+#elif __has_include("GeographicMapCellType.h")
+#include "GeographicMapCellType.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
 #include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
 
 
 SimpleGeographicMap::SimpleGeographicMap(int32_t id, std::string name, std::vector<int32_t> cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor) : commonStrings(CommonStrings::getInstance()), foregroundBasicColor(BasicColorFactory::getInstance()->NULL_COLOR), backgroundBasicColor(BasicColorFactory::getInstance()->NULL_COLOR), geographicMapCellTypeFactory(GeographicMapCellTypeFactory::getInstance()){
@@ -101,7 +113,6 @@ this->setForegroundBasicColor(foregroundBasicColor);
                         
                         
                         return this->id;
-    
 }
 
 
@@ -113,7 +124,6 @@ this->setForegroundBasicColor(foregroundBasicColor);
                         
                         
                         return this->name;
-    
 }
 
 
@@ -129,7 +139,6 @@ this->setForegroundBasicColor(foregroundBasicColor);
                         
                         
                         return this->tiledLayer;
-    
 }
 
 
@@ -161,7 +170,6 @@ this->setForegroundBasicColor(foregroundBasicColor);
                         
                         
                         return this->geographicMapCellTypeFactory->get(this->cellTypeIdToGeographicMapCellType[cellTypeId]);;
-    
 }
 
 
@@ -173,7 +181,6 @@ this->setForegroundBasicColor(foregroundBasicColor);
                         
                         
                         return this->cellTypeIdToGeographicMapCellType[cellTypeId];
-    
 }
 
 
@@ -185,7 +192,6 @@ this->setForegroundBasicColor(foregroundBasicColor);
                         
                         
                         return this->foregroundBasicColor;
-    
 }
 
 
@@ -203,7 +209,6 @@ this->foregroundBasicColor= foregroundBasicColor;
                         
                         
                         return this->backgroundBasicColor;
-    
 }
 
 

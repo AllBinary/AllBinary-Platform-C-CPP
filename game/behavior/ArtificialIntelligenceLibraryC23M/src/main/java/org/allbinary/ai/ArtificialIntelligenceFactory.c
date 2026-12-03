@@ -21,6 +21,7 @@ void ArtificialIntelligenceFactory_register(void) {
     }
     registered = true;
     java_register_class("ArtificialIntelligenceFactory", nullptr);
+    java_register_method("ArtificialIntelligenceFactory", "<new>", (void*) ArtificialIntelligenceFactory_new);
     java_register_method("ArtificialIntelligenceFactory", "getInstance", (void*) ArtificialIntelligenceFactory_getInstance);
 }
 

@@ -28,9 +28,6 @@
 typedef struct GPoint GPoint;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct MathUtil MathUtil;
-#if __has_include("org/allbinary/logic/math/MathUtil.h")
-#include "org/allbinary/logic/math/MathUtil.h"
-#endif
 
 typedef struct LayerDistanceUtil LayerDistanceUtil;
 struct LayerDistanceUtil {
@@ -52,6 +49,10 @@ int32_t LayerDistanceUtil_getDistanceAt(LayerDistanceUtil* this, AllBinaryLayer*
 void LayerDistanceUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerDistanceUtil_register(void);
+
+#if __has_include("org/allbinary/logic/math/MathUtil.h")
+#include "org/allbinary/logic/math/MathUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MATH_LAYERDISTANCEUTIL_H

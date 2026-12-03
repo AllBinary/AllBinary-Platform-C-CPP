@@ -22,6 +22,7 @@ void NoOperatingSystem_register(void) {
     }
     registered = true;
     java_register_class("NoOperatingSystem", "GenericOperatingSystem");
+    java_register_method("NoOperatingSystem", "<new>", (void*) NoOperatingSystem_new);
 }
 
 

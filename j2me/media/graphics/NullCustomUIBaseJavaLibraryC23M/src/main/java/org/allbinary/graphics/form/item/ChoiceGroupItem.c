@@ -18,6 +18,7 @@ void ChoiceGroupItem_register(void) {
     }
     registered = true;
     java_register_class("ChoiceGroupItem", nullptr);
+    java_register_method("ChoiceGroupItem", "<new>", (void*) ChoiceGroupItem_new);
 }
 
 void ChoiceGroupItem_init(ChoiceGroupItem* this) {

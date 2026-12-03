@@ -42,12 +42,6 @@ typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/game/layer/CollidableCompositeLayer.h")
-#include "org/allbinary/game/layer/CollidableCompositeLayer.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "org/allbinary/game/layer/pickup/PickupBehaviorInterface.h"
 
 typedef struct PickupBehavior PickupBehavior;
@@ -85,6 +79,13 @@ int32_t PickupBehavior_getCountedIndex(PickupBehavior* this);
 void PickupBehavior_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PickupBehavior_register(void);
+
+#if __has_include("org/allbinary/game/layer/CollidableCompositeLayer.h")
+#include "org/allbinary/game/layer/CollidableCompositeLayer.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 #if __has_include("org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h")
 #include "org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h"

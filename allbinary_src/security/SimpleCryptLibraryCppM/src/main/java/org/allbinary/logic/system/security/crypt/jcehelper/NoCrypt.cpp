@@ -72,7 +72,6 @@ NoCrypt::NoCrypt() {
                         
                         
                         return array;
-    
 }
 
 
@@ -84,7 +83,6 @@ NoCrypt::NoCrypt() {
                         
                         
                         return array;
-    
 }
 
 

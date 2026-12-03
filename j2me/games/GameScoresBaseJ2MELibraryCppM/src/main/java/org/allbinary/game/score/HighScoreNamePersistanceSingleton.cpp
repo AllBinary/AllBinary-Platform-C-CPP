@@ -144,7 +144,6 @@ HighScoreNamePersistanceSingleton* HighScoreNamePersistanceSingleton::SINGLETON 
                         
                         
                         return HighScoreNamePersistanceSingleton::SINGLETON;
-    
 }
 
 
@@ -163,7 +162,7 @@ this->name= StringUtil::getInstance()->EMPTY_STRING;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -187,7 +186,6 @@ this->clear();
                         
                         
                         return this->platformRecordIdUtil->getRecordId(abeClientInformation, this->RECORD_ID);;
-    
 }
 
 
@@ -250,7 +248,6 @@ recordStore->deleteRecord(deleteId);
                         
                         
                         return this->nameBasicArrayList;
-    
 }
 
 
@@ -362,7 +359,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->common
                         
                         
                         return this->name;
-    
 }
 
 

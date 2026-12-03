@@ -69,8 +69,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+        #if __has_include("org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h")
+#include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#elif __has_include("CompoundAnimationInterfaceFactory.h")
+#include "CompoundAnimationInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/CompoundRotationAnimation.h")
 #include "org/allbinary/animation/compound/CompoundRotationAnimation.h"
+#elif __has_include("CompoundRotationAnimation.h")
+#include "CompoundRotationAnimation.h"
+#endif
 
 
 CompoundRotationAnimationInterfaceFactory::CompoundRotationAnimationInterfaceFactory(std::vector<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray, AnimationBehaviorFactory* animationBehaviorFactory) : CompoundAnimationInterfaceFactory(basicAnimationInterfaceFactoryInterfaceArray, animationBehaviorFactory){
@@ -100,7 +108,6 @@ CompoundRotationAnimationInterfaceFactory::CompoundRotationAnimationInterfaceFac
                         
                         
                         return JavaBoxes::arrayCast<std::vector<Animation*>>(std::vector<RotationAnimation*>(size));
-    
 }
 
 
@@ -112,7 +119,6 @@ CompoundRotationAnimationInterfaceFactory::CompoundRotationAnimationInterfaceFac
                         
                         
                         return new CompoundRotationAnimation(JavaBoxes::unbox<std::vector<RotationAnimation*>>(animationInterfaceArray), this->animationBehaviorFactory->getOrCreateInstance());
-    
 }
 
 

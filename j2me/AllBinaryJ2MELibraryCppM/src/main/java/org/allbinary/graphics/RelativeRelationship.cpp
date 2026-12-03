@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/PointFactory.h"
+        #if __has_include("org/allbinary/graphics/PointFactory.h")
+#include "org/allbinary/graphics/PointFactory.h"
+#elif __has_include("PointFactory.h")
+#include "PointFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"
+#elif __has_include("GPoint.h")
+#include "GPoint.h"
+#endif
 
 auto RelativeRelationship::NULL_RELATIVE_RELATIONSHIP_owner() -> RelativeRelationship* { static std::unique_ptr<RelativeRelationship> value(new RelativeRelationship(PointFactory::getInstance()->ZERO_ZERO, BasicArrayListUtil::getInstance()->getImmutableInstance())); return value.get(); }
 RelativeRelationship* RelativeRelationship::NULL_RELATIVE_RELATIONSHIP = RelativeRelationship::NULL_RELATIVE_RELATIONSHIP_owner();
@@ -86,7 +94,6 @@ this->typesAllowedList= typesAllowedList;
                         
                         
                         return this->x;
-    
 }
 
 
@@ -98,7 +105,6 @@ this->typesAllowedList= typesAllowedList;
                         
                         
                         return this->y;
-    
 }
 
 
@@ -110,7 +116,6 @@ this->typesAllowedList= typesAllowedList;
                         
                         
                         return this->z;
-    
 }
 
 
@@ -122,7 +127,6 @@ this->typesAllowedList= typesAllowedList;
                         
                         
                         return this->typesAllowedList;
-    
 }
 
 

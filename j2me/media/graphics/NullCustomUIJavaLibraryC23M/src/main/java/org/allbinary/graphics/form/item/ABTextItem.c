@@ -67,21 +67,21 @@ ABStringComponent* ABTextItem_getLabelStringComponent(ABTextItem* this) {
 
 
 int32_t ABTextItem_getMinimumWidth(ABTextItem* this) {
-        return ABCustomItem_getMinimumWidth((&this->base));
+        return ABCustomItem_getMinimumWidth((void*) (&this->base));
 }
 
 
 int32_t ABTextItem_getMinimumHeight(ABTextItem* this) {
-        return ABCustomItem_getMinimumHeight((&this->base));
+        return ABCustomItem_getMinimumHeight((void*) (&this->base));
 }
 
 
 const char* ABTextItem_getLabel(ABTextItem* this) {
-        return ABCustomItem_getLabel((&this->base));
+        return ABCustomItem_getLabel((void*) (&this->base));
 }
 
 
 void ABTextItem_paintXY(ABTextItem* this, Graphics* graphics, int32_t x, int32_t y) {
-        ABCustomItem_paintXY((&this->base), graphics, x, y);
+        ABCustomItem_paintXY((void*) (&this->base), graphics, x, y);
 }
 

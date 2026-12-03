@@ -86,7 +86,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
+        #if __has_include("org/allbinary/game/input/form/PrimaryWaypointHelper.h")
+#include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
+#elif __has_include("PrimaryWaypointHelper.h")
+#include "PrimaryWaypointHelper.h"
+#endif
 
 
 AssignWaypointsUtil::AssignWaypointsUtil() : logUtil(LogUtil::getInstance()), WAYPOINT_EVENT(new RTSLayerEvent(NullPathFindingLayer::NULL_PATH_FINDING_LAYER)) {
@@ -102,7 +106,6 @@ AssignWaypointsUtil* AssignWaypointsUtil::instance = AssignWaypointsUtil::instan
                         
                         
                         return AssignWaypointsUtil::instance;
-    
 }
 
 
@@ -118,14 +121,14 @@ AssignWaypointsUtil* AssignWaypointsUtil::instance = AssignWaypointsUtil::instan
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
 
-    RTSLayer* waypointLayer = dynamic_cast<RTSLayer*>(list->get(index));;
+    RTSLayer* ownedWaypointLayer = dynamic_cast<RTSLayer*>(list->get(index));;
     
-this->WAYPOINT_EVENT->setRtsLayer(waypointLayer);
+this->WAYPOINT_EVENT->setRtsLayer(ownedWaypointLayer);
     
 unitWaypointBehavior->onWaypointEvent(this->WAYPOINT_EVENT);
     
@@ -135,7 +138,7 @@ unitWaypointBehavior->onWaypointEvent(this->WAYPOINT_EVENT);
     PathFindingLayerInterface* waypointLayer = PrimaryWaypointHelper::getInstance()->getWaypointLayer();;
     
 
-                        if(waypointLayer != NullPathFindingLayer::NULL_PATH_FINDING_LAYER)
+                        if((dynamic_cast<const void*>(waypointLayer) != dynamic_cast<const void*>(NullPathFindingLayer::NULL_PATH_FINDING_LAYER)))
                         
                                     {
                                     this->WAYPOINT_EVENT->setRtsLayer(waypointLayer);

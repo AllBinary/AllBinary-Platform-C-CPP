@@ -30,12 +30,10 @@ typedef struct BasicArrayListD BasicArrayListD;
 typedef struct CellPosition CellPosition;
 typedef struct CellPositionFactory CellPositionFactory;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/graphics/CellPositionFactory.h")
-#include "org/allbinary/graphics/CellPositionFactory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DropCellPositionHistory DropCellPositionHistory;
 struct DropCellPositionHistory {
@@ -72,6 +70,20 @@ void DropCellPositionHistory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DropCellPositionHistory_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_DROPCELLPOSITIONHISTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_DROPCELLPOSITIONHISTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_DROPCELLPOSITIONHISTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/graphics/CellPositionFactory.h")
+#include "org/allbinary/graphics/CellPositionFactory.h"
+#endif
+
 #if __has_include("org/allbinary/graphics/CellPosition.h")
 #include "org/allbinary/graphics/CellPosition.h"
 #endif
@@ -79,4 +91,5 @@ void DropCellPositionHistory_register(void);
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_DROPCELLPOSITIONHISTORY_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_DROP_DROPCELLPOSITIONHISTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

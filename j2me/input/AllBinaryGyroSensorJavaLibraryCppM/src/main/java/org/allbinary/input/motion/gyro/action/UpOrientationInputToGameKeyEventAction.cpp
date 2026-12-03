@@ -86,7 +86,6 @@ Object* UpOrientationInputToGameKeyEventAction::instance = NullUtil::getInstance
                         
                         
                         return dynamic_cast<GameKeyCompleteMotionGestureInputEvent*>(UpOrientationInputToGameKeyEventAction::instance);
-    
 }
 
 

@@ -80,7 +80,7 @@ RaceTracksPathPrinter::RaceTracksPathPrinter() {
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -101,7 +101,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("pathList.add(ce
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

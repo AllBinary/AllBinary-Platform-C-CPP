@@ -43,6 +43,7 @@ void ProgressCanvasFactory_register(void) {
     }
     registered = true;
     java_register_class("ProgressCanvasFactory", nullptr);
+    java_register_method("ProgressCanvasFactory", "<new>", (void*) ProgressCanvasFactory_new);
 }
 
 void ProgressCanvasFactory_init(ProgressCanvasFactory* this) {

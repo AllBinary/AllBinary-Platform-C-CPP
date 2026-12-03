@@ -112,7 +112,6 @@ VisibleCellPositionsSingleton* VisibleCellPositionsSingleton::instance = Visible
                         
                         
                         return VisibleCellPositionsSingleton::instance;
-    
 }
 
 
@@ -172,7 +171,7 @@ this->move(scrollMapEvent->getDx(), scrollMapEvent->getDy());
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -190,7 +189,7 @@ this->stationaryVisibleCellPositions[cellPosition->getRow()][cellPosition->getCo
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -219,14 +218,14 @@ this->visibleCellPositions= temp;
 
 
 
-
+        
                         for (
     int32_t index = this->visibleCellPositions.size() -1;index >= 0; index--)
         {
 
 
 
-
+        
                         for (
     int32_t index2 = this->visibleCellPositions[0].size() -1;index2 >= 0; index2--)
         {
@@ -265,7 +264,6 @@ this->currentIndex++;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -277,7 +275,6 @@ this->currentIndex++;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -288,7 +285,7 @@ this->currentIndex++;
 
 
 
-
+        
                         for (
     int32_t index = list->size() -1;index >= 0; index--)
         {
@@ -314,7 +311,6 @@ this->visibleCellPositions[cellPosition->getRow()][cellPosition->getColumn()]++;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -326,7 +322,6 @@ this->visibleCellPositions[cellPosition->getRow()][cellPosition->getColumn()]++;
                         
                         
                         return false;
-    
 
                         }
                             
@@ -359,7 +354,6 @@ this->simpleTiledLayer= simpleTiledLayer;
                         
                         
                         return this->simpleTiledLayer;
-    
 }
 
 

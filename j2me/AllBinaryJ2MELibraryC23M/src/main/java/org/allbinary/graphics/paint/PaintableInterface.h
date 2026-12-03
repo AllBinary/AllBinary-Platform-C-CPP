@@ -45,4 +45,5 @@ static inline void PaintableInterface_paintThreed(void* this, Graphics* graphics
 }
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLEINTERFACE_H

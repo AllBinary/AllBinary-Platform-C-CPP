@@ -53,4 +53,5 @@ void GPointCircularPool_staticInit(void);
 void GPointCircularPool_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_GPOINTCIRCULARPOOL_H

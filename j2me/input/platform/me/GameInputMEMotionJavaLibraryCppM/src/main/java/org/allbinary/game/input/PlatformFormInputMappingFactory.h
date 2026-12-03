@@ -58,7 +58,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameKeyFactory;
+        #if !__has_include("org/allbinary/game/input/GameKeyFactory.h") && __has_include("GameKeyFactory.h")
+#include "GameKeyFactory.h"
+#else
+class GameKeyFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

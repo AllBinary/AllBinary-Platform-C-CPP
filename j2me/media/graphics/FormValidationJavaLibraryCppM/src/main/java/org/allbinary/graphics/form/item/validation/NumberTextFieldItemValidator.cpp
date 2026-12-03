@@ -101,7 +101,6 @@ this->maxChars= maxChars;
                         
                         
                         return BooleanFactory::getInstance()->TRUE;
-    
 }
 
 
@@ -113,7 +112,6 @@ this->maxChars= maxChars;
                         
                         
                         return new BasicArrayListD();
-    
 }
 
 
@@ -175,7 +173,6 @@ result= BooleanFactory::getInstance()->FALSE;
                         
                         
                         return result;
-    
 }
 
 
@@ -278,7 +275,6 @@ list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to long")))
                         
                         
                         return list;
-    
 }
 
 

@@ -65,7 +65,7 @@ void ArcedMultiBeamWeaponPart_processScore(ArcedMultiBeamWeaponPart* this, AllBi
         int32_t next = 0;
         WeaponLayer* weaponLayer = nullptr;
         for (int32_t index = 0; index < this->total; index++) {
-            weaponLayer = WeaponLayerCircularPool_getInstanceWeaponLayer(this->weaponLayerCircularStaticPool, BasicWeaponPart_getOwnerLayerInterface(this), RelativeRelationship_getX(this->base.relativeRelationship), RelativeRelationship_getY(this->base.relativeRelationship), 0, (minAngle + increment), ((int32_t) otherAngle), weaponProperties, scoreableInterface);
+            weaponLayer = WeaponLayerCircularPool_getInstanceWeaponLayer(this->weaponLayerCircularStaticPool, BasicWeaponPart_getOwnerLayerInterface((void*) this), RelativeRelationship_getX(this->base.relativeRelationship), RelativeRelationship_getY(this->base.relativeRelationship), 0, (minAngle + increment), ((int32_t) otherAngle), weaponProperties, scoreableInterface);
             AllBinaryLayerManager_append(allbinaryLayerManager, weaponLayer);
             next += ((int32_t) increment);
         }

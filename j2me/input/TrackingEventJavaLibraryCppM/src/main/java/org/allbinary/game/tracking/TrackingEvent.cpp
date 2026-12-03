@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/tracking/TrackingEventHandler.h"
+        #if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
+#include "org/allbinary/game/tracking/TrackingEventHandler.h"
+#elif __has_include("TrackingEventHandler.h")
+#include "TrackingEventHandler.h"
+#endif
 
 
 TrackingEvent::TrackingEvent(Object* allBinaryLayerInterface) : AllBinaryEventObject(allBinaryLayerInterface), layerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER){
@@ -99,7 +103,6 @@ this->setSource(anyType);
                         
                         
                         return this->layerInterface;
-    
 }
 
 
@@ -132,7 +135,6 @@ stringBuffer->append(JavaString::valueOf(this->layerInterface));
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

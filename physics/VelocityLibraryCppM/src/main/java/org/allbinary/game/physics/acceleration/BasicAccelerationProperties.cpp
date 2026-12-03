@@ -78,7 +78,6 @@ this->reverse= reverse;
                         
                         
                         return this->reverse;
-    
 }
 
 
@@ -96,7 +95,6 @@ this->forward= forward;
                         
                         
                         return this->forward;
-    
 }
 
 

@@ -64,6 +64,7 @@ class RaceTrackGameFeature: public GameFeature {
 
 /*protected*/ public: RaceTrackGameFeature(std::string name);
 
+
 };
 
             

@@ -65,6 +65,7 @@ public: DisplayChangeEvent(const std::string& anyType) : DisplayChangeEvent(Java
 public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> DisplayChangeEvent(BoxValue anyType) : DisplayChangeEvent(JavaBoxes::toObject(anyType)) { }
 public: template<typename BoxElement> DisplayChangeEvent(const std::vector<BoxElement>& anyType) : DisplayChangeEvent(JavaBoxes::toObject(anyType)) { }
 
+
 };
 
             

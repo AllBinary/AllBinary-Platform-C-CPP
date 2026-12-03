@@ -36,6 +36,7 @@ void AdminRoleFactory_register(void) {
     }
     registered = true;
     java_register_class("AdminRoleFactory", nullptr);
+    java_register_method("AdminRoleFactory", "<new>", (void*) AdminRoleFactory_new);
     java_register_method("AdminRoleFactory", "getProductManagementRoles", (void*) AdminRoleFactory_getProductManagementRoles);
     java_register_method("AdminRoleFactory", "getAdminRoles", (void*) AdminRoleFactory_getAdminRoles);
     java_register_method("AdminRoleFactory", "getStoreAdminRoles", (void*) AdminRoleFactory_getStoreAdminRoles);

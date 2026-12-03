@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLVUtilBase.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLVUtilBase.h")
+#include "org/allbinary/graphics/opengles/OpenGLVUtilBase.h"
+#elif __has_include("OpenGLVUtilBase.h")
+#include "OpenGLVUtilBase.h"
+#endif
 
 
 OpenGLVUtil::OpenGLVUtil() {
@@ -68,7 +72,6 @@ OpenGLVUtil* OpenGLVUtil::instance = OpenGLVUtil::instance_owner();
                         
                         
                         return OpenGLVUtil::instance;
-    
 }
 
 

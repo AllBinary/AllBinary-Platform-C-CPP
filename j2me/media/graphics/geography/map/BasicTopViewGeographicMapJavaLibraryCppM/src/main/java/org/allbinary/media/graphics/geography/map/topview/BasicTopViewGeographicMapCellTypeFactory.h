@@ -62,8 +62,16 @@ class HashtableUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicTopViewGeographicMapCellType;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapCellType.h") && __has_include("BasicTopViewGeographicMapCellType.h")
+#include "BasicTopViewGeographicMapCellType.h"
+#else
+class BasicTopViewGeographicMapCellType;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/topview/BasicTopViewGeographicMapStrings.h") && __has_include("BasicTopViewGeographicMapStrings.h")
+#include "BasicTopViewGeographicMapStrings.h"
+#else
 class BasicTopViewGeographicMapStrings;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -98,6 +106,7 @@ public: BasicTopViewGeographicMapCellTypeFactory(ABHashtable<Object*, Object*>* 
     public: bool isPath(GeographicMapCellType* cellType);
 
     public: std::string toString();
+
 
 };
 

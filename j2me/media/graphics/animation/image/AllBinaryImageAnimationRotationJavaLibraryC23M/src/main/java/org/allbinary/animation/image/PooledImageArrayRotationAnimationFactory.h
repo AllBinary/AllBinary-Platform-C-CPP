@@ -36,9 +36,6 @@ typedef struct NullUtil NullUtil;
 typedef struct AngleFactory AngleFactory;
 typedef struct ScaleProperties ScaleProperties;
 typedef struct ImageToRotationImageArrayUtil ImageToRotationImageArrayUtil;
-#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
-#include "org/allbinary/animation/AnimationBehaviorFactory.h"
-#endif
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 
 //TWB - Adjustments should be done in the resource creation and not at the animation level
@@ -67,6 +64,10 @@ void PooledImageArrayRotationAnimationFactory_setInitialScale(PooledImageArrayRo
 void PooledImageArrayRotationAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PooledImageArrayRotationAnimationFactory_register(void);
+
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
+#include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

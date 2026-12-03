@@ -61,7 +61,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class UpKeyEventListenerInterface;
+        #if !__has_include("org/allbinary/game/input/event/UpKeyEventListenerInterface.h") && __has_include("UpKeyEventListenerInterface.h")
+#include "UpKeyEventListenerInterface.h"
+#else
+class UpKeyEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -95,6 +99,7 @@ public: UpKeyEventHandlerBase();
     /*protected*/ public: void processForInteger(int32_t eventObject, EventListenerInterface* eventListenerInterface);
 
     public: std::string toString();
+
 
 };
 

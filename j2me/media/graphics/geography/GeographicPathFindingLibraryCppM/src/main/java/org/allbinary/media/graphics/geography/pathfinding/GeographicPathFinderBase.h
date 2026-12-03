@@ -58,7 +58,11 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class MultipassState;
+        #if !__has_include("org/allbinary/media/graphics/geography/pathfinding/MultipassState.h") && __has_include("MultipassState.h")
+#include "MultipassState.h"
+#else
+class MultipassState;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

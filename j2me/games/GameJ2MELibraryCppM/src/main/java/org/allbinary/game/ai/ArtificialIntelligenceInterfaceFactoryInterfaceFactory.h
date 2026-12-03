@@ -58,8 +58,16 @@ class BasicArrayListUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicAI;
+        #if !__has_include("org/allbinary/game/ai/BasicAI.h") && __has_include("BasicAI.h")
+#include "BasicAI.h"
+#else
+class BasicAI;
+#endif
+#if !__has_include("org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h") && __has_include("ArtificialIntelligenceInterfaceFactoryInterface.h")
+#include "ArtificialIntelligenceInterfaceFactoryInterface.h"
+#else
 class ArtificialIntelligenceInterfaceFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

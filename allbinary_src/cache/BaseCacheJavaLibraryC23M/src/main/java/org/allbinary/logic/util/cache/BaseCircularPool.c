@@ -27,6 +27,7 @@ void BaseCircularPool_register(void) {
     }
     registered = true;
     java_register_class("BaseCircularPool", nullptr);
+    java_register_method("BaseCircularPool", "<new>", (void*) BaseCircularPool_new);
     java_register_method("BaseCircularPool", "getNextInstance", (void*) BaseCircularPool_getNextInstance);
     java_register_method("BaseCircularPool", "init", (void*) BaseCircularPool_initMethod);
     java_register_method("BaseCircularPool", "getInstance", (void*) BaseCircularPool_getInstance);
@@ -54,7 +55,7 @@ BaseCircularPool* BaseCircularPool_new(void) {
 void* BaseCircularPool_getNextInstance(BaseCircularPool* this) {
         void* anyType = this->OBJECT_ARRAY[CircularIndexUtil_getIndex(this->circularIndexUtil)];
         CircularIndexUtil_next(this->circularIndexUtil);
-        return anyType;
+        return JAVA_BOX(anyType);
 }
 
 
@@ -69,6 +70,6 @@ void BaseCircularPool_initMethod(BaseCircularPool* this, AllBinaryObjectFactoryI
 
 // throws Exception
 void* BaseCircularPool_getInstance(BaseCircularPool* this, int32_t index) {
-        return this->OBJECT_ARRAY[index];
+        return JAVA_BOX(this->OBJECT_ARRAY[index]);
 }
 

@@ -25,6 +25,7 @@ void BasicGameInfoFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicGameInfoFactory", nullptr);
+    java_register_method("BasicGameInfoFactory", "<new>", (void*) BasicGameInfoFactory_new);
     java_register_method("BasicGameInfoFactory", "init", (void*) BasicGameInfoFactory_initMethod);
     java_register_method("BasicGameInfoFactory", "isPeaked", (void*) BasicGameInfoFactory_isPeaked);
     java_register_method("BasicGameInfoFactory", "howManyLeft", (void*) BasicGameInfoFactory_howManyLeft);

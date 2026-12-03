@@ -28,9 +28,6 @@
 typedef struct GL10 GL10;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct ShaderManager ShaderManager;
 struct ShaderManager {
@@ -56,6 +53,10 @@ int32_t ShaderManager_loadShader(ShaderManager* this, GL10* gl, const char* reso
 void ShaderManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ShaderManager_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERMANAGER_H

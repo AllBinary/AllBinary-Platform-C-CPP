@@ -22,6 +22,7 @@ void NormalJ2MEGameInputMapping_register(void) {
     }
     registered = true;
     java_register_class("NormalJ2MEGameInputMapping", "J2MEGameInputMapping");
+    java_register_method("NormalJ2MEGameInputMapping", "<new>", (void*) NormalJ2MEGameInputMapping_new);
     java_register_method("NormalJ2MEGameInputMapping", "getDefault", (void*) NormalJ2MEGameInputMapping_getDefault);
 }
 

@@ -27,6 +27,7 @@ void StreamUtil_register(void) {
     }
     registered = true;
     java_register_class("StreamUtil", nullptr);
+    java_register_method("StreamUtil", "<new>", (void*) StreamUtil_new);
     java_register_method("StreamUtil", "get", (void*) StreamUtil_get);
     java_register_method("StreamUtil", "getByteArray", (void*) StreamUtil_getByteArray);
     java_register_method("StreamUtil", "close", (void*) StreamUtil_close);

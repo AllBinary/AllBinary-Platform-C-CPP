@@ -28,7 +28,11 @@
 typedef struct RaceTrackInfo RaceTrackInfo;
 typedef struct RaceTrackData RaceTrackData;
 typedef struct GeographicMapInterface GeographicMapInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/graphics/geography/map/GeographicMapInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackGeographicMapInterface RaceTrackGeographicMapInterface;
 struct RaceTrackGeographicMapInterface {
@@ -73,3 +77,13 @@ static inline void RaceTrackGeographicMapInterface_setRaceTrackData(void* this, 
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAPINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAPINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAPINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/media/graphics/geography/map/GeographicMapInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKGEOGRAPHICMAPINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

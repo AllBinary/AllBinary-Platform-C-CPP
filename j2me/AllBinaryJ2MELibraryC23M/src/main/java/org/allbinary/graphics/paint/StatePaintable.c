@@ -21,6 +21,7 @@ void StatePaintable_register(void) {
     }
     registered = true;
     java_register_class("StatePaintable", "Paintable");
+    java_register_method("StatePaintable", "<new>", (void*) StatePaintable_new);
     java_register_method("StatePaintable", "setState", (void*) StatePaintable_setState);
 }
 

@@ -48,4 +48,5 @@ void PrimitiveIntUtil_staticInit(void);
 void PrimitiveIntUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_MATH_PRIMITIVEINTUTIL_H

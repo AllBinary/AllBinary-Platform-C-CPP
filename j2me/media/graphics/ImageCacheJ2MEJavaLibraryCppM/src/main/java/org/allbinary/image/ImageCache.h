@@ -120,6 +120,7 @@ public: ImageCache();
 
     public: bool isLazy();
 
+
 };
 
             

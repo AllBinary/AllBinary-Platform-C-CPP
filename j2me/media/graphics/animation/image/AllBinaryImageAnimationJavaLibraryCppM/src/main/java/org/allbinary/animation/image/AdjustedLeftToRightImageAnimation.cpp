@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/LeftToRightImageAnimation.h"
+        #if __has_include("org/allbinary/animation/image/LeftToRightImageAnimation.h")
+#include "org/allbinary/animation/image/LeftToRightImageAnimation.h"
+#elif __has_include("LeftToRightImageAnimation.h")
+#include "LeftToRightImageAnimation.h"
+#endif
 
 
 AdjustedLeftToRightImageAnimation::AdjustedLeftToRightImageAnimation(Image* image, std::vector<int32_t> sequenceArray, int32_t dx, int32_t dy, AnimationBehavior* animationBehavior) : LeftToRightImageAnimation(image, sequenceArray, animationBehavior){

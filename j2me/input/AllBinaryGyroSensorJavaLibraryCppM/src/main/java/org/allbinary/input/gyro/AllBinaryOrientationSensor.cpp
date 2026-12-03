@@ -72,6 +72,8 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
+auto AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR_owner() -> AllBinaryOrientationSensor* { static std::unique_ptr<AllBinaryOrientationSensor> value(new AllBinaryOrientationSensor()); return value.get(); }
+AllBinaryOrientationSensor* AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR = AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR_owner();
 
     auto AllBinaryOrientationSensor::setCompleteMotionGestureInputEventListener(CompleteMotionGestureInputEventListenerInterface* completeMotionGestureInputEventListenerInterface) -> void{
 this->listener= completeMotionGestureInputEventListenerInterface;

@@ -37,23 +37,12 @@ typedef struct ImageCache ImageCache;
 typedef struct ImageCacheFactory ImageCacheFactory;
 typedef struct PreResourceImageUtil PreResourceImageUtil;
 typedef struct SynchObject SynchObject;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/InputStream.h"
-#if __has_include("javax/microedition/khronos/opengles/GL10.h")
-#include "javax/microedition/khronos/opengles/GL10.h"
-#endif
-#if __has_include("org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3.h")
-#include "org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/image/ImageCache.h"
-#if __has_include("org/allbinary/image/PreResourceImageUtil.h")
-#include "org/allbinary/image/PreResourceImageUtil.h"
-#endif
-#if __has_include("org/allbinary/thread/SynchObject.h")
-#include "org/allbinary/thread/SynchObject.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //ImageCacheOpenGLESJavaLibrary
 typedef struct OpenGLImageCache OpenGLImageCache;
@@ -90,6 +79,31 @@ void OpenGLImageCache_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLImageCache_register(void);
 
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGECACHE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGECACHE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGECACHE_H_AFTER_STRUCT
+
+#include "java/io/InputStream.h"
+#include "org/allbinary/image/ImageCache.h"
+
+#if __has_include("javax/microedition/khronos/opengles/GL10.h")
+#include "javax/microedition/khronos/opengles/GL10.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3.h")
+#include "org/allbinary/graphics/opengles/renderer/AllBinaryRendererBase3.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/image/PreResourceImageUtil.h")
+#include "org/allbinary/image/PreResourceImageUtil.h"
+#endif
+#if __has_include("org/allbinary/thread/SynchObject.h")
+#include "org/allbinary/thread/SynchObject.h"
+#endif
+
 #if __has_include("javax/microedition/khronos/opengles/GL10.h")
 #include "javax/microedition/khronos/opengles/GL10.h"
 #endif
@@ -97,4 +111,5 @@ void OpenGLImageCache_register(void);
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGECACHE_H
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGECACHE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

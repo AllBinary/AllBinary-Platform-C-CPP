@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/communication/log/Log.h"
+        #if __has_include("org/allbinary/logic/communication/log/Log.h")
+#include "org/allbinary/logic/communication/log/Log.h"
+#elif __has_include("Log.h")
+#include "Log.h"
+#endif
 //ActualPlatform
 
 LogFactory::LogFactory() {
@@ -82,7 +86,6 @@ Log* LogFactory::LOG = LogFactory::LOG_owner();
                         
                         
                         return new Log(stringUtil->EMPTY_STRING, nullUtil->NULL_OBJECT, stringUtil->EMPTY_STRING, nullUtil->NULL_OBJECT);
-    
 }
 
 
@@ -94,7 +97,6 @@ Log* LogFactory::LOG = LogFactory::LOG_owner();
                         
                         
                         return LogFactory::LOG;
-    
 }
 
 
@@ -106,7 +108,6 @@ Log* LogFactory::LOG = LogFactory::LOG_owner();
                         
                         
                         return LogFactory::LOG;
-    
 }
 
 

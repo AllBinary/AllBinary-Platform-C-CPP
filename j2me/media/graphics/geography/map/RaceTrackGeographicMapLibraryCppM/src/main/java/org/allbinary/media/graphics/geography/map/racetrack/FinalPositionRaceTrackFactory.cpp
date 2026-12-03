@@ -70,7 +70,6 @@ FinalPositionRaceTrackFactory::FinalPositionRaceTrackFactory(){
                         
                         
                         return FinalPositionRaceTrackFactory::index++;
-    
 }
 
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.

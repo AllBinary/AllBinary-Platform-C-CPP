@@ -118,7 +118,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/form/BuildingRTSFormInput.h"
+        #if __has_include("org/allbinary/game/input/form/BuildingRTSFormInput.h")
+#include "org/allbinary/game/input/form/BuildingRTSFormInput.h"
+#elif __has_include("BuildingRTSFormInput.h")
+#include "BuildingRTSFormInput.h"
+#endif
 
 
 BuildingAdvancedRTSFormInput::BuildingAdvancedRTSFormInput(std::vector<Group*> groupInterface, bool isUnitProducer) : BuildingRTSFormInput(groupInterface, isUnitProducer), BUILD_BUILDING_RTS_LAYER_EVENT(new RTSLayerEvent(NullPathFindingLayer::NULL_PATH_FINDING_LAYER)){
@@ -164,7 +168,6 @@ this->atLeastOneHouseGameNotificationEvent->setBasicColorP(geographicMapInterfac
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -176,7 +179,6 @@ this->atLeastOneHouseGameNotificationEvent->setBasicColorP(geographicMapInterfac
                         
                         
                         return false;
-    
 
                         }
                             
@@ -217,7 +219,6 @@ this->atLeastOneHouseGameNotificationEvent->setBasicColorP(geographicMapInterfac
                         
                         
                         return false;
-    
 
                                     }
                                 
@@ -228,7 +229,6 @@ this->atLeastOneHouseGameNotificationEvent->setBasicColorP(geographicMapInterfac
                         
                         
                         return BuildingRTSFormInput::isBuildAttemptValid(rtsPlayerLayerInterface, layerInterface);;
-    
 }
 
 

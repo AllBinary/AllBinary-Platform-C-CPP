@@ -71,7 +71,6 @@ CharArrayFactory* CharArrayFactory::instance = CharArrayFactory::instance_owner(
                         
                         
                         return CharArrayFactory::instance;
-    
 }
 
 
@@ -83,7 +82,6 @@ CharArrayFactory* CharArrayFactory::instance = CharArrayFactory::instance_owner(
                         
                         
                         return this->zeroCharArray;
-    
 }
 
 

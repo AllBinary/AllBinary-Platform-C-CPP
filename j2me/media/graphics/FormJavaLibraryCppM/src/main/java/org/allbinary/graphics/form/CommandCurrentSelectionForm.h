@@ -67,7 +67,11 @@ class ABCustomItem;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#if !__has_include("org/allbinary/graphics/form/ItemPaintableFactory.h") && __has_include("ItemPaintableFactory.h")
+#include "ItemPaintableFactory.h"
+#else
 class ItemPaintableFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -114,6 +118,7 @@ public: CommandCurrentSelectionForm(std::string title, std::vector<ABCustomItem*
                 //@Throws(Exception.constructor)
             
     public: int32_t paintUnselectedItem(Graphics* graphics, int32_t index, ABCustomItem* item, int32_t x, int32_t y);
+
 
 };
 

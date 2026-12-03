@@ -40,4 +40,5 @@ static inline void LifeVisitorInterface_visit(void* this, Life* lifeInterface) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LIFE_LIFEVISITORINTERFACE_H

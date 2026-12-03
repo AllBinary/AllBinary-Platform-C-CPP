@@ -56,4 +56,5 @@ void ModifierOpenGLESImageProcessor_staticInit(void);
 void ModifierOpenGLESImageProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_MODIFIEROPENGLESIMAGEPROCESSOR_H

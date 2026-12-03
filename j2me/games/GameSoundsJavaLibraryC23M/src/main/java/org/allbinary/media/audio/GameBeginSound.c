@@ -24,6 +24,7 @@ void GameBeginSound_register(void) {
     }
     registered = true;
     java_register_class("GameBeginSound", "CompositeSound");
+    java_register_method("GameBeginSound", "<new>", (void*) GameBeginSound_new);
 }
 
 

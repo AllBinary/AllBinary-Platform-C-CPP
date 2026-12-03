@@ -35,4 +35,5 @@ struct EthernetInterface {
 void EthernetInterface_staticInit(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_ETHERNETINTERFACE_H

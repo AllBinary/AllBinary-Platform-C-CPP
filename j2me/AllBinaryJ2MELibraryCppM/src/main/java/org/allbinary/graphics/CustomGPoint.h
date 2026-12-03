@@ -85,6 +85,7 @@ public: CustomGPoint(int32_t x, int32_t y, int32_t z);
 
     public: int32_t getZ();
 
+
 };
 
             

@@ -85,6 +85,7 @@ public: TerrainPatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer
 
     private: void changeDirectionIfCliffReached();
 
+
 };
 
             

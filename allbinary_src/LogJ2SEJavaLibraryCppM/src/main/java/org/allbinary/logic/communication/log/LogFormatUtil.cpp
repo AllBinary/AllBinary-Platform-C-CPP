@@ -89,7 +89,6 @@ LogFormatUtil* LogFormatUtil::instance = LogFormatUtil::instance_owner();
                         
                         
                         return LogFormatUtil::instance;
-    
 }
 
 
@@ -116,7 +115,6 @@ stringBuffer->append(this->commonSeps->NEW_LINE);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -137,20 +135,10 @@ stringBuffer->append(this->commonSeps->NEW_LINE);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
     auto LogFormatUtil::getF(std::string className, std::string functionName) -> StringMaker*{
-
-                        if(false)
-                        
-                                    {
-                                    functionName= this->NONE;
-    
-
-                                    }
-                                
 
     StringMaker* stringBuffer = new StringMaker();;
     
@@ -173,13 +161,12 @@ stringBuffer->append(functionName);
                         
                         
                         return stringBuffer;
-    
 }
 
 
     /*actual*/ auto LogFormatUtil::getO(Object* exception) -> std::string{
 
-                        if(exception != this->nullUtil->NULL_OBJECT)
+                        if(!JavaObjects::equals(exception, this->nullUtil->NULL_OBJECT))
                         
                                     {
                                     
@@ -190,25 +177,12 @@ stringBuffer->append(this->LOG_ERROR);
 
     std::string exceptionAsString = JavaString::valueOf(exception);;
     
-
-                        if(true)
-                        
-                                    {
-                                    stringBuffer->append(exceptionAsString);
+stringBuffer->append(exceptionAsString);
     
-
-                                    }
-                                
-                        else {
-                            stringBuffer->append(this->EMPTY);
-    
-
-                        }
-                            
 stringBuffer->append(this->STACK_TRACE);
     
 
-                        if(exception != this->nullUtil->NULL_OBJECT)
+                        if(!JavaObjects::equals(exception, this->nullUtil->NULL_OBJECT))
                         
                                     {
                                     stringBuffer->append(this->exceptionUtil->getStackTrace(dynamic_cast<Throwable*>(exception)));
@@ -229,7 +203,6 @@ stringBuffer->append(this->STACK_TRACE);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 
                                     }
                                 
@@ -241,7 +214,6 @@ stringBuffer->append(this->STACK_TRACE);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 
                         }
                             

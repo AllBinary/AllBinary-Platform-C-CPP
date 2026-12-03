@@ -131,7 +131,7 @@ void MultipleScrollSelectionHorizontalForm_updateMeasurement(MultipleScrollSelec
 
 // throws Exception
 int32_t MultipleScrollSelectionHorizontalForm_paintHorizontal(MultipleScrollSelectionHorizontalForm* this, Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) {
-        int32_t dx2 = ScrollSelectionForm_paintItem(this, graphics, index, item, dx, dy) + this->base.border;
+        int32_t dx2 = ScrollSelectionForm_paintItem((void*) this, graphics, index, item, dx, dy) + this->base.border;
         ItemPaintable_paint(this->base.paintable, graphics, index, dx, dy);
         dx = dx2;
         return dx;
@@ -140,14 +140,14 @@ int32_t MultipleScrollSelectionHorizontalForm_paintHorizontal(MultipleScrollSele
 
 // throws Exception
 int32_t MultipleScrollSelectionHorizontalForm_paintVertical(MultipleScrollSelectionHorizontalForm* this, Graphics* graphics, int32_t index, ABCustomItem* item, int32_t dx, int32_t dy) {
-        ScrollSelectionForm_paintItem(this, graphics, index, item, dx, dy);
+        ScrollSelectionForm_paintItem((void*) this, graphics, index, item, dx, dy);
         ItemPaintable_paint(this->base.paintable, graphics, index, dx, dy);
         return dx;
 }
 
 
 int32_t MultipleScrollSelectionHorizontalForm_getStartIndex(MultipleScrollSelectionHorizontalForm* this) {
-        return ABCustomForm_getSelectedIndex(this);
+        return ABCustomForm_getSelectedIndex((void*) this);
 }
 
 
@@ -155,14 +155,14 @@ void MultipleScrollSelectionHorizontalForm_paint(MultipleScrollSelectionHorizont
         JAVA_TRY {
             MyFontProcessor_process(this->myFontProcessor, graphics);
             int32_t start = MultipleScrollSelectionHorizontalForm_getStartIndex(this);
-            int32_t size = ABCustomForm_size(this);
+            int32_t size = ABCustomForm_size((void*) this);
             int32_t dx = this->base.base.x;
             int32_t dy = this->base.base.y;
             Paintable_paint(this->rectPaintable, graphics);
-            Graphics_drawString(graphics, ABCustomForm_getTitle(this), this->base.base.x, this->base.base.y - this->fontHeight, 0);
+            Graphics_drawString(graphics, ABCustomForm_getTitle((void*) this), this->base.base.x, this->base.base.y - this->fontHeight, 0);
             ABCustomItem* item = nullptr;
             for (int32_t index = start; index < size; index++) {
-                item = ABCustomForm_get(this, index);
+                item = ABCustomForm_get((void*) this, index);
                 if (dx >= Rectangle_getMaxX(this->base.base.rectangle)) {
                     if (this->logged) {
                     } else {

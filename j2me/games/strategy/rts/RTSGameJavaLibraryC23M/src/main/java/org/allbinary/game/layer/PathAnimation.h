@@ -43,22 +43,11 @@ typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct GeographicMapCompositeInterface GeographicMapCompositeInterface;
 typedef struct SimpleGeographicMapCellPositionFactory SimpleGeographicMapCellPositionFactory;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/Animation.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/game/layer/LinePathAnimation.h")
-#include "org/allbinary/game/layer/LinePathAnimation.h"
-#endif
-#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
-#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
-#endif
-#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
-#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PathAnimation PathAnimation;
 struct PathAnimation {
@@ -91,3 +80,28 @@ void PathAnimation_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_PATHANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PATHANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PATHANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/Animation.h"
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/LinePathAnimation.h")
+#include "org/allbinary/game/layer/LinePathAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PATHANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

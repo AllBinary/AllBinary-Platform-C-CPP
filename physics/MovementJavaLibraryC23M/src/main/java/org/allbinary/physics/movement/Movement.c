@@ -25,6 +25,7 @@ void Movement_register(void) {
     }
     registered = true;
     java_register_class("Movement", nullptr);
+    java_register_method("Movement", "<new>", (void*) Movement_new);
     java_register_method("Movement", "init", (void*) Movement_initMethod);
     java_register_method("Movement", "process", (void*) Movement_process);
     java_register_method("Movement", "stop", (void*) Movement_stop);

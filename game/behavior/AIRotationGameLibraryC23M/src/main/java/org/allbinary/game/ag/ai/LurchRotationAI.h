@@ -32,9 +32,6 @@ typedef struct LurchAI LurchAI;
 typedef struct GameInput GameInput;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AngleIncrementInfo AngleIncrementInfo;
-#if __has_include("org/allbinary/animation/IndexedAnimation.h")
-#include "org/allbinary/animation/IndexedAnimation.h"
-#endif
 #include "org/allbinary/game/ag/ai/tactical/LurchAI.h"
 
 typedef struct LurchRotationAI LurchRotationAI;
@@ -101,6 +98,10 @@ void LurchRotationAI_reverse(LurchRotationAI* this);
 void LurchRotationAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LurchRotationAI_register(void);
+
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_LURCHROTATIONAI_H

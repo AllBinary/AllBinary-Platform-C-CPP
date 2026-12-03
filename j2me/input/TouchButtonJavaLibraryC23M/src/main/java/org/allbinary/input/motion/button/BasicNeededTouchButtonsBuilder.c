@@ -37,6 +37,7 @@ void BasicNeededTouchButtonsBuilder_register(void) {
     }
     registered = true;
     java_register_class("BasicNeededTouchButtonsBuilder", "BaseTouchInput");
+    java_register_method("BasicNeededTouchButtonsBuilder", "<new>", (void*) BasicNeededTouchButtonsBuilder_new);
     java_register_method("BasicNeededTouchButtonsBuilder", "getList", (void*) BasicNeededTouchButtonsBuilder_getList);
 }
 

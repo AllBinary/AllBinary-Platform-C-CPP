@@ -54,10 +54,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PoolInterface;
+        #if !__has_include("org/allbinary/logic/util/cache/PoolInterface.h") && __has_include("PoolInterface.h")
+#include "PoolInterface.h"
+#else
+class PoolInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h") && __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#else
 class CacheableInterfaceFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/PoolType.h") && __has_include("PoolType.h")
+#include "PoolType.h"
+#else
 class PoolType;
+#endif
+#if !__has_include("org/allbinary/logic/util/cache/CachePolicy.h") && __has_include("CachePolicy.h")
+#include "CachePolicy.h"
+#else
 class CachePolicy;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

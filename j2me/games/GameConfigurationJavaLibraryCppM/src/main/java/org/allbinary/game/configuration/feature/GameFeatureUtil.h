@@ -66,9 +66,21 @@ class HashtableUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Features;
+        #if !__has_include("org/allbinary/game/configuration/feature/Features.h") && __has_include("Features.h")
+#include "Features.h"
+#else
+class Features;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/Feature.h") && __has_include("Feature.h")
+#include "Feature.h"
+#else
 class Feature;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h") && __has_include("GameFeatureChoiceGroups.h")
+#include "GameFeatureChoiceGroups.h"
+#else
 class GameFeatureChoiceGroups;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

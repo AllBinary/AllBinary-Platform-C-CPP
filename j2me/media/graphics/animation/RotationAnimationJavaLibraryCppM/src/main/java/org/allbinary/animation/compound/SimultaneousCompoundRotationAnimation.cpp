@@ -104,7 +104,7 @@ this->animationInterfaceArray= animationInterfaceArray;
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -123,7 +123,6 @@ this->animationInterfaceArray[index]->setFrame(frameIndex);
                         
                         
                         return this->animationInterfaceArray[0]->getFrame();;
-    
 }
 
 
@@ -137,7 +136,6 @@ this->animationInterfaceArray[index]->setFrame(frameIndex);
                         
                         
                         return this->animationInterfaceArray[0]->getAnimationSize();;
-    
 }
 
 
@@ -149,7 +147,6 @@ this->animationInterfaceArray[index]->setFrame(frameIndex);
                         
                         
                         return this->animationInterfaceArray[0]->getSize();;
-    
 }
 
 
@@ -157,7 +154,7 @@ this->animationInterfaceArray[index]->setFrame(frameIndex);
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -174,7 +171,7 @@ this->animationInterfaceArray[index]->previousFrame();
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -189,7 +186,7 @@ this->animationInterfaceArray[index]->nextFrame();
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -204,7 +201,7 @@ this->animationInterfaceArray[index]->previousRotation();
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -227,7 +224,6 @@ this->animationInterfaceArray[index]->nextRotation();
                         
                         
                         return PrimitiveIntUtil::getArrayInstance();;
-    
 }
 
 
@@ -235,7 +231,7 @@ this->animationInterfaceArray[index]->nextRotation();
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -250,7 +246,7 @@ this->animationInterfaceArray[index]->paintXY(graphics, x, y);
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -265,7 +261,7 @@ this->animationInterfaceArray[index]->paintThreedXYZ(graphics, x, y, z);
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -280,7 +276,7 @@ this->animationInterfaceArray[index]->setFrameByDirection(direction);
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -301,7 +297,7 @@ this->adjustFrame(newAngle->getValue());
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {
@@ -320,7 +316,6 @@ this->animationInterfaceArray[index]->adjustFrame(angle);
                         
                         
                         return this->animationInterfaceArray[0]->getAngleInfoP();;
-    
 }
 
 
@@ -332,7 +327,6 @@ this->animationInterfaceArray[index]->adjustFrame(angle);
                         
                         
                         return this->animationInterfaceArray;
-    
 }
 
 
@@ -348,7 +342,7 @@ this->animationInterfaceArray= animationInterfaceArray;
 
 
 
-
+        
                         for (
     int32_t index = this->animationInterfaceArray.size();--index >= 0; )
         {

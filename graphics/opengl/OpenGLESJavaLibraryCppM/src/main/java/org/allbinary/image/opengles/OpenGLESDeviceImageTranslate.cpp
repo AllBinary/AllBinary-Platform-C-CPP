@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLESImageTranslate.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLESImageTranslate.h")
+#include "org/allbinary/image/opengles/OpenGLESImageTranslate.h"
+#elif __has_include("OpenGLESImageTranslate.h")
+#include "OpenGLESImageTranslate.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#elif __has_include("OpenGLESImage.h")
+#include "OpenGLESImage.h"
+#endif
 
 
 OpenGLESDeviceImageTranslate::OpenGLESDeviceImageTranslate() {

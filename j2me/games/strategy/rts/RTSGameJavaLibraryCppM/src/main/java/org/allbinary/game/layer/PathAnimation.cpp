@@ -93,11 +93,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/LinePathAnimation.h"
+        #if __has_include("org/allbinary/game/layer/LinePathAnimation.h")
+#include "org/allbinary/game/layer/LinePathAnimation.h"
+#elif __has_include("LinePathAnimation.h")
+#include "LinePathAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
 #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#elif __has_include("AllBinaryGameLayerManager.h")
+#include "AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
 #include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#elif __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h")
 #include "org/allbinary/game/layer/AllBinaryTiledLayer.h"
+#elif __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#endif
 
 
 PathAnimation::PathAnimation(PathFindingLayerInterface* pathFindingLayer, LinePathAnimation* linePathAnimation) : logUtil(LogUtil::getInstance()), allBinaryGameLayerManagerP(AllBinaryGameLayerManager::getNullInstance()), startColor(BasicColorFactory::getInstance()->RED), middleColor(BasicColorFactory::getInstance()->BLUE), endColor(BasicColorFactory::getInstance()->GREEN){
@@ -171,7 +191,7 @@ this->allBinaryGameLayerManagerP= allBinaryGameLayerManager;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size -1; index++)
         {

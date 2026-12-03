@@ -69,7 +69,6 @@ OpenGLGLUUtils* OpenGLGLUUtils::instance = OpenGLGLUUtils::instance_owner();
                         
                         
                         return OpenGLGLUUtils::instance;
-    
 }
 
 

@@ -24,6 +24,7 @@ void AngleIncrementInfoFactory_register(void) {
     }
     registered = true;
     java_register_class("AngleIncrementInfoFactory", nullptr);
+    java_register_method("AngleIncrementInfoFactory", "<new>", (void*) AngleIncrementInfoFactory_new);
     java_register_method("AngleIncrementInfoFactory", "getAt", (void*) AngleIncrementInfoFactory_getAt);
 }
 

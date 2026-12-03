@@ -106,7 +106,6 @@ Object* GameGraphicsResourceUtil::instance = NullUtil::getInstance()->NULL_OBJEC
                         
                         
                         return dynamic_cast<GameGraphicsResourceUtil*>(GameGraphicsResourceUtil::instance);
-    
 }
 
 
@@ -184,7 +183,6 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->CONSTRUCTOR, &
                         
                         
                         return this->getStringForFeature(graphicsFeature);;
-    
 }
 
 
@@ -214,14 +212,14 @@ stringBuffer->delete_(0, stringBuffer->length());
                         
                                     {
                                     
-                        if(graphicsFeature == graphicsFeatureFactory->IMAGE_TO_ARRAY_GRAPHICS || graphicsFeature == graphicsFeatureFactory->IMAGE_ROTATION_ON_THE_FLY)
+                        if((dynamic_cast<const void*>(graphicsFeature) == dynamic_cast<const void*>(graphicsFeatureFactory->IMAGE_TO_ARRAY_GRAPHICS)) || (dynamic_cast<const void*>(graphicsFeature) == dynamic_cast<const void*>(graphicsFeatureFactory->IMAGE_ROTATION_ON_THE_FLY)))
                         
                                     {
                                     
                                     }
                                 
                              else 
-                        if(graphicsFeature == graphicsFeatureFactory->SPRITE_FULL_GRAPHICS)
+                        if((dynamic_cast<const void*>(graphicsFeature) == dynamic_cast<const void*>(graphicsFeatureFactory->SPRITE_FULL_GRAPHICS)))
                         
                                     {
                                     stringBuffer->append(this->SPRITE);
@@ -230,7 +228,7 @@ stringBuffer->delete_(0, stringBuffer->length());
                                     }
                                 
                              else 
-                        if(graphicsFeature == graphicsFeatureFactory->SPRITE_QUARTER_ROTATION_GRAPHICS)
+                        if((dynamic_cast<const void*>(graphicsFeature) == dynamic_cast<const void*>(graphicsFeatureFactory->SPRITE_QUARTER_ROTATION_GRAPHICS)))
                         
                                     {
                                     stringBuffer->append(this->QUARTER);
@@ -277,7 +275,6 @@ stringBuffer->append(this->SPRITE);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -289,7 +286,6 @@ stringBuffer->append(this->SPRITE);
                         
                         
                         return this->name;
-    
 }
 
 

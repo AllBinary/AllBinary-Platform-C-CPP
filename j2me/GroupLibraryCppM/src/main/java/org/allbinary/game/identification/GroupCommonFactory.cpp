@@ -85,7 +85,6 @@ GroupCommonFactory::GroupCommonFactory() : ID(SmallIntegerSingletonFactory::getI
                         
                         
                         return dynamic_cast<GroupCommonFactory*>(GroupCommonFactory::instance);
-    
 }
 
 

@@ -47,24 +47,6 @@ typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 typedef struct OpenGLFeatureUtil OpenGLFeatureUtil;
 typedef struct Paintable Paintable;
 typedef struct SWTJOGLProcessor SWTJOGLProcessor;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/graphics/Rectangle.h")
-#include "org/allbinary/graphics/Rectangle.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
-#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/draw/DrawVerticalStringUtil.h")
-#include "org/allbinary/graphics/draw/DrawVerticalStringUtil.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
-#include "org/allbinary/graphics/font/MyFontProcessor.h"
-#endif
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
 
@@ -106,6 +88,25 @@ void BasicPopupMenuPaintable_paint(BasicPopupMenuPaintable* this, Graphics* grap
 void BasicPopupMenuPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicPopupMenuPaintable_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorSetUtil.h")
+#include "org/allbinary/graphics/color/BasicColorSetUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/draw/DrawVerticalStringUtil.h")
+#include "org/allbinary/graphics/draw/DrawVerticalStringUtil.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
+#include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASICPOPUPMENUPAINTABLE_H

@@ -27,13 +27,11 @@
 #include "allbinary_java.h"
 typedef struct RaceTrackFrictionProperties RaceTrackFrictionProperties;
 typedef struct BasicColor BasicColor;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h")
-#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RaceTrackInfo RaceTrackInfo;
 struct RaceTrackInfo {
@@ -89,8 +87,24 @@ void RaceTrackInfo_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RaceTrackInfo_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKINFO_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKINFO_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKINFO_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackFrictionProperties.h"
+#endif
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKINFO_H
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_RACETRACK_RACETRACKINFO_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

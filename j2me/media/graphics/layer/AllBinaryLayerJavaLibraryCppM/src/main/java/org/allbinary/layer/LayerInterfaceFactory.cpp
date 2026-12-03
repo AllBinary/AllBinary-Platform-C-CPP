@@ -82,9 +82,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/Layer.h"
+        #if __has_include("org/allbinary/layer/Layer.h")
+#include "org/allbinary/layer/Layer.h"
+#elif __has_include("Layer.h")
+#include "Layer.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h")
 #include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#elif __has_include("LayerInterfaceFactoryInterface.h")
+#include "LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
 
 
 LayerInterfaceFactory::LayerInterfaceFactory() : logUtil(LogUtil::getInstance()), list(BasicArrayListUtil::getInstance()->getImmutableInstance()) {
@@ -100,7 +112,6 @@ LayerInterfaceFactory* LayerInterfaceFactory::SINGLETON = LayerInterfaceFactory:
                         
                         
                         return LayerInterfaceFactory::SINGLETON;
-    
 }
 
 
@@ -131,7 +142,6 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(this->HASHTA
                         
                         
                         return layerInterfaceFactoryInterface->getNextInstance(hashtable, x, y, z);;
-    
 }
 
 

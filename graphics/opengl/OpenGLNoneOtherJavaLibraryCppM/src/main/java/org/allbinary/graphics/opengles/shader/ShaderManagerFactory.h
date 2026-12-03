@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ShaderManager;
+        #if !__has_include("org/allbinary/graphics/opengles/shader/ShaderManager.h") && __has_include("ShaderManager.h")
+#include "ShaderManager.h"
+#else
+class ShaderManager;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

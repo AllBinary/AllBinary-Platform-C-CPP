@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/terrain/TerrainEvent.h"
+        #if __has_include("org/allbinary/game/terrain/TerrainEvent.h")
+#include "org/allbinary/game/terrain/TerrainEvent.h"
+#elif __has_include("TerrainEvent.h")
+#include "TerrainEvent.h"
+#endif
 
 //Interface - declared in the header
 

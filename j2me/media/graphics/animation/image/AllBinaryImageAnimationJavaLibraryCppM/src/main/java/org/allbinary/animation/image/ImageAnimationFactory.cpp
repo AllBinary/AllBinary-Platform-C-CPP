@@ -69,9 +69,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+        #if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#elif __has_include("BaseImageAnimationFactory.h")
+#include "BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageAnimation.h")
 #include "org/allbinary/animation/image/ImageAnimation.h"
+#elif __has_include("ImageAnimation.h")
+#include "ImageAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageAnimation.h"
+#elif __has_include("AdjustedImageAnimation.h")
+#include "AdjustedImageAnimation.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -84,7 +96,6 @@
                         
                         
                         return new ImageAnimationFactory(image, image->getWidth(), image->getHeight(), 0, 0, AnimationBehaviorFactory::getInstance());
-    
 }
 
 
@@ -122,7 +133,6 @@ scaledImage= openGLUtil->addImage(scaledImage);
                         
                         
                         return new AdjustedImageAnimation(scaledImage, this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                                     }
                                 
@@ -134,7 +144,6 @@ scaledImage= openGLUtil->addImage(scaledImage);
                         
                         
                         return new ImageAnimation(scaledImage, this->animationBehaviorFactory->getOrCreateInstance());
-    
 
                         }
                             

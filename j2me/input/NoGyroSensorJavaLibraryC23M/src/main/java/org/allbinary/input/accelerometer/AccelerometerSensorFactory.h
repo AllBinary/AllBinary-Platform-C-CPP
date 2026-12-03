@@ -29,9 +29,6 @@ typedef struct NoAccelerometerSensor NoAccelerometerSensor;
 typedef struct Features Features;
 typedef struct SensorFeatureFactory SensorFeatureFactory;
 typedef struct AllBinaryOrientationSensor AllBinaryOrientationSensor;
-#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
-#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
-#endif
 
 typedef struct AccelerometerSensorFactory AccelerometerSensorFactory;
 struct AccelerometerSensorFactory {
@@ -49,6 +46,10 @@ AllBinaryOrientationSensor* AccelerometerSensorFactory_getInstance(void);
 void AccelerometerSensorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AccelerometerSensorFactory_register(void);
+
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
 
 #if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"

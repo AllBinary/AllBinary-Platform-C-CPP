@@ -33,13 +33,7 @@ typedef struct IndexedAnimation IndexedAnimation;
 typedef struct Anchor Anchor;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 #include "org/allbinary/animation/IndexedAnimation.h"
-#if __has_include("org/allbinary/util/CircularIndexUtil.h")
-#include "org/allbinary/util/CircularIndexUtil.h"
-#endif
 
 typedef struct ImageArrayAnimation ImageArrayAnimation;
 struct ImageArrayAnimation {
@@ -153,6 +147,13 @@ void ImageArrayAnimation_paintXY(ImageArrayAnimation* this, Graphics* graphics, 
 void ImageArrayAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArrayAnimation_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/util/CircularIndexUtil.h")
+#include "org/allbinary/util/CircularIndexUtil.h"
+#endif
 
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"

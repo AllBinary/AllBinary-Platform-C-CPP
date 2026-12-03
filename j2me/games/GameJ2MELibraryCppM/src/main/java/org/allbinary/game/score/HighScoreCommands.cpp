@@ -75,7 +75,6 @@ HighScoreCommands* HighScoreCommands::instance = HighScoreCommands::instance_own
                         
                         
                         return HighScoreCommands::instance;
-    
 }
 
 

@@ -66,8 +66,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/threed/GLHolder.h"
+        #if __has_include("org/allbinary/graphics/threed/GLHolder.h")
+#include "org/allbinary/graphics/threed/GLHolder.h"
+#elif __has_include("GLHolder.h")
+#include "GLHolder.h"
+#endif
+#if __has_include("org/allbinary/graphics/threed/RatioProcessor.h")
 #include "org/allbinary/graphics/threed/RatioProcessor.h"
+#elif __has_include("RatioProcessor.h")
+#include "RatioProcessor.h"
+#endif
 //SWTWithoutJOGL
 
 SWTJOGLProcessor::SWTJOGLProcessor() : glHolder([&]() {
@@ -96,7 +104,6 @@ SWTJOGLProcessor* SWTJOGLProcessor::instance = SWTJOGLProcessor::instance_owner(
                         
                         
                         return SWTJOGLProcessor::instance;
-    
 }
 
 
@@ -112,7 +119,6 @@ SWTJOGLProcessor* SWTJOGLProcessor::instance = SWTJOGLProcessor::instance_owner(
                         
                         
                         return glHolder->isCreated;
-    
 }
 
 
@@ -128,7 +134,6 @@ SWTJOGLProcessor* SWTJOGLProcessor::instance = SWTJOGLProcessor::instance_owner(
                         
                         
                         return false;
-    
 }
 
 

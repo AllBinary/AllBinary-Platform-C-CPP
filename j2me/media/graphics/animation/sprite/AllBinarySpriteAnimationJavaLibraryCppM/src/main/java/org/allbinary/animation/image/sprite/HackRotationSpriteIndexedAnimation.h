@@ -99,6 +99,7 @@ public: HackRotationSpriteIndexedAnimation(Sprite* sprite, Image* image, AngleIn
 
     public: std::vector<int32_t> getSequence();
 
+
 };
 
             

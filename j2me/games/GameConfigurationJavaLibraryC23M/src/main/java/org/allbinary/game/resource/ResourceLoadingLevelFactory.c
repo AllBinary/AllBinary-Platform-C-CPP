@@ -23,6 +23,7 @@ void ResourceLoadingLevelFactory_register(void) {
     }
     registered = true;
     java_register_class("ResourceLoadingLevelFactory", nullptr);
+    java_register_method("ResourceLoadingLevelFactory", "<new>", (void*) ResourceLoadingLevelFactory_new);
     java_register_method("ResourceLoadingLevelFactory", "getLevelString", (void*) ResourceLoadingLevelFactory_getLevelString);
 }
 

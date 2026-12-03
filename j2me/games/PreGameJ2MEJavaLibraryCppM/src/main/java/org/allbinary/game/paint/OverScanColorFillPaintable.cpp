@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/paint/ColorFillPaintable.h"
+        #if __has_include("org/allbinary/game/paint/ColorFillPaintable.h")
+#include "org/allbinary/game/paint/ColorFillPaintable.h"
+#elif __has_include("ColorFillPaintable.h")
+#include "ColorFillPaintable.h"
+#endif
 
 
 OverScanColorFillPaintable::OverScanColorFillPaintable(BasicColor* basicColor) : ColorFillPaintable(basicColor){

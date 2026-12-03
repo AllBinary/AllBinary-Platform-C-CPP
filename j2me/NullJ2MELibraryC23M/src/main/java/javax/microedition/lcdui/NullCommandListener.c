@@ -24,6 +24,7 @@ void NullCommandListener_register(void) {
     }
     registered = true;
     java_register_class("NullCommandListener", nullptr);
+    java_register_method("NullCommandListener", "<new>", (void*) NullCommandListener_new);
     java_register_method("NullCommandListener", "commandAction", (void*) NullCommandListener_commandAction);
 }
 

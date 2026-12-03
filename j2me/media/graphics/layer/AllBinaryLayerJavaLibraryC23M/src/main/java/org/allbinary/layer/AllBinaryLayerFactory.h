@@ -30,9 +30,6 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct Rectangle Rectangle;
 typedef struct StringUtil StringUtil;
 typedef struct ViewPosition ViewPosition;
-#if __has_include("org/allbinary/graphics/Rectangle.h")
-#include "org/allbinary/graphics/Rectangle.h"
-#endif
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
 
 typedef struct AllBinaryLayerFactory AllBinaryLayerFactory;
@@ -53,6 +50,10 @@ AllBinaryLayer* AllBinaryLayerFactory_getInstance(AllBinaryLayerFactory* this);
 void AllBinaryLayerFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryLayerFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/Rectangle.h")
+#include "org/allbinary/graphics/Rectangle.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYERFACTORY_H

@@ -88,6 +88,7 @@ public: BasicRandomAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameInput,
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

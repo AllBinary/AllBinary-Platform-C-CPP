@@ -26,6 +26,7 @@ void OpenGLESImageProcessor_register(void) {
     }
     registered = true;
     java_register_class("OpenGLESImageProcessor", nullptr);
+    java_register_method("OpenGLESImageProcessor", "<new>", (void*) OpenGLESImageProcessor_new);
     java_register_method("OpenGLESImageProcessor", "translate", (void*) OpenGLESImageProcessor_translate);
     java_register_method("OpenGLESImageProcessor", "rotate", (void*) OpenGLESImageProcessor_rotate);
     java_register_method("OpenGLESImageProcessor", "scale", (void*) OpenGLESImageProcessor_scale);

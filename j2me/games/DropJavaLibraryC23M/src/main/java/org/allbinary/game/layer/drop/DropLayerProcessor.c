@@ -27,6 +27,7 @@ void DropLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("DropLayerProcessor", "BasicLayerProcessor");
+    java_register_method("DropLayerProcessor", "<new>", (void*) DropLayerProcessor_new);
     java_register_method("DropLayerProcessor", "process", (void*) DropLayerProcessor_process);
 }
 
@@ -50,7 +51,7 @@ BasicLayerProcessor* DropLayerProcessor_getInstance(void) {
 
 // throws Exception
 void DropLayerProcessor_process(DropLayerProcessor* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        BasicArrayList* list = BasicLayerProcessor_getList(this);
+        BasicArrayList* list = BasicLayerProcessor_getList((void*) this);
         int32_t size = BasicArrayList_size(list);
         AllBinaryLayer* layerInterface = nullptr;
         DropLayerInterface* dropLayerInterface = nullptr;

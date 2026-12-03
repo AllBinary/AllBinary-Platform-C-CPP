@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/displayable/ScalableListener.h"
+        #if __has_include("org/allbinary/graphics/displayable/ScalableListener.h")
+#include "org/allbinary/graphics/displayable/ScalableListener.h"
+#elif __has_include("ScalableListener.h")
+#include "ScalableListener.h"
+#endif
 
 
 BaseScalable::BaseScalable() {
@@ -68,7 +72,6 @@ BaseScalable::BaseScalable() {
                         
                         
                         return 1;
-    
 }
 
 
@@ -80,7 +83,6 @@ BaseScalable::BaseScalable() {
                         
                         
                         return  -1;
-    
 }
 
 
@@ -92,7 +94,6 @@ BaseScalable::BaseScalable() {
                         
                         
                         return  -1;
-    
 }
 
 

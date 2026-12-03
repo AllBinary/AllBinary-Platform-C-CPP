@@ -114,6 +114,7 @@ public: ImageArrayBaseRotationAnimation(std::vector<Image*> originalImageArray, 
             
     /*protected*/ public: void finalize();
 
+
 };
 
             

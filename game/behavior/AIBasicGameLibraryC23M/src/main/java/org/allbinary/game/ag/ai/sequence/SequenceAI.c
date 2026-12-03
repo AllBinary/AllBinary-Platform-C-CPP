@@ -67,7 +67,7 @@ SequenceAI* SequenceAI_new(ArtificialIntelligenceInterface** artificialIntellige
 
 // throws Exception
 void SequenceAI_processAI(SequenceAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        JAVA_CALL(ArrayAI_getArtificialIntelligenceInterface(this)[this->index], processAI, allBinaryLayerManager);
+        JAVA_CALL(ArrayAI_getArtificialIntelligenceInterface((void*) this)[this->index], processAI, allBinaryLayerManager);
 }
 
 
@@ -92,7 +92,7 @@ void SequenceAI_setIndex(SequenceAI* this, int32_t index) {
 
 
 ArtificialIntelligenceInterface* SequenceAI_getSelectedArtificialIntelligenceInterface(SequenceAI* this) {
-        return ArrayAI_getArtificialIntelligenceInterface(this)[this->index];
+        return ArrayAI_getArtificialIntelligenceInterface((void*) this)[this->index];
 }
 
 
@@ -103,7 +103,7 @@ const char* SequenceAI_getName(SequenceAI* this) {
 
 const char* SequenceAI_toString(SequenceAI* this) {
         StringMaker* stringBuffer = StringMaker_new();
-        StringMaker_append(stringBuffer, BasicAI_toString((&this->base)));
+        StringMaker_append(stringBuffer, BasicAI_toString((void*) (&this->base)));
         StringMaker_append(stringBuffer, " Selected AI: ");
         StringMaker_append(stringBuffer, StringUtil_toString(StringUtil_getInstance(), SequenceAI_getSelectedArtificialIntelligenceInterface(this)));
         return java_string_of(stringBuffer);

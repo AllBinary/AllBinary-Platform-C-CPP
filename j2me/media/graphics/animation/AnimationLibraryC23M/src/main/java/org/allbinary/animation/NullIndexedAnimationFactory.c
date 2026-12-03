@@ -33,6 +33,7 @@ void NullIndexedAnimationFactory_register(void) {
     }
     registered = true;
     java_register_class("NullIndexedAnimationFactory", nullptr);
+    java_register_method("NullIndexedAnimationFactory", "<new>", (void*) NullIndexedAnimationFactory_new);
     java_register_method("NullIndexedAnimationFactory", "getInstance", (void*) NullIndexedAnimationFactory_getInstance);
     java_register_method("NullIndexedAnimationFactory", "getInstanceAnimation", (void*) NullIndexedAnimationFactory_getInstanceAnimation);
     java_register_method("NullIndexedAnimationFactory", "setInitialScale", (void*) NullIndexedAnimationFactory_setInitialScale);

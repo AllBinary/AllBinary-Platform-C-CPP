@@ -29,9 +29,6 @@ typedef struct PointFactory PointFactory;
 typedef struct GPoint GPoint;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct RelativeRelationship RelativeRelationship;
 struct RelativeRelationship {
@@ -62,6 +59,10 @@ void RelativeRelationship_setTypesAllowedList(RelativeRelationship* this, BasicA
 void RelativeRelationship_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RelativeRelationship_register(void);
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

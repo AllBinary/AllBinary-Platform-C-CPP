@@ -64,7 +64,11 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryGameCanvas;
+        #if !__has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h") && __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#else
+class AllBinaryGameCanvas;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -84,6 +88,7 @@ public: CheatGameInputProcessor(AllBinaryGameCanvas* gameCanvas);
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.
 
     public: void update();
+
 
 };
 

@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Image Image;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 
 typedef struct NullImage NullImage;
 struct NullImage {
@@ -44,6 +41,10 @@ void NullImage_init(NullImage* this);
 void NullImage_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullImage_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
 
 
 #endif // JAVAX_MICROEDITION_LCDUI_NULLIMAGE_H

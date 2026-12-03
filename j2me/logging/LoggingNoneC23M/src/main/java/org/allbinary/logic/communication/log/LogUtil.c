@@ -27,6 +27,7 @@ void LogUtil_register(void) {
     }
     registered = true;
     java_register_class("LogUtil", nullptr);
+    java_register_method("LogUtil", "<new>", (void*) LogUtil_new);
     java_register_method("LogUtil", "putP", (void*) LogUtil_putP);
     java_register_method("LogUtil", "putF", (void*) LogUtil_putF);
     java_register_method("LogUtil", "putFS", (void*) LogUtil_putFS);

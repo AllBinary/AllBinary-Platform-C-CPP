@@ -83,6 +83,7 @@ void GroupLayerManagerListener_register(void) {
     }
     registered = true;
     java_register_class("GroupLayerManagerListener", "LayerManagerEventListener");
+    java_register_method("GroupLayerManagerListener", "<new>", (void*) GroupLayerManagerListener_new);
     java_register_method("GroupLayerManagerListener", "clear", (void*) GroupLayerManagerListener_clear);
     java_register_method("GroupLayerManagerListener", "getGroupSizeFromInterface", (void*) GroupLayerManagerListener_getGroupSizeFromInterface);
     java_register_method("GroupLayerManagerListener", "getGroupSize", (void*) GroupLayerManagerListener_getGroupSize);

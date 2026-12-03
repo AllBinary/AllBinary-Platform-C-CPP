@@ -44,4 +44,5 @@ void TextChangeListener_staticInit(void);
 void TextChangeListener_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_TEXTCHANGELISTENER_H

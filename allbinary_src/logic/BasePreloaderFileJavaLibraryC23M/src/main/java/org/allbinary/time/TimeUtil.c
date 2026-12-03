@@ -27,6 +27,7 @@ void TimeUtil_register(void) {
     }
     registered = true;
     java_register_class("TimeUtil", nullptr);
+    java_register_method("TimeUtil", "<new>", (void*) TimeUtil_new);
     java_register_method("TimeUtil", "setCalendar", (void*) TimeUtil_setCalendar);
     java_register_method("TimeUtil", "setCalendarWithTime", (void*) TimeUtil_setCalendarWithTime);
     java_register_method("TimeUtil", "setExpirationCalendar", (void*) TimeUtil_setExpirationCalendar);

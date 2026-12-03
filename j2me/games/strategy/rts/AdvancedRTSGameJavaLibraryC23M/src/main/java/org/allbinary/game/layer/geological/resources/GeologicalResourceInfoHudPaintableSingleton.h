@@ -26,9 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GeologicalResourceInfoHudPaintable GeologicalResourceInfoHudPaintable;
-#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h")
-#include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeologicalResourceInfoHudPaintableSingleton GeologicalResourceInfoHudPaintableSingleton;
 struct GeologicalResourceInfoHudPaintableSingleton {
@@ -47,3 +48,15 @@ void GeologicalResourceInfoHudPaintableSingleton_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALRESOURCEINFOHUDPAINTABLESINGLETON_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALRESOURCEINFOHUDPAINTABLESINGLETON_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALRESOURCEINFOHUDPAINTABLESINGLETON_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h")
+#include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_GEOLOGICAL_RESOURCES_GEOLOGICALRESOURCEINFOHUDPAINTABLESINGLETON_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

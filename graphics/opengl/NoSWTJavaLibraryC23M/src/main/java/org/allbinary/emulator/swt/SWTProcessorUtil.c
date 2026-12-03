@@ -22,6 +22,7 @@ void SWTProcessorUtil_register(void) {
     }
     registered = true;
     java_register_class("SWTProcessorUtil", nullptr);
+    java_register_method("SWTProcessorUtil", "<new>", (void*) SWTProcessorUtil_new);
 }
 
 static void SWTProcessorUtil_initFields(SWTProcessorUtil* this) {

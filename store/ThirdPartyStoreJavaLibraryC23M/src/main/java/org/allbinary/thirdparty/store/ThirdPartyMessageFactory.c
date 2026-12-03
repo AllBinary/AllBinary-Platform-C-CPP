@@ -21,6 +21,7 @@ void ThirdPartyMessageFactory_register(void) {
     }
     registered = true;
     java_register_class("ThirdPartyMessageFactory", nullptr);
+    java_register_method("ThirdPartyMessageFactory", "<new>", (void*) ThirdPartyMessageFactory_new);
 }
 
 static void ThirdPartyMessageFactory_initFields(ThirdPartyMessageFactory* this) {

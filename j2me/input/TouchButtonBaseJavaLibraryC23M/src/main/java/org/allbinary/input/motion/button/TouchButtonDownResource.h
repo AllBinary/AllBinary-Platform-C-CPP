@@ -47,4 +47,5 @@ void TouchButtonDownResource_staticInit(void);
 void TouchButtonDownResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONDOWNRESOURCE_H

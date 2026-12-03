@@ -72,7 +72,6 @@ AxisMathVectorUtil* AxisMathVectorUtil::instance = AxisMathVectorUtil::instance_
                         
                         
                         return AxisMathVectorUtil::instance;
-    
 }
 
 
@@ -84,7 +83,6 @@ AxisMathVectorUtil* AxisMathVectorUtil::instance = AxisMathVectorUtil::instance_
                         
                         
                         return magnitude *this->noDecimalTrigTable->cos(angle) /10;
-    
 }
 
 
@@ -96,7 +94,6 @@ AxisMathVectorUtil* AxisMathVectorUtil::instance = AxisMathVectorUtil::instance_
                         
                         
                         return magnitude *this->noDecimalTrigTable->sin(angle) /10;
-    
 }
 
 
@@ -108,7 +105,6 @@ AxisMathVectorUtil* AxisMathVectorUtil::instance = AxisMathVectorUtil::instance_
                         
                         
                         return magnitude *this->noDecimalTrigTable->sin(otherAngle) /10;
-    
 }
 
 

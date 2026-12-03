@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/DemoGameMidletState.h"
+        #if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
+#include "org/allbinary/game/midlet/DemoGameMidletState.h"
+#elif __has_include("DemoGameMidletState.h")
+#include "DemoGameMidletState.h"
+#endif
 
 
 DemoGameMidletEvent::DemoGameMidletEvent(Object* anyType, DemoGameMidletState* demoGameMidletState) : AllBinaryEventObject(anyType){
@@ -92,7 +96,6 @@ this->demoGameMidletState= demoGameMidletState;
                         
                         
                         return this->demoGameMidletState;
-    
 }
 
 

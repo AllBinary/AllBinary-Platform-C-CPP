@@ -27,6 +27,7 @@ void BasicRandomAIFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicRandomAIFactory", nullptr);
+    java_register_method("BasicRandomAIFactory", "<new>", (void*) BasicRandomAIFactory_new);
     java_register_method("BasicRandomAIFactory", "getInstance", (void*) BasicRandomAIFactory_getInstance);
 }
 

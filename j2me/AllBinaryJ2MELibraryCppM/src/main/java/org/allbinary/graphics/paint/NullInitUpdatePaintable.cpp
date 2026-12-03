@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+        #if __has_include("org/allbinary/graphics/paint/InitUpdatePaintable.h")
+#include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+#elif __has_include("InitUpdatePaintable.h")
+#include "InitUpdatePaintable.h"
+#endif
 
 auto NullInitUpdatePaintable::SINGLETON_owner() -> NullInitUpdatePaintable* { static std::unique_ptr<NullInitUpdatePaintable> value(new NullInitUpdatePaintable()); return value.get(); }
 NullInitUpdatePaintable* NullInitUpdatePaintable::SINGLETON = NullInitUpdatePaintable::SINGLETON_owner();
@@ -69,7 +73,6 @@ NullInitUpdatePaintable::NullInitUpdatePaintable(){
                         
                         
                         return NullInitUpdatePaintable::SINGLETON;
-    
 }
 
 

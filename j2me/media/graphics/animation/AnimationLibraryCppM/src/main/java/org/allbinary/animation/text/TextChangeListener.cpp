@@ -69,7 +69,6 @@ TextChangeListener* TextChangeListener::instance = TextChangeListener::instance_
                         
                         
                         return TextChangeListener::instance;
-    
 }
 
 

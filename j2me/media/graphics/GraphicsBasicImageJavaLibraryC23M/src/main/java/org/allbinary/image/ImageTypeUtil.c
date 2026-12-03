@@ -25,6 +25,7 @@ void ImageTypeUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageTypeUtil", nullptr);
+    java_register_method("ImageTypeUtil", "<new>", (void*) ImageTypeUtil_new);
     java_register_method("ImageTypeUtil", "isSupported", (void*) ImageTypeUtil_isSupported);
 }
 

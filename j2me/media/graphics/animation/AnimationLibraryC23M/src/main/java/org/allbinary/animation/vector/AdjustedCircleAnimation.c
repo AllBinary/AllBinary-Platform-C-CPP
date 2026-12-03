@@ -87,7 +87,7 @@ static void AdjustedCircleAnimation_initMethod(AdjustedCircleAnimation* this, in
 
 
 void AdjustedCircleAnimation_paintXY(AdjustedCircleAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        BasicColorSetUtil_setBasicColorP3(this->base.base.basicSetColorUtil, graphics, CircleAnimation_getBasicColorP(this), Animation_getColor(this));
+        BasicColorSetUtil_setBasicColorP3(this->base.base.basicSetColorUtil, graphics, CircleAnimation_getBasicColorP((void*) this), Animation_getColor((void*) this));
         Graphics_drawArc(graphics, x + this->xAdjustment, y + this->yAdjustment, this->base.width, this->base.height, 0, this->base.TOTAL_ANGLE);
 }
 

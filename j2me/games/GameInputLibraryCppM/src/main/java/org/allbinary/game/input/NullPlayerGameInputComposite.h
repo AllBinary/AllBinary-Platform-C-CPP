@@ -57,8 +57,16 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#if !__has_include("org/allbinary/game/input/NoPlayerGameInput.h") && __has_include("NoPlayerGameInput.h")
+#include "NoPlayerGameInput.h"
+#else
 class NoPlayerGameInput;
+#endif
+#if !__has_include("org/allbinary/game/input/PlayerGameInput.h") && __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#else
 class PlayerGameInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

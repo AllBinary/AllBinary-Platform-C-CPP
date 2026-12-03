@@ -91,6 +91,7 @@ void LinuxHardware_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LinuxHardware_register(void);
 
+
 #if __has_include("org/allbinary/logic/system/hardware/components/interfaces/BridgeInterface.h")
 #include "org/allbinary/logic/system/hardware/components/interfaces/BridgeInterface.h"
 #endif

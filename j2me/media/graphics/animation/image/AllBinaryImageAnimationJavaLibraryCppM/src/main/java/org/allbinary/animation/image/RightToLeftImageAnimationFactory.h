@@ -57,8 +57,16 @@ class PrimitiveIntUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#if !__has_include("org/allbinary/animation/image/RightToLeftImageAnimation.h") && __has_include("RightToLeftImageAnimation.h")
+#include "RightToLeftImageAnimation.h"
+#else
 class RightToLeftImageAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/image/AdjustedRightToLeftImageAnimation.h") && __has_include("AdjustedRightToLeftImageAnimation.h")
+#include "AdjustedRightToLeftImageAnimation.h"
+#else
 class AdjustedRightToLeftImageAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -71,6 +79,7 @@ public: RightToLeftImageAnimationFactory(Image* image, int32_t dx, int32_t dy, A
                 //@Throws(Exception.constructor)
             
     public: Animation* getInstance(int32_t instanceId);
+
 
 };
 

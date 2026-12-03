@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/color/BasicColorFactory.h"
+        #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#elif __has_include("BasicColorFactory.h")
+#include "BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
+#elif __has_include("BasicColor.h")
+#include "BasicColor.h"
+#endif
 
 
 ColorTemperatureUtil::ColorTemperatureUtil() : basicColorFactory(BasicColorFactory::getInstance()) {
@@ -71,7 +79,6 @@ ColorTemperatureUtil* ColorTemperatureUtil::instance = ColorTemperatureUtil::ins
                         
                         
                         return ColorTemperatureUtil::instance;
-    
 }
 
 
@@ -149,7 +156,6 @@ ColorTemperatureUtil* ColorTemperatureUtil::instance = ColorTemperatureUtil::ins
                         
                         
                         return basicColor;
-    
 }
 
 

@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
 typedef struct AllBinaryTiledLayer AllBinaryTiledLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GeographicMapCellPositionFactoryInitVisitorInterface GeographicMapCellPositionFactoryInitVisitorInterface;
 struct GeographicMapCellPositionFactoryInitVisitorInterface {
@@ -42,3 +46,12 @@ static inline void GeographicMapCellPositionFactoryInitVisitorInterface_visit(vo
 
 
 #endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITORINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITORINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITORINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_GRAPHICS_GEOGRAPHY_MAP_GEOGRAPHICMAPCELLPOSITIONFACTORYINITVISITORINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

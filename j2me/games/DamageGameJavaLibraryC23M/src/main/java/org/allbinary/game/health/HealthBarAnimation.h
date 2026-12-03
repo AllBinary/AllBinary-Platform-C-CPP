@@ -30,12 +30,6 @@ typedef struct BasicHudFactory BasicHudFactory;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct AllBinaryLayer AllBinaryLayer;
 #include "org/allbinary/animation/Animation.h"
-#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
-#include "org/allbinary/graphics/color/BasicColorFactory.h"
-#endif
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 
 typedef struct HealthBarAnimation HealthBarAnimation;
 struct HealthBarAnimation {
@@ -118,6 +112,13 @@ int32_t HealthBarAnimation_getY(HealthBarAnimation* this);
 void HealthBarAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HealthBarAnimation_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBARANIMATION_H

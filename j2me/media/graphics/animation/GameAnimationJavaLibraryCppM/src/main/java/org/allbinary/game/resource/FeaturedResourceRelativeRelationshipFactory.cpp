@@ -78,8 +78,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+        #if __has_include("org/allbinary/game/resource/FeaturedResourceFactory.h")
+#include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+#elif __has_include("FeaturedResourceFactory.h")
+#include "FeaturedResourceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h")
 #include "org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h"
+#elif __has_include("ResourceRelativeRelationshipFactoryInterface.h")
+#include "ResourceRelativeRelationshipFactoryInterface.h"
+#endif
 
 auto FeaturedResourceRelativeRelationshipFactory::INSTANCE_owner() -> FeaturedResourceRelativeRelationshipFactory* { static std::unique_ptr<FeaturedResourceRelativeRelationshipFactory> value(new FeaturedResourceRelativeRelationshipFactory()); return value.get(); }
 FeaturedResourceRelativeRelationshipFactory* FeaturedResourceRelativeRelationshipFactory::INSTANCE = FeaturedResourceRelativeRelationshipFactory::INSTANCE_owner();
@@ -96,7 +104,6 @@ FeaturedResourceRelativeRelationshipFactory::FeaturedResourceRelativeRelationshi
                         
                         
                         return FeaturedResourceRelativeRelationshipFactory::INSTANCE;
-    
 }
 
 
@@ -112,7 +119,7 @@ FeaturedResourceRelativeRelationshipFactory::FeaturedResourceRelativeRelationshi
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -137,7 +144,6 @@ FeaturedResourceRelativeRelationshipFactory::FeaturedResourceRelativeRelationshi
                         
                         
                         return this->duplicate(list, layer);;
-    
 
                                     }
                                 
@@ -169,7 +175,7 @@ FeaturedResourceRelativeRelationshipFactory::FeaturedResourceRelativeRelationshi
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -187,7 +193,6 @@ newList->add(new RelativeLayerRelationship(layer, pointFactory->createXY(relativ
                         
                         
                         return newList;
-    
 }
 
 

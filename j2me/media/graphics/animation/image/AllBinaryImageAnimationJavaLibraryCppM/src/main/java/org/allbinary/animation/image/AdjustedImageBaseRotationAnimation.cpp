@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/image/ImageBaseRotationAnimation.h"
+        #if __has_include("org/allbinary/animation/image/ImageBaseRotationAnimation.h")
+#include "org/allbinary/animation/image/ImageBaseRotationAnimation.h"
+#elif __has_include("ImageBaseRotationAnimation.h")
+#include "ImageBaseRotationAnimation.h"
+#endif
 
 
 AdjustedImageBaseRotationAnimation::AdjustedImageBaseRotationAnimation(Image* image, AngleInfo* angleInfo, int16_t totalAngle, int32_t dx, int32_t dy, AnimationBehavior* animationBehavior) : ImageBaseRotationAnimation(image, angleInfo, totalAngle, animationBehavior){

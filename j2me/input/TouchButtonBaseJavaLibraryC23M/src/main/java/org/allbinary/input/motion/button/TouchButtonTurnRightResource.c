@@ -23,6 +23,7 @@ void TouchButtonTurnRightResource_register(void) {
     }
     registered = true;
     java_register_class("TouchButtonTurnRightResource", "TouchButtonResource");
+    java_register_method("TouchButtonTurnRightResource", "<new>", (void*) TouchButtonTurnRightResource_new);
 }
 
 

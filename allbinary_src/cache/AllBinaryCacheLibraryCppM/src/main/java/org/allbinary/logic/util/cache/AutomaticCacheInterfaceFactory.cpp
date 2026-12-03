@@ -56,10 +56,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/AutomaticCacheInterface.h"
+        #if __has_include("org/allbinary/logic/util/cache/AutomaticCacheInterface.h")
+#include "org/allbinary/logic/util/cache/AutomaticCacheInterface.h"
+#elif __has_include("AutomaticCacheInterface.h")
+#include "AutomaticCacheInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#elif __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheType.h")
 #include "org/allbinary/logic/util/cache/CacheType.h"
+#elif __has_include("CacheType.h")
+#include "CacheType.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CachePolicy.h")
 #include "org/allbinary/logic/util/cache/CachePolicy.h"
+#elif __has_include("CachePolicy.h")
+#include "CachePolicy.h"
+#endif
 
 
 AutomaticCacheInterfaceFactory::AutomaticCacheInterfaceFactory(){

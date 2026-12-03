@@ -111,14 +111,19 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/paint/help/HelpPaintable.h"
-//#include "org/allbinary/game/paint/help/UpdateMyFontProperties.h"
+        #if __has_include("org/allbinary/game/paint/help/HelpPaintable.h")
+#include "org/allbinary/game/paint/help/HelpPaintable.h"
+#elif __has_include("HelpPaintable.h")
+#include "HelpPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/help/UpdateMyFontProperties.h")
+#include "org/allbinary/game/paint/help/UpdateMyFontProperties.h"
+#elif __has_include("UpdateMyFontProperties.h")
+#include "UpdateMyFontProperties.h"
+#endif
 
 
-InputMappingHelpPaintable::UpdateMyFontProperties::UpdateMyFontProperties() : actionStringArray(StringUtil::getInstance()->getArrayInstance()), keymappingBeginWidthArray(NullUtil::getInstance()->NULL_INT_ARRAY), actionStringDeltaXArray(NullUtil::getInstance()->NULL_INT_ARRAY), inputDeltaXArray(NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY), sepArray(StringUtil::getInstance()->ONE_EMPTY_STRING_ARRAY_OF_ARRAYS), sepWidthArray(NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY) {
-        }
-        
-InputMappingHelpPaintable::InputMappingHelpPaintable(std::vector<GameInputMapping*> gameInputMappingArray, BasicColor* backgroundBasicColor, BasicColor* basicColor) : HelpPaintable("Input Mapping", backgroundBasicColor, basicColor), logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), commonSeps(CommonSeps::getInstance()), stringUtil(StringUtil::getInstance()), basicColorFactory(BasicColorFactory::getInstance()), NONE(GameKeyFactory::getInstance()->NONE), EMPTY_STRING(StringUtil::getInstance()->EMPTY_STRING), keyMappingArray({}), actionBasicColor(BasicColorUtil::getInstance()->ZERO_ARRAY), inputBasicColorArray(std::vector<std::vector<BasicColor*>>(0, std::vector<BasicColor*>(0))), updateMyFontProperties(javaInner(new UpdateMyFontProperties(), this)){
+InputMappingHelpPaintable::InputMappingHelpPaintable(std::vector<GameInputMapping*> gameInputMappingArray, BasicColor* backgroundBasicColor, BasicColor* basicColor) : HelpPaintable("Input Mapping", backgroundBasicColor, basicColor), logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), commonSeps(CommonSeps::getInstance()), stringUtil(StringUtil::getInstance()), basicColorFactory(BasicColorFactory::getInstance()), NONE(GameKeyFactory::getInstance()->NONE), EMPTY_STRING(StringUtil::getInstance()->EMPTY_STRING), keyMappingArray({}), actionBasicColor(BasicColorUtil::getInstance()->ZERO_ARRAY), inputBasicColorArray(std::vector<std::vector<BasicColor*>>(0, std::vector<BasicColor*>(0))), updateMyFontProperties(new UpdateMyFontProperties()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -130,7 +135,7 @@ this->gameInputMappingArray= gameInputMappingArray;
 this->update(this->NONE, this->NONE);
     
 
-                        if(backgroundBasicColor == this->basicColorFactory->WHITE || basicColor == this->basicColorFactory->WHITE)
+                        if((dynamic_cast<const void*>(backgroundBasicColor) == dynamic_cast<const void*>(this->basicColorFactory->WHITE)) || (dynamic_cast<const void*>(basicColor) == dynamic_cast<const void*>(this->basicColorFactory->WHITE)))
                         
                                     {
                                     this->selectedBasicColor= this->basicColorFactory->RED;
@@ -152,7 +157,7 @@ this->update(this->NONE, this->NONE);
     Font* font = graphics->getFont();;
     
 
-    UpdateMyFontProperties* updateMyFontProperties = javaInner(new UpdateMyFontProperties(), this);;
+    UpdateMyFontProperties* updateMyFontProperties = new UpdateMyFontProperties();;
     
 updateMyFontProperties->charHeight= font->getHeight();
     
@@ -195,7 +200,7 @@ updateMyFontProperties->sepWidthArray= std::vector<std::vector<int32_t>>(size, s
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -226,7 +231,7 @@ updateMyFontProperties->sepWidthArray[index]= std::vector<int32_t>(size2);
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {
@@ -327,7 +332,7 @@ this->logUtil->putF(JavaString::valueOf(stringMaker->append(CommonLabels::getIns
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -345,7 +350,7 @@ inputBasicColorArray[index]= std::vector<BasicColor*>(size2);
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {
@@ -420,7 +425,7 @@ this->myFontProcessor= this->updateMyFontProcessor;
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -472,7 +477,6 @@ stringBuffer->append(key->getName());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -519,7 +523,7 @@ graphics->drawString(this->title, halfWidth -this->titleBeginWidth, this->update
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -544,7 +548,7 @@ deltaX += this->updateMyFontProperties->actionStringDeltaXArray[index];
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < size2; index2++)
         {

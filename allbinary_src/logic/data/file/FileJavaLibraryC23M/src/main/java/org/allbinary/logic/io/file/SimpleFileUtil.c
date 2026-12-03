@@ -37,6 +37,7 @@ void SimpleFileUtil_register(void) {
     }
     registered = true;
     java_register_class("SimpleFileUtil", nullptr);
+    java_register_method("SimpleFileUtil", "<new>", (void*) SimpleFileUtil_new);
     java_register_method("SimpleFileUtil", "loadFileAsList", (void*) SimpleFileUtil_loadFileAsList);
     java_register_method("SimpleFileUtil", "loadFileAsListReturnLine", (void*) SimpleFileUtil_loadFileAsListReturnLine);
     java_register_method("SimpleFileUtil", "createStringFromArrayOfStrings", (void*) SimpleFileUtil_createStringFromArrayOfStrings);

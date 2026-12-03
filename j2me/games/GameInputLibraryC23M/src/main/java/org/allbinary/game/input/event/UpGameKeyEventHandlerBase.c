@@ -40,6 +40,7 @@ void UpGameKeyEventHandlerBase_register(void) {
     }
     registered = true;
     java_register_class("UpGameKeyEventHandlerBase", "BasicEventHandler");
+    java_register_method("UpGameKeyEventHandlerBase", "<new>", (void*) UpGameKeyEventHandlerBase_new);
     java_register_method("UpGameKeyEventHandlerBase", "addListener", (void*) UpGameKeyEventHandlerBase_addListener);
     java_register_method("UpGameKeyEventHandlerBase", "removeAllListeners", (void*) UpGameKeyEventHandlerBase_removeAllListeners);
     java_register_method("UpGameKeyEventHandlerBase", "removeListenerSingleThreaded", (void*) UpGameKeyEventHandlerBase_removeListenerSingleThreaded);

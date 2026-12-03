@@ -51,4 +51,5 @@ void AnalogControllerConfigurationEvent_staticInit(void);
 void AnalogControllerConfigurationEvent_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_EVENT_ANALOGCONTROLLERCONFIGURATIONEVENT_H

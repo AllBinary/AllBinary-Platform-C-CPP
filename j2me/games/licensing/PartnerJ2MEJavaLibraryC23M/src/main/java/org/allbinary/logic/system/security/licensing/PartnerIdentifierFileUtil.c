@@ -32,6 +32,7 @@ void PartnerIdentifierFileUtil_register(void) {
     }
     registered = true;
     java_register_class("PartnerIdentifierFileUtil", nullptr);
+    java_register_method("PartnerIdentifierFileUtil", "<new>", (void*) PartnerIdentifierFileUtil_new);
     java_register_method("PartnerIdentifierFileUtil", "get", (void*) PartnerIdentifierFileUtil_get);
 }
 

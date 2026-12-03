@@ -52,10 +52,10 @@ bool SelectableTextItem_isFocusable(SelectableTextItem* this) {
 
 void SelectableTextItem_paintXY(SelectableTextItem* this, Graphics* graphics, int32_t x, int32_t y) {
         MyFontProcessor_process(this->base.base.myFontProcessor, graphics);
-        ABStringComponent* stringComponent = ABTextItem_getLabelStringComponent(this);
+        ABStringComponent* stringComponent = ABTextItem_getLabelStringComponent((void*) this);
         if (stringComponent != nullptr) {
             Graphics_setColor(graphics, BasicColor_intValue(ABStringComponent_getForegroundBasicColor(stringComponent)));
         }
-        Graphics_drawString(graphics, ABTextItem_getLabel(this), x + 2, y, 0);
+        Graphics_drawString(graphics, ABTextItem_getLabel((void*) this), x + 2, y, 0);
 }
 

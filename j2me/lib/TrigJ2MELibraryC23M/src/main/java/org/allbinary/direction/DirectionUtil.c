@@ -28,6 +28,7 @@ void DirectionUtil_register(void) {
     }
     registered = true;
     java_register_class("DirectionUtil", nullptr);
+    java_register_method("DirectionUtil", "<new>", (void*) DirectionUtil_new);
     java_register_method("DirectionUtil", "getAngle", (void*) DirectionUtil_getAngle);
     java_register_method("DirectionUtil", "getFrameAngle", (void*) DirectionUtil_getFrameAngle);
 }

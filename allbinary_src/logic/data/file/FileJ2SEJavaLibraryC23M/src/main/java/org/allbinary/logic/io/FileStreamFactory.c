@@ -36,6 +36,7 @@ void FileStreamFactory_register(void) {
     }
     registered = true;
     java_register_class("FileStreamFactory", nullptr);
+    java_register_method("FileStreamFactory", "<new>", (void*) FileStreamFactory_new);
     java_register_method("FileStreamFactory", "getFileInputStreamInstance", (void*) FileStreamFactory_getFileInputStreamInstance);
     java_register_method("FileStreamFactory", "getFileOutputStreamInstance", (void*) FileStreamFactory_getFileOutputStreamInstance);
     java_register_method("FileStreamFactory", "delete", (void*) FileStreamFactory_delete);

@@ -29,6 +29,7 @@ void ImageModifierUtil_register(void) {
     }
     registered = true;
     java_register_class("ImageModifierUtil", nullptr);
+    java_register_method("ImageModifierUtil", "<new>", (void*) ImageModifierUtil_new);
     java_register_method("ImageModifierUtil", "setColor", (void*) ImageModifierUtil_setColor);
     java_register_method("ImageModifierUtil", "changeColor", (void*) ImageModifierUtil_changeColor);
     java_register_method("ImageModifierUtil", "setAlpha", (void*) ImageModifierUtil_setAlpha);

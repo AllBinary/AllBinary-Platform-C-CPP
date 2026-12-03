@@ -22,6 +22,7 @@ void HudResources_register(void) {
     }
     registered = true;
     java_register_class("HudResources", nullptr);
+    java_register_method("HudResources", "<new>", (void*) HudResources_new);
 }
 
 static void HudResources_initFields(HudResources* this) {

@@ -54,4 +54,5 @@ void AbFileLocalInputStream_staticInit(void);
 void AbFileLocalInputStream_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_IO_ABFILELOCALINPUTSTREAM_H

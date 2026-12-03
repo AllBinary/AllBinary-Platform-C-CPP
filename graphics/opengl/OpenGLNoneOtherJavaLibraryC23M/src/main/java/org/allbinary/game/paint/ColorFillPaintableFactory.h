@@ -51,4 +51,5 @@ void ColorFillPaintableFactory_staticInit(void);
 void ColorFillPaintableFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_PAINT_COLORFILLPAINTABLEFACTORY_H

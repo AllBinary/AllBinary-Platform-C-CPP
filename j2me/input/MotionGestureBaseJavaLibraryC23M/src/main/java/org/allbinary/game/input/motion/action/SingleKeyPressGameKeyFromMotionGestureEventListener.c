@@ -35,6 +35,7 @@ void SingleKeyPressGameKeyFromMotionGestureEventListener_register(void) {
     }
     registered = true;
     java_register_class("SingleKeyPressGameKeyFromMotionGestureEventListener", "CompleteMotionGestureInputEventListener");
+    java_register_method("SingleKeyPressGameKeyFromMotionGestureEventListener", "<new>", (void*) SingleKeyPressGameKeyFromMotionGestureEventListener_new);
     java_register_method("SingleKeyPressGameKeyFromMotionGestureEventListener", "onEvent", (void*) SingleKeyPressGameKeyFromMotionGestureEventListener_onEvent);
     java_register_method("SingleKeyPressGameKeyFromMotionGestureEventListener", "onCompleteMotionGestureInputEvent", (void*) SingleKeyPressGameKeyFromMotionGestureEventListener_onCompleteMotionGestureInputEvent);
 }

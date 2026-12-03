@@ -52,6 +52,7 @@ class ABCustomGaugeItem: public ABCustomItem {
 
 public: ABCustomGaugeItem(std::string label, int32_t maxValue, int32_t initialValue, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor);
 
+
 };
 
             

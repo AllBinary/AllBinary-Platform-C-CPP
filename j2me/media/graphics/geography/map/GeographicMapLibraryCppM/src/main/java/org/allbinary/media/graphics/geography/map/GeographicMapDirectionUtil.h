@@ -58,7 +58,11 @@ class CellPosition;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GeographicMapCellPosition;
+        #if !__has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h") && __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#else
+class GeographicMapCellPosition;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

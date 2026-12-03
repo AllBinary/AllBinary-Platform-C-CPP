@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+        #if __has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h")
+#include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+#elif __has_include("GameConfigurationSingleton.h")
+#include "GameConfigurationSingleton.h"
+#endif
 
 int32_t GameConfiguration::MIN_VALUE = int32_t(Integer.MIN_VALUE);
 
@@ -126,7 +130,6 @@ GameFeatureEventHandler::getInstance()->fireEvent(new GameFeatureEvent(this, Jav
                         
                         
                         return this->value;
-    
 }
 
 
@@ -144,7 +147,6 @@ this->maxValue= maxValue;
                         
                         
                         return this->maxValue;
-    
 }
 
 
@@ -162,7 +164,6 @@ this->minValue= minValue;
                         
                         
                         return this->minValue;
-    
 }
 
 
@@ -180,7 +181,6 @@ this->name= name;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -198,7 +198,6 @@ this->defaultValue= defaultValue;
                         
                         
                         return this->defaultValue;
-    
 }
 
 
@@ -245,7 +244,6 @@ stringBuffer->appendboolean(this->isModifiable());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 
@@ -263,7 +261,6 @@ this->modifiable= modifiable;
                         
                         
                         return this->modifiable;
-    
 }
 
 

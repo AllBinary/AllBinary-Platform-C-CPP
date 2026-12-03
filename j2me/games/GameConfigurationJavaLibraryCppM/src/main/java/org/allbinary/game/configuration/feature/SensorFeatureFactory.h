@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SensorFeature;
+        #if !__has_include("org/allbinary/game/configuration/feature/SensorFeature.h") && __has_include("SensorFeature.h")
+#include "SensorFeature.h"
+#else
+class SensorFeature;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

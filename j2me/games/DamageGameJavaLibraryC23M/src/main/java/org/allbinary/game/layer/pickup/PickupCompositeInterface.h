@@ -45,4 +45,5 @@ static inline void PickupCompositeInterface_setPickupBehavior(void* this, Pickup
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPCOMPOSITEINTERFACE_H

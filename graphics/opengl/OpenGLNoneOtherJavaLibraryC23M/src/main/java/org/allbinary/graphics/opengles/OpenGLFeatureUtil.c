@@ -23,6 +23,7 @@ void OpenGLFeatureUtil_register(void) {
     }
     registered = true;
     java_register_class("OpenGLFeatureUtil", nullptr);
+    java_register_method("OpenGLFeatureUtil", "<new>", (void*) OpenGLFeatureUtil_new);
     java_register_method("OpenGLFeatureUtil", "isAnyThreed", (void*) OpenGLFeatureUtil_isAnyThreed);
 }
 

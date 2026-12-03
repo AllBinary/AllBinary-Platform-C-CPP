@@ -49,7 +49,7 @@ void FlockingAI_init(FlockingAI* this, ABHashtable* hashtable, AllBinaryLayer* o
     FlockingAI_register();
         BasicAI_init(&this->base, ownerLayerInterface, gameInput);
         FlockingAI_initFields(this);
-        int32_t allowedDistance = ((int32_t) Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE)));
+        int32_t allowedDistance = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE))));
         this->allowedDistance = Integer_intValue(allowedDistance);
 }
 
@@ -84,15 +84,15 @@ void FlockingAI_processAI(FlockingAI* this, AllBinaryLayerManager* allBinaryLaye
         }
         if (maxDistance > this->allowedDistance) {
             if (farAllbinaryLayer != (AllBinaryLayer_staticInit(), AllBinaryLayer_NULL_ALLBINARY_LAYER)) {
-                ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+                ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
                 if (AllBinaryLayer_getXP(farAllbinaryLayer) < AllBinaryLayer_getXP(ownerLayerInterface)) {
-                    BasicAI_processKeyAI(this, (Canvas_staticInit(), Canvas_LEFT));
+                    BasicAI_processKeyAI((void*) this, (Canvas_staticInit(), Canvas_LEFT));
                 } else if (AllBinaryLayer_getXP(farAllbinaryLayer) > AllBinaryLayer_getXP(ownerLayerInterface)) {
-                    BasicAI_processKeyAI(this, (Canvas_staticInit(), Canvas_RIGHT));
+                    BasicAI_processKeyAI((void*) this, (Canvas_staticInit(), Canvas_RIGHT));
                 } else if (AllBinaryLayer_getYP(farAllbinaryLayer) > AllBinaryLayer_getYP(ownerLayerInterface)) {
-                    BasicAI_processKeyAI(this, (Canvas_staticInit(), Canvas_UP));
+                    BasicAI_processKeyAI((void*) this, (Canvas_staticInit(), Canvas_UP));
                 } else if (AllBinaryLayer_getYP(farAllbinaryLayer) < AllBinaryLayer_getYP(ownerLayerInterface)) {
-                    BasicAI_processKeyAI(this, (Canvas_staticInit(), Canvas_DOWN));
+                    BasicAI_processKeyAI((void*) this, (Canvas_staticInit(), Canvas_DOWN));
                 }
             }
         }
@@ -100,7 +100,7 @@ void FlockingAI_processAI(FlockingAI* this, AllBinaryLayerManager* allBinaryLaye
 
 
 static int32_t FlockingAI_getXYDistance(FlockingAI* this, AllBinaryLayer* allBinaryLayer) {
-        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface(this);
+        AllBinaryLayer* ownerLayerInterface = BasicAI_getOwnerLayerInterface((void*) this);
         int32_t xTotalDistance = (AllBinaryLayer_getXP(allBinaryLayer) + AllBinaryLayer_getHalfWidth(allBinaryLayer)) - (AllBinaryLayer_getXP(ownerLayerInterface) + AllBinaryLayer_getHalfWidth(ownerLayerInterface));
         int32_t yTotalDistance = (AllBinaryLayer_getYP(allBinaryLayer) + AllBinaryLayer_getHalfHeight(allBinaryLayer)) - (AllBinaryLayer_getYP(ownerLayerInterface) + AllBinaryLayer_getHalfHeight(ownerLayerInterface));
         MathUtil* mathUtil = MathUtil_getInstance();

@@ -34,12 +34,6 @@ typedef struct CommonSeps CommonSeps;
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
-#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
-#include "org/allbinary/math/AngleIncrementInfo.h"
-#endif
-#if __has_include("org/allbinary/math/FrameUtil.h")
-#include "org/allbinary/math/FrameUtil.h"
-#endif
 
 typedef struct AngleInfo AngleInfo;
 struct AngleInfo {
@@ -70,6 +64,13 @@ const char* AngleInfo_toString(AngleInfo* this);
 void AngleInfo_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AngleInfo_register(void);
+
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
+#include "org/allbinary/math/FrameUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MATH_ANGLEINFO_H

@@ -30,11 +30,12 @@ typedef struct WaypointBehaviorBase WaypointBehaviorBase;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct GeographicMapCellPosition GeographicMapCellPosition;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Thread.h"
 #include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WaypointPathRunnable WaypointPathRunnable;
 struct WaypointPathRunnable {
@@ -86,3 +87,17 @@ void WaypointPathRunnable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLE_H_AFTER_STRUCT
+
+#include "java/lang/Thread.h"
+#include "org/allbinary/game/layer/WaypointPathRunnableBase.h"
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WAYPOINTPATHRUNNABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

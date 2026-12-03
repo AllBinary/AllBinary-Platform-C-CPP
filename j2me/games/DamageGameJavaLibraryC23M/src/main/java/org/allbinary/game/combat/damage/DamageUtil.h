@@ -30,9 +30,6 @@ typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
 typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct DamageUtil DamageUtil;
 struct DamageUtil {
@@ -56,6 +53,10 @@ void DamageUtil_debugDamage(DamageUtil* this, CollidableCompositeLayer* collidab
 void DamageUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DamageUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEUTIL_H

@@ -47,6 +47,7 @@ void FeaturedResourceRelativeRelationshipFactory_register(void) {
     }
     registered = true;
     java_register_class("FeaturedResourceRelativeRelationshipFactory", "FeaturedResourceFactory");
+    java_register_method("FeaturedResourceRelativeRelationshipFactory", "<new>", (void*) FeaturedResourceRelativeRelationshipFactory_new);
     java_register_method("FeaturedResourceRelativeRelationshipFactory", "getRelativeRelationshipList", (void*) FeaturedResourceRelativeRelationshipFactory_getRelativeRelationshipList);
     java_register_method("FeaturedResourceRelativeRelationshipFactory", "duplicate", (void*) FeaturedResourceRelativeRelationshipFactory_duplicate);
 }
@@ -76,8 +77,8 @@ FeaturedResourceRelativeRelationshipFactory* FeaturedResourceRelativeRelationshi
 
 // throws Exception
 BasicArrayList* FeaturedResourceRelativeRelationshipFactory_getRelativeRelationshipList(FeaturedResourceRelativeRelationshipFactory* this, const char* resource, AllBinaryLayer* layer) {
-        BasicArrayList* featureReleaseList = FeaturedResourceFactory_getList(this);
-        int32_t size = BasicArrayList_size(FeaturedResourceFactory_getList(this));
+        BasicArrayList* featureReleaseList = FeaturedResourceFactory_getList((void*) this);
+        int32_t size = BasicArrayList_size(FeaturedResourceFactory_getList((void*) this));
         for (int32_t index = 0; index < size; index++) {
             ResourceRelativeRelationshipFactoryInterface* featureInterface = ((ResourceRelativeRelationshipFactoryInterface*) featureReleaseList->objectArray[index]);
             if (GameFeatureControlledInterface_isFeature(featureInterface)) {

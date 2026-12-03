@@ -47,4 +47,5 @@ void TouchButtonTurnLeftResource_staticInit(void);
 void TouchButtonTurnLeftResource_register(void);
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONTURNLEFTRESOURCE_H

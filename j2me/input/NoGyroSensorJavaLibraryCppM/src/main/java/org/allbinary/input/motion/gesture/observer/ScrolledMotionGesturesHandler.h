@@ -55,8 +55,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BaseMotionGestureEventListener;
+        #if !__has_include("org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h") && __has_include("BaseMotionGestureEventListener.h")
+#include "BaseMotionGestureEventListener.h"
+#else
+class BaseMotionGestureEventListener;
+#endif
+#if !__has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h") && __has_include("MotionGestureEvent.h")
+#include "MotionGestureEvent.h"
+#else
 class MotionGestureEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +82,7 @@ class ScrolledMotionGesturesHandler: public BasicEventHandler {
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

@@ -49,4 +49,5 @@ static inline void ScoreableInterface_removePoints(void* this, int32_t points) {
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_SCORE_SCOREABLEINTERFACE_H

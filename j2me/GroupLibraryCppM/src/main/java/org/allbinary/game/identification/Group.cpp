@@ -60,8 +60,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/identification/GroupInterface.h"
+        #if __has_include("org/allbinary/game/identification/GroupInterface.h")
+#include "org/allbinary/game/identification/GroupInterface.h"
+#elif __has_include("GroupInterface.h")
+#include "GroupInterface.h"
+#endif
+#if __has_include("org/allbinary/game/identification/GroupCommonFactory.h")
 #include "org/allbinary/game/identification/GroupCommonFactory.h"
+#elif __has_include("GroupCommonFactory.h")
+#include "GroupCommonFactory.h"
+#endif
 
 
 Group::Group(std::string teamName, int16_t teamId) : name(StringUtil::getInstance()->EMPTY_STRING), string(StringUtil::getInstance()->EMPTY_STRING){
@@ -80,7 +88,6 @@ this->setName(teamName);
                         
                         
                         return this->name;
-    
 }
 
 
@@ -114,7 +121,6 @@ this->string= JavaString::valueOf(stringBuffer);
                         
                         
                         return this->teamId;
-    
 }
 
 
@@ -126,7 +132,6 @@ this->string= JavaString::valueOf(stringBuffer);
                         
                         
                         return this->string;
-    
 }
 
 

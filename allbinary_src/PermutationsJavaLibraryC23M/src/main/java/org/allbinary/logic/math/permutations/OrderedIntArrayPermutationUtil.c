@@ -30,6 +30,7 @@ void OrderedIntArrayPermutationUtil_register(void) {
     }
     registered = true;
     java_register_class("OrderedIntArrayPermutationUtil", nullptr);
+    java_register_method("OrderedIntArrayPermutationUtil", "<new>", (void*) OrderedIntArrayPermutationUtil_new);
     java_register_method("OrderedIntArrayPermutationUtil", "getNext", (void*) OrderedIntArrayPermutationUtil_getNext);
     java_register_method("OrderedIntArrayPermutationUtil", "swap", (void*) OrderedIntArrayPermutationUtil_swap);
     java_register_method("OrderedIntArrayPermutationUtil", "factorial", (void*) OrderedIntArrayPermutationUtil_factorial);

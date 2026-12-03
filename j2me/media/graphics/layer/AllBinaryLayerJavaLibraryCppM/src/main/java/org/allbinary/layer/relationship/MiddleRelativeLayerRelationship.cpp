@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/relationship/RelativeLayerRelationship.h"
+        #if __has_include("org/allbinary/layer/relationship/RelativeLayerRelationship.h")
+#include "org/allbinary/layer/relationship/RelativeLayerRelationship.h"
+#elif __has_include("RelativeLayerRelationship.h")
+#include "RelativeLayerRelationship.h"
+#endif
 
 
 MiddleRelativeLayerRelationship::MiddleRelativeLayerRelationship(AllBinaryLayer* layer) : RelativeLayerRelationship(layer, PointFactory::getInstance()->createXY(layer->getHalfWidth(), layer->getHalfHeight()), BasicArrayListUtil::getInstance()->getImmutableInstance()){

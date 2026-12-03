@@ -38,6 +38,7 @@ void LogFactory_register(void) {
     }
     registered = true;
     java_register_class("LogFactory", nullptr);
+    java_register_method("LogFactory", "<new>", (void*) LogFactory_new);
 }
 
 void LogFactory_init(LogFactory* this) {

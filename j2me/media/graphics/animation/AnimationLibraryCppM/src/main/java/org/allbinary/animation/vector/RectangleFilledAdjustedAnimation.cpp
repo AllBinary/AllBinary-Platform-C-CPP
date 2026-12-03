@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+        #if __has_include("org/allbinary/animation/vector/RectangleFilledAnimation.h")
+#include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+#elif __has_include("RectangleFilledAnimation.h")
+#include "RectangleFilledAnimation.h"
+#endif
 
 
 RectangleFilledAdjustedAnimation::RectangleFilledAdjustedAnimation(int32_t width, int32_t height, int32_t offsetX, int32_t offsetY, BasicColor* basicColor) : RectangleFilledAnimation(width, height, basicColor){
@@ -112,7 +116,6 @@ this->offsetY= offsetY;
                         
                         
                         return RectangleFilledAnimation::getBasicColorP();;
-    
 }
 
 

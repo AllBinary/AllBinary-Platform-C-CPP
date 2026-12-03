@@ -76,6 +76,9 @@ public: FallingPickupLayer(RemoteInfo* remoteInfo);
 
     public: bool implmentsTickableInterface();
 
+    public: using PickupLayer::getName;
+    public: std::string getName() override { return PickupLayer::getName(); } //inherited interface method
+
 };
 
             

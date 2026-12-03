@@ -50,7 +50,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Life;
+        #if !__has_include("org/allbinary/game/ag/life/Life.h") && __has_include("Life.h")
+#include "Life.h"
+#else
+class Life;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

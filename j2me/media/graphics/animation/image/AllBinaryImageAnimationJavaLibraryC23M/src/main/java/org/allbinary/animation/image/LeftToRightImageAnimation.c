@@ -49,8 +49,8 @@ void LeftToRightImageAnimation_init(LeftToRightImageAnimation* this, Image* imag
         ImageSegmentAnimation_init(&this->base, image, sequenceArray, animationBehavior);
         LeftToRightImageAnimation_initFields(this);
         this->currentWidth = 0;
-        if (ImageSegmentAnimation_getSequence(this)[0] == -1) {
-            LeftToRightImageAnimation_setFrame(this, ImageSegmentAnimation_getSize(this) - 1);
+        if (ImageSegmentAnimation_getSequence((void*) this)[0] == -1) {
+            LeftToRightImageAnimation_setFrame(this, ImageSegmentAnimation_getSize((void*) this) - 1);
         }
 }
 
@@ -62,7 +62,7 @@ LeftToRightImageAnimation* LeftToRightImageAnimation_new(Image* image, int32_t* 
 
 
 void LeftToRightImageAnimation_nextFrame(LeftToRightImageAnimation* this) {
-        if (ImageSegmentAnimation_getSequence(this)[0] == -1) {
+        if (ImageSegmentAnimation_getSequence((void*) this)[0] == -1) {
             ImageSegmentAnimation_previousFrame((&this->base));
         } else {
             ImageSegmentAnimation_nextFrame((&this->base));
@@ -72,7 +72,7 @@ void LeftToRightImageAnimation_nextFrame(LeftToRightImageAnimation* this) {
 
 
 void LeftToRightImageAnimation_previousFrame(LeftToRightImageAnimation* this) {
-        if (ImageSegmentAnimation_getSequence(this)[0] == -1) {
+        if (ImageSegmentAnimation_getSequence((void*) this)[0] == -1) {
             ImageSegmentAnimation_nextFrame((&this->base));
         } else {
             ImageSegmentAnimation_previousFrame((&this->base));
@@ -88,11 +88,11 @@ void LeftToRightImageAnimation_setFrame(LeftToRightImageAnimation* this, int32_t
 
 
 static void LeftToRightImageAnimation_update(LeftToRightImageAnimation* this) {
-        this->currentWidth = ImageSegmentAnimation_getDrawWidth(this) * ImageSegmentAnimation_getFrame(this) / ImageSegmentAnimation_getSize(this);
+        this->currentWidth = ImageSegmentAnimation_getDrawWidth((void*) this) * ImageSegmentAnimation_getFrame((void*) this) / ImageSegmentAnimation_getSize((void*) this);
 }
 
 
 void LeftToRightImageAnimation_paintXY(LeftToRightImageAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        Graphics_drawRegion(graphics, ImageAnimation_getImage(this), ImageSegmentAnimation_getStartX(this), ImageSegmentAnimation_getStartY(this), this->currentWidth, ImageSegmentAnimation_getDrawHeight(this), (Sprite_staticInit(), Sprite_TRANS_NONE), x, y, this->anchor);
+        Graphics_drawRegion(graphics, ImageAnimation_getImage((void*) this), ImageSegmentAnimation_getStartX((void*) this), ImageSegmentAnimation_getStartY((void*) this), this->currentWidth, ImageSegmentAnimation_getDrawHeight((void*) this), (Sprite_staticInit(), Sprite_TRANS_NONE), x, y, this->anchor);
 }
 

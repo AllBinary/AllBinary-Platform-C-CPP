@@ -55,8 +55,16 @@ class EventListenerInterface;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DemoGameMidletEventListener;
+        #if !__has_include("org/allbinary/game/midlet/DemoGameMidletEventListener.h") && __has_include("DemoGameMidletEventListener.h")
+#include "DemoGameMidletEventListener.h"
+#else
+class DemoGameMidletEventListener;
+#endif
+#if !__has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h") && __has_include("DemoGameMidletEvent.h")
+#include "DemoGameMidletEvent.h"
+#else
 class DemoGameMidletEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -74,6 +82,7 @@ private: DemoGameMidletEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

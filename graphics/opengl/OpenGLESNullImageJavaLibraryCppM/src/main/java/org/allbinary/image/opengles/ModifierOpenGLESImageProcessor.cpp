@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLESImageProcessor.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLESImageProcessor.h")
+#include "org/allbinary/image/opengles/OpenGLESImageProcessor.h"
+#elif __has_include("OpenGLESImageProcessor.h")
+#include "OpenGLESImageProcessor.h"
+#endif
 
 
 ModifierOpenGLESImageProcessor::ModifierOpenGLESImageProcessor() {
@@ -68,7 +72,6 @@ ModifierOpenGLESImageProcessor* ModifierOpenGLESImageProcessor::instanceC = Modi
                         
                         
                         return ModifierOpenGLESImageProcessor::instanceC;
-    
 }
 
 

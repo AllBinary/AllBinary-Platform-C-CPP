@@ -98,7 +98,6 @@ BufferedWriterUtil* BufferedWriterUtil::instance = BufferedWriterUtil::instance_
                         
                         
                         return BufferedWriterUtil::instance;
-    
 }
 
 

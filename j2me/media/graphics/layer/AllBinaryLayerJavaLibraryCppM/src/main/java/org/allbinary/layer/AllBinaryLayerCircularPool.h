@@ -56,7 +56,11 @@ class CircularIndexUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryLayerFactoryInterface;
+        #if !__has_include("org/allbinary/layer/AllBinaryLayerFactoryInterface.h") && __has_include("AllBinaryLayerFactoryInterface.h")
+#include "AllBinaryLayerFactoryInterface.h"
+#else
+class AllBinaryLayerFactoryInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,7 @@ class AllBinaryLayerCircularPool: public BaseCircularPool {
                 //@Throws(Exception.constructor)
             
     public: void initAllBinaryLayerCircularPool(AllBinaryLayerFactoryInterface* allbinaryLayerFactoryInterface, int32_t total);
+
 
 };
 

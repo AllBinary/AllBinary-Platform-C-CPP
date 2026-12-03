@@ -72,6 +72,7 @@ public: LurchRotationAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameInpu
 
     private: void update();
 
+
 };
 
             

@@ -83,7 +83,6 @@ this->numberOfLaps++;
                         
                         
                         return this->numberOfLaps;
-    
 }
 
 
@@ -95,7 +94,6 @@ this->numberOfLaps++;
                         
                         
                         return this->totalLaps;
-    
 }
 
 
@@ -111,7 +109,6 @@ this->numberOfLaps++;
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -122,7 +119,6 @@ this->numberOfLaps++;
                         
                         
                         return false;
-    
 }
 
 
@@ -149,7 +145,6 @@ stringBuffer->appendint(this->getTotalLaps());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

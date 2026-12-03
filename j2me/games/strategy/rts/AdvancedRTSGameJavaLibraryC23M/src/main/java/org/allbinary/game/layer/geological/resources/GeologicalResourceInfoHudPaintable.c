@@ -48,6 +48,15 @@
 #if __has_include("org/allbinary/graphics/draw/PrimitiveLongUtil.h")
 #include "org/allbinary/graphics/draw/PrimitiveLongUtil.h"
 #endif
+#if __has_include("java/util/PrimitiveLongUtil.h")
+#include "java/util/PrimitiveLongUtil.h"
+#elif __has_include("java/io/PrimitiveLongUtil.h")
+#include "java/io/PrimitiveLongUtil.h"
+#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
+#include "java/lang/reflect/PrimitiveLongUtil.h"
+#elif __has_include("java/net/PrimitiveLongUtil.h")
+#include "java/net/PrimitiveLongUtil.h"
+#endif
 #if __has_include("org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h")
 #include "org/allbinary/game/layer/geological/resources/PrimitiveLongUtil.h"
 #endif
@@ -68,6 +77,15 @@
 #endif
 #if __has_include("org/allbinary/graphics/draw/PrimitiveLongUtil.h")
 #include "org/allbinary/graphics/draw/PrimitiveLongUtil.h"
+#endif
+#if __has_include("java/util/PrimitiveLongUtil.h")
+#include "java/util/PrimitiveLongUtil.h"
+#elif __has_include("java/io/PrimitiveLongUtil.h")
+#include "java/io/PrimitiveLongUtil.h"
+#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
+#include "java/lang/reflect/PrimitiveLongUtil.h"
+#elif __has_include("java/net/PrimitiveLongUtil.h")
+#include "java/net/PrimitiveLongUtil.h"
 #endif
 
 

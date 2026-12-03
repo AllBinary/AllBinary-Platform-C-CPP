@@ -37,6 +37,7 @@ void ArtificialIntelligenceLayerProcessor_register(void) {
     }
     registered = true;
     java_register_class("ArtificialIntelligenceLayerProcessor", "LayerProcessor");
+    java_register_method("ArtificialIntelligenceLayerProcessor", "<new>", (void*) ArtificialIntelligenceLayerProcessor_new);
     java_register_method("ArtificialIntelligenceLayerProcessor", "processAt", (void*) ArtificialIntelligenceLayerProcessor_processAt);
     java_register_method("ArtificialIntelligenceLayerProcessor", "isProcessorLayer", (void*) ArtificialIntelligenceLayerProcessor_isProcessorLayer);
 }

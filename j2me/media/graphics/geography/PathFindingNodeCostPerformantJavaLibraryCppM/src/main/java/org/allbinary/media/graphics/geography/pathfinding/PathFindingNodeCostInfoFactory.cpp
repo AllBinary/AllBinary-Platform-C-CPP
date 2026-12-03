@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+#elif __has_include("PathFindingNodeCostInfoFactoryBase.h")
+#include "PathFindingNodeCostInfoFactoryBase.h"
+#endif
 
 
 PathFindingNodeCostInfoFactory::PathFindingNodeCostInfoFactory(int32_t max){
@@ -101,7 +105,6 @@ PathFindingNodeCostInfoFactory::PathFindingNodeCostInfoFactory(int32_t max){
                         
                         
                         return raceTrackGeographicMapCellType->getTravelCost() +raceTrackGeographicMapCellType2->getTravelCost();
-    
 }
 
 

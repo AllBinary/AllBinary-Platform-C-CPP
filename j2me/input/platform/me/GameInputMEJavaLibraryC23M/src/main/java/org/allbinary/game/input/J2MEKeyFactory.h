@@ -29,9 +29,6 @@ typedef struct GameKeyFactory GameKeyFactory;
 typedef struct GameKey GameKey;
 typedef struct InputFactory InputFactory;
 typedef struct Input Input;
-#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
-#include "org/allbinary/game/input/GameKeyFactory.h"
-#endif
 
 typedef struct J2MEKeyFactory J2MEKeyFactory;
 struct J2MEKeyFactory {
@@ -68,6 +65,10 @@ bool J2MEKeyFactory_isEnter(J2MEKeyFactory* this, Input* input);
 void J2MEKeyFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void J2MEKeyFactory_register(void);
+
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
+#include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_J2MEKEYFACTORY_H

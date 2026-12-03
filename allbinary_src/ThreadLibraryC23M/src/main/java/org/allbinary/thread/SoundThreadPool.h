@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ThreadPool ThreadPool;
-#if __has_include("org/allbinary/thread/ThreadPool.h")
-#include "org/allbinary/thread/ThreadPool.h"
-#endif
 
 typedef struct SoundThreadPool SoundThreadPool;
 struct SoundThreadPool {
@@ -44,6 +41,10 @@ ThreadPool* SoundThreadPool_getInstance(void);
 void SoundThreadPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SoundThreadPool_register(void);
+
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_THREAD_SOUNDTHREADPOOL_H

@@ -103,7 +103,6 @@ DrawStringUtil* DrawStringUtil::instance = DrawStringUtil::instance_owner();
                         
                         
                         return DrawStringUtil::instance;
-    
 }
 
 
@@ -133,7 +132,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
 
 
 
-
+        
                         for (
     int32_t index = 0;index < stringArray.size(); index++)
         {

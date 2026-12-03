@@ -22,6 +22,7 @@ void BasicArrayListCacheableInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicArrayListCacheableInterfaceFactory", nullptr);
+    java_register_method("BasicArrayListCacheableInterfaceFactory", "<new>", (void*) BasicArrayListCacheableInterfaceFactory_new);
     java_register_method("BasicArrayListCacheableInterfaceFactory", "getInstance", (void*) BasicArrayListCacheableInterfaceFactory_getInstance);
 }
 

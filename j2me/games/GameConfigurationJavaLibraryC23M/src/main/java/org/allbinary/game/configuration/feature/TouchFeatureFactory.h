@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct TouchFeature TouchFeature;
-#if __has_include("org/allbinary/game/configuration/feature/TouchFeature.h")
-#include "org/allbinary/game/configuration/feature/TouchFeature.h"
-#endif
 
 typedef struct TouchFeatureFactory TouchFeatureFactory;
 struct TouchFeatureFactory {
@@ -50,6 +47,10 @@ void TouchFeatureFactory_init(TouchFeatureFactory* this);
 void TouchFeatureFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchFeatureFactory_register(void);
+
+#if __has_include("org/allbinary/game/configuration/feature/TouchFeature.h")
+#include "org/allbinary/game/configuration/feature/TouchFeature.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_TOUCHFEATUREFACTORY_H

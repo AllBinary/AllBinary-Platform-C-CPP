@@ -72,7 +72,6 @@ MathData* MathData::instance = MathData::instance_owner();
                         
                         
                         return MathData::instance;
-    
 }
 
 

@@ -74,8 +74,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/math/AngleFactory.h"
+        #if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#elif __has_include("AngleFactory.h")
+#include "AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
+#elif __has_include("FrameUtil.h")
+#include "FrameUtil.h"
+#endif
 
 
 AngleIncrementInfo::AngleIncrementInfo(int16_t angleIncrement) : frameUtil(FrameUtil::getInstance()){
@@ -106,7 +114,6 @@ this->RIGHT_FRAME= smallIntegerSingletonFactory->getAt(angleFactory->RIGHT->getV
                         
                         
                         return this->frameUtil->getFrameAngle(frame, static_cast<int32_t>(this->angleIncrement));;
-    
 }
 
 
@@ -118,7 +125,6 @@ this->RIGHT_FRAME= smallIntegerSingletonFactory->getAt(angleFactory->RIGHT->getV
                         
                         
                         return this->angleIncrement;
-    
 }
 
 
@@ -130,7 +136,6 @@ this->RIGHT_FRAME= smallIntegerSingletonFactory->getAt(angleFactory->RIGHT->getV
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(AngleIncrementInfo::INCREMENT)->appendshort(this->angleIncrement));;
-    
 }
 
 
@@ -181,7 +186,6 @@ this->RIGHT_FRAME= smallIntegerSingletonFactory->getAt(angleFactory->RIGHT->getV
                         
                         
                         return closestDirection;;
-    
 }
 
 

@@ -78,7 +78,6 @@ this->setName(name);
                         
                         
                         return this->id;
-    
 }
 
 
@@ -96,7 +95,6 @@ this->id= key;
                         
                         
                         return this->name;
-    
 }
 
 
@@ -125,7 +123,6 @@ stringBuffer->appendint(this->getId());
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

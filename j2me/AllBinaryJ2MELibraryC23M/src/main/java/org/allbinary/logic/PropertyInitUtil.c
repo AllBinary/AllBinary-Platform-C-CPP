@@ -30,6 +30,7 @@ void PropertyInitUtil_register(void) {
     }
     registered = true;
     java_register_class("PropertyInitUtil", nullptr);
+    java_register_method("PropertyInitUtil", "<new>", (void*) PropertyInitUtil_new);
 }
 
 void PropertyInitUtil_init(PropertyInitUtil* this) {

@@ -30,4 +30,5 @@ void Resource_staticInit(void);
 void Resource_register(void);
 
 
+
 #endif // ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H

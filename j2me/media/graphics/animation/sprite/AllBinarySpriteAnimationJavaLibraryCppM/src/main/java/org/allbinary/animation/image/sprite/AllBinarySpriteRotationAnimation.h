@@ -81,6 +81,7 @@ public: AllBinarySpriteRotationAnimation(Sprite* sprite, Image* image, Animation
 
     public: void adjustFrame(int16_t angle);
 
+
 };
 
             

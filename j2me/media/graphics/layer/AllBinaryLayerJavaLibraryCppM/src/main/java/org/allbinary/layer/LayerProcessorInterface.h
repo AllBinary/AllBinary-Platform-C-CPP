@@ -53,9 +53,21 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/layer/BasicLayerProcessorInterface.h"
+#if !__has_include("org/allbinary/layer/LayerManager.h") && __has_include("LayerManager.h")
+#include "LayerManager.h"
+#else
 class LayerManager;
+#endif
+#if !__has_include("org/allbinary/layer/AllBinaryLayerManager.h") && __has_include("AllBinaryLayerManager.h")
+#include "AllBinaryLayerManager.h"
+#else
 class AllBinaryLayerManager;
+#endif
+#if !__has_include("org/allbinary/layer/AllBinaryLayer.h") && __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#else
 class AllBinaryLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

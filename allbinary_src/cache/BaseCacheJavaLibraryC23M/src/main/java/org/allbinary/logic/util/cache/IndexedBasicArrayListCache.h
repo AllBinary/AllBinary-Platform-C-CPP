@@ -30,9 +30,6 @@ typedef struct CacheInterface CacheInterface;
 typedef struct CacheableInterface CacheableInterface;
 typedef struct CommonStrings CommonStrings;
 // #include "jsinterop/annotations/JsType.h"
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 // #include "jsinterop/annotations/JsProperty.h"
@@ -77,6 +74,10 @@ void IndexedBasicArrayListCache_clear(IndexedBasicArrayListCache* this);
 void IndexedBasicArrayListCache_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void IndexedBasicArrayListCache_register(void);
+
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_INDEXEDBASICARRAYLISTCACHE_H

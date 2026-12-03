@@ -121,7 +121,6 @@ RTSScrollSelectionFormFactory::RTSScrollSelectionFormFactory() {
                         
                         
                         return MultipleScrollSelectionHorizontalForm::createForm(formLabel, items, menuRectangle, FormTypeFactory::getInstance()->HORIZONTAL_FORM, 0, basicColorFactory->BLACK, basicColorFactory->WHITE);;
-    
 }
 
 

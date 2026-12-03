@@ -132,7 +132,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+        #if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
+#include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+#elif __has_include("SpecialGameInputInterface.h")
+#include "SpecialGameInputInterface.h"
+#endif
 
 Object* CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil::getInstance()->NULL_OBJECT;
 
@@ -153,7 +157,6 @@ Object* CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE
                         
                         
                         return dynamic_cast<CollidableDestroyableDamageableLayer*>(CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER);
-    
 }
 
 
@@ -242,7 +245,6 @@ CollidableCompositeLayer::paint(graphics);
                         
                         
                         return this->groupInterface;
-    
 }
 
 
@@ -282,7 +284,6 @@ this->allBinaryGameLayerManagerP= allBinaryGameLayerManager;
                         
                         
                         return this->readyForExplosion;
-    
 }
 
 
@@ -300,7 +301,6 @@ this->readyForExplosion= isReadyForExplosion;
                         
                         
                         return this->initWidth;
-    
 }
 
 
@@ -312,7 +312,6 @@ this->readyForExplosion= isReadyForExplosion;
                         
                         
                         return this->initHeight;
-    
 }
 
 
@@ -324,7 +323,6 @@ this->readyForExplosion= isReadyForExplosion;
                         
                         
                         return this->initX;
-    
 }
 
 
@@ -336,7 +334,6 @@ this->readyForExplosion= isReadyForExplosion;
                         
                         
                         return this->initY;
-    
 }
 
 
@@ -460,7 +457,6 @@ this->readyForExplosion= isReadyForExplosion;
                         
                         
                         return this->pickupBehavior;
-    
 }
 
 
@@ -490,7 +486,6 @@ this->partInterfaceArrayP= partInterfaceArray;
                         
                         
                         return this->partInterfaceArrayP;
-    
 }
 
 
@@ -514,7 +509,7 @@ stringBuffer->append(commonSeps->NEW_LINE);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -580,7 +575,6 @@ this->toStringAppend(stringBuffer);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

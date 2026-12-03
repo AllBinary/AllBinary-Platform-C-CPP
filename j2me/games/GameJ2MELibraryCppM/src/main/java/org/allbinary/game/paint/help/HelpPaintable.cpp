@@ -111,7 +111,7 @@ this->charHeight= font->getHeight();
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -150,7 +150,7 @@ graphics->drawString(this->title, halfWidth -this->titleBeginWidth, this->charHe
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

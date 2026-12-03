@@ -20,6 +20,7 @@ void OptimizedTickableLayerManager_register(void) {
     }
     registered = true;
     java_register_class("OptimizedTickableLayerManager", "LayerManager");
+    java_register_method("OptimizedTickableLayerManager", "<new>", (void*) OptimizedTickableLayerManager_new);
 }
 
 

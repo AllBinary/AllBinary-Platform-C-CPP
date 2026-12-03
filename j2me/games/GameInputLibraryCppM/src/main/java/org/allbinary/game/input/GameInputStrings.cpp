@@ -69,7 +69,6 @@ GameInputStrings* GameInputStrings::instance = GameInputStrings::instance_owner(
                         
                         
                         return GameInputStrings::instance;
-    
 }
 
 

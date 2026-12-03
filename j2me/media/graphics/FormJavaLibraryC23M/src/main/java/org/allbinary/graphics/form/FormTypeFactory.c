@@ -28,6 +28,7 @@ void FormTypeFactory_register(void) {
     }
     registered = true;
     java_register_class("FormTypeFactory", nullptr);
+    java_register_method("FormTypeFactory", "<new>", (void*) FormTypeFactory_new);
     java_register_method("FormTypeFactory", "getFormType", (void*) FormTypeFactory_getFormType);
 }
 

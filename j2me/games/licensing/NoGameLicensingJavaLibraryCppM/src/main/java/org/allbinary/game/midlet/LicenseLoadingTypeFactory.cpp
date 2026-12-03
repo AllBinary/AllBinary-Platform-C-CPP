@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/LicenseLoadingType.h"
+        #if __has_include("org/allbinary/game/midlet/LicenseLoadingType.h")
+#include "org/allbinary/game/midlet/LicenseLoadingType.h"
+#elif __has_include("LicenseLoadingType.h")
+#include "LicenseLoadingType.h"
+#endif
 
 
 LicenseLoadingTypeFactory::LicenseLoadingTypeFactory() : INITIAL_LOADING(new LicenseLoadingType("Initial Loading")), GAME_START(new LicenseLoadingType("Game Start")), LOGIN(new LicenseLoadingType("Login")), OTHER(new LicenseLoadingType("Other/Usually The First Non Demo Level")) {
@@ -70,7 +74,6 @@ LicenseLoadingTypeFactory* LicenseLoadingTypeFactory::instance = LicenseLoadingT
                         
                         
                         return LicenseLoadingTypeFactory::instance;
-    
 }
 
 

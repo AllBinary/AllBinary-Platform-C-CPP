@@ -65,6 +65,7 @@ public: RunnableCanvasRefreshHelper(MyCanvas* runnableCanvas);
 
     public: void process();
 
+
 };
 
             

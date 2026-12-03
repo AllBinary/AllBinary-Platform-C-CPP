@@ -62,10 +62,26 @@ class BasicArrayList;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h") && __has_include("PickedUpLayerTypeFactory.h")
+#include "PickedUpLayerTypeFactory.h"
+#else
 class PickedUpLayerTypeFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/IconLayer.h") && __has_include("IconLayer.h")
+#include "IconLayer.h"
+#else
 class IconLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryPool.h") && __has_include("CountedPickedUpLayerInterfaceFactoryPool.h")
+#include "CountedPickedUpLayerInterfaceFactoryPool.h"
+#else
 class CountedPickedUpLayerInterfaceFactoryPool;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h") && __has_include("PickedUpLayerType.h")
+#include "PickedUpLayerType.h"
+#else
 class PickedUpLayerType;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -87,6 +103,13 @@ public: CountedPickedUpLayerInterfaceFactory(PickedUpLayerType* pickeUpLayerType
     public: int32_t getTotal();
 
     public: int32_t getId();
+
+    public: using PickedUpLayerInterfaceFactory::getPickedUpLayerType;
+    public: PickedUpLayerType* getPickedUpLayerType() override { return PickedUpLayerInterfaceFactory::getPickedUpLayerType(); } //inherited interface method
+    public: using PickedUpLayerInterfaceFactory::getIconLayer;
+    public: AllBinaryLayer* getIconLayer() override { return PickedUpLayerInterfaceFactory::getIconLayer(); } //inherited interface method
+    public: using PickedUpLayerInterfaceFactory::getAnimationInterface;
+    public: Animation* getAnimationInterface() override { return PickedUpLayerInterfaceFactory::getAnimationInterface(); } //inherited interface method
 
 };
 

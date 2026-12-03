@@ -43,4 +43,5 @@ static inline void GameFeatureListenerInterface_onGameFeatureChange(void* this, 
 #define GameFeatureListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_GAMEFEATURELISTENERINTERFACE_H

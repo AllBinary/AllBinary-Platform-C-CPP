@@ -34,6 +34,7 @@ void GameConfigurationSingleton_register(void) {
     }
     registered = true;
     java_register_class("GameConfigurationSingleton", nullptr);
+    java_register_method("GameConfigurationSingleton", "<new>", (void*) GameConfigurationSingleton_new);
     java_register_method("GameConfigurationSingleton", "getInstanceByName", (void*) GameConfigurationSingleton_getInstanceByName);
     java_register_method("GameConfigurationSingleton", "getOptionsBasicArrayList", (void*) GameConfigurationSingleton_getOptionsBasicArrayList);
     java_register_method("GameConfigurationSingleton", "add", (void*) GameConfigurationSingleton_add);

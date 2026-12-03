@@ -70,22 +70,11 @@ void OptimizedArtificialIntelligenceLayerManager_init(OptimizedArtificialIntelli
 #ifndef OptimizedArtificialIntelligenceLayerManager_paint
 #define OptimizedArtificialIntelligenceLayerManager_paint LayerManager_paint
 #endif
-#ifndef OptimizedArtificialIntelligenceLayerManager_append
-#define OptimizedArtificialIntelligenceLayerManager_append LayerManager_append
-#endif
-#ifndef OptimizedArtificialIntelligenceLayerManager_insert
-#define OptimizedArtificialIntelligenceLayerManager_insert LayerManager_insert
-#endif
-#ifndef OptimizedArtificialIntelligenceLayerManager_remove
-#define OptimizedArtificialIntelligenceLayerManager_remove LayerManager_remove
-#endif
-#ifndef OptimizedArtificialIntelligenceLayerManager_setViewWindow
-#define OptimizedArtificialIntelligenceLayerManager_setViewWindow LayerManager_setViewWindow
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void OptimizedArtificialIntelligenceLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OptimizedArtificialIntelligenceLayerManager_register(void);
+
 
 
 #endif // ORG_ALLBINARY_AI_OPTIMIZEDARTIFICIALINTELLIGENCELAYERMANAGER_H

@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+        #if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
+#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#elif __has_include("ColorFillBasePaintable.h")
+#include "ColorFillBasePaintable.h"
+#endif
 
 
 ColorFillPaintable::ColorFillPaintable(BasicColor* basicColor) : ColorFillBasePaintable(basicColor), displayInfoSingleton(DisplayInfoSingleton::getInstance()){

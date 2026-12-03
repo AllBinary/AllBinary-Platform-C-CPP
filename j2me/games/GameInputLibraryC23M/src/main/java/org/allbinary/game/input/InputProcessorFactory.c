@@ -23,6 +23,7 @@ void InputProcessorFactory_register(void) {
     }
     registered = true;
     java_register_class("InputProcessorFactory", nullptr);
+    java_register_method("InputProcessorFactory", "<new>", (void*) InputProcessorFactory_new);
     java_register_method("InputProcessorFactory", "getInputProcessor", (void*) InputProcessorFactory_getInputProcessor);
 }
 

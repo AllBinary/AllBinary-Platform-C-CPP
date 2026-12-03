@@ -69,7 +69,6 @@ HttpData* HttpData::instance = HttpData::instance_owner();
                         
                         
                         return HttpData::instance;
-    
 }
 
 

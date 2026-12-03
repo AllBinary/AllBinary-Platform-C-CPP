@@ -93,6 +93,7 @@ public: OpenGLESGL11VBOImage(Image* image, PlatformBitmapBaseFactory* bitmapFact
 
     public: void draw(GL10* gl, int32_t x, int32_t y, int32_t z);
 
+
 };
 
             

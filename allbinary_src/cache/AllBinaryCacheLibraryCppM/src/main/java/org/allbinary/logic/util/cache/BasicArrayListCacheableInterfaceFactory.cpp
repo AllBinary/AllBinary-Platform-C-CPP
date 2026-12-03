@@ -56,9 +56,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
+#include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#elif __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/BasicArrayListCacheable.h")
 #include "org/allbinary/logic/util/cache/BasicArrayListCacheable.h"
+#elif __has_include("BasicArrayListCacheable.h")
+#include "BasicArrayListCacheable.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#elif __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#endif
 
 
 BasicArrayListCacheableInterfaceFactory::BasicArrayListCacheableInterfaceFactory() {
@@ -74,7 +86,6 @@ BasicArrayListCacheableInterfaceFactory::BasicArrayListCacheableInterfaceFactory
                         
                         
                         return new BasicArrayListCacheable();
-    
 }
 
 

@@ -55,4 +55,5 @@ static inline bool LayerProcessorInterface_isProcessorLayer(void* this, AllBinar
 #define LayerProcessorInterface_process BasicLayerProcessorInterface_process
 
 
+
 #endif // ORG_ALLBINARY_LAYER_LAYERPROCESSORINTERFACE_H

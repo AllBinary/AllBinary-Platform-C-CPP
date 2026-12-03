@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h")
+#include "org/allbinary/game/layer/CostLayerInterfaceFactoryInterface.h"
+#elif __has_include("CostLayerInterfaceFactoryInterface.h")
+#include "CostLayerInterfaceFactoryInterface.h"
+#endif
 
 //Interface - declared in the header
 

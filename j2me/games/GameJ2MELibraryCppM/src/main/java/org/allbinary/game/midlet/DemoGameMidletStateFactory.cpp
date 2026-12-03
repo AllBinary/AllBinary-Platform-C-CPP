@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/DemoGameMidletState.h"
+        #if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
+#include "org/allbinary/game/midlet/DemoGameMidletState.h"
+#elif __has_include("DemoGameMidletState.h")
+#include "DemoGameMidletState.h"
+#endif
 
 auto DemoGameMidletStateFactory::STATE_owner() -> DemoGameMidletStateFactory* { static std::unique_ptr<DemoGameMidletStateFactory> value(new DemoGameMidletStateFactory()); return value.get(); }
 DemoGameMidletStateFactory* DemoGameMidletStateFactory::STATE = DemoGameMidletStateFactory::STATE_owner();
@@ -71,7 +75,6 @@ DemoGameMidletStateFactory::DemoGameMidletStateFactory() : NONE(new DemoGameMidl
                         
                         
                         return DemoGameMidletStateFactory::STATE;
-    
 }
 
 

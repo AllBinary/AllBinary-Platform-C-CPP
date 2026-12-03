@@ -67,9 +67,21 @@ class JsProperty;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AngleFactory;
+        #if !__has_include("org/allbinary/math/AngleFactory.h") && __has_include("AngleFactory.h")
+#include "AngleFactory.h"
+#else
+class AngleFactory;
+#endif
+#if !__has_include("org/allbinary/math/PositionStrings.h") && __has_include("PositionStrings.h")
+#include "PositionStrings.h"
+#else
 class PositionStrings;
+#endif
+#if !__has_include("org/allbinary/math/Angle.h") && __has_include("Angle.h")
+#include "Angle.h"
+#else
 class Angle;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

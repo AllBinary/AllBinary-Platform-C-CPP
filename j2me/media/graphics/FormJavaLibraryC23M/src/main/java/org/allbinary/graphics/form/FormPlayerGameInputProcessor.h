@@ -28,9 +28,6 @@
 typedef struct Processor Processor;
 typedef struct PlayerGameInputCompositeInterface PlayerGameInputCompositeInterface;
 #include "org/allbinary/canvas/Processor.h"
-#if __has_include("org/allbinary/game/input/PlayerGameInputCompositeInterface.h")
-#include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
-#endif
 
 typedef struct FormPlayerGameInputProcessor FormPlayerGameInputProcessor;
 struct FormPlayerGameInputProcessor {
@@ -56,6 +53,10 @@ void FormPlayerGameInputProcessor_process(FormPlayerGameInputProcessor* this);
 void FormPlayerGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void FormPlayerGameInputProcessor_register(void);
+
+#if __has_include("org/allbinary/game/input/PlayerGameInputCompositeInterface.h")
+#include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_FORMPLAYERGAMEINPUTPROCESSOR_H

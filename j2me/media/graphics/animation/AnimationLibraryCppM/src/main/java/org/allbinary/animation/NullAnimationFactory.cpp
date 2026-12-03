@@ -64,9 +64,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#elif __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#elif __has_include("Animation.h")
+#include "Animation.h"
+#endif
 
 auto NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY_owner() -> NullAnimationFactory* { static std::unique_ptr<NullAnimationFactory> value(new NullAnimationFactory()); return value.get(); }
 NullAnimationFactory* NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY = NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY_owner();
@@ -98,7 +110,6 @@ NullAnimationFactory::NullAnimationFactory() : NULL_ANIMATION([&]() {
                         
                         
                         return NullAnimationFactory::NULL_ANIMATION_FACTORY;
-    
 }
 
 
@@ -110,7 +121,6 @@ NullAnimationFactory::NullAnimationFactory() : NULL_ANIMATION([&]() {
                         
                         
                         return this->NULL_ANIMATION;
-    
 }
 
 
@@ -124,7 +134,6 @@ NullAnimationFactory::NullAnimationFactory() : NULL_ANIMATION([&]() {
                         
                         
                         return this->NULL_ANIMATION;
-    
 }
 
 

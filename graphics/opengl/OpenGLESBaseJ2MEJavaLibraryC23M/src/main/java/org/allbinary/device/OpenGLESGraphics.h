@@ -19,13 +19,7 @@ typedef struct Font Font;
 typedef struct FontDebugBase FontDebugBase;
 typedef struct OpenGLSurfaceChangedInterface OpenGLSurfaceChangedInterface;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("javax/microedition/khronos/opengles/GL10.h")
-#include "javax/microedition/khronos/opengles/GL10.h"
-#endif
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "org/allbinary/device/GraphicsInterface.h"
 
 typedef struct OpenGLESGraphics OpenGLESGraphics;
@@ -62,6 +56,13 @@ void OpenGLESGraphics_setFontDebug(OpenGLESGraphics* this, Font* font, FontDebug
 void OpenGLESGraphics_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLESGraphics_register(void);
+
+#if __has_include("javax/microedition/khronos/opengles/GL10.h")
+#include "javax/microedition/khronos/opengles/GL10.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 #if __has_include("javax/microedition/khronos/opengles/GL10.h")
 #include "javax/microedition/khronos/opengles/GL10.h"

@@ -92,6 +92,7 @@ public: SequenceAI(std::vector<ArtificialIntelligenceInterface*> artificialIntel
 
     public: std::string toString();
 
+
 };
 
             

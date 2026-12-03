@@ -100,7 +100,7 @@ this->maxPathWeight= maxPathWeight;
 
 
 
-
+        
                         for (
     int32_t index = startPathFindingNodeList->size() -1;index >= 0; index--)
         {
@@ -123,7 +123,6 @@ pathList->addAt(0, startPathFindingNode->geographicMapCellPosition);
                         
                         
                         return false;
-    
 }
 
 
@@ -135,7 +134,6 @@ pathList->addAt(0, startPathFindingNode->geographicMapCellPosition);
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 

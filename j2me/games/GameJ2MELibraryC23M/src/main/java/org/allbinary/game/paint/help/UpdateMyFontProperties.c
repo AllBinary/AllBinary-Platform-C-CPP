@@ -38,6 +38,7 @@ void UpdateMyFontProperties_register(void) {
     }
     registered = true;
     java_register_class("UpdateMyFontProperties", nullptr);
+    java_register_method("UpdateMyFontProperties", "<new>", (void*) UpdateMyFontProperties_new);
 }
 
 static void UpdateMyFontProperties_initFields(UpdateMyFontProperties* this) {

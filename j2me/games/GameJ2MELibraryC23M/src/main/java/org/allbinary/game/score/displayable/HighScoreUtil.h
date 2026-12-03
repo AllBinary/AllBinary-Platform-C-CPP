@@ -40,34 +40,7 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("javax/microedition/lcdui/Command.h")
-#include "javax/microedition/lcdui/Command.h"
-#endif
-#if __has_include("org/allbinary/game/GameInfo.h")
-#include "org/allbinary/game/GameInfo.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScore.h")
-#include "org/allbinary/game/score/HighScore.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScores.h")
-#include "org/allbinary/game/score/HighScores.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScoresFactoryInterface.h")
-#include "org/allbinary/game/score/HighScoresFactoryInterface.h"
-#endif
-#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
-#include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
-#endif
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
-#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct HighScoreUtil HighScoreUtil;
 struct HighScoreUtil {
@@ -102,6 +75,34 @@ void HighScoreUtil_submit(HighScoreUtil* this, MyCanvas* myCanvas);
 void HighScoreUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoreUtil_register(void);
+
+#if __has_include("javax/microedition/lcdui/Command.h")
+#include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScore.h")
+#include "org/allbinary/game/score/HighScore.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
+#include "org/allbinary/game/score/HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresFactoryInterface.h")
+#include "org/allbinary/game/score/HighScoresFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
+#include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCOREUTIL_H

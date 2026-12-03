@@ -65,7 +65,11 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#if !__has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h") && __has_include("OpenGLESImageProperties.h")
+#include "OpenGLESImageProperties.h"
+#else
 class OpenGLESImageProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

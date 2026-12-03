@@ -55,7 +55,11 @@ class AllBinaryLayerManager;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/ScrollMapGameInputProcessor.h"
+#if !__has_include("org/allbinary/game/input/ScrollMapPlayerGameInput.h") && __has_include("ScrollMapPlayerGameInput.h")
+#include "ScrollMapPlayerGameInput.h"
+#else
 class ScrollMapPlayerGameInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -68,6 +72,7 @@ public: ScrollMapUpGameInputProcessor(ScrollMapPlayerGameInput* scrollMapPlayerG
                 //@Throws(Exception.constructor)
             
     public: void processEvent(AllBinaryLayerManager* allbinaryLayerManager, GameKeyEvent* gameKeyEvent);
+
 
 };
 

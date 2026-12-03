@@ -69,7 +69,6 @@ LicenseLevelUtil* LicenseLevelUtil::instance = LicenseLevelUtil::instance_owner(
                         
                         
                         return LicenseLevelUtil::instance;
-    
 }
 
 
@@ -81,7 +80,6 @@ LicenseLevelUtil* LicenseLevelUtil::instance = LicenseLevelUtil::instance_owner(
                         
                         
                         return demoLevel;
-    
 }
 
 

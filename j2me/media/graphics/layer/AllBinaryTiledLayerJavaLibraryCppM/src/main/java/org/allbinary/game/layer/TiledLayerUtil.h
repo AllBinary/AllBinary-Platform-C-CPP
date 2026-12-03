@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class AllBinaryTiledLayer;
+        #if !__has_include("org/allbinary/game/layer/AllBinaryTiledLayer.h") && __has_include("AllBinaryTiledLayer.h")
+#include "AllBinaryTiledLayer.h"
+#else
+class AllBinaryTiledLayer;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

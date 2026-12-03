@@ -121,7 +121,6 @@ this->setTotal(this->initTotal);
                         
                         
                         return this->total;
-    
 }
 
 

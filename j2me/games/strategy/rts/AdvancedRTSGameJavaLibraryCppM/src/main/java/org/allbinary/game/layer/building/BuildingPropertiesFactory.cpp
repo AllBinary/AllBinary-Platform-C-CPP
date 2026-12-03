@@ -95,7 +95,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/building/BuildingLayer.h"
+        #if __has_include("org/allbinary/game/layer/building/BuildingLayer.h")
+#include "org/allbinary/game/layer/building/BuildingLayer.h"
+#elif __has_include("BuildingLayer.h")
+#include "BuildingLayer.h"
+#endif
 
 
 BuildingPropertiesFactory::BuildingPropertiesFactory() : damageFloatersPaintableInterface(NullPaintable::getInstance()) {
@@ -111,7 +115,6 @@ BuildingPropertiesFactory* BuildingPropertiesFactory::instance = BuildingPropert
                         
                         
                         return BuildingPropertiesFactory::instance;
-    
 }
 
 
@@ -123,7 +126,6 @@ BuildingPropertiesFactory* BuildingPropertiesFactory::instance = BuildingPropert
                         
                         
                         return 10000 /buildingLayer->getMaxLevel() +10000 % buildingLayer->getMaxLevel();
-    
 }
 
 
@@ -155,7 +157,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return damageFloaters;
-    
 }
 
 
@@ -181,7 +182,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return healthBar;
-    
 }
 
 
@@ -193,7 +193,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return StdUtil::getInstance()->createHashtable();;
-    
 }
 
 
@@ -205,7 +204,6 @@ this->damageFloatersPaintableInterface= damageFloaters;
                         
                         
                         return new TrackingEvent(buildingLayer);
-    
 }
 
 

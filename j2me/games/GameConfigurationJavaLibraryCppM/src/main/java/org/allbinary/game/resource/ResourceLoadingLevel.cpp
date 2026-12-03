@@ -72,7 +72,6 @@ this->level= level;
                         
                         
                         return this->level;
-    
 }
 
 
@@ -84,7 +83,6 @@ this->level= level;
                         
                         
                         return this->name;
-    
 }
 
 

@@ -52,6 +52,7 @@ void DownTouchInputToGameKeyEventAction_register(void) {
     }
     registered = true;
     java_register_class("DownTouchInputToGameKeyEventAction", "GameKeyCompleteMotionGestureInputEvent");
+    java_register_method("DownTouchInputToGameKeyEventAction", "<new>", (void*) DownTouchInputToGameKeyEventAction_new);
 }
 
 

@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/resource/ResourceLoadingLevel.h"
+        #if __has_include("org/allbinary/game/resource/ResourceLoadingLevel.h")
+#include "org/allbinary/game/resource/ResourceLoadingLevel.h"
+#elif __has_include("ResourceLoadingLevel.h")
+#include "ResourceLoadingLevel.h"
+#endif
 
 
 ResourceLoadingLevelFactory::ResourceLoadingLevelFactory() : LOAD_EARLY(new ResourceLoadingLevel("Load Early", Integer.MAX_VALUE)), LOAD_TOUCH(new ResourceLoadingLevel("Load Touch", Integer.MAX_VALUE -1)), LOAD_GAME(new ResourceLoadingLevel("Load Game", Integer.MAX_VALUE -2)), LEVEL(new ResourceLoadingLevel("Level", Integer.MAX_VALUE -99)), MAX_LEVEL(new ResourceLoadingLevel("Max Level", Integer.MAX_VALUE -100)), LOAD_ALL(new ResourceLoadingLevel("Load All",  -1)), RESOURCE_LOADING_LEVEL_ARRAY(
@@ -77,7 +81,6 @@ ResourceLoadingLevelFactory* ResourceLoadingLevelFactory::instance = ResourceLoa
                         
                         
                         return ResourceLoadingLevelFactory::instance;
-    
 }
 
 
@@ -85,7 +88,7 @@ ResourceLoadingLevelFactory* ResourceLoadingLevelFactory::instance = ResourceLoa
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->RESOURCE_LOADING_LEVEL_ARRAY.size(); index++)
         {
@@ -100,7 +103,6 @@ ResourceLoadingLevelFactory* ResourceLoadingLevelFactory::instance = ResourceLoa
                         
                         
                         return this->RESOURCE_LOADING_LEVEL_ARRAY[index]->getName();;
-    
 
                                     }
                                 
@@ -113,7 +115,6 @@ ResourceLoadingLevelFactory* ResourceLoadingLevelFactory::instance = ResourceLoa
                         
                         
                         return std::to_string(level);;
-    
 }
 
 

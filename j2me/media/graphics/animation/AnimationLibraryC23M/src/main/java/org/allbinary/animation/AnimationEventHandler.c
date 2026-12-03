@@ -22,6 +22,7 @@ void AnimationEventHandler_register(void) {
     }
     registered = true;
     java_register_class("AnimationEventHandler", "BasicEventHandler");
+    java_register_method("AnimationEventHandler", "<new>", (void*) AnimationEventHandler_new);
 }
 
 

@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/configuration/GameConfiguration.h"
+        #if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
+#include "org/allbinary/game/configuration/GameConfiguration.h"
+#elif __has_include("GameConfiguration.h")
+#include "GameConfiguration.h"
+#endif
 
 
 GameConfigurationGauge::GameConfigurationGauge(GameConfiguration* gameConfiguration) : Gauge(gameConfiguration->getName(), JavaBoxes::value<bool>(gameConfiguration->isModifiable()), JavaBoxes::value<int32_t>(gameConfiguration->getMaxValue()) -JavaBoxes::value<int32_t>(gameConfiguration->getMinValue()), JavaBoxes::value<int32_t>(gameConfiguration->getValue()) -JavaBoxes::value<int32_t>(gameConfiguration->getMinValue())){

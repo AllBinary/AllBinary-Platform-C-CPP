@@ -21,6 +21,7 @@ void CollisionThreedProcessor_register(void) {
     }
     registered = true;
     java_register_class("CollisionThreedProcessor", "CollisionProcessor");
+    java_register_method("CollisionThreedProcessor", "<new>", (void*) CollisionThreedProcessor_new);
     java_register_method("CollisionThreedProcessor", "isCollision", (void*) CollisionThreedProcessor_isCollision);
 }
 

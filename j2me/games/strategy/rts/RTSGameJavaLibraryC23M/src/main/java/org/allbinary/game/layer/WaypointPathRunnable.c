@@ -17,6 +17,15 @@
 #if __has_include("org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h")
 #include "org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h"
 #endif
+#if __has_include("java/util/WaypointRunnableLogHelper.h")
+#include "java/util/WaypointRunnableLogHelper.h"
+#elif __has_include("java/io/WaypointRunnableLogHelper.h")
+#include "java/io/WaypointRunnableLogHelper.h"
+#elif __has_include("java/lang/reflect/WaypointRunnableLogHelper.h")
+#include "java/lang/reflect/WaypointRunnableLogHelper.h"
+#elif __has_include("java/net/WaypointRunnableLogHelper.h")
+#include "java/net/WaypointRunnableLogHelper.h"
+#endif
 #if __has_include("org/allbinary/game/layer/WaypointBase.h")
 #include "org/allbinary/game/layer/WaypointBase.h"
 #endif
@@ -40,6 +49,15 @@
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h")
 #include "org/allbinary/media/graphics/geography/map/WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("java/util/WaypointRunnableLogHelper.h")
+#include "java/util/WaypointRunnableLogHelper.h"
+#elif __has_include("java/io/WaypointRunnableLogHelper.h")
+#include "java/io/WaypointRunnableLogHelper.h"
+#elif __has_include("java/lang/reflect/WaypointRunnableLogHelper.h")
+#include "java/lang/reflect/WaypointRunnableLogHelper.h"
+#elif __has_include("java/net/WaypointRunnableLogHelper.h")
+#include "java/net/WaypointRunnableLogHelper.h"
 #endif
 
 

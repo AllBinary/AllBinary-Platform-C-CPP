@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -59,7 +61,16 @@ class CircularIndexUtil;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/animation/RotationAnimationInterface.h"
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
+#if !__has_include("org/allbinary/animation/Graphics.h") && __has_include("Graphics.h")
+#include "Graphics.h"
+#else
+class Graphics;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -107,6 +118,21 @@ class RotationAnimation: public IndexedAnimation, public virtual RotationAnimati
 
     public: std::string toString();
 
+    public: using IndexedAnimation::reset;
+    public: void reset() override { return IndexedAnimation::reset(); } //inherited interface method
+    public: using IndexedAnimation::previousFrame;
+    public: void previousFrame() override { return IndexedAnimation::previousFrame(); } //inherited interface method
+    public: using IndexedAnimation::nextFrame;
+    public: void nextFrame() override { return IndexedAnimation::nextFrame(); } //inherited interface method
+    public: using IndexedAnimation::paintThreedXYZ;
+    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z) override { return IndexedAnimation::paintThreedXYZ(graphics, x, y, z); } //inherited interface method
+    public: using IndexedAnimation::paintXY;
+    public: void paintXY(Graphics* graphics, int32_t x, int32_t y) override { return IndexedAnimation::paintXY(graphics, x, y); } //inherited interface method
+    public: using IndexedAnimation::setSequence;
+    public: void setSequence(std::vector<int32_t> sequence) override { return IndexedAnimation::setSequence(sequence); } //inherited interface method
+    public: using IndexedAnimation::getSequence;
+    public: std::vector<int32_t> getSequence() override { return IndexedAnimation::getSequence(); } //inherited interface method
+
 };
 
             
@@ -146,6 +172,9 @@ class RotationAnimation: public IndexedAnimation, public virtual RotationAnimati
 #endif
 #if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/Graphics.h")
+#include "org/allbinary/animation/Graphics.h"
 #endif
 
         #endif

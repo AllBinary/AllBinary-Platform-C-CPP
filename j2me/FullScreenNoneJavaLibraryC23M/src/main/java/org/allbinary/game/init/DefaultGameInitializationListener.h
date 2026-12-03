@@ -36,12 +36,6 @@ typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
 typedef struct CommonStrings CommonStrings;
 #include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
-#if __has_include("org/allbinary/graphics/threed/SWTJOGLProcessor.h")
-#include "org/allbinary/graphics/threed/SWTJOGLProcessor.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/Thread.h"
 
 typedef struct DefaultGameInitializationListener DefaultGameInitializationListener;
@@ -66,6 +60,13 @@ void DefaultGameInitializationListener_onGameInitialized(DefaultGameInitializati
 void DefaultGameInitializationListener_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DefaultGameInitializationListener_register(void);
+
+#if __has_include("org/allbinary/graphics/threed/SWTJOGLProcessor.h")
+#include "org/allbinary/graphics/threed/SWTJOGLProcessor.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INIT_DEFAULTGAMEINITIALIZATIONLISTENER_H

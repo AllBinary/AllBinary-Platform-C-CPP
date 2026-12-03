@@ -90,7 +90,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/damage/DamageFloaters.h"
+        #if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
+#include "org/allbinary/game/combat/damage/DamageFloaters.h"
+#elif __has_include("DamageFloaters.h")
+#include "DamageFloaters.h"
+#endif
 
 auto PtsDamageFloaters::basicColorArrayIndexer_owner() -> BasicColorArrayIndexer* { static std::unique_ptr<BasicColorArrayIndexer> value(new BasicColorArrayIndexer(std::vector<BasicColor*>
                                                 {
@@ -109,7 +113,7 @@ this->layerInterface= layerInterface;
 
 
 
-
+        
                         for (
     int32_t index = this->lastDamageString.size() -1;index >= 0; index--)
         {
@@ -148,7 +152,7 @@ this->circularIndexUtil->next();
 
 
 
-
+        
                         for (
     int32_t index = this->lastDamage.size() -1;index >= 0; index--)
         {

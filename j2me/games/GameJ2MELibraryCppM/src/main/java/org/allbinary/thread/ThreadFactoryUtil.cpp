@@ -91,9 +91,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/ABRunnable.h"
+        #if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#elif __has_include("ABRunnable.h")
+#include "ABRunnable.h"
+#endif
+#if __has_include("org/allbinary/thread/PrimaryThreadPool.h")
 #include "org/allbinary/thread/PrimaryThreadPool.h"
+#elif __has_include("PrimaryThreadPool.h")
+#include "PrimaryThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
 #include "org/allbinary/thread/ThreadPool.h"
+#elif __has_include("ThreadPool.h")
+#include "ThreadPool.h"
+#endif
 
 
 ThreadFactoryUtil::ThreadFactoryUtil() : logUtil(LogUtil::getInstance()) {
@@ -109,7 +121,6 @@ ThreadFactoryUtil* ThreadFactoryUtil::instance = ThreadFactoryUtil::instance_own
                         
                         
                         return ThreadFactoryUtil::instance;
-    
 }
 
 
@@ -121,7 +132,6 @@ ThreadFactoryUtil* ThreadFactoryUtil::instance = ThreadFactoryUtil::instance_own
                         
                         
                         return this->getInstanceType(runnable, runnable->getType());;
-    
 }
 
 
@@ -133,7 +143,6 @@ ThreadFactoryUtil* ThreadFactoryUtil::instance = ThreadFactoryUtil::instance_own
                         
                         
                         return this->getInstanceType(runnable, runnable->getType());;
-    
 }
 
 
@@ -188,7 +197,6 @@ this->logUtil->putF(JavaString::valueOf(thread), this, commonStrings->CONSTRUCTO
                         
                         
                         return thread;
-    
 }
 
 

@@ -44,9 +44,6 @@ typedef struct CompleteMotionGestureInputToGameMotionGestureInput CompleteMotion
 typedef struct BasicTouchInputFactory BasicTouchInputFactory;
 typedef struct CancelTouchButtonInputFactory CancelTouchButtonInputFactory;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
-#if __has_include("org/allbinary/game/resource/ResourceInitialization.h")
-#include "org/allbinary/game/resource/ResourceInitialization.h"
-#endif
 #include "org/allbinary/game/init/GameInitializationInterface.h"
 
 typedef struct BaseGameInitialization BaseGameInitialization;
@@ -95,6 +92,10 @@ bool BaseGameInitialization_isInitialized(BaseGameInitialization* this);
 void BaseGameInitialization_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseGameInitialization_register(void);
+
+#if __has_include("org/allbinary/game/resource/ResourceInitialization.h")
+#include "org/allbinary/game/resource/ResourceInitialization.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INIT_BASEGAMEINITIALIZATION_H

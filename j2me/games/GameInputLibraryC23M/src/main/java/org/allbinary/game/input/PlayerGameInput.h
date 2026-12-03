@@ -39,9 +39,6 @@ typedef struct BasicArrayList BasicArrayList;
 #include "org/allbinary/game/input/event/GameKeyEventListenerInterface.h"
 #include "java/lang/Integer.h"
 #include "org/allbinary/game/input/GameInput.h"
-#if __has_include("org/allbinary/game/input/GameInputStrings.h")
-#include "org/allbinary/game/input/GameInputStrings.h"
-#endif
 
 typedef struct PlayerGameInput PlayerGameInput;
 struct PlayerGameInput {
@@ -101,6 +98,10 @@ int32_t PlayerGameInput_getPlayerInputId(PlayerGameInput* this);
 void PlayerGameInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlayerGameInput_register(void);
+
+#if __has_include("org/allbinary/game/input/GameInputStrings.h")
+#include "org/allbinary/game/input/GameInputStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_PLAYERGAMEINPUT_H

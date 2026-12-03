@@ -102,16 +102,11 @@ Control** NoPlayer_getControls(NoPlayer* this);
 #ifndef NoPlayer_setTimeBase
 #define NoPlayer_setTimeBase BasicPlayer_setTimeBase
 #endif
-#ifndef NoPlayer_getListenersVector
-#define NoPlayer_getListenersVector BasicPlayer_getListenersVector
-#endif
-#ifndef NoPlayer_setListenersVector
-#define NoPlayer_setListenersVector BasicPlayer_setListenersVector
-#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void NoPlayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoPlayer_register(void);
+
 
 #if __has_include("javax/microedition/media/Control.h")
 #include "javax/microedition/media/Control.h"

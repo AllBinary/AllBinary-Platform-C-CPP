@@ -33,16 +33,7 @@ typedef struct Graphics Graphics;
 typedef struct Paintable Paintable;
 typedef struct AllBinaryLayer AllBinaryLayer;
 #include "org/allbinary/graphics/paint/Paintable.h"
-#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
-#include "org/allbinary/layer/AllBinaryLayer.h"
-#endif
 #include "org/allbinary/game/health/HealthListenerInterface.h"
-#if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
-#include "org/allbinary/game/health/HealthBarAnimation.h"
-#endif
-#if __has_include("org/allbinary/game/health/HealthInterface.h")
-#include "org/allbinary/game/health/HealthInterface.h"
-#endif
 
 typedef struct HealthBar HealthBar;
 struct HealthBar {
@@ -72,6 +63,16 @@ void HealthBar_paintThreed(HealthBar* this, Graphics* graphics);
 void HealthBar_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HealthBar_register(void);
+
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
+#include "org/allbinary/game/health/HealthBarAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthInterface.h")
+#include "org/allbinary/game/health/HealthInterface.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBAR_H

@@ -39,13 +39,7 @@ typedef struct StringUtil StringUtil;
 #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/game/input/event/RawKeyEventListener.h"
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
-#if __has_include("org/allbinary/graphics/form/item/CustomTextBox.h")
-#include "org/allbinary/graphics/form/item/CustomTextBox.h"
-#endif
 #include "org/allbinary/animation/text/TextInterface.h"
-#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
-#include "org/allbinary/animation/text/TextChangeListener.h"
-#endif
 
 typedef struct CustomTextBoxIndexedAnimation CustomTextBoxIndexedAnimation;
 struct CustomTextBoxIndexedAnimation {
@@ -172,6 +166,13 @@ int32_t CustomTextBoxIndexedAnimation_getWidth(CustomTextBoxIndexedAnimation* th
 void CustomTextBoxIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomTextBoxIndexedAnimation_register(void);
+
+#if __has_include("org/allbinary/graphics/form/item/CustomTextBox.h")
+#include "org/allbinary/graphics/form/item/CustomTextBox.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
+#include "org/allbinary/animation/text/TextChangeListener.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATION_H

@@ -58,6 +58,7 @@ void ThreadFactoryUtil_register(void) {
     }
     registered = true;
     java_register_class("ThreadFactoryUtil", nullptr);
+    java_register_method("ThreadFactoryUtil", "<new>", (void*) ThreadFactoryUtil_new);
     java_register_method("ThreadFactoryUtil", "getInstanceGameCanvasRunnable", (void*) ThreadFactoryUtil_getInstanceGameCanvasRunnable);
     java_register_method("ThreadFactoryUtil", "getInstanceForRunnable", (void*) ThreadFactoryUtil_getInstanceForRunnable);
     java_register_method("ThreadFactoryUtil", "getInstanceType", (void*) ThreadFactoryUtil_getInstanceType);

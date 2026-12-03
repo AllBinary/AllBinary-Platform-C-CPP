@@ -29,6 +29,7 @@ void KeyPressesAIFactory_register(void) {
     }
     registered = true;
     java_register_class("KeyPressesAIFactory", nullptr);
+    java_register_method("KeyPressesAIFactory", "<new>", (void*) KeyPressesAIFactory_new);
     java_register_method("KeyPressesAIFactory", "getInstance", (void*) KeyPressesAIFactory_getInstance);
 }
 

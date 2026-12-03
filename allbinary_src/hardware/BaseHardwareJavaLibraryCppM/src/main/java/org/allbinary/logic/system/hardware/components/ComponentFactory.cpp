@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/system/hardware/components/Component.h"
+        #if __has_include("org/allbinary/logic/system/hardware/components/Component.h")
+#include "org/allbinary/logic/system/hardware/components/Component.h"
+#elif __has_include("Component.h")
+#include "Component.h"
+#endif
 
 
 ComponentFactory::ComponentFactory() : VGA(new Component("VGA")), IDE(new Component("IDE")), SCSI(new Component("SCSI")), BRIDGE(new Component("bridge")), ETHERNET(new Component("Ethernet")), USB(new Component("USB")), MULTIMEDIA(new Component("Multimedia")), PCI(new Component("PCI")), RAID(new Component("RAID")), SMBUS(new Component("SMBus")), PIC(new Component("PIC")), Class(new Component("Class")), UNKNOWN(new Component(CommonStrings::getInstance()->UNKNOWN)) {
@@ -75,7 +79,6 @@ ComponentFactory* ComponentFactory::instance = ComponentFactory::instance_owner(
                         
                         
                         return ComponentFactory::instance;
-    
 }
 
 

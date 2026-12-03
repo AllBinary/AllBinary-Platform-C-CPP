@@ -47,30 +47,13 @@ typedef struct MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface MultiLe
 typedef struct ABRunnable ABRunnable;
 typedef struct ThreadObjectUtil ThreadObjectUtil;
 typedef struct TimeDelayHelper TimeDelayHelper;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/Processor.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
-#if __has_include("org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h")
-#include "org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface.h")
-#include "org/allbinary/media/graphics/geography/map/racetrack/MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface.h"
-#endif
-#if __has_include("org/allbinary/thread/ABRunnable.h")
-#include "org/allbinary/thread/ABRunnable.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "org/allbinary/game/input/GameInputProcessorInterface.h"
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
-#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
-#include "org/allbinary/game/input/PlayerGameInput.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MapSelectionRunnable MapSelectionRunnable;
 typedef struct MapSelectionGameInputProcessor MapSelectionGameInputProcessor;
@@ -110,6 +93,69 @@ PlayerGameInput* MapSelectionGameInputProcessor_getPlayerGameInput(MapSelectionG
 void MapSelectionGameInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MapSelectionGameInputProcessor_register(void);
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
+
+typedef struct MapSelectionRunnable MapSelectionRunnable;
+struct MapSelectionRunnable {
+    ABRunnable base;
+    MapSelectionGameInputProcessor* inputProcessor;
+    void* outer_this;
+};
+
+
+MapSelectionRunnable* MapSelectionRunnable_new(MapSelectionGameInputProcessor* inputProcessor);
+    
+void MapSelectionRunnable_init(MapSelectionRunnable* this, MapSelectionGameInputProcessor* inputProcessor);
+    
+void MapSelectionRunnable_run(MapSelectionRunnable* this);
+#define MapSelectionRunnable_new1 MapSelectionRunnable_new
+#define MapSelectionRunnable_init1 MapSelectionRunnable_init
+// Runs the Java static initialization of the class once. Reads of its static fields call it first.
+void MapSelectionRunnable_staticInit(void);
+// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
+void MapSelectionRunnable_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPSELECTIONGAMEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MAPSELECTIONGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MAPSELECTIONGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#endif
+#include "org/allbinary/canvas/Processor.h"
+#include "org/allbinary/game/input/GameInputProcessorInterface.h"
+#include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h")
+#include "org/allbinary/game/displayable/canvas/PreGameSelectorPaintable.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/thread/ABRunnable.h")
+#include "org/allbinary/thread/ABRunnable.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPSELECTIONGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

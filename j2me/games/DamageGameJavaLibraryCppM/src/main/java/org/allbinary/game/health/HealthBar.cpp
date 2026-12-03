@@ -63,10 +63,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/health/HealthListenerInterface.h"
+        #if __has_include("org/allbinary/game/health/HealthListenerInterface.h")
+#include "org/allbinary/game/health/HealthListenerInterface.h"
+#elif __has_include("HealthListenerInterface.h")
+#include "HealthListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
 #include "org/allbinary/game/health/HealthBarAnimation.h"
+#elif __has_include("HealthBarAnimation.h")
+#include "HealthBarAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthInterface.h")
 #include "org/allbinary/game/health/HealthInterface.h"
+#elif __has_include("HealthInterface.h")
+#include "HealthInterface.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
 #include "org/allbinary/game/health/Health.h"
+#elif __has_include("Health.h")
+#include "Health.h"
+#endif
 
 
 HealthBar::HealthBar(AllBinaryLayer* layerInterface, Health* healthInterface, HealthBarAnimation* animationInterface, int32_t direction){

@@ -53,4 +53,5 @@ void ProcessPaintable_staticInit(void);
 void ProcessPaintable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_PROCESSPAINTABLE_H

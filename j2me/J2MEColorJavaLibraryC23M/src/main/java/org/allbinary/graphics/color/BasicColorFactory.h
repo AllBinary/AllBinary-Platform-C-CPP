@@ -31,9 +31,6 @@ typedef struct StringUtil StringUtil;
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsProperty.h"
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 
 typedef struct BasicColorFactory BasicColorFactory;
 struct BasicColorFactory {
@@ -85,6 +82,10 @@ BasicColor* BasicColorFactory_createInstanceARGB(BasicColorFactory* this, int32_
 void BasicColorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicColorFactory_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_COLOR_BASICCOLORFACTORY_H

@@ -40,4 +40,5 @@ static inline CollidableBaseBehavior* CollidableInterfaceCompositeInterface_getC
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEINTERFACECOMPOSITEINTERFACE_H

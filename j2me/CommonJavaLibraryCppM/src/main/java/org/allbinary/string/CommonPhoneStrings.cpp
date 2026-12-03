@@ -72,7 +72,6 @@ CommonPhoneStrings* CommonPhoneStrings::instance = CommonPhoneStrings::instance_
                         
                         
                         return CommonPhoneStrings::instance;
-    
 }
 
 

@@ -59,8 +59,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/score/NoHighScoresFactory.h"
+        #if __has_include("org/allbinary/game/score/NoHighScoresFactory.h")
+#include "org/allbinary/game/score/NoHighScoresFactory.h"
+#elif __has_include("NoHighScoresFactory.h")
+#include "NoHighScoresFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#elif __has_include("HighScores.h")
+#include "HighScores.h"
+#endif
 
 
 LastFetchHighScoresFactory::LastFetchHighScoresFactory() : highScoresArray(NoHighScoresFactory::getInstance()->NO_HIGH_SCORES) {
@@ -84,7 +92,6 @@ LastFetchHighScoresFactory::LastFetchHighScoresFactory() : highScoresArray(NoHig
                         
                         
                         return dynamic_cast<LastFetchHighScoresFactory*>(LastFetchHighScoresFactory::instance);
-    
 }
 
 

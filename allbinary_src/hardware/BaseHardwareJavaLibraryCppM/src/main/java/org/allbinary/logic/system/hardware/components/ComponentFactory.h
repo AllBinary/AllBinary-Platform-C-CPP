@@ -55,7 +55,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Component;
+        #if !__has_include("org/allbinary/logic/system/hardware/components/Component.h") && __has_include("Component.h")
+#include "Component.h"
+#else
+class Component;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

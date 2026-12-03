@@ -43,7 +43,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/CacheType.h"
+        #if __has_include("org/allbinary/logic/util/cache/CacheType.h")
+#include "org/allbinary/logic/util/cache/CacheType.h"
+#elif __has_include("CacheType.h")
+#include "CacheType.h"
+#endif
 
 
 CacheTypeFactory::CacheTypeFactory() : NO_CACHE(new CacheType(StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING)), CACHE(new CacheType(StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING)), SET(new CacheType(StringUtil::getInstance()->EMPTY_STRING, "Set")), CACHE_VECTOR(new CacheType(StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING)) {
@@ -59,7 +63,6 @@ CacheTypeFactory* CacheTypeFactory::instance = CacheTypeFactory::instance_owner(
                         
                         
                         return CacheTypeFactory::instance;
-    
 }
 
 

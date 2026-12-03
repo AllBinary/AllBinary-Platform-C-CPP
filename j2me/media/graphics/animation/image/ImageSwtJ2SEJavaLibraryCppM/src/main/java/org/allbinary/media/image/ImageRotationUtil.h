@@ -41,7 +41,7 @@ class Features;
 class OpenGLFeatureFactory;
 class OpenGLESImage;
 class PreLogUtil;
-class GC;
+class EclipseGC;
 
 class SwtMutableImage;
 
@@ -62,7 +62,16 @@ class SwtMutableImage;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class ImageSwtRotationUtil;
+        #if !__has_include("org/allbinary/media/image/ImageSwtRotationUtil.h") && __has_include("ImageSwtRotationUtil.h")
+#include "ImageSwtRotationUtil.h"
+#else
+class ImageSwtRotationUtil;
+#endif
+#if !__has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h") && __has_include("SwtOpenGLESImageBridge.h")
+#include "SwtOpenGLESImageBridge.h"
+#else
+class SwtOpenGLESImageBridge;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -114,8 +123,8 @@ private: ImageRotationUtil();
 #if __has_include(<org/allbinary/logic/communication/log/PreLogUtil.h>)
 #include <org/allbinary/logic/communication/log/PreLogUtil.h>
 #endif
-#if __has_include(<org/eclipse/swt/graphics/GC.h>)
-#include <org/eclipse/swt/graphics/GC.h>
+#if __has_include(<org/eclipse/swt/graphics/EclipseGC.h>)
+#include <org/eclipse/swt/graphics/EclipseGC.h>
 #endif
 
 #if __has_include(<org/microemu/device/swt/SwtMutableImage.h>)
@@ -123,6 +132,9 @@ private: ImageRotationUtil();
 #endif
 #if __has_include("org/allbinary/media/image/ImageSwtRotationUtil.h")
 #include "org/allbinary/media/image/ImageSwtRotationUtil.h"
+#endif
+#if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
+#include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
 #endif
 
         #endif

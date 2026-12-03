@@ -55,7 +55,11 @@ class StringMaker;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class TrackingEventHandler;
+        #if !__has_include("org/allbinary/game/tracking/TrackingEventHandler.h") && __has_include("TrackingEventHandler.h")
+#include "TrackingEventHandler.h"
+#else
+class TrackingEventHandler;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -82,6 +86,7 @@ public: template<typename BoxElement> TrackingEvent(const std::vector<BoxElement
     public: void setLayerInterfaceForCircularStaticPool(AllBinaryLayer* layerInterface);
 
     public: std::string toString();
+
 
 };
 

@@ -40,6 +40,7 @@ void PlatformKeyFactory_register(void) {
     }
     registered = true;
     java_register_class("PlatformKeyFactory", nullptr);
+    java_register_method("PlatformKeyFactory", "<new>", (void*) PlatformKeyFactory_new);
     java_register_method("PlatformKeyFactory", "getString", (void*) PlatformKeyFactory_getString);
     java_register_method("PlatformKeyFactory", "isSubmission", (void*) PlatformKeyFactory_isSubmission);
     java_register_method("PlatformKeyFactory", "isDelete", (void*) PlatformKeyFactory_isDelete);

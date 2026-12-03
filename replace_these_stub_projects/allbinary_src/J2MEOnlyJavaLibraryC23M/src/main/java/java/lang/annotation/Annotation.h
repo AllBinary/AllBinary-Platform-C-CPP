@@ -25,4 +25,5 @@ static inline const char* Annotation_annotationType(void* this) {
 }
 
 
+
 #endif // JAVA_LANG_ANNOTATION_ANNOTATION_H

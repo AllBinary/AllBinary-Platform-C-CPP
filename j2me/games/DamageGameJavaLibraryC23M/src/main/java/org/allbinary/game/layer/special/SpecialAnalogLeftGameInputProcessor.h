@@ -65,4 +65,5 @@ void SpecialAnalogLeftGameInputProcessor_staticInit(void);
 void SpecialAnalogLeftGameInputProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGLEFTGAMEINPUTPROCESSOR_H

@@ -30,19 +30,7 @@ typedef struct NullCanvas NullCanvas;
 typedef struct Processor Processor;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
-#if __has_include("org/allbinary/canvas/Processor.h")
-#include "org/allbinary/canvas/Processor.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 #include "java/lang/Runnable.h"
-#if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
-#include "org/allbinary/midlet/AllBinaryMidlet.h"
-#endif
 
 typedef struct ExitRunnable ExitRunnable;
 struct ExitRunnable {
@@ -66,6 +54,19 @@ void ExitRunnable_run(ExitRunnable* this);
 void ExitRunnable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ExitRunnable_register(void);
+
+#if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
+#include "org/allbinary/midlet/AllBinaryMidlet.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_MIDLET_EXITRUNNABLE_H

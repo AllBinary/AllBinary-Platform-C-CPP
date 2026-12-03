@@ -40,4 +40,5 @@ static inline GameInitializationInterface* GameInitializationInterfaceFactoryInt
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONINTERFACEFACTORYINTERFACE_H

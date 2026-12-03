@@ -41,25 +41,7 @@ typedef struct AnimationFactorySpriteScaleUtil AnimationFactorySpriteScaleUtil;
 typedef struct ForcedLogUtil ForcedLogUtil;
 typedef struct ScaleProperties ScaleProperties;
 typedef struct Sound Sound;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
-#include "org/allbinary/animation/AnimationBehaviorFactory.h"
-#endif
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
-#if __has_include("org/allbinary/image/AnimationFactoryImageScaleUtil.h")
-#include "org/allbinary/image/AnimationFactoryImageScaleUtil.h"
-#endif
-#if __has_include("org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h")
-#include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
-#endif
-#if __has_include("org/allbinary/media/ScaleProperties.h")
-#include "org/allbinary/media/ScaleProperties.h"
-#endif
-#if __has_include("org/allbinary/media/audio/Sound.h")
-#include "org/allbinary/media/audio/Sound.h"
-#endif
 
 typedef struct ImageCaptionIndexedAnimationFactory ImageCaptionIndexedAnimationFactory;
 struct ImageCaptionIndexedAnimationFactory {
@@ -94,6 +76,25 @@ void ImageCaptionIndexedAnimationFactory_setInitialScale(ImageCaptionIndexedAnim
 void ImageCaptionIndexedAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageCaptionIndexedAnimationFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
+#include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/image/AnimationFactoryImageScaleUtil.h")
+#include "org/allbinary/image/AnimationFactoryImageScaleUtil.h"
+#endif
+#if __has_include("org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h")
+#include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
+#endif
+#if __has_include("org/allbinary/media/ScaleProperties.h")
+#include "org/allbinary/media/ScaleProperties.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

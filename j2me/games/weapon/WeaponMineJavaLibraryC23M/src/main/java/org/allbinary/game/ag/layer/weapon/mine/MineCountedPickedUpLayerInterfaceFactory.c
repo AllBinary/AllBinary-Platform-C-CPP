@@ -118,6 +118,7 @@ void MineCountedPickedUpLayerInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("MineCountedPickedUpLayerInterfaceFactory", "CountedPickedUpLayerInterfaceFactory");
+    java_register_method("MineCountedPickedUpLayerInterfaceFactory", "<new>", (void*) MineCountedPickedUpLayerInterfaceFactory_new);
     java_register_method("MineCountedPickedUpLayerInterfaceFactory", "getTotal", (void*) MineCountedPickedUpLayerInterfaceFactory_getTotal);
     java_register_method("MineCountedPickedUpLayerInterfaceFactory", "getNextInstance", (void*) MineCountedPickedUpLayerInterfaceFactory_getNextInstance);
 }
@@ -161,8 +162,8 @@ int32_t MineCountedPickedUpLayerInterfaceFactory_getTotal(MineCountedPickedUpLay
 // throws Exception
 AllBinaryLayer* MineCountedPickedUpLayerInterfaceFactory_getNextInstance(MineCountedPickedUpLayerInterfaceFactory* this, ABHashtable* hashtable, int32_t x, int32_t y, int32_t z) {
         AllBinaryLayer* sourceLayerInterface = ((AllBinaryLayer*) Hashtable_get(hashtable, ((void*) SmallIntegerSingletonFactory_getAt(this->smallIntegerSingletonFactory, 0))));
-        int32_t angle = ((int32_t) Hashtable_get(hashtable, ((void*) SmallIntegerSingletonFactory_getAt(this->smallIntegerSingletonFactory, 1))));
+        int32_t angle = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, ((void*) SmallIntegerSingletonFactory_getAt(this->smallIntegerSingletonFactory, 1)))));
         ScoreableInterface* scoreableInterface = ((ScoreableInterface*) sourceLayerInterface);
-        return WeaponLayerCircularPool_getInstanceWeaponLayer(this->weaponLayerCircularStaticPool, sourceLayerInterface, x, y, z, ((int32_t) Integer_intValue(angle)), 0, this->weaponProperties, scoreableInterface);
+        return WeaponLayerCircularPool_getInstanceWeaponLayer(this->weaponLayerCircularStaticPool, sourceLayerInterface, x, y, z, Integer_intValue(angle), 0, this->weaponProperties, scoreableInterface);
 }
 

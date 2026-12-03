@@ -62,7 +62,11 @@ class CircularIndexUtil;
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -117,6 +121,11 @@ public: VectorAnimation(std::vector<std::vector<std::vector<int32_t>>> currentPo
     public: void setPoints(std::vector<std::vector<std::vector<int32_t>>> currentPoints);
 
     public: BasicColor* getBasicColorP();
+
+    public: using IndexedAnimation::reset;
+    public: void reset() override { return IndexedAnimation::reset(); } //inherited interface method
+    public: using IndexedAnimation::paintThreedXYZ;
+    public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z) override { return IndexedAnimation::paintThreedXYZ(graphics, x, y, z); } //inherited interface method
 
 };
 

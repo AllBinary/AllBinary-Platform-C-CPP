@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameFeature;
+        #if !__has_include("org/allbinary/game/configuration/feature/GameFeature.h") && __has_include("GameFeature.h")
+#include "GameFeature.h"
+#else
+class GameFeature;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/Feature.h") && __has_include("Feature.h")
+#include "Feature.h"
+#else
 class Feature;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -41,12 +41,6 @@ typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 #include "org/allbinary/layer/event/LayerManagerEventListener.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 typedef struct GroupLayerManagerListener GroupLayerManagerListener;
 struct GroupLayerManagerListener {
@@ -92,6 +86,13 @@ void GroupLayerManagerListener_log(GroupLayerManagerListener* this);
 void GroupLayerManagerListener_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GroupLayerManagerListener_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"

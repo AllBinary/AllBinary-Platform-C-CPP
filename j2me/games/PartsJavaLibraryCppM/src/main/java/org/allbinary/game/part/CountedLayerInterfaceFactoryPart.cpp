@@ -94,7 +94,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/part/PartInterface.h"
+        #if __has_include("org/allbinary/game/part/PartInterface.h")
+#include "org/allbinary/game/part/PartInterface.h"
+#elif __has_include("PartInterface.h")
+#include "PartInterface.h"
+#endif
 
 auto CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY_owner() -> CountedLayerInterfaceFactoryPart* { static std::unique_ptr<CountedLayerInterfaceFactoryPart> value(new CountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY)); return value.get(); }
 CountedLayerInterfaceFactoryPart* CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY = CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY_owner();
@@ -142,7 +146,6 @@ this->total= total;
                         
                         
                         return this->getCountedPickedUpLayerInterfaceFactory()->getNextInstance(hashtable, x, y, z);;
-    
 
                                     }
                                 
@@ -166,7 +169,6 @@ this->total= total;
                         
                         
                         return this->total;
-    
 }
 
 
@@ -198,7 +200,6 @@ this->myFontProcessor->process(graphics);
                         
                         
                         return this->animationInterface;
-    
 }
 
 
@@ -216,7 +217,6 @@ this->animationInterface= animationInterface;
                         
                         
                         return this->xOffset;
-    
 }
 
 
@@ -234,7 +234,6 @@ this->xOffset= totalStringWidth;
                         
                         
                         return this->totalString;
-    
 }
 
 
@@ -246,7 +245,6 @@ this->xOffset= totalStringWidth;
                         
                         
                         return this->countedPickedUpLayerInterfaceFactory;
-    
 }
 
 

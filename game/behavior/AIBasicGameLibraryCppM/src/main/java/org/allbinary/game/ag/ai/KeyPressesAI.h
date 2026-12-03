@@ -97,6 +97,7 @@ public: KeyPressesAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* o
 
     /*protected*/ public: bool isOn();
 
+
 };
 
             

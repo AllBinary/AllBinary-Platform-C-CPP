@@ -102,4 +102,5 @@ void ComboSequenceAI_staticInit(void);
 void ComboSequenceAI_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_SEQUENCE_COMBOSEQUENCEAI_H

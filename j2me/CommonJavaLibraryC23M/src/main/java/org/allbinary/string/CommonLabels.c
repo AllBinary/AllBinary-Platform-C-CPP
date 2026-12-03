@@ -21,6 +21,7 @@ void CommonLabels_register(void) {
     }
     registered = true;
     java_register_class("CommonLabels", nullptr);
+    java_register_method("CommonLabels", "<new>", (void*) CommonLabels_new);
 }
 
 static void CommonLabels_initFields(CommonLabels* this) {

@@ -60,10 +60,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfoInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingInfoInterface.h")
+#include "org/allbinary/media/graphics/geography/pathfinding/PathFindingInfoInterface.h"
+#elif __has_include("PathFindingInfoInterface.h")
+#include "PathFindingInfoInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBase.h"
+#elif __has_include("PathFindingNodeCostInfoFactoryBase.h")
+#include "PathFindingNodeCostInfoFactoryBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/GeographicPathFinderBase.h"
+#elif __has_include("GeographicPathFinderBase.h")
+#include "GeographicPathFinderBase.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h")
 #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNode.h"
+#elif __has_include("PathFindingNode.h")
+#include "PathFindingNode.h"
+#endif
 
 auto PathFindingInfo::NULL_PATH_FINDING_INFO_owner() -> PathFindingInfo* { static std::unique_ptr<PathFindingInfo> value(new PathFindingInfo(PathFindingNodeCostInfoFactoryBase::NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, BasicArrayListUtil::getInstance()->getImmutableInstance(), BasicArrayListUtil::getInstance()->getImmutableInstance())); return value.get(); }
 PathFindingInfo* PathFindingInfo::NULL_PATH_FINDING_INFO = PathFindingInfo::NULL_PATH_FINDING_INFO_owner();
@@ -86,7 +102,6 @@ this->endPathFindingNodeList= endPathFindingNodeList;
                         
                         
                         return this->startPathFindingNodeList;
-    
 }
 
 
@@ -98,7 +113,6 @@ this->endPathFindingNodeList= endPathFindingNodeList;
                         
                         
                         return this->endPathFindingNodeList;
-    
 }
 
 
@@ -110,7 +124,6 @@ this->endPathFindingNodeList= endPathFindingNodeList;
                         
                         
                         return this->pathFinder;
-    
 }
 
 
@@ -140,7 +153,6 @@ this->pathFinder= pathFinder;
                         
                         
                         return this->pathFindingNodeCostInfoFactoryInterface;
-    
 }
 
 

@@ -63,7 +63,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+        #if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#elif __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#endif
 
 
 RTSLayerInfoPaintable::RTSLayerInfoPaintable() : initUpdatePaintable(NullInitUpdatePaintable::getInstance()){

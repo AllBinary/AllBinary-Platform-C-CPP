@@ -28,6 +28,7 @@ void ScreenRelationalUtil_register(void) {
     }
     registered = true;
     java_register_class("ScreenRelationalUtil", nullptr);
+    java_register_method("ScreenRelationalUtil", "<new>", (void*) ScreenRelationalUtil_new);
     java_register_method("ScreenRelationalUtil", "getScaleImage", (void*) ScreenRelationalUtil_getScaleImage);
     java_register_method("ScreenRelationalUtil", "getScaleWH", (void*) ScreenRelationalUtil_getScaleWH);
     java_register_method("ScreenRelationalUtil", "getScaleWHA", (void*) ScreenRelationalUtil_getScaleWHA);

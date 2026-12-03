@@ -69,8 +69,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/collision/OptimizedAllBinaryCollisionLayerManager.h"
+        #if __has_include("org/allbinary/game/collision/OptimizedAllBinaryCollisionLayerManager.h")
+#include "org/allbinary/game/collision/OptimizedAllBinaryCollisionLayerManager.h"
+#elif __has_include("OptimizedAllBinaryCollisionLayerManager.h")
+#include "OptimizedAllBinaryCollisionLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#elif __has_include("CollidableBaseBehavior.h")
+#include "CollidableBaseBehavior.h"
+#endif
 
 
 OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer::OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer() : LayerProcessor(new OptimizedAllBinaryCollisionLayerManager()){
@@ -111,7 +119,7 @@ OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer::OptimizedAllBinaryC
 
 
 
-
+        
                         for (
     int32_t index = startIndex +1;index < size; index++)
         {
@@ -150,7 +158,6 @@ collidableBase2->collide(collidableInterfaceCompositeInterface2, collidableInter
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -162,7 +169,6 @@ collidableBase2->collide(collidableInterfaceCompositeInterface2, collidableInter
                         
                         
                         return false;
-    
 
                         }
                             

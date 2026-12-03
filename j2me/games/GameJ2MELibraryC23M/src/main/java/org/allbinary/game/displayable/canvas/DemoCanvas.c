@@ -1729,7 +1729,7 @@ void DemoCanvas_init(DemoCanvas* this, AbeClientInformationInterface* abeClientI
         RunnableCanvas_init(&this->base, commandListener, CurrentDisplayableFactory_getInstance()->DEFAULT_CHILD_NAME_LIST, true);
         DemoCanvas_initFields(this);
         this->abeClientInformation = abeClientInformation;
-        RunnableCanvas_setWait(this, NullWaitGameRunnable_getInstance()->WAIT);
+        RunnableCanvas_setWait((void*) this, NullWaitGameRunnable_getInstance()->WAIT);
         this->gameInitializationInterfaceFactoryInterface = gameInitializationInterfaceFactoryInterface;
         GameInitializationUtil_initDemo(GameInitializationUtil_getInstance(), abeClientInformation, this, gameInitializationInterfaceFactoryInterface);
         ResizableListenerHandler_fireEvent(ResizableListenerHandler_getInstance(), false);
@@ -1738,7 +1738,7 @@ void DemoCanvas_init(DemoCanvas* this, AbeClientInformationInterface* abeClientI
         DemoCanvas_setDefaultPaintableInterface(this, paintable);
         DemoCanvas_setPaintableInterface(this, DemoCanvas_getDefaultPaintableInterface(this));
         if (isContinue) {
-            MyCanvas_addCommand(this, GameCommandsFactory_getInstance()->CONTINUE_COMMAND);
+            MyCanvas_addCommand((void*) this, GameCommandsFactory_getInstance()->CONTINUE_COMMAND);
         }
         if (BaseChangedGameFeatureListener_isChangedFeature(ChangedGameFeatureListener_getInstance(), GameFeatureFactory_getInstance()->SOUND)) {
             DemoCanvas_mediaInit(this);
@@ -1810,14 +1810,14 @@ void** DemoCanvas_getCustomCommands(DemoCanvas* this) {
 
 
 void DemoCanvas_initCommands(DemoCanvas* this, CommandListener* cmdListener) {
-        MyCanvas_removeAllCommands(this);
+        MyCanvas_removeAllCommands((void*) this);
         void** commandArray = DemoCanvas_getCustomCommands(this);
         int32_t size = java_array_length(commandArray);
         for (int32_t index = 0; index < size; index++) {
-            MyCanvas_addCommand(this, ((Command*) commandArray[index]));
+            MyCanvas_addCommand((void*) this, ((Command*) commandArray[index]));
         }
         CustomGameMenuUtil_add(this);
-        MyCanvas_setCommandListener(this, cmdListener);
+        MyCanvas_setCommandListener((void*) this, cmdListener);
 }
 
 
@@ -1841,7 +1841,7 @@ void DemoCanvas_itemStateChanged(DemoCanvas* this, Item* item) {
 void DemoCanvas_initMenu(DemoCanvas* this) {
         DemoCanvas_close(this);
         CommandTextItemArrayFactory* commandTextItemArrayFactory = DemoLimitedCommandTextItemArrayFactory_getCommandTextItemArrayFactory(DemoLimitedCommandTextItemArrayFactory_getInstance());
-        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(commandTextItemArrayFactory, MyCanvas_getCommandStack(this), this->basicColorFactory->BLACK, this->basicColorFactory->WHITE);
+        ABCustomItem** items = CommandTextItemArrayFactory_getInstance(commandTextItemArrayFactory, MyCanvas_getCommandStack((void*) this), this->basicColorFactory->BLACK, this->basicColorFactory->WHITE);
         FormType* formType = FormTypeFactory_getFormType(FormTypeFactory_getInstance());
         Rectangle* rectangle = FormUtil_createFormRectangle(this->formUtil);
         PreLogUtil_put(java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->base.commonLabels->START_LABEL), java_string_of(this->base.base.displayInfo))), this, "initMenu");
@@ -1942,7 +1942,7 @@ static void DemoCanvas_removeGameKeyEvent(DemoCanvas* this, int32_t keyCode, boo
 // synchronized
 void DemoCanvas_pause(DemoCanvas* this) {
         DemoCanvas_close(this);
-        MyCanvas_setPaused(this, true);
+        MyCanvas_setPaused((void*) this, true);
         this->gameRunnable = NullWaitGameRunnable_getInstance();
         AllBinaryGameCanvas_pause(this->gameCanvas);
 }
@@ -1953,7 +1953,7 @@ void DemoCanvas_unPause(DemoCanvas* this) {
         DemoCanvas_open(this);
         AllBinaryGameCanvas_unPause(this->gameCanvas);
         this->gameRunnable = this->gameCanvas->gameRunnable;
-        MyCanvas_setPaused(this, false);
+        MyCanvas_setPaused((void*) this, false);
 }
 
 
@@ -2098,8 +2098,8 @@ void DemoCanvas_start(DemoCanvas* this) {
         this->canvasThread = ThreadFactoryUtil_getInstanceGameCanvasRunnable(this->threadFactoryUtil, gameCanvas);
         RunnableCanvas_setThread(this->gameCanvas, this->canvasThread);
         ThreadFactoryUtil_start(this->threadFactoryUtil, this->canvasThread);
-        if (RunnableCanvas_getWait(this) == NullWaitGameRunnable_getInstance()->WAIT) {
-            RunnableCanvas_setWait(this, DemoCanvas_getTempWait(this));
+        if (RunnableCanvas_getWait((void*) this) == NullWaitGameRunnable_getInstance()->WAIT) {
+            RunnableCanvas_setWait((void*) this, DemoCanvas_getTempWait(this));
         }
 }
 
@@ -2118,7 +2118,7 @@ void DemoCanvas_preDemoProcess(DemoCanvas* this) {
 
 // throws Exception
 void DemoCanvas_process(DemoCanvas* this) {
-        MyCanvas_process((&this->base));
+        MyCanvas_process((void*) (&this->base));
         BasicMenuInputProcessor_processInputList(DemoCanvas_getMenuInputProcessor(this));
         DemoCanvas_preDemoProcess(this);
         if (this->state == 0) {
@@ -2126,7 +2126,7 @@ void DemoCanvas_process(DemoCanvas* this) {
             if (indexedAnimationBehavior->loopIndex < 1) {
                 TimeDelayHelper_setStartTimeTNT(this->timeDelayHelper);
             }
-            DemoGameMidlet* demoGameMidlet = ((DemoGameMidlet*) MyCanvas_getCustomCommandListener(this));
+            DemoGameMidlet* demoGameMidlet = ((DemoGameMidlet*) MyCanvas_getCustomCommandListener((void*) this));
             if (this->gameCanvas != NullGameCanvas_getInstance() && AllBinaryGameCanvas_isGameOver(this->gameCanvas)) {
                 DemoCanvas_stopGameDemo(this);
                 int32_t randomLevel = DemoCanvas_getNextRandom(this);
@@ -2205,14 +2205,14 @@ void DemoCanvas_run(DemoCanvas* this) {
             Features* features = Features_getInstance();
             OpenGLFeatureFactory* openGLFeatureFactory = OpenGLFeatureFactory_getInstance();
             ProgressCanvas_addNormalPortion(progressCanvas, 50, "Demo Thread");
-            RunnableCanvas_setCurrentThread(this);
+            RunnableCanvas_setCurrentThread((void*) this);
             DemoCanvas_setRunning(this, true);
             if (Features_isFeature(features, MainFeatureFactory_getInstance()->LOAD_ONDEMAND)) {
                 ProgressCanvas_end(progressCanvas);
             } else {
                 ProgressCanvas_addNormalPortion(progressCanvas, 50, "Demo Thread Running");
             }
-            FullScreenUtil_initOnRun(this->fullScreenUtil, this, MyCanvas_getCustomCommandListener(this));
+            FullScreenUtil_initOnRun(this->fullScreenUtil, this, MyCanvas_getCustomCommandListener((void*) this));
             DemoCanvas_initMenu(this);
             DemoCanvas_initPostPaint(this);
             DemoCanvas_updateDemoState(this);
@@ -2220,7 +2220,7 @@ void DemoCanvas_run(DemoCanvas* this) {
                 while (this->gameCanvas == NullGameCanvas_getInstance() || !AllBinaryGameCanvas_isInitialized(this->gameCanvas)) {
                     TimeDelayHelper_setStartTimeTNT(this->base.loopTimeHelper);
                     DemoCanvas_processGame(this);
-                    RunnableCanvas_processLoopSleep(this);
+                    RunnableCanvas_processLoopSleep((void*) this);
                 }
                 DemoGameRunnable* demoGameRunnable = DemoGameRunnable_new(this);
                 CurrentDisplayableFactory* currentDisplayableFactory = CurrentDisplayableFactory_getInstance();
@@ -2234,7 +2234,7 @@ void DemoCanvas_run(DemoCanvas* this) {
                 CurrentDisplayableFactory_setRunnable(currentDisplayableFactory, demoGameRunnable);
                 CurrentDisplayableFactory_setMyCanvas(currentDisplayableFactory, this);
             } else {
-                while (RunnableCanvas_isRunning(this)) {
+                while (RunnableCanvas_isRunning((void*) this)) {
                     DemoCanvas_run3(this);
                 }
                 DemoCanvas_end(this);
@@ -2250,7 +2250,7 @@ void DemoCanvas_run(DemoCanvas* this) {
 void DemoCanvas_run3(DemoCanvas* this) {
         TimeDelayHelper_setStartTimeTNT(this->base.loopTimeHelper);
         DemoCanvas_processGame(this);
-        RunnableCanvas_processLoopSleep(this);
+        RunnableCanvas_processLoopSleep((void*) this);
 }
 
 
@@ -2432,7 +2432,7 @@ bool DemoCanvas_isRunningInAnotherThread(DemoCanvas* this) {
         if (Features_isDefault(features, openGLFeatureFactory->OPENGL_AS_GAME_THREAD)) {
             return true;
         } else {
-            return RunnableCanvas_isRunning(this);
+            return RunnableCanvas_isRunning((void*) this);
         }
 }
 
@@ -2448,11 +2448,11 @@ int32_t DemoCanvas_getType(DemoCanvas* this) {
 
 
 const char* DemoCanvas_getTitle(DemoCanvas* this) {
-        return Displayable_getTitle((&this->base));
+        return Displayable_getTitle((void*) (&this->base));
 }
 
 
 bool DemoCanvas_isPaused(DemoCanvas* this) {
-        return MyCanvas_isPaused((&this->base));
+        return MyCanvas_isPaused((void*) (&this->base));
 }
 

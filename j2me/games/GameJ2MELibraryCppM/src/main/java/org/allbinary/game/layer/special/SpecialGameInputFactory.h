@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class SpecialGameInput;
+        #if !__has_include("org/allbinary/game/layer/special/SpecialGameInput.h") && __has_include("SpecialGameInput.h")
+#include "SpecialGameInput.h"
+#else
+class SpecialGameInput;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

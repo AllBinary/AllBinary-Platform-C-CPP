@@ -56,8 +56,16 @@ class CommonSeps;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/health/HealthInterface.h"
+#if !__has_include("org/allbinary/game/health/NullHealthListener.h") && __has_include("NullHealthListener.h")
+#include "NullHealthListener.h"
+#else
 class NullHealthListener;
+#endif
+#if !__has_include("org/allbinary/game/health/HealthListenerInterface.h") && __has_include("HealthListenerInterface.h")
+#include "HealthListenerInterface.h"
+#else
 class HealthListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

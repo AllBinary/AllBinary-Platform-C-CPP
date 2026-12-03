@@ -86,4 +86,5 @@ void CollidableCharacterNoDamageBehavior_staticInit(void);
 void CollidableCharacterNoDamageBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_COLLIDABLECHARACTERNODAMAGEBEHAVIOR_H

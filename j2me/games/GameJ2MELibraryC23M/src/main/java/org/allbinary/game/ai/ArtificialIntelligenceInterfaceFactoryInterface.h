@@ -42,6 +42,7 @@ static inline ArtificialIntelligenceInterface* ArtificialIntelligenceInterfaceFa
     return ((__typeof__(((ArtificialIntelligenceInterfaceFactoryInterface*) nullptr)->getInstance)) java_method_of(this, "getInstance"))(this, hashtable, ownerLayerInterface, gameInput);
 }
 
+
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif

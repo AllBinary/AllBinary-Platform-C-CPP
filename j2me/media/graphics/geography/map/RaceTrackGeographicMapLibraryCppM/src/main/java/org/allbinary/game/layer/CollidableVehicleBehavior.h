@@ -59,10 +59,26 @@ class CollidableDestroyableDamageableLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class VehiclePropertiesCompositeInterface;
+        #if !__has_include("org/allbinary/game/layer/VehiclePropertiesCompositeInterface.h") && __has_include("VehiclePropertiesCompositeInterface.h")
+#include "VehiclePropertiesCompositeInterface.h"
+#else
+class VehiclePropertiesCompositeInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/CollidableCompositeLayer.h") && __has_include("CollidableCompositeLayer.h")
+#include "CollidableCompositeLayer.h"
+#else
 class CollidableCompositeLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/VehicleProperties.h") && __has_include("VehicleProperties.h")
+#include "VehicleProperties.h"
+#else
 class VehicleProperties;
+#endif
+#if !__has_include("org/allbinary/game/layer/VehicleFrictionProperties.h") && __has_include("VehicleFrictionProperties.h")
+#include "VehicleFrictionProperties.h"
+#else
 class VehicleFrictionProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -87,6 +103,7 @@ public: CollidableVehicleBehavior(bool collidable);
     /*protected*/ public: void collideVehicle(CollidableCompositeLayer* ownerLayer, VehiclePropertiesCompositeInterface* vehiclePropertiesCompositeInterface);
 
     private: void collideFriction(VehiclePropertiesCompositeInterface* vehiclePropertiesCompositeInterface);
+
 
 };
 

@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/business/user/role/BasicUserRoleFactory.h"
+        #if __has_include("org/allbinary/business/user/role/BasicUserRoleFactory.h")
+#include "org/allbinary/business/user/role/BasicUserRoleFactory.h"
+#elif __has_include("BasicUserRoleFactory.h")
+#include "BasicUserRoleFactory.h"
+#endif
 
 auto AdminRoleFactory::instance_owner() -> AdminRoleFactory* { static std::unique_ptr<AdminRoleFactory> value(new AdminRoleFactory()); return value.get(); }
 AdminRoleFactory* AdminRoleFactory::instance = AdminRoleFactory::instance_owner();
@@ -73,7 +77,6 @@ AdminRoleFactory* AdminRoleFactory::instance = AdminRoleFactory::instance_owner(
                         
                         
                         return AdminRoleFactory::instance;
-    
 }
 
 
@@ -162,7 +165,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->productManagementRoles;
-    
 }
 
 
@@ -174,7 +176,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->adminRoles;
-    
 }
 
 
@@ -186,7 +187,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->storeAdminRoles;
-    
 }
 
 
@@ -198,7 +198,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->storeManagementRoles;
-    
 }
 
 
@@ -210,7 +209,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->reviewManagementRoles;
-    
 }
 
 
@@ -222,7 +220,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->customerManagementRoles;
-    
 }
 
 
@@ -234,7 +231,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->workflowManagementRoles;
-    
 }
 
 
@@ -246,7 +242,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->webManagementRoles;
-    
 }
 
 
@@ -258,7 +253,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->shippingManagementRoles;
-    
 }
 
 
@@ -270,7 +264,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->adjusterManagementRoles;
-    
 }
 
 
@@ -282,7 +275,6 @@ this->webManagementRoles->add(basicUserRoleFactory->VIEWEDITOR);
                         
                         
                         return this->orderManagementRoles;
-    
 }
 
 

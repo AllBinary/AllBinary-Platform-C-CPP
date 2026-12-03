@@ -70,8 +70,16 @@ template<typename T1> class ABStack;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+#if !__has_include("org/allbinary/graphics/displayable/CanvasStrings.h") && __has_include("CanvasStrings.h")
+#include "CanvasStrings.h"
+#else
 class CanvasStrings;
+#endif
+#if !__has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h") && __has_include("DisplayInfoSingleton.h")
+#include "DisplayInfoSingleton.h"
+#else
 class DisplayInfoSingleton;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -168,6 +176,9 @@ public: MyCanvas(std::string name, BasicArrayList* childNameList);
 
     public: void nextSong(Sound* nextSongSound, int32_t leftVolume, int32_t rightVolume);
 
+
+    public: using Canvas::draw;
+    public: using Canvas::sizeChanged;
 };
 
             

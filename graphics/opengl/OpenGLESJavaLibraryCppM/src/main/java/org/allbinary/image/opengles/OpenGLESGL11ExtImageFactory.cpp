@@ -61,8 +61,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+        #if __has_include("org/allbinary/image/opengles/OpenGLImageFactory.h")
+#include "org/allbinary/image/opengles/OpenGLImageFactory.h"
+#elif __has_include("OpenGLImageFactory.h")
+#include "OpenGLImageFactory.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESGL11ExtImage.h")
 #include "org/allbinary/image/opengles/OpenGLESGL11ExtImage.h"
+#elif __has_include("OpenGLESGL11ExtImage.h")
+#include "OpenGLESGL11ExtImage.h"
+#endif
 
 
 OpenGLESGL11ExtImageFactory::OpenGLESGL11ExtImageFactory() {
@@ -76,7 +84,6 @@ OpenGLESGL11ExtImageFactory::OpenGLESGL11ExtImageFactory() {
                         
                         
                         return new OpenGLESGL11ExtImage(image, bitmapFactory, textureFactory);
-    
 }
 
 

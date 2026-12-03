@@ -145,7 +145,6 @@ this->RESOURCE_ICON_BUILD= JavaString::valueOf(BasicGameResources::stringBuffer)
                         
                         
                         return GameGraphicsResourceUtil::getInstance()->getStringForFeature(GraphicsFeatureFactory::getInstance()->SPRITE_QUARTER_ROTATION_GRAPHICS);;
-    
 
                                     }
                                 
@@ -157,7 +156,6 @@ this->RESOURCE_ICON_BUILD= JavaString::valueOf(BasicGameResources::stringBuffer)
                         
                         
                         return BasicGameResources::getString();;
-    
 
                         }
                             

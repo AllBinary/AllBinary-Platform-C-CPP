@@ -30,16 +30,7 @@ typedef struct PickedUpLayerType PickedUpLayerType;
 typedef struct IconLayer IconLayer;
 typedef struct Animation Animation;
 typedef struct AllBinaryLayer AllBinaryLayer;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h"
-#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
-#include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
-#endif
-#if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
-#include "org/allbinary/game/layer/pickup/IconLayer.h"
-#endif
 
 typedef struct PickedUpLayerInterfaceFactory PickedUpLayerInterfaceFactory;
 struct PickedUpLayerInterfaceFactory {
@@ -65,6 +56,16 @@ PickedUpLayerType* PickedUpLayerInterfaceFactory_getPickedUpLayerType(PickedUpLa
 void PickedUpLayerInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PickedUpLayerInterfaceFactory_register(void);
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
+#include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
+#include "org/allbinary/game/layer/pickup/IconLayer.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

@@ -30,6 +30,7 @@ void DiveAndDirectionalTrackingAIFactory_register(void) {
     }
     registered = true;
     java_register_class("DiveAndDirectionalTrackingAIFactory", nullptr);
+    java_register_method("DiveAndDirectionalTrackingAIFactory", "<new>", (void*) DiveAndDirectionalTrackingAIFactory_new);
     java_register_method("DiveAndDirectionalTrackingAIFactory", "getInstance", (void*) DiveAndDirectionalTrackingAIFactory_getInstance);
 }
 

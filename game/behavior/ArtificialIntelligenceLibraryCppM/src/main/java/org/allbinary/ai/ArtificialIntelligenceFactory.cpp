@@ -58,8 +58,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/ai/ArtificialIntelligenceFactoryInterface.h"
+        #if __has_include("org/allbinary/ai/ArtificialIntelligenceFactoryInterface.h")
+#include "org/allbinary/ai/ArtificialIntelligenceFactoryInterface.h"
+#elif __has_include("ArtificialIntelligenceFactoryInterface.h")
+#include "ArtificialIntelligenceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/ai/ArtificialIntelligence.h")
 #include "org/allbinary/ai/ArtificialIntelligence.h"
+#elif __has_include("ArtificialIntelligence.h")
+#include "ArtificialIntelligence.h"
+#endif
 
 
 ArtificialIntelligenceFactory::ArtificialIntelligenceFactory() {

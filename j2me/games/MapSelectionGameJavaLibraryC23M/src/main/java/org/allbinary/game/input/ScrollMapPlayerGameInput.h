@@ -47,19 +47,11 @@ typedef struct ScrollMapEvent ScrollMapEvent;
 typedef struct ScrollMapEventHandler ScrollMapEventHandler;
 typedef struct BasicGeographicMap BasicGeographicMap;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-#if __has_include("org/allbinary/layer/event/ScrollMapEvent.h")
-#include "org/allbinary/layer/event/ScrollMapEvent.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
-#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/PlayerGameInput.h"
-#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
-#include "org/allbinary/game/input/GameInputProcessor.h"
-#endif
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ScrollMapPlayerGameInput ScrollMapPlayerGameInput;
 struct ScrollMapPlayerGameInput {
@@ -118,3 +110,25 @@ void ScrollMapPlayerGameInput_register(void);
 
 
 #endif // ORG_ALLBINARY_GAME_INPUT_SCROLLMAPPLAYERGAMEINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_SCROLLMAPPLAYERGAMEINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_SCROLLMAPPLAYERGAMEINPUT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/PlayerGameInput.h"
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/layer/event/ScrollMapEvent.h")
+#include "org/allbinary/layer/event/ScrollMapEvent.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
+#include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessor.h")
+#include "org/allbinary/game/input/GameInputProcessor.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_SCROLLMAPPLAYERGAMEINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

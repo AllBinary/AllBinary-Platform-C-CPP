@@ -53,7 +53,11 @@ class VelocityProperties;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class VehicleFrictionProperties;
+        #if !__has_include("org/allbinary/game/layer/VehicleFrictionProperties.h") && __has_include("VehicleFrictionProperties.h")
+#include "VehicleFrictionProperties.h"
+#else
+class VehicleFrictionProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -27,6 +27,7 @@ void InputMappingEventHandler_register(void) {
     }
     registered = true;
     java_register_class("InputMappingEventHandler", "BasicEventHandler");
+    java_register_method("InputMappingEventHandler", "<new>", (void*) InputMappingEventHandler_new);
     java_register_method("InputMappingEventHandler", "process", (void*) InputMappingEventHandler_process);
 }
 

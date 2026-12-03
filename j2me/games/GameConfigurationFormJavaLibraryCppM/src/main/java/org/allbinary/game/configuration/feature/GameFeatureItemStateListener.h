@@ -66,9 +66,21 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameFeatureFactory;
+        #if !__has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h") && __has_include("GameFeatureFactory.h")
+#include "GameFeatureFactory.h"
+#else
+class GameFeatureFactory;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/GameFeature.h") && __has_include("GameFeature.h")
+#include "GameFeature.h"
+#else
 class GameFeature;
+#endif
+#if !__has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h") && __has_include("GameFeatureUtil.h")
+#include "GameFeatureUtil.h"
+#else
 class GameFeatureUtil;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

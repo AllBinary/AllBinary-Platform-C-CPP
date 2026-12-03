@@ -123,9 +123,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/Input.h"
+        #if __has_include("org/allbinary/game/input/Input.h")
+#include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyMappingFactory.h")
 #include "org/allbinary/game/input/GameKeyMappingFactory.h"
+#elif __has_include("GameKeyMappingFactory.h")
+#include "GameKeyMappingFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#elif __has_include("InputFactory.h")
+#include "InputFactory.h"
+#endif
 //GameInputPersistanceLibrary
 
 InputPersistance::InputPersistance(std::string name) : BasicPersitance(name), tsUtil(TsUtil::getInstance()), hashtableUtil(HashtableUtil::getInstance()){
@@ -257,7 +269,7 @@ gameActionInput= gameKeyFactory->getGameKey(static_cast<int32_t>(gameActionInput
 input= inputFactory->getInstanceById(static_cast<int32_t>(inputId));
     
 
-                        if(input == inputFactory->NO_INPUT || gameActionInput == 
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(inputFactory->NO_INPUT)) || gameActionInput == 
                                     nullptr
                                 )
                         
@@ -265,7 +277,7 @@ input= inputFactory->getInstanceById(static_cast<int32_t>(inputId));
                                     stringBuffer->delete_(0, stringBuffer->length());
     
 
-                        if(input == inputFactory->NO_INPUT)
+                        if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(inputFactory->NO_INPUT)))
                         
                                     {
                                     stringBuffer->append(this->persistanceStrings->ERROR_LOADING_ID);
@@ -411,7 +423,7 @@ recordStore= RecordStore::openRecordStore(this->getRecordId(abeClientInformation
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -422,7 +434,7 @@ list= dynamic_cast<BasicArrayList*>(hashtable->get(inputObjectArray[index]));
 
 
 
-
+        
                         for (
     int32_t index2 = 0;index2 < list->size(); index2++)
         {

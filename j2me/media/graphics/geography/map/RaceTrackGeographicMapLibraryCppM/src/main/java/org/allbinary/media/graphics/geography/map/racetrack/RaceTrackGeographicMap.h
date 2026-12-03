@@ -60,12 +60,36 @@ class GeographicMapCellTypeFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBase.h") && __has_include("CustomMapGeneratorBase.h")
+#include "CustomMapGeneratorBase.h"
+#else
 class CustomMapGeneratorBase;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapFactory.h") && __has_include("BasicGeographicMapFactory.h")
+#include "BasicGeographicMapFactory.h"
+#else
 class BasicGeographicMapFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackInfo.h") && __has_include("RaceTrackInfo.h")
+#include "RaceTrackInfo.h"
+#else
 class RaceTrackInfo;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h") && __has_include("RaceTrackData.h")
+#include "RaceTrackData.h"
+#else
 class RaceTrackData;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/AllBinaryTiledLayerFactoryInterface.h") && __has_include("AllBinaryTiledLayerFactoryInterface.h")
+#include "AllBinaryTiledLayerFactoryInterface.h"
+#else
 class AllBinaryTiledLayerFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h") && __has_include("CustomMapGeneratorBaseFactory.h")
+#include "CustomMapGeneratorBaseFactory.h"
+#else
 class CustomMapGeneratorBaseFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -82,6 +106,7 @@ public: RaceTrackGeographicMap(RaceTrackInfo* raceTrackInfo, RaceTrackData* race
                 //@Throws(Exception.constructor)
             
     public: bool isValid(GeographicMapCellPosition* geographicMapCellPosition);
+
 
 };
 

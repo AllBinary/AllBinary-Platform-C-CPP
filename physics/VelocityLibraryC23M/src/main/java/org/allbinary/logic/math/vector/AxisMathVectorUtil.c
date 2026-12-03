@@ -25,6 +25,7 @@ void AxisMathVectorUtil_register(void) {
     }
     registered = true;
     java_register_class("AxisMathVectorUtil", nullptr);
+    java_register_method("AxisMathVectorUtil", "<new>", (void*) AxisMathVectorUtil_new);
     java_register_method("AxisMathVectorUtil", "calculateX", (void*) AxisMathVectorUtil_calculateX);
     java_register_method("AxisMathVectorUtil", "calculateY", (void*) AxisMathVectorUtil_calculateY);
     java_register_method("AxisMathVectorUtil", "calculateZ", (void*) AxisMathVectorUtil_calculateZ);

@@ -140,14 +140,14 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "setCells");
 
 
 
-
+        
                         for (
     int32_t col = 0;col < columns; col++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < rows; row++)
         {
@@ -170,14 +170,14 @@ this->setCell(col, row, mapTwoDArray[row][col]);
 
 
 
-
+        
                         for (
     int32_t col = 0;col < columns; col++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < rows; row++)
         {
@@ -207,7 +207,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 
@@ -227,7 +226,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->x +this->getWidth();
-    
 }
 
 
@@ -239,7 +237,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->y +this->getHeight();
-    
 }
 
 
@@ -251,7 +248,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return static_cast<int32_t>((this->z +this->getDepth()));
-    
 }
 
 
@@ -263,7 +259,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->cellWidth;
-    
 }
 
 
@@ -275,7 +270,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->cellHeight;
-    
 }
 
 
@@ -287,7 +281,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return  -1;
-    
 }
 
 
@@ -299,7 +292,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return  -1;
-    
 }
 
 
@@ -311,7 +303,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return  -1;
-    
 }
 
 
@@ -327,7 +318,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->halfWidth;
-    
 }
 
 
@@ -339,7 +329,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->halfHeight;
-    
 }
 
 
@@ -351,7 +340,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->dataId;
-    
 }
 
 
@@ -363,7 +351,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->halfCellWidth;
-    
 }
 
 
@@ -375,7 +362,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return this->halfCellHeight;
-    
 }
 
 
@@ -391,7 +377,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -403,7 +388,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return false;
-    
 
                         }
                             
@@ -418,7 +402,6 @@ this->setCell(col, row, mapTwoDArray[row][col]);
                         
                         
                         return animationTileIndex;
-    
 }
 
 

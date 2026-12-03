@@ -48,7 +48,11 @@ class CommonStrings;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/device/GraphicsInterface.h"
+#if !__has_include("org/allbinary/device/NullGL10.h") && __has_include("NullGL10.h")
+#include "NullGL10.h"
+#else
 class NullGL10;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -81,6 +85,7 @@ public: OpenGLESGraphics();
     public: GL10* getGl10();
 
     public: void setFontDebug(Font* font, FontDebugBase* fontDebug);
+
 
 };
 

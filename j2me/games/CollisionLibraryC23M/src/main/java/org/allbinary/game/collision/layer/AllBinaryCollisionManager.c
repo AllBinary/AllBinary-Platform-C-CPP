@@ -29,6 +29,7 @@ void AllBinaryCollisionManager_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryCollisionManager", nullptr);
+    java_register_method("AllBinaryCollisionManager", "<new>", (void*) AllBinaryCollisionManager_new);
     java_register_method("AllBinaryCollisionManager", "process", (void*) AllBinaryCollisionManager_process);
     java_register_method("AllBinaryCollisionManager", "collide", (void*) AllBinaryCollisionManager_collide);
 }

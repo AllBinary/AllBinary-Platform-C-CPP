@@ -76,7 +76,6 @@
                         
                         
                         return new AbFileOutputStream(file->getPath(), false);
-    
 }
 
 
@@ -90,7 +89,6 @@
                         
                         
                         return new AbFileOutputStream(file->getPath(), append);
-    
 }
 
 
@@ -104,7 +102,6 @@
                         
                         
                         return new AbFileOutputStream(name, false);
-    
 }
 
 
@@ -118,7 +115,6 @@
                         
                         
                         return new AbFileOutputStream(name, append);
-    
 }
 
 

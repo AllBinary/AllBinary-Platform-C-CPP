@@ -18,6 +18,7 @@ void ABImageStringItem_register(void) {
     }
     registered = true;
     java_register_class("ABImageStringItem", nullptr);
+    java_register_method("ABImageStringItem", "<new>", (void*) ABImageStringItem_new);
 }
 
 void ABImageStringItem_init(ABImageStringItem* this) {

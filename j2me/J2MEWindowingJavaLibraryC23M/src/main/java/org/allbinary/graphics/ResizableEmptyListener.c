@@ -20,6 +20,7 @@ void ResizableEmptyListener_register(void) {
     }
     registered = true;
     java_register_class("ResizableEmptyListener", nullptr);
+    java_register_method("ResizableEmptyListener", "<new>", (void*) ResizableEmptyListener_new);
     java_register_method("ResizableEmptyListener", "onResizable", (void*) ResizableEmptyListener_onResizable);
 }
 

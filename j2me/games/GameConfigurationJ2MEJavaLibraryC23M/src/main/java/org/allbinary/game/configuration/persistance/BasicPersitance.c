@@ -86,7 +86,7 @@ void BasicPersitance_deleteRecoreStore(BasicPersitance* this, AbeClientInformati
 void BasicPersitance_deleteAll(BasicPersitance* this, AbeClientInformationInterface* abeClientInformation) {
         int32_t size = BasicArrayList_size(this->idList);
         for (int32_t index = 0; index < size; index++) {
-            int32_t integer = ((int32_t) this->idList->objectArray[index]);
+            int32_t integer = ((int32_t) java_unbox_int64(this->idList->objectArray[index]));
             BasicPersitance_delete(this, abeClientInformation, Integer_intValue(integer));
         }
         BasicPersitance_clear(this);

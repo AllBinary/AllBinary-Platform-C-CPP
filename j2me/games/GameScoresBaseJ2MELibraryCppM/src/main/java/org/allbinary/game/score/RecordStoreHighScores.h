@@ -82,8 +82,16 @@ class BasicArrayListD;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/score/HighScores.h"
+#if !__has_include("org/allbinary/game/score/HighScore.h") && __has_include("HighScore.h")
+#include "HighScore.h"
+#else
 class HighScore;
+#endif
+#if !__has_include("org/allbinary/game/score/ScoreComparator.h") && __has_include("ScoreComparator.h")
+#include "ScoreComparator.h"
+#else
 class ScoreComparator;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -133,6 +141,7 @@ private: RecordStoreHighScores(AbeClientInformationInterface* abeClientInformati
     public: bool isBestScore(HighScore* newHighScore);
 
     public: std::string toString();
+
 
 };
 

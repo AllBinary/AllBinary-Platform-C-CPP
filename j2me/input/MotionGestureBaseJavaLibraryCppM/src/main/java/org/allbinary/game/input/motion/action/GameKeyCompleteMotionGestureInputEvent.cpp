@@ -78,7 +78,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEventFactory.h"
+        #if __has_include("org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEventFactory.h")
+#include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEventFactory.h"
+#elif __has_include("GameKeyCompleteMotionGestureInputEventFactory.h")
+#include "GameKeyCompleteMotionGestureInputEventFactory.h"
+#endif
 
 
 GameKeyCompleteMotionGestureInputEvent::GameKeyCompleteMotionGestureInputEvent(std::string name, MotionGestureInput* motionGestureInput, InputToGameKeyMapping* inputToGameKeyMapping) : CompleteMotionGestureInputEvent(name, motionGestureInput), gameKeyEventFactory(GameKeyEventFactory::getInstance()), SOURCE_ID(this->gameKeyEventFactory->MOTION_GESTURE_SOURCE_ID), gameKey(GameKey::NULL_GAME_KEY), gameKeyEvent(GameKeyEvent::NONE){
@@ -105,7 +109,6 @@ this->update();
                         
                         
                         return this->SOURCE_ID;
-    
 }
 
 
@@ -144,7 +147,6 @@ this->gameKeyEvent= gameKeyEvent;
                         
                         
                         return this->gameKeyEvent;
-    
 }
 
 
@@ -162,7 +164,6 @@ this->gameKey= gameKey;
                         
                         
                         return this->gameKey;
-    
 }
 
 

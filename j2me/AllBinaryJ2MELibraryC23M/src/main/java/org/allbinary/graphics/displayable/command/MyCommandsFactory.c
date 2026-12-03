@@ -42,6 +42,7 @@ void MyCommandsFactory_register(void) {
     }
     registered = true;
     java_register_class("MyCommandsFactory", nullptr);
+    java_register_method("MyCommandsFactory", "<new>", (void*) MyCommandsFactory_new);
 }
 
 static void MyCommandsFactory_initFields(MyCommandsFactory* this) {

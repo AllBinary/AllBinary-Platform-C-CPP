@@ -59,7 +59,11 @@ template<typename T1, typename T2> class ABHashtable;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class HorizontalScreenPatrolAI;
+        #if !__has_include("org/allbinary/game/ag/ai/scroller/HorizontalScreenPatrolAI.h") && __has_include("HorizontalScreenPatrolAI.h")
+#include "HorizontalScreenPatrolAI.h"
+#else
+class HorizontalScreenPatrolAI;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

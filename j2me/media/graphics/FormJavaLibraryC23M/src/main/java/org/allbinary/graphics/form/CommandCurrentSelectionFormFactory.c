@@ -34,6 +34,7 @@ void CommandCurrentSelectionFormFactory_register(void) {
     }
     registered = true;
     java_register_class("CommandCurrentSelectionFormFactory", nullptr);
+    java_register_method("CommandCurrentSelectionFormFactory", "<new>", (void*) CommandCurrentSelectionFormFactory_new);
 }
 
 void CommandCurrentSelectionFormFactory_init(CommandCurrentSelectionFormFactory* this) {

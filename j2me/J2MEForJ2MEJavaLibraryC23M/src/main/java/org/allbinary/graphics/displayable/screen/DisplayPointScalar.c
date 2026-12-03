@@ -25,6 +25,7 @@ void DisplayPointScalar_register(void) {
     }
     registered = true;
     java_register_class("DisplayPointScalar", nullptr);
+    java_register_method("DisplayPointScalar", "<new>", (void*) DisplayPointScalar_new);
     java_register_method("DisplayPointScalar", "processX", (void*) DisplayPointScalar_processX);
     java_register_method("DisplayPointScalar", "processY", (void*) DisplayPointScalar_processY);
     java_register_method("DisplayPointScalar", "process", (void*) DisplayPointScalar_process);

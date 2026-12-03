@@ -63,9 +63,21 @@ class EnumerationUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class LayerPlacementInterface;
+        #if !__has_include("org/allbinary/game/layer/LayerPlacementInterface.h") && __has_include("LayerPlacementInterface.h")
+#include "LayerPlacementInterface.h"
+#else
+class LayerPlacementInterface;
+#endif
+#if !__has_include("org/allbinary/game/layer/LayerPlacementType.h") && __has_include("LayerPlacementType.h")
+#include "LayerPlacementType.h"
+#else
 class LayerPlacementType;
+#endif
+#if !__has_include("org/allbinary/game/layer/LayerPlacementTypeFactory.h") && __has_include("LayerPlacementTypeFactory.h")
+#include "LayerPlacementTypeFactory.h"
+#else
 class LayerPlacementTypeFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

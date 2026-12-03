@@ -89,4 +89,5 @@ static inline void MotionGestureEventListener_released(void* this, MotionGesture
 #define MotionGestureEventListener_onScrolledMotionGestureEvent BaseMotionGestureEventListener_onScrolledMotionGestureEvent
 
 
+
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENTLISTENER_H

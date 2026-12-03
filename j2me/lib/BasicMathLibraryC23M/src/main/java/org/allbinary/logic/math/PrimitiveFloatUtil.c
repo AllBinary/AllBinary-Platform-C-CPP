@@ -20,6 +20,7 @@ void PrimitiveFloatUtil_register(void) {
     }
     registered = true;
     java_register_class("PrimitiveFloatUtil", nullptr);
+    java_register_method("PrimitiveFloatUtil", "<new>", (void*) PrimitiveFloatUtil_new);
 }
 
 

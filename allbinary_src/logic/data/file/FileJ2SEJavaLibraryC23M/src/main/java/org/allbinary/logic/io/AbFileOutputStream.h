@@ -49,10 +49,47 @@ AbFileOutputStream* AbFileOutputStream_createFromFilePathAppend(const char* name
 void AbFileOutputStream_init(AbFileOutputStream* this, const char* name, bool append);
 #define AbFileOutputStream_new2 AbFileOutputStream_new
 #define AbFileOutputStream_init2 AbFileOutputStream_init
+#ifndef AbFileOutputStream_close
+#define AbFileOutputStream_close FileOutputStream_close
+#endif
+#ifndef AbFileOutputStream_write
+#define AbFileOutputStream_write FileOutputStream_write
+#endif
+#ifndef AbFileOutputStream_write
+#define AbFileOutputStream_write FileOutputStream_write
+#endif
+#ifndef AbFileOutputStream_write
+#define AbFileOutputStream_write FileOutputStream_write
+#endif
+#ifndef AbFileOutputStream_getChannel
+#define AbFileOutputStream_getChannel FileOutputStream_getChannel
+#endif
+#ifndef AbFileOutputStream_getFD
+#define AbFileOutputStream_getFD FileOutputStream_getFD
+#endif
+#ifndef AbFileOutputStream_flush
+#define AbFileOutputStream_flush OutputStream_flush
+#endif
+#ifndef AbFileOutputStream_close
+#define AbFileOutputStream_close OutputStream_close
+#endif
+#ifndef AbFileOutputStream_write
+#define AbFileOutputStream_write OutputStream_write
+#endif
+#ifndef AbFileOutputStream_write
+#define AbFileOutputStream_write OutputStream_write
+#endif
+#ifndef AbFileOutputStream_write
+#define AbFileOutputStream_write OutputStream_write
+#endif
+#ifndef AbFileOutputStream_nullOutputStream
+#define AbFileOutputStream_nullOutputStream OutputStream_nullOutputStream
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void AbFileOutputStream_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbFileOutputStream_register(void);
+
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_ABFILEOUTPUTSTREAM_H

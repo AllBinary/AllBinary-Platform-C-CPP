@@ -27,6 +27,7 @@ void WeaponLayerArrayLayerCircularStaticPool_register(void) {
     }
     registered = true;
     java_register_class("WeaponLayerArrayLayerCircularStaticPool", nullptr);
+    java_register_method("WeaponLayerArrayLayerCircularStaticPool", "<new>", (void*) WeaponLayerArrayLayerCircularStaticPool_new);
     java_register_method("WeaponLayerArrayLayerCircularStaticPool", "init", (void*) WeaponLayerArrayLayerCircularStaticPool_initMethod);
     java_register_method("WeaponLayerArrayLayerCircularStaticPool", "getWeaponLayerArrays", (void*) WeaponLayerArrayLayerCircularStaticPool_getWeaponLayerArrays);
     java_register_method("WeaponLayerArrayLayerCircularStaticPool", "getInstanceArray", (void*) WeaponLayerArrayLayerCircularStaticPool_getInstanceArray);

@@ -50,6 +50,15 @@
 #if __has_include("org/allbinary/logic/PrimitiveLongUtil.h")
 #include "org/allbinary/logic/PrimitiveLongUtil.h"
 #endif
+#if __has_include("java/util/PrimitiveLongUtil.h")
+#include "java/util/PrimitiveLongUtil.h"
+#elif __has_include("java/io/PrimitiveLongUtil.h")
+#include "java/io/PrimitiveLongUtil.h"
+#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
+#include "java/lang/reflect/PrimitiveLongUtil.h"
+#elif __has_include("java/net/PrimitiveLongUtil.h")
+#include "java/net/PrimitiveLongUtil.h"
+#endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif
@@ -82,6 +91,15 @@
 #endif
 #if __has_include("org/allbinary/logic/PrimitiveLongUtil.h")
 #include "org/allbinary/logic/PrimitiveLongUtil.h"
+#endif
+#if __has_include("java/util/PrimitiveLongUtil.h")
+#include "java/util/PrimitiveLongUtil.h"
+#elif __has_include("java/io/PrimitiveLongUtil.h")
+#include "java/io/PrimitiveLongUtil.h"
+#elif __has_include("java/lang/reflect/PrimitiveLongUtil.h")
+#include "java/lang/reflect/PrimitiveLongUtil.h"
+#elif __has_include("java/net/PrimitiveLongUtil.h")
+#include "java/net/PrimitiveLongUtil.h"
 #endif
 
 

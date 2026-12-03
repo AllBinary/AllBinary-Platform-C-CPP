@@ -27,6 +27,7 @@ void VectorAnimationUtil_register(void) {
     }
     registered = true;
     java_register_class("VectorAnimationUtil", nullptr);
+    java_register_method("VectorAnimationUtil", "<new>", (void*) VectorAnimationUtil_new);
     java_register_method("VectorAnimationUtil", "toAnimationArrayFromListOfPointListWithPointsPerFrame", (void*) VectorAnimationUtil_toAnimationArrayFromListOfPointListWithPointsPerFrame);
     java_register_method("VectorAnimationUtil", "toAnimationArrayFromListOfPointList", (void*) VectorAnimationUtil_toAnimationArrayFromListOfPointList);
     java_register_method("VectorAnimationUtil", "toFrameArrayFromPointBasicArrayList", (void*) VectorAnimationUtil_toFrameArrayFromPointBasicArrayList);

@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/transition/AnimationListenerInterface.h"
+        #if __has_include("org/allbinary/animation/transition/AnimationListenerInterface.h")
+#include "org/allbinary/animation/transition/AnimationListenerInterface.h"
+#elif __has_include("AnimationListenerInterface.h")
+#include "AnimationListenerInterface.h"
+#endif
 
 
 RunAtEndAnimationListener::RunAtEndAnimationListener(Runnable* runnable){

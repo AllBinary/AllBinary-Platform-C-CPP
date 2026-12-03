@@ -24,6 +24,7 @@ void GameConfigurationPersistanceSingleton_register(void) {
     }
     registered = true;
     java_register_class("GameConfigurationPersistanceSingleton", "KeyValuePersistance");
+    java_register_method("GameConfigurationPersistanceSingleton", "<new>", (void*) GameConfigurationPersistanceSingleton_new);
 }
 
 

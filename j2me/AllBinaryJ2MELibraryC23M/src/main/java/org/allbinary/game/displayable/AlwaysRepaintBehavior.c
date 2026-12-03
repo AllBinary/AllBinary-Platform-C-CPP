@@ -32,6 +32,7 @@ void AlwaysRepaintBehavior_register(void) {
     }
     registered = true;
     java_register_class("AlwaysRepaintBehavior", "RepaintBehavior");
+    java_register_method("AlwaysRepaintBehavior", "<new>", (void*) AlwaysRepaintBehavior_new);
     java_register_method("AlwaysRepaintBehavior", "repaint", (void*) AlwaysRepaintBehavior_repaint);
     java_register_method("AlwaysRepaintBehavior", "onChangeRepaint", (void*) AlwaysRepaintBehavior_onChangeRepaint);
 }

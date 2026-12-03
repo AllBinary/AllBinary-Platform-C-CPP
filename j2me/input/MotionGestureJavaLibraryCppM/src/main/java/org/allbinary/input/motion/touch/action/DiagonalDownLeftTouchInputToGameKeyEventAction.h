@@ -69,6 +69,7 @@ class DiagonalDownLeftTouchInputToGameKeyEventAction: public GameKeyCompleteMoti
 
 private: DiagonalDownLeftTouchInputToGameKeyEventAction();
 
+
 };
 
             

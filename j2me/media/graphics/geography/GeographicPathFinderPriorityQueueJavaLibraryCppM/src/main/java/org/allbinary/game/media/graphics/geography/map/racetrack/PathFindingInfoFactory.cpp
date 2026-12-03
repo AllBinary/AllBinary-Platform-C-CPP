@@ -98,7 +98,6 @@ PathFindingInfoFactory* PathFindingInfoFactory::instance = PathFindingInfoFactor
                         
                         
                         return PathFindingInfoFactory::instance;
-    
 }
 
 
@@ -137,7 +136,6 @@ pathFindingInfo->setPathFinder(this->pathFinder);
                         
                         
                         return pathFindingInfo;
-    
 }
 
 
@@ -175,14 +173,14 @@ this->buildPathFindingNodes(geographicMapInterface, pathFindingInfo, mapArray);
 
 
 
-
+        
                         for (
     int32_t column = 0;column < totalColumns; column++)
         {
 
 
 
-
+        
                         for (
     int32_t row = 0;row < totalRows; row++)
         {

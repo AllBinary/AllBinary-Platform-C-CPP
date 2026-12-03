@@ -43,13 +43,11 @@ typedef struct Tokenizer Tokenizer;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct Features Features;
 typedef struct LogUtil LogUtil;
-#if __has_include("org/allbinary/logic/string/StringUtil.h")
-#include "org/allbinary/logic/string/StringUtil.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLCapabilities OpenGLCapabilities;
 struct OpenGLCapabilities {
@@ -128,3 +126,19 @@ void OpenGLCapabilities_register(void);
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCAPABILITIES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCAPABILITIES_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCAPABILITIES_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
+#include "org/allbinary/logic/string/StringUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLCAPABILITIES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

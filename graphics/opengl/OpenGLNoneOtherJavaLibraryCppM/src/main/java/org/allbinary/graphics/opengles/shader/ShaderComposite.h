@@ -58,12 +58,36 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Shader;
+        #if !__has_include("org/allbinary/graphics/opengles/shader/Shader.h") && __has_include("Shader.h")
+#include "Shader.h"
+#else
+class Shader;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h") && __has_include("ShaderInitializer.h")
+#include "ShaderInitializer.h"
+#else
 class ShaderInitializer;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h") && __has_include("CompositeShaderUpdater.h")
+#include "CompositeShaderUpdater.h"
+#else
 class CompositeShaderUpdater;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h") && __has_include("ModelViewProjection.h")
+#include "ModelViewProjection.h"
+#else
 class ModelViewProjection;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/NullOpenGLTextureProcessor.h") && __has_include("NullOpenGLTextureProcessor.h")
+#include "NullOpenGLTextureProcessor.h"
+#else
 class NullOpenGLTextureProcessor;
+#endif
+#if !__has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h") && __has_include("OpenGLObject3dProcessor.h")
+#include "OpenGLObject3dProcessor.h"
+#else
 class OpenGLObject3dProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

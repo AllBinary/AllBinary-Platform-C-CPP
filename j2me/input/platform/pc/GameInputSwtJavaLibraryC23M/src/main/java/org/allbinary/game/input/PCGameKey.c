@@ -34,7 +34,7 @@ void PCGameKey_register(void) {
 void PCGameKey_init(PCGameKey* this, int32_t keyCode, const char* name) {
     PCGameKey_register();
         Input_init(&this->base, keyCode, name);
-        int32_t id = Input_getId(this);
+        int32_t id = Input_getId((void*) this);
         if (id >= 0) {
             InputFactory_add(InputFactory_getInstance(), id, this);
         }

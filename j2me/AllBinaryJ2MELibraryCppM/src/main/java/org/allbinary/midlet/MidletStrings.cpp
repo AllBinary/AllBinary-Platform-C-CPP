@@ -69,7 +69,6 @@ MidletStrings* MidletStrings::instance = MidletStrings::instance_owner();
                         
                         
                         return MidletStrings::instance;
-    
 }
 
 

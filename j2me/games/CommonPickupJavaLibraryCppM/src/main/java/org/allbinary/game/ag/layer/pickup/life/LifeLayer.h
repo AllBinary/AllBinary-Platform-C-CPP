@@ -73,6 +73,7 @@ public: LifeLayer();
 
     public: void visit(Life* lifeInterface);
 
+
 };
 
             

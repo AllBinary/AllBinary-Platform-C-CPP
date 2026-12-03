@@ -57,4 +57,5 @@ void NumberInSameGroupSequence_staticInit(void);
 void NumberInSameGroupSequence_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_AI_NUMBERINSAMEGROUPSEQUENCE_H

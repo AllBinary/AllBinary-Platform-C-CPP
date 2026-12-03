@@ -65,8 +65,16 @@ class ScaleProperties;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class CustomTextBox2;
+        #if !__has_include("org/allbinary/animation/text/CustomTextBox2.h") && __has_include("CustomTextBox2.h")
+#include "CustomTextBox2.h"
+#else
+class CustomTextBox2;
+#endif
+#if !__has_include("org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h") && __has_include("CustomTextBoxIndexedAnimation.h")
+#include "CustomTextBoxIndexedAnimation.h"
+#else
 class CustomTextBoxIndexedAnimation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

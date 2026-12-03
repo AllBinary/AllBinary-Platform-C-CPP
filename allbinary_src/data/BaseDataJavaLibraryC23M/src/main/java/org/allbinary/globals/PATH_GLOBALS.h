@@ -52,4 +52,5 @@ void PATH_GLOBALS_staticInit(void);
 void PATH_GLOBALS_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GLOBALS_PATH_GLOBALS_H

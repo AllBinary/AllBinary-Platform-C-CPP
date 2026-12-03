@@ -28,6 +28,7 @@ void HashtableUtil_register(void) {
     }
     registered = true;
     java_register_class("HashtableUtil", nullptr);
+    java_register_method("HashtableUtil", "<new>", (void*) HashtableUtil_new);
     java_register_method("HashtableUtil", "putAll", (void*) HashtableUtil_putAll);
     java_register_method("HashtableUtil", "getKeysAsArray", (void*) HashtableUtil_getKeysAsArray);
     java_register_method("HashtableUtil", "getKeysAsList", (void*) HashtableUtil_getKeysAsList);

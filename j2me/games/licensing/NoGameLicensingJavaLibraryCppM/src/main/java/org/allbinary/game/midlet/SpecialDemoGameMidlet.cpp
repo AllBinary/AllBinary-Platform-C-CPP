@@ -58,10 +58,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/midlet/DemoGameMidlet.h"
+        #if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
+#include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#elif __has_include("DemoGameMidlet.h")
+#include "DemoGameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/LicenseLoadingType.h")
 #include "org/allbinary/game/midlet/LicenseLoadingType.h"
+#elif __has_include("LicenseLoadingType.h")
+#include "LicenseLoadingType.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/LicensedDemoSetupFactory.h")
 #include "org/allbinary/game/midlet/LicensedDemoSetupFactory.h"
+#elif __has_include("LicensedDemoSetupFactory.h")
+#include "LicensedDemoSetupFactory.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/LicenseCheckRunnableFactory.h")
 #include "org/allbinary/game/midlet/LicenseCheckRunnableFactory.h"
+#elif __has_include("LicenseCheckRunnableFactory.h")
+#include "LicenseCheckRunnableFactory.h"
+#endif
 
 
 SpecialDemoGameMidlet::SpecialDemoGameMidlet(ClientInformationFactory* clientInformationFactory, LicenseLoadingType* licenseLoadingType, LicensedDemoSetupFactory* demoSetupFactory, LicenseCheckRunnableFactory* licenseCheckRunnableFactory) : DemoGameMidlet(clientInformationFactory){

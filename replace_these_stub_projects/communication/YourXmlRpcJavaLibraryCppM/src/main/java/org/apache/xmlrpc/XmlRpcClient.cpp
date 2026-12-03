@@ -61,7 +61,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/apache/xmlrpc/XmlRpcHandler.h"
+        #if __has_include("org/apache/xmlrpc/XmlRpcHandler.h")
+#include "org/apache/xmlrpc/XmlRpcHandler.h"
+#elif __has_include("XmlRpcHandler.h")
+#include "XmlRpcHandler.h"
+#endif
 
 
 XmlRpcClient::XmlRpcClient(std::string url){
@@ -78,7 +82,6 @@ this->url= new URL(url);
                         
                         
                         return this->url;
-    
 }
 
 
@@ -96,13 +99,12 @@ this->url= new URL(url);
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 
                 //@Throws(XmlRpcException.constructor, IOException.constructor)
             
-    auto XmlRpcClient::execute(std::string method, BasicArrayList* params, CryptInterface* cryptInterface) -> Object*{
+    auto XmlRpcClient::executeWithCrypt(std::string method, BasicArrayList* params, CryptInterface* cryptInterface) -> Object*{
 
 
 
@@ -110,7 +112,6 @@ this->url= new URL(url);
                         
                         
                         return JavaBoxes::toObject(NullUtil::getInstance()->NULL_OBJECT);
-    
 }
 
 

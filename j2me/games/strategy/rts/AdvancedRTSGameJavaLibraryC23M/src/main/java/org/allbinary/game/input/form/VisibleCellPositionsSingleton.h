@@ -39,11 +39,12 @@ typedef struct ScrollMapEventListenerInterface ScrollMapEventListenerInterface;
 typedef struct NullUtil NullUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventStrings EventStrings;
-#if __has_include("javax/microedition/lcdui/game/SimpleTiledLayer.h")
-#include "javax/microedition/lcdui/game/SimpleTiledLayer.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
 #include "org/allbinary/layer/event/ScrollMapEventListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VisibleCellPositionsSingleton VisibleCellPositionsSingleton;
 struct VisibleCellPositionsSingleton {
@@ -98,8 +99,22 @@ void VisibleCellPositionsSingleton_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VisibleCellPositionsSingleton_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_VISIBLECELLPOSITIONSSINGLETON_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_FORM_VISIBLECELLPOSITIONSSINGLETON_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_FORM_VISIBLECELLPOSITIONSSINGLETON_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
+#include "org/allbinary/layer/event/ScrollMapEventListenerInterface.h"
+
 #if __has_include("javax/microedition/lcdui/game/SimpleTiledLayer.h")
 #include "javax/microedition/lcdui/game/SimpleTiledLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_FORM_VISIBLECELLPOSITIONSSINGLETON_H
+#if __has_include("javax/microedition/lcdui/game/SimpleTiledLayer.h")
+#include "javax/microedition/lcdui/game/SimpleTiledLayer.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_INPUT_FORM_VISIBLECELLPOSITIONSSINGLETON_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

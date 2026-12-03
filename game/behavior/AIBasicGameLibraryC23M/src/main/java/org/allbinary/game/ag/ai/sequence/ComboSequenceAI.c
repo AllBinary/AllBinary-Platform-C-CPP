@@ -43,10 +43,10 @@ ComboSequenceAI* ComboSequenceAI_new(ArtificialIntelligenceInterface** artificia
 
 // throws Exception
 void ComboSequenceAI_processAI(ComboSequenceAI* this, AllBinaryLayerManager* allBinaryLayerManager) {
-        ArtificialIntelligenceInterface** artificialIntelligenceInterfaceArray = ArrayAI_getArtificialIntelligenceInterface(this);
+        ArtificialIntelligenceInterface** artificialIntelligenceInterfaceArray = ArrayAI_getArtificialIntelligenceInterface((void*) this);
         int32_t size = java_array_length(artificialIntelligenceInterfaceArray);
         for (int32_t index = 0; index < size; index++) {
-            SequenceAI_setIndex(this, index);
+            SequenceAI_setIndex((void*) this, index);
             SequenceAI_processAI((&this->base), allBinaryLayerManager);
         }
 }

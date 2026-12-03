@@ -115,7 +115,6 @@ this->sound= sound;
                         
                         
                         return this->sound;
-    
 }
 
 
@@ -135,7 +134,6 @@ this->allBinaryGameLayerManagerP= allBinaryGameLayerManager;
                         
                         
                         return this->connectedWaypointList;
-    
 }
 
 
@@ -207,7 +205,6 @@ ForcedLogUtil::log(EventStrings::getInstance()->PERFORMANCE_MESSAGE, this);
                         
                         
                         return 0;
-    
 }
 
 

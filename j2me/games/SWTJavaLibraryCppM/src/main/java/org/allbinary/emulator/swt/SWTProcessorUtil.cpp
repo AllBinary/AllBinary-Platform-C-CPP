@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/emulator/swt/SWTProcessor.h"
+        #if __has_include("org/allbinary/emulator/swt/SWTProcessor.h")
+#include "org/allbinary/emulator/swt/SWTProcessor.h"
+#elif __has_include("SWTProcessor.h")
+#include "SWTProcessor.h"
+#endif
 
 
 SWTProcessorUtil::SWTProcessorUtil() : swtProcessor(SWTProcessor::getInstance()) {
@@ -70,7 +74,6 @@ SWTProcessorUtil* SWTProcessorUtil::instance = SWTProcessorUtil::instance_owner(
                         
                         
                         return SWTProcessorUtil::instance;
-    
 }
 
 

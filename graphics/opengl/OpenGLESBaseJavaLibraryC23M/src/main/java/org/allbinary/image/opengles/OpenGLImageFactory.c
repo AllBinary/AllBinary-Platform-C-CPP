@@ -24,6 +24,7 @@ void OpenGLImageFactory_register(void) {
     }
     registered = true;
     java_register_class("OpenGLImageFactory", nullptr);
+    java_register_method("OpenGLImageFactory", "<new>", (void*) OpenGLImageFactory_new);
     java_register_method("OpenGLImageFactory", "getInstance", (void*) OpenGLImageFactory_getInstance);
 }
 

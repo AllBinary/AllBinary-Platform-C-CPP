@@ -45,4 +45,5 @@ void GameInfoCopyFactory_staticInit(void);
 void GameInfoCopyFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_GAMEINFOCOPYFACTORY_H

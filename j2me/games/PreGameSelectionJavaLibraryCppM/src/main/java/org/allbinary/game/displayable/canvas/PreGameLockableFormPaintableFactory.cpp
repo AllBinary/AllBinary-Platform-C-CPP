@@ -66,7 +66,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h")
+#include "org/allbinary/game/displayable/canvas/PreGameLockablePaintable.h"
+#elif __has_include("PreGameLockablePaintable.h")
+#include "PreGameLockablePaintable.h"
+#endif
 
 
 PreGameLockableFormPaintableFactory::PreGameLockableFormPaintableFactory(int32_t lockedIndex){
@@ -85,7 +89,6 @@ this->lockedIndex= lockedIndex;
                         
                         
                         return new PreGameLockablePaintable(dynamic_cast<ScrollCurrentSelectionForm*>(paintableForm), this->lockedIndex);
-    
 }
 
 

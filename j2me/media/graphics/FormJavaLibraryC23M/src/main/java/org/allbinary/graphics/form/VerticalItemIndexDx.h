@@ -29,9 +29,6 @@ typedef struct ItemIndexDx ItemIndexDx;
 typedef struct ScrollCurrentSelectionForm ScrollCurrentSelectionForm;
 typedef struct ABCustomItem ABCustomItem;
 #include "org/allbinary/graphics/form/ItemIndexDx.h"
-#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
-#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
-#endif
 
 typedef struct VerticalItemIndexDx VerticalItemIndexDx;
 struct VerticalItemIndexDx {
@@ -54,6 +51,10 @@ int32_t VerticalItemIndexDx_getDx(VerticalItemIndexDx* this, int32_t index, ABCu
 void VerticalItemIndexDx_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VerticalItemIndexDx_register(void);
+
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
+#include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_VERTICALITEMINDEXDX_H

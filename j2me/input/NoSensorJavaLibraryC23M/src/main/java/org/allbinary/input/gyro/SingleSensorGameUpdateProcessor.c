@@ -21,6 +21,7 @@ void SingleSensorGameUpdateProcessor_register(void) {
     }
     registered = true;
     java_register_class("SingleSensorGameUpdateProcessor", "SensorGameUpdateProcessor");
+    java_register_method("SingleSensorGameUpdateProcessor", "<new>", (void*) SingleSensorGameUpdateProcessor_new);
     java_register_method("SingleSensorGameUpdateProcessor", "process", (void*) SingleSensorGameUpdateProcessor_process);
     java_register_method("SingleSensorGameUpdateProcessor", "sendNotifications", (void*) SingleSensorGameUpdateProcessor_sendNotifications);
 }

@@ -109,7 +109,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/layer/unit/IMAGE_CACHE.h")
+#include "org/allbinary/game/layer/unit/IMAGE_CACHE.h"
+#elif __has_include("IMAGE_CACHE.h")
+#include "IMAGE_CACHE.h"
+#endif
+
 std::vector<ABCustomItem*> UnitItemArrayFactory::ITEMS = CustomItemUtil::getInstance()->CUSTOM_ITEM_ARRAY;
 
 UnitItemArrayFactory::UnitItemArrayFactory(std::vector<BasicGameResources*> resources) : commonSeps(CommonSeps::getInstance()), basicColor(BasicColorFactory::getInstance()->WHITE){
@@ -143,7 +148,6 @@ this->resources= resources;
                         
                         
                         return this->createNamedFlagItem(flagResources, name, layerInterfaceFactoryInterface);;
-    
 }
 
 
@@ -169,7 +173,6 @@ this->resources= resources;
                         
                         
                         return item;
-    
 }
 
 
@@ -183,7 +186,6 @@ this->resources= resources;
                         
                         
                         return UnitItemArrayFactory::ITEMS;
-    
 }
 
 
@@ -195,7 +197,6 @@ this->resources= resources;
                         
                         
                         return this->resources;
-    
 }
 
 
@@ -203,7 +204,7 @@ this->resources= resources;
 
 
 
-
+        
                         for (
     int32_t index = this->resources.size() -1;index >= 0; index--)
         {
@@ -218,7 +219,6 @@ this->resources= resources;
                         
                         
                         return index;
-    
 
                                     }
                                 
@@ -231,7 +231,6 @@ this->resources= resources;
                         
                         
                         return  -1;
-    
 }
 
 

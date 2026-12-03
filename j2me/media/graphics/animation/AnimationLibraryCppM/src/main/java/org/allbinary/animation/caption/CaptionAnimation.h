@@ -83,6 +83,7 @@ public: CaptionAnimation(Animation* animationInterface, Animation* overlayAnimat
 
     public: void paintThreedXYZ(Graphics* graphics, int32_t x, int32_t y, int32_t z);
 
+
 };
 
             

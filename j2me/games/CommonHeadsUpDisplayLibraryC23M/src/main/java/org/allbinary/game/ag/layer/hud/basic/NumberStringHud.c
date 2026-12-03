@@ -127,7 +127,7 @@ void NumberStringHud_paintXY(NumberStringHud* this, Graphics* graphics, int32_t 
         int32_t len = java_array_length(this->PREPEND_STRING);
         uint16_t* charArray2 = this->valueString;
         int32_t len2 = this->valueTotalDigits;
-        BasicColorSetUtil_setBasicColorP(this->base.basicSetColorUtil, graphics, BasicHud_getBasicColorP(this));
+        BasicColorSetUtil_setBasicColorP(this->base.basicSetColorUtil, graphics, BasicHud_getBasicColorP((void*) this));
         Graphics_drawChars(graphics, charArray, 0, len, x, y, 0);
         Graphics_drawChars(graphics, charArray2, 0, len2, x - this->offset, y, 0);
 }

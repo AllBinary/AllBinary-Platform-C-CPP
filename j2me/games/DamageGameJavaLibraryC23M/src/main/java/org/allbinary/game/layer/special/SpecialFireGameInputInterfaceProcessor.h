@@ -65,4 +65,5 @@ void SpecialFireGameInputInterfaceProcessor_staticInit(void);
 void SpecialFireGameInputInterfaceProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALFIREGAMEINPUTINTERFACEPROCESSOR_H

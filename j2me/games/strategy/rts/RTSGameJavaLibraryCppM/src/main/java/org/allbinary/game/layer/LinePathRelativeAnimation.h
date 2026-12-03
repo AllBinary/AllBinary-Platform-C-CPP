@@ -72,6 +72,7 @@ class LinePathRelativeAnimation: public LinePathAnimation {
         
     public: void paint(Graphics* graphics, GPoint* point, GPoint* nextPoint, Layer* tiledLayer);
 
+
 };
 
             

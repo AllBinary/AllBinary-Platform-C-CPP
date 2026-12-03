@@ -74,8 +74,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/scroller/BasePatrolAI.h")
+#include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+#elif __has_include("BasePatrolAI.h")
+#include "BasePatrolAI.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/scroller/PacePatrolAI.h")
 #include "org/allbinary/game/ag/ai/scroller/PacePatrolAI.h"
+#elif __has_include("PacePatrolAI.h")
+#include "PacePatrolAI.h"
+#endif
 
 
 PacePatrolAIFactory::PacePatrolAIFactory() {
@@ -93,7 +101,6 @@ hashtable->put(BasePatrolAI::MAX_DISTANCE, SmallIntegerSingletonFactory::getInst
                         
                         
                         return new PacePatrolAI(hashtable, ownerLayerInterface, gameInput);
-    
 }
 
 

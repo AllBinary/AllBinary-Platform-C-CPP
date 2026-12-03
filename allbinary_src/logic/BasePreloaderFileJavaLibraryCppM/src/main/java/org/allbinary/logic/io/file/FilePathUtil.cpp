@@ -60,7 +60,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/io/file/FilePathData.h"
+        #if __has_include("org/allbinary/logic/io/file/FilePathData.h")
+#include "org/allbinary/logic/io/file/FilePathData.h"
+#elif __has_include("FilePathData.h")
+#include "FilePathData.h"
+#endif
 //Used to correct user input for paths
 
 FilePathUtil::FilePathUtil(){
@@ -78,7 +82,7 @@ FilePathUtil::FilePathUtil(){
     FilePathData* filePathData = FilePathData::getInstance();;
     
 
-                        if(stringValidationUtil->isEmpty(path))
+                        if(JavaString::isEmpty(stringValidationUtil, path))
                         
                                     {
                                     
@@ -88,7 +92,6 @@ FilePathUtil::FilePathUtil(){
                         
                         
                         return filePathData->PATH_START;
-    
 
                                     }
                                 
@@ -101,7 +104,6 @@ path= JavaString::replace(path, abPathData->SEPARATORCHAR, filePathData->SEPARAT
                         
                         
                         return path;
-    
 }
 
 

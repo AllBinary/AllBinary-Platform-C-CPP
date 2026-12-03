@@ -57,4 +57,5 @@ void BaseMenuBehavior_staticInit(void);
 void BaseMenuBehavior_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASEMENUBEHAVIOR_H

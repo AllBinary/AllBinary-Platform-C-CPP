@@ -210,11 +210,11 @@ void TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_initMethod(Tou
 
 // throws Exception
 void TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_initImageCache(TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory* this, ImageCache* imageCache, int32_t level) {
-        if (BaseResourceAnimationInterfaceFactoryInterfaceFactory_isInitialized(this)) {
+        if (BaseResourceAnimationInterfaceFactoryInterfaceFactory_isInitialized((void*) this)) {
             return;
         }
         int32_t portion = 140;
-        const char* loadingString = java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), BaseResourceAnimationInterfaceFactoryInterfaceFactory_toString(this)), " Loading: "));
+        const char* loadingString = java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), BaseResourceAnimationInterfaceFactoryInterfaceFactory_toString((void*) this)), " Loading: "));
         int32_t index = 0;
         ProgressCanvas* progressCanvas = ProgressCanvasFactory_getInstance();
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
@@ -244,44 +244,44 @@ void TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory_initImageCache
         ImageCompleteUtil* imageCompleteUtil = ImageCompleteUtil_getInstance();
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonBlankResourceImage, touchButtonBlankResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonBlankResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonBlankResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonBlankResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonBlankResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonBlankResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonBlankResource->HINT, nullAnimationFactory);
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonGenericActionResourceImage, touchButtonGenericActionResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonGenericActionResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonGenericActionResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonGenericActionResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonGenericActionResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonGenericActionResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonGenericActionResource->HINT, nullAnimationFactory);
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonStartResourceImage, touchButtonStartResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonStartResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStartResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonStartResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStartResourceImage, AnimationBehaviorFactory_getInstance()));
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonUpResourceImage, touchButtonUpResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonUpResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonUpResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonUpResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonUpResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonUpResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonUpResource->HINT, nullAnimationFactory);
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonDownResourceImage, touchButtonDownResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonDownResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonDownResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonDownResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonDownResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonDownResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonDownResource->HINT, nullAnimationFactory);
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonTurnLeftResourceImage, touchButtonTurnLeftResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonTurnLeftResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonTurnLeftResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonTurnLeftResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonTurnLeftResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonTurnLeftResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonTurnLeftResource->HINT, nullAnimationFactory);
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonTurnRightResourceImage, touchButtonTurnRightResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonTurnRightResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonTurnRightResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonTurnRightResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonTurnRightResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonTurnRightResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonTurnRightResource->HINT, nullAnimationFactory);
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonStrafeLeftResourceImage, touchButtonStrafeLeftResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonStrafeLeftResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStrafeLeftResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonStrafeLeftResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonStrafeLeftResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStrafeLeftResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonStrafeLeftResource->HINT, nullAnimationFactory);
         ProgressCanvas_addPortion(progressCanvas, portion, loadingString, index++);
         ImageCompleteUtil_waitForImage(imageCompleteUtil, touchButtonStrafeRightResourceImage, touchButtonStrafeRightResource->RESOURCE);
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonStrafeRightResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStrafeRightResourceImage, AnimationBehaviorFactory_getInstance()));
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonStrafeRightResource->HINT, nullAnimationFactory);
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonStrafeRightResource->RESOURCE, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStrafeRightResourceImage, AnimationBehaviorFactory_getInstance()));
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonStrafeRightResource->HINT, nullAnimationFactory);
         if (GenericOperatingSystem_isOverScan(OperatingSystemFactory_getOperatingSystemInstance(OperatingSystemFactory_getInstance()))) {
             Image* touchButtonStartHintResource = ImageCache_getWithKey(imageCache, TouchButtonStartResource_getInstance()->HINT);
-            BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonStartResource->HINT, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStartHintResource, AnimationBehaviorFactory_getInstance()));
+            BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonStartResource->HINT, OneRowSpriteIndexedAnimationFactory_createFactory(touchButtonStartHintResource, AnimationBehaviorFactory_getInstance()));
         } else {
-            BaseResourceAnimationInterfaceFactoryInterfaceFactory_add(this, touchButtonStartResource->HINT, nullAnimationFactory);
+            BaseResourceAnimationInterfaceFactoryInterfaceFactory_add((void*) this, touchButtonStartResource->HINT, nullAnimationFactory);
         }
         BaseResourceAnimationInterfaceFactoryInterfaceFactory_initMethod((&this->base), level);
 }

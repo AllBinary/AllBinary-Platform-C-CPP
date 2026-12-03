@@ -39,4 +39,5 @@ static inline void PingInfoCompositeInterface_setPingInfo(void* this, bool show)
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_MULTIPLAYER_CLIENT_PINGINFOCOMPOSITEINTERFACE_H

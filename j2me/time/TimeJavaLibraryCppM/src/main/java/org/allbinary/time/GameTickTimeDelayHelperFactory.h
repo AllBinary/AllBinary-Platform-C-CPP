@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameTickTimeDelayHelper;
+        #if !__has_include("org/allbinary/time/GameTickTimeDelayHelper.h") && __has_include("GameTickTimeDelayHelper.h")
+#include "GameTickTimeDelayHelper.h"
+#else
+class GameTickTimeDelayHelper;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

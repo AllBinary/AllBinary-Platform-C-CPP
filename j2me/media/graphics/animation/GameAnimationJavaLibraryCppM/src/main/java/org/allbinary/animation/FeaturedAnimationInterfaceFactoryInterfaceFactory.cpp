@@ -87,10 +87,26 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#elif __has_include("ProceduralAnimationInterfaceFactoryInterface.h")
+#include "ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#elif __has_include("AnimationInterfaceFactoryInterface.h")
+#include "AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"
+#elif __has_include("BasicAnimationInterfaceFactoryInterface.h")
+#include "BasicAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
+#elif __has_include("NullAnimationFactory.h")
+#include "NullAnimationFactory.h"
+#endif
 
 auto FeaturedAnimationInterfaceFactoryInterfaceFactory::INSTANCE_owner() -> FeaturedAnimationInterfaceFactoryInterfaceFactory* { static std::unique_ptr<FeaturedAnimationInterfaceFactoryInterfaceFactory> value(new FeaturedAnimationInterfaceFactoryInterfaceFactory()); return value.get(); }
 FeaturedAnimationInterfaceFactoryInterfaceFactory* FeaturedAnimationInterfaceFactoryInterfaceFactory::INSTANCE = FeaturedAnimationInterfaceFactoryInterfaceFactory::INSTANCE_owner();
@@ -107,7 +123,6 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
                         
                         
                         return FeaturedAnimationInterfaceFactoryInterfaceFactory::INSTANCE;
-    
 }
 
 
@@ -121,7 +136,6 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
                         
                         
                         return this->getRectangleXY(resource, 0, 0);;
-    
 }
 
 
@@ -143,7 +157,7 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -158,7 +172,7 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
     Rectangle* rectangle = featureInterface->getRectangle(resource);;
     
 
-                        if(rectangle != RectangleFactory::SINGLETON)
+                        if((dynamic_cast<const void*>(rectangle) != dynamic_cast<const void*>(RectangleFactory::SINGLETON)))
                         
                                     {
                                     
@@ -168,7 +182,6 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
                         
                         
                         return new Rectangle(pointFactory->createXY(x, y), ((rectangle->getWidth() *scale)>>1), ((rectangle->getHeight() *scale)>>1));
-    
 
                                     }
                                 
@@ -195,7 +208,6 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
                         
                         
                         return dynamic_cast<ProceduralAnimationInterfaceFactoryInterface*>(this->getBasicAnimationInterfaceFactoryInstance(resource));
-    
 }
 
 
@@ -209,7 +221,6 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
                         
                         
                         return dynamic_cast<AnimationInterfaceFactoryInterface*>(this->getBasicAnimationInterfaceFactoryInstance(resource));
-    
 }
 
 
@@ -234,7 +245,7 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -249,7 +260,7 @@ featureInterface= dynamic_cast<FeatureResourceAnimationInterfaceFactoryInterface
 animationInterfaceFactoryInterface= featureInterface->getBasicAnimationInterfaceFactoryInstance(resource);
     
 
-                        if(animationInterfaceFactoryInterface != NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY)
+                        if((dynamic_cast<const void*>(animationInterfaceFactoryInterface) != dynamic_cast<const void*>(NullAnimationFactory::NULL_NOT_FOR_USE_ANIMATION_FACTORY)))
                         
                                     {
                                     
@@ -259,7 +270,6 @@ animationInterfaceFactoryInterface= featureInterface->getBasicAnimationInterface
                         
                         
                         return animationInterfaceFactoryInterface;
-    
 
                                     }
                                 
@@ -306,7 +316,7 @@ stringBuffer->append(FOR_FACTORIES);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size2; index++)
         {
@@ -323,7 +333,7 @@ stringBuffer->append(resource);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -363,7 +373,7 @@ stringBuffer->append(RESOURCES_LABEL);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

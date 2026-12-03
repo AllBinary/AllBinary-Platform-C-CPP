@@ -70,6 +70,7 @@ public: ScrollOverAtEndAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameIn
             
     public: void processAI(AllBinaryLayerManager* allBinaryLayerManager);
 
+
 };
 
             

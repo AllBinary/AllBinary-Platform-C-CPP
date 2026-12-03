@@ -55,4 +55,5 @@ void AnimationInterfaceFactoryInterfaceComposite_staticInit(void);
 void AnimationInterfaceFactoryInterfaceComposite_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACEFACTORYINTERFACECOMPOSITE_H

@@ -54,6 +54,7 @@ void HighScoresPaintable_register(void) {
     }
     registered = true;
     java_register_class("HighScoresPaintable", "Paintable");
+    java_register_method("HighScoresPaintable", "<new>", (void*) HighScoresPaintable_new);
     java_register_method("HighScoresPaintable", "updateMeasurement", (void*) HighScoresPaintable_updateMeasurement);
     java_register_method("HighScoresPaintable", "onEvent", (void*) HighScoresPaintable_onEvent);
     java_register_method("HighScoresPaintable", "paint", (void*) HighScoresPaintable_paint);

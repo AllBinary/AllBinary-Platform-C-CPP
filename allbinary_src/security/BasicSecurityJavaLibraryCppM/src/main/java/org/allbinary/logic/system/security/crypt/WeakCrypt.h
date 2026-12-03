@@ -62,7 +62,11 @@ class CommonStrings;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DatabaseEncoder;
+        #if !__has_include("org/allbinary/logic/system/security/crypt/DatabaseEncoder.h") && __has_include("DatabaseEncoder.h")
+#include "DatabaseEncoder.h"
+#else
+class DatabaseEncoder;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

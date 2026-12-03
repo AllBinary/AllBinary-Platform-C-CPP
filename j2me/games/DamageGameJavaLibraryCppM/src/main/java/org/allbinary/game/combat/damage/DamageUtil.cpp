@@ -68,7 +68,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/damage/DamageableInterface.h"
+        #if __has_include("org/allbinary/game/combat/damage/DamageableInterface.h")
+#include "org/allbinary/game/combat/damage/DamageableInterface.h"
+#elif __has_include("DamageableInterface.h")
+#include "DamageableInterface.h"
+#endif
 
 auto DamageUtil::instance_owner() -> DamageUtil* { static std::unique_ptr<DamageUtil> value(new DamageUtil()); return value.get(); }
 DamageUtil* DamageUtil::instance = DamageUtil::instance_owner();
@@ -81,7 +85,6 @@ DamageUtil* DamageUtil::instance = DamageUtil::instance_owner();
                         
                         
                         return DamageUtil::instance;
-    
 }
 
 

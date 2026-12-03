@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+        #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
+#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+#elif __has_include("ArtificialIntelligenceInterface.h")
+#include "ArtificialIntelligenceInterface.h"
+#endif
 
 //Interface - declared in the header
 

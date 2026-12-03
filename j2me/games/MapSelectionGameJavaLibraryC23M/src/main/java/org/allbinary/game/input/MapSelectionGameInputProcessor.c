@@ -212,25 +212,6 @@
 #endif
 
 
-typedef struct MapSelectionRunnable MapSelectionRunnable;
-struct MapSelectionRunnable {
-    ABRunnable base;
-    MapSelectionGameInputProcessor* inputProcessor;
-};
-
-
-MapSelectionRunnable* MapSelectionRunnable_new(MapSelectionGameInputProcessor* inputProcessor);
-    
-void MapSelectionRunnable_init(MapSelectionRunnable* this, MapSelectionGameInputProcessor* inputProcessor);
-    
-void MapSelectionRunnable_run(MapSelectionRunnable* this);
-#define MapSelectionRunnable_new1 MapSelectionRunnable_new
-#define MapSelectionRunnable_init1 MapSelectionRunnable_init
-// Runs the Java static initialization of the class once. Reads of its static fields call it first.
-void MapSelectionRunnable_staticInit(void);
-// Registers the class, its superclass, and its methods for the interface calls (java_register_method)
-void MapSelectionRunnable_register(void);
-
 
 
 
@@ -270,7 +251,7 @@ static void MapSelectionGameInputProcessor_initFields(MapSelectionGameInputProce
     this->inputTimeHelper = TimeDelayHelper_new(650);
     
     
-    this->abRunnable = MapSelectionRunnable_new(this);
+    this->abRunnable = JAVA_WITH_OUTER(this, MapSelectionRunnable_new, this);
 }
 
 
@@ -374,6 +355,7 @@ static void MapSelectionRunnable_initFields(MapSelectionRunnable* this) {
 
     void MapSelectionRunnable_init(MapSelectionRunnable* this, MapSelectionGameInputProcessor* inputProcessor) {
     MapSelectionRunnable_register();
+    this->outer_this = java_outer_take();
     ABRunnable_init(&this->base);
         MapSelectionRunnable_initFields(this);
             this->inputProcessor = inputProcessor;

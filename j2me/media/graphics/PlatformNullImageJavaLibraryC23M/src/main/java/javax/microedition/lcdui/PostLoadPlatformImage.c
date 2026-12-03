@@ -22,6 +22,7 @@ void PostLoadPlatformImage_register(void) {
     }
     registered = true;
     java_register_class("PostLoadPlatformImage", "PlatformImage");
+    java_register_method("PostLoadPlatformImage", "<new>", (void*) PostLoadPlatformImage_new);
 }
 
 void PostLoadPlatformImage_init(PostLoadPlatformImage* this) {

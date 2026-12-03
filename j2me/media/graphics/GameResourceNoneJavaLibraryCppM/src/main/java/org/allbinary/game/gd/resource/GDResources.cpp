@@ -74,7 +74,6 @@ GDResources* GDResources::instance = GDResources::instance_owner();
                         
                         
                         return GDResources::instance;
-    
 }
 
 

@@ -63,8 +63,16 @@ class AllBinaryLayer;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PartInterface;
+        #if !__has_include("org/allbinary/game/part/PartInterface.h") && __has_include("PartInterface.h")
+#include "PartInterface.h"
+#else
+class PartInterface;
+#endif
+#if !__has_include("org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h") && __has_include("CountedLayerInterfaceFactoryPart.h")
+#include "CountedLayerInterfaceFactoryPart.h"
+#else
 class CountedLayerInterfaceFactoryPart;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchScreenType.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchScreenType.h")
+#include "org/allbinary/input/motion/button/TouchScreenType.h"
+#elif __has_include("TouchScreenType.h")
+#include "TouchScreenType.h"
+#endif
 
 
 TouchScreenTypesFactory::TouchScreenTypesFactory() : FINGER(new TouchScreenType("Finger")), NOTOUCH(new TouchScreenType("No Touch")), STYLUS(new TouchScreenType("Stylus")), UNDEFINED(new TouchScreenType("Undefined")) {
@@ -70,7 +74,6 @@ TouchScreenTypesFactory* TouchScreenTypesFactory::instance = TouchScreenTypesFac
                         
                         
                         return TouchScreenTypesFactory::instance;
-    
 }
 
 

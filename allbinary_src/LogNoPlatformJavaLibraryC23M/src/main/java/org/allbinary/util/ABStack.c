@@ -18,6 +18,7 @@ void ABStack_register(void) {
     }
     registered = true;
     java_register_class("ABStack", "Stack");
+    java_register_method("ABStack", "<new>", (void*) ABStack_new);
 }
 
 void ABStack_init(ABStack* this) {

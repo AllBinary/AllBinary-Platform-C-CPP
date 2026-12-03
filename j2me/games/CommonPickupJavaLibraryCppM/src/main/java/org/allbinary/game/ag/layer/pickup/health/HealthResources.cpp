@@ -70,7 +70,6 @@ HealthResources::HealthResources(){
                         
                         
                         return HealthResources::SINGLETON;
-    
 }
 
 

@@ -31,9 +31,6 @@ typedef struct GL10 GL10;
 typedef struct NullUtil NullUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CommonSeps CommonSeps;
-#if __has_include("org/allbinary/string/CommonSeps.h")
-#include "org/allbinary/string/CommonSeps.h"
-#endif
 #include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
 
 typedef struct CompositeShaderUpdater CompositeShaderUpdater;
@@ -58,6 +55,10 @@ void CompositeShaderUpdater_onSurfaceDestroyed(CompositeShaderUpdater* this, GL1
 void CompositeShaderUpdater_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompositeShaderUpdater_register(void);
+
+#if __has_include("org/allbinary/string/CommonSeps.h")
+#include "org/allbinary/string/CommonSeps.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_COMPOSITESHADERUPDATER_H

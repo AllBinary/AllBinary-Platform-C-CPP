@@ -82,6 +82,7 @@ void BasicTouchInputFactory_register(void) {
     }
     registered = true;
     java_register_class("BasicTouchInputFactory", nullptr);
+    java_register_method("BasicTouchInputFactory", "<new>", (void*) BasicTouchInputFactory_new);
     java_register_method("BasicTouchInputFactory", "init", (void*) BasicTouchInputFactory_initMethod);
     java_register_method("BasicTouchInputFactory", "updateAll", (void*) BasicTouchInputFactory_updateAll);
     java_register_method("BasicTouchInputFactory", "updateAllList", (void*) BasicTouchInputFactory_updateAllList);

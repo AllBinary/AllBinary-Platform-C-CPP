@@ -66,7 +66,6 @@ UnitTechnologySingletonFactory* UnitTechnologySingletonFactory::instance = UnitT
                         
                         
                         return UnitTechnologySingletonFactory::instance;
-    
 }
 
 
@@ -96,7 +95,6 @@ this->setSpeed(0);
                         
                         
                         return this->damage;
-    
 }
 
 
@@ -114,7 +112,6 @@ this->damage= damage;
                         
                         
                         return this->health;
-    
 }
 
 
@@ -132,7 +129,6 @@ this->health= health;
                         
                         
                         return this->reload;
-    
 }
 
 
@@ -150,7 +146,6 @@ this->reload= reload;
                         
                         
                         return this->repair;
-    
 }
 
 
@@ -168,7 +163,6 @@ this->repair= repair;
                         
                         
                         return this->speed;
-    
 }
 
 

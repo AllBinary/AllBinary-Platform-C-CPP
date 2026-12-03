@@ -39,12 +39,19 @@ typedef struct PreLogUtil PreLogUtil;
 typedef struct ImageData ImageData;
 typedef struct SwtImmutableImage SwtImmutableImage;
 typedef struct SwtMutableImage SwtMutableImage;
-#if __has_include("org/allbinary/game/configuration/feature/Features.h")
-#include "org/allbinary/game/configuration/feature/Features.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
+typedef struct org org;
+typedef struct org org;
+typedef struct org org;
+typedef struct org org;
+typedef struct org org;
+typedef struct org org;
+typedef struct org org;
+typedef struct org org;
+typedef struct org org;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 typedef struct Image Image;
 typedef struct Image Image;
 typedef struct Image Image;
@@ -54,9 +61,6 @@ typedef struct Image Image;
 typedef struct Image Image;
 typedef struct Image Image;
 typedef struct Image Image;
-#if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
-#include "org/allbinary/media/image/ImageCopyUtil.h"
-#endif
 
 typedef struct ImageModifierUtil ImageModifierUtil;
 struct ImageModifierUtil {
@@ -93,3 +97,21 @@ void ImageModifierUtil_register(void);
 
 
 #endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEMODIFIERUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_IMAGE_IMAGEMODIFIERUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_IMAGE_IMAGEMODIFIERUTIL_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
+#include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
+#include "org/allbinary/media/image/ImageCopyUtil.h"
+#endif
+
+
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEMODIFIERUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

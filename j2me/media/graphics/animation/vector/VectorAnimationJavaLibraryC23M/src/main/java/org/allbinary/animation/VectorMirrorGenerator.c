@@ -35,6 +35,7 @@ void VectorMirrorGenerator_register(void) {
     }
     registered = true;
     java_register_class("VectorMirrorGenerator", nullptr);
+    java_register_method("VectorMirrorGenerator", "<new>", (void*) VectorMirrorGenerator_new);
     java_register_method("VectorMirrorGenerator", "getInstance@3_1", (void*) VectorMirrorGenerator_getInstance3_1);
     java_register_method("VectorMirrorGenerator", "getInstance@3_2", (void*) VectorMirrorGenerator_getInstance3_2);
 }

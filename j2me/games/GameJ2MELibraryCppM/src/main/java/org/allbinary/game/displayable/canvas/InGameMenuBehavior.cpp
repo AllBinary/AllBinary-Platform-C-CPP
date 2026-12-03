@@ -57,9 +57,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/BaseMenuBehavior.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/BaseMenuBehavior.h")
+#include "org/allbinary/game/displayable/canvas/BaseMenuBehavior.h"
+#elif __has_include("BaseMenuBehavior.h")
+#include "BaseMenuBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasNonBotPaintable.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasNonBotPaintable.h"
+#elif __has_include("GameCanvasNonBotPaintable.h")
+#include "GameCanvasNonBotPaintable.h"
+#endif
 
 
 InGameMenuBehavior::InGameMenuBehavior() {
@@ -75,7 +87,6 @@ InGameMenuBehavior* InGameMenuBehavior::instanceC = InGameMenuBehavior::instance
                         
                         
                         return InGameMenuBehavior::instanceC;
-    
 }
 
 

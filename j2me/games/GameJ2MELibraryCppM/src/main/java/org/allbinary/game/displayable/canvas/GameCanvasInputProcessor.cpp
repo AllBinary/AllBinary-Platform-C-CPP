@@ -101,7 +101,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#elif __has_include("AllBinaryGameCanvas.h")
+#include "AllBinaryGameCanvas.h"
+#endif
 
 
 GameCanvasInputProcessor::GameCanvasInputProcessor(AllBinaryGameCanvas* allBinaryGameCanvas) : logUtil(LogUtil::getInstance()), downGameKeyEventHandler(DownGameKeyEventHandler::getInstance()), upGameKeyEventHandler(UpGameKeyEventHandler::getInstance()), downKeyEventHandler(DownKeyEventHandler::getInstance()), smallIntegerSingletonFactory(SmallIntegerSingletonFactory::getInstance()), inputToGameKeyMapping(PlatformInputMappingFactory::getInstance()->getPersistentInputMappingInstance()->getInputMapping()), NONE(GameKeyFactory::getInstance()->NONE), gameKeyEventFactory(GameKeyEventFactory::getInstance()){
@@ -119,7 +123,7 @@ this->inputToGameKeyMapping->init(this->allBinaryGameCanvas);
     GameKey* gameKey = this->inputToGameKeyMapping->getInstanceForCanvas(this->allBinaryGameCanvas, keyCode);;
     
 
-                        if(gameKey != this->NONE)
+                        if((dynamic_cast<const void*>(gameKey) != dynamic_cast<const void*>(this->NONE)))
                         
                                     {
                                     
@@ -169,7 +173,7 @@ this->removeGameKeyEvent(canvas, keyCode, deviceId, false);
     GameKey* gameKey = this->inputToGameKeyMapping->getInstanceForCanvas(canvas, keyCode);;
     
 
-                        if(gameKey != this->NONE)
+                        if((dynamic_cast<const void*>(gameKey) != dynamic_cast<const void*>(this->NONE)))
                         
                                     {
                                     

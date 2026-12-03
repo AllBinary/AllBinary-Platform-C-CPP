@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/combat/damage/DamageableInterface.h"
+        #if __has_include("org/allbinary/game/combat/damage/DamageableInterface.h")
+#include "org/allbinary/game/combat/damage/DamageableInterface.h"
+#elif __has_include("DamageableInterface.h")
+#include "DamageableInterface.h"
+#endif
 
 
 DamageableBaseBehavior::DamageableBaseBehavior() {
@@ -72,7 +76,6 @@ DamageableBaseBehavior* DamageableBaseBehavior::instance = DamageableBaseBehavio
                         
                         
                         return DamageableBaseBehavior::instance;
-    
 }
 
 
@@ -84,7 +87,6 @@ DamageableBaseBehavior* DamageableBaseBehavior::instance = DamageableBaseBehavio
                         
                         
                         return this->getClass()->getName();;
-    
 }
 
 
@@ -104,7 +106,6 @@ DamageableBaseBehavior* DamageableBaseBehavior::instance = DamageableBaseBehavio
                         
                         
                         return 6000;
-    
 }
 
 

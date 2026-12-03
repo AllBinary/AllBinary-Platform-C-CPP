@@ -67,11 +67,11 @@
 Log::Log(std::string specialMessage, Object* anyType, std::string functionName, Object* exception) : logFormatUtil(LogFormatUtil::getInstance()){
 this->specialMessage= specialMessage;
     
-this->anyType= anyType;
+this->anyType= JavaBoxes::toObject(anyType);
     
 this->functionName= functionName;
     
-this->exception= exception;
+this->exception= JavaBoxes::toObject(exception);
     
 }
 
@@ -84,7 +84,6 @@ this->exception= exception;
                         
                         
                         return this->specialMessage;
-    
 }
 
 
@@ -96,7 +95,6 @@ this->exception= exception;
                         
                         
                         return JavaBoxes::toObject(this->anyType);
-    
 }
 
 
@@ -108,7 +106,6 @@ this->exception= exception;
                         
                         
                         return this->functionName;
-    
 }
 
 
@@ -120,7 +117,6 @@ this->exception= exception;
                         
                         
                         return JavaBoxes::toObject(this->exception);
-    
 }
 
 
@@ -147,7 +143,6 @@ this->exception= exception;
                         
                         
                         return this->logFormatUtil->get(className, this->functionName, this->specialMessage, this->exception);;
-    
 }
 
 

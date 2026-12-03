@@ -65,4 +65,5 @@ void SpecialUpGameInputInterfaceProcessor_staticInit(void);
 void SpecialUpGameInputInterfaceProcessor_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALUPGAMEINPUTINTERFACEPROCESSOR_H

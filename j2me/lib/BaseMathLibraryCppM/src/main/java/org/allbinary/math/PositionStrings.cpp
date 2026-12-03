@@ -78,7 +78,6 @@ PositionStrings* PositionStrings::instance = PositionStrings::instance_owner();
                         
                         
                         return PositionStrings::instance;
-    
 }
 
 

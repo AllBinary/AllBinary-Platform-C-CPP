@@ -37,6 +37,7 @@ void GameConfigurationUtil_register(void) {
     }
     registered = true;
     java_register_class("GameConfigurationUtil", nullptr);
+    java_register_method("GameConfigurationUtil", "<new>", (void*) GameConfigurationUtil_new);
     java_register_method("GameConfigurationUtil", "change", (void*) GameConfigurationUtil_change);
     java_register_method("GameConfigurationUtil", "update", (void*) GameConfigurationUtil_update);
     java_register_method("GameConfigurationUtil", "setDefault", (void*) GameConfigurationUtil_setDefault);
@@ -90,9 +91,9 @@ void GameConfigurationUtil_update(GameConfigurationUtil* this, GameConfiguration
         StringMaker_append(stringBuffer, this->GAUGE_UPDATE);
         StringMaker_append(stringBuffer, GameConfiguration_getName(gameConfiguration));
         StringMaker_append(stringBuffer, this->FROM);
-        StringMaker_appendint(stringBuffer, ((int32_t) Integer_intValue(GameConfiguration_getValue(gameConfiguration))));
+        StringMaker_appendint(stringBuffer, Integer_intValue(GameConfiguration_getValue(gameConfiguration)));
         StringMaker_append(stringBuffer, this->TO);
-        StringMaker_appendint(stringBuffer, ((int32_t) Integer_intValue(value)));
+        StringMaker_appendint(stringBuffer, Integer_intValue(value));
         LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, this->commonStrings->UPDATE);
         GameConfiguration_setValue(gameConfiguration, value);
 }
@@ -106,7 +107,7 @@ void GameConfigurationUtil_setDefault(GameConfigurationUtil* this, GameConfigura
         StringMaker_append(stringBuffer, "Gauge Default: ");
         StringMaker_append(stringBuffer, GameConfiguration_getName(gameConfiguration));
         StringMaker_append(stringBuffer, this->TO);
-        StringMaker_appendint(stringBuffer, ((int32_t) Integer_intValue(GameConfiguration_getDefaultValue(gameConfiguration))));
+        StringMaker_appendint(stringBuffer, Integer_intValue(GameConfiguration_getDefaultValue(gameConfiguration)));
         LogUtil_putF(this->logUtil, java_string_of(stringBuffer), this, "setDefault");
         Gauge_setValue(gauge, Integer_intValue(GameConfiguration_getDefaultValue(gameConfiguration)) - Integer_intValue(GameConfiguration_getMinValue(gameConfiguration)));
         GameConfiguration_setValue(gameConfiguration, GameConfiguration_getDefaultValue(gameConfiguration));

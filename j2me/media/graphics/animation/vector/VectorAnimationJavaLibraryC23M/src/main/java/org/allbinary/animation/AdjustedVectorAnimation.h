@@ -202,4 +202,5 @@ void AdjustedVectorAnimation_staticInit(void);
 void AdjustedVectorAnimation_register(void);
 
 
+
 #endif // ORG_ALLBINARY_ANIMATION_ADJUSTEDVECTORANIMATION_H

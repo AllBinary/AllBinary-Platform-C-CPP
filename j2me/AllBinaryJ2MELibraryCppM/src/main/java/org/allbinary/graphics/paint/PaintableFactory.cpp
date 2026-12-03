@@ -54,8 +54,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/paint/NullPaintable.h"
+        #if __has_include("org/allbinary/graphics/paint/NullPaintable.h")
+#include "org/allbinary/graphics/paint/NullPaintable.h"
+#elif __has_include("NullPaintable.h")
+#include "NullPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"
+#elif __has_include("Paintable.h")
+#include "Paintable.h"
+#endif
 
 
 PaintableFactory::PaintableFactory() {
@@ -69,7 +77,6 @@ PaintableFactory::PaintableFactory() {
                         
                         
                         return NullPaintable::getInstance();;
-    
 }
 
 

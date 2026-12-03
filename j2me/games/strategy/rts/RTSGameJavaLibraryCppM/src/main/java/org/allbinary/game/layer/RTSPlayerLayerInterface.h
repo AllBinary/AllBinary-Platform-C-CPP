@@ -59,7 +59,11 @@ class Sound;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#if !__has_include("org/allbinary/game/layer/PlayerOwnedRTSLayers.h") && __has_include("PlayerOwnedRTSLayers.h")
+#include "PlayerOwnedRTSLayers.h"
+#else
 class PlayerOwnedRTSLayers;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

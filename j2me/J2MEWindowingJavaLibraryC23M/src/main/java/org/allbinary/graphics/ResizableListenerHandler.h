@@ -49,4 +49,5 @@ void ResizableListenerHandler_staticInit(void);
 void ResizableListenerHandler_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GRAPHICS_RESIZABLELISTENERHANDLER_H

@@ -31,6 +31,7 @@ void CommonButtons_register(void) {
     }
     registered = true;
     java_register_class("CommonButtons", nullptr);
+    java_register_method("CommonButtons", "<new>", (void*) CommonButtons_new);
 }
 
 static void CommonButtons_initFields(CommonButtons* this) {

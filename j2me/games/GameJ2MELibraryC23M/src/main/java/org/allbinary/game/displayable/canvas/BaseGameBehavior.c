@@ -52,6 +52,7 @@ void BaseGameBehavior_register(void) {
     }
     registered = true;
     java_register_class("BaseGameBehavior", "DemoGameBehavior");
+    java_register_method("BaseGameBehavior", "<new>", (void*) BaseGameBehavior_new);
     java_register_method("BaseGameBehavior", "init", (void*) BaseGameBehavior_initMethod);
     java_register_method("BaseGameBehavior", "pause", (void*) BaseGameBehavior_pause);
     java_register_method("BaseGameBehavior", "unPause", (void*) BaseGameBehavior_unPause);

@@ -32,6 +32,7 @@ void HighScoreCommands_register(void) {
     }
     registered = true;
     java_register_class("HighScoreCommands", nullptr);
+    java_register_method("HighScoreCommands", "<new>", (void*) HighScoreCommands_new);
 }
 
 static void HighScoreCommands_initFields(HighScoreCommands* this) {

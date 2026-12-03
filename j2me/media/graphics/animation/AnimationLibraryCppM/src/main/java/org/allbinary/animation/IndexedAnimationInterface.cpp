@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/SequentialAnimationInterface.h"
+        #if __has_include("org/allbinary/animation/SequentialAnimationInterface.h")
+#include "org/allbinary/animation/SequentialAnimationInterface.h"
+#elif __has_include("SequentialAnimationInterface.h")
+#include "SequentialAnimationInterface.h"
+#endif
 
 //Interface - declared in the header
 

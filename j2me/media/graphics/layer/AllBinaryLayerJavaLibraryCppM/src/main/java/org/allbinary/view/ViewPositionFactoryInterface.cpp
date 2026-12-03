@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/view/ViewPositionBase.h"
+        #if __has_include("org/allbinary/view/ViewPositionBase.h")
+#include "org/allbinary/view/ViewPositionBase.h"
+#elif __has_include("ViewPositionBase.h")
+#include "ViewPositionBase.h"
+#endif
 
 //Interface - declared in the header
 

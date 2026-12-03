@@ -45,22 +45,7 @@ typedef struct EventStrings EventStrings;
 typedef struct CommonStrings CommonStrings;
 typedef struct TimeDelayHelper TimeDelayHelper;
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
-#if __has_include("org/allbinary/game/input/mapping/InputMappingInterface.h")
-#include "org/allbinary/game/input/mapping/InputMappingInterface.h"
-#endif
 #include "org/allbinary/graphics/paint/ProcessPaintable.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h")
-#include "org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h"
-#endif
 
 typedef struct TouchButtonsPaintableComposite TouchButtonsPaintableComposite;
 struct TouchButtonsPaintableComposite {
@@ -103,6 +88,22 @@ void TouchButtonsPaintableComposite_process(TouchButtonsPaintableComposite* this
 void TouchButtonsPaintableComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchButtonsPaintableComposite_register(void);
+
+#if __has_include("org/allbinary/game/input/mapping/InputMappingInterface.h")
+#include "org/allbinary/game/input/mapping/InputMappingInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h")
+#include "org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONSPAINTABLECOMPOSITE_H

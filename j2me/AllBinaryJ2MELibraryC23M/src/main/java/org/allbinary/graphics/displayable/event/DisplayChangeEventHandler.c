@@ -27,6 +27,7 @@ void DisplayChangeEventHandler_register(void) {
     }
     registered = true;
     java_register_class("DisplayChangeEventHandler", "BasicEventHandler");
+    java_register_method("DisplayChangeEventHandler", "<new>", (void*) DisplayChangeEventHandler_new);
     java_register_method("DisplayChangeEventHandler", "process", (void*) DisplayChangeEventHandler_process);
 }
 

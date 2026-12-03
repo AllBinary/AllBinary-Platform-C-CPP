@@ -27,6 +27,7 @@ void LayerDistanceUtil_register(void) {
     }
     registered = true;
     java_register_class("LayerDistanceUtil", nullptr);
+    java_register_method("LayerDistanceUtil", "<new>", (void*) LayerDistanceUtil_new);
     java_register_method("LayerDistanceUtil", "getDistance", (void*) LayerDistanceUtil_getDistance);
     java_register_method("LayerDistanceUtil", "getDistance3D", (void*) LayerDistanceUtil_getDistance3D);
     java_register_method("LayerDistanceUtil", "getDistanceAt", (void*) LayerDistanceUtil_getDistanceAt);

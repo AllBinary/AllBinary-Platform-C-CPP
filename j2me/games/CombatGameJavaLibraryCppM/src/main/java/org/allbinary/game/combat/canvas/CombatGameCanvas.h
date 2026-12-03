@@ -100,6 +100,7 @@ public: CombatGameCanvas(CommandListener* cmdListener, AllBinaryGameLayerManager
             
     /*protected*/ public: void cleanupManager();
 
+
 };
 
             

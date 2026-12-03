@@ -117,4 +117,5 @@ void GL11_staticInit(void);
 #define GL11_glPolygonMode GL10_glPolygonMode
 
 
+
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11_H

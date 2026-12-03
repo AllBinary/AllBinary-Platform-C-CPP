@@ -132,7 +132,6 @@ artificialIntelligenceTransitionInterface->transition();
                         
                         
                         return this->index;
-    
 }
 
 
@@ -150,7 +149,6 @@ this->index= index;
                         
                         
                         return this->getArtificialIntelligenceInterface()[this->index];
-    
 }
 
 
@@ -162,7 +160,6 @@ this->index= index;
                         
                         
                         return SequenceAI::SEQUENCE_AI;
-    
 }
 
 
@@ -183,7 +180,6 @@ stringBuffer->append(StringUtil::getInstance()->toString(this->getSelectedArtifi
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

@@ -55,7 +55,11 @@ class BasicColorFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/VectorAnimation.h"
+#if !__has_include("org/allbinary/animation/AnimationBehavior.h") && __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#else
 class AnimationBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -66,6 +70,7 @@ class ColorLessVectorAnimation: public VectorAnimation {
 public: ColorLessVectorAnimation(std::vector<std::vector<std::vector<int32_t>>> currentPoints, AnimationBehavior* animationBehavior);
 
     public: void paintXY(Graphics* graphics, int32_t x, int32_t y);
+
 
 };
 

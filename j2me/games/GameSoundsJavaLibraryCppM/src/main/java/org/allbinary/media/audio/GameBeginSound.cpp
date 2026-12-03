@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/audio/CompositeSound.h"
+        #if __has_include("org/allbinary/media/audio/CompositeSound.h")
+#include "org/allbinary/media/audio/CompositeSound.h"
+#elif __has_include("CompositeSound.h")
+#include "CompositeSound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#elif __has_include("Sound.h")
+#include "Sound.h"
+#endif
 //Use 8hz16bitmono for most J2ME
 Sound* GameBeginSound::soundInterface = new GameBeginSound();
 
@@ -75,7 +83,6 @@ GameBeginSound::GameBeginSound() : CompositeSound("resource:/wav/begin.wav"){
                         
                         
                         return GameBeginSound::soundInterface;
-    
 }
 
 

@@ -34,6 +34,7 @@ void AllBinarySensorManager_register(void) {
     }
     registered = true;
     java_register_class("AllBinarySensorManager", nullptr);
+    java_register_method("AllBinarySensorManager", "<new>", (void*) AllBinarySensorManager_new);
     java_register_method("AllBinarySensorManager", "init", (void*) AllBinarySensorManager_initMethod);
     java_register_method("AllBinarySensorManager", "getSensorNamesList", (void*) AllBinarySensorManager_getSensorNamesList);
     java_register_method("AllBinarySensorManager", "shutdown", (void*) AllBinarySensorManager_shutdown);

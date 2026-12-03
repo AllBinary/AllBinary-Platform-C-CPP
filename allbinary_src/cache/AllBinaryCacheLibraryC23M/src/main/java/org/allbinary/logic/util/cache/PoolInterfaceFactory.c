@@ -24,6 +24,7 @@ void PoolInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("PoolInterfaceFactory", nullptr);
+    java_register_method("PoolInterfaceFactory", "<new>", (void*) PoolInterfaceFactory_new);
 }
 
 

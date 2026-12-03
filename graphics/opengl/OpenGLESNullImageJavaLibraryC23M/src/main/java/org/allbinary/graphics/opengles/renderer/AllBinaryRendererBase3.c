@@ -25,6 +25,7 @@ void AllBinaryRendererBase3_register(void) {
     }
     registered = true;
     java_register_class("AllBinaryRendererBase3", nullptr);
+    java_register_method("AllBinaryRendererBase3", "<new>", (void*) AllBinaryRendererBase3_new);
     java_register_method("AllBinaryRendererBase3", "update", (void*) AllBinaryRendererBase3_update);
     java_register_method("AllBinaryRendererBase3", "add", (void*) AllBinaryRendererBase3_add);
 }

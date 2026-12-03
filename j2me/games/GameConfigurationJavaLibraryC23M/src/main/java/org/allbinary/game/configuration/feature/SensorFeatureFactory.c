@@ -23,6 +23,7 @@ void SensorFeatureFactory_register(void) {
     }
     registered = true;
     java_register_class("SensorFeatureFactory", nullptr);
+    java_register_method("SensorFeatureFactory", "<new>", (void*) SensorFeatureFactory_new);
 }
 
 static void SensorFeatureFactory_initFields(SensorFeatureFactory* this) {

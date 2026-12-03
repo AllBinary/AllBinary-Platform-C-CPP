@@ -58,8 +58,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class Group;
+        #if !__has_include("org/allbinary/game/identification/Group.h") && __has_include("Group.h")
+#include "Group.h"
+#else
+class Group;
+#endif
+#if !__has_include("org/allbinary/game/identification/GroupCommonFactory.h") && __has_include("GroupCommonFactory.h")
+#include "GroupCommonFactory.h"
+#else
 class GroupCommonFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

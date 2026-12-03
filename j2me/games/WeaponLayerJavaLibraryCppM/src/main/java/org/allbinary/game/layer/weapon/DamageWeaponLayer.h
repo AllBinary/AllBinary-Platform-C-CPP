@@ -58,7 +58,11 @@ class ViewPositionBase;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#if !__has_include("org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior.h") && __has_include("CollidableDamageWeaponBehavior.h")
+#include "CollidableDamageWeaponBehavior.h"
+#else
 class CollidableDamageWeaponBehavior;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -67,6 +71,7 @@ class CollidableDamageWeaponBehavior;
 class DamageWeaponLayer: public WeaponLayer {
 
 public: DamageWeaponLayer(std::string name, RemoteInfo* remoteInfo, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition, std::string username, int32_t actorSessionId, int32_t id, int32_t multiPlayerType);
+
 
 };
 

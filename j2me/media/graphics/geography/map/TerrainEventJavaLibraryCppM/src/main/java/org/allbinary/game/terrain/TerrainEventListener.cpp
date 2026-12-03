@@ -55,8 +55,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/terrain/TerrainEventListenerInterface.h"
+        #if __has_include("org/allbinary/game/terrain/TerrainEventListenerInterface.h")
+#include "org/allbinary/game/terrain/TerrainEventListenerInterface.h"
+#elif __has_include("TerrainEventListenerInterface.h")
+#include "TerrainEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/terrain/TerrainEvent.h")
 #include "org/allbinary/game/terrain/TerrainEvent.h"
+#elif __has_include("TerrainEvent.h")
+#include "TerrainEvent.h"
+#endif
 
 
 TerrainEventListener::TerrainEventListener() : list(new BasicArrayListD()) {
@@ -84,7 +92,6 @@ this->list->add(terrainEvent);
                         
                         
                         return this->list;
-    
 }
 
 

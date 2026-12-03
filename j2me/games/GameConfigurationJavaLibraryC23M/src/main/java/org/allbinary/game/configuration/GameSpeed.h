@@ -48,4 +48,5 @@ void GameSpeed_staticInit(void);
 void GameSpeed_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMESPEED_H

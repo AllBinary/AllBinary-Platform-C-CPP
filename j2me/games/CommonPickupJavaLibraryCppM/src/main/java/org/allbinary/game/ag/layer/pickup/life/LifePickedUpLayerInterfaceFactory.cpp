@@ -78,9 +78,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h"
+        #if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h")
+#include "org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h"
+#elif __has_include("LifeLayerCircularStaticPool.h")
+#include "LifeLayerCircularStaticPool.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayerFactory.h")
 #include "org/allbinary/game/ag/layer/pickup/life/LifeLayerFactory.h"
+#elif __has_include("LifeLayerFactory.h")
+#include "LifeLayerFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeResources.h")
 #include "org/allbinary/game/ag/layer/pickup/life/LifeResources.h"
+#elif __has_include("LifeResources.h")
+#include "LifeResources.h"
+#endif
 
 PickedUpLayerInterfaceFactoryInterface* LifePickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
@@ -110,7 +122,6 @@ LifePickedUpLayerInterfaceFactory::LifePickedUpLayerInterfaceFactory() : PickedU
                         
                         
                         return 1;
-    
 }
 
 
@@ -122,7 +133,6 @@ LifePickedUpLayerInterfaceFactory::LifePickedUpLayerInterfaceFactory() : PickedU
                         
                         
                         return LifePickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface;
-    
 }
 
 

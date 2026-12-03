@@ -62,8 +62,16 @@ class LayerDistanceUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class NullPathFindingLayer;
+        #if !__has_include("org/allbinary/game/layer/NullPathFindingLayer.h") && __has_include("NullPathFindingLayer.h")
+#include "NullPathFindingLayer.h"
+#else
+class NullPathFindingLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/PathFindingLayerInterface.h") && __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#else
 class PathFindingLayerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

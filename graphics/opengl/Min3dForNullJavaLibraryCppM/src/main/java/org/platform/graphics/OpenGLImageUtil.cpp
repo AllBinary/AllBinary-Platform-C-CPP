@@ -56,7 +56,6 @@ OpenGLImageUtil* OpenGLImageUtil::instance = OpenGLImageUtil::instance_owner();
                         
                         
                         return OpenGLImageUtil::instance;
-    
 }
 
 

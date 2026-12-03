@@ -40,4 +40,5 @@ static inline Group** GroupInterfaceCompositeInterface_getGroupInterface(void* t
 }
 
 
+
 #endif // ORG_ALLBINARY_GAME_IDENTIFICATION_GROUPINTERFACECOMPOSITEINTERFACE_H

@@ -98,7 +98,6 @@ ResourceUtil* ResourceUtil::instance = ResourceUtil::instance_owner();
                         
                         
                         return ResourceUtil::instance;
-    
 }
 
 
@@ -156,7 +155,6 @@ this->ext= ext;
                         
                         
                         return inputStream;
-    
 }
 
 
@@ -184,7 +182,6 @@ StreamUtil::getInstance()->getByteArray(inputStream, new ByteArrayOutputStream()
                         
                         
                         return new ByteArrayInputStream(byteArray);
-    
 
                                     }
                                 
@@ -195,7 +192,6 @@ StreamUtil::getInstance()->getByteArray(inputStream, new ByteArrayOutputStream()
                         
                         
                         return inputStream;
-    
 }
 
 

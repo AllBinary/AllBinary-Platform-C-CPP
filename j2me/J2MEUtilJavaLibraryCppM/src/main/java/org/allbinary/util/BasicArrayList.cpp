@@ -67,8 +67,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/util/ArrayUtil.h"
+        #if __has_include("org/allbinary/util/ArrayUtil.h")
+#include "org/allbinary/util/ArrayUtil.h"
+#elif __has_include("ArrayUtil.h")
+#include "ArrayUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListS.h")
 #include "org/allbinary/util/BasicArrayListS.h"
+#elif __has_include("BasicArrayListS.h")
+#include "BasicArrayListS.h"
+#endif
 //This is a very fast and simple resizable list.
 
 BasicArrayList::BasicArrayList(std::vector<Object*> objectArray) : arrayUtil(ArrayUtil::getInstance()){
@@ -124,7 +132,6 @@ this->objectArray[this->currentIndex++]= anyType;
                         
                         
                         return true;
-    
 }
 
 
@@ -178,7 +185,6 @@ this->objectArray[--this->currentIndex]=
                         
                         
                         return JavaBoxes::toObject(oldValue);
-    
 }
 
 
@@ -192,7 +198,7 @@ this->objectArray[--this->currentIndex]=
                                     
 
 
-
+        
                         for (
     int32_t index = 0;index < this->currentIndex; index++)
         {
@@ -225,7 +231,6 @@ this->objectArray[--this->currentIndex]=
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -238,7 +243,7 @@ this->objectArray[--this->currentIndex]=
                             
 
 
-
+        
                         for (
     int32_t index = 0;index < this->currentIndex; index++)
         {
@@ -269,7 +274,6 @@ this->objectArray[--this->currentIndex]=
                         
                         
                         return true;
-    
 
                                     }
                                 
@@ -285,7 +289,6 @@ this->objectArray[--this->currentIndex]=
                         
                         
                         return false;
-    
 }
 
 
@@ -299,7 +302,7 @@ this->objectArray[--this->currentIndex]=
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
@@ -325,7 +328,6 @@ this->objectArray[--this->currentIndex]=
                         
                         
                         return result;
-    
 }
 
 
@@ -338,7 +340,7 @@ this->ensureCapacity(this->currentIndex +list->currentIndex);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < listSize; index++)
         {
@@ -353,7 +355,6 @@ this->objectArray[this->currentIndex++]= list->objectArray[index];
                         
                         
                         return true;
-    
 }
 
 
@@ -368,7 +369,6 @@ this->objectArray[this->currentIndex++]= list->objectArray[index];
                         
                         
                         return this->addAll(newObjectArray);;
-    
 }
 
 
@@ -389,7 +389,6 @@ this->currentIndex += numSize;
                         
                         
                         return numSize != 0;
-    
 }
 
 
@@ -447,7 +446,7 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                                     
 
 
-
+        
                         for (
     int32_t i = 0;i < this->currentIndex; i++)
         {
@@ -464,7 +463,6 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                         
                         
                         return i;
-    
 
                                     }
                                 
@@ -477,7 +475,7 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                             
 
 
-
+        
                         for (
     int32_t i = 0;i < this->currentIndex; i++)
         {
@@ -492,7 +490,6 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                         
                         
                         return i;
-    
 
                                     }
                                 
@@ -508,7 +505,6 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                         
                         
                         return  -1;
-    
 }
 
 
@@ -522,7 +518,7 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                                     
 
 
-
+        
                         for (
     int32_t i = this->currentIndex -1;i >= 0; i--)
         {
@@ -539,7 +535,6 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                         
                         
                         return i;
-    
 
                                     }
                                 
@@ -552,7 +547,7 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                             
 
 
-
+        
                         for (
     int32_t i = this->currentIndex -1;i >= 0; i--)
         {
@@ -567,7 +562,6 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                         
                         
                         return i;
-    
 
                                     }
                                 
@@ -583,7 +577,6 @@ this->objectArray= this->arrayUtil->copyOf(this->objectArray, newCapacity);
                         
                         
                         return  -1;
-    
 }
 
 
@@ -617,8 +610,7 @@ stringBuffer->appendint(this->currentIndex);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->objectArray[index];
-    
+                        return JavaBoxes::toObject(this->objectArray[index]);
 }
 
 
@@ -658,7 +650,6 @@ this->objectArray[index]= element;
                         
                         
                         return JavaBoxes::toObject(oldValue);
-    
 }
 
 
@@ -666,7 +657,7 @@ this->objectArray[index]= element;
 
 
 
-
+        
                         for (
     int32_t i = 0;i < this->currentIndex; i++)
         {
@@ -689,7 +680,6 @@ this->currentIndex= 0;
                         
                         
                         return this->currentIndex;
-    
 }
 
 
@@ -701,7 +691,6 @@ this->currentIndex= 0;
                         
                         
                         return this->currentIndex == 0;
-    
 }
 
 
@@ -713,7 +702,6 @@ this->currentIndex= 0;
                         
                         
                         return this->indexOf(anyType) >= 0;
-    
 }
 
 
@@ -725,7 +713,6 @@ this->currentIndex= 0;
                         
                         
                         return this->arrayUtil->copyOf(this->objectArray, this->currentIndex);;
-    
 }
 
 
@@ -741,7 +728,6 @@ this->currentIndex= 0;
                         
                         
                         return this->arrayUtil->copyOfType(this->objectArray, this->currentIndex, Class::forType(typeid(objectArray)));;
-    
 
                                     }
                                 
@@ -765,7 +751,6 @@ System.arraycopy(this->objectArray, 0, objectArray, 0, this->currentIndex);
                         
                         
                         return objectArray;
-    
 }
 
 
@@ -782,11 +767,11 @@ System.arraycopy(this->objectArray, 0, objectArray, 0, this->currentIndex);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {
-anyType= this->objectArray[index];
+anyType= JavaBoxes::toObject(this->objectArray[index]);
     
 list->add(anyType);
     
@@ -799,7 +784,6 @@ list->add(anyType);
                         
                         
                         return JavaBoxes::toObject(list);
-    
 }
 
 
@@ -813,7 +797,7 @@ list->add(anyType);
 
 
 
-
+        
                         for (
     int32_t index = 0;index < this->currentIndex; index++)
         {
@@ -830,7 +814,6 @@ stringBuffer->append(COMMA_SEP);
                         
                         
                         return JavaString::valueOf(stringBuffer);;
-    
 }
 
 

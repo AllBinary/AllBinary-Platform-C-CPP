@@ -74,11 +74,31 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+        #if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
+#include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#elif __has_include("TouchButtonLocationHelper.h")
+#include "TouchButtonLocationHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
 #include "org/allbinary/input/motion/button/CommonButtons.h"
+#elif __has_include("CommonButtons.h")
+#include "CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#elif __has_include("TouchButton.h")
+#include "TouchButton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#elif __has_include("BasicTouchInputFactory.h")
+#include "BasicTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonBlankResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonBlankResource.h"
+#elif __has_include("TouchButtonBlankResource.h")
+#include "TouchButtonBlankResource.h"
+#endif
 
 
 TouchButtonsMappingPaintable::TouchButtonsMappingPaintable(BasicColor* basicColor) : logUtil(LogUtil::getInstance()), paintableTable(std::vector<std::vector<Paintable*>>(0, std::vector<Paintable*>(0))), touchButtonLocationHelper(new TouchButtonLocationHelper()){
@@ -129,14 +149,14 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "updateRectangle", &e);
 
 
 
-
+        
                         for (
     int32_t index = totalColumns -1;index >= 0; index--)
         {
 
 
 
-
+        
                         for (
     int32_t rowIndex = totalRows -1;rowIndex >= 0; rowIndex--)
         {
@@ -153,7 +173,6 @@ this->paintableTable[index][rowIndex]= TouchButton::createButton(BasicTouchInput
                         
                         
                         return paintableTable;
-    
 }
 
 
@@ -167,14 +186,14 @@ this->paintableTable[index][rowIndex]= TouchButton::createButton(BasicTouchInput
 
 
 
-
+        
                         for (
     int32_t index = totalColumns -1;index >= 0; index--)
         {
 
 
 
-
+        
                         for (
     int32_t rowIndex = totalRows -1;rowIndex >= 0; rowIndex--)
         {

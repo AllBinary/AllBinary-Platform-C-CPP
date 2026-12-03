@@ -139,79 +139,14 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListS BasicArrayListS;
 typedef struct ViewPositionBase ViewPositionBase;
-#if __has_include("org/allbinary/animation/Animation.h")
-#include "org/allbinary/animation/Animation.h"
-#endif
-#if __has_include("org/allbinary/animation/IndexedAnimation.h")
-#include "org/allbinary/animation/IndexedAnimation.h"
-#endif
-#if __has_include("org/allbinary/animation/RotationAnimation.h")
-#include "org/allbinary/animation/RotationAnimation.h"
-#endif
-#if __has_include("org/allbinary/animation/caption/CaptionAnimationHelperBase.h")
-#include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
-#endif
-#if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
-#include "org/allbinary/game/combat/damage/DamageFloaters.h"
-#endif
-#if __has_include("org/allbinary/game/identification/GroupCommonFactory.h")
-#include "org/allbinary/game/identification/GroupCommonFactory.h"
-#endif
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
-#if __has_include("org/allbinary/game/layer/PathAnimation.h")
-#include "org/allbinary/game/layer/PathAnimation.h"
-#endif
-#if __has_include("org/allbinary/game/layer/RTSLayerLogHelper.h")
-#include "org/allbinary/game/layer/RTSLayerLogHelper.h"
-#endif
-#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
-#include "org/allbinary/game/layer/VehicleProperties.h"
-#endif
 #include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
-#if __has_include("org/allbinary/game/layer/capital/event/CapitalEvent.h")
-#include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
-#endif
-#if __has_include("org/allbinary/game/layer/geographic/map/LayerPartialCellPositionsUtil.h")
-#include "org/allbinary/game/layer/geographic/map/LayerPartialCellPositionsUtil.h"
-#endif
-#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
-#include "org/allbinary/game/tracking/TrackingEvent.h"
-#endif
 #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
-#if __has_include("org/allbinary/graphics/CellPositionFactory.h")
-#include "org/allbinary/graphics/CellPositionFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
-#include "org/allbinary/graphics/color/BasicColorFactory.h"
-#endif
-#if __has_include("org/allbinary/graphics/paint/Paintable.h")
-#include "org/allbinary/graphics/paint/Paintable.h"
-#endif
-#if __has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h")
-#include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
-#endif
-#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
-#include "org/allbinary/logic/math/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/math/AngleFactory.h")
-#include "org/allbinary/math/AngleFactory.h"
-#endif
-#if __has_include("org/allbinary/math/LayerDistanceUtil.h")
-#include "org/allbinary/math/LayerDistanceUtil.h"
-#endif
-#if __has_include("org/allbinary/math/NamedAngle.h")
-#include "org/allbinary/math/NamedAngle.h"
-#endif
-#if __has_include("org/allbinary/media/audio/Sound.h")
-#include "org/allbinary/media/audio/Sound.h"
-#endif
-#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
-#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UnitLayer UnitLayer;
 struct UnitLayer {
@@ -568,6 +503,87 @@ void UnitLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UnitLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_UNIT_UNITLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_UNIT_UNITLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/AdvancedRTSGameLayer.h"
+#include "org/allbinary/game/layer/building/event/BuildingEventListenerInterface.h"
+#include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+#include "java/lang/Integer.h"
+
+#if __has_include("org/allbinary/animation/Animation.h")
+#include "org/allbinary/animation/Animation.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
+#include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
+#include "org/allbinary/animation/RotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/CaptionAnimationHelperBase.h")
+#include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
+#include "org/allbinary/game/combat/damage/DamageFloaters.h"
+#endif
+#if __has_include("org/allbinary/game/identification/GroupCommonFactory.h")
+#include "org/allbinary/game/identification/GroupCommonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathAnimation.h")
+#include "org/allbinary/game/layer/PathAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayerLogHelper.h")
+#include "org/allbinary/game/layer/RTSLayerLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/VehicleProperties.h")
+#include "org/allbinary/game/layer/VehicleProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/capital/event/CapitalEvent.h")
+#include "org/allbinary/game/layer/capital/event/CapitalEvent.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geographic/map/LayerPartialCellPositionsUtil.h")
+#include "org/allbinary/game/layer/geographic/map/LayerPartialCellPositionsUtil.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
+#include "org/allbinary/game/tracking/TrackingEvent.h"
+#endif
+#if __has_include("org/allbinary/graphics/CellPositionFactory.h")
+#include "org/allbinary/graphics/CellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
+#include "org/allbinary/graphics/color/BasicColorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
+#include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h")
+#include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/math/AngleFactory.h")
+#include "org/allbinary/math/AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/math/LayerDistanceUtil.h")
+#include "org/allbinary/math/LayerDistanceUtil.h"
+#endif
+#if __has_include("org/allbinary/math/NamedAngle.h")
+#include "org/allbinary/math/NamedAngle.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
+#include "org/allbinary/media/audio/Sound.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
 #if __has_include("org/allbinary/animation/caption/CaptionAnimationHelperBase.h")
 #include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
 #endif
@@ -587,4 +603,5 @@ void UnitLayer_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITLAYER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_UNIT_UNITLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

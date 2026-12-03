@@ -116,14 +116,14 @@ DemoCanvasBasicStartInputProcessor* DemoCanvasBasicStartInputProcessor_new(Basic
 
 // throws Exception
 int32_t DemoCanvasBasicStartInputProcessor_processInputList(DemoCanvasBasicStartInputProcessor* this) {
-        BasicArrayList* list = GameInput_getGameKeyEventList(this);
+        BasicArrayList* list = GameInput_getGameKeyEventList((void*) this);
         int32_t size = BasicArrayList_size(list);
         GameKeyEvent* gameKeyEvent = nullptr;
         for (int32_t index = 0; index < size; index++) {
             gameKeyEvent = ((GameKeyEvent*) list->objectArray[index]);
             LogUtil_putF(this->base.base.base.logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), "Start GameKey: "), StringUtil_toString(StringUtil_getInstance(), gameKeyEvent))), this, GameInputStrings_getInstance()->PROCESS_INPUT);
         }
-        CommandListener_commandAction(MyCanvas_getCustomCommandListener(BasicMenuInputProcessor_getCanvas(this)), GameCommandsFactory_getInstance()->START_COMMAND, (NullCanvas_staticInit(), NullCanvas_NULL_CANVAS));
+        CommandListener_commandAction(MyCanvas_getCustomCommandListener(BasicMenuInputProcessor_getCanvas((void*) this)), GameCommandsFactory_getInstance()->START_COMMAND, (NullCanvas_staticInit(), NullCanvas_NULL_CANVAS));
         return size;
 }
 

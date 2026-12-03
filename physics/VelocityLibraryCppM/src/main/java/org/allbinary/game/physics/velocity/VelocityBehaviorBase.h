@@ -52,7 +52,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class BasicVelocityProperties;
+        #if !__has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h") && __has_include("BasicVelocityProperties.h")
+#include "BasicVelocityProperties.h"
+#else
+class BasicVelocityProperties;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

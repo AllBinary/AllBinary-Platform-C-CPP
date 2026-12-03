@@ -52,9 +52,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+        #if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
+#include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#elif __has_include("AnimationBehaviorFactory.h")
+#include "AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimationBehavior.h")
 #include "org/allbinary/animation/IndexedAnimationBehavior.h"
+#elif __has_include("IndexedAnimationBehavior.h")
+#include "IndexedAnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#elif __has_include("AnimationBehavior.h")
+#include "AnimationBehavior.h"
+#endif
 
 
 IndexedAnimationBehaviorFactory::IndexedAnimationBehaviorFactory(int32_t loopTotal, int64_t frameDelayTime){
@@ -73,7 +85,6 @@ this->frameDelayTime= frameDelayTime;
                         
                         
                         return new IndexedAnimationBehavior(this->loopTotal, this->frameDelayTime);
-    
 }
 
 

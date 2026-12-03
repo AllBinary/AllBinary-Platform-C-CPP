@@ -24,6 +24,7 @@ void ABRunnable_register(void) {
     }
     registered = true;
     java_register_class("ABRunnable", nullptr);
+    java_register_method("ABRunnable", "<new>", (void*) ABRunnable_new);
     java_register_method("ABRunnable", "setThread", (void*) ABRunnable_setThread);
     java_register_method("ABRunnable", "isRunning", (void*) ABRunnable_isRunning);
     java_register_method("ABRunnable", "setRunning", (void*) ABRunnable_setRunning);

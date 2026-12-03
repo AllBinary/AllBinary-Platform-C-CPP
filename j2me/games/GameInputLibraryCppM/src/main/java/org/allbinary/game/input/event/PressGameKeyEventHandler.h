@@ -60,8 +60,16 @@ class BasicArrayListD;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class GameKeyEvent;
+        #if !__has_include("org/allbinary/game/input/event/GameKeyEvent.h") && __has_include("GameKeyEvent.h")
+#include "GameKeyEvent.h"
+#else
+class GameKeyEvent;
+#endif
+#if !__has_include("org/allbinary/game/input/event/PressGameKeyEventListenerInterface.h") && __has_include("PressGameKeyEventListenerInterface.h")
+#include "PressGameKeyEventListenerInterface.h"
+#else
 class PressGameKeyEventListenerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -91,6 +99,7 @@ private: PressGameKeyEventHandler();
                 //@Throws(Exception.constructor)
             
     /*protected*/ public: void process(AllBinaryEventObject* eventObject, EventListenerInterface* eventListenerInterface);
+
 
 };
 

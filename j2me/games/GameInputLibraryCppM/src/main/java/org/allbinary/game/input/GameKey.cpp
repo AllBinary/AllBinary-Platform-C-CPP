@@ -58,7 +58,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/Input.h"
+        #if __has_include("org/allbinary/game/input/Input.h")
+#include "org/allbinary/game/input/Input.h"
+#elif __has_include("Input.h")
+#include "Input.h"
+#endif
 
 auto GameKey::NULL_GAME_KEY_owner() -> GameKey* { static std::unique_ptr<GameKey> value(new GameKey( -1, StringUtil::getInstance()->NULL_STRING)); return value.get(); }
 GameKey* GameKey::NULL_GAME_KEY = GameKey::NULL_GAME_KEY_owner();
@@ -81,7 +85,6 @@ GameKey::GameKey(int32_t key, std::string name) : Input(key, name){
                         
                         
                         return JavaString::valueOf((new StringMaker())->append("GameKey ")->append(Input::toString()));;
-    
 }
 
 

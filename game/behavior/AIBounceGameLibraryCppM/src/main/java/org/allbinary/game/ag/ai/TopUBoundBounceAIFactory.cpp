@@ -92,8 +92,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/ag/ai/BoundBounceAI.h"
+        #if __has_include("org/allbinary/game/ag/ai/BoundBounceAI.h")
+#include "org/allbinary/game/ag/ai/BoundBounceAI.h"
+#elif __has_include("BoundBounceAI.h")
+#include "BoundBounceAI.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/ReverseVelocityBoundsVisitor.h")
 #include "org/allbinary/game/ag/ai/ReverseVelocityBoundsVisitor.h"
+#elif __has_include("ReverseVelocityBoundsVisitor.h")
+#include "ReverseVelocityBoundsVisitor.h"
+#endif
 
 
 TopUBoundBounceAIFactory::TopUBoundBounceAIFactory() {
@@ -133,7 +141,6 @@ TopUBoundBounceAIFactory::TopUBoundBounceAIFactory() {
                         
                         
                         return new BoundBounceAI(ownerLayerInterface, gameInput, new TopULayerBounds(rectangle), new ReverseVelocityBoundsVisitor(ownerLayerInterface));
-    
 }
 
 

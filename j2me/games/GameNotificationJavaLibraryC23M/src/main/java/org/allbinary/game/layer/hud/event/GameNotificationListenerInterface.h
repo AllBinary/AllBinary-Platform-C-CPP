@@ -43,4 +43,5 @@ static inline void GameNotificationListenerInterface_onGameNotificationEvent(voi
 #define GameNotificationListenerInterface_onEvent EventListenerInterface_onEvent
 
 
+
 #endif // ORG_ALLBINARY_GAME_LAYER_HUD_EVENT_GAMENOTIFICATIONLISTENERINTERFACE_H

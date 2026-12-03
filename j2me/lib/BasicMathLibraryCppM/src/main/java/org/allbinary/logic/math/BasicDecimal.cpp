@@ -56,7 +56,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/math/ScaleFactorFactory.h"
+        #if __has_include("org/allbinary/logic/math/ScaleFactorFactory.h")
+#include "org/allbinary/logic/math/ScaleFactorFactory.h"
+#elif __has_include("ScaleFactorFactory.h")
+#include "ScaleFactorFactory.h"
+#endif
 
 auto BasicDecimal::ZERO_BIGDECIMAL_owner() -> BasicDecimal* { static std::unique_ptr<BasicDecimal> value(new BasicDecimal(0)); return value.get(); }
 BasicDecimal* BasicDecimal::ZERO_BIGDECIMAL = BasicDecimal::ZERO_BIGDECIMAL_owner();
@@ -69,7 +73,6 @@ BasicDecimal* BasicDecimal::ZERO_BIGDECIMAL = BasicDecimal::ZERO_BIGDECIMAL_owne
                         
                         
                         return new BasicDecimal(bigDecimal->getUnscaled());
-    
 }
 
 
@@ -209,7 +212,6 @@ this->updateScaled();
                         
                         
                         return this->units;
-    
 }
 
 
@@ -227,7 +229,6 @@ this->scaled= static_cast<int32_t>((this->units /this->factorValue));
                         
                         
                         return this->scaled;
-    
 }
 
 
@@ -239,7 +240,6 @@ this->scaled= static_cast<int32_t>((this->units /this->factorValue));
                         
                         
                         return std::to_string(this->units);;
-    
 }
 
 
@@ -251,7 +251,6 @@ this->scaled= static_cast<int32_t>((this->units /this->factorValue));
                         
                         
                         return this->factor;
-    
 }
 
 
@@ -263,7 +262,6 @@ this->scaled= static_cast<int32_t>((this->units /this->factorValue));
                         
                         
                         return this->factorValue;
-    
 }
 
 

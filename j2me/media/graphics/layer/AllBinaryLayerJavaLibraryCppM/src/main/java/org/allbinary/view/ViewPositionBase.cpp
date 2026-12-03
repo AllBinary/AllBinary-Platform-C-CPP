@@ -79,7 +79,6 @@ ViewPositionBase::ViewPositionBase(int32_t x, int32_t y, int32_t z) : GPoint(x, 
                         
                         
                         return this->getX();;
-    
 }
 
 
@@ -91,7 +90,6 @@ ViewPositionBase::ViewPositionBase(int32_t x, int32_t y, int32_t z) : GPoint(x, 
                         
                         
                         return this->getY();;
-    
 }
 
 
@@ -103,7 +101,6 @@ ViewPositionBase::ViewPositionBase(int32_t x, int32_t y, int32_t z) : GPoint(x, 
                         
                         
                         return this->getZ();;
-    
 }
 
 

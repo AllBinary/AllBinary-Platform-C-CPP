@@ -64,6 +64,7 @@ public: SourceCollisionHelper(AllBinaryLayer* layerInterface);
 
     public: bool isCollidable(CollidableCompositeLayer* layerInterface);
 
+
 };
 
             

@@ -54,7 +54,11 @@ class GeographicMapCellPosition;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfoFactoryBaseInterface.h"
+#if !__has_include("org/allbinary/media/graphics/geography/pathfinding/PathFindingNodeCostInfo.h") && __has_include("PathFindingNodeCostInfo.h")
+#include "PathFindingNodeCostInfo.h"
+#else
 class PathFindingNodeCostInfo;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

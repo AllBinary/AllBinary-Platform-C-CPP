@@ -53,7 +53,11 @@ class Image;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PlatformBitmapBase;
+        #if !__has_include("org/allbinary/platform/graphics/PlatformBitmapBase.h") && __has_include("PlatformBitmapBase.h")
+#include "PlatformBitmapBase.h"
+#else
+class PlatformBitmapBase;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

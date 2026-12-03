@@ -82,7 +82,6 @@ Object* MineWeaponResources::instance = NullUtil::getInstance()->NULL_OBJECT;
                         
                         
                         return dynamic_cast<MineWeaponResources*>(MineWeaponResources::instance);
-    
 }
 
 

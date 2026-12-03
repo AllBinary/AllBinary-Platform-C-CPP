@@ -23,6 +23,7 @@ void NullPriorityRunnable_register(void) {
     }
     registered = true;
     java_register_class("NullPriorityRunnable", nullptr);
+    java_register_method("NullPriorityRunnable", "<new>", (void*) NullPriorityRunnable_new);
     java_register_method("NullPriorityRunnable", "getPriority", (void*) NullPriorityRunnable_getPriority);
     java_register_method("NullPriorityRunnable", "isDone", (void*) NullPriorityRunnable_isDone);
     java_register_method("NullPriorityRunnable", "reset", (void*) NullPriorityRunnable_reset);

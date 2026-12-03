@@ -49,8 +49,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/thread/NullPriorityRunnable.h"
+        #if __has_include("org/allbinary/thread/NullPriorityRunnable.h")
+#include "org/allbinary/thread/NullPriorityRunnable.h"
+#elif __has_include("NullPriorityRunnable.h")
+#include "NullPriorityRunnable.h"
+#endif
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
 #include "org/allbinary/thread/PriorityRunnable.h"
+#elif __has_include("PriorityRunnable.h")
+#include "PriorityRunnable.h"
+#endif
 
 
 ThreadObjectUtil::ThreadObjectUtil() : NULL_PRIORITY_RUNNABLE(new NullPriorityRunnable()) {
@@ -66,7 +74,6 @@ ThreadObjectUtil* ThreadObjectUtil::instance = ThreadObjectUtil::instance_owner(
                         
                         
                         return ThreadObjectUtil::instance;
-    
 }
 
 

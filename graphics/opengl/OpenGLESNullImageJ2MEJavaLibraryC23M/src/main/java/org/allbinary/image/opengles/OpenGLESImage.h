@@ -37,22 +37,7 @@ typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
-#if __has_include("org/allbinary/platform/graphics/PlatformBitmapBase.h")
-#include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
-#endif
-#if __has_include("org/allbinary/platform/opengles/PlatformTextureBaseFactory.h")
-#include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
-#if __has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h")
-#include "org/allbinary/image/opengles/OpenGLESImageProperties.h"
-#endif
 
 //OpenGLESNullImageJ2MEJavaLibrary
 typedef struct OpenGLESImage OpenGLESImage;
@@ -87,6 +72,22 @@ int32_t OpenGLESImage_getType(OpenGLESImage* this);
 void OpenGLESImage_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLESImage_register(void);
+
+#if __has_include("org/allbinary/platform/graphics/PlatformBitmapBase.h")
+#include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
+#endif
+#if __has_include("org/allbinary/platform/opengles/PlatformTextureBaseFactory.h")
+#include "org/allbinary/platform/opengles/PlatformTextureBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h")
+#include "org/allbinary/image/opengles/OpenGLESImageProperties.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESIMAGE_H

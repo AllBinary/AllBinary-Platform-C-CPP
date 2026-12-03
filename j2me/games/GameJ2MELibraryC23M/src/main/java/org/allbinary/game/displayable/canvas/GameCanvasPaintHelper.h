@@ -29,9 +29,6 @@ typedef struct AllBinaryGameCanvas AllBinaryGameCanvas;
 typedef struct Graphics Graphics;
 typedef struct ProcessPaintable ProcessPaintable;
 #include "org/allbinary/graphics/paint/ProcessPaintable.h"
-#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
-#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
-#endif
 
 typedef struct GameCanvasPaintHelper GameCanvasPaintHelper;
 struct GameCanvasPaintHelper {
@@ -59,6 +56,10 @@ void GameCanvasPaintHelper_paint(GameCanvasPaintHelper* this, Graphics* graphics
 void GameCanvasPaintHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameCanvasPaintHelper_register(void);
+
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASPAINTHELPER_H

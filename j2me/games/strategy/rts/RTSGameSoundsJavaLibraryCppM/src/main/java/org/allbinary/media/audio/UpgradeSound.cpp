@@ -78,7 +78,6 @@ UpgradeSound::UpgradeSound() : CompositeSound("resource:/wav/upgrade.wav"){
                         
                         
                         return UpgradeSound::soundInterface;
-    
 }
 
 

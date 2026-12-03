@@ -60,11 +60,31 @@ class VectorInfo;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#if !__has_include("org/allbinary/animation/VectorAnimationFactoryInterface.h") && __has_include("VectorAnimationFactoryInterface.h")
+#include "VectorAnimationFactoryInterface.h"
+#else
 class VectorAnimationFactoryInterface;
+#endif
+#if !__has_include("org/allbinary/animation/VectorRotationGenerator.h") && __has_include("VectorRotationGenerator.h")
+#include "VectorRotationGenerator.h"
+#else
 class VectorRotationGenerator;
+#endif
+#if !__has_include("org/allbinary/animation/VectorExplosionGenerator.h") && __has_include("VectorExplosionGenerator.h")
+#include "VectorExplosionGenerator.h"
+#else
 class VectorExplosionGenerator;
+#endif
+#if !__has_include("org/allbinary/animation/IndexedAnimation.h") && __has_include("IndexedAnimation.h")
+#include "IndexedAnimation.h"
+#else
 class IndexedAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/Animation.h") && __has_include("Animation.h")
+#include "Animation.h"
+#else
 class Animation;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

@@ -33,12 +33,6 @@ typedef struct GameTickTimeDelayHelper GameTickTimeDelayHelper;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
-#include "org/allbinary/time/GameTickTimeDelayHelper.h"
-#endif
-#if __has_include("org/allbinary/time/TimeDelayHelper.h")
-#include "org/allbinary/time/TimeDelayHelper.h"
-#endif
 #include "java/lang/Integer.h"
 #include "org/allbinary/game/ag/ai/KeyPressesAI.h"
 
@@ -104,6 +98,13 @@ void MultiKeyPressesAI_enable(MultiKeyPressesAI* this);
 void MultiKeyPressesAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MultiKeyPressesAI_register(void);
+
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_AG_AI_MULTIKEYPRESSESAI_H

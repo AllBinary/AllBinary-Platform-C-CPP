@@ -54,7 +54,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/time/GameTickTimeDelayHelper.h"
+        #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#elif __has_include("GameTickTimeDelayHelper.h")
+#include "GameTickTimeDelayHelper.h"
+#endif
 
 auto GameTickTimeDelayHelperFactory::instance_owner() -> GameTickTimeDelayHelper* { static std::unique_ptr<GameTickTimeDelayHelper> value(new GameTickTimeDelayHelper( -1)); return value.get(); }
 GameTickTimeDelayHelper* GameTickTimeDelayHelperFactory::instance = GameTickTimeDelayHelperFactory::instance_owner();
@@ -67,7 +71,6 @@ GameTickTimeDelayHelper* GameTickTimeDelayHelperFactory::instance = GameTickTime
                         
                         
                         return GameTickTimeDelayHelperFactory::instance;
-    
 }
 
 

@@ -40,4 +40,5 @@ static inline CacheableInterface* CacheableInterfaceFactoryInterface_getInstance
 }
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEABLEINTERFACEFACTORYINTERFACE_H

@@ -106,6 +106,7 @@ static inline const char* AbeClientInformationInterface_toShortString(void* this
     return ((__typeof__(((AbeClientInformationInterface*) nullptr)->toShortString)) java_method_of(this, "toShortString"))(this);
 }
 
+
 #if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #endif

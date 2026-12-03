@@ -60,7 +60,11 @@ class MIDlet;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class RatioProcessor;
+        #if !__has_include("org/allbinary/graphics/threed/RatioProcessor.h") && __has_include("RatioProcessor.h")
+#include "RatioProcessor.h"
+#else
+class RatioProcessor;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

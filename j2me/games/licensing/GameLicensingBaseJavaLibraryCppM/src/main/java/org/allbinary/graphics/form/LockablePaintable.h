@@ -77,6 +77,7 @@ public: LockablePaintable(int32_t lockedIndex);
 
     /*protected*/ public: Animation* getAnimation();
 
+
 };
 
             

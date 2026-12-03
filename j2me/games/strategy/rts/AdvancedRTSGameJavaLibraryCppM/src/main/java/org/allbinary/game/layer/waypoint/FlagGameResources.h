@@ -86,6 +86,7 @@ class FlagGameResources: public BasicGameResources {
             
     /*protected*/ public: void append(std::string ROOT, std::string sizeString);
 
+
 };
 
             

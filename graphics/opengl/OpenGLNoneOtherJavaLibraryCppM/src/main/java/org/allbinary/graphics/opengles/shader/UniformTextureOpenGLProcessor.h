@@ -54,7 +54,11 @@ class GL10;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#if !__has_include("org/allbinary/graphics/opengles/shader/ShaderComposite.h") && __has_include("ShaderComposite.h")
+#include "ShaderComposite.h"
+#else
 class ShaderComposite;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -69,6 +73,8 @@ public: UniformTextureOpenGLProcessor(ShaderComposite* shaderComposite, int32_t 
     public: template<typename BoxValue, typename std::enable_if<std::is_arithmetic<BoxValue>::value, int>::type = 0> void process(GL10* gl, BoxValue unused, int32_t index) { return process(gl, JavaBoxes::toObject(unused), index); }
     public: template<typename BoxElement> void process(GL10* gl, const std::vector<BoxElement>& unused, int32_t index) { return process(gl, JavaBoxes::toObject(unused), index); }
 
+
+    public: using OpenGLObject3dProcessor::process;
 };
 
             

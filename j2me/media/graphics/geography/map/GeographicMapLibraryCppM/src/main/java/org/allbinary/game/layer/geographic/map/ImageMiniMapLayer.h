@@ -79,6 +79,7 @@ public: ImageMiniMapLayer(BasicGeographicMap* geographicMapInterface, ViewPositi
 
     public: void paint(Graphics* graphics);
 
+
 };
 
             

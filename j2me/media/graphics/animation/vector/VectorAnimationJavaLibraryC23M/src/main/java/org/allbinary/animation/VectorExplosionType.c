@@ -18,6 +18,7 @@ void VectorExplosionType_register(void) {
     }
     registered = true;
     java_register_class("VectorExplosionType", nullptr);
+    java_register_method("VectorExplosionType", "<new>", (void*) VectorExplosionType_new);
 }
 
 void VectorExplosionType_init(VectorExplosionType* this) {

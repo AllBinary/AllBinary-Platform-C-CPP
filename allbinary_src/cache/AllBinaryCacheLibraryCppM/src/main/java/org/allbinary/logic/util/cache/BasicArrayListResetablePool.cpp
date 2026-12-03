@@ -56,9 +56,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/logic/util/cache/AbstractArrayListPool.h"
+        #if __has_include("org/allbinary/logic/util/cache/AbstractArrayListPool.h")
+#include "org/allbinary/logic/util/cache/AbstractArrayListPool.h"
+#elif __has_include("AbstractArrayListPool.h")
+#include "AbstractArrayListPool.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#elif __has_include("CacheableInterfaceFactoryInterface.h")
+#include "CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#elif __has_include("CacheableInterface.h")
+#include "CacheableInterface.h"
+#endif
 
 
 BasicArrayListResetablePool::BasicArrayListResetablePool(CacheableInterfaceFactoryInterface* cacheableInterfaceFactoryInterface) : AbstractArrayListPool(cacheableInterfaceFactoryInterface){
@@ -92,7 +104,6 @@ BasicArrayListResetablePool::BasicArrayListResetablePool(CacheableInterfaceFacto
                         
                         
                         return dynamic_cast<CacheableInterface*>(this->buffers->removeAt(size -1));
-    
 
                                     }
                                 
@@ -104,7 +115,6 @@ BasicArrayListResetablePool::BasicArrayListResetablePool(CacheableInterfaceFacto
                         
                         
                         return this->cacheableInterfaceFactoryInterface->getInstance(key);;
-    
 
                         }
                             

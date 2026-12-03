@@ -55,7 +55,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/canvas/Processor.h"
+        #if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#elif __has_include("Processor.h")
+#include "Processor.h"
+#endif
 
 
 RunnableCanvasRefreshHelper::RunnableCanvasRefreshHelper(MyCanvas* runnableCanvas){

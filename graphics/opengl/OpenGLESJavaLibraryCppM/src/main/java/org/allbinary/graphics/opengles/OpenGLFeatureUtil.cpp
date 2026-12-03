@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/opengles/OpenGLConfiguration.h"
+        #if __has_include("org/allbinary/graphics/opengles/OpenGLConfiguration.h")
+#include "org/allbinary/graphics/opengles/OpenGLConfiguration.h"
+#elif __has_include("OpenGLConfiguration.h")
+#include "OpenGLConfiguration.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#elif __has_include("OpenGLFeatureFactory.h")
+#include "OpenGLFeatureFactory.h"
+#endif
 
 auto OpenGLFeatureUtil::instance_owner() -> OpenGLFeatureUtil* { static std::unique_ptr<OpenGLFeatureUtil> value(new OpenGLFeatureUtil()); return value.get(); }
 OpenGLFeatureUtil* OpenGLFeatureUtil::instance = OpenGLFeatureUtil::instance_owner();
@@ -71,7 +79,6 @@ OpenGLFeatureUtil* OpenGLFeatureUtil::instance = OpenGLFeatureUtil::instance_own
                         
                         
                         return OpenGLFeatureUtil::instance;
-    
 }
 
 
@@ -98,7 +105,6 @@ this->anyThreed= openGLConfiguration->isOpenGL() && (features->isFeature(openGLF
                         
                         
                         return this->anyThreed;
-    
 }
 
 

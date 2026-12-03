@@ -26,6 +26,7 @@ void FrameUtil_register(void) {
     }
     registered = true;
     java_register_class("FrameUtil", nullptr);
+    java_register_method("FrameUtil", "<new>", (void*) FrameUtil_new);
     java_register_method("FrameUtil", "getFrameForAngle", (void*) FrameUtil_getFrameForAngle);
     java_register_method("FrameUtil", "getFrameAngle", (void*) FrameUtil_getFrameAngle);
     java_register_method("FrameUtil", "adjustAngleToFrameAngle", (void*) FrameUtil_adjustAngleToFrameAngle);

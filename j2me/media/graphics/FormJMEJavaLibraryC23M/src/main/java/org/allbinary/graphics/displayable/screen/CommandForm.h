@@ -42,20 +42,8 @@ typedef struct CommonStrings CommonStrings;
 typedef struct StdUtil StdUtil;
 typedef struct ABStack ABStack;
 #include "javax/microedition/lcdui/Form.h"
-#if __has_include("org/allbinary/canvas/Processor.h")
-#include "org/allbinary/canvas/Processor.h"
-#endif
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
 #include "org/allbinary/graphics/displayable/command/MyCommandInterface.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
-#if __has_include("org/allbinary/util/ABStack.h")
-#include "org/allbinary/util/ABStack.h"
-#endif
 
 typedef struct CommandForm CommandForm;
 struct CommandForm {
@@ -286,6 +274,19 @@ void CommandForm_removeAllCommands(CommandForm* this);
 void CommandForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandForm_register(void);
+
+#if __has_include("org/allbinary/canvas/Processor.h")
+#include "org/allbinary/canvas/Processor.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
+#if __has_include("org/allbinary/util/ABStack.h")
+#include "org/allbinary/util/ABStack.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_COMMANDFORM_H

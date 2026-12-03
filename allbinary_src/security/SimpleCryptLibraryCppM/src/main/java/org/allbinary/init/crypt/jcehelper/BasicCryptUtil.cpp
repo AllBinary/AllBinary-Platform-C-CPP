@@ -73,7 +73,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
+        #if __has_include("org/allbinary/init/crypt/jcehelper/CryptInterface.h")
+#include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
+#elif __has_include("CryptInterface.h")
+#include "CryptInterface.h"
+#endif
 
 
 BasicCryptUtil::BasicCryptUtil() : logUtil(LogUtil::getInstance()), tsUtil(TsUtil::getInstance()) {
@@ -89,7 +93,6 @@ BasicCryptUtil* BasicCryptUtil::instance = BasicCryptUtil::instance_owner();
                         
                         
                         return BasicCryptUtil::instance;
-    
 }
 
 
@@ -146,7 +149,6 @@ buffer->write(ch);
                         
                         
                         return new ByteArrayInputStream(this->tsUtil->getByteArray(decryptedString));
-    
 }
 
 

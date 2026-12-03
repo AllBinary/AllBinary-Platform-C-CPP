@@ -38,22 +38,7 @@ typedef struct CommonSeps CommonSeps;
 typedef struct StdUtil StdUtil;
 typedef struct CommonLabels CommonLabels;
 typedef struct ABHashtable ABHashtable;
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 #include "java/lang/Integer.h"
-#if __has_include("org/allbinary/game/GameMode.h")
-#include "org/allbinary/game/GameMode.h"
-#endif
-#if __has_include("org/allbinary/game/GameInfoData.h")
-#include "org/allbinary/game/GameInfoData.h"
-#endif
-#if __has_include("org/allbinary/game/GameType.h")
-#include "org/allbinary/game/GameType.h"
-#endif
-#if __has_include("org/allbinary/game/PlayerType.h")
-#include "org/allbinary/game/PlayerType.h"
-#endif
 
 typedef struct GameInfo GameInfo;
 struct GameInfo {
@@ -105,6 +90,22 @@ const char* GameInfo_toString(GameInfo* this);
 void GameInfo_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInfo_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/game/GameMode.h")
+#include "org/allbinary/game/GameMode.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfoData.h")
+#include "org/allbinary/game/GameInfoData.h"
+#endif
+#if __has_include("org/allbinary/game/GameType.h")
+#include "org/allbinary/game/GameType.h"
+#endif
+#if __has_include("org/allbinary/game/PlayerType.h")
+#include "org/allbinary/game/PlayerType.h"
+#endif
 
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"

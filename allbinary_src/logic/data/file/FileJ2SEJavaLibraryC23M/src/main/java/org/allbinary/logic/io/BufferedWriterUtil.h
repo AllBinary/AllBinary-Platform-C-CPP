@@ -34,15 +34,6 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonStrings CommonStrings;
 #include "java/io/BufferedWriter.h"
 #include "java/io/FileWriter.h"
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
-#if __has_include("org/allbinary/string/CommonLabels.h")
-#include "org/allbinary/string/CommonLabels.h"
-#endif
-#if __has_include("org/allbinary/string/CommonStrings.h")
-#include "org/allbinary/string/CommonStrings.h"
-#endif
 
 typedef struct BufferedWriterUtil BufferedWriterUtil;
 struct BufferedWriterUtil {
@@ -64,11 +55,21 @@ void BufferedWriterUtil_overwrite3_2(BufferedWriterUtil* this, AbFile* abFile, c
 
 void BufferedWriterUtil_write(BufferedWriterUtil* this, AbFile* abFile, const char* data);
 #define BufferedWriterUtil_overwrite(...) JAVA_OVERLOADED(BufferedWriterUtil_overwrite, __VA_ARGS__)
-#define BufferedWriterUtil_overwrite3(a1, a2, a3) _Generic((a2), const char*: BufferedWriterUtil_overwrite3_1, char*: BufferedWriterUtil_overwrite3_1, default: BufferedWriterUtil_overwrite3_2)(a1, a2, a3)
+#define BufferedWriterUtil_overwrite3(a1, a2, a3) _Generic((a2), const char*: BufferedWriterUtil_overwrite3_1, char*: BufferedWriterUtil_overwrite3_1, AbFile*: BufferedWriterUtil_overwrite3_2, default: BufferedWriterUtil_overwrite3_2)(a1, a2, a3)
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void BufferedWriterUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BufferedWriterUtil_register(void);
+
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
+#if __has_include("org/allbinary/string/CommonLabels.h")
+#include "org/allbinary/string/CommonLabels.h"
+#endif
+#if __has_include("org/allbinary/string/CommonStrings.h")
+#include "org/allbinary/string/CommonStrings.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_BUFFEREDWRITERUTIL_H

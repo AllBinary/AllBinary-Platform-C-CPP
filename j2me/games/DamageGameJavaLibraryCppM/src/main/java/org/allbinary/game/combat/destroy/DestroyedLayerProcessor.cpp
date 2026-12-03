@@ -107,7 +107,6 @@ DestroyedLayerProcessor::DESTROYED_LAYER_PROCESSOR= new DestroyedLayerProcessor(
                         
                         
                         return DestroyedLayerProcessor::DESTROYED_LAYER_PROCESSOR;
-    
 }
 
 
@@ -135,7 +134,7 @@ DestroyedLayerProcessor::DESTROYED_LAYER_PROCESSOR= new DestroyedLayerProcessor(
 
 
 
-
+        
                         for (
     int32_t index = 0;index < size; index++)
         {

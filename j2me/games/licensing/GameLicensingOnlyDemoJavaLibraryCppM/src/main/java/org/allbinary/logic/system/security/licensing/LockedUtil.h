@@ -53,7 +53,11 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/system/security/licensing/LockedUtilInterface.h"
+#if !__has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h") && __has_include("LockableFeature.h")
+#include "LockableFeature.h"
+#else
 class LockableFeature;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

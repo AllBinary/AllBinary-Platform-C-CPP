@@ -37,12 +37,6 @@ typedef struct MidletStrings MidletStrings;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonStrings CommonStrings;
 #include "javax/microedition/lcdui/ItemCommandListener.h"
-#if __has_include("org/allbinary/game/configuration/GameOptionsForm.h")
-#include "org/allbinary/game/configuration/GameOptionsForm.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
-#include "org/allbinary/logic/communication/log/LogUtil.h"
-#endif
 
 typedef struct GameFeatureItemCommandListener GameFeatureItemCommandListener;
 struct GameFeatureItemCommandListener {
@@ -63,6 +57,13 @@ void GameFeatureItemCommandListener_commandAction(GameFeatureItemCommandListener
 void GameFeatureItemCommandListener_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameFeatureItemCommandListener_register(void);
+
+#if __has_include("org/allbinary/game/configuration/GameOptionsForm.h")
+#include "org/allbinary/game/configuration/GameOptionsForm.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
+#include "org/allbinary/logic/communication/log/LogUtil.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATUREITEMCOMMANDLISTENER_H

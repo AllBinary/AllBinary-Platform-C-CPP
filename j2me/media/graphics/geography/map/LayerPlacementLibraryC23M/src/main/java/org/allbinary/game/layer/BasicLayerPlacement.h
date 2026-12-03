@@ -26,9 +26,6 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct LayerPlacementType LayerPlacementType;
-#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
-#include "org/allbinary/game/layer/LayerPlacementType.h"
-#endif
 
 typedef struct BasicLayerPlacement BasicLayerPlacement;
 struct BasicLayerPlacement {
@@ -55,6 +52,10 @@ void BasicLayerPlacement_setLayerType(BasicLayerPlacement* this, LayerPlacementT
 void BasicLayerPlacement_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicLayerPlacement_register(void);
+
+#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
+#include "org/allbinary/game/layer/LayerPlacementType.h"
+#endif
 
 
 #endif // ORG_ALLBINARY_GAME_LAYER_BASICLAYERPLACEMENT_H

@@ -99,11 +99,11 @@ static void SpriteIndexedAnimationFactory_initHWH(SpriteIndexedAnimationFactory*
 
 // throws Exception
 Animation* SpriteIndexedAnimationFactory_getInstance(SpriteIndexedAnimationFactory* this, int32_t instanceId) {
-        Sprite* sprite = AnimationFactorySpriteScaleUtil_createImage(this->animationFactorySpriteScaleUtil, BaseImageAnimationFactory_getImage(this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
+        Sprite* sprite = AnimationFactorySpriteScaleUtil_createImage(this->animationFactorySpriteScaleUtil, BaseImageAnimationFactory_getImage((void*) this), this->base.animationFactoryInitializationVisitor->width, this->base.animationFactoryInitializationVisitor->height, this->base.scaleProperties->scaleWidth, this->base.scaleProperties->scaleHeight);
         if (this->base.animationFactoryInitializationVisitor->dx != 0 || this->base.animationFactoryInitializationVisitor->dy != 0) {
-            return AdjustedSpriteIndexedAnimation_new(sprite, BaseImageAnimationFactory_getImage(this), this->basicColorArray, this->base.animationFactoryInitializationVisitor->dx, this->base.animationFactoryInitializationVisitor->dy, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
+            return AdjustedSpriteIndexedAnimation_new(sprite, BaseImageAnimationFactory_getImage((void*) this), this->basicColorArray, this->base.animationFactoryInitializationVisitor->dx, this->base.animationFactoryInitializationVisitor->dy, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
         } else {
-            return SpriteIndexedAnimation_new(sprite, BaseImageAnimationFactory_getImage(this), this->basicColorArray, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
+            return SpriteIndexedAnimation_new(sprite, BaseImageAnimationFactory_getImage((void*) this), this->basicColorArray, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
         }
 }
 

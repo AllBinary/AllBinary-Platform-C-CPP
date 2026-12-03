@@ -52,8 +52,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/layer/LayerManager.h"
+        #if __has_include("org/allbinary/layer/LayerManager.h")
+#include "org/allbinary/layer/LayerManager.h"
+#elif __has_include("LayerManager.h")
+#include "LayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManagerNoDebug.h")
 #include "org/allbinary/layer/LayerManagerNoDebug.h"
+#elif __has_include("LayerManagerNoDebug.h")
+#include "LayerManagerNoDebug.h"
+#endif
 
 
 SingleLayerLayerManager::SingleLayerLayerManager() : LayerManager(LayerManagerNoDebug::getInstance()){

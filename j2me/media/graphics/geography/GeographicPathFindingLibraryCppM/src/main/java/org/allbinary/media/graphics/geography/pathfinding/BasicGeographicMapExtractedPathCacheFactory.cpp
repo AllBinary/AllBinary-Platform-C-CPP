@@ -59,7 +59,6 @@ BasicGeographicMapExtractedPathCacheFactory* BasicGeographicMapExtractedPathCach
                         
                         
                         return BasicGeographicMapExtractedPathCacheFactory::instance;
-    
 }
 
 
@@ -75,7 +74,7 @@ BasicGeographicMapExtractedPathCacheFactory::BasicGeographicMapExtractedPathCach
                                     
 
 
-
+        
                         for (
     int32_t index = maxConcurrentPaths;index >= this->maxConcurrentPaths; index--)
         {
@@ -105,7 +104,6 @@ this->maxPaths= maxPaths;
                         
                         
                         return dynamic_cast<BasicArrayList*>(this->list->removeAt(0));
-    
 
                                     }
                                 
@@ -117,7 +115,6 @@ this->maxPaths= maxPaths;
                         
                         
                         return new BasicArrayListS(this->maxPaths);
-    
 
                         }
                             

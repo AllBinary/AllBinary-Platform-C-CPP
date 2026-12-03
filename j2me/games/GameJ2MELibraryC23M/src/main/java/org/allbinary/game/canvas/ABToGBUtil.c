@@ -24,6 +24,7 @@ void ABToGBUtil_register(void) {
     }
     registered = true;
     java_register_class("ABToGBUtil", nullptr);
+    java_register_method("ABToGBUtil", "<new>", (void*) ABToGBUtil_new);
 }
 
 static void ABToGBUtil_initFields(ABToGBUtil* this) {

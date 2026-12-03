@@ -146,4 +146,5 @@ void ScoreHudWidget_staticInit(void);
 void ScoreHudWidget_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_SCORE_SCOREHUDWIDGET_H

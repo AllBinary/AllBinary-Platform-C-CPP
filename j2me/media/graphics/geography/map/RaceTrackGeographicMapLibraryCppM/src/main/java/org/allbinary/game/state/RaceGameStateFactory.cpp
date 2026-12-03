@@ -57,8 +57,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/state/GameStateFactory.h"
+        #if __has_include("org/allbinary/game/state/GameStateFactory.h")
+#include "org/allbinary/game/state/GameStateFactory.h"
+#elif __has_include("GameStateFactory.h")
+#include "GameStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/state/GameState.h")
 #include "org/allbinary/game/state/GameState.h"
+#elif __has_include("GameState.h")
+#include "GameState.h"
+#endif
 
 
 RaceGameStateFactory::RaceGameStateFactory() : START_GAME_STATE(GameStateFactory::getInstance()->createGameState("START_GAME_STATE")), YELLOW_LIGHT_GAME_STATE(GameStateFactory::getInstance()->createGameState("YELLOW_LIGHT_GAME_STATE")), RED_LIGHT_GAME_STATE(GameStateFactory::getInstance()->createGameState("RED_LIGHT_GAME_STATE")) {
@@ -82,7 +90,6 @@ RaceGameStateFactory::RaceGameStateFactory() : START_GAME_STATE(GameStateFactory
                         
                         
                         return dynamic_cast<RaceGameStateFactory*>(RaceGameStateFactory::instance);
-    
 }
 
 

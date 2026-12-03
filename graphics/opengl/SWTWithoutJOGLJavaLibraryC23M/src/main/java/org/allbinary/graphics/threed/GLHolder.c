@@ -22,6 +22,7 @@ void GLHolder_register(void) {
     }
     registered = true;
     java_register_class("GLHolder", nullptr);
+    java_register_method("GLHolder", "<new>", (void*) GLHolder_new);
     java_register_method("GLHolder", "runOnSurfaceCreated", (void*) GLHolder_runOnSurfaceCreated);
     java_register_method("GLHolder", "runOnSurfaceChanged", (void*) GLHolder_runOnSurfaceChanged);
     java_register_method("GLHolder", "run", (void*) GLHolder_run);

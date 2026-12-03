@@ -65,7 +65,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h"
+        #if __has_include("org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h")
+#include "org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h"
+#elif __has_include("BasicGraphicsPipeline.h")
+#include "BasicGraphicsPipeline.h"
+#endif
 
 
 RandomRotationFactory::RandomRotationFactory() : myRandomFactory(MyRandomFactory::getInstance()), angleFactory(AngleFactory::getInstance()) {
@@ -81,7 +85,6 @@ RandomRotationFactory* RandomRotationFactory::instance = RandomRotationFactory::
                         
                         
                         return RandomRotationFactory::instance;
-    
 }
 
 
@@ -102,7 +105,6 @@ graphicsPipe->rotateToAngle(this->angleFactory->getAt(this->getNextRandomAngle(h
                         
                         
                         return graphicsPipe->getMatrix();;
-    
 }
 
 
@@ -114,7 +116,6 @@ graphicsPipe->rotateToAngle(this->angleFactory->getAt(this->getNextRandomAngle(h
                         
                         
                         return this->myRandomFactory->getNextInt(howMuch *10);;
-    
 }
 
 

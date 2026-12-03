@@ -56,7 +56,11 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DropLayerInterface;
+        #if !__has_include("org/allbinary/game/layer/drop/DropLayerInterface.h") && __has_include("DropLayerInterface.h")
+#include "DropLayerInterface.h"
+#else
+class DropLayerInterface;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -73,6 +77,7 @@ private: DropLayerProcessor();
                 //@Throws(Exception.constructor)
             
     public: void process(AllBinaryLayerManager* allBinaryLayerManager);
+
 
 };
 

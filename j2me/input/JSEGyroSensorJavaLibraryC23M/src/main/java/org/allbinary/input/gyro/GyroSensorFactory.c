@@ -23,6 +23,7 @@ void GyroSensorFactory_register(void) {
     }
     registered = true;
     java_register_class("GyroSensorFactory", nullptr);
+    java_register_method("GyroSensorFactory", "<new>", (void*) GyroSensorFactory_new);
 }
 
 void GyroSensorFactory_init(GyroSensorFactory* this) {

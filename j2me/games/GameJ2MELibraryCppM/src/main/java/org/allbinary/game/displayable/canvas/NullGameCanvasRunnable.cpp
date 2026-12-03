@@ -82,7 +82,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+        #if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
+#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#elif __has_include("GameCanvasRunnableInterface.h")
+#include "GameCanvasRunnableInterface.h"
+#endif
 
 
 NullGameCanvasRunnable::NullGameCanvasRunnable() : gameStateFactory(GameStateFactory::getInstance()) {
@@ -98,7 +102,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return StringUtil::getInstance()->EMPTY_STRING;
-    
 }
 
 
@@ -110,7 +113,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return false;
-    
 }
 
 
@@ -122,7 +124,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return false;
-    
 }
 
 
@@ -142,7 +143,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return false;
-    
 }
 
 
@@ -166,7 +166,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return false;
-    
 }
 
 
@@ -184,7 +183,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 
@@ -198,7 +196,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return StdUtil::getInstance()->NULL_TABLE;
-    
 }
 
 
@@ -216,7 +213,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return  -1;
-    
 }
 
 
@@ -234,7 +230,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return this->gameStateFactory->NO_GAME_STATE;
-    
 }
 
 
@@ -258,7 +253,6 @@ NullGameCanvasRunnable* NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE = Null
                         
                         
                         return false;
-    
 }
 
 

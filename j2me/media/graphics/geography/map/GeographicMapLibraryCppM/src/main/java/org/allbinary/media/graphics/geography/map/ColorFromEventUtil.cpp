@@ -63,8 +63,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+        #if __has_include("org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h")
+#include "org/allbinary/media/graphics/geography/map/GeographicMapCompositeInterface.h"
+#elif __has_include("GeographicMapCompositeInterface.h")
+#include "GeographicMapCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/BasicGeographicMap.h")
 #include "org/allbinary/media/graphics/geography/map/BasicGeographicMap.h"
+#elif __has_include("BasicGeographicMap.h")
+#include "BasicGeographicMap.h"
+#endif
 
 
 ColorFromEventUtil::ColorFromEventUtil() : YELLOW(BasicColorFactory::getInstance()->YELLOW), COLOR_INT(this->YELLOW->intValue()) {
@@ -80,7 +88,6 @@ ColorFromEventUtil* ColorFromEventUtil::instance = ColorFromEventUtil::instance_
                         
                         
                         return ColorFromEventUtil::instance;
-    
 }
 
 
@@ -115,7 +122,6 @@ color= foregroundBasicColor;
                         
                         
                         return color;
-    
 }
 
 

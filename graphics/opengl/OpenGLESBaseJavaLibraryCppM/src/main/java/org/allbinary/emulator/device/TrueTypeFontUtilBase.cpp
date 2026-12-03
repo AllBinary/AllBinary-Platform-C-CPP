@@ -164,7 +164,6 @@ this->actualCellsPerRow= this->textureSize /this->cellSize;
                         
                         
                         return textureSize;
-    
 }
 
 
@@ -221,7 +220,6 @@ this->actualCellsPerRow= this->textureSize /this->cellSize;
                         
                         
                         return cellSize;
-    
 }
 
 
@@ -233,7 +231,6 @@ this->actualCellsPerRow= this->textureSize /this->cellSize;
                         
                         
                         return ((this->scale -1) *this->cellSize);
-    
 }
 
 

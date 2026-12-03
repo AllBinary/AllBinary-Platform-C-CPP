@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class InputMappingEvent;
+        #if !__has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h") && __has_include("InputMappingEvent.h")
+#include "InputMappingEvent.h"
+#else
+class InputMappingEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

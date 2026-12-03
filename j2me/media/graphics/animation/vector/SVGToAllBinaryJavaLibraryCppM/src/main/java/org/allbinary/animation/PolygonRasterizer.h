@@ -40,8 +40,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class PathParser;
+        #if !__has_include("org/allbinary/animation/PathParser.h") && __has_include("PathParser.h")
+#include "PathParser.h"
+#else
+class PathParser;
+#endif
+#if !__has_include("org/allbinary/animation/FixedPoint.h") && __has_include("FixedPoint.h")
+#include "FixedPoint.h"
+#else
 class FixedPoint;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

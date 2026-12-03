@@ -41,9 +41,6 @@ typedef struct AngleInfo AngleInfo;
 typedef struct ScaleProperties ScaleProperties;
 typedef struct ImageToRotationImageArrayUtil ImageToRotationImageArrayUtil;
 typedef struct VectorInfo VectorInfo;
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
 
 typedef struct VectorToImageArrayRotationAnimationFactory VectorToImageArrayRotationAnimationFactory;
@@ -89,6 +86,10 @@ void VectorToImageArrayRotationAnimationFactory_setInitialScale(VectorToImageArr
 void VectorToImageArrayRotationAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VectorToImageArrayRotationAnimationFactory_register(void);
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
 
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"

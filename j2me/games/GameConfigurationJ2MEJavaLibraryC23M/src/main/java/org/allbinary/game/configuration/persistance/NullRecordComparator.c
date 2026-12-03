@@ -21,6 +21,7 @@ void NullRecordComparator_register(void) {
     }
     registered = true;
     java_register_class("NullRecordComparator", nullptr);
+    java_register_method("NullRecordComparator", "<new>", (void*) NullRecordComparator_new);
     java_register_method("NullRecordComparator", "compare", (void*) NullRecordComparator_compare);
 }
 

@@ -123,6 +123,7 @@ void TextNotificationUtil_register(void) {
     }
     registered = true;
     java_register_class("TextNotificationUtil", nullptr);
+    java_register_method("TextNotificationUtil", "<new>", (void*) TextNotificationUtil_new);
     java_register_method("TextNotificationUtil", "fireError", (void*) TextNotificationUtil_fireError);
     java_register_method("TextNotificationUtil", "fireNew", (void*) TextNotificationUtil_fireNew);
     java_register_method("TextNotificationUtil", "fireSuccess", (void*) TextNotificationUtil_fireSuccess);

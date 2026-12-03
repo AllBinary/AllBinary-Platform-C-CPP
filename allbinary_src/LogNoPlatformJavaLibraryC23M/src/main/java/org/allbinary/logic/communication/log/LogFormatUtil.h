@@ -59,4 +59,5 @@ void LogFormatUtil_staticInit(void);
 void LogFormatUtil_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H

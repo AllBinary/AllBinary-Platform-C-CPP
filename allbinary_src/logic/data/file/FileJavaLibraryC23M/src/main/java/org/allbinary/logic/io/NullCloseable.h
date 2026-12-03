@@ -45,4 +45,5 @@ void NullCloseable_staticInit(void);
 void NullCloseable_register(void);
 
 
+
 #endif // ORG_ALLBINARY_LOGIC_IO_NULLCLOSEABLE_H

@@ -107,6 +107,7 @@ void Points20kPickedUpLayerInterfaceFactory_register(void) {
     }
     registered = true;
     java_register_class("Points20kPickedUpLayerInterfaceFactory", "PickedUpLayerInterfaceFactory");
+    java_register_method("Points20kPickedUpLayerInterfaceFactory", "<new>", (void*) Points20kPickedUpLayerInterfaceFactory_new);
     java_register_method("Points20kPickedUpLayerInterfaceFactory", "getTotal", (void*) Points20kPickedUpLayerInterfaceFactory_getTotal);
     java_register_method("Points20kPickedUpLayerInterfaceFactory", "process", (void*) Points20kPickedUpLayerInterfaceFactory_process);
 }

@@ -54,9 +54,21 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h"
+        #if __has_include("org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h")
+#include "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h"
+#elif __has_include("GameInitializationInterfaceFactoryInterface.h")
+#include "GameInitializationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/init/BaseGameInitialization.h")
 #include "org/allbinary/game/init/BaseGameInitialization.h"
+#elif __has_include("BaseGameInitialization.h")
+#include "BaseGameInitialization.h"
+#endif
+#if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
 #include "org/allbinary/game/init/GameInitializationInterface.h"
+#elif __has_include("GameInitializationInterface.h")
+#include "GameInitializationInterface.h"
+#endif
 
 
 BasicBuildGameInitializerFactory::BasicBuildGameInitializerFactory() {
@@ -72,7 +84,6 @@ BasicBuildGameInitializerFactory* BasicBuildGameInitializerFactory::NULL_BASE_BU
                         
                         
                         return BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION;
-    
 }
 
 

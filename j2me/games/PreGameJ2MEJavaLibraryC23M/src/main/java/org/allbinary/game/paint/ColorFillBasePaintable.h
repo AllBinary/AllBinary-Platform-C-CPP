@@ -30,9 +30,6 @@ typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct ColorCompositeInterface ColorCompositeInterface;
 typedef struct Paintable Paintable;
-#if __has_include("org/allbinary/graphics/color/BasicColor.h")
-#include "org/allbinary/graphics/color/BasicColor.h"
-#endif
 #include "org/allbinary/graphics/color/ColorCompositeInterface.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
 
@@ -67,6 +64,10 @@ void ColorFillBasePaintable_paint(ColorFillBasePaintable* this, Graphics* graphi
 void ColorFillBasePaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ColorFillBasePaintable_register(void);
+
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
+#include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"

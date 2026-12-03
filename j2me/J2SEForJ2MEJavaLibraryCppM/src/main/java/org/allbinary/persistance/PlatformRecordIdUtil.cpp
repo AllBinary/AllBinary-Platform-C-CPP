@@ -78,7 +78,6 @@ PlatformRecordIdUtil* PlatformRecordIdUtil::instance = PlatformRecordIdUtil::ins
                         
                         
                         return PlatformRecordIdUtil::instance;
-    
 }
 
 
@@ -90,7 +89,6 @@ PlatformRecordIdUtil* PlatformRecordIdUtil::instance = PlatformRecordIdUtil::ins
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(abeClientInformation->toShortString())->append(CommonSeps::getInstance()->UNDERSCORE)->append(this->PLATFORM_SHORT_NAME)->append(baseRecordId));;
-    
 }
 
 

@@ -61,6 +61,7 @@ class OptimizedArtificialIntelligenceLayerManager: public LayerManager {
 
 public: OptimizedArtificialIntelligenceLayerManager();
 
+
 };
 
             

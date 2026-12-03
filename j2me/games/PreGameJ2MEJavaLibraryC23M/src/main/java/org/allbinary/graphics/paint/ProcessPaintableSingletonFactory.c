@@ -23,6 +23,7 @@ void ProcessPaintableSingletonFactory_register(void) {
     }
     registered = true;
     java_register_class("ProcessPaintableSingletonFactory", nullptr);
+    java_register_method("ProcessPaintableSingletonFactory", "<new>", (void*) ProcessPaintableSingletonFactory_new);
 }
 
 

@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class DisplayChangeEvent;
+        #if !__has_include("org/allbinary/graphics/displayable/event/DisplayChangeEvent.h") && __has_include("DisplayChangeEvent.h")
+#include "DisplayChangeEvent.h"
+#else
+class DisplayChangeEvent;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

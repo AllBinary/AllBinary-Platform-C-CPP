@@ -50,12 +50,25 @@ void NullWriter_flush(NullWriter* this);
 
 void NullWriter_close(NullWriter* this);
 #define NullWriter_write(...) JAVA_OVERLOADED(NullWriter_write, __VA_ARGS__)
-#define NullWriter_write2(a1, a2) _Generic((a2), int32_t: NullWriter_write2_1, default: NullWriter_write2_2)(a1, a2)
-#define NullWriter_write4(a1, a2, a3, a4) _Generic((a2), uint16_t*: NullWriter_write4_1, default: NullWriter_write4_2)(a1, a2, a3, a4)
+#define NullWriter_write2(a1, a2) _Generic((a2), int32_t: NullWriter_write2_1, default: NullWriter_write2_1, const char*: NullWriter_write2_2, char*: NullWriter_write2_2)(a1, a2)
+#define NullWriter_write4(a1, a2, a3, a4) _Generic((a2), uint16_t*: NullWriter_write4_1, const char*: NullWriter_write4_2, char*: NullWriter_write4_2, default: NullWriter_write4_2)(a1, a2, a3, a4)
+#ifndef NullWriter_append
+#define NullWriter_append Writer_append
+#endif
+#ifndef NullWriter_append
+#define NullWriter_append Writer_append
+#endif
+#ifndef NullWriter_append
+#define NullWriter_append Writer_append
+#endif
+#ifndef NullWriter_nullWriter
+#define NullWriter_nullWriter Writer_nullWriter
+#endif
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void NullWriter_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullWriter_register(void);
+
 
 
 #endif // ORG_ALLBINARY_LOGIC_IO_NULLWRITER_H

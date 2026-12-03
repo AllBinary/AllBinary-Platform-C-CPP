@@ -121,6 +121,7 @@ public: SimultaneousCompoundRotationAnimation(std::vector<RotationAnimation*> an
             
     public: void set(GL* gl);
 
+
 };
 
             

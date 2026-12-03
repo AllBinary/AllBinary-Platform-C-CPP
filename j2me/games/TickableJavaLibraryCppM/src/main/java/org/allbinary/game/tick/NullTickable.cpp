@@ -59,7 +59,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/tick/TickableInterface.h"
+        #if __has_include("org/allbinary/game/tick/TickableInterface.h")
+#include "org/allbinary/game/tick/TickableInterface.h"
+#elif __has_include("TickableInterface.h")
+#include "TickableInterface.h"
+#endif
 
 
 NullTickable::NullTickable() {
@@ -75,7 +79,6 @@ NullTickable* NullTickable::SINGLETON = NullTickable::SINGLETON_owner();
                         
                         
                         return NullTickable::SINGLETON;
-    
 }
 
 
@@ -93,7 +96,6 @@ NullTickable* NullTickable::SINGLETON = NullTickable::SINGLETON_owner();
                         
                         
                         return this->NAME;
-    
 }
 
 

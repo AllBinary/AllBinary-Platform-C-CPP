@@ -45,4 +45,5 @@ void ArtificialIntelligenceFactory_staticInit(void);
 void ArtificialIntelligenceFactory_register(void);
 
 
+
 #endif // ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCEFACTORY_H

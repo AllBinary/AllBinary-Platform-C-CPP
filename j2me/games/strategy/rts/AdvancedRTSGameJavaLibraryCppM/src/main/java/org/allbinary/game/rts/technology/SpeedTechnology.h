@@ -53,7 +53,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        class UnitTechnologySingletonFactory;
+        #if !__has_include("org/allbinary/game/rts/technology/UnitTechnologySingletonFactory.h") && __has_include("UnitTechnologySingletonFactory.h")
+#include "UnitTechnologySingletonFactory.h"
+#else
+class UnitTechnologySingletonFactory;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")

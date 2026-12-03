@@ -57,7 +57,11 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/animation/VectorAnimation.h"
+        #if __has_include("org/allbinary/animation/VectorAnimation.h")
+#include "org/allbinary/animation/VectorAnimation.h"
+#elif __has_include("VectorAnimation.h")
+#include "VectorAnimation.h"
+#endif
 
 //Interface - declared in the header
 

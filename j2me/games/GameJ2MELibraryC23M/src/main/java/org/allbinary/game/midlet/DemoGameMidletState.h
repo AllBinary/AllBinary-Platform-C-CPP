@@ -43,4 +43,5 @@ void DemoGameMidletState_staticInit(void);
 void DemoGameMidletState_register(void);
 
 
+
 #endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETSTATE_H

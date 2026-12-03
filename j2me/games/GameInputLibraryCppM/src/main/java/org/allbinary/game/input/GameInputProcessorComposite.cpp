@@ -66,8 +66,16 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        #include "org/allbinary/game/input/PlayerGameInput.h"
+        #if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#elif __has_include("PlayerGameInput.h")
+#include "PlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputProcessorInterface.h")
 #include "org/allbinary/game/input/GameInputProcessorInterface.h"
+#elif __has_include("GameInputProcessorInterface.h")
+#include "GameInputProcessorInterface.h"
+#endif
 
 
 GameInputProcessorComposite::GameInputProcessorComposite(std::string name, GameInputProcessorInterface* gameInputProcessorInterface) : PlayerGameInput(new BasicArrayListD(), new BasicArrayListD(),  -1){
@@ -112,7 +120,6 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->UP
                         
                         
                         return JavaString::valueOf((new StringMaker())->append(PlayerGameInput::toString())->append(this->NAME_LABEL)->append(this->name));;
-    
 }
 
 

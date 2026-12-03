@@ -78,7 +78,6 @@ NullRTSGameLayerPositionFinder* NullRTSGameLayerPositionFinder::instance = NullR
                         
                         
                         return NullRTSGameLayerPositionFinder::instance;
-    
 }
 
 
@@ -97,7 +96,6 @@ NullRTSGameLayerPositionFinder::NullRTSGameLayerPositionFinder(){
                         
                         
                         return layerInterface;
-    
 }
 
 
