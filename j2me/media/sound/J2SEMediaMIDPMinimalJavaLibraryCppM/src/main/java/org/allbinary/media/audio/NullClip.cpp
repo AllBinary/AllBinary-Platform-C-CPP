@@ -38,6 +38,8 @@
         
             #include "java/lang/Object.h"
         
+            #include "java/lang/Class.h"
+        
 #include <java/io/IOException.h>
 
       

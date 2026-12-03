@@ -65,7 +65,7 @@
 #include "PriorityRunnable.h"
 #endif
 //This is mainly for network communications.
-ThreadPool* PathFindingThreadPool::instance = new PathFindingThreadPool("PathFinding", 1, 1);
+decltype(PathFindingThreadPool::instance) PathFindingThreadPool::instance = new PathFindingThreadPool("PathFinding", 1, 1);
 
     auto PathFindingThreadPool::getInstance() -> ThreadPool*{
 

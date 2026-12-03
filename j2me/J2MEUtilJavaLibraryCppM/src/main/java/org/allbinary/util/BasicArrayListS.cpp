@@ -28,6 +28,8 @@
         #include "org/allbinary/util/BasicArrayListS.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -73,6 +75,11 @@
 #elif __has_include("BasicArrayList.h")
 #include "BasicArrayList.h"
 #endif
+#if __has_include("org/allbinary/util/Object.h")
+#include "org/allbinary/util/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
 BasicArrayListS::BasicArrayListS(int32_t size) : BasicArrayList(NullUtil::getInstance()->NULL_OBJECT_ARRAY){
@@ -94,7 +101,7 @@ BasicArrayListS::BasicArrayListS(int32_t size) : BasicArrayList(NullUtil::getIns
 
                                     }
                                 
-this->objectArray= std::vector<Object*>(size);
+this->objectArray= std::vector<Object>(size);
     
 }
 

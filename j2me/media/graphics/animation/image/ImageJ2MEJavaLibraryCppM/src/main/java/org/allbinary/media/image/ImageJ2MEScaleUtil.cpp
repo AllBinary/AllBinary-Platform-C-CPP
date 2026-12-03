@@ -119,7 +119,7 @@ scaledImages[index]= this->scale(images[index], width, height);
 
     std::vector<int32_t> originalData = std::vector<int32_t>(image->getWidth() *image->getHeight());;
     
-image->getRGB(originalData, 0, image->getWidth(), 0, 0, image->getWidth(), image->getHeight());
+image->getRGB(originalData, int32_t(0), image->getWidth(), int32_t(0), int32_t(0), image->getWidth(), image->getHeight());
     
 
     std::vector<int32_t> scaledData = std::vector<int32_t>(width *height);;

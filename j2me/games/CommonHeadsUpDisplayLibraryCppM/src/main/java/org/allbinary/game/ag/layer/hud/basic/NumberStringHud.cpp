@@ -173,7 +173,7 @@ this->set(this->value -value);
 
 
     auto NumberStringHud::paint(Graphics* graphics) -> void{
-BasicHud::paintDX(graphics, this->PREPEND_STRING, 0, this->PREPEND_STRING.size(), this->valueString, 0, this->valueTotalDigits, this->offset);
+BasicHud::paintDX(graphics, this->PREPEND_STRING, int32_t(0), this->PREPEND_STRING.size(), this->valueString, int32_t(0), this->valueTotalDigits, this->offset);
     
 }
 
@@ -195,9 +195,9 @@ this->myFontProcessor->process(graphics);
     
 this->basicSetColorUtil->setBasicColorP(graphics, this->getBasicColorP());
     
-graphics->drawChars(charArray, 0, len, x, y, 0);
+graphics->drawChars(charArray, int32_t(0), len, x, y, int32_t(0));
     
-graphics->drawChars(charArray2, 0, len2, x -this->offset, y, 0);
+graphics->drawChars(charArray2, int32_t(0), len2, x -this->offset, y, int32_t(0));
     
 }
 

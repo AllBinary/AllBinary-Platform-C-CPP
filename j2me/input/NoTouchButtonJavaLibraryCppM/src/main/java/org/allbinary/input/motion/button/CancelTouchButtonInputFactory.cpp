@@ -73,7 +73,7 @@
 #include "BasicTouchInputFactory.h"
 #endif
 
-Object* CancelTouchButtonInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(CancelTouchButtonInputFactory::instance) CancelTouchButtonInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto CancelTouchButtonInputFactory::getInstance() -> CancelTouchButtonInputFactory*{
 

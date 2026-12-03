@@ -147,7 +147,7 @@ void TrueTypeFontUtil_saveFontAtlasAsFile(TrueTypeFontUtil* this) {
         int32_t height = Image_getHeight(image);
         int32_t* pixels = ((int32_t*) java_array_new(sizeof(int32_t), width * height));
         Image_getRGB(image, pixels, 0, width, 0, 0, width, height);
-        ImageData* imageData = ImageData_new(width, height, 32, PaletteData_new(0xFF0000, 0xFF00, 0xFF));
+        ImageData* imageData = ImageData_new(width, height, 32, PaletteData_new3(0xFF0000, 0xFF00, 0xFF));
         for (int32_t index = 0; index < java_array_length(pixels); index++) {
             pixels[index] &= 0xFFFFFF;
         }

@@ -66,7 +66,7 @@
 #endif
 
 
-BasicGroupFactory::BasicGroupFactory() : GOOD(new Group("Good Guys", 0)), ENEMY(new Group("Bad Guys", 1)), ENEMY_ON_LEVEL(new Group("Bad Guys on Level", 2)), NONE(new Group("Not On A Team", 3)), GOOD_ARRAY(
+BasicGroupFactory::BasicGroupFactory() : GOOD(new Group("Good Guys", static_cast<int16_t>(0))), ENEMY(new Group("Bad Guys", static_cast<int16_t>(1))), ENEMY_ON_LEVEL(new Group("Bad Guys on Level", static_cast<int16_t>(2))), NONE(new Group("Not On A Team", static_cast<int16_t>(3))), GOOD_ARRAY(
                                                         {
                                                             this->GOOD
                                                         }), ENEMY_ARRAY(
@@ -80,7 +80,7 @@ BasicGroupFactory::BasicGroupFactory() : GOOD(new Group("Good Guys", 0)), ENEMY(
                                                             this->NONE
                                                         }) {
         }
-        Object* BasicGroupFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(BasicGroupFactory::instance) BasicGroupFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto BasicGroupFactory::getInstance() -> BasicGroupFactory*{
 

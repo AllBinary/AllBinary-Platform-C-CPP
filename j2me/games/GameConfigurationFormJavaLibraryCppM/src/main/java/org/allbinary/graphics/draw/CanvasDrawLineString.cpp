@@ -75,7 +75,7 @@
 #include "DrawStringUtil.h"
 #endif
 
-auto CanvasDrawLineString::NULL_CANVAS_DRAW_LINE_STRING_owner() -> CanvasDrawLineString* { static std::unique_ptr<CanvasDrawLineString> value(new CanvasDrawLineString(0, 0)); return value.get(); }
+auto CanvasDrawLineString::NULL_CANVAS_DRAW_LINE_STRING_owner() -> CanvasDrawLineString* { static std::unique_ptr<CanvasDrawLineString> value(new CanvasDrawLineString(int32_t(0), int32_t(0))); return value.get(); }
 CanvasDrawLineString* CanvasDrawLineString::NULL_CANVAS_DRAW_LINE_STRING = CanvasDrawLineString::NULL_CANVAS_DRAW_LINE_STRING_owner();
 
 CanvasDrawLineString::CanvasDrawLineString(int32_t x, int32_t y) : drawStringUtil(DrawStringUtil::getInstance()), myFontProcessor(new UpdateMyFontProcessor(this)){
@@ -100,7 +100,7 @@ this->myFontProcessor= MyFontProcessor::getInstance();
     auto CanvasDrawLineString::paint(Graphics* graphics, std::string string, int32_t line) -> void{
 this->myFontProcessor->process(graphics);
     
-this->drawStringUtil->drawCenterString(graphics, string, 0, string.size(), this->x, this->y +(line *this->fontHeight));
+this->drawStringUtil->drawCenterString(graphics, string, int32_t(0), JavaString::length(string), this->x, this->y +(line *this->fontHeight));
     
 }
 

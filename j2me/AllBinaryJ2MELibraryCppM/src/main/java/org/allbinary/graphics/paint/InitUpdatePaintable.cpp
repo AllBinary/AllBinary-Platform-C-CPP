@@ -64,6 +64,11 @@
 #elif __has_include("InitUpdatePaintableInterface.h")
 #include "InitUpdatePaintableInterface.h"
 #endif
+#if __has_include("org/allbinary/graphics/paint/Graphics.h")
+#include "org/allbinary/graphics/paint/Graphics.h"
+#elif __has_include("Graphics.h")
+#include "Graphics.h"
+#endif
 
 
 InitUpdatePaintable::InitUpdatePaintable(){

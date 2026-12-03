@@ -89,7 +89,7 @@ UpDownVectorAI::UpDownVectorAI(AllBinaryLayer* ownerLayerInterface, GameInput* g
     
 this->velocityInterface= velocityInterfaceCompositeInterface->getVelocityProperties();
     
-this->velocityInterface->getVelocityYBasicDecimalP()->setint(0);
+this->velocityInterface->getVelocityYBasicDecimalP()->setint(int32_t(0));
     
 }
 
@@ -107,7 +107,7 @@ this->velocityInterface->getVelocityYBasicDecimalP()->setint(0);
                                     
     BasicDecimal* basicDecimal = this->velocityInterface->getVelocityYBasicDecimalP();;
     
-basicDecimal->setint(0);
+basicDecimal->setint(int32_t(0));
     
 basicDecimal->addint(y);
     
@@ -123,7 +123,7 @@ this->index++;
                                     
     BasicDecimal* basicDecimal = this->velocityInterface->getVelocityYBasicDecimalP();;
     
-basicDecimal->setint(0);
+basicDecimal->setint(int32_t(0));
     
 basicDecimal->subtractint(y);
     

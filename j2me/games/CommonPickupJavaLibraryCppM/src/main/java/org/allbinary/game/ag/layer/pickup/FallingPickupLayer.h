@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -61,7 +65,12 @@ class ViewPosition;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if !__has_include("org/allbinary/game/ag/layer/pickup/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
+
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -115,6 +124,9 @@ public: FallingPickupLayer(RemoteInfo* remoteInfo);
 #endif
 #if __has_include(<org/allbinary/view/ViewPosition.h>)
 #include <org/allbinary/view/ViewPosition.h>
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/Object.h")
+#include "org/allbinary/game/ag/layer/pickup/Object.h"
 #endif
 
         #endif

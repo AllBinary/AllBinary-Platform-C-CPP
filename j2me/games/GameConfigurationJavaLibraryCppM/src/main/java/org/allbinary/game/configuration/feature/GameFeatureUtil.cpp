@@ -161,7 +161,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, METHOD_NAME);
 
     bool isSelected = selectedArray_return[index];;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(SELECTED_ARRAY_RETURN);
     
@@ -243,7 +243,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, METHOD_NAME);
 
     bool isSelected = selectedArray_return[index];;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(SELECTED_ARRAY_RETURN);
     
@@ -321,7 +321,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, METHOD_NAME);
 
     bool isSelected = selectedArray_return[index];;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(SELECTED_ARRAY_RETURN);
     

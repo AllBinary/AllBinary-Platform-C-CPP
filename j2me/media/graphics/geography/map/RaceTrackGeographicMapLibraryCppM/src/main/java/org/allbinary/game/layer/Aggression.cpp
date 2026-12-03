@@ -61,7 +61,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-Aggression::Aggression(int32_t ram, int32_t projectile, int32_t drops) : ram(SmallIntegerSingletonFactory::getInstance()->getAt(0)), projectile(SmallIntegerSingletonFactory::getInstance()->getAt(0)), drops(SmallIntegerSingletonFactory::getInstance()->getAt(0)){
+Aggression::Aggression(int32_t ram, int32_t projectile, int32_t drops) : ram(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0))), projectile(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0))), drops(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0))){
 this->setRam(ram);
     
 this->setProjectile(projectile);

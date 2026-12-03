@@ -133,7 +133,7 @@ this->rectangle= rectangle;
                         if(J2MEUtil::isJ2ME() || J2MEUtil::isHTML())
                         
                                     {
-                                    this->animationInterface= NullAnimationFactory::getFactoryInstance()->getInstance(0);
+                                    this->animationInterface= NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0));
     
 
                                     }
@@ -190,7 +190,7 @@ this->drawStringUtil->updateMeasurement(graphics, this->label);
                             
 this->BORDER= BORDER;
     
-this->heightOffset= this->rectangle->getHeight() -(font->getHeight() *BasicPopupMenuPaintable::NAME.size());
+this->heightOffset= this->rectangle->getHeight() -(font->getHeight() *JavaString::length(BasicPopupMenuPaintable::NAME));
     
 
                         if(OpenGLFeatureUtil::getInstance()->isAnyThreed())
@@ -282,7 +282,7 @@ this->animationInterface->paintXY(graphics, x, y);
     
 this->basicSetColorUtil->setBasicColorP(graphics, this->foregroundBasicColor);
     
-this->drawStringUtil->paintVerticle(graphics, this->label, x +this->BORDER, y +this->offset, 0);
+this->drawStringUtil->paintVerticle(graphics, this->label, x +this->BORDER, y +this->offset, int32_t(0));
     
 graphics->drawRect(x, y, width, height);
     

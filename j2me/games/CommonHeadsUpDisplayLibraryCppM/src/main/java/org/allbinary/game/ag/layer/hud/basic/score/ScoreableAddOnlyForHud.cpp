@@ -62,7 +62,7 @@
 #endif
 
 
-ScoreableAddOnlyForHud::ScoreableAddOnlyForHud(ScoreHudWidget* scoreVectorGraphic) : Scoreable(0){
+ScoreableAddOnlyForHud::ScoreableAddOnlyForHud(ScoreHudWidget* scoreVectorGraphic) : Scoreable(int32_t(0)){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -71,7 +71,7 @@ ScoreableAddOnlyForHud::ScoreableAddOnlyForHud(ScoreHudWidget* scoreVectorGraphi
                     
 this->scoreHudWidget= scoreVectorGraphic;
     
-this->getScoreHudWidget()->set(0);
+this->getScoreHudWidget()->set(int32_t(0));
     
 }
 

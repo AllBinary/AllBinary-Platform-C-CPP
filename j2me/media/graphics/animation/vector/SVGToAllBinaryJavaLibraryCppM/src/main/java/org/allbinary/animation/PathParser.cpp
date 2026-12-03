@@ -85,10 +85,10 @@ PathParser::PathParser() {
 
         
                         for (
-    int32_t i = 0;i < d.size(); i++)
+    int32_t i = 0;i < JavaString::length(d); i++)
         {
 
-    char c = d[i];;
+    char c = JavaString::charAt(d, i);;
     
 
                         if(c == ' ' || c == ',' || c == '\t' || c == '\n' || c == '\r')
@@ -100,7 +100,7 @@ PathParser::PathParser() {
                                     {
                                     tokens->add(JavaString::valueOf(sb));
     
-sb->setLength(0);
+sb->setLength(int32_t(0));
     
 
                                     }
@@ -118,7 +118,7 @@ sb->setLength(0);
                                     {
                                     tokens->add(JavaString::valueOf(sb));
     
-sb->setLength(0);
+sb->setLength(int32_t(0));
     
 
                                     }
@@ -181,7 +181,7 @@ tokens->add(JavaString::valueOf(c));
     std::string tok = tokens[idx++];;
     
 
-    char cmd = tok[0];;
+    char cmd = JavaString::charAt(tok, int32_t(0));;
     
 
                         if(cmd == 'M' || cmd == 'm')
@@ -429,7 +429,7 @@ count[0]++;
 
     auto PathParser::isCommand(std::string tok) -> bool{
 
-    char c = tok[0];;
+    char c = JavaString::charAt(tok, int32_t(0));;
     
 
 

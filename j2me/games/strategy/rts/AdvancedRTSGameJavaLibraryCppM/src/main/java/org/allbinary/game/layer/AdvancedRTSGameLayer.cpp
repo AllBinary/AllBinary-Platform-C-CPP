@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 #include <javax/microedition/lcdui/Canvas.h>
@@ -225,6 +227,16 @@
 #elif __has_include("RTSLayerUtil.h")
 #include "RTSLayerUtil.h"
 #endif
+#if __has_include("org/allbinary/game/layer/AllBinaryEventObject.h")
+#include "org/allbinary/game/layer/AllBinaryEventObject.h"
+#elif __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Object.h")
+#include "org/allbinary/game/layer/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -242,7 +254,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new AdvancedRTSGameLayer(RemoteInfo::REMOTE_INFO, NullPathFindingLayer::NULL_PATH_FINDING_LAYER, AdvancedRTSProperties::createPropertiesSimulated(), GroupFactory::getInstance()->NULL_GROUP_ARRAY, StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING, Health::NULL_HEALTH, NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory::getFactoryInstance(), RectangleFactory::SINGLETON, 0, 0, new TileLayerPositionIntoViewPosition());
+                        return new AdvancedRTSGameLayer(RemoteInfo::REMOTE_INFO, NullPathFindingLayer::NULL_PATH_FINDING_LAYER, AdvancedRTSProperties::createPropertiesSimulated(), GroupFactory::getInstance()->NULL_GROUP_ARRAY, StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING, Health::NULL_HEALTH, NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory::getFactoryInstance(), RectangleFactory::SINGLETON, int32_t(0), int32_t(0), new TileLayerPositionIntoViewPosition());
 }
 
 

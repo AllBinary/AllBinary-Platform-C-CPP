@@ -410,10 +410,20 @@
 #elif __has_include("UnitWaypointBehavior.h")
 #include "UnitWaypointBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/layer/unit/AllBinaryEventObject.h")
+#include "org/allbinary/game/layer/unit/AllBinaryEventObject.h"
+#elif __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/Object.h")
+#include "org/allbinary/game/layer/unit/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
-BasicArrayList* UnitLayer::partialPositionList = new BasicArrayListS(4);
+decltype(UnitLayer::partialPositionList) UnitLayer::partialPositionList = new BasicArrayListS(4);
 
-UnitLayer::UnitLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, std::vector<Group*> groupInterface, std::string rootName, std::string name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition) : AdvancedRTSGameLayer(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition), basicColorFactory(BasicColorFactory::getInstance()), groupCommonFactory(GroupCommonFactory::getInstance()), layerPartialCellPositionsUtil(LayerPartialCellPositionsUtil::getInstance()), layerDistanceUtil(LayerDistanceUtil::getInstance()), angleFactory(AngleFactory::getInstance()), cellPositionFactory(CellPositionFactory::getInstance()), accelerationBasicDecimal(new BasicDecimal(1600)), decelerationBasicDecimal(new BasicDecimal( -1000)), resourceAnimation(dynamic_cast<IndexedAnimation*>(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(0))), pathAnimation(NullAnimationFactory::getFactoryInstance()->getInstance(0)), captionAnimationHelper(new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LayerCaptionResources::getInstance()->RESOURCE)->getInstance(0),  -23,  -25, 6, 0)), rtsLogHelper(RTSLayerLogHelper::getInstance()), movementAngle(this->angleFactory->NOT_ANGLE), steeringInsideGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), sensorGeographicMapCellPositionList(new BasicArrayListD()), CAPITAL_EVENT(new CapitalEvent(this)){
+UnitLayer::UnitLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* parentLayer, AdvancedRTSProperties* advancedRTSProperties, std::vector<Group*> groupInterface, std::string rootName, std::string name, VehicleProperties* vehicleProperties, Health* healthInterface, int32_t maxResourceLoad, Sound* moveSoundInterface, LayerInterfaceFactoryInterface* waypointLayerInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* animationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* emptyAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* baseAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* buildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* verticleBuildAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* decalAnimationInterfaceFactoryInterface, AnimationInterfaceFactoryInterface* resourceAnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface* proceduralAnimationInterfaceFactoryInterface, Rectangle* rectangle, Direction* direction, int32_t x, int32_t y, int32_t z, ViewPositionBase* viewPosition) : AdvancedRTSGameLayer(remoteInfo, parentLayer, advancedRTSProperties, groupInterface, rootName, name, healthInterface, new WaypointRTSFormInput(groupInterface, true), animationInterfaceFactoryInterface, emptyAnimationInterfaceFactoryInterface, baseAnimationInterfaceFactoryInterface, buildAnimationInterfaceFactoryInterface, verticleBuildAnimationInterfaceFactoryInterface, proceduralAnimationInterfaceFactoryInterface, rectangle, x, y, viewPosition), basicColorFactory(BasicColorFactory::getInstance()), groupCommonFactory(GroupCommonFactory::getInstance()), layerPartialCellPositionsUtil(LayerPartialCellPositionsUtil::getInstance()), layerDistanceUtil(LayerDistanceUtil::getInstance()), angleFactory(AngleFactory::getInstance()), cellPositionFactory(CellPositionFactory::getInstance()), accelerationBasicDecimal(new BasicDecimal(1600)), decelerationBasicDecimal(new BasicDecimal( -1000)), resourceAnimation(dynamic_cast<IndexedAnimation*>(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)))), pathAnimation(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0))), captionAnimationHelper(new CaptionAnimationHelper(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LayerCaptionResources::getInstance()->RESOURCE)->getInstance(int32_t(0)),  -23,  -25, 6, int32_t(0))), rtsLogHelper(RTSLayerLogHelper::getInstance()), movementAngle(this->angleFactory->NOT_ANGLE), steeringInsideGeographicMapCellPosition(SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION), sensorGeographicMapCellPositionList(new BasicArrayListD()), CAPITAL_EVENT(new CapitalEvent(this)){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -462,9 +472,9 @@ this->damageFloaters= new DamageFloaters();
 
                         }
                             
-this->decalAnimation= dynamic_cast<RotationAnimation*>(decalAnimationInterfaceFactoryInterface->getInstance(0));
+this->decalAnimation= dynamic_cast<RotationAnimation*>(decalAnimationInterfaceFactoryInterface->getInstance(int32_t(0)));
     
-this->initResourceAnimation= dynamic_cast<RotationAnimation*>(resourceAnimationInterfaceFactoryInterface->getInstance(0));
+this->initResourceAnimation= dynamic_cast<RotationAnimation*>(resourceAnimationInterfaceFactoryInterface->getInstance(int32_t(0)));
     
 this->initResourceAnimation->setFrameByDirection(direction);
     
@@ -691,7 +701,7 @@ AdvancedRTSGameLayer::select();
 
 
     auto UnitLayer::deselect() -> void{
-this->pathAnimation= NullAnimationFactory::getFactoryInstance()->getInstance(0);
+this->pathAnimation= NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0));
     
 AdvancedRTSGameLayer::deselect();
     
@@ -787,7 +797,7 @@ closestIndex= index;
     BasicArrayList* geographicMapCellPositionBasicArrayList = dynamic_cast<BasicArrayList*>(pathsList->get(closestIndex));;
     
 
-    GeographicMapCellPosition* geographicMapCellPosition = dynamic_cast<GeographicMapCellPosition*>(geographicMapCellPositionBasicArrayList->get(0));;
+    GeographicMapCellPosition* geographicMapCellPosition = dynamic_cast<GeographicMapCellPosition*>(geographicMapCellPositionBasicArrayList->get(int32_t(0)));;
     
 this->teleportTo(geographicMapCellPosition);
     
@@ -923,7 +933,7 @@ SecondaryPlayerQueueFactory::getInstance()->add(ExplosionBasicSound::getInstance
     
 this->shakeListener->onSmallShakeEvent();
     
-this->vibration->vibrate(this->duration, 0, 0);
+this->vibration->vibrate(this->duration, int32_t(0), int32_t(0));
     
 this->setReadyForExplosion(true);
     
@@ -1142,7 +1152,7 @@ this->hashtable->put(SmallIntegerSingletonFactory::getInstance()->getAt(1), Smal
 
     SalvoInterface* salvoInterface = dynamic_cast<SalvoInterface*>(this->getPartInterfaceArray()[0]);;
     
-salvoInterface->process(layerManager, angle, 90);
+salvoInterface->process(layerManager, static_cast<int16_t>(angle), static_cast<int16_t>(90));
     
 }
 
@@ -1717,9 +1727,9 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, "move", &e);
 
     VelocityProperties* velocityProperties = this->getVehicleProperties()->getVelocityProperties();;
     
-velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
-velocityProperties->getVelocityYBasicDecimalP()->setint(0);
+velocityProperties->getVelocityYBasicDecimalP()->setint(int32_t(0));
     
 }
 
@@ -1852,7 +1862,7 @@ BuildingEventHandler::getInstance()->removeListener(this);
                                     {
                                     this->shakeListener->onSmallShakeEvent();
     
-this->vibration->vibrate(this->duration, 0, 0);
+this->vibration->vibrate(this->duration, int32_t(0), int32_t(0));
     
 
                                     }
@@ -1863,7 +1873,7 @@ this->vibration->vibrate(this->duration, 0, 0);
                                     {
                                     this->shakeListener->onMediumShakeEvent();
     
-this->vibration->vibrate(this->duration *2, 0, 0);
+this->vibration->vibrate(this->duration *2, int32_t(0), int32_t(0));
     
 
                                     }
@@ -1874,7 +1884,7 @@ this->vibration->vibrate(this->duration *2, 0, 0);
                                     {
                                     this->shakeListener->onLargeShakeEvent();
     
-this->vibration->vibrate(this->duration *4, 0, 0);
+this->vibration->vibrate(this->duration *4, int32_t(0), int32_t(0));
     
 
                                     }
@@ -1905,7 +1915,7 @@ this->vibration->vibrate(this->duration *4, 0, 0);
                 //@Throws(Exception.constructor)
             
     auto UnitLayer::clearResourceAnimation() -> void{
-this->resourceAnimation= dynamic_cast<IndexedAnimation*>(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(0));
+this->resourceAnimation= dynamic_cast<IndexedAnimation*>(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)));
     
 }
 
@@ -1950,7 +1960,7 @@ this->resourceLoad += resource;
     
 CapitalEventHandlerFactory::getInstance(ownerLayer->getGroupInterface()[0])->fireEvent(this->CAPITAL_EVENT);
     
-this->setLoad(0);
+this->setLoad(int32_t(0));
     
 
                                     }

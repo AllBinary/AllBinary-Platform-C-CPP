@@ -106,7 +106,7 @@ ScrollOverAtEndAI::ScrollOverAtEndAI(AllBinaryLayer* ownerLayerInterface, GameIn
                         if(x > displayInfo->getLastWidth())
                         
                                     {
-                                    ownerLayerInterface->setPosition(0, y, ownerLayerInterface->getZP());
+                                    ownerLayerInterface->setPosition(int32_t(0), y, ownerLayerInterface->getZP());
     
 
                                     }
@@ -115,7 +115,7 @@ ScrollOverAtEndAI::ScrollOverAtEndAI(AllBinaryLayer* ownerLayerInterface, GameIn
                         if(y > displayInfo->getLastHeight())
                         
                                     {
-                                    ownerLayerInterface->setPosition(x, 0, ownerLayerInterface->getZP());
+                                    ownerLayerInterface->setPosition(x, int32_t(0), ownerLayerInterface->getZP());
     
 
                                     }

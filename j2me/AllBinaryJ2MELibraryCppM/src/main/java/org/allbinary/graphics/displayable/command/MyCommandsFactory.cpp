@@ -75,7 +75,7 @@ MyCommandsFactory* MyCommandsFactory::instance = MyCommandsFactory::instance_own
 }
 
 
-MyCommandsFactory::MyCommandsFactory() : NO_COMMAND(new Command(StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING,  -1,  -1)), GAUGE_CHANGE(new Command("GAUGE_CHANGE", StringUtil::getInstance()->EMPTY_STRING, Command::ITEM, 1)), SET_DISPLAYABLE(new Command("Display", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, 2)), PAUSE_COMMAND(new Command("Pause", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, 0)), RESUME_COMMAND(new Command("Resume", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, 0)){
+MyCommandsFactory::MyCommandsFactory() : NO_COMMAND(new Command(StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING,  -1,  -1)), GAUGE_CHANGE(new Command("GAUGE_CHANGE", StringUtil::getInstance()->EMPTY_STRING, Command::ITEM, 1)), SET_DISPLAYABLE(new Command("Display", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, 2)), PAUSE_COMMAND(new Command("Pause", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, int32_t(0))), RESUME_COMMAND(new Command("Resume", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, int32_t(0))){
 }
 
 

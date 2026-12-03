@@ -76,7 +76,7 @@
 
 PlatformKeyFactory::PlatformKeyFactory() {
         }
-        Object* PlatformKeyFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(PlatformKeyFactory::instance) PlatformKeyFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto PlatformKeyFactory::getInstance() -> PlatformKeyFactory*{
 

@@ -227,7 +227,7 @@ BasePatrolAI::processKeyAI(Canvas::KEY_NUM1);
                         for (
     int32_t index = 0;index < size; index++)
         {
-lastTrackingEvent= dynamic_cast<TrackingEvent*>(this->trackingList->get(0));
+lastTrackingEvent= dynamic_cast<TrackingEvent*>(this->trackingList->get(int32_t(0)));
     
 lastTrackingLayerInterface= lastTrackingEvent->getLayerInterface();
     

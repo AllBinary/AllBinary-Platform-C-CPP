@@ -68,7 +68,7 @@
 
 auto UpKeyEventHandler::instance_owner() -> UpKeyEventHandler* { static std::unique_ptr<UpKeyEventHandler> value(new UpKeyEventHandler()); return value.get(); }
 UpKeyEventHandler* UpKeyEventHandler::instance = UpKeyEventHandler::instance_owner();
-std::vector<UpKeyEventHandlerBase*> UpKeyEventHandler::instanceArray = 
+decltype(UpKeyEventHandler::instanceArray) UpKeyEventHandler::instanceArray = 
                                                         {
                                                             new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase(),new UpKeyEventHandlerBase()
                                                         };

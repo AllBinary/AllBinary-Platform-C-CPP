@@ -126,14 +126,14 @@
 #include "CountedPickedUpLayerInterfaceFactory.h"
 #endif
 
-Object* PickupBehavior::NULL_PICKUP_BEHAVIOR = NullUtil::getInstance()->NULL_OBJECT;
+decltype(PickupBehavior::NULL_PICKUP_BEHAVIOR) PickupBehavior::NULL_PICKUP_BEHAVIOR = NullUtil::getInstance()->NULL_OBJECT;
 
     auto PickupBehavior::getNullInstance() -> PickupBehavior*{
 
                         if(PickupBehavior::NULL_PICKUP_BEHAVIOR == NullUtil::getInstance()->NULL_OBJECT)
                         
                                     {
-                                    PickupBehavior::NULL_PICKUP_BEHAVIOR= new PickupBehavior(CollidableCompositeLayer::getNullInstance(), 0);
+                                    PickupBehavior::NULL_PICKUP_BEHAVIOR= new PickupBehavior(CollidableCompositeLayer::getNullInstance(), int32_t(0));
     
 
                                     }

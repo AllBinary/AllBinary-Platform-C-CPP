@@ -71,7 +71,7 @@
 #include "ThreadPool.h"
 #endif
 //This is mainly for network communications.
-ThreadPool* SecondaryThreadPool::instance = new SecondaryThreadPool("Secondary", 1, ThreadPool::NORMAL_PRIORITY);
+decltype(SecondaryThreadPool::instance) SecondaryThreadPool::instance = new SecondaryThreadPool("Secondary", 1, ThreadPool::NORMAL_PRIORITY);
 
     auto SecondaryThreadPool::getInstance() -> ThreadPool*{
 

@@ -90,7 +90,7 @@ PointFactory* PointFactory::instance = PointFactory::instance_owner();
 }
 
 
-PointFactory::PointFactory() : ZERO_ZERO(this->createXYZ(0, 0, 0)){
+PointFactory::PointFactory() : ZERO_ZERO(this->createXYZ(int32_t(0), int32_t(0), int32_t(0))){
 }
 
 
@@ -101,7 +101,7 @@ PointFactory::PointFactory() : ZERO_ZERO(this->createXYZ(0, 0, 0)){
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GPoint(x, y, 0);
+                        return new GPoint(x, y, int32_t(0));
 }
 
 

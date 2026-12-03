@@ -75,7 +75,7 @@
 #include "SimpleWeaponProperties.h"
 #endif
 
-auto WeaponProperties::NULL_WEAPON_PROPERTIES_owner() -> WeaponProperties* { static std::unique_ptr<WeaponProperties> value(new WeaponProperties(0, 0, 0, 0, 0)); return value.get(); }
+auto WeaponProperties::NULL_WEAPON_PROPERTIES_owner() -> WeaponProperties* { static std::unique_ptr<WeaponProperties> value(new WeaponProperties(0, 0, 0, int32_t(0), static_cast<int16_t>(0))); return value.get(); }
 WeaponProperties* WeaponProperties::NULL_WEAPON_PROPERTIES = WeaponProperties::NULL_WEAPON_PROPERTIES_owner();
 
 WeaponProperties::WeaponProperties(int64_t reloadTime, int64_t targetingTime, int64_t speed, int32_t damage, int16_t dissipation) : speed(BasicDecimal::ZERO_BIGDECIMAL){
@@ -201,11 +201,11 @@ this->speed= speed;
     
 stringArray[index++]= JavaString::valueOf(stringBuffer->append(WeaponProperties::DAMAGE)->appendint(this->getDamage()));
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringArray[index++]= JavaString::valueOf(stringBuffer->append(WeaponProperties::RANGE)->appendint(this->getRange()));
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringArray[index++]= JavaString::valueOf(stringBuffer->append(WeaponProperties::RELOAD)->appendlong(this->getReloadTime()));
     

@@ -123,7 +123,7 @@
 #include "MainFeatureFactory.h"
 #endif
 
-Object* Features::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
+decltype(Features::SINGLETON) Features::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
 
     auto Features::getInstance() -> Features*{
 

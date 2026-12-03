@@ -28,6 +28,8 @@
         #include "org/allbinary/animation/RotationAnimation.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -87,6 +89,11 @@
 #include "org/allbinary/animation/AnimationBehavior.h"
 #elif __has_include("AnimationBehavior.h")
 #include "AnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/Graphics.h")
+#include "org/allbinary/animation/Graphics.h"
+#elif __has_include("Graphics.h")
+#include "Graphics.h"
 #endif
 
 

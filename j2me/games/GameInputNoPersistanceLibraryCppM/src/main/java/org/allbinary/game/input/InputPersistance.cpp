@@ -143,7 +143,7 @@ InputPersistance::InputPersistance(std::string name) : BasicPersitance(name), ha
         {
 id= recordEnum->nextRecordId();
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 this->logUtil->putF(JavaString::valueOf(stringBuffer->append(this->persistanceStrings->LOADING_ID)->appendint(id)), this, this->persistanceStrings->LOAD_ALL);
     

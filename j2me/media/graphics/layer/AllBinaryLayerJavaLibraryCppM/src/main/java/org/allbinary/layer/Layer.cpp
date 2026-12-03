@@ -77,7 +77,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-int32_t Layer::ID = SmallIntegerSingletonFactory::getInstance()->getAt(0);
+decltype(Layer::ID) Layer::ID = SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0));
 
 Layer::Layer(int32_t width, int32_t height) : logUtil(LogUtil::getInstance()){
 this->setLayerWidth(width);

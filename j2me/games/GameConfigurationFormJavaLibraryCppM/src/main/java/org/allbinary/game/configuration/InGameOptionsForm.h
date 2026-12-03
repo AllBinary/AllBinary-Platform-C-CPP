@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -61,7 +65,12 @@ class StringUtil;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if !__has_include("org/allbinary/game/configuration/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
+
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -118,6 +127,9 @@ public: InGameOptionsForm(CommandListener* commandListener, std::string title, B
 #endif
 #if __has_include(<org/allbinary/logic/string/StringUtil.h>)
 #include <org/allbinary/logic/string/StringUtil.h>
+#endif
+#if __has_include("org/allbinary/game/configuration/Object.h")
+#include "org/allbinary/game/configuration/Object.h"
 #endif
 
         #endif

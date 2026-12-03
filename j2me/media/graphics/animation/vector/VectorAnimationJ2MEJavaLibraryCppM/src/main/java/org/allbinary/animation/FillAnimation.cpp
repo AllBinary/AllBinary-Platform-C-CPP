@@ -172,7 +172,7 @@ IndexedAnimation::setAlpha(alpha);
 
 
     auto FillAnimation::paint(Graphics* g) -> void{
-g->drawRGB(pixelBuffer, 0, width, 0, 0, width, height, true);
+g->drawRGB(pixelBuffer, int32_t(0), width, int32_t(0), int32_t(0), width, height, true);
     
 }
 

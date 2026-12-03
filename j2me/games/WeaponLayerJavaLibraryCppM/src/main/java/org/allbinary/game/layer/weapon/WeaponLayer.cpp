@@ -28,11 +28,15 @@
         #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -122,9 +126,14 @@
 #elif __has_include("CollidableWeaponBehavior.h")
 #include "CollidableWeaponBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
-WeaponLayer::WeaponLayer(std::string name, RemoteInfo* remoteInfo, int32_t multiPlayerType, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) : MultiPlayerGameLayer(remoteInfo, BasicGroupFactory::getInstance()->NONE_ARRAY, name, rectangle, viewPosition), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(0)), sourceLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER), scoreableInterface(NoScoreable::getInstance()), weaponProperties(WeaponProperties::NULL_WEAPON_PROPERTIES), collidableWeaponBehavior(CollidableWeaponBehavior::getNullInstance()){
+WeaponLayer::WeaponLayer(std::string name, RemoteInfo* remoteInfo, int32_t multiPlayerType, Movement* movement, Animation* animationInterface, Animation* destroyedAnimationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) : MultiPlayerGameLayer(remoteInfo, BasicGroupFactory::getInstance()->NONE_ARRAY, name, rectangle, viewPosition), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0))), sourceLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER), scoreableInterface(NoScoreable::getInstance()), weaponProperties(WeaponProperties::NULL_WEAPON_PROPERTIES), collidableWeaponBehavior(CollidableWeaponBehavior::getNullInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     

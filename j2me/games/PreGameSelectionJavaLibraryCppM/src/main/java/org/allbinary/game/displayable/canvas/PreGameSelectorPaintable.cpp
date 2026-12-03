@@ -80,7 +80,7 @@ this->title= title;
 
     DisplayInfoSingleton* displayInfo = DisplayInfoSingleton::getInstance();;
     
-this->canvasDrawLineString= new CanvasDrawLineString(displayInfo->getLastHalfWidth(), 0);
+this->canvasDrawLineString= new CanvasDrawLineString(displayInfo->getLastHalfWidth(), int32_t(0));
     
 this->preGameScrollSelectionForm= preGameScrollSelectionForm;
     
@@ -91,7 +91,7 @@ this->preGameScrollSelectionForm= preGameScrollSelectionForm;
 
     DisplayInfoSingleton* displayInfo = DisplayInfoSingleton::getInstance();;
     
-this->canvasDrawLineString= new CanvasDrawLineString(displayInfo->getLastHalfWidth(), 0);
+this->canvasDrawLineString= new CanvasDrawLineString(displayInfo->getLastHalfWidth(), int32_t(0));
     
 }
 
@@ -99,7 +99,7 @@ this->canvasDrawLineString= new CanvasDrawLineString(displayInfo->getLastHalfWid
     auto PreGameSelectorPaintable::paint(Graphics* graphics) -> void{
 graphics->setColor(BasicColorFactory::getInstance()->WHITE->intValue());
     
-this->canvasDrawLineString->paint(graphics, title, 0);
+this->canvasDrawLineString->paint(graphics, title, int32_t(0));
     
 this->getPreGameSelectionForm()->paint(graphics);
     

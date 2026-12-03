@@ -28,11 +28,15 @@
         #include "org/allbinary/game/ag/layer/pickup/FallingPickupLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -81,9 +85,14 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/ag/layer/pickup/Object.h")
+#include "org/allbinary/game/ag/layer/pickup/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
-FallingPickupLayer::FallingPickupLayer(RemoteInfo* remoteInfo) : PickupLayer(FallingPickupLayer::NAME, remoteInfo, 0, CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory::getFactoryInstance()->getInstance(0), new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0), ViewPosition::getInstanceD()){
+
+FallingPickupLayer::FallingPickupLayer(RemoteInfo* remoteInfo) : PickupLayer(FallingPickupLayer::NAME, remoteInfo, int32_t(0), CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)), new Rectangle(PointFactory::getInstance()->ZERO_ZERO, int32_t(0), int32_t(0)), ViewPosition::getInstanceD()){
 
                         //super/this constructor call is in the constructor initializer list.
                     

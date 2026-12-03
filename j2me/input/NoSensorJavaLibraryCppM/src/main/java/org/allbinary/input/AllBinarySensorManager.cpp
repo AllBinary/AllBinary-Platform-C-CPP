@@ -78,7 +78,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* AllBinarySensorManager::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(AllBinarySensorManager::instance) AllBinarySensorManager::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto AllBinarySensorManager::getInstance() -> AllBinarySensorManager*{
 

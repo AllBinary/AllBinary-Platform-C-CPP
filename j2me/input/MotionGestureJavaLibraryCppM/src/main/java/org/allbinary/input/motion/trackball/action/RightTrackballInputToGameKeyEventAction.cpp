@@ -67,7 +67,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* RightTrackballInputToGameKeyEventAction::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(RightTrackballInputToGameKeyEventAction::instance) RightTrackballInputToGameKeyEventAction::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto RightTrackballInputToGameKeyEventAction::getInstance() -> GameKeyCompleteMotionGestureInputEvent*{
 

@@ -97,7 +97,7 @@ SingleLayerLayerProcessor::SingleLayerLayerProcessor() : LayerProcessor(new Sing
 
     LayerManager* layerManager = this->getLayerManager();;
     
-this->processAt(allBinaryLayerManager, dynamic_cast<AllBinaryLayer*>(layerManager->getLayerAt(0)), 0);
+this->processAt(allBinaryLayerManager, dynamic_cast<AllBinaryLayer*>(layerManager->getLayerAt(int32_t(0))), int32_t(0));
     
 }
 

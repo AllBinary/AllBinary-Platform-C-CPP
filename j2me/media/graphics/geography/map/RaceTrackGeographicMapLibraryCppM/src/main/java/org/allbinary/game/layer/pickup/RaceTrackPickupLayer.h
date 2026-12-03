@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -67,6 +71,11 @@ class ViewPositionEventHandler;
 #include "CountedPickedUpLayerInterfaceFactory.h"
 #else
 class CountedPickedUpLayerInterfaceFactory;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -127,6 +136,9 @@ public: RaceTrackPickupLayer();
 #endif
 #if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/Object.h")
+#include "org/allbinary/game/layer/pickup/Object.h"
 #endif
 
         #endif

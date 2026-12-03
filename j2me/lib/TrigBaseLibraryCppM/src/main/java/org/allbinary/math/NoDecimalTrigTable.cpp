@@ -2386,7 +2386,7 @@ ratio= this->SCALE *dxl /dy;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return (index);
+                        return (static_cast<int16_t>(index));
 
                                     }
                                 
@@ -2400,7 +2400,7 @@ ratio= this->SCALE *dxl /dy;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return (index);
+                        return (static_cast<int16_t>(index));
 
                                     }
                                 
@@ -2433,7 +2433,7 @@ ratio= this->SCALE *dxl /dy;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return (index);
+                        return (static_cast<int16_t>(index));
 
                                     }
                                 
@@ -2467,7 +2467,7 @@ ratio= this->SCALE *dxl /dy;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return (index);
+                        return (static_cast<int16_t>(index));
 
                                     }
                                 
@@ -2481,7 +2481,7 @@ ratio= this->SCALE *dxl /dy;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return (index);
+                        return (static_cast<int16_t>(index));
 
                                     }
                                 
@@ -2514,7 +2514,7 @@ ratio= this->SCALE *dxl /dy;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return (index);
+                        return (static_cast<int16_t>(index));
 
                                     }
                                 
@@ -2625,7 +2625,7 @@ angleOfTarget= this->antiTan(dx[index], dy[index2]);
     
 angle= angleFactory->getAt(static_cast<int32_t>(angleOfTarget));
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 PreLogUtil::put(JavaString::valueOf(stringMaker->append(CommonLabels::getInstance()->INDEX_LABEL)->appendint(index)->append(" index2: ")->appendint(index2)->append(PositionStrings::getInstance()->DX_LABEL)->appendint(dx[index])->append(PositionStrings::getInstance()->DY_LABEL)->appendint(dy[index2])->append(TARGET_ANGLE)->appendshort(angleOfTarget)->append(CommonSeps::getInstance()->EQUALS)->appendshort(angle->getValue())), this, METHOD_NAME);
     

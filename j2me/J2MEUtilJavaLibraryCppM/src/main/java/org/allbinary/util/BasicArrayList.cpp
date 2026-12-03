@@ -24,6 +24,8 @@
         
             #include "java/lang/Object.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/IndexOutOfBoundsException.h"
         
             #include "java/lang/System.h"
@@ -174,9 +176,7 @@ stringBuffer->appendint(this->currentIndex);
 
                                     }
                                 
-this->objectArray[--this->currentIndex]= 
-                                        nullptr
-                                    ;
+this->objectArray[--this->currentIndex]= JavaNull();
     
 
 
@@ -220,9 +220,7 @@ this->objectArray[--this->currentIndex]=
 
                                     }
                                 
-this->objectArray[--this->currentIndex]= 
-                                        nullptr
-                                    ;
+this->objectArray[--this->currentIndex]= JavaNull();
     
 
 
@@ -263,9 +261,7 @@ this->objectArray[--this->currentIndex]=
 
                                     }
                                 
-this->objectArray[--this->currentIndex]= 
-                                        nullptr
-                                    ;
+this->objectArray[--this->currentIndex]= JavaNull();
     
 
 
@@ -378,7 +374,7 @@ this->objectArray[this->currentIndex++]= list->objectArray[index];
     
 this->ensureCapacity(this->currentIndex +numSize);
     
-System.arraycopy(newObjectArray, 0, this->objectArray, this->currentIndex, numSize);
+System.arraycopy(newObjectArray, int32_t(0), this->objectArray, this->currentIndex, numSize);
     
 this->currentIndex += numSize;
     
@@ -661,9 +657,7 @@ this->objectArray[index]= element;
                         for (
     int32_t i = 0;i < this->currentIndex; i++)
         {
-this->objectArray[i]= 
-                                        nullptr
-                                    ;
+this->objectArray[i]= JavaNull();
     
 }
 
@@ -731,15 +725,13 @@ this->currentIndex= 0;
 
                                     }
                                 
-System.arraycopy(this->objectArray, 0, objectArray, 0, this->currentIndex);
+System.arraycopy(this->objectArray, int32_t(0), objectArray, int32_t(0), this->currentIndex);
     
 
                         if(objectArray.size() > this->currentIndex)
                         
                                     {
-                                    objectArray[this->currentIndex]= 
-                                        nullptr
-                                    ;
+                                    objectArray[this->currentIndex]= JavaNull();
     
 
                                     }

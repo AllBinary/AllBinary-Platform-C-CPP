@@ -139,7 +139,7 @@ anyType->wait(timeoutMillis);
         
 data= std::vector<int8_t>(recordStore->getRecordSize(recordId));
     
-recordStore->getRecord(recordId, data, 0);
+recordStore->getRecord(recordId, data, int32_t(0));
     
 
 

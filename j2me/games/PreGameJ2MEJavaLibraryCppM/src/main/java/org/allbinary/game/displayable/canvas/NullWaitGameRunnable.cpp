@@ -61,7 +61,7 @@
 
 NullWaitGameRunnable::NullWaitGameRunnable() {
         }
-        GameRunnable* NullWaitGameRunnable::instance = new NullWaitGameRunnable();
+        decltype(NullWaitGameRunnable::instance) NullWaitGameRunnable::instance = new NullWaitGameRunnable();
 
     auto NullWaitGameRunnable::getInstance() -> GameRunnable*{
 

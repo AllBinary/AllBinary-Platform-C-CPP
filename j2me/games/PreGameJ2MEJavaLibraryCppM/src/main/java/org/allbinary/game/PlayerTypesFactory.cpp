@@ -61,7 +61,7 @@
 #endif
 
 
-PlayerTypesFactory::PlayerTypesFactory() : PLAYER_TYPE_ONE(new PlayerType("Player Type One", 0)), PLAYER_TYPE_TWO(new PlayerType("Player Type Two", 1)), PLAYER_TYPE_THREE(new PlayerType("Player Type Three", 2)) {
+PlayerTypesFactory::PlayerTypesFactory() : PLAYER_TYPE_ONE(new PlayerType("Player Type One", int32_t(0))), PLAYER_TYPE_TWO(new PlayerType("Player Type Two", 1)), PLAYER_TYPE_THREE(new PlayerType("Player Type Three", 2)) {
         }
         auto PlayerTypesFactory::SINGLETON_owner() -> PlayerTypesFactory* { static std::unique_ptr<PlayerTypesFactory> value(new PlayerTypesFactory()); return value.get(); }
 PlayerTypesFactory* PlayerTypesFactory::SINGLETON = PlayerTypesFactory::SINGLETON_owner();

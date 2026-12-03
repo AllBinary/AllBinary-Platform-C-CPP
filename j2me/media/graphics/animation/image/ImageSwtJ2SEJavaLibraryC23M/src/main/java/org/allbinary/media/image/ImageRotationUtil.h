@@ -43,10 +43,10 @@ typedef struct org org;
 #define C23_STRUCT_ONLY 1
 // #include "org/microemu/device/swt/SwtImmutableImage.h"
 #pragma pop_macro("C23_STRUCT_ONLY")
-typedef struct Image Image;
-typedef struct Image Image;
-typedef struct Image Image;
-typedef struct Image Image;
+typedef struct EclipseImage EclipseImage;
+typedef struct EclipseImage EclipseImage;
+typedef struct EclipseImage EclipseImage;
+typedef struct EclipseImage EclipseImage;
 
 typedef struct ImageRotationUtil ImageRotationUtil;
 struct ImageRotationUtil {

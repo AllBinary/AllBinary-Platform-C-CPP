@@ -139,7 +139,7 @@ highScoresCanvas->repaintBehavior->onChangeRepaint(highScoresCanvas);
 
                                     }
                                 
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 logUtil->putF(JavaString::valueOf(stringMaker->append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")->appendlong(currentTimeMillis)), this, commonStrings->RUN);
     

@@ -91,7 +91,7 @@ stringBuffer->append(abPathData->SEPARATOR);
     
 this->DATA_PATH= JavaString::valueOf(stringBuffer);
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(this->DATA_PATH);
     
@@ -101,7 +101,7 @@ stringBuffer->append(abPathData->SEPARATOR);
     
 this->INIT_PATH= JavaString::valueOf(stringBuffer);
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(this->DATA_PATH);
     
@@ -111,7 +111,7 @@ stringBuffer->append(abPathData->SEPARATOR);
     
 this->LOG_PATH= JavaString::valueOf(stringBuffer);
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(this->DATA_PATH);
     
@@ -121,7 +121,7 @@ stringBuffer->append(abPathData->SEPARATOR);
     
 this->BACKUP_PATH= JavaString::valueOf(stringBuffer);
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(this->INIT_PATH);
     

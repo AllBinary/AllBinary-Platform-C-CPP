@@ -50,7 +50,7 @@ AnalogLocationInput* AnalogLocationInput::NULL_ANALOG_LOCATION_INPUT = AnalogLoc
 AnalogLocationInput::AnalogLocationInput(int32_t playerId){
 this->playerId= playerId;
     
-this->customGPoint= new CustomGPoint(0, 0, 0);
+this->customGPoint= new CustomGPoint(int32_t(0), int32_t(0), int32_t(0));
     
 }
 

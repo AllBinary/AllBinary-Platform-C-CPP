@@ -110,7 +110,7 @@
 #include "InputToGameKeyMapping.h"
 #endif
 //GameInputPersistanceLibrary
-Object* PersistentInputMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(PersistentInputMapping::instance) PersistentInputMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto PersistentInputMapping::getNullInstance() -> PersistentInputMapping*{
 

@@ -96,7 +96,7 @@
 #include "TerrainEventListenerInterface.h"
 #endif
 
-ABHashtable<Object*, Object*>* TerrainEventHandler::hashtable = StdUtil::getInstance()->NULL_TABLE;
+decltype(TerrainEventHandler::hashtable) TerrainEventHandler::hashtable = StdUtil::getInstance()->NULL_TABLE;
 
     auto TerrainEventHandler::init() -> void{
 TerrainEventHandler::hashtable= StdUtil::getInstance()->createHashtable();

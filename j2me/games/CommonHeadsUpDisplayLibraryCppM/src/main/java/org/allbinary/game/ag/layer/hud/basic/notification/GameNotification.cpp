@@ -84,7 +84,7 @@
 
 GameNotification::GameNotification() : stringList(new BasicArrayListD()), timeList(new BasicArrayListD()), colorList(new BasicArrayListD()) {
         }
-        auto GameNotification::NULL_GAME_NOTIFICATION_EVENT_owner() -> GameNotificationEvent* { static std::unique_ptr<GameNotificationEvent> value(new GameNotificationEvent(NullUtil::getInstance()->NULL_OBJECT, StringUtil::getInstance()->EMPTY_STRING, int32_t(0), BasicColorFactory::getInstance()->RED, BooleanFactory::getInstance()->FALSE)); return value.get(); }
+        auto GameNotification::NULL_GAME_NOTIFICATION_EVENT_owner() -> GameNotificationEvent* { static std::unique_ptr<GameNotificationEvent> value(new GameNotificationEvent(NullUtil::getInstance()->NULL_OBJECT, StringUtil::getInstance()->EMPTY_STRING, int32_t(int32_t(0)), BasicColorFactory::getInstance()->RED, BooleanFactory::getInstance()->FALSE)); return value.get(); }
 GameNotificationEvent* GameNotification::NULL_GAME_NOTIFICATION_EVENT = GameNotification::NULL_GAME_NOTIFICATION_EVENT_owner();
 
     auto GameNotification::add(std::string string, int32_t seconds, BasicColor* basicColor) -> void{

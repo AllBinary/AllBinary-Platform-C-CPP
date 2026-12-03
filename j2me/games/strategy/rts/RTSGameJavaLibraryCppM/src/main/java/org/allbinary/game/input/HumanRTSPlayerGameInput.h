@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -112,6 +116,11 @@ class SelectRTSLayerVisitorFactoryInterface;
 #include "AllBinaryEventObject.h"
 #else
 class AllBinaryEventObject;
+#endif
+#if !__has_include("org/allbinary/game/input/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -355,6 +364,9 @@ public: HumanRTSPlayerGameInput(AllBinaryGameCanvas* gameCanvas, BasicArrayList*
 #endif
 #if __has_include("org/allbinary/game/input/AllBinaryEventObject.h")
 #include "org/allbinary/game/input/AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/input/Object.h")
+#include "org/allbinary/game/input/Object.h"
 #endif
 
         #endif

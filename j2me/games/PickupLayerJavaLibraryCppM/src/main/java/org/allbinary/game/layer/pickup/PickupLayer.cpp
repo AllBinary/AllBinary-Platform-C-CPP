@@ -28,11 +28,15 @@
         #include "org/allbinary/game/layer/pickup/PickupLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -110,9 +114,19 @@
 #elif __has_include("PickedUpLayerInterfaceFactoryInterface.h")
 #include "PickedUpLayerInterfaceFactoryInterface.h"
 #endif
+#if __has_include("org/allbinary/game/layer/pickup/Group.h")
+#include "org/allbinary/game/layer/pickup/Group.h"
+#elif __has_include("Group.h")
+#include "Group.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/Object.h")
+#include "org/allbinary/game/layer/pickup/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
-PickupLayer::PickupLayer(std::string name, RemoteInfo* remoteInfo, int32_t total, PickedUpLayerInterfaceFactoryInterface* pickedUpLayerInterfaceFactoryInterface, Animation* animationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) : MultiPlayerGameLayer(remoteInfo, BasicGroupFactory::getInstance()->NONE_ARRAY, name, rectangle, viewPosition), pickedUpLayerInterfaceFactoryInterface(CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(0)){
+PickupLayer::PickupLayer(std::string name, RemoteInfo* remoteInfo, int32_t total, PickedUpLayerInterfaceFactoryInterface* pickedUpLayerInterfaceFactoryInterface, Animation* animationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition) : MultiPlayerGameLayer(remoteInfo, BasicGroupFactory::getInstance()->NONE_ARRAY, name, rectangle, viewPosition), pickedUpLayerInterfaceFactoryInterface(CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0))){
 
                         //super/this constructor call is in the constructor initializer list.
                     

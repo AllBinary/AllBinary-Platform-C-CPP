@@ -28,11 +28,15 @@
         #include "org/allbinary/animation/text/AdjustCustomTextAnimation.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
 #include <javax/microedition/lcdui/Graphics.h>
 
@@ -62,6 +66,11 @@
 #include "org/allbinary/animation/text/CustomTextAnimation.h"
 #elif __has_include("CustomTextAnimation.h")
 #include "CustomTextAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/text/Object.h")
+#include "org/allbinary/animation/text/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

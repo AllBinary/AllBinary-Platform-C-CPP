@@ -102,7 +102,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-std::vector<BasicLayerProcessor*> CombatGameCanvas::basicLayerProcessor = {};
+decltype(CombatGameCanvas::basicLayerProcessor) CombatGameCanvas::basicLayerProcessor = {};
 
 CombatGameCanvas::CombatGameCanvas(CommandListener* cmdListener, AllBinaryGameLayerManager* gameLayerManager, HighScoresFactoryInterface* highScoresFactoryInterface, BasicBuildGameInitializerFactory* gameInitializationInterfaceFactoryInterface, bool buffered) : AllBinaryGameCanvas(cmdListener, gameLayerManager, highScoresFactoryInterface, gameInitializationInterfaceFactoryInterface, buffered){
 

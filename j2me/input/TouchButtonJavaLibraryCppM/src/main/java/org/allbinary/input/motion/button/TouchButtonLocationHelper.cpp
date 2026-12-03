@@ -76,9 +76,9 @@ TouchButtonLocationHelper::TouchButtonLocationHelper(){
 
     DisplayInfoSingleton* displayInfo = DisplayInfoSingleton::getInstance();;
     
-this->totalColumns= Math::round(displayInfo->getLastWidth() /buttonSize);
+this->totalColumns= Math::round(static_cast<float>(displayInfo->getLastWidth()) /buttonSize);
     
-this->totalRows= Math::round(displayInfo->getLastHeight() /buttonSize);
+this->totalRows= Math::round(static_cast<float>(displayInfo->getLastHeight()) /buttonSize);
     
 this->columnsRemainder= displayInfo->getLastWidth() % buttonSize;
     

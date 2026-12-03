@@ -66,7 +66,7 @@
 
 OpenGLImageCacheFactory::OpenGLImageCacheFactory() {
         }
-        ImageCache* OpenGLImageCacheFactory::IMAGE_CACHE = new OpenGLImageCache();
+        decltype(OpenGLImageCacheFactory::IMAGE_CACHE) OpenGLImageCacheFactory::IMAGE_CACHE = new OpenGLImageCache();
 
     auto OpenGLImageCacheFactory::getInstance() -> ImageCache*{
 

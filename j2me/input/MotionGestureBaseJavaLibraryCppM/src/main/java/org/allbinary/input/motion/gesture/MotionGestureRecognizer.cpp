@@ -229,7 +229,7 @@ this->line->setP2(current);
     int32_t minimumMotionGesture = MotionGestureConfigurationFactory::getInstance()->getMinimumMotionGesture();;
     
 
-                        if(this->j2seMath->abs(this->line->getDeltaX()) < minimumMotionGesture && this->j2seMath->abs(this->line->getDeltaY()) < minimumMotionGesture)
+                        if(this->j2seMath->abs(static_cast<float>(this->line->getDeltaX())) < minimumMotionGesture && this->j2seMath->abs(static_cast<float>(this->line->getDeltaY())) < minimumMotionGesture)
                         
                                     {
                                     this->intermediate= current;
@@ -248,7 +248,7 @@ this->line->setP2(current);
     double gradient = this->line->getGradient();;
     
 
-    double absGradient = this->j2seMath->abs(gradient);;
+    double absGradient = this->j2seMath->abs(static_cast<float>(gradient));;
     
 
     MotionGestureConfiguration* conf = MotionGestureConfigurationFactory::getInstance();;

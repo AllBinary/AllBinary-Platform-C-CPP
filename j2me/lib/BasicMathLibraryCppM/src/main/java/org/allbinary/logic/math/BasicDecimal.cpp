@@ -62,7 +62,7 @@
 #include "ScaleFactorFactory.h"
 #endif
 
-auto BasicDecimal::ZERO_BIGDECIMAL_owner() -> BasicDecimal* { static std::unique_ptr<BasicDecimal> value(new BasicDecimal(0)); return value.get(); }
+auto BasicDecimal::ZERO_BIGDECIMAL_owner() -> BasicDecimal* { static std::unique_ptr<BasicDecimal> value(new BasicDecimal(int32_t(0))); return value.get(); }
 BasicDecimal* BasicDecimal::ZERO_BIGDECIMAL = BasicDecimal::ZERO_BIGDECIMAL_owner();
 
     auto BasicDecimal::createBigDecimal(BasicDecimal* bigDecimal) -> BasicDecimal*{

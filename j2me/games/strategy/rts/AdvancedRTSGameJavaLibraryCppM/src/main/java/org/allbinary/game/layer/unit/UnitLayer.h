@@ -191,6 +191,11 @@ class UnitWaypointBehavior;
 #else
 class AllBinaryEventObject;
 #endif
+#if !__has_include("org/allbinary/game/layer/unit/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -791,6 +796,9 @@ class UnitLayer: public AdvancedRTSGameLayer, public virtual BuildingEventListen
 #endif
 #if __has_include("org/allbinary/game/layer/unit/AllBinaryEventObject.h")
 #include "org/allbinary/game/layer/unit/AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/layer/unit/Object.h")
+#include "org/allbinary/game/layer/unit/Object.h"
 #endif
 
         #endif

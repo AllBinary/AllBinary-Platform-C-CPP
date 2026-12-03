@@ -65,7 +65,7 @@
 
 NullImage::NullImage() {
         }
-        std::vector<Image*> NullImage::NULL_IMAGE_ARRAY = {};
+        decltype(NullImage::NULL_IMAGE_ARRAY) NullImage::NULL_IMAGE_ARRAY = {};
 auto NullImage::NULL_IMAGE_owner() -> Image* { static std::unique_ptr<Image> value(new Image()); return value.get(); }
 Image* NullImage::NULL_IMAGE = NullImage::NULL_IMAGE_owner();
 

@@ -90,7 +90,7 @@
 #endif
 
 
-ColorCompositeSpriteIndexedAnimationFactory::ColorCompositeSpriteIndexedAnimationFactory(Image* image, std::vector<BasicColor*> basicColorArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory), animationFactorySpriteScaleUtil(AnimationFactorySpriteScaleUtil::getInstance()){
+ColorCompositeSpriteIndexedAnimationFactory::ColorCompositeSpriteIndexedAnimationFactory(Image* image, std::vector<BasicColor*> basicColorArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, int32_t(0), int32_t(0), animationBehaviorFactory), animationFactorySpriteScaleUtil(AnimationFactorySpriteScaleUtil::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -127,7 +127,7 @@ this->basicColorArray= basicColorArray;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->getInstance(0);;
+                        return this->getInstance(int32_t(0));;
 }
 
 

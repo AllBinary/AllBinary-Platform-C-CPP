@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -60,6 +64,11 @@ class AllBinaryLayerFactoryInterface;
 #include "PointsLayer.h"
 #else
 class PointsLayer;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/pickup/points/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -99,6 +108,9 @@ public: PointsLayerCircularStaticPool(AllBinaryLayerFactoryInterface* allbinaryL
 #endif
 #if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayer.h")
 #include "org/allbinary/game/ag/layer/pickup/points/PointsLayer.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/points/Object.h")
+#include "org/allbinary/game/ag/layer/pickup/points/Object.h"
 #endif
 
         #endif

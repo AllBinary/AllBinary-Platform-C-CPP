@@ -74,7 +74,7 @@
 #include "BoundsChangeEvent.h"
 #endif
 
-BasicEventHandler* BoundsChangeEventHandler::SINGLETON = new BoundsChangeEventHandler();
+decltype(BoundsChangeEventHandler::SINGLETON) BoundsChangeEventHandler::SINGLETON = new BoundsChangeEventHandler();
 
 BoundsChangeEventHandler::BoundsChangeEventHandler(){
 }

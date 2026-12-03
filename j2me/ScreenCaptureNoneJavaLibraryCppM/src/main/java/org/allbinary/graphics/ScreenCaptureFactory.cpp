@@ -68,7 +68,7 @@
 
 ScreenCaptureFactory::ScreenCaptureFactory() {
         }
-        ScreenCapture* ScreenCaptureFactory::instance = ScreenCaptureNoneFactory::getInstance();
+        decltype(ScreenCaptureFactory::instance) ScreenCaptureFactory::instance = ScreenCaptureNoneFactory::getInstance();
 
     auto ScreenCaptureFactory::getInstance() -> ScreenCapture*{
 

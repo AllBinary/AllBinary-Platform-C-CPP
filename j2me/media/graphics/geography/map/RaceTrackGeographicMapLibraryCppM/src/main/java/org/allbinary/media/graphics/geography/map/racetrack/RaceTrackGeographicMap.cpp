@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 #include <org/allbinary/logic/string/StringMaker.h>
@@ -105,6 +107,11 @@
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
 #elif __has_include("CustomMapGeneratorBaseFactory.h")
 #include "CustomMapGeneratorBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

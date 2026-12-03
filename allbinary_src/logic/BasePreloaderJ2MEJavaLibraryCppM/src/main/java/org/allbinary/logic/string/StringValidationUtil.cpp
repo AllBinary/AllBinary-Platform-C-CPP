@@ -115,10 +115,10 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
 
         
                         for (
-    int32_t index = 0;index < value.size(); index++)
+    int32_t index = 0;index < JavaString::length(value); index++)
         {
 
-    char digit = value[index];;
+    char digit = JavaString::charAt(value, index);;
     
 
                         if(!this->isNumberFromChar(digit) && digit != '.')
@@ -196,7 +196,7 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
 
     auto StringValidationUtil::isValidRequired(std::string value, int32_t min, int32_t max) -> bool{
 
-                        if(value.size() < min || value.size() > max)
+                        if(JavaString::length(value) < min || JavaString::length(value) > max)
                         
                                     {
                                     
@@ -221,7 +221,7 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
 
     auto StringValidationUtil::isValidRequiredNumber(std::string value, int32_t min, int32_t max) -> bool{
 
-                        if(this->isEmpty(value) || value.size() < min || value.size() > max)
+                        if(this->isEmpty(value) || JavaString::length(value) < min || JavaString::length(value) > max)
                         
                                     {
                                     
@@ -260,11 +260,11 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
 
     auto StringValidationUtil::isValidNotRequired(std::string value, int32_t min, int32_t max) -> bool{
 
-                        if(value.size() > 0)
+                        if(JavaString::length(value) > 0)
                         
                                     {
                                     
-                        if(value.size() < min || value.size() > max)
+                        if(JavaString::length(value) < min || JavaString::length(value) > max)
                         
                                     {
                                     
@@ -292,11 +292,11 @@ StringValidationUtil::StringValidationUtil() : stringUtil(StringUtil::getInstanc
 
     auto StringValidationUtil::isValidNotRequiredNumber(std::string value, int32_t min, int32_t max) -> bool{
 
-                        if(value.size() > 0)
+                        if(JavaString::length(value) > 0)
                         
                                     {
                                     
-                        if(this->tsUtil->compareTo(value, this->stringUtil->NULL_STRING) == 0 || value.size() < min || value.size() > max)
+                        if(this->tsUtil->compareTo(value, this->stringUtil->NULL_STRING) == 0 || JavaString::length(value) < min || JavaString::length(value) > max)
                         
                                     {
                                     

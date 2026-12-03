@@ -26,7 +26,7 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct SWT SWT;
-typedef struct Canvas Canvas;
+typedef struct EclipseCanvas EclipseCanvas;
 typedef struct Composite Composite;
 typedef struct GC GC;
 typedef struct ImageData ImageData;
@@ -38,9 +38,9 @@ typedef struct CommonLabels CommonLabels;
 typedef struct PaintEvent PaintEvent;
 typedef struct PaintListener PaintListener;
 typedef struct Transform Transform;
-typedef struct Display Display;
+typedef struct EclipseDisplay EclipseDisplay;
 typedef struct BareMain BareMain;
-typedef struct Image Image;
+typedef struct EclipseImage EclipseImage;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
@@ -62,23 +62,23 @@ ImageUtil* ImageUtil_getInstance(void);
 
 void ImageUtil_init(ImageUtil* this);
 
-Image* ImageUtil_create(ImageUtil* this, int32_t width, int32_t height);
+EclipseImage* ImageUtil_create(ImageUtil* this, int32_t width, int32_t height);
 
-Image** ImageUtil_createBufferedImage(ImageUtil* this, Image** bufferedImageArray, int32_t percent, bool scale);
+EclipseImage** ImageUtil_createBufferedImage(ImageUtil* this, EclipseImage** bufferedImageArray, int32_t percent, bool scale);
 
-Image** ImageUtil_createBufferedImage2(ImageUtil* this, Image** bufferedImageArray, float percent, bool scale);
+EclipseImage** ImageUtil_createBufferedImage2(ImageUtil* this, EclipseImage** bufferedImageArray, float percent, bool scale);
 
-Image** ImageUtil_createBufferedImage3(ImageUtil* this, Image** bufferedImageArray, int32_t width, int32_t height, bool scale);
+EclipseImage** ImageUtil_createBufferedImage3(ImageUtil* this, EclipseImage** bufferedImageArray, int32_t width, int32_t height, bool scale);
 
-Image* ImageUtil_createBufferedImage4(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight);
+EclipseImage* ImageUtil_createBufferedImage4(ImageUtil* this, EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight);
 
-Image* ImageUtil_createBufferedImage5(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale);
+EclipseImage* ImageUtil_createBufferedImage5(ImageUtil* this, EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale);
 
-Image* ImageUtil_createBufferedImage6(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate);
+EclipseImage* ImageUtil_createBufferedImage6(ImageUtil* this, EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate);
 
-Canvas* ImageUtil_drawTransformedImage(ImageUtil* this, Image* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height);
+EclipseCanvas* ImageUtil_drawTransformedImage(ImageUtil* this, EclipseImage* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height);
 
-const char* ImageUtil_toString(ImageUtil* this, Image* bufferedImage);
+const char* ImageUtil_toString(ImageUtil* this, EclipseImage* bufferedImage);
 #define ImageUtil_new0 ImageUtil_new
 #define ImageUtil_init0 ImageUtil_init
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
@@ -103,11 +103,11 @@ void ImageUtil_register(void);
 #include "org/allbinary/string/CommonStrings.h"
 #endif
 
-#if __has_include("org/eclipse/swt/widgets/Canvas.h")
-#include "org/eclipse/swt/widgets/Canvas.h"
+#if __has_include("org/eclipse/swt/widgets/EclipseCanvas.h")
+#include "org/eclipse/swt/widgets/EclipseCanvas.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
 
 #endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEUTIL_H_AFTER_STRUCT

@@ -81,7 +81,7 @@ ColorFillPaintable::ColorFillPaintable(BasicColor* basicColor) : ColorFillBasePa
     auto ColorFillPaintable::paint(Graphics* graphics) -> void{
 graphics->setColor(this->colorP);
     
-graphics->fillRect(0, 0, this->displayInfoSingleton->getLastWidth(), this->displayInfoSingleton->getLastHeight());
+graphics->fillRect(int32_t(0), int32_t(0), this->displayInfoSingleton->getLastWidth(), this->displayInfoSingleton->getLastHeight());
     
 }
 

@@ -77,7 +77,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-auto IconLayer::NULL_ICON_LAYER_owner() -> IconLayer* { static std::unique_ptr<IconLayer> value(new IconLayer(NullAnimationFactory::getFactoryInstance()->getInstance(0), 0, 0)); return value.get(); }
+auto IconLayer::NULL_ICON_LAYER_owner() -> IconLayer* { static std::unique_ptr<IconLayer> value(new IconLayer(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)), int32_t(0), int32_t(0))); return value.get(); }
 IconLayer* IconLayer::NULL_ICON_LAYER = IconLayer::NULL_ICON_LAYER_owner();
 
 IconLayer::IconLayer(Animation* animationInterface, int32_t width, int32_t height) : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, width, height), ViewPosition::getInstanceD()){

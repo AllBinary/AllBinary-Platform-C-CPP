@@ -83,7 +83,7 @@
 #endif
 
 
-VectorRotationAnimation::VectorRotationAnimation(std::vector<std::vector<std::vector<int32_t>>> currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) : VectorBaseRotationAnimation(AngleInfo::getInstance((AngleFactory::getInstance()->TOTAL_ANGLE /currentPoints.size())), currentPoints, basicColor, animationBehavior){
+VectorRotationAnimation::VectorRotationAnimation(std::vector<std::vector<std::vector<int32_t>>> currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) : VectorBaseRotationAnimation(AngleInfo::getInstance(static_cast<int16_t>((AngleFactory::getInstance()->TOTAL_ANGLE /currentPoints.size()))), currentPoints, basicColor, animationBehavior){
 
                         //super/this constructor call is in the constructor initializer list.
                     

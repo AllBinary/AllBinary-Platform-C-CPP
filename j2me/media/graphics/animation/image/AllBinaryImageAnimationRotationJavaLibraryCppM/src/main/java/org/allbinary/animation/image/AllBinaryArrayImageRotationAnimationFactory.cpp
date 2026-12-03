@@ -136,7 +136,7 @@ arrayImageRotationAnimationFactory->initDXY(dx, dy);
 }
 
 
-AllBinaryArrayImageRotationAnimationFactory::AllBinaryArrayImageRotationAnimationFactory(Image* image, int32_t width, int32_t height, int32_t angleIncrement, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory), imageArray(NullImage::NULL_IMAGE_ARRAY){
+AllBinaryArrayImageRotationAnimationFactory::AllBinaryArrayImageRotationAnimationFactory(Image* image, int32_t width, int32_t height, int32_t angleIncrement, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, int32_t(0), int32_t(0), animationBehaviorFactory), imageArray(NullImage::NULL_IMAGE_ARRAY){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -205,7 +205,7 @@ scaledImageArray[index]= this->animationFactoryImageScaleUtil->createImage(image
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo::getInstance(this->getAngleIncrement()), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
+                        return new AdjustedImageArrayRotationAnimation(scaledImageArray, AngleInfo::getInstance(static_cast<int16_t>(this->getAngleIncrement())), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
 
                                     }
                                 
@@ -216,7 +216,7 @@ scaledImageArray[index]= this->animationFactoryImageScaleUtil->createImage(image
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new ImageArrayRotationAnimation(scaledImageArray, AngleInfo::getInstance(this->getAngleIncrement()), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationBehaviorFactory->getOrCreateInstance());
+                        return new ImageArrayRotationAnimation(scaledImageArray, AngleInfo::getInstance(static_cast<int16_t>(this->getAngleIncrement())), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationBehaviorFactory->getOrCreateInstance());
 
                         }
                             

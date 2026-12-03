@@ -119,7 +119,7 @@ this->dy= dy;
 
     int32_t i = this->circularIndexUtil->getIndex();;
     
-this->animationInterfaceArray[i]->setFrame(0);
+this->animationInterfaceArray[i]->setFrame(int32_t(0));
     
 this->circularIndexUtil->next();
     

@@ -74,7 +74,7 @@
 
 AccelerometerSensorFactory::AccelerometerSensorFactory() {
         }
-        AllBinaryOrientationSensor* AccelerometerSensorFactory::allBinaryAccelerometerSensor = AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR;
+        decltype(AccelerometerSensorFactory::allBinaryAccelerometerSensor) AccelerometerSensorFactory::allBinaryAccelerometerSensor = AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR;
 
                 //@Throws(Exception.constructor)
             

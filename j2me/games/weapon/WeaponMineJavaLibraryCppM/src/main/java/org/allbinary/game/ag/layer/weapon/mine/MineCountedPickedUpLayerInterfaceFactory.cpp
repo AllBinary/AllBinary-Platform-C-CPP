@@ -102,7 +102,7 @@
 #include "MineWeaponResources.h"
 #endif
 
-PickedUpLayerInterfaceFactoryInterface* MineCountedPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
+decltype(MineCountedPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface) MineCountedPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
                 //@Throws(Exception.constructor)
             
@@ -112,7 +112,7 @@ MineCountedPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface
 }
 
 
-MineCountedPickedUpLayerInterfaceFactory::MineCountedPickedUpLayerInterfaceFactory() : CountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->MINE, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(MineWeaponResources::getInstance()->DROP_ICON_RESOURCE)->getInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(MineWeaponResources::getInstance()->DROP_RESOURCE)->getInstance(0)), weaponLayerCircularStaticPool(MineLayerCircularStaticPool::getInstance()), weaponProperties(new WeaponProperties( -1,  -1, 0, 8000, 10)), smallIntegerSingletonFactory(SmallIntegerSingletonFactory::getInstance()){
+MineCountedPickedUpLayerInterfaceFactory::MineCountedPickedUpLayerInterfaceFactory() : CountedPickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->MINE, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(MineWeaponResources::getInstance()->DROP_ICON_RESOURCE)->getInstance(int32_t(0)), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(MineWeaponResources::getInstance()->DROP_RESOURCE)->getInstance(int32_t(0))), weaponLayerCircularStaticPool(MineLayerCircularStaticPool::getInstance()), weaponProperties(new WeaponProperties( -1,  -1, int32_t(0), 8000, static_cast<int16_t>(10))), smallIntegerSingletonFactory(SmallIntegerSingletonFactory::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -148,7 +148,7 @@ MineCountedPickedUpLayerInterfaceFactory::MineCountedPickedUpLayerInterfaceFacto
             
     auto MineCountedPickedUpLayerInterfaceFactory::getNextInstance(ABHashtable<Object*, Object*>* hashtable, int32_t x, int32_t y, int32_t z) -> AllBinaryLayer*{
 
-    AllBinaryLayer* sourceLayerInterface = dynamic_cast<AllBinaryLayer*>(hashtable->get(this->smallIntegerSingletonFactory->getAt(0)));;
+    AllBinaryLayer* sourceLayerInterface = dynamic_cast<AllBinaryLayer*>(hashtable->get(this->smallIntegerSingletonFactory->getAt(int32_t(0))));;
     
 
     int32_t angle = JavaBoxes::unbox<int32_t>(hashtable->get(this->smallIntegerSingletonFactory->getAt(1)));;
@@ -162,7 +162,7 @@ MineCountedPickedUpLayerInterfaceFactory::MineCountedPickedUpLayerInterfaceFacto
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->weaponLayerCircularStaticPool->getInstanceWeaponLayer(sourceLayerInterface, x, y, z, static_cast<int32_t>(angle), 0, this->weaponProperties, scoreableInterface);;
+                        return this->weaponLayerCircularStaticPool->getInstanceWeaponLayer(sourceLayerInterface, x, y, z, static_cast<int32_t>(angle), int32_t(0), this->weaponProperties, scoreableInterface);;
 }
 
 

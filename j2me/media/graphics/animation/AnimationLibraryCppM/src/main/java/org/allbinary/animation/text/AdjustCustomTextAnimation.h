@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
 class Graphics;
 class AnimationBehavior;
@@ -53,6 +57,11 @@ class AnimationBehavior;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/animation/text/CustomTextAnimation.h"
+#if !__has_include("org/allbinary/animation/text/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -95,6 +104,9 @@ public: AdjustCustomTextAnimation(std::string text, int32_t fontSize, int32_t dx
 #endif
 #if __has_include("org/allbinary/animation/text/CustomTextAnimation.h")
 #include "org/allbinary/animation/text/CustomTextAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/text/Object.h")
+#include "org/allbinary/animation/text/Object.h"
 #endif
 
         #endif

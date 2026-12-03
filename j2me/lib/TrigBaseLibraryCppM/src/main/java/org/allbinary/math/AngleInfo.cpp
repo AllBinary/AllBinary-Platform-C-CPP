@@ -110,7 +110,7 @@ this->angleIncrementInfo= angleIncrementInfo;
 
     int32_t newAngle = this->angleIncrementInfo->getAngleIncrement() *frame -90;;
     
-this->setAngle(this->frameUtil->adjustAngleToFrameAngle(newAngle));
+this->setAngle(static_cast<int16_t>(this->frameUtil->adjustAngleToFrameAngle(newAngle)));
     
 }
 

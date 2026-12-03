@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -55,6 +57,11 @@ class StringUtil;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#if !__has_include("org/allbinary/logic/util/cache/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -87,6 +94,9 @@ class BasicArrayListCacheable: public BasicArrayListD, public virtual CacheableI
 #endif
 #if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/Object.h")
+#include "org/allbinary/logic/util/cache/Object.h"
 #endif
 
         #endif

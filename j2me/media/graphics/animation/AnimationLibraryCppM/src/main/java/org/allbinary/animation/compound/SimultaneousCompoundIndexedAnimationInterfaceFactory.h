@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 class Animation;
 class AnimationBehaviorFactory;
 class AnimationInterfaceFactoryInterface;
@@ -61,6 +63,11 @@ class AnimationInterfaceFactoryInterface;
 #include "SimultaneousCompoundIndexedAnimation.h"
 #else
 class SimultaneousCompoundIndexedAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/compound/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -101,6 +108,9 @@ public: SimultaneousCompoundIndexedAnimationInterfaceFactory(std::vector<Animati
 #endif
 #if __has_include("org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h")
 #include "org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/Object.h")
+#include "org/allbinary/animation/compound/Object.h"
 #endif
 
         #endif

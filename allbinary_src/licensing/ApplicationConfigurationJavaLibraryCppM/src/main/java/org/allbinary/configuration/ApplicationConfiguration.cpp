@@ -94,7 +94,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* ApplicationConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(ApplicationConfiguration::instance) ApplicationConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto ApplicationConfiguration::getInstance() -> ApplicationConfiguration*{
 
@@ -296,7 +296,7 @@ closeable= dataOutputStream;
                                     }
                                 
                         else {
-                            dataOutputStream->writeInt(0);
+                            dataOutputStream->writeInt(int32_t(0));
     
 
                         }
@@ -311,7 +311,7 @@ closeable= dataOutputStream;
                                     }
                                 
                         else {
-                            dataOutputStream->writeInt(0);
+                            dataOutputStream->writeInt(int32_t(0));
     
 
                         }
@@ -326,7 +326,7 @@ closeable= dataOutputStream;
                                     }
                                 
                         else {
-                            dataOutputStream->writeInt(0);
+                            dataOutputStream->writeInt(int32_t(0));
     
 
                         }

@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 class GameKey;
 class GameKeyFactory;
 class Input;
@@ -64,6 +66,11 @@ class BasicArrayList;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/paint/help/HelpPaintable.h"
+#if !__has_include("org/allbinary/game/paint/help/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -127,6 +134,9 @@ class BasicInputMappingHelpPaintable: public HelpPaintable {
 #endif
 #if __has_include("org/allbinary/game/paint/help/HelpPaintable.h")
 #include "org/allbinary/game/paint/help/HelpPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/help/Object.h")
+#include "org/allbinary/game/paint/help/Object.h"
 #endif
 
         #endif

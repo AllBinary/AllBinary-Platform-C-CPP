@@ -59,7 +59,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-TouchButtonResource* TouchButtonDowngradeResource::instance = new TouchButtonDowngradeResource();
+decltype(TouchButtonDowngradeResource::instance) TouchButtonDowngradeResource::instance = new TouchButtonDowngradeResource();
 
     auto TouchButtonDowngradeResource::getInstance() -> TouchButtonResource*{
 

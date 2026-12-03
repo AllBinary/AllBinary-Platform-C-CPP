@@ -115,7 +115,7 @@ typeAsInteger= (JavaBoxes::unbox<int32_t>(types->get(index)));
     
 type= typeAsInteger;
     
-new GeographicMapCellType(type, 0);
+new GeographicMapCellType(type, int32_t(0));
     
 typeArray[index]= type;
     

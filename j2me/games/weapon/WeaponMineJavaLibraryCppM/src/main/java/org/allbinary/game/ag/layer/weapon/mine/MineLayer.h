@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -67,6 +71,11 @@ class ViewPositionEventHandler;
 #include "MineWeaponResources.h"
 #else
 class MineWeaponResources;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/weapon/mine/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -135,6 +144,9 @@ public: MineLayer(ViewPositionBase* viewPosition);
 #endif
 #if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/Object.h")
+#include "org/allbinary/game/ag/layer/weapon/mine/Object.h"
 #endif
 
         #endif

@@ -107,7 +107,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new BaseImageAnimationFactory(image, sequenceArray, width, height, 0, 0, animationBehaviorFactory);
+                        return new BaseImageAnimationFactory(image, sequenceArray, width, height, int32_t(0), int32_t(0), animationBehaviorFactory);
 }
 
 

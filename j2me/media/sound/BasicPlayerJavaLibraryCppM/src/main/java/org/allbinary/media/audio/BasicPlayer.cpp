@@ -93,7 +93,7 @@
 //BasicPlayerJavaLibrary
 
 BasicPlayer::BasicPlayer() : commonStrings(CommonStrings::getInstance()), listenersList(new BasicArrayListD()){
-this->setLoopCount(0);
+this->setLoopCount(int32_t(0));
     
 this->setState(Player::UNREALIZED);
     

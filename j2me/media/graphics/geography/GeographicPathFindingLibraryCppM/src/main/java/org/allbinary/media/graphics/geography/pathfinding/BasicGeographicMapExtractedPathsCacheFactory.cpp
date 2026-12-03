@@ -108,7 +108,7 @@ this->maxPaths= maxPaths;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return dynamic_cast<BasicArrayList*>(this->list->removeAt(0));
+                        return dynamic_cast<BasicArrayList*>(this->list->removeAt(int32_t(0)));
 
                                     }
                                 

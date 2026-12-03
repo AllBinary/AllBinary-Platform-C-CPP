@@ -97,7 +97,7 @@
 #include "PointsResources.h"
 #endif
 
-PickedUpLayerInterfaceFactoryInterface* Points20kPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
+decltype(Points20kPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface) Points20kPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
                 //@Throws(Exception.constructor)
             
@@ -107,7 +107,7 @@ Points20kPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface= 
 }
 
 
-Points20kPickedUpLayerInterfaceFactory::Points20kPickedUpLayerInterfaceFactory() : PickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->POINTS, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(PointsResources::getInstance()->RESOURCE_2)->getInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(PointsResources::getInstance()->RESOURCE_2)->getInstance(0)), pool(new PointsLayerCircularStaticPool(new PointsLayerFactory(GameConfigurationUtil::getInstance()->getCompetitionValue() *20000), 1)){
+Points20kPickedUpLayerInterfaceFactory::Points20kPickedUpLayerInterfaceFactory() : PickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->POINTS, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(PointsResources::getInstance()->RESOURCE_2)->getInstance(int32_t(0)), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(PointsResources::getInstance()->RESOURCE_2)->getInstance(int32_t(0))), pool(new PointsLayerCircularStaticPool(new PointsLayerFactory(GameConfigurationUtil::getInstance()->getCompetitionValue() *20000), 1)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

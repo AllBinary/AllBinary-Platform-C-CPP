@@ -72,7 +72,7 @@
 #include "DropLayerInterface.h"
 #endif
 
-BasicLayerProcessor* DropLayerProcessor::LAYER_PROCESSOR = new DropLayerProcessor();
+decltype(DropLayerProcessor::LAYER_PROCESSOR) DropLayerProcessor::LAYER_PROCESSOR = new DropLayerProcessor();
 
 DropLayerProcessor::DropLayerProcessor(){
 }

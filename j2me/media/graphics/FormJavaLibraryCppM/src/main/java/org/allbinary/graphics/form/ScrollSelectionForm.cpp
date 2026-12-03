@@ -229,14 +229,14 @@ logUtil->put(commonStrings->EXCEPTION, logUtil, commonStrings->EXCEPTION, &e);
 
 }
 
-Object* ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM = NullUtil::getInstance()->NULL_OBJECT;
+decltype(ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM) ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM = NullUtil::getInstance()->NULL_OBJECT;
 
     auto ScrollSelectionForm::getNullScrollSelectionForm() -> ScrollSelectionForm*{
 
                         if(ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM == NullUtil::getInstance()->NULL_OBJECT)
                         
                                     {
-                                    ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM= ScrollSelectionForm::createForm(StringUtil::getInstance()->EMPTY_STRING, {}, ItemPaintableFactory::getInstance(), 0, BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE);
+                                    ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM= ScrollSelectionForm::createForm(StringUtil::getInstance()->EMPTY_STRING, std::vector<ABCustomItem*>{}, ItemPaintableFactory::getInstance(), int32_t(0), BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE);
     
 
                                     }
@@ -250,14 +250,14 @@ Object* ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM = NullUtil::getInstance(
                         return dynamic_cast<ScrollSelectionForm*>(ScrollSelectionForm::NULL_SCROLL_SELECTION_FORM);
 }
 
-Object* ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil::getInstance()->NULL_OBJECT;
+decltype(ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM) ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil::getInstance()->NULL_OBJECT;
 
     auto ScrollSelectionForm::getNullScrollSelectionFormHorizontal() -> ScrollSelectionForm*{
 
                         if(ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM == NullUtil::getInstance()->NULL_OBJECT)
                         
                                     {
-                                    ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM= ScrollSelectionForm::createForm(StringUtil::getInstance()->EMPTY_STRING, {}, ItemPaintableFactory::getInstance(), 0, BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE);
+                                    ScrollSelectionForm::NULL_SCROLL_SELECTION_HORIZONTAL_FORM= ScrollSelectionForm::createForm(StringUtil::getInstance()->EMPTY_STRING, std::vector<ABCustomItem*>{}, ItemPaintableFactory::getInstance(), int32_t(0), BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE);
     
 
                                     }
@@ -591,7 +591,7 @@ diffX= this->formTypeItemIndexDx->getDx(index, item, dx, dy);
                         if(this->rectangleCollisionUtil->isInside(diffX, dy -this->halfBorder, diffX +width +this->border, dy +height +this->halfBorder +1, point->getX(), point->getY()))
                         
                                     {
-                                    stringBuffer->delete_(0, stringBuffer->length());
+                                    stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(commonLabels->ITEM_LABEL);
     
@@ -777,7 +777,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, ScrollSelectionForm
                         if(index < 0)
                         
                                     {
-                                    this->setSelectedIndex(0);
+                                    this->setSelectedIndex(int32_t(0));
     
 
                                     }

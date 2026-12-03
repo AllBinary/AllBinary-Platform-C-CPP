@@ -51,7 +51,7 @@
 #endif
 
 
-ARectangleFilledAnimation::ARectangleFilledAnimation() : RectangleFilledAnimation(0, 0, BasicColorFactory::getInstance()->BLACK){
+ARectangleFilledAnimation::ARectangleFilledAnimation() : RectangleFilledAnimation(int32_t(0), int32_t(0), BasicColorFactory::getInstance()->BLACK){
 
                         //super/this constructor call is in the constructor initializer list.
                     

@@ -59,7 +59,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Sound* DropWeaponSound::soundInterface = new DropWeaponSound();
+decltype(DropWeaponSound::soundInterface) DropWeaponSound::soundInterface = new DropWeaponSound();
 
 DropWeaponSound::DropWeaponSound() : CompositeSound("resource:/wav/mine.wav"){
 

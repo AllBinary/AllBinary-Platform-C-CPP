@@ -165,7 +165,7 @@ this->circularIndexUtil->next();
     
 this->basicSetColorUtil->setBasicColorP(graphics, PtsDamageFloaters::basicColorArrayIndexer->get());
     
-graphics->drawChars(this->lastDamageString[index], 0, this->lastDamageStringSizeArray[index], x -this->myRandomFactory->getNextInt(delta), y -delta, 0);
+graphics->drawChars(this->lastDamageString[index], int32_t(0), this->lastDamageStringSizeArray[index], x -this->myRandomFactory->getNextInt(delta), y -delta, int32_t(0));
     
 PtsDamageFloaters::basicColorArrayIndexer->next();
     

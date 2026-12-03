@@ -63,7 +63,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* MineWeaponResources::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(MineWeaponResources::instance) MineWeaponResources::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto MineWeaponResources::getInstance() -> MineWeaponResources*{
 

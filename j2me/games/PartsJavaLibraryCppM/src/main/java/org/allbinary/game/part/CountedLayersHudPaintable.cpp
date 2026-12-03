@@ -200,7 +200,7 @@ countedLayerInterfaceFactory->paint(graphics);
     
 charArray= countedLayerInterfaceFactory->getTotalString();
     
-graphics->drawChars(charArray, 0, charArray.size(), widthEdge -countedLayerInterfaceFactory->getXOffset(), y, 0);
+graphics->drawChars(charArray, int32_t(0), charArray.size(), widthEdge -countedLayerInterfaceFactory->getXOffset(), y, int32_t(0));
     
 count++;
     

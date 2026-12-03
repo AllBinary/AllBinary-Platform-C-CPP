@@ -84,9 +84,9 @@
 #include "GameConfigurationSingleton.h"
 #endif
 
-int32_t GameConfiguration::MIN_VALUE = int32_t(Integer.MIN_VALUE);
+decltype(GameConfiguration::MIN_VALUE) GameConfiguration::MIN_VALUE = int32_t(Integer.MIN_VALUE);
 
-GameConfiguration::GameConfiguration(std::string name, int32_t defaultValue, int32_t minValue, int32_t maxValue) : name(StringUtil::getInstance()->EMPTY_STRING), defaultValue(SmallIntegerSingletonFactory::getInstance()->getAt(0)), value(GameConfiguration::MIN_VALUE), minValue(this->defaultValue), maxValue(this->defaultValue), modifiable(BooleanFactory::getInstance()->TRUE){
+GameConfiguration::GameConfiguration(std::string name, int32_t defaultValue, int32_t minValue, int32_t maxValue) : name(StringUtil::getInstance()->EMPTY_STRING), defaultValue(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0))), value(GameConfiguration::MIN_VALUE), minValue(this->defaultValue), maxValue(this->defaultValue), modifiable(BooleanFactory::getInstance()->TRUE){
 this->setName(name);
     
 this->setDefaultValue(defaultValue);

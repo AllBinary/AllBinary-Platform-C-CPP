@@ -73,7 +73,7 @@
 
 LastFetchHighScoresFactory::LastFetchHighScoresFactory() : highScoresArray(NoHighScoresFactory::getInstance()->NO_HIGH_SCORES) {
         }
-        Object* LastFetchHighScoresFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(LastFetchHighScoresFactory::instance) LastFetchHighScoresFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto LastFetchHighScoresFactory::getInstance() -> LastFetchHighScoresFactory*{
 

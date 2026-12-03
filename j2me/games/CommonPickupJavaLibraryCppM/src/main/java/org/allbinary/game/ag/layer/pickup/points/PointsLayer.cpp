@@ -77,7 +77,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-PointsLayer::PointsLayer(int32_t points) : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0), ViewPosition::getInstanceD()){
+PointsLayer::PointsLayer(int32_t points) : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, int32_t(0), int32_t(0)), ViewPosition::getInstanceD()){
 
                         //super/this constructor call is in the constructor initializer list.
                     

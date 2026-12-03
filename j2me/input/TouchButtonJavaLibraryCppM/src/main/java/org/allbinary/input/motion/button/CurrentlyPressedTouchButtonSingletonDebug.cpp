@@ -118,7 +118,7 @@ this->string= JavaString::valueOf((new StringMaker())->append(this->listString)-
 
 
     auto CurrentlyPressedTouchButtonSingletonDebug::clearLog(int32_t x, int32_t y) -> void{
-this->appendText= JavaString::valueOf((new StringMaker())->append(GPoint::toStringStatic(x, y, 0))->append(CommonSeps::getInstance()->SPACE));
+this->appendText= JavaString::valueOf((new StringMaker())->append(GPoint::toStringStatic(x, y, int32_t(0)))->append(CommonSeps::getInstance()->SPACE));
     
 this->string= JavaString::valueOf((new StringMaker())->append(this->listString)->append(this->appendText));
     

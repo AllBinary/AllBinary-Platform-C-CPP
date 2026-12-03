@@ -92,21 +92,21 @@
 
 
 BasicVelocityProperties::BasicVelocityProperties() : logUtil(LogUtil::getInstance()), axisMathVectorUtil(AxisMathVectorUtil::getInstance()), directionUtil(DirectionUtil::getInstance()){
-this->velocityXBasicDecimal= new BasicDecimal(0);
+this->velocityXBasicDecimal= new BasicDecimal(int32_t(0));
     
-this->velocityYBasicDecimal= new BasicDecimal(0);
+this->velocityYBasicDecimal= new BasicDecimal(int32_t(0));
     
-this->velocityZBasicDecimal= new BasicDecimal(0);
+this->velocityZBasicDecimal= new BasicDecimal(int32_t(0));
     
 }
 
 
     auto BasicVelocityProperties::zero() -> void{
-this->velocityXBasicDecimal->setint(0);
+this->velocityXBasicDecimal->setint(int32_t(0));
     
-this->velocityYBasicDecimal->setint(0);
+this->velocityYBasicDecimal->setint(int32_t(0));
     
-this->velocityZBasicDecimal->setint(0);
+this->velocityZBasicDecimal->setint(int32_t(0));
     
 }
 

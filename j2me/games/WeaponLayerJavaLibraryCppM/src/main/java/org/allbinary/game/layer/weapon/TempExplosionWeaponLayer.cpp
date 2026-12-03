@@ -14,11 +14,15 @@
         #include "org/allbinary/game/layer/weapon/TempExplosionWeaponLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -72,9 +76,14 @@
 #elif __has_include("SimpleWeaponLayer.h")
 #include "SimpleWeaponLayer.h"
 #endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
-TempExplosionWeaponLayer::TempExplosionWeaponLayer(std::string name, Movement* movement, Animation* animationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition, int32_t timeDelay) : SimpleWeaponLayer(name, RemoteInfo::REMOTE_INFO,  -1, movement, animationInterface, SimpleWeaponLayer::createDestroyed(), rectangle, viewPosition), weaponProperties(new WeaponProperties( -1,  -1, 0, 1000, 0)), timeDelayHelper(new TimeDelayHelper(0)){
+TempExplosionWeaponLayer::TempExplosionWeaponLayer(std::string name, Movement* movement, Animation* animationInterface, Rectangle* rectangle, ViewPositionBase* viewPosition, int32_t timeDelay) : SimpleWeaponLayer(name, RemoteInfo::REMOTE_INFO,  -1, movement, animationInterface, SimpleWeaponLayer::createDestroyed(), rectangle, viewPosition), weaponProperties(new WeaponProperties( -1,  -1, int32_t(0), 1000, static_cast<int16_t>(0))), timeDelayHelper(new TimeDelayHelper(int32_t(0))){
 
                         //super/this constructor call is in the constructor initializer list.
                     

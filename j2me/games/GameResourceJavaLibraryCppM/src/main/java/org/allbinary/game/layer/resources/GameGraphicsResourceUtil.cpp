@@ -87,7 +87,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* GameGraphicsResourceUtil::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(GameGraphicsResourceUtil::instance) GameGraphicsResourceUtil::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto GameGraphicsResourceUtil::getInstance() -> GameGraphicsResourceUtil*{
 
@@ -195,7 +195,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->CONSTRUCTOR, &
 
     GraphicsFeatureFactory* graphicsFeatureFactory = GraphicsFeatureFactory::getInstance();;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 
     Features* features = Features::getInstance();;

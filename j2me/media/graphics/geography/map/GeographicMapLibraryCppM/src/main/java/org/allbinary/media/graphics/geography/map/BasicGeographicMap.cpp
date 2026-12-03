@@ -119,7 +119,7 @@
 #include "GeographicMapCellType.h"
 #endif
 
-std::vector<BasicGeographicMap*> BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = {};
+decltype(BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY) BasicGeographicMap::NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = {};
 
 BasicGeographicMap::BasicGeographicMap(int32_t id, std::string name, std::vector<int32_t> cellTypeIdToGeographicMapCellType, AllBinaryTiledLayer* tiledLayer, BasicColor* foregroundBasicColor, BasicColor* backgroundBasicColor, GeographicMapCellPositionFactoryInterface* geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory* geographicMapCellPositionBaseFactory, GeographicMapCellTypeFactory* geographicMapCellTypeFactory) : SimpleGeographicMap(id, name, cellTypeIdToGeographicMapCellType, tiledLayer, foregroundBasicColor, backgroundBasicColor), mathUtil(MathUtil::getInstance()){
 

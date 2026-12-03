@@ -107,7 +107,7 @@ LayerManagerLogging* LayerManagerLogging::instance = LayerManagerLogging::instan
                 //@Throws(Exception.constructor)
             
     auto LayerManagerLogging::append(AllBinaryLayer* layerInterface) -> void{
-this->stringBuilder->delete_(0, this->stringBuilder->length());
+this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->APPEND_)->append(layerInterface->getName())), this, this->APPEND);
     
@@ -115,7 +115,7 @@ this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::g
 
 
     auto LayerManagerLogging::appendAt(AllBinaryLayer* layerInterface, int32_t index) -> void{
-this->stringBuilder->delete_(0, this->stringBuilder->length());
+this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->APPEND_)->append(layerInterface->getName())->append(this->_AT_)->appendint(index)), this, this->APPEND);
     
@@ -129,7 +129,7 @@ this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::g
                                 )
                         
                                     {
-                                    this->stringBuilder->delete_(0, this->stringBuilder->length());
+                                    this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->ATTEMPT_REMOVE_)->append(StringUtil::getInstance()->toString(layerInterface))), this, this->REMOVE);
     
@@ -137,7 +137,7 @@ this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::g
                                     }
                                 
                         else {
-                            this->stringBuilder->delete_(0, this->stringBuilder->length());
+                            this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->ATTEMPT_REMOVE_)->append(layerInterface->getName())), this, this->REMOVE);
     
@@ -154,7 +154,7 @@ this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::g
                                 )
                         
                                     {
-                                    this->stringBuilder->delete_(0, this->stringBuilder->length());
+                                    this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->REMOVE_)->append(StringUtil::getInstance()->toString(layerInterface))), this, this->REMOVE);
     
@@ -169,7 +169,7 @@ this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::g
                         if(LayerManagerLogging::removeFailed)
                         
                                     {
-                                    this->stringBuilder->delete_(0, this->stringBuilder->length());
+                                    this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->REMOVE_)->append(layerInterface->getName())), this, this->REMOVE);
     
@@ -180,7 +180,7 @@ this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::g
                                     }
                                 
                         else {
-                            this->stringBuilder->delete_(0, this->stringBuilder->length());
+                            this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->DID_NOT_REMOVE)->append(layerInterface->getName())), this, this->REMOVE);
     
@@ -193,7 +193,7 @@ LayerManagerLogging::removeFailed= true;
 
 
     auto LayerManagerLogging::log(LayerManager* layerManager) -> void{
-this->stringBuilder->delete_(0, this->stringBuilder->length());
+this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 
     int32_t size = layerManager->getSize();;
@@ -227,7 +227,7 @@ this->logUtil->putF(JavaString::valueOf(this->stringBuilder), this, this->REMOVE
 
 
     auto LayerManagerLogging::clear() -> void{
-this->stringBuilder->delete_(0, this->stringBuilder->length());
+this->stringBuilder->delete_(int32_t(0), this->stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(this->stringBuilder->appendint(TsUtil::getInstance()->hashCode(this))->append(this->CLEAR)), this, this->CLEAR);
     

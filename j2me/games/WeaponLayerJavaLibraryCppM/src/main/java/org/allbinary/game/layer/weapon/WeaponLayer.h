@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -77,6 +81,11 @@ class ViewPositionBase;
 #include "CollidableWeaponBehavior.h"
 #else
 class CollidableWeaponBehavior;
+#endif
+#if !__has_include("org/allbinary/game/layer/weapon/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -255,6 +264,9 @@ class WeaponLayer: public MultiPlayerGameLayer, public virtual TickableInterface
 #endif
 #if __has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h")
 #include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
 #endif
 
         #endif

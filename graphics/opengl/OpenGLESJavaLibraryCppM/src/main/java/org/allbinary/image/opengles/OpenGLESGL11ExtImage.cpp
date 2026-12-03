@@ -138,9 +138,9 @@ this->onDisplayChangeEvent(DisplayInfoSingleton::getInstance()->displayChangeEve
                         if(OpenGLESImage::initTexture(gl11))
                         
                                     {
-                                    this->textureFactory->load(gl11, GL10::GL_TEXTURE_2D, 0, this, 0, true);
+                                    this->textureFactory->load(gl11, GL10::GL_TEXTURE_2D, int32_t(0), this, int32_t(0), true);
     
-gl11->glTexParameteriv(GL10::GL_TEXTURE_2D, GL11Ext::GL_TEXTURE_CROP_RECT_OES, this->rectangle, 0);
+gl11->glTexParameteriv(GL10::GL_TEXTURE_2D, GL11Ext::GL_TEXTURE_CROP_RECT_OES, this->rectangle, int32_t(0));
     
 gl11->glDisable(GL10::GL_TEXTURE_2D);
     
@@ -160,7 +160,7 @@ gl->glBindTexture(GL10::GL_TEXTURE_2D, this->openGLESImageProperties->textureID)
 
     GL11Ext* gl11Ext = dynamic_cast<GL11Ext*>(gl);;
     
-gl11Ext->glDrawTexfOES(x, (this->a -y), z, this->getWidth(), this->getHeight());
+gl11Ext->glDrawTexfOES(static_cast<float>(x), static_cast<float>((this->a -y)), static_cast<float>(z), static_cast<float>(this->getWidth()), static_cast<float>(this->getHeight()));
     
 gl->glDisable(GL10::GL_TEXTURE_2D);
     

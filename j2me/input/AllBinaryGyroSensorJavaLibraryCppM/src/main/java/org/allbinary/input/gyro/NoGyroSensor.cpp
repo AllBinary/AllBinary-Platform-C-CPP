@@ -28,6 +28,8 @@
         #include "org/allbinary/input/gyro/NoGyroSensor.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>

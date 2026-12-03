@@ -28,6 +28,8 @@
         #include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -67,6 +69,11 @@
 #elif __has_include("AllBinaryLayerFactoryInterface.h")
 #include "AllBinaryLayerFactoryInterface.h"
 #endif
+#if __has_include("org/allbinary/layer/Object.h")
+#include "org/allbinary/layer/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
 AllBinaryLayerCircularPool::AllBinaryLayerCircularPool(){
@@ -78,7 +85,7 @@ AllBinaryLayerCircularPool::AllBinaryLayerCircularPool(){
     auto AllBinaryLayerCircularPool::initAllBinaryLayerCircularPool(AllBinaryLayerFactoryInterface* allbinaryLayerFactoryInterface, int32_t total) -> void{
 this->circularIndexUtil= CircularIndexUtil::createInstance(total);
     
-this->OBJECT_ARRAY= std::vector<Object*>(total);
+this->OBJECT_ARRAY= std::vector<Object>(total);
     
 
 

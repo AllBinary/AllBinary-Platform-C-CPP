@@ -88,7 +88,7 @@
 #endif
 
 
-GeographicMapCellPositionArea::GeographicMapCellPositionArea(AllBinaryLayer* layerInterface) : cellPositionsUtil(CellPositionsUtil::getInstance()), layerCoveringCellPositionsUtil(LayerCoveringCellPositionsUtil::getInstance()), reusableOccupyingGeographicMapCellPositionList(new BasicArrayListS(4)), reusableSurroundingGeographicMapCellPositionList(new BasicArrayListS(12)), surroundingCircularIndexUtil(CircularIndexUtil::createInstance(0)), LIST(BasicArrayListUtil::getInstance()->getImmutableInstance()), occupyingGeographicMapCellPositionList(this->LIST), surroundingGeographicMapCellPositionList(this->LIST){
+GeographicMapCellPositionArea::GeographicMapCellPositionArea(AllBinaryLayer* layerInterface) : cellPositionsUtil(CellPositionsUtil::getInstance()), layerCoveringCellPositionsUtil(LayerCoveringCellPositionsUtil::getInstance()), reusableOccupyingGeographicMapCellPositionList(new BasicArrayListS(4)), reusableSurroundingGeographicMapCellPositionList(new BasicArrayListS(12)), surroundingCircularIndexUtil(CircularIndexUtil::createInstance(int32_t(0))), LIST(BasicArrayListUtil::getInstance()->getImmutableInstance()), occupyingGeographicMapCellPositionList(this->LIST), surroundingGeographicMapCellPositionList(this->LIST){
 this->layerInterface= layerInterface;
     
 }

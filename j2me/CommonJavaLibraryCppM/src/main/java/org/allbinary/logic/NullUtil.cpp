@@ -40,6 +40,8 @@
         
             #include "java/lang/Class.h"
         
+            #include "java/lang/Class.h"
+        
 #include <jsinterop/annotations/JsType.h>
 
       

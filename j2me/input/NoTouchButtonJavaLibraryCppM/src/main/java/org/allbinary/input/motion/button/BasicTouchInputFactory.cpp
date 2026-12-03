@@ -87,7 +87,7 @@
 
 BasicTouchInputFactory::BasicTouchInputFactory() : logUtil(LogUtil::getInstance()), SPECIAL_BUTTON_SIX(new TouchButtonInput(InputFactory::getInstance()->MAX -30, "Button 6")), SPECIAL_BUTTON_FIVE(new TouchButtonInput(InputFactory::getInstance()->MAX -31, "Button 5")), SPECIAL_BUTTON_FOUR(new TouchButtonInput(InputFactory::getInstance()->MAX -32, "Button 4")), SPECIAL_BUTTON_THREE(new TouchButtonInput(InputFactory::getInstance()->MAX -33, "Button 3")), SPECIAL_BUTTON_TWO(new TouchButtonInput(InputFactory::getInstance()->MAX -34, "Button 2")), SPECIAL_BUTTON_ONE(new TouchButtonInput(InputFactory::getInstance()->MAX -35, "Button 1")), UP(new TouchButtonInput(InputFactory::getInstance()->MAX -36, "Up Button")), LEFT(new TouchButtonInput(InputFactory::getInstance()->MAX -37, "Left Button")), RIGHT(new TouchButtonInput(InputFactory::getInstance()->MAX -38, "Right Button")), DOWN(new TouchButtonInput(InputFactory::getInstance()->MAX -39, "Down Button")), NONE(new TouchButtonInput(InputFactory::getInstance()->MAX -40, "No Button")), list(new BasicArrayListD()) {
         }
-        Object* BasicTouchInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(BasicTouchInputFactory::instance) BasicTouchInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto BasicTouchInputFactory::getInstance() -> BasicTouchInputFactory*{
 

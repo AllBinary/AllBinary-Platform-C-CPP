@@ -75,7 +75,7 @@ NullLayer* NullLayer::instance = NullLayer::instance_owner();
 }
 
 
-NullLayer::NullLayer() : Layer(0, 0){
+NullLayer::NullLayer() : Layer(int32_t(0), int32_t(0)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

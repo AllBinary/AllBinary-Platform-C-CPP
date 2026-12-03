@@ -424,7 +424,7 @@ this->getCompleteTimeDelayHelper()->setStartTimeTNT();
                         
                                     {
                                     
-                        if(this->insertWaypoint(0, this->FAKE_WAYPOINT_LAYER))
+                        if(this->insertWaypoint(int32_t(0), this->FAKE_WAYPOINT_LAYER))
                         
                                     {
                                     this->associatedAdvancedRTSGameLayer->waypointLogHelperP->moveAwayFromBuilding(this->associatedAdvancedRTSGameLayer);

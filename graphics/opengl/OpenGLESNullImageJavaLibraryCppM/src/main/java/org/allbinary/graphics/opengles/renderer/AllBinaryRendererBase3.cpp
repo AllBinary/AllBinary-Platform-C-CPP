@@ -83,7 +83,7 @@ AllBinaryRendererBase3::AllBinaryRendererBase3() : list(new BasicArrayListD()) {
         while(this->list->size() > 0)
         {
 
-    OpenGLESImage* openGLESImage = dynamic_cast<OpenGLESImage*>(this->list->removeAt(0));;
+    OpenGLESImage* openGLESImage = dynamic_cast<OpenGLESImage*>(this->list->removeAt(int32_t(0)));;
     
 
                         if(openGLESImage != 

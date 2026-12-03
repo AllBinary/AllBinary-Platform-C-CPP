@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 class Group;
 #include <org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h>
 class Rectangle;
@@ -66,6 +68,11 @@ class RemoteInfo;
 #include "MultiplayerBehavior.h"
 #else
 class MultiplayerBehavior;
+#endif
+#if !__has_include("org/allbinary/game/multiplayer/layer/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -115,6 +122,9 @@ public: MultiPlayerGameLayer(RemoteInfo* remoteInfo, std::vector<Group*> groupIn
 #endif
 #if __has_include("org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h")
 #include "org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/Object.h")
+#include "org/allbinary/game/multiplayer/layer/Object.h"
 #endif
 
         #endif

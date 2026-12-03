@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 #include <javax/microedition/lcdui/Graphics.h>
@@ -115,6 +117,11 @@
 #include "org/allbinary/game/layer/waypoint/WaypointCellPositionHistory.h"
 #elif __has_include("WaypointCellPositionHistory.h")
 #include "WaypointCellPositionHistory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Object.h")
+#include "org/allbinary/game/layer/waypoint/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

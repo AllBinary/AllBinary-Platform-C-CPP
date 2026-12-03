@@ -92,7 +92,7 @@
 #include "ModelViewProjection.h"
 #endif
 
-NullShaderComposite* NullShaderComposite::instance = []() {
+decltype(NullShaderComposite::instance) NullShaderComposite::instance = []() {
     class Anonymous0 : public NullShaderComposite {
     public:
     using NullShaderComposite::NullShaderComposite;

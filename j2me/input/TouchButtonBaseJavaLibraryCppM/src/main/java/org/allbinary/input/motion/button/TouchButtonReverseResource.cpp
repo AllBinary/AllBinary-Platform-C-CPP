@@ -58,7 +58,7 @@
 #include "TouchButtonResource.h"
 #endif
 
-TouchButtonResource* TouchButtonReverseResource::instance = new TouchButtonReverseResource();
+decltype(TouchButtonReverseResource::instance) TouchButtonReverseResource::instance = new TouchButtonReverseResource();
 
     auto TouchButtonReverseResource::getInstance() -> TouchButtonResource*{
 

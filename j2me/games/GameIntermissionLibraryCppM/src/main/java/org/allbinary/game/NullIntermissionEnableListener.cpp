@@ -60,7 +60,7 @@
 #include "IntermissionEnableListenerInterface.h"
 #endif
 
-IntermissionEnableListenerInterface* NullIntermissionEnableListener::SINGLETON = new NullIntermissionEnableListener();
+decltype(NullIntermissionEnableListener::SINGLETON) NullIntermissionEnableListener::SINGLETON = new NullIntermissionEnableListener();
 
     auto NullIntermissionEnableListener::getInstance() -> IntermissionEnableListenerInterface*{
 

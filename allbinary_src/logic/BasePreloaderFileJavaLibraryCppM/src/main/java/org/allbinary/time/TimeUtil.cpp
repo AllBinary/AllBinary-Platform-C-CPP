@@ -90,7 +90,7 @@ TimeUtil* TimeUtil::instance = TimeUtil::instance_owner();
 
     int32_t hour = (Integer.valueOf(hourString));;
     
-calendar->set(year, month, day, hour, 0);
+calendar->set(year, month, day, hour, int32_t(0));
     
 }
 
@@ -142,7 +142,7 @@ calendar->set(year, month, day, hour, minute, second);
     
 }
 
-Calendar* TimeUtil::calendar = Calendar::getInstance();
+decltype(TimeUtil::calendar) TimeUtil::calendar = Calendar::getInstance();
 
     auto TimeUtil::getTotalTime(std::string yearString, std::string monthString, std::string dayString, std::string hourString, std::string minuteString, std::string secondString) -> int64_t{
 

@@ -63,7 +63,7 @@
 #include "Sound.h"
 #endif
 //Use 8hz16bitmono for most J2ME
-Sound* GameYouLoseSound::soundInterface = new GameYouLoseSound();
+decltype(GameYouLoseSound::soundInterface) GameYouLoseSound::soundInterface = new GameYouLoseSound();
 
 GameYouLoseSound::GameYouLoseSound() : CompositeSound("resource:/wav/youlose.wav"){
 

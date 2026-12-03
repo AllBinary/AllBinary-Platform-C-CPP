@@ -147,9 +147,9 @@ j--;
 
     Object* temp = data[a];;
     
-data[a]= data[b];
+data[a]= JavaBoxes::toObject(data[b]);
     
-data[b]= temp;
+data[b]= JavaBoxes::toObject(temp);
     
 }
 

@@ -104,7 +104,7 @@ StreamUtil::StreamUtil() : logUtil(LogUtil::getInstance()){
 
         while(true)
         {
-len= inputStream->read(buffer, 0, buffer.size());
+len= inputStream->read(buffer, int32_t(0), buffer.size());
     
 
                         if(len !=  -1)
@@ -120,7 +120,7 @@ len= inputStream->read(buffer, 0, buffer.size());
 
                         }
                             
-outputStream->write(buffer, 0, len);
+outputStream->write(buffer, int32_t(0), len);
     
 }
 

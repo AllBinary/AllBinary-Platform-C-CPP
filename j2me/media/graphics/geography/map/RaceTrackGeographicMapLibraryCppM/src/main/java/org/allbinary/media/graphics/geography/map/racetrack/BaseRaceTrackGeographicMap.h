@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/Integer.h"
@@ -87,6 +89,11 @@ class Layer;
 #include "BasicGeographicMapCellPositionFactory.h"
 #else
 class BasicGeographicMapCellPositionFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -205,6 +212,9 @@ public: BaseRaceTrackGeographicMap(RaceTrackInfo* raceTrackInfo, RaceTrackData* 
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Object.h"
 #endif
 
         #endif

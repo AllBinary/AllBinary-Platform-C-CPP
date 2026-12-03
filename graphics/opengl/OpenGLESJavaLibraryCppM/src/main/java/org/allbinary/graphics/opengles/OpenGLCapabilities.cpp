@@ -443,7 +443,7 @@ openGLImageSpecificFactory->setImageFactory(new OpenGLESGL10ImageFactory());
 
     std::vector<int32_t> maxTextureSizeArray = std::vector<int32_t>(1);;
     
-gl->glGetIntegerv(GL10::GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, 0);
+gl->glGetIntegerv(GL10::GL_MAX_TEXTURE_SIZE, maxTextureSizeArray, int32_t(0));
     
 this->maxTextureSize= maxTextureSizeArray[0];
     

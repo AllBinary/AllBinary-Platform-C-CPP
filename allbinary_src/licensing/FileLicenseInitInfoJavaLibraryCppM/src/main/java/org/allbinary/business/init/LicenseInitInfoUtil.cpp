@@ -205,7 +205,7 @@ FileStreamFactory::getInstance()->delete_(this->filePath, this->INITFILENAME);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->readAgain(0);;
+                        return this->readAgain(int32_t(0));;
 }
 
 

@@ -103,6 +103,11 @@
 #elif __has_include("ImageCacheBase.h")
 #include "ImageCacheBase.h"
 #endif
+#if __has_include("org/allbinary/image/Object.h")
+#include "org/allbinary/image/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 auto ImageCache::NULL_IMAGE_CACHE_owner() -> ImageCache* { static std::unique_ptr<ImageCache> value(new ImageCache()); return value.get(); }
 ImageCache* ImageCache::NULL_IMAGE_CACHE = ImageCache::NULL_IMAGE_CACHE_owner();

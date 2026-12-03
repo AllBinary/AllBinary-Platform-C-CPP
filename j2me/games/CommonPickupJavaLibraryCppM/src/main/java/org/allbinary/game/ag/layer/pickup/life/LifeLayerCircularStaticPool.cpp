@@ -28,11 +28,15 @@
         #include "org/allbinary/game/ag/layer/pickup/life/LifeLayerCircularStaticPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -73,6 +77,11 @@
 #include "org/allbinary/game/ag/layer/pickup/life/LifeLayer.h"
 #elif __has_include("LifeLayer.h")
 #include "LifeLayer.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/life/Object.h")
+#include "org/allbinary/game/ag/layer/pickup/life/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

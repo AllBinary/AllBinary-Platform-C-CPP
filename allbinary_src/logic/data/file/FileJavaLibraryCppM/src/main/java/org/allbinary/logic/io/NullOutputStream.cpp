@@ -75,7 +75,7 @@ NullOutputStream* NullOutputStream::NULL_OUTPUT_STREAM = NullOutputStream::NULL_
 
                 //@Throws(IOException.constructor)
             
-    auto NullOutputStream::write(std::vector<int8_t> b, int32_t off, int32_t len) -> void{
+    auto NullOutputStream::write(const std::vector<int8_t>& b, int32_t off, int32_t len) -> void{
 }
 
 

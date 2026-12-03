@@ -86,9 +86,9 @@
 #include "TimeFiredInterface.h"
 #endif
 
-int32_t TimedFireAI::TIME = SmallIntegerSingletonFactory::getInstance()->getAt(1);
+decltype(TimedFireAI::TIME) TimedFireAI::TIME = SmallIntegerSingletonFactory::getInstance()->getAt(1);
 
-TimedFireAI::TimedFireAI(int32_t delay, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : BasicAI(ownerLayerInterface, gameInput), maxFireDelayTimeHelper(new TimeDelayHelper(0)){
+TimedFireAI::TimedFireAI(int32_t delay, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : BasicAI(ownerLayerInterface, gameInput), maxFireDelayTimeHelper(new TimeDelayHelper(int32_t(0))){
 
                         //super/this constructor call is in the constructor initializer list.
                     

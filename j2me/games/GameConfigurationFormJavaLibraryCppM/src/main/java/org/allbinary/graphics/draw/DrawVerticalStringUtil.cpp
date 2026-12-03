@@ -149,7 +149,7 @@ this->offsetY= 0;
                                     }
                                 
 
-    int32_t size = string.size();;
+    int32_t size = JavaString::length(string);;
     
 
     char aChar;;
@@ -164,7 +164,7 @@ this->offsetY= 0;
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
-aChar= string[index];
+aChar= JavaString::charAt(string, index);
     
 
                         if(openGLFeatureUtil->isAnyThreed())
@@ -184,7 +184,7 @@ this->offsetXArray= offsetXArray;
 
     auto DrawVerticalStringUtil::paintVerticle(Graphics* graphics, std::string string, int32_t x, int32_t y, int32_t anchor) -> void{
 
-    int32_t size = string.size();;
+    int32_t size = JavaString::length(string);;
     
 
     char aChar;;
@@ -196,7 +196,7 @@ this->offsetXArray= offsetXArray;
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
-aChar= string[index];
+aChar= JavaString::charAt(string, index);
     
 graphics->drawChar(aChar, x +this->offsetXArray[index], y +(this->charHeight *index) +this->offsetY, anchor);
     
@@ -217,7 +217,7 @@ graphics->drawChar(aChar, x +this->offsetXArray[index], y +(this->charHeight *in
                 //: 
 } catch(Exception& e) 
             {
-PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stringLength: ")->appendint(string.size())->append(" offset: ")->appendint(offset)->append(" currentLength: ")->appendint(length)), this, "drawCenterString");
+PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stringLength: ")->appendint(JavaString::length(string))->append(" offset: ")->appendint(offset)->append(" currentLength: ")->appendint(length)), this, "drawCenterString");
     
 }
 
@@ -258,7 +258,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
                                     }
                                 
 
-    int32_t linePortion = string.size() /minTotalLines;;
+    int32_t linePortion = JavaString::length(string) /minTotalLines;;
     
 
     int32_t offset = 0;;
@@ -267,7 +267,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
     int32_t currentLength = linePortion;;
     
 
-    int32_t size = string.size();;
+    int32_t size = JavaString::length(string);;
     
 
         while(offset < size)
@@ -286,7 +286,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
                         
                                     {
                                     
-        while(currentLength > 0 && stringArray[index][offset +currentLength] != ' ')
+        while(currentLength > 0 && JavaString::charAt(stringArray[index], offset +currentLength) != ' ')
         {
 currentLength--;
     

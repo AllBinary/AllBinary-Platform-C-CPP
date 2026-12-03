@@ -112,7 +112,7 @@ this->initImageArray(imageArray, angleInfo, totalAngle);
     auto ImageArrayRotationAnimation::initImageArray(std::vector<Image*> imageArray, AngleInfo* angleInfo, int32_t totalAngle) -> void{
 this->expectedTotalFrames= totalAngle /this->angleInfo->getAngleIncrementInfo()->getAngleIncrement();
     
-this->angleInfo->adjustAngle(0);
+this->angleInfo->adjustAngle(int32_t(0));
     
 
                         if(this->expectedTotalFrames != this->getSize())
@@ -132,7 +132,7 @@ this->angleInfo->adjustAngle(0);
     auto ImageArrayRotationAnimation::setImageArray(std::vector<Image*> imageArray) -> void{
 ImageArrayBaseRotationAnimation::setImageArray(imageArray);
     
-this->angleInfo->adjustAngle(0);
+this->angleInfo->adjustAngle(int32_t(0));
     
 }
 

@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -59,6 +61,11 @@ class CircularIndexUtil;
 #else
 class AllBinaryEventObjectFactoryInterface;
 #endif
+#if !__has_include("org/allbinary/logic/util/event/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -89,6 +96,9 @@ public: AllBinaryEventCircularPool(int32_t max);
 #endif
 #if __has_include("org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/Object.h")
+#include "org/allbinary/logic/util/event/Object.h"
 #endif
 
         #endif

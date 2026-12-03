@@ -28,11 +28,15 @@
         #include "org/allbinary/media/graphics/geography/map/racetrack/BaseRaceTrackGeographicMap.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -103,6 +107,21 @@
 #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackData.h"
 #elif __has_include("RaceTrackData.h")
 #include "RaceTrackData.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Layer.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Layer.h"
+#elif __has_include("Layer.h")
+#include "Layer.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/BasicGeographicMapCellPositionFactory.h"
+#elif __has_include("BasicGeographicMapCellPositionFactory.h")
+#include "BasicGeographicMapCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

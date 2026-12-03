@@ -451,9 +451,9 @@ image= SwtOpenGLESImageBridge::addImage(this->openGLUtil, image);
 
     int32_t openGLHeight = openGLESImage->openGLBitmap->getHeight();;
     
-openGLESImageProperties->scaleX= openGLESImageProperties->scaleX2= ((width) /openGLWidth);
+openGLESImageProperties->scaleX= openGLESImageProperties->scaleX2= ((static_cast<float>(width)) /openGLWidth);
     
-openGLESImageProperties->scaleY= openGLESImageProperties->scaleY2= ((height) /openGLHeight);
+openGLESImageProperties->scaleY= openGLESImageProperties->scaleY2= ((static_cast<float>(height)) /openGLHeight);
     
 openGLESImageProperties->scaleX= openGLESImageProperties->scaleX *0.75;
     
@@ -484,9 +484,9 @@ image= SwtOpenGLESImageBridge::asImage(openGLESImage);
 
     OpenGLESImageProperties* openGLESImageProperties = openGLESImage->openGLESImageProperties;;
     
-openGLESImageProperties->scaleX= openGLESImageProperties->scaleX2= ((width) /openGLESImage->getWidth());
+openGLESImageProperties->scaleX= openGLESImageProperties->scaleX2= static_cast<float>(((static_cast<float>(width)) /openGLESImage->getWidth()));
     
-openGLESImageProperties->scaleY= openGLESImageProperties->scaleY2= ((height) /openGLESImage->getHeight());
+openGLESImageProperties->scaleY= openGLESImageProperties->scaleY2= static_cast<float>(((static_cast<float>(height)) /openGLESImage->getHeight()));
     
 
                         if(JavaString::startsWith(image->getName(), this->INFORMATION))
@@ -720,7 +720,7 @@ image= SwtOpenGLESImageBridge::addImage(this->openGLUtil, image);
                         for (
     int32_t i = 0;i < height; i++)
         {
-originalImageData->getPixels(0, i, width, originalPixelArray, (i *width));
+originalImageData->getPixels(int32_t(0), i, width, originalPixelArray, (i *width));
     
 }
 
@@ -744,7 +744,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
 
 }
 
-(dynamic_cast<Image*>(mutableImage2->getImage()))->getImageData()->setPixels(0, 0, image->getWidth(), newPixelArray, 0);
+(dynamic_cast<Image*>(mutableImage2->getImage()))->getImageData()->setPixels(int32_t(0), int32_t(0), image->getWidth(), newPixelArray, int32_t(0));
     
 
 
@@ -788,7 +788,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
                         for (
     int32_t i = 0;i < height; i++)
         {
-originalImageData->getPixels(0, i, width, originalPixelArray, (i *width));
+originalImageData->getPixels(int32_t(0), i, width, originalPixelArray, (i *width));
     
 }
 
@@ -812,7 +812,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
 
 }
 
-(dynamic_cast<Image*>(originalImmutableImage->getImage()))->getImageData()->setPixels(0, 0, image->getWidth(), newPixelArray, 0);
+(dynamic_cast<Image*>(originalImmutableImage->getImage()))->getImageData()->setPixels(int32_t(0), int32_t(0), image->getWidth(), newPixelArray, int32_t(0));
     
 
 

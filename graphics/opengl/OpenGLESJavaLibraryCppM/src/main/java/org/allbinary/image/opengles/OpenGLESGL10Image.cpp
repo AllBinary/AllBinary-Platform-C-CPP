@@ -122,31 +122,7 @@ OpenGLESGL10Image::OpenGLESGL10Image(Image* image, PlatformBitmapBaseFactory* bi
     FloatBuffer* textureVertexFloatBuffer = outer->textureVertexFloatBuffer;
     std::vector<float> regionTextureRectangleFloatArray = std::vector<float>(8);
     FloatBuffer* regionTextureVertexFloatBuffer = ByteBuffer::allocateDirect(4 *4 *2)->order(ByteOrder::nativeOrder())->asFloatBuffer();
-    std::vector<float> regionRectangleFloatArray = {
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-};
+    std::vector<float> regionRectangleFloatArray = {0,0,0,0,0,0,0,0,0,0,0,0};
     FloatBuffer* regionRectangleVertexFloatBuffer = ByteBuffer::allocateDirect(4 *4 *3)->order(ByteOrder::nativeOrder())->asFloatBuffer();
     OpenGLESImageProperties* openGLESImageProperties = outer->openGLESImageProperties;
     public: void drawRegion(GL10* gl, int32_t viewHeight, float x_src, float y_src, float width, float height, int32_t x, int32_t y, int32_t z){
@@ -156,7 +132,7 @@ OpenGLESGL10Image::OpenGLESGL10Image(Image* image, PlatformBitmapBaseFactory* bi
 
     int32_t imageHeight = outer->getHeight();;
     
-this->regionRectangleFloatArray[7]= viewHeight;
+this->regionRectangleFloatArray[7]= static_cast<float>(viewHeight);
     
 this->regionRectangleFloatArray[1]= this->regionRectangleFloatArray[7] -height;
     
@@ -190,14 +166,14 @@ this->regionTextureRectangleFloatArray[7]= this->regionTextureRectangleFloatArra
 
     float v_center = (this->regionTextureRectangleFloatArray[5] +this->regionTextureRectangleFloatArray[1]) /2.0;;
     
-this->glUtil->rotateUVs(this->regionTextureRectangleFloatArray,  -this->openGLESImageProperties->angle, u_center, v_center);
+this->glUtil->rotateUVs(this->regionTextureRectangleFloatArray, static_cast<float>( -this->openGLESImageProperties->angle), u_center, v_center);
     
 gl->glPushMatrix();
     
 
     OpenGLESImageProcessor* imageProcessor = outer->imageProcessor;;
     
-outer->openGLESImageTranslate->translate(gl, outer, x,  -y);
+outer->openGLESImageTranslate->translate(gl, outer, static_cast<float>(x), static_cast<float>( -y));
     
 imageProcessor->scale(gl, this->openGLESImageProperties->scaleX, this->openGLESImageProperties->scaleY);
     
@@ -207,9 +183,9 @@ outer->openGLESImageTranslate->translate2(gl, outer);
     
 this->regionRectangleVertexFloatBuffer->put(this->regionRectangleFloatArray);
     
-this->glUtil->position(this->regionRectangleVertexFloatBuffer, 0);
+this->glUtil->position(this->regionRectangleVertexFloatBuffer, int32_t(0));
     
-gl->glVertexPointer(3, GL10::GL_FLOAT, 0, this->regionRectangleVertexFloatBuffer);
+gl->glVertexPointer(3, GL10::GL_FLOAT, int32_t(0), this->regionRectangleVertexFloatBuffer);
     
 gl->glEnableClientState(GL10::GL_VERTEX_ARRAY);
     
@@ -221,11 +197,11 @@ gl->glEnableClientState(GL10::GL_TEXTURE_COORD_ARRAY);
     
 this->regionTextureVertexFloatBuffer->put(this->regionTextureRectangleFloatArray);
     
-this->glUtil->position(this->regionTextureVertexFloatBuffer, 0);
+this->glUtil->position(this->regionTextureVertexFloatBuffer, int32_t(0));
     
-gl->glTexCoordPointer(2, GL10::GL_FLOAT, 0, this->regionTextureVertexFloatBuffer);
+gl->glTexCoordPointer(2, GL10::GL_FLOAT, int32_t(0), this->regionTextureVertexFloatBuffer);
     
-gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, 0, 4);
+gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, int32_t(0), 4);
     
 gl->glDisableClientState(GL10::GL_VERTEX_ARRAY);
     
@@ -244,11 +220,11 @@ gl->glPopMatrix();
 
     int32_t height = outer->getHeight();;
     
-this->regionRectangleFloatArray[7]= this->displayInfoSingleton->getLastHeight();
+this->regionRectangleFloatArray[7]= static_cast<float>(this->displayInfoSingleton->getLastHeight());
     
 this->regionRectangleFloatArray[1]= this->regionRectangleFloatArray[7] -height;
     
-this->regionRectangleFloatArray[3]= width;
+this->regionRectangleFloatArray[3]= static_cast<float>(width);
     
 this->regionRectangleFloatArray[4]= this->regionRectangleFloatArray[1];
     
@@ -274,7 +250,7 @@ this->regionTextureRectangleFloatArray[7]= 0;
     
 gl->glPushMatrix();
     
-outer->openGLESImageTranslate->translate(gl, outer, x,  -y);
+outer->openGLESImageTranslate->translate(gl, outer, static_cast<float>(x), static_cast<float>( -y));
     
 
     OpenGLESImageProcessor* imageProcessor = outer->imageProcessor;;
@@ -287,9 +263,9 @@ outer->openGLESImageTranslate->translate2(gl, outer);
     
 this->regionRectangleVertexFloatBuffer->put(this->regionRectangleFloatArray);
     
-this->glUtil->position(this->regionRectangleVertexFloatBuffer, 0);
+this->glUtil->position(this->regionRectangleVertexFloatBuffer, int32_t(0));
     
-gl->glVertexPointer(3, GL10::GL_FLOAT, 0, this->regionRectangleVertexFloatBuffer);
+gl->glVertexPointer(3, GL10::GL_FLOAT, int32_t(0), this->regionRectangleVertexFloatBuffer);
     
 gl->glEnableClientState(GL10::GL_VERTEX_ARRAY);
     
@@ -299,17 +275,17 @@ gl->glBindTexture(GL10::GL_TEXTURE_2D, this->openGLESImageProperties->textureID)
     
 gl->glEnableClientState(GL10::GL_TEXTURE_COORD_ARRAY);
     
-this->glUtil->rotateUVs(this->regionTextureRectangleFloatArray,  -this->openGLESImageProperties->angle, 0.5, 0.5);
+this->glUtil->rotateUVs(this->regionTextureRectangleFloatArray, static_cast<float>( -this->openGLESImageProperties->angle), 0.5, 0.5);
     
-this->glUtil->position(this->textureVertexFloatBuffer, 0);
+this->glUtil->position(this->textureVertexFloatBuffer, int32_t(0));
     
 this->textureVertexFloatBuffer->put(this->regionTextureRectangleFloatArray);
     
-this->glUtil->position(this->textureVertexFloatBuffer, 0);
+this->glUtil->position(this->textureVertexFloatBuffer, int32_t(0));
     
-gl->glTexCoordPointer(2, GL10::GL_FLOAT, 0, this->textureVertexFloatBuffer);
+gl->glTexCoordPointer(2, GL10::GL_FLOAT, int32_t(0), this->textureVertexFloatBuffer);
     
-gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, 0, 4);
+gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, int32_t(0), 4);
     
 gl->glDisableClientState(GL10::GL_VERTEX_ARRAY);
     
@@ -365,7 +341,7 @@ this->textureVertexFloatBuffer->rewind();
                         if(OpenGLESImage::initTexture(gl10))
                         
                                     {
-                                    this->textureFactory->load(gl10, GL10::GL_TEXTURE_2D, 0, this, 0, true);
+                                    this->textureFactory->load(gl10, GL10::GL_TEXTURE_2D, int32_t(0), this, int32_t(0), true);
     
 gl10->glDisable(GL10::GL_TEXTURE_2D);
     

@@ -77,7 +77,7 @@
 #endif
 
 
-TopToBottomImageAnimationFactory::TopToBottomImageAnimationFactory(Image* image, std::vector<int32_t> sequenceArray, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, sequenceArray, image->getWidth(), image->getHeight(), 0, 0, animationBehaviorFactory){
+TopToBottomImageAnimationFactory::TopToBottomImageAnimationFactory(Image* image, std::vector<int32_t> sequenceArray, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(image, sequenceArray, image->getWidth(), image->getHeight(), int32_t(0), int32_t(0), animationBehaviorFactory){
 
                         //super/this constructor call is in the constructor initializer list.
                     

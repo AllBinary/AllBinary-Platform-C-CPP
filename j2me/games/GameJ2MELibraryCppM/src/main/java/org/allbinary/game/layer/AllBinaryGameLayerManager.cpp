@@ -92,7 +92,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER = NullUtil::getInstance()->NULL_OBJECT;
+decltype(AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER) AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER = NullUtil::getInstance()->NULL_OBJECT;
 
     auto AllBinaryGameLayerManager::getNullInstance() -> AllBinaryGameLayerManager*{
 
@@ -113,7 +113,7 @@ Object* AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER = NullUtil::getI
                         return dynamic_cast<AllBinaryGameLayerManager*>(AllBinaryGameLayerManager::NULL_ALLBINARY_LAYER_MANAGER);
 }
 
-int32_t AllBinaryGameLayerManager::ID = SmallIntegerSingletonFactory::getInstance()->getAt(22);
+decltype(AllBinaryGameLayerManager::ID) AllBinaryGameLayerManager::ID = SmallIntegerSingletonFactory::getInstance()->getAt(22);
 
 AllBinaryGameLayerManager::AllBinaryGameLayerManager(BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor, GameInfo* gameInfo) : playerGameInputCompositeInterface(NullPlayerGameInputComposite::NULL_PLAYER_GAME_INPUT_COMPOSITE){
 this->backgroundBasicColor= backgroundBasicColor;

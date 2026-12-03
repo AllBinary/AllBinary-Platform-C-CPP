@@ -290,7 +290,7 @@ nextBufferedImage= bufferedImageArray[index];
     
 imageData= nextBufferedImage->getImageData();
     
-gc->drawImage(bufferedImage, 0, 0, bufferedImage->getBounds()->width, bufferedImage->getBounds()->height, imageData->width *columnIndex, imageData->height *rowIndex, imageData->width, imageData->height);
+gc->drawImage(bufferedImage, int32_t(0), int32_t(0), bufferedImage->getBounds()->width, bufferedImage->getBounds()->height, imageData->width *columnIndex, imageData->height *rowIndex, imageData->width, imageData->height);
     
 columnIndex++;
     

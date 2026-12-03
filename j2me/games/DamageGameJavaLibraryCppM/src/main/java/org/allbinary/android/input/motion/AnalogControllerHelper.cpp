@@ -69,7 +69,7 @@
 #endif
 
 
-AnalogControllerHelper::AnalogControllerHelper(int32_t reduceTimeFactor) : SCALE_VALUE(AnalogControllerConfigurationFactory::getInstance()->SCALE_VALUE), rightTimeElapsedHelper(new TimeDelayHelper(0)), leftTimeElapsedHelper(new TimeDelayHelper(0)), downTimeElapsedHelper(new TimeDelayHelper(0)), upTimeElapsedHelper(new TimeDelayHelper(0)){
+AnalogControllerHelper::AnalogControllerHelper(int32_t reduceTimeFactor) : SCALE_VALUE(AnalogControllerConfigurationFactory::getInstance()->SCALE_VALUE), rightTimeElapsedHelper(new TimeDelayHelper(int32_t(0))), leftTimeElapsedHelper(new TimeDelayHelper(int32_t(0))), downTimeElapsedHelper(new TimeDelayHelper(int32_t(0))), upTimeElapsedHelper(new TimeDelayHelper(int32_t(0))){
 this->reduceTimeFactor= reduceTimeFactor;
     
 }

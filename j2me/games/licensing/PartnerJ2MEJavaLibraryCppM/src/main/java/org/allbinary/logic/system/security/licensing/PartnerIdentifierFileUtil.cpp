@@ -119,7 +119,7 @@ PartnerIdentifierFileUtil* PartnerIdentifierFileUtil::instance = PartnerIdentifi
                         if(size > 0)
                         
                                     {
-                                    partnerString= JavaString::fromChars(chars, 0, size);
+                                    partnerString= JavaString::fromChars(chars, int32_t(0), size);
     
 
                                     }

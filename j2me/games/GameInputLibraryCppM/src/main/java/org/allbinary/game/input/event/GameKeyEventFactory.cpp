@@ -79,7 +79,7 @@
 #include "GameKeyEvent.h"
 #endif
 
-Object* GameKeyEventFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(GameKeyEventFactory::instance) GameKeyEventFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto GameKeyEventFactory::getInstance() -> GameKeyEventFactory*{
 

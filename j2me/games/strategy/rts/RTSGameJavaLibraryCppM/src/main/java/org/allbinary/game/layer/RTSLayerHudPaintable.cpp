@@ -158,7 +158,7 @@ SelectionHudPaintable::paint(graphics);
                         for (
     int32_t index = 0;index < size; index++)
         {
-graphics->drawString(this->weaponProperties[index], this->textX, this->y +((index +1) *this->fontHeight), 0);
+graphics->drawString(this->weaponProperties[index], this->textX, this->y +((index +1) *this->fontHeight), int32_t(0));
     
 }
 

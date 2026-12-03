@@ -62,7 +62,7 @@
 #include "Sound.h"
 #endif
 
-Sound* WorkSound::soundInterface = new WorkSound();
+decltype(WorkSound::soundInterface) WorkSound::soundInterface = new WorkSound();
 
 WorkSound::WorkSound() : CompositeSound("resource:/wav/work.wav"){
 

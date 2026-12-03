@@ -214,6 +214,16 @@
 #elif __has_include("BuildingInfoHudPaintable.h")
 #include "BuildingInfoHudPaintable.h"
 #endif
+#if __has_include("org/allbinary/game/layer/building/AllBinaryEventObject.h")
+#include "org/allbinary/game/layer/building/AllBinaryEventObject.h"
+#elif __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/Object.h")
+#include "org/allbinary/game/layer/building/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -231,7 +241,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new BuildingLayer(RemoteInfo::REMOTE_INFO, SimulatedBuildingPropertiesFactory::getInstance(), AdvancedRTSProperties::createPropertiesSimulated(), GroupFactory::getInstance()->NULL_GROUP_ARRAY, StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING, Health::NULL_HEALTH, NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory::getFactoryInstance(), RectangleFactory::SINGLETON, 0, 0);
+                        return new BuildingLayer(RemoteInfo::REMOTE_INFO, SimulatedBuildingPropertiesFactory::getInstance(), AdvancedRTSProperties::createPropertiesSimulated(), GroupFactory::getInstance()->NULL_GROUP_ARRAY, StringUtil::getInstance()->EMPTY_STRING, StringUtil::getInstance()->EMPTY_STRING, Health::NULL_HEALTH, NullRTSFormInputFactory::getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory::getFactoryInstance(), RectangleFactory::SINGLETON, int32_t(0), int32_t(0));
 }
 
 
@@ -391,7 +401,7 @@ SecondaryPlayerQueueFactory::getInstance()->add(ExplosionBasicSound::getInstance
     
 this->shakeListener->onSmallShakeEvent();
     
-this->vibration->vibrate(this->duration, 0, 0);
+this->vibration->vibrate(this->duration, int32_t(0), int32_t(0));
     
 this->timeDelayHelper->setStartTimeTNT();
     
@@ -765,7 +775,7 @@ TrackingEventHandler::getInstance()->removeListener(this);
                                     {
                                     this->shakeListener->onSmallShakeEvent();
     
-this->vibration->vibrate(this->duration, 0, 0);
+this->vibration->vibrate(this->duration, int32_t(0), int32_t(0));
     
 
                                     }
@@ -776,7 +786,7 @@ this->vibration->vibrate(this->duration, 0, 0);
                                     {
                                     this->shakeListener->onMediumShakeEvent();
     
-this->vibration->vibrate(this->duration *2, 0, 0);
+this->vibration->vibrate(this->duration *2, int32_t(0), int32_t(0));
     
 
                                     }
@@ -787,7 +797,7 @@ this->vibration->vibrate(this->duration *2, 0, 0);
                                     {
                                     this->shakeListener->onLargeShakeEvent();
     
-this->vibration->vibrate(this->duration *4, 0, 0);
+this->vibration->vibrate(this->duration *4, int32_t(0), int32_t(0));
     
 
                                     }

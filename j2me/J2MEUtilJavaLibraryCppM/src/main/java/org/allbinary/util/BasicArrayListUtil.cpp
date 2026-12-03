@@ -96,7 +96,7 @@
 #endif
 
 
-BasicArrayListUtil::BasicArrayListUtil() : NULL_ARRAY_OF_ARRAY(std::vector<std::vector<BasicArrayList*>>(0, std::vector<BasicArrayList*>(0))), myRandomFactory(MyRandomFactory::getInstance()), immutableInstance(new ImmutableBasicArrayList("Immutable", 0)) {
+BasicArrayListUtil::BasicArrayListUtil() : NULL_ARRAY_OF_ARRAY(std::vector<std::vector<BasicArrayList*>>(0, std::vector<BasicArrayList*>(0))), myRandomFactory(MyRandomFactory::getInstance()), immutableInstance(new ImmutableBasicArrayList("Immutable", int32_t(0))) {
         }
         auto BasicArrayListUtil::instance_owner() -> BasicArrayListUtil* { static std::unique_ptr<BasicArrayListUtil> value(new BasicArrayListUtil()); return value.get(); }
 BasicArrayListUtil* BasicArrayListUtil::instance = BasicArrayListUtil::instance_owner();

@@ -28,6 +28,8 @@
         #include "org/allbinary/graphics/GPointCircularPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -65,12 +67,17 @@
 #elif __has_include("CustomGPoint.h")
 #include "CustomGPoint.h"
 #endif
+#if __has_include("org/allbinary/graphics/Object.h")
+#include "org/allbinary/graphics/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
 GPointCircularPool::GPointCircularPool(int32_t size){
 this->circularIndexUtil= CircularIndexUtil::createInstance(size);
     
-this->OBJECT_ARRAY= std::vector<Object*>(size);
+this->OBJECT_ARRAY= std::vector<Object>(size);
     
 
 
@@ -79,7 +86,7 @@ this->OBJECT_ARRAY= std::vector<Object*>(size);
                         for (
     int32_t index = size -1;index >= 0; index--)
         {
-this->OBJECT_ARRAY[index]= CustomGPoint::getInstance3(0, 0);
+this->OBJECT_ARRAY[index]= CustomGPoint::getInstance3(int32_t(0), int32_t(0));
     
 }
 

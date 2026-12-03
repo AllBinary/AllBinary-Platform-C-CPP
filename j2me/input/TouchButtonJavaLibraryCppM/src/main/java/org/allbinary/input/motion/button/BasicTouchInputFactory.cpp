@@ -84,7 +84,7 @@
 #include "TouchButtonInput.h"
 #endif
 
-Object* BasicTouchInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(BasicTouchInputFactory::instance) BasicTouchInputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto BasicTouchInputFactory::getInstance() -> BasicTouchInputFactory*{
 

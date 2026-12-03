@@ -126,7 +126,7 @@ StopAtEdgeAI::StopAtEdgeAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameI
                                     {
                                     ownerLayerInterface->setPosition(displayInfo->getLastWidth() -width, y, ownerLayerInterface->getZP());
     
-velocityProperties->getVelocityYBasicDecimalP()->setint(0);
+velocityProperties->getVelocityYBasicDecimalP()->setint(int32_t(0));
     
 
                                     }
@@ -137,7 +137,7 @@ velocityProperties->getVelocityYBasicDecimalP()->setint(0);
                                     {
                                     ownerLayerInterface->setPosition(x, displayInfo->getLastHeight() -height, ownerLayerInterface->getZP());
     
-velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
 
                                     }
@@ -146,9 +146,9 @@ velocityProperties->getVelocityXBasicDecimalP()->setint(0);
                         if(x +velocityProperties->getVelocityXBasicDecimalP()->getScaled() < 0)
                         
                                     {
-                                    ownerLayerInterface->setPosition(0, y, ownerLayerInterface->getZP());
+                                    ownerLayerInterface->setPosition(int32_t(0), y, ownerLayerInterface->getZP());
     
-velocityProperties->getVelocityYBasicDecimalP()->setint(0);
+velocityProperties->getVelocityYBasicDecimalP()->setint(int32_t(0));
     
 
                                     }
@@ -157,9 +157,9 @@ velocityProperties->getVelocityYBasicDecimalP()->setint(0);
                         if(y +velocityProperties->getVelocityYBasicDecimalP()->getScaled() < 0)
                         
                                     {
-                                    ownerLayerInterface->setPosition(x, 0, ownerLayerInterface->getZP());
+                                    ownerLayerInterface->setPosition(x, int32_t(0), ownerLayerInterface->getZP());
     
-velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
 
                                     }

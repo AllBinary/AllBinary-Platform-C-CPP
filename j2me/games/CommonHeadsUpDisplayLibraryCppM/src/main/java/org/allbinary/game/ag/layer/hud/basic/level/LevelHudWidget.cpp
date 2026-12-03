@@ -128,7 +128,7 @@ this->updateMaxHeight= 14;
     
 this->updateMaxWidth= font->getSize() *4;
     
-this->offset= font->charsWidth(this->levelString, 0, this->levelString.size()) +font->getSize();
+this->offset= font->charsWidth(this->levelString, int32_t(0), this->levelString.size()) +font->getSize();
     
 BasicHud::updateMeasurement(graphics);
     
@@ -206,7 +206,7 @@ this->update();
 
 
     auto LevelHudWidget::paint(Graphics* graphics) -> void{
-BasicHud::paintDX(graphics, this->levelString, 0, this->levelString.size(), this->levelNumberCharArray, 0, this->levelNumberTotalDigits, this->offset);
+BasicHud::paintDX(graphics, this->levelString, int32_t(0), this->levelString.size(), this->levelNumberCharArray, int32_t(0), this->levelNumberTotalDigits, this->offset);
     
 }
 

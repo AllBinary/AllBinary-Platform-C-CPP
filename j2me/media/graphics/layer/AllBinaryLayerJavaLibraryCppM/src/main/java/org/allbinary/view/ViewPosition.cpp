@@ -71,7 +71,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new ViewPosition(0, 0, 0);
+                        return new ViewPosition(int32_t(0), int32_t(0), int32_t(0));
 }
 
 

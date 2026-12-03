@@ -78,7 +78,7 @@
 
 ProgressCanvasFactory::ProgressCanvasFactory() {
         }
-        Object* ProgressCanvasFactory::PROGRESS_FORM_SCREEN = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(ProgressCanvasFactory::PROGRESS_FORM_SCREEN) ProgressCanvasFactory::PROGRESS_FORM_SCREEN = NullUtil::getInstance()->NULL_OBJECT;
 
     auto ProgressCanvasFactory::getInstance() -> ProgressCanvas*{
 

@@ -78,7 +78,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryEventObject.h")
+#include "org/allbinary/game/displayable/canvas/AllBinaryEventObject.h"
+#elif __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#endif
+
 
 BasicMenuInputProcessor::BasicMenuInputProcessor(BasicArrayList* gameKeyEventList, int32_t playerInputId, Canvas* gameCanvas) : PlayerGameInput(gameKeyEventList, new BasicArrayListD(), playerInputId), motionGestureEventList(new BasicArrayListD()), canvas(NullCanvas::NULL_CANVAS){
 

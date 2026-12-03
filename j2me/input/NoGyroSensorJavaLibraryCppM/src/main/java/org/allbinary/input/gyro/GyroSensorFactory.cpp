@@ -70,7 +70,7 @@
 
 GyroSensorFactory::GyroSensorFactory() {
         }
-        AllBinaryOrientationSensor* GyroSensorFactory::allBinaryGyroSensor = AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR;
+        decltype(GyroSensorFactory::allBinaryGyroSensor) GyroSensorFactory::allBinaryGyroSensor = AllBinaryOrientationSensor::NULL_ALLBINARY_ORIENTATION_SENSOR;
 
                 //@Throws(Exception.constructor)
             

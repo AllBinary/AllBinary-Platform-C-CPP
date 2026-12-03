@@ -142,9 +142,9 @@ size2= charArray.size();
     
 size3= charArray2.size();
     
-graphics->drawChars(charArray, 0, size2, 0, this->yArray[index], 0);
+graphics->drawChars(charArray, int32_t(0), size2, int32_t(0), this->yArray[index], int32_t(0));
     
-graphics->drawChars(charArray2, 0, size3, size2 *this->defaultStringWidth, this->yArray[index +1], 0);
+graphics->drawChars(charArray2, int32_t(0), size3, size2 *this->defaultStringWidth, this->yArray[index +1], int32_t(0));
     
 }
 

@@ -66,7 +66,7 @@
 #include "MotionGestureInput.h"
 #endif
 
-Object* TrackballMotionGestureFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(TrackballMotionGestureFactory::instance) TrackballMotionGestureFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto TrackballMotionGestureFactory::getInstance() -> TrackballMotionGestureFactory*{
 

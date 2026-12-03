@@ -36,6 +36,8 @@
         
             #include "java/lang/Object.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
 #include <javax/microedition/lcdui/Graphics.h>
@@ -105,7 +107,7 @@ AnimationFrameToImageUtil* AnimationFrameToImageUtil::instance = AnimationFrameT
     
 graphics->translate(tranlateX, tranlateY);
     
-animationInterface->paintXY(graphics, 0, 0);
+animationInterface->paintXY(graphics, int32_t(0), int32_t(0));
     
 graphics->translate( -tranlateX,  -tranlateY);
     
@@ -128,7 +130,7 @@ graphics->translate( -tranlateX,  -tranlateY);
 
     Graphics* graphics = image->getGraphics();;
     
-animationInterface->paintXY(graphics, 0, 0);
+animationInterface->paintXY(graphics, int32_t(0), int32_t(0));
     
 
 

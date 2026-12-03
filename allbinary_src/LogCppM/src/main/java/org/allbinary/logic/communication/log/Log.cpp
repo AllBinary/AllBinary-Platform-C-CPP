@@ -38,6 +38,8 @@
         
             #include "java/lang/Class.h"
         
+            #include "java/lang/Class.h"
+        
 #include <org/allbinary/string/CommonStrings.h>
 
       

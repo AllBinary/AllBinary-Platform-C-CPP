@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -70,7 +72,12 @@ class BasicArrayList;
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if !__has_include("org/allbinary/game/configuration/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
+
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -149,6 +156,9 @@ public: LoadGameForm(CommandListener* commandListener, std::string title, BasicC
 #endif
 #if __has_include(<org/allbinary/util/BasicArrayList.h>)
 #include <org/allbinary/util/BasicArrayList.h>
+#endif
+#if __has_include("org/allbinary/game/configuration/Object.h")
+#include "org/allbinary/game/configuration/Object.h"
 #endif
 
         #endif

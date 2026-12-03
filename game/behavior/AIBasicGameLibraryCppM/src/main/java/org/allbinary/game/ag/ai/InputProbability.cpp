@@ -71,7 +71,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-int32_t InputProbability::INPUT_PROBABILITY = SmallIntegerSingletonFactory::getInstance()->getAt(0);
+decltype(InputProbability::INPUT_PROBABILITY) InputProbability::INPUT_PROBABILITY = SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0));
 
 InputProbability::InputProbability(std::vector<std::vector<int32_t>> likelyhoodIntegerArray, std::vector<int32_t> repeatLikelyhoodIntegerArray, int32_t max, TimeDelayHelper* timeDelayHelper){
 this->likelyhoodIntegerArray= likelyhoodIntegerArray;

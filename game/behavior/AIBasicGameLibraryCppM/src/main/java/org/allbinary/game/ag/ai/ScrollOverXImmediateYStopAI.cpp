@@ -112,7 +112,7 @@ ScrollOverXImmediateYStopAI::ScrollOverXImmediateYStopAI(AllBinaryLayer* ownerLa
                         if(x2 > displayInfo->getLastWidth())
                         
                                     {
-                                    ownerLayerInterface->setPosition(0, y, ownerLayerInterface->getZP());
+                                    ownerLayerInterface->setPosition(int32_t(0), y, ownerLayerInterface->getZP());
     
 
                                     }
@@ -139,7 +139,7 @@ ScrollOverXImmediateYStopAI::ScrollOverXImmediateYStopAI(AllBinaryLayer* ownerLa
                         if(y < 0)
                         
                                     {
-                                    ownerLayerInterface->setPosition(x, 0, ownerLayerInterface->getZP());
+                                    ownerLayerInterface->setPosition(x, int32_t(0), ownerLayerInterface->getZP());
     
 
                                     }

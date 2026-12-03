@@ -62,8 +62,23 @@
 #elif __has_include("VelocityInterface.h")
 #include "VelocityInterface.h"
 #endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#elif __has_include("BasicDecimal.h")
+#include "BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/Direction.h")
+#include "org/allbinary/game/physics/velocity/Direction.h"
+#elif __has_include("Direction.h")
+#include "Direction.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/Angle.h")
+#include "org/allbinary/game/physics/velocity/Angle.h"
+#elif __has_include("Angle.h")
+#include "Angle.h"
+#endif
 
-auto VelocityProperties::NULL_VELOCITY_PROPERTIES_owner() -> VelocityProperties* { static std::unique_ptr<VelocityProperties> value(new VelocityProperties(0, 0)); return value.get(); }
+auto VelocityProperties::NULL_VELOCITY_PROPERTIES_owner() -> VelocityProperties* { static std::unique_ptr<VelocityProperties> value(new VelocityProperties(int32_t(0), int32_t(0))); return value.get(); }
 VelocityProperties* VelocityProperties::NULL_VELOCITY_PROPERTIES = VelocityProperties::NULL_VELOCITY_PROPERTIES_owner();
 
 VelocityProperties::VelocityProperties(int32_t maxForwardVelocity, int32_t maxReverseVelocity){

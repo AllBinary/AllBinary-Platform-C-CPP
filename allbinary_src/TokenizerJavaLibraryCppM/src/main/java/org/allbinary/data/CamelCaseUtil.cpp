@@ -103,7 +103,7 @@ CamelCaseUtil* CamelCaseUtil::instance = CamelCaseUtil::instance_owner();
 
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;
     
-stringBuilder->delete_(0, stringBuilder->length());
+stringBuilder->delete_(int32_t(0), stringBuilder->length());
     
 
     BasicArrayList* list = new BasicArrayListD();;
@@ -133,7 +133,7 @@ word= JavaString::isEmpty(stringValidationUtil, word)
                                 word
                                 :
 
-                            JavaString::valueOf((new StringMaker())->appendchar(Character::toUpperCase(word[0]))->append(JavaString::toLowerCase(JavaString::toLowerCase(JavaString::substring(word, 1)))));;
+                            JavaString::valueOf((new StringMaker())->appendchar(Character::toUpperCase(JavaString::charAt(word, int32_t(0))))->append(JavaString::toLowerCase(JavaString::toLowerCase(JavaString::substring(word, 1)))));
     
 stringBuilder->append(word);
     

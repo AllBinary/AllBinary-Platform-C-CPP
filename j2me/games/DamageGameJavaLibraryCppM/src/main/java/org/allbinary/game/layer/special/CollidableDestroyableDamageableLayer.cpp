@@ -138,7 +138,7 @@
 #include "SpecialGameInputInterface.h"
 #endif
 
-Object* CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil::getInstance()->NULL_OBJECT;
+decltype(CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER) CollidableDestroyableDamageableLayer::NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil::getInstance()->NULL_OBJECT;
 
     auto CollidableDestroyableDamageableLayer::getNullInstance() -> CollidableDestroyableDamageableLayer*{
 

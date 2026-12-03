@@ -162,7 +162,7 @@ GameFeatureFormUtil* GameFeatureFormUtil::instance = GameFeatureFormUtil::instan
 
     Feature* gameFeature = dynamic_cast<Feature*>(list->objectArray[index]);;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(name)->append(ADD_CHOICE)->append(JavaString::valueOf(gameFeature))), this, GET_CHOICE_GROUP);
     
@@ -217,7 +217,7 @@ choiceGroup->append(JavaString::valueOf(gameFeature), NullImage::NULL_IMAGE);
         {
 name= JavaBoxes::unbox<std::string>(objectArray[index]);
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(ADDING_CHOICE_GROUP)->append(name)), this, ADD_CHOICE_GROUP);
     

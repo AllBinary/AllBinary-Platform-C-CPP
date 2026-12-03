@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 #include <org/allbinary/game/layer/RTSPlayerLayerInterface.h>
@@ -106,6 +108,11 @@
 #include "org/allbinary/game/input/form/UnitRTSFormInput.h"
 #elif __has_include("UnitRTSFormInput.h")
 #include "UnitRTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/Object.h")
+#include "org/allbinary/game/input/form/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

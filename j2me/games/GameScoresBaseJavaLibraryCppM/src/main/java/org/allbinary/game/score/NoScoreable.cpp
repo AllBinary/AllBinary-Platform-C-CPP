@@ -72,7 +72,7 @@ NoScoreable* NoScoreable::SINGLETON = NoScoreable::SINGLETON_owner();
 }
 
 
-NoScoreable::NoScoreable() : Scoreable(0){
+NoScoreable::NoScoreable() : Scoreable(int32_t(0)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

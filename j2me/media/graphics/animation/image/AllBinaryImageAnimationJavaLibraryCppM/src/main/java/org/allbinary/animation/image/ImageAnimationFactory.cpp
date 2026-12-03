@@ -95,7 +95,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new ImageAnimationFactory(image, image->getWidth(), image->getHeight(), 0, 0, AnimationBehaviorFactory::getInstance());
+                        return new ImageAnimationFactory(image, image->getWidth(), image->getHeight(), int32_t(0), int32_t(0), AnimationBehaviorFactory::getInstance());
 }
 
 

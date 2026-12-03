@@ -115,7 +115,7 @@
 #include "IMAGE_CACHE.h"
 #endif
 
-std::vector<ABCustomItem*> UnitItemArrayFactory::ITEMS = CustomItemUtil::getInstance()->CUSTOM_ITEM_ARRAY;
+decltype(UnitItemArrayFactory::ITEMS) UnitItemArrayFactory::ITEMS = CustomItemUtil::getInstance()->CUSTOM_ITEM_ARRAY;
 
 UnitItemArrayFactory::UnitItemArrayFactory(std::vector<BasicGameResources*> resources) : commonSeps(CommonSeps::getInstance()), basicColor(BasicColorFactory::getInstance()->WHITE){
 this->resources= resources;

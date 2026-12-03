@@ -61,7 +61,7 @@
 
 NoShakeAnimationListener::NoShakeAnimationListener() {
         }
-        ShakeAnimationListener* NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER = new NoShakeAnimationListener();
+        decltype(NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER) NoShakeAnimationListener::NO_SHAKE_ANIMATION_LISTENER = new NoShakeAnimationListener();
 
 
 

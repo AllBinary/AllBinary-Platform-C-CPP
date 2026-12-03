@@ -97,7 +97,7 @@ this->allowOnEmpty= allowOnEmpty;
     std::string string = this->textFieldItem->getString();;
     
 
-    int32_t textLength = string.size();;
+    int32_t textLength = JavaString::length(string);;
     
 
                         if((textLength == 0 && this->allowOnEmpty) || textLength > this->min && textLength < this->max)
@@ -146,7 +146,7 @@ this->allowOnEmpty= allowOnEmpty;
     std::string string = this->textFieldItem->getString();;
     
 
-    int32_t textLength = string.size();;
+    int32_t textLength = JavaString::length(string);;
     
 
                         if(textLength > this->min && textLength < this->max)
@@ -160,7 +160,7 @@ this->allowOnEmpty= allowOnEmpty;
     std::string label = this->textFieldItem->getLabel();;
     
 
-    std::string name = JavaString::substring(label, 0, label.size() -2);;
+    std::string name = JavaString::substring(label, int32_t(0), JavaString::length(label) -2);;
     
 
                         if(textLength < this->min)

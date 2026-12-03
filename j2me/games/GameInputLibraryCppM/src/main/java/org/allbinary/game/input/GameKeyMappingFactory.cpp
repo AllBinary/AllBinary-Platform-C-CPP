@@ -75,7 +75,7 @@
 #include "GameKeyFactory.h"
 #endif
 
-Object* GameKeyMappingFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(GameKeyMappingFactory::instance) GameKeyMappingFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto GameKeyMappingFactory::getInstance() -> GameKeyMappingFactory*{
 

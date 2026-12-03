@@ -106,10 +106,10 @@ this->weaponLayerCircularStaticPool= weaponLayerCircularStaticPool;
             
     auto ArcedMultiBeamWeaponPart::processScore(AllBinaryLayerManager* allbinaryLayerManager, int16_t angle, int16_t otherAngle, WeaponProperties* weaponProperties, ScoreableInterface* scoreableInterface) -> void{
 
-    int16_t increment = ((this->total -1) /this->TOTAL_ANGLE);;
+    int16_t increment = static_cast<int16_t>(((this->total -1) /this->TOTAL_ANGLE));;
     
 
-    int16_t minAngle = (angle -((increment *this->total)>>1));;
+    int16_t minAngle = static_cast<int16_t>((angle -((increment *this->total)>>1)));;
     
 
     int32_t next = 0;;
@@ -124,7 +124,7 @@ this->weaponLayerCircularStaticPool= weaponLayerCircularStaticPool;
                         for (
     int32_t index = 0;index < this->total; index++)
         {
-weaponLayer= this->weaponLayerCircularStaticPool->getInstanceWeaponLayer(this->getOwnerLayerInterface(), this->relativeRelationship->getX(), this->relativeRelationship->getY(), 0, static_cast<int32_t>((minAngle +increment)), static_cast<int32_t>(otherAngle), weaponProperties, scoreableInterface);
+weaponLayer= this->weaponLayerCircularStaticPool->getInstanceWeaponLayer(this->getOwnerLayerInterface(), this->relativeRelationship->getX(), this->relativeRelationship->getY(), int32_t(0), static_cast<int32_t>((minAngle +increment)), static_cast<int32_t>(otherAngle), weaponProperties, scoreableInterface);
     
 allbinaryLayerManager->append(weaponLayer);
     

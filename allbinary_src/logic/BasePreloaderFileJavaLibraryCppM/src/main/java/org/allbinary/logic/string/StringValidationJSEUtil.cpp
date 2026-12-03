@@ -64,7 +64,7 @@ StringValidationJSEUtil::StringValidationJSEUtil(){
 
     auto StringValidationJSEUtil::isBlank(std::string string) -> bool{
 
-    int32_t len = string.size();;
+    int32_t len = JavaString::length(string);;
     
 
 
@@ -74,7 +74,7 @@ StringValidationJSEUtil::StringValidationJSEUtil(){
     int32_t i = 0;i < len; i++)
         {
 
-    char c = string[i];;
+    char c = JavaString::charAt(string, i);;
     
 
                         if(Character::isWhitespace(c) == false)

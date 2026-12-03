@@ -117,9 +117,9 @@ this->upgradableRTSLayerHudPaintable= upgradableRTSLayerHudPaintable;
 
 
     auto RTSLayerCompositePaintable::paint(Graphics* graphics) -> void{
-graphics->drawString(this->getDownGradeCost(), this->upgradableRTSLayerHudPaintable->textX, this->upgradableRTSLayerHudPaintable->costY1, 0);
+graphics->drawString(this->getDownGradeCost(), this->upgradableRTSLayerHudPaintable->textX, this->upgradableRTSLayerHudPaintable->costY1, int32_t(0));
     
-graphics->drawString(this->getUpgradeCost(), this->upgradableRTSLayerHudPaintable->textX, this->upgradableRTSLayerHudPaintable->costY, 0);
+graphics->drawString(this->getUpgradeCost(), this->upgradableRTSLayerHudPaintable->textX, this->upgradableRTSLayerHudPaintable->costY, int32_t(0));
     
 }
 

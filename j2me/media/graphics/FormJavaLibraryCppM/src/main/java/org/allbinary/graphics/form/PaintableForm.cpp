@@ -87,14 +87,14 @@
 #include "FormType.h"
 #endif
 
-Object* PaintableForm::NULL_PAINTABLE_FORM = NullUtil::getInstance()->NULL_OBJECT;
+decltype(PaintableForm::NULL_PAINTABLE_FORM) PaintableForm::NULL_PAINTABLE_FORM = NullUtil::getInstance()->NULL_OBJECT;
 
     auto PaintableForm::getNullPaintableForm() -> PaintableForm*{
 
                         if(PaintableForm::NULL_PAINTABLE_FORM == NullUtil::getInstance()->NULL_OBJECT)
                         
                                     {
-                                    PaintableForm::NULL_PAINTABLE_FORM= new PaintableForm(StringUtil::getInstance()->EMPTY_STRING, {}, BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE);
+                                    PaintableForm::NULL_PAINTABLE_FORM= new PaintableForm(StringUtil::getInstance()->EMPTY_STRING, std::vector<ABCustomItem*>{}, BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE);
     
 
                                     }
@@ -116,7 +116,7 @@ PaintableForm::PaintableForm(std::string title, std::vector<ABCustomItem*> items
 
                             //For kotlin this is before the body of the constructor.
                     
-this->setSelectedIndex(0);
+this->setSelectedIndex(int32_t(0));
     
 }
 

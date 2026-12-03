@@ -87,7 +87,7 @@
 #include "Animation.h"
 #endif
 
-std::vector<IndexedAnimation*> NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_ARRAY = {};
+decltype(NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_ARRAY) NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_ARRAY = {};
 auto NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_FACTORY_owner() -> NullIndexedAnimationFactory* { static std::unique_ptr<NullIndexedAnimationFactory> value(new NullIndexedAnimationFactory()); return value.get(); }
 NullIndexedAnimationFactory* NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_FACTORY = NullIndexedAnimationFactory::NULL_INDEXED_ANIMATION_FACTORY_owner();
 

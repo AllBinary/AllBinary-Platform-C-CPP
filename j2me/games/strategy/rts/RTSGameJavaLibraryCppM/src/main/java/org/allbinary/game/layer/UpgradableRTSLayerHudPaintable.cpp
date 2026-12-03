@@ -215,9 +215,9 @@ SelectionHudPaintable::paint(graphics);
     
 this->rtsLayerCompositePaintableLateInit->paint(graphics);
     
-graphics->drawChars(this->percentCompleteArray, 0, this->currentTotalDigits, this->imageX +this->percentCompleteX, this->costY, 0);
+graphics->drawChars(this->percentCompleteArray, int32_t(0), this->currentTotalDigits, this->imageX +this->percentCompleteX, this->costY, int32_t(0));
     
-graphics->drawString(this->PERCENT, this->percentCompleteX2, this->costY, 0);
+graphics->drawString(this->PERCENT, this->percentCompleteX2, this->costY, int32_t(0));
     
 this->getAnimationInterface()->paintXY(graphics, this->imageX, this->y);
     

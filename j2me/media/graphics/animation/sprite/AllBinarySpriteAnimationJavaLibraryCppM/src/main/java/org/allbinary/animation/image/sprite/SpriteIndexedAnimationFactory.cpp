@@ -118,7 +118,7 @@
             
     auto SpriteIndexedAnimationFactory::createCWH(Image* image, std::vector<BasicColor*> basicColorArray, int32_t width, int32_t height, AnimationBehaviorFactory* animationBehaviorFactory) -> SpriteIndexedAnimationFactory*{
 
-    SpriteIndexedAnimationFactory* spriteIndexedAnimationFactory = new SpriteIndexedAnimationFactory(image, basicColorArray, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);;
+    SpriteIndexedAnimationFactory* spriteIndexedAnimationFactory = new SpriteIndexedAnimationFactory(image, basicColorArray, PrimitiveIntUtil::getArrayInstance(), width, height, int32_t(0), int32_t(0), animationBehaviorFactory);;
     
 spriteIndexedAnimationFactory->initHWH();
     
@@ -141,7 +141,7 @@ spriteIndexedAnimationFactory->initHWH();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new SpriteIndexedAnimationFactory(image, BasicColorUtil::getInstance()->ZERO_ARRAY, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+                        return new SpriteIndexedAnimationFactory(image, BasicColorUtil::getInstance()->ZERO_ARRAY, PrimitiveIntUtil::getArrayInstance(), width, height, int32_t(0), int32_t(0), animationBehaviorFactory);
 }
 
 
@@ -217,7 +217,7 @@ this->animationFactoryInitializationVisitor->dy=  -(this->animationFactoryInitia
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->getInstance(0);;
+                        return this->getInstance(int32_t(0));;
 }
 
 

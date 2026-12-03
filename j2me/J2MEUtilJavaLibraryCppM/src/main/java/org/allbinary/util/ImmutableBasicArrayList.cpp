@@ -28,6 +28,8 @@
         #include "org/allbinary/util/ImmutableBasicArrayList.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -64,6 +66,11 @@
 #include "org/allbinary/util/BasicArrayListS.h"
 #elif __has_include("BasicArrayListS.h")
 #include "BasicArrayListS.h"
+#endif
+#if __has_include("org/allbinary/util/Object.h")
+#include "org/allbinary/util/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

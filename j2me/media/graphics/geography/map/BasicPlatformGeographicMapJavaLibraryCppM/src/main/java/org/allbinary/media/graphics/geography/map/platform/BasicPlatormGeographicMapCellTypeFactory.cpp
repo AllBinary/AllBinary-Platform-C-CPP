@@ -90,7 +90,7 @@ this->logUtil->putF(commonStrings->START, this, commonStrings->INIT);
     
 this->maxTileId= maxTileId;
     
-new GeographicMapCellType(0, 0);
+new GeographicMapCellType(int32_t(0), int32_t(0));
     
 
     BasicPlatormGeographicMapCellType* BLOCK_CELL_TYPE = BasicPlatormGeographicMapCellType::createType(1);;
@@ -168,9 +168,9 @@ this->JUMP_THRU_CELL_TYPE= JUMP_THRU_CELL_TYPE;
     
 this->LADDER_CELL_TYPE= LADDER_CELL_TYPE;
     
-new GeographicMapCellType(this->maxTileId -1, 0);
+new GeographicMapCellType(this->maxTileId -1, int32_t(0));
     
-new GeographicMapCellType(this->maxTileId -2, 0);
+new GeographicMapCellType(this->maxTileId -2, int32_t(0));
     
 }
 

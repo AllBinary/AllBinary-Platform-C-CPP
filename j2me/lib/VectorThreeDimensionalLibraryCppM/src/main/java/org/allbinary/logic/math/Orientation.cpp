@@ -63,9 +63,9 @@
 #include "BasicDecimal.h"
 #endif
 
-auto Orientation::NONE_owner() -> Orientation* { static std::unique_ptr<Orientation> value(new Orientation(0, 0, 0)); return value.get(); }
+auto Orientation::NONE_owner() -> Orientation* { static std::unique_ptr<Orientation> value(new Orientation(int32_t(0), int32_t(0), int32_t(0))); return value.get(); }
 Orientation* Orientation::NONE = Orientation::NONE_owner();
-auto Orientation::SINGLETON_owner() -> Orientation* { static std::unique_ptr<Orientation> value(new Orientation(0, 0, 0)); return value.get(); }
+auto Orientation::SINGLETON_owner() -> Orientation* { static std::unique_ptr<Orientation> value(new Orientation(int32_t(0), int32_t(0), int32_t(0))); return value.get(); }
 Orientation* Orientation::SINGLETON = Orientation::SINGLETON_owner();
 
     auto Orientation::getInstance(int32_t yaw, int32_t pitch, int32_t roll) -> Orientation*{
@@ -85,7 +85,7 @@ Orientation::SINGLETON->roll->setint(roll);
 }
 
 
-Orientation::Orientation(int32_t yaw, int32_t pitch, int32_t roll) : yaw(new BasicDecimal(0)), pitch(new BasicDecimal(0)), roll(new BasicDecimal(0)){
+Orientation::Orientation(int32_t yaw, int32_t pitch, int32_t roll) : yaw(new BasicDecimal(int32_t(0))), pitch(new BasicDecimal(int32_t(0))), roll(new BasicDecimal(int32_t(0))){
 this->yaw->setint(yaw);
     
 this->pitch->setint(pitch);

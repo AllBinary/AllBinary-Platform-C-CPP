@@ -114,7 +114,7 @@ CustomTextBox::CustomTextBox(CommandListener* cmdListener, std::string label, st
     StringUtil* stringUtil = StringUtil::getInstance();;
     
 
-    ABTextFieldItem* textFieldItem = new ABTextFieldItem(this, new TextItemVisitor(), stringUtil->EMPTY_STRING, stringUtil->EMPTY_STRING, maxSize, 0, stringUtil->EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor);;
+    ABTextFieldItem* textFieldItem = new ABTextFieldItem(this, new TextItemVisitor(), stringUtil->EMPTY_STRING, stringUtil->EMPTY_STRING, maxSize, int32_t(0), stringUtil->EMPTY_STRING, font, backgroundBasicColor, foregroundBasicColor);;
     
 textFieldItem->setString(text);
     
@@ -138,19 +138,19 @@ this->keyPressedByDevice(keyCode, deviceId);
 
 
     auto CustomTextBox::keyPressed(int32_t keyCode) -> void{
-this->keyPressedByDevice(keyCode, 0);
+this->keyPressedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto CustomTextBox::keyReleased(int32_t keyCode) -> void{
-this->keyReleasedByDevice(keyCode, 0);
+this->keyReleasedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto CustomTextBox::keyRepeated(int32_t keyCode) -> void{
-this->keyRepeatedByDevice(keyCode, 0);
+this->keyRepeatedByDevice(keyCode, int32_t(0));
     
 }
 
@@ -199,7 +199,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
     auto CustomTextBox::paint(Graphics* graphics) -> void{
 graphics->setColor(this->backgroundColor);
     
-graphics->fillRect(0, 0, this->displayInfo->getLastWidth(), this->displayInfo->getLastHeight());
+graphics->fillRect(int32_t(0), int32_t(0), this->displayInfo->getLastWidth(), this->displayInfo->getLastHeight());
     
 graphics->setColor(this->foregroundColor);
     
@@ -207,7 +207,7 @@ graphics->setColor(this->foregroundColor);
                         if(!J2MEUtil::isJ2ME())
                         
                                     {
-                                    graphics->drawString(this->getTitle(), 8, 1, 0);
+                                    graphics->drawString(this->getTitle(), 8, 1, int32_t(0));
     
 
                                     }

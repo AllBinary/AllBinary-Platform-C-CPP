@@ -94,7 +94,7 @@
 #include "HealthResources.h"
 #endif
 
-PickedUpLayerInterfaceFactoryInterface* HealPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
+decltype(HealPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface) HealPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
                 //@Throws(Exception.constructor)
             
@@ -104,7 +104,7 @@ HealPickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface= new H
 }
 
 
-HealPickedUpLayerInterfaceFactory::HealPickedUpLayerInterfaceFactory() : PickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->HEAL, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(HealthResources::getInstance()->RESOURCE)->getInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(HealthResources::getInstance()->RESOURCE)->getInstance(0)), pool(new HealLayerCircularStaticPool(new HealLayerFactory(), 1)){
+HealPickedUpLayerInterfaceFactory::HealPickedUpLayerInterfaceFactory() : PickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->HEAL, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(HealthResources::getInstance()->RESOURCE)->getInstance(int32_t(0)), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(HealthResources::getInstance()->RESOURCE)->getInstance(int32_t(0))), pool(new HealLayerCircularStaticPool(new HealLayerFactory(), 1)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

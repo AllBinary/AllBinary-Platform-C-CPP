@@ -144,13 +144,13 @@ BuildingInfoHudPaintable::BuildingInfoHudPaintable() : logUtil(LogUtil::getInsta
 
     int32_t y = this->y;;
     
-productivityHud= new BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, 0, true);
+productivityHud= new BuildingNumberHud("Productivity:", 999, basicHudFactory, basicColor, textX, y, 1, int32_t(0), true);
     
-efficiencyHud= new BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, 0, false);
+efficiencyHud= new BuildingNumberHud("Efficiency:", 999, basicHudFactory, basicColor, textX, y, 2, int32_t(0), false);
     
-healthHud= new BuildingNumberHud(this->HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, 0, true);
+healthHud= new BuildingNumberHud(this->HEALTH, 99999, basicHudFactory, basicColor, textX, y, 3, int32_t(0), true);
     
-maxHealthHud= new BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, this->HEALTH.size() +1, false);
+maxHealthHud= new BuildingNumberHud("/ ", 99999, basicHudFactory, basicColor, textX, y, 3, JavaString::length(this->HEALTH) +1, false);
     
 
                 //: 
@@ -174,7 +174,7 @@ this->maxHealthHud= maxHealthHud;
 }
 
 
-BuildingInfoHudPaintable::BuildingNumberHud::BuildingNumberHud(std::string label, int32_t maximum, BasicHudFactory* basicHudFactory, BasicColor* basicColor, int32_t baseTextX, int32_t baseY, int32_t row, int32_t prefixLength, bool positionBeforeMeasurement) : NumberStringHud(label, maximum, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, 0, basicColor){
+BuildingInfoHudPaintable::BuildingNumberHud::BuildingNumberHud(std::string label, int32_t maximum, BasicHudFactory* basicHudFactory, BasicColor* basicColor, int32_t baseTextX, int32_t baseY, int32_t row, int32_t prefixLength, bool positionBeforeMeasurement) : NumberStringHud(label, maximum, basicHudFactory->ABSOLUTE, basicHudFactory->HORIZONTAL, int32_t(0), basicColor){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -228,7 +228,7 @@ this->updateMaxHeight= this->baseY +this->row *font->getHeight();
     Font* font = graphics->getFont();;
     
 
-    int32_t totalLength = this->HEALTH.size() +MathUtil::getInstance()->getTotalDigits(this->currentHealth);;
+    int32_t totalLength = JavaString::length(this->HEALTH) +MathUtil::getInstance()->getTotalDigits(this->currentHealth);;
     
 this->maxHealthHud->setX(this->textX +MyFontProcessor::defaultStringWidth(font, totalLength));
     

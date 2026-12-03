@@ -28,11 +28,15 @@
         #include "org/allbinary/game/configuration/SaveGameForm.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -77,8 +81,13 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
-CommandForm* SaveGameForm::FORM = CommandForm::getNullCommandForm();
+        #if __has_include("org/allbinary/game/configuration/Object.h")
+#include "org/allbinary/game/configuration/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
+
+decltype(SaveGameForm::FORM) SaveGameForm::FORM = CommandForm::getNullCommandForm();
 
                 //@Throws(Exception.constructor)
             

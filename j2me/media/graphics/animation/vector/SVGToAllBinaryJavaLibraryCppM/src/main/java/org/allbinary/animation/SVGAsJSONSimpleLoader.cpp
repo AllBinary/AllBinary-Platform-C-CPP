@@ -355,10 +355,10 @@ this->addSeparator(pointVector);
             
     auto SVGAsJSONSimpleLoader::addRectangle(BasicArrayList* pointVector, JSONObject* rectangle) -> void{
 
-    int32_t x = this->readInt(rectangle, KEY_X, 0);;
+    int32_t x = this->readInt(rectangle, KEY_X, int32_t(0));;
     
 
-    int32_t y = this->readInt(rectangle, KEY_Y, 0);;
+    int32_t y = this->readInt(rectangle, KEY_Y, int32_t(0));;
     
 
     int32_t width = this->readInt(rectangle, graphicsStrings->WIDTH);;
@@ -553,11 +553,7 @@ e.printStackTrace();
     int32_t index = 0;index < pointVector->size(); index++)
         {
 
-    std::vector<int32_t> point = JavaBoxes::unbox<std::vector<int32_t>>(
-                        //Otherwise - castExpression - ArrayType - INT
-pointVector->get(index)
-                        //Otherwise - castExpression - ArrayType - INT
-);;
+    std::vector<int32_t> point = JavaBoxes::unbox<std::vector<int32_t>>(pointVector->get(index));;
     
 points[index]= point;
     

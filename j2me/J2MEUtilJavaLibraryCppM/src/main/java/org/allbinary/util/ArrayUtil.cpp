@@ -26,6 +26,8 @@
         
             #include "java/lang/Class.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/System.h"
         
 #include <jsinterop/annotations/JsType.h>
@@ -97,7 +99,7 @@ ArrayUtil* ArrayUtil::instance = ArrayUtil::instance_owner();
 
     std::vector<Object*> copy = std::vector<Object*>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -113,7 +115,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<int8_t> copy = std::vector<int8_t>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -129,7 +131,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<int16_t> copy = std::vector<int16_t>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -145,7 +147,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<int32_t> copy = std::vector<int32_t>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -161,7 +163,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<int64_t> copy = std::vector<int64_t>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -177,7 +179,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<char> copy = std::vector<char>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -193,7 +195,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<float> copy = std::vector<float>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -209,7 +211,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<double> copy = std::vector<double>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 
@@ -225,7 +227,7 @@ System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newL
 
     std::vector<bool> copy = std::vector<bool>(newLength);;
     
-System.arraycopy(original, 0, copy, 0, this->mathUtil->min(original.size(), newLength));
+System.arraycopy(original, int32_t(0), copy, int32_t(0), this->mathUtil->min(original.size(), newLength));
     
 
 

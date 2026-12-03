@@ -115,7 +115,7 @@ VisibleCellPositionsSingleton* VisibleCellPositionsSingleton::instance = Visible
 }
 
 
-VisibleCellPositionsSingleton::VisibleCellPositionsSingleton() : stationaryVisibleCellPositions(NullUtil::getInstance()->NULL_SHORT_ARRAY_ARRAY), visibleCellPositions(NullUtil::getInstance()->NULL_SHORT_ARRAY_ARRAY), currentlyVisibleCellPositions(NullUtil::getInstance()->NULL_SHORT_ARRAY_ARRAY), ALL_VISIBLE_TILEDLAYER(new SimpleTiledLayer(0, 0, 0, 0)), simpleTiledLayer(this->ALL_VISIBLE_TILEDLAYER), paintSimpleTiledLayer(this->ALL_VISIBLE_TILEDLAYER){
+VisibleCellPositionsSingleton::VisibleCellPositionsSingleton() : stationaryVisibleCellPositions(NullUtil::getInstance()->NULL_SHORT_ARRAY_ARRAY), visibleCellPositions(NullUtil::getInstance()->NULL_SHORT_ARRAY_ARRAY), currentlyVisibleCellPositions(NullUtil::getInstance()->NULL_SHORT_ARRAY_ARRAY), ALL_VISIBLE_TILEDLAYER(new SimpleTiledLayer(int32_t(0), int32_t(0), int32_t(0), int32_t(0))), simpleTiledLayer(this->ALL_VISIBLE_TILEDLAYER), paintSimpleTiledLayer(this->ALL_VISIBLE_TILEDLAYER){
 LocalPlayerBuildingEventHandler::getInstance()->addListenerInterface(this);
     
 ScrollMapEventHandler::getInstance()->addListenerInterface(this);
@@ -227,7 +227,7 @@ this->visibleCellPositions= temp;
 
         
                         for (
-    int32_t index2 = this->visibleCellPositions[0].size() -1;index2 >= 0; index2--)
+    int32_t index2 = this->visibleCellPositions[0].length -1;index2 >= 0; index2--)
         {
 this->visibleCellPositions[index][index2]= this->stationaryVisibleCellPositions[index][index2];
     

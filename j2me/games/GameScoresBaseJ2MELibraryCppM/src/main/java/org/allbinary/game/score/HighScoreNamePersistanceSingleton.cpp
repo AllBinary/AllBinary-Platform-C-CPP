@@ -414,7 +414,7 @@ outputStream->writeUTF(name);
 
     std::vector<int8_t> savedGameBytes = byteArrayOutputStream->toByteArray();;
     
-recordStore->addRecord(savedGameBytes, 0, savedGameBytes.size());
+recordStore->addRecord(savedGameBytes, int32_t(0), savedGameBytes.size());
     
 this->name= name;
     

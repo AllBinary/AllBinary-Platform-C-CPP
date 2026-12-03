@@ -72,7 +72,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new GameKeyEvent(anyType, sourceId, 0, 0, key, false);
+                        return new GameKeyEvent(anyType, sourceId, int32_t(0), int32_t(0), key, false);
 }
 
 auto GameKeyEvent::NONE_owner() -> GameKeyEvent* { static std::unique_ptr<GameKeyEvent> value(new GameKeyEvent(NullUtil::getInstance()->NULL_OBJECT,  -1,  -1,  -1,  -1, false)); return value.get(); }

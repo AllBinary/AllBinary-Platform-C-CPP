@@ -69,7 +69,7 @@ this->value= value;
 
 
     auto StringLocationPaintable::paintXY(Graphics* graphics, int32_t x, int32_t y) -> void{
-graphics->drawString(this->value, x, y, 0);
+graphics->drawString(this->value, x, y, int32_t(0));
     
 }
 

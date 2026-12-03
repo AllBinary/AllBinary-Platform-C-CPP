@@ -583,7 +583,7 @@ this->logUtil->putF(this->commonStrings->START, this, START_APP);
     Object* gameCanvasRunnableInterface = this->allbinaryGameCanvasRunnableInterface;;
     
 
-                        if((dynamic_cast<const void*>(gameCanvasRunnableInterface) == dynamic_cast<const void*>(NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)))
+                        if(gameCanvasRunnableInterface == NullGameCanvasRunnable::NULL_GAME_CANVAS_RUNNABLE)
                         
                                     {
                                     this->gameMidletStateFactory->setCurrentGameState(this->gameStateFactory->NO_GAME_STATE);
@@ -796,7 +796,7 @@ this->gameMidletStateFactory->setCurrentGameState(this->gameStateFactory->PLAYIN
     BasicArrayList* list = LockableFeatureFactory::getInstance()->getList();;
     
 
-    LockableFeature* lockableFeature = dynamic_cast<LockableFeature*>(list->get(0));;
+    LockableFeature* lockableFeature = dynamic_cast<LockableFeature*>(list->get(int32_t(0)));;
     
 
                         if(list->size() > 0 && !inApplicationPurchaseFactory->isPurchased(lockableFeature))

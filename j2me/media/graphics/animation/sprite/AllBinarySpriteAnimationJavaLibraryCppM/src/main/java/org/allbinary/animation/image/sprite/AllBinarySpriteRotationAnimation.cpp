@@ -80,7 +80,7 @@
 #endif
 
 
-AllBinarySpriteRotationAnimation::AllBinarySpriteRotationAnimation(Sprite* sprite, Image* image, AnimationBehavior* animationBehavior) : HackRotationSpriteIndexedAnimation(sprite, image, AngleInfo::getInstance((AngleFactory::getInstance()->TOTAL_ANGLE /sprite->getRawFrameCount())), animationBehavior){
+AllBinarySpriteRotationAnimation::AllBinarySpriteRotationAnimation(Sprite* sprite, Image* image, AnimationBehavior* animationBehavior) : HackRotationSpriteIndexedAnimation(sprite, image, AngleInfo::getInstance(static_cast<int16_t>((AngleFactory::getInstance()->TOTAL_ANGLE /sprite->getRawFrameCount()))), animationBehavior){
 
                         //super/this constructor call is in the constructor initializer list.
                     

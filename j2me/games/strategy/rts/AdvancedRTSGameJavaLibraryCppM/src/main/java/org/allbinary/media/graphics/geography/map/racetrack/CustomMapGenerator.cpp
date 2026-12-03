@@ -103,7 +103,7 @@ this->geographicMapCellTypeFactory= this->raceTrackGeographicMap->getGeographicM
 this->customMapArray= std::vector<std::vector<int32_t>>(mapArray.size(), std::vector<int32_t>(size2));
     
 
-                        if(mapArray.size() != this->customMapArray.size() || mapArray[0].size() != this->customMapArray[0].size())
+                        if(mapArray.size() != this->customMapArray.size() || mapArray[0].size() != this->customMapArray[0].length)
                         
                                     {
                                     

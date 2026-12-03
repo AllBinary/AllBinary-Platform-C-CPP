@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/RuntimeException.h"
         
@@ -63,6 +67,11 @@ class StringUtil;
 #include "TextChangeListener.h"
 #else
 class TextChangeListener;
+#endif
+#if !__has_include("org/allbinary/animation/text/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -133,6 +142,9 @@ public: CustomTextAnimation(std::string text, int32_t fontSize, AnimationBehavio
 #endif
 #if __has_include("org/allbinary/animation/text/TextChangeListener.h")
 #include "org/allbinary/animation/text/TextChangeListener.h"
+#endif
+#if __has_include("org/allbinary/animation/text/Object.h")
+#include "org/allbinary/animation/text/Object.h"
 #endif
 
         #endif

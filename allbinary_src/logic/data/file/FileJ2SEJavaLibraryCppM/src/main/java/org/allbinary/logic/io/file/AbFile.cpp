@@ -88,7 +88,7 @@
 #include "AbFileInterface.h"
 #endif
 
-AbFile* AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInstance()->EMPTY_STRING);
+decltype(AbFile::NULL_FILE) AbFile::NULL_FILE = AbFile::createAbFileFromRawPath(StringUtil::getInstance()->EMPTY_STRING);
 
                 //@Throws(Exception.constructor)
             

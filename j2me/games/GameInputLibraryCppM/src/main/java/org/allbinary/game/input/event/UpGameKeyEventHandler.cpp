@@ -68,7 +68,7 @@
 
 auto UpGameKeyEventHandler::instance_owner() -> UpGameKeyEventHandler* { static std::unique_ptr<UpGameKeyEventHandler> value(new UpGameKeyEventHandler()); return value.get(); }
 UpGameKeyEventHandler* UpGameKeyEventHandler::instance = UpGameKeyEventHandler::instance_owner();
-std::vector<UpGameKeyEventHandlerBase*> UpGameKeyEventHandler::instanceArray = 
+decltype(UpGameKeyEventHandler::instanceArray) UpGameKeyEventHandler::instanceArray = 
                                                         {
                                                             new UpGameKeyEventHandlerBase(),new UpGameKeyEventHandlerBase(),new UpGameKeyEventHandlerBase(),new UpGameKeyEventHandlerBase(),new UpGameKeyEventHandlerBase(),new UpGameKeyEventHandlerBase()
                                                         };

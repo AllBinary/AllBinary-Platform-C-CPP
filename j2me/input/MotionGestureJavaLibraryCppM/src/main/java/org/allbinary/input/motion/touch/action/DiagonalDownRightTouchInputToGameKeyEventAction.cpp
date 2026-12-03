@@ -67,7 +67,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* DiagonalDownRightTouchInputToGameKeyEventAction::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(DiagonalDownRightTouchInputToGameKeyEventAction::instance) DiagonalDownRightTouchInputToGameKeyEventAction::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto DiagonalDownRightTouchInputToGameKeyEventAction::getInstance() -> GameKeyCompleteMotionGestureInputEvent*{
 

@@ -110,7 +110,7 @@
 #endif
 
 
-VectorToImageArrayRotationAnimationFactory::VectorToImageArrayRotationAnimationFactory(VectorInfo* vectorInfo, BasicColor* basicColor, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(AnimationFrameToImageUtil::getInstance()->getInstanceTranslate(vectorInfo->getWidth(), vectorInfo->getHeight(), VectorAnimation::createVectorAnimation(vectorInfo->getPoints(), basicColor, animationBehaviorFactory->getOrCreateInstance())), PrimitiveIntUtil::getArrayInstance(), 0, 0, 0, 0, animationBehaviorFactory), imageArray(NullImage::NULL_IMAGE_ARRAY){
+VectorToImageArrayRotationAnimationFactory::VectorToImageArrayRotationAnimationFactory(VectorInfo* vectorInfo, BasicColor* basicColor, AnimationBehaviorFactory* animationBehaviorFactory) : BaseImageAnimationFactory(AnimationFrameToImageUtil::getInstance()->getInstanceTranslate(vectorInfo->getWidth(), vectorInfo->getHeight(), VectorAnimation::createVectorAnimation(vectorInfo->getPoints(), basicColor, animationBehaviorFactory->getOrCreateInstance())), PrimitiveIntUtil::getArrayInstance(), int32_t(0), int32_t(0), int32_t(0), int32_t(0), animationBehaviorFactory), imageArray(NullImage::NULL_IMAGE_ARRAY){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -148,7 +148,7 @@ this->imageArray= ImageToRotationImageArrayUtil::getInstance()->generate(this->g
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new AdjustedImageArrayRotationAnimation(this->imageArray, AngleInfo::getInstance(this->getAngleIncrement()), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
+                        return new AdjustedImageArrayRotationAnimation(this->imageArray, AngleInfo::getInstance(static_cast<int16_t>(this->getAngleIncrement())), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationFactoryInitializationVisitor->dx, this->animationFactoryInitializationVisitor->dy, this->animationBehaviorFactory->getOrCreateInstance());
 
                                     }
                                 
@@ -159,7 +159,7 @@ this->imageArray= ImageToRotationImageArrayUtil::getInstance()->generate(this->g
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return AdjustedImageArrayRotationAnimation::createAnimation(this->imageArray, AngleInfo::getInstance(this->angleIncrement), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationBehaviorFactory->getOrCreateInstance());;
+                        return AdjustedImageArrayRotationAnimation::createAnimation(this->imageArray, AngleInfo::getInstance(static_cast<int16_t>(this->angleIncrement)), static_cast<int32_t>(AngleFactory::getInstance()->TOTAL_ANGLE), this->animationBehaviorFactory->getOrCreateInstance());;
 
                         }
                             

@@ -38,6 +38,8 @@
         
             #include "java/lang/ClassLoader.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/Integer.h"
@@ -81,7 +83,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         //J2SE - J2ME
-Object* ResourceUtil::classLoader = NullUtil::getInstance()->NULL_OBJECT;
+decltype(ResourceUtil::classLoader) ResourceUtil::classLoader = NullUtil::getInstance()->NULL_OBJECT;
 auto ResourceUtil::instance_owner() -> ResourceUtil* { static std::unique_ptr<ResourceUtil> value(new ResourceUtil()); return value.get(); }
 ResourceUtil* ResourceUtil::instance = ResourceUtil::instance_owner();
 

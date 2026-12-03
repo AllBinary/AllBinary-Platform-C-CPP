@@ -36,6 +36,8 @@
         
             #include "java/lang/Object.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/Integer.h"
@@ -166,7 +168,7 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                                 )
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 resourcePath= JavaString::valueOf(stringMaker->append("/")->append(RES)->append(JavaString::substring(resource, index)));
     
@@ -181,7 +183,7 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                                 )
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 resourcePath= JavaString::valueOf(stringMaker->append(RES)->append(COLON)->append(JavaString::substring(resource, index)));
     
@@ -193,7 +195,7 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                                 )
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 resourcePath= JavaString::valueOf(stringMaker->append(RES)->append(COLON)->append(JavaString::substring(resource, index +1)));
     
@@ -208,7 +210,7 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                                     
     std::string RESOURCE_STRING = "resource";;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 resourcePath= JavaString::valueOf(stringMaker->append(RESOURCE_STRING)->append(COLON)->append(JavaString::substring(resource, index)));
     
@@ -220,7 +222,7 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                                 )
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 resourcePath= JavaString::valueOf(stringMaker->append(RESOURCE_STRING)->append(COLON)->append(JavaString::substring(resource, index +1)));
     
@@ -232,7 +234,7 @@ inputStream= Class::forType(typeid(std::string))->getResourceAsStream(resourcePa
                                 )
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 
 

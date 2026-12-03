@@ -211,11 +211,11 @@ bx= (imageData->data[index3 +2]&0xFF);
                         if(rx != 0 || gx != 0 || bx != 0)
                         
                                     {
-                                    imageData->data[index3]= r;
+                                    imageData->data[index3]= static_cast<int8_t>(r);
     
-imageData->data[index3 +1]= g;
+imageData->data[index3 +1]= static_cast<int8_t>(g);
     
-imageData->data[index3 +2]= b;
+imageData->data[index3 +2]= static_cast<int8_t>(b);
     
 
                                     }
@@ -291,13 +291,13 @@ newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
     float MAX = 255;;
     
 
-    float r = (basicColor->red) /MAX;;
+    float r = (static_cast<float>(basicColor->red)) /MAX;;
     
 
-    float g = (basicColor->green) /MAX;;
+    float g = (static_cast<float>(basicColor->green)) /MAX;;
     
 
-    float b = (basicColor->blue) /MAX;;
+    float b = (static_cast<float>(basicColor->blue)) /MAX;;
     
 
     int32_t rx= 0;;
@@ -337,11 +337,11 @@ gx *= g;
     
 bx *= b;
     
-imageData->data[index]= rx;
+imageData->data[index]= static_cast<int8_t>(rx);
     
-imageData->data[index +1]= gx;
+imageData->data[index +1]= static_cast<int8_t>(gx);
     
-imageData->data[index +2]= bx;
+imageData->data[index +2]= static_cast<int8_t>(bx);
     
 }
 
@@ -365,7 +365,7 @@ imageData->data[index +2]= bx;
     
 openGLESImage->imageProcessor= ModifierOpenGLESImageProcessor::getInstance();
     
-openGLESImage->openGLESImageProperties->alphaf= (alphaInt) /255;
+openGLESImage->openGLESImageProperties->alphaf= (static_cast<float>(alphaInt)) /255;
     
 
 
@@ -387,7 +387,7 @@ this->setAlphaSWT(image, alphaInt);
 
     auto ImageModifierUtil::setAlphaSWT(Image* image, int32_t alphaInt) -> void{
 
-    int8_t alpha = alphaInt;;
+    int8_t alpha = static_cast<int8_t>(alphaInt);;
     
 
     Image* newBufferedImage;;

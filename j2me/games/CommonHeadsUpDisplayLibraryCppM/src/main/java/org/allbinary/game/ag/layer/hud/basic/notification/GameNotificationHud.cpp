@@ -94,7 +94,7 @@
 #include "GameNotification.h"
 #endif
 
-auto GameNotificationHud::NULL_GAME_NOTIFICATION_owner() -> GameNotificationHud* { static std::unique_ptr<GameNotificationHud> value(new GameNotificationHud(BasicHudFactory::getInstance()->TOPCENTER, BasicHudFactory::getInstance()->HORIZONTAL, 0, BasicColorFactory::getInstance()->RED)); return value.get(); }
+auto GameNotificationHud::NULL_GAME_NOTIFICATION_owner() -> GameNotificationHud* { static std::unique_ptr<GameNotificationHud> value(new GameNotificationHud(BasicHudFactory::getInstance()->TOPCENTER, BasicHudFactory::getInstance()->HORIZONTAL, int32_t(0), BasicColorFactory::getInstance()->RED)); return value.get(); }
 GameNotificationHud* GameNotificationHud::NULL_GAME_NOTIFICATION = GameNotificationHud::NULL_GAME_NOTIFICATION_owner();
 
 GameNotificationHud::GameNotificationHud(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor) : BasicHud(location, direction, bufferZone, basicColor), lastGameNotificationEvent(GameNotification::NULL_GAME_NOTIFICATION_EVENT){

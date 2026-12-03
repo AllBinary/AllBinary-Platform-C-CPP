@@ -112,10 +112,10 @@ AnimationFactoryImageScaleUtil* AnimationFactoryImageScaleUtil::instance = Anima
                         
                                     {
                                     
-    float scaleX = (scaleWidth) /(width);;
+    float scaleX = (static_cast<float>(scaleWidth)) /(static_cast<float>(width));;
     
 
-    float scaleY = (scaleHeight) /(height);;
+    float scaleY = (static_cast<float>(scaleHeight)) /(static_cast<float>(height));;
     
 
                         if((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0))
@@ -171,10 +171,10 @@ scaledImage= this->imageScaleUtil->scale(image, scaledWidth, scaledHeight);
     AnimationFactoryInitializationVisitor* animationFactoryInitializationVisitor = baseImageAnimationFactory->getAnimationFactoryInitializationVisitorP();;
     
 
-    float scaleX = (scaleProperties->scaleWidth) /(animationFactoryInitializationVisitor->width);;
+    float scaleX = (static_cast<float>(scaleProperties->scaleWidth)) /(static_cast<float>(animationFactoryInitializationVisitor->width));;
     
 
-    float scaleY = (scaleProperties->scaleHeight) /(animationFactoryInitializationVisitor->height);;
+    float scaleY = (static_cast<float>(scaleProperties->scaleHeight)) /(static_cast<float>(animationFactoryInitializationVisitor->height));;
     
 
                         if((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0))

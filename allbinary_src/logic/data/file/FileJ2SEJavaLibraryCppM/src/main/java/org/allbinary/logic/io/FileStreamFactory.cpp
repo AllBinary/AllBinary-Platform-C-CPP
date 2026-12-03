@@ -76,7 +76,7 @@
 #include "AbFileOutputStream.h"
 #endif
 
-Object* FileStreamFactory::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
+decltype(FileStreamFactory::SINGLETON) FileStreamFactory::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
 
     auto FileStreamFactory::getInstance() -> FileStreamFactory*{
 

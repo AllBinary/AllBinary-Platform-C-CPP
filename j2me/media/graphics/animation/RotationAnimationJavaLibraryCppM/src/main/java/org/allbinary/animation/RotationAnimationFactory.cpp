@@ -105,7 +105,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new RotationAnimationFactory(totalAngle, (totalAngle /GameConfigurationCentral::getInstance()->getGameControlFidelity()));
+                        return new RotationAnimationFactory(totalAngle, static_cast<int16_t>((totalAngle /GameConfigurationCentral::getInstance()->getGameControlFidelity())));
 }
 
 

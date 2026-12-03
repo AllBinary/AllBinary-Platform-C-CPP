@@ -140,7 +140,7 @@ ImageCopyUtil::ImageCopyUtil() : logUtil(LogUtil::getInstance()), commonStrings(
                         if(image->isMutable())
                         
                                     {
-                                    image->getGraphics()->drawImage(originalImage, 0, 0, this->anchor);
+                                    image->getGraphics()->drawImage(originalImage, int32_t(0), int32_t(0), this->anchor);
     
 
 

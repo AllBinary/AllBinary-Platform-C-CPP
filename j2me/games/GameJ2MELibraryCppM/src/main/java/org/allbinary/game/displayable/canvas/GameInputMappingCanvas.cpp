@@ -200,19 +200,19 @@ this->setCommandListener(cmdListener);
 
 
     auto GameInputMappingCanvas::keyPressed(int32_t keyCode) -> void{
-this->keyPressedByDevice(keyCode, 0);
+this->keyPressedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto GameInputMappingCanvas::keyReleased(int32_t keyCode) -> void{
-this->keyReleasedByDevice(keyCode, 0);
+this->keyReleasedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto GameInputMappingCanvas::keyRepeated(int32_t keyCode) -> void{
-this->keyRepeatedByDevice(keyCode, 0);
+this->keyRepeatedByDevice(keyCode, int32_t(0));
     
 }
 
@@ -220,7 +220,7 @@ this->keyRepeatedByDevice(keyCode, 0);
     auto GameInputMappingCanvas::keyPressedByDevice(int32_t keyCode, int32_t deviceId) -> void{
 this->addGameKey(keyCode, false);
     
-GameCommandCanvas::keyPressedByDevice(keyCode, 0);
+GameCommandCanvas::keyPressedByDevice(keyCode, int32_t(0));
     
 }
 

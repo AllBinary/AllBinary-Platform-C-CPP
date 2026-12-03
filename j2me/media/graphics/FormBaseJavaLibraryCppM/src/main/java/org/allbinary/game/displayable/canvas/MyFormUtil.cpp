@@ -139,13 +139,13 @@ MyFormUtil* MyFormUtil::instance = MyFormUtil::instance_owner();
                         if(displayInfo->getLastHeight() < 320)
                         
                                     {
-                                    this->popupMenuRectangle= new Rectangle(pointFactory->createXY(0, 25), width, (font->getHeight() *4) +2);
+                                    this->popupMenuRectangle= new Rectangle(pointFactory->createXY(int32_t(0), 25), width, (font->getHeight() *4) +2);
     
 
                                     }
                                 
                         else {
-                            this->popupMenuRectangle= new Rectangle(pointFactory->createXY(0, displayInfo->getLastHalfHeight() -70), width, (font->getHeight() *5));
+                            this->popupMenuRectangle= new Rectangle(pointFactory->createXY(int32_t(0), displayInfo->getLastHalfHeight() -70), width, (font->getHeight() *5));
     
 
                         }

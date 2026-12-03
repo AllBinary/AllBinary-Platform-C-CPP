@@ -63,7 +63,7 @@
 
 NoDebug::NoDebug() {
         }
-        DebugInterface* NoDebug::SINGLETON = new NoDebug();
+        decltype(NoDebug::SINGLETON) NoDebug::SINGLETON = new NoDebug();
 
     auto NoDebug::getInstance() -> DebugInterface*{
 

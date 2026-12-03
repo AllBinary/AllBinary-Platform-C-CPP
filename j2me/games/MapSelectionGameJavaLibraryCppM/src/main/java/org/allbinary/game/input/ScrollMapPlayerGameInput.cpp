@@ -190,7 +190,7 @@ this->maxRight= this->getSpecialWidth();
 
     DisplayInfoSingleton* displayInfo = DisplayInfoSingleton::getInstance();;
     
-this->move( -terrainTiledLayer->getXP(), 0);
+this->move( -terrainTiledLayer->getXP(), int32_t(0));
     
 
                         if(terrainTiledLayer->getWidth() < displayInfo->getLastWidth())
@@ -199,7 +199,7 @@ this->move( -terrainTiledLayer->getXP(), 0);
                                     
     int32_t diffX = ((displayInfo->getLastWidth() -terrainTiledLayer->getWidth())>>1);;
     
-this->move( -diffX, 0);
+this->move( -diffX, int32_t(0));
     
 
                                     }
@@ -208,7 +208,7 @@ this->move( -diffX, 0);
                             
     int32_t diffX = ((terrainTiledLayer->getWidth() -displayInfo->getLastWidth())>>1);;
     
-this->move(diffX, 0);
+this->move(diffX, int32_t(0));
     
 
                         }
@@ -243,7 +243,7 @@ this->move(diffX, 0);
 
     int32_t diffY = (terrainTiledLayer->getHeight() -displayInfo->getLastHeight());;
     
-this->move(0, diffY);
+this->move(int32_t(0), diffY);
     
 
                                     }
@@ -257,7 +257,7 @@ this->move(0, diffY);
 
     int32_t diffY = (terrainTiledLayer->getHeight() -displayInfo->getLastHeight()) /2;;
     
-this->move(0, diffY);
+this->move(int32_t(0), diffY);
     
 
                                     }
@@ -284,7 +284,7 @@ this->move(0, diffY);
                         if(this->keepOnMapMinY(y))
                         
                                     {
-                                    this->move(0,  -10);
+                                    this->move(int32_t(0),  -10);
     
 
                                     }
@@ -302,7 +302,7 @@ this->move(0, diffY);
                         if(this->keepOnMapMaxY(y))
                         
                                     {
-                                    this->move(0, 10);
+                                    this->move(int32_t(0), 10);
     
 
                                     }
@@ -320,7 +320,7 @@ this->move(0, diffY);
                         if(this->keepOnMapMinX(x))
                         
                                     {
-                                    this->move(10, 0);
+                                    this->move(10, int32_t(0));
     
 
                                     }
@@ -338,7 +338,7 @@ this->move(0, diffY);
                         if(this->keepOnMapMaxX(x))
                         
                                     {
-                                    this->move( -10, 0);
+                                    this->move( -10, int32_t(0));
     
 
                                     }

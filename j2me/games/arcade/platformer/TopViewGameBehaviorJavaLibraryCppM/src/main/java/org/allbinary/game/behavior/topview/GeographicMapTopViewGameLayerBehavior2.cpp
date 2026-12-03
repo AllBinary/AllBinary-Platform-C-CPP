@@ -516,7 +516,7 @@ topViewCharacterInterface->leftp();
                                     }
                                 
                         else {
-                            velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+                            velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
 
                         }
@@ -574,7 +574,7 @@ topViewCharacterInterface->rightp();
                                     }
                                 
                         else {
-                            velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+                            velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
 
                         }

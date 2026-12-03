@@ -28,11 +28,15 @@
         #include "org/allbinary/game/score/HighScoreCommandsFactory.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
 #include <javax/microedition/lcdui/Command.h>
 
@@ -64,6 +68,11 @@
 #include "org/allbinary/game/score/HighScoreCommands.h"
 #elif __has_include("HighScoreCommands.h")
 #include "HighScoreCommands.h"
+#endif
+#if __has_include("org/allbinary/game/score/Object.h")
+#include "org/allbinary/game/score/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 auto HighScoreCommandsFactory::instance_owner() -> HighScoreCommandsFactory* { static std::unique_ptr<HighScoreCommandsFactory> value(new HighScoreCommandsFactory()); return value.get(); }

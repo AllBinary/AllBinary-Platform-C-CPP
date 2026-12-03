@@ -149,447 +149,23 @@ TrueTypeFontUtil::TrueTypeFontUtil() : TrueTypeFontUtilBase(2), preResourceImage
                         if(AvianUtil::isAvian())
                         
                                     {
-                                    this->widthFloatArray= {
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-};
+                                    this->widthFloatArray= {1504.0,967.0,527.0,961.0,957.0,1087.0,920.0,954.0,973.0,961.0,955.0,1296.0,1013.0,1106.0,1167.0,815.0,815.0,1216.0,1110.0,170.0,520.0,1056.0,815.0,1448.0,1142.0,1345.0,927.0,1345.0,1030.0,920.0,1096.0,1119.0,1219.0,1841.0,1166.0,1147.0,1005.0,879.0,965.0,792.0,964.0,927.0,753.0,1034.0,916.0,196.0,469.0,877.0,166.0,1563.0,916.0,1007.0,965.0,964.0,631.0,777.0,649.0,917.0,1026.0,1548.0,993.0,1028.0,795.0,241.0,798.0,241.0,905.0,1477.0,393.0,961.0,961.0,961.0,961.0,555.0,1029.0,1010.0,1378.0,952.0,952.0,952.0,952.0,463.0,463.0,926.0,961.0,491.0,930.0,457.0,457.0,644.0,643.0,326.0,186.0,1219.0,241.0,1599.0,961.0,302.0,711.0,961.0,961.0,710.0,141.0,1504.0,1504.0,1504.0,1504.0,1504.0,1504.0,1504.0,1504.0};
     
 
                                     }
                                 
                         else {
-                            this->widthFloatArray= {
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-};
+                            this->widthFloatArray= {1504.0,967.0,527.0,961.0,957.0,1087.0,920.0,954.0,973.0,961.0,955.0,1296.0,1013.0,1106.0,1167.0,815.0,815.0,1216.0,1110.0,170.0,520.0,1056.0,815.0,1448.0,1142.0,1345.0,927.0,1345.0,1030.0,920.0,1096.0,1119.0,1219.0,1841.0,1166.0,1147.0,1005.0,879.0,965.0,792.0,964.0,927.0,753.0,1034.0,916.0,196.0,469.0,877.0,166.0,1563.0,916.0,1007.0,965.0,964.0,631.0,777.0,649.0,917.0,1026.0,1548.0,993.0,1028.0,795.0,241.0,798.0,241.0,905.0,1477.0,393.0,961.0,555.0,1029.0,1010.0,1378.0,952.0,463.0,463.0,926.0,961.0,491.0,930.0,457.0,457.0,644.0,643.0,326.0,186.0,1219.0,241.0,1599.0,961.0,302.0,711.0,961.0,961.0,710.0,141.0,1504.0,1504.0};
     
 
                         }
                             
 this->widthScale= (this->scale == 2)
                         ?
-                                
-                                        //Otherwise - thenExpr - DoubleLiteralExpr
-
+                                1.2
                                 :
 
-                            
-                                        //Otherwise - expression - elseExpr - DoubleLiteralExpr
-;;
+                            1;
     
 }
 
@@ -697,8 +273,7 @@ PreLogUtil::putOE(commonStrings->EXCEPTION, this, commonStrings->EXCEPTION, &e);
 
     auto TrueTypeFontUtil::saveFontAtlasAsFile() -> void{
 
-    Image* image = this->getFontBitmap(
-                            nullptr, cellSize, BasicColorFactory::getInstance()->WHITE);;
+    Image* image = this->getFontBitmap(std::string(), cellSize, BasicColorFactory::getInstance()->WHITE);;
     
 
     EclipseImageLoader* imageLoader = new EclipseImageLoader();;
@@ -712,7 +287,7 @@ PreLogUtil::putOE(commonStrings->EXCEPTION, this, commonStrings->EXCEPTION, &e);
 
     std::vector<int32_t> pixels = std::vector<int32_t>(width *height);;
     
-image->getRGB(pixels, 0, width, 0, 0, width, height);
+image->getRGB(pixels, int32_t(0), width, int32_t(0), int32_t(0), width, height);
     
 
     EclipseImageData* imageData = new EclipseImageData(width, height, 32, new EclipsePaletteData(0xFF0000, 0xFF00, 0xFF));;
@@ -735,11 +310,11 @@ pixels[index]= 0xFFFFFF;
                         for (
     int32_t row = 0;row < height; row++)
         {
-imageData->setPixels(0, row, width, pixels, row *width);
+imageData->setPixels(int32_t(0), row, width, pixels, row *width);
     
 }
 
-imageData->transparentPixel= imageData->getPixel(0, 0);
+imageData->transparentPixel= imageData->getPixel(int32_t(0), int32_t(0));
     
 imageLoader->data= 
                                                 {
@@ -782,7 +357,7 @@ graphics->setColor(basicColor->intValue());
     int32_t biggestHeight = 0;;
     
 
-    Rectangle* bounds = new Rectangle(PointFactory::getInstance()->createXY(0, 0), cellSize, cellSize);;
+    Rectangle* bounds = new Rectangle(PointFactory::getInstance()->createXY(int32_t(0), int32_t(0)), cellSize, cellSize);;
     
 
     int32_t x= 0;;
@@ -797,7 +372,7 @@ graphics->setColor(basicColor->intValue());
                         for (
     int32_t index = 0;index < size; index++)
         {
-this->characterArray[0]= pattern[index];
+this->characterArray[0]= JavaString::charAt(pattern, index);
     
 _characterWidth[index]= bounds->getMaxX();
     
@@ -845,7 +420,7 @@ y += cellSize;
     
 y -= (cellSize>>2);
     
-graphics->drawChar(this->characterArray[0], x, y, 0);
+graphics->drawChar(this->characterArray[0], x, y, int32_t(0));
     
 }
 
@@ -870,7 +445,7 @@ graphics->drawChar(this->characterArray[0], x, y, 0);
                         for (
     int32_t index = 0;index < size; index++)
         {
-this->characterArray[0]= pattern[index];
+this->characterArray[0]= JavaString::charAt(pattern, index);
     
 
                         if(this->characterArray[0] == ' ')
@@ -883,7 +458,7 @@ this->characterArray[0]= pattern[index];
                                 
                         else {
                             
-    int32_t shortPatternIndex = this->shortPattern->indexOf(this->characterArray[0]);;
+    int32_t shortPatternIndex = JavaString::indexOf(this->shortPattern, this->characterArray[0]);;
     
 
     int32_t w = static_cast<int32_t>((this->widthFloatArray[shortPatternIndex] /75)) +19;;

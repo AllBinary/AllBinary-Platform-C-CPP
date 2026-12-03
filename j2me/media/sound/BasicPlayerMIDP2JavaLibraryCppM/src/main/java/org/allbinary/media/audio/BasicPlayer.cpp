@@ -98,7 +98,7 @@
 //BasicPlayerMIDP2JavaLibrary
 
 BasicPlayer::BasicPlayer() : listenersList(new BasicArrayListD()){
-this->setLoopCount(0);
+this->setLoopCount(int32_t(0));
     
 this->setState(Player::UNREALIZED);
     

@@ -28,11 +28,15 @@
         #include "org/allbinary/game/configuration/InGameOptionsForm.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -81,7 +85,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/configuration/Object.h")
+#include "org/allbinary/game/configuration/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
+
 auto InGameOptionsForm::DISPLAY_owner() -> Command* { static std::unique_ptr<Command> value(new Command("Options In Game", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, 1)); return value.get(); }
 Command* InGameOptionsForm::DISPLAY = InGameOptionsForm::DISPLAY_owner();
 auto InGameOptionsForm::SAVE_owner() -> Command* { static std::unique_ptr<Command> value(new Command("Save", StringUtil::getInstance()->EMPTY_STRING, Command::SCREEN, 1)); return value.get(); }

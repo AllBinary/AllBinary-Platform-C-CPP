@@ -125,7 +125,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-MiniMapLayer::MiniMapLayer(BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition) : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->createXY(0, viewPosition->getY()), geographicMapInterface->getAllBinaryTiledLayer()->getWidth(), geographicMapInterface->getAllBinaryTiledLayer()->getHeight()), viewPosition){
+MiniMapLayer::MiniMapLayer(BasicGeographicMap* geographicMapInterface, ViewPositionBase* viewPosition) : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->createXY(int32_t(0), viewPosition->getY()), geographicMapInterface->getAllBinaryTiledLayer()->getWidth(), geographicMapInterface->getAllBinaryTiledLayer()->getHeight()), viewPosition){
 
                         //super/this constructor call is in the constructor initializer list.
                     

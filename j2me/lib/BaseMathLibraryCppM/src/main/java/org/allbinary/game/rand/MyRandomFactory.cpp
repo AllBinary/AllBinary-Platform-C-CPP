@@ -281,7 +281,7 @@ stringBuilder->appendint(randomFactory->getAbsoluteNextInt(3))->append(commonSep
 
 System.out.println(JavaString::valueOf(stringBuilder));
     
-stringBuilder->delete_(0, stringBuilder->length());
+stringBuilder->delete_(int32_t(0), stringBuilder->length());
     
 
     std::vector<int32_t> intArray = std::vector<int32_t>(52);;
@@ -320,7 +320,7 @@ stringBuilder->appendint(intArray[index])->append(commonSeps->COMMA);
 
 System.out.println(JavaString::valueOf(stringBuilder));
     
-stringBuilder->delete_(0, stringBuilder->length());
+stringBuilder->delete_(int32_t(0), stringBuilder->length());
     
 
 

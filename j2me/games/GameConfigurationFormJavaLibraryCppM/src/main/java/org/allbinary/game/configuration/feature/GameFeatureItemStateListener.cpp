@@ -108,7 +108,7 @@
 #include "GameFeatureUtil.h"
 #endif
 
-BasicArrayList* GameFeatureItemStateListener::toggleList = new BasicArrayListD();
+decltype(GameFeatureItemStateListener::toggleList) GameFeatureItemStateListener::toggleList = new BasicArrayListD();
 
 GameFeatureItemStateListener::GameFeatureItemStateListener(GameOptionsForm* gameOptionsForm) : logUtil(LogUtil::getInstance()){
 this->gameOptionsForm= gameOptionsForm;

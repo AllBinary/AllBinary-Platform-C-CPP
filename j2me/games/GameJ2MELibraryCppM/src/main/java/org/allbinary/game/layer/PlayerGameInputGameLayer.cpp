@@ -91,7 +91,7 @@
 #endif
 
 
-PlayerGameInputGameLayer::PlayerGameInputGameLayer(int32_t playerInputId) : AllBinaryGameLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0), new StaticViewPosition(0, 0, 0)){
+PlayerGameInputGameLayer::PlayerGameInputGameLayer(int32_t playerInputId) : AllBinaryGameLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, int32_t(0), int32_t(0)), new StaticViewPosition(int32_t(0), int32_t(0), int32_t(0))){
 
                         //super/this constructor call is in the constructor initializer list.
                     

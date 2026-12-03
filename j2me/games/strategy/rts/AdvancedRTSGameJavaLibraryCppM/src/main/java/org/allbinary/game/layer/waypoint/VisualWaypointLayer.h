@@ -33,6 +33,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 class SelectionHudPaintable;
@@ -70,6 +72,11 @@ class WaypointInfoHudPaintableSingleton;
 #include "WaypointInfoHudPaintable.h"
 #else
 class WaypointInfoHudPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/waypoint/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -124,6 +131,9 @@ public: VisualWaypointLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* p
 #endif
 #if __has_include("org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h")
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Object.h")
+#include "org/allbinary/game/layer/waypoint/Object.h"
 #endif
 
         #endif

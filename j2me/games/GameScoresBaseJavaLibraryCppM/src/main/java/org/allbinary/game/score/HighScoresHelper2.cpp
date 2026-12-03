@@ -74,7 +74,7 @@
 #endif
 
 
-HighScoresHelper2::HighScoresHelper2() : circularIndexUtil(CircularIndexUtil::createInstanceAt(0, 0)), selectedHighScores(NullHighScoresSingletonFactory::getInstance()) {
+HighScoresHelper2::HighScoresHelper2() : circularIndexUtil(CircularIndexUtil::createInstanceAt(int32_t(0), int32_t(0))), selectedHighScores(NullHighScoresSingletonFactory::getInstance()) {
         }
         
     auto HighScoresHelper2::setSelectedHighScores(HighScores* selectedHighScores) -> void{

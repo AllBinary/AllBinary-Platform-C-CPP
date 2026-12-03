@@ -38,6 +38,8 @@
         
             #include "java/lang/Comparable.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
 #include <org/allbinary/logic/string/StringMaker.h>

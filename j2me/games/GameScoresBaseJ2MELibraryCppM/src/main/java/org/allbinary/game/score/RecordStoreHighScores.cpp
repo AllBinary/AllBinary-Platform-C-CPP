@@ -149,7 +149,7 @@
 #include "ScoreComparator.h"
 #endif
 
-ABHashtable<Object*, Object*>* RecordStoreHighScores::hashTable = StdUtil::getInstance()->createHashtable();
+decltype(RecordStoreHighScores::hashTable) RecordStoreHighScores::hashTable = StdUtil::getInstance()->createHashtable();
 
 RecordStoreHighScores::RecordStoreHighScores(AbeClientInformationInterface* abeClientInformation, GameInfo* gameInfo, std::string name, std::string heading, std::string columnTwoHeading, RecordComparator* recordComparatorInterface) : HighScores(name, heading, columnTwoHeading), logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), platformRecordIdUtil(PlatformRecordIdUtil::getInstance()), tsUtil(TsUtil::getInstance()){
 
@@ -273,7 +273,7 @@ recordStore= RecordStore::openRecordStore(this->getRecordId(this->abeClientInfor
     std::vector<int8_t> highScoreBytes = newHighScore->getAsBytes();;
     
 
-    int32_t recordId = recordStore->addRecord(highScoreBytes, 0, highScoreBytes.size());;
+    int32_t recordId = recordStore->addRecord(highScoreBytes, int32_t(0), highScoreBytes.size());;
     
 this->load();
     

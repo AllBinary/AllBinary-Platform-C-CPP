@@ -66,7 +66,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-TileLayerPositionIntoViewPosition::TileLayerPositionIntoViewPosition() : ViewPosition(0, 0, 0), tiledLayer(NullLayer::getInstance()){
+TileLayerPositionIntoViewPosition::TileLayerPositionIntoViewPosition() : ViewPosition(int32_t(0), int32_t(0), int32_t(0)), tiledLayer(NullLayer::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     

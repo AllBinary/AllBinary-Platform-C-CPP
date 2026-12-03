@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 #include <org/allbinary/game/layer/RTSGameStrings.h>
@@ -130,6 +132,11 @@
 #elif __has_include("RTSFormInput.h")
 #include "RTSFormInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/form/Object.h")
+#include "org/allbinary/game/input/form/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
 TechRTSFormInput::TechRTSFormInput(std::vector<Group*> groupInterface) : RTSFormInput(groupInterface), EVENT(new AllBinaryEventObject(this)){
@@ -192,7 +199,7 @@ this->logUtil->putF(JavaString::valueOf(stringMaker->append("isUpgradeable: ")->
 
     Capital* capital = rtsPlayerLayerInterface->getCapital();;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->appendint(cost)->append("<=")->appendint(capital->getTotalMoney())), this, commonStrings->PROCESS);
     

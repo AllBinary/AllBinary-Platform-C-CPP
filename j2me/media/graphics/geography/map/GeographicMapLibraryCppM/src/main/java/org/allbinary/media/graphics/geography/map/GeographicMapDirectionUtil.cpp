@@ -469,7 +469,7 @@ GeographicMapDirectionUtil::GeographicMapDirectionUtil(){
 
     std::string string = JavaString::valueOf(stringMaker->append(CellPosition::toStringCellPosition(fromGeographicMapCellPosition))->append(" == ")->append(CellPosition::toStringCellPosition(toGeographicMapCellPosition)));;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 
 

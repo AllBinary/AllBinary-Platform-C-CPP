@@ -96,7 +96,7 @@
 #endif
 
 
-TechnologyRTSInterfaceImageItem::TechnologyRTSInterfaceImageItem(std::string label, Image* img, int32_t layout, std::string altText, BasicColor* basicColor, RTSInterface* rtsInterface) : ABCustomImageItem(label, img, layout, altText, basicColor, 0), primitiveLongUtil(PrimitiveLongUtil::createPowerOfTen(10000)), myFontProcessor(new UpdateMyFontProcessor(this)), costString(CharArrayFactory::getInstance()->getZeroCharArray()), levelString(CharArrayFactory::getInstance()->getZeroCharArray()){
+TechnologyRTSInterfaceImageItem::TechnologyRTSInterfaceImageItem(std::string label, Image* img, int32_t layout, std::string altText, BasicColor* basicColor, RTSInterface* rtsInterface) : ABCustomImageItem(label, img, layout, altText, basicColor, int32_t(0)), primitiveLongUtil(PrimitiveLongUtil::createPowerOfTen(10000)), myFontProcessor(new UpdateMyFontProcessor(this)), costString(CharArrayFactory::getInstance()->getZeroCharArray()), levelString(CharArrayFactory::getInstance()->getZeroCharArray()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -136,11 +136,11 @@ this->adjustedCostLabelY=  -this->yOffset +imageHeight -(3 *fontHeight);
     
 this->adjustedCostY=  -this->yOffset +imageHeight -(2 *fontHeight);
     
-this->adjustedCostX= 2 +(this->DOLLAR.size() *(fontHeight -1));
+this->adjustedCostX= 2 +(JavaString::length(this->DOLLAR) *(fontHeight -1));
     
 this->adjustedLevelY=  -this->yOffset +imageHeight -fontHeight;
     
-this->adjustedLevelX= 2 +(this->LEVEL.size() *(fontHeight -1));
+this->adjustedLevelX= 2 +(JavaString::length(this->LEVEL) *(fontHeight -1));
     
 this->myFontProcessor= MyFontProcessor::getInstance();
     
@@ -174,15 +174,15 @@ ABCustomImageItem::paintXY(graphics, x, y);
 
     int32_t xa = x +2;;
     
-graphics->drawString(this->COST, xa, y +this->adjustedCostLabelY, 0);
+graphics->drawString(this->COST, xa, y +this->adjustedCostLabelY, int32_t(0));
     
-graphics->drawString(this->DOLLAR, xa, y +this->adjustedCostY, 0);
+graphics->drawString(this->DOLLAR, xa, y +this->adjustedCostY, int32_t(0));
     
-graphics->drawChars(this->costString, 0, this->costLength, x +this->adjustedCostX, y +this->adjustedCostY, 0);
+graphics->drawChars(this->costString, int32_t(0), this->costLength, x +this->adjustedCostX, y +this->adjustedCostY, int32_t(0));
     
-graphics->drawString(this->LEVEL, xa, y +this->adjustedLevelY, 0);
+graphics->drawString(this->LEVEL, xa, y +this->adjustedLevelY, int32_t(0));
     
-graphics->drawChars(this->levelString, 0, this->levelLength, x +this->adjustedLevelX, y +this->adjustedLevelY, 0);
+graphics->drawChars(this->levelString, int32_t(0), this->levelLength, x +this->adjustedLevelX, y +this->adjustedLevelY, int32_t(0));
     
 }
 

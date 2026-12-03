@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 class StringMaker;
@@ -97,6 +99,11 @@ class RaceTrackGeographicMapCellTypeFactory;
 #include "PrimaryWaypointHelper.h"
 #else
 class PrimaryWaypointHelper;
+#endif
+#if !__has_include("org/allbinary/game/input/form/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -279,6 +286,9 @@ public: WaypointRTSFormInput(std::vector<Group*> groupInterface, bool isPrimaryW
 #endif
 #if __has_include("org/allbinary/game/input/form/PrimaryWaypointHelper.h")
 #include "org/allbinary/game/input/form/PrimaryWaypointHelper.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/Object.h")
+#include "org/allbinary/game/input/form/Object.h"
 #endif
 
         #endif

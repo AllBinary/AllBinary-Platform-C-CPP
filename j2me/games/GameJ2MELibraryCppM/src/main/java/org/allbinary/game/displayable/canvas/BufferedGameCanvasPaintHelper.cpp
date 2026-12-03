@@ -115,7 +115,7 @@ this->drawCircularIndexUtil->next();
     auto BufferedGameCanvasPaintHelper::paint(Graphics* graphics) -> void{
 this->previousImage= this->offScreenImage[this->drawCircularIndexUtil->getIndex()];
     
-graphics->drawImage(this->previousImage, 0, 0, this->anchor);
+graphics->drawImage(this->previousImage, int32_t(0), int32_t(0), this->anchor);
     
 }
 

@@ -137,7 +137,7 @@
 
 PCClipWavPlayer::PCClipWavPlayer(InputStream* inputStream) : logUtil(LogUtil::getInstance()){
 
-    AudioInputStream* audioInputStream = new AudioInputStream(new ByteArrayInputStream(NullUtil::getInstance()->NULL_BYTE_ARRAY), NullAudioFormat::NULL_AUDIO_FORMAT, 0);;
+    AudioInputStream* audioInputStream = new AudioInputStream(new ByteArrayInputStream(NullUtil::getInstance()->NULL_BYTE_ARRAY), NullAudioFormat::NULL_AUDIO_FORMAT, int32_t(0));;
     
 
     Clip* clip = new NullClip();;
@@ -270,7 +270,7 @@ PreLogUtil::putOE(outer->commonStrings->EXCEPTION, this, outer->commonStrings->P
                 //@Throws(Exception.constructor)
             
     auto PCClipWavPlayer::start2() -> void{
-this->clip->setFramePosition(0);
+this->clip->setFramePosition(int32_t(0));
     
 this->clip->loop(this->getLoopCount());
     
@@ -368,7 +368,7 @@ BasicPlayer::stop();
 
 
     auto PCClipWavPlayer::setVolume(int32_t leftVolume, int32_t rightVolume) -> void{
-this->setVolumeF((leftVolume) /100.0);
+this->setVolumeF((static_cast<float>(leftVolume)) /100.0);
     
 }
 
@@ -383,7 +383,7 @@ this->setVolumeF((leftVolume) /100.0);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return Math::pow(10, masterGainFloatControl->getValue() /20);
+                        return static_cast<float>(Math::pow(10, masterGainFloatControl->getValue() /20));
 }
 
 
@@ -403,7 +403,7 @@ this->setVolumeF((leftVolume) /100.0);
 
     FloatControl* masterGainFloatControl = dynamic_cast<FloatControl*>(this->clip->getControl(FloatControl::Type->MASTER_GAIN));;
     
-masterGainFloatControl->setValue(20 *Math::log10(volume));
+masterGainFloatControl->setValue(20 *static_cast<float>(Math::log10(volume)));
     
 }
 

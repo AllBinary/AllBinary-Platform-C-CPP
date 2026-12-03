@@ -56,7 +56,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-TouchButtonResource* TouchButtonUpgradeResource::instance = new TouchButtonUpgradeResource();
+decltype(TouchButtonUpgradeResource::instance) TouchButtonUpgradeResource::instance = new TouchButtonUpgradeResource();
 
     auto TouchButtonUpgradeResource::getInstance() -> TouchButtonResource*{
 

@@ -207,7 +207,7 @@ recordStore->closeRecordStore();
 
     int32_t id = recordEnum->nextRecordId();;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 this->logUtil->putF(JavaString::valueOf(stringBuffer->append(this->persistanceStrings->LOADING_ID)->appendint(id)), this, this->persistanceStrings->LOAD_ALL);
     
@@ -344,7 +344,7 @@ outputStream->writeUTF(value);
 
     std::vector<int8_t> savedGameBytes = tsUtil->getByteArray(JavaString::valueOf(byteArrayOutputStream));;
     
-recordStore->addRecord(savedGameBytes, 0, savedGameBytes.size());
+recordStore->addRecord(savedGameBytes, int32_t(0), savedGameBytes.size());
     
 
                 //: 

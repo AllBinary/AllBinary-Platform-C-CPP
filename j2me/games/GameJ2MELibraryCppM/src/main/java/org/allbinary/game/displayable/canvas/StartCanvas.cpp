@@ -40,6 +40,8 @@
         
             #include "java/lang/Exception.h"
         
+            #include "java/lang/Thread.h"
+        
 #include <javax/microedition/lcdui/Command.h>
 
       
@@ -484,7 +486,7 @@ commandList->add(gameCommandsFactory->START_COMMAND);
     BasicArrayList* list = LockableFeatureFactory::getInstance()->getList();;
     
 
-                        if(list->size() > 0 && !inApplicationPurchaseFactory->isPurchased(dynamic_cast<LockableFeature*>(list->get(0))))
+                        if(list->size() > 0 && !inApplicationPurchaseFactory->isPurchased(dynamic_cast<LockableFeature*>(list->get(int32_t(0)))))
                         
                                     {
                                     commandList->add(gameCommandsFactory->BUY_COMMAND);
@@ -633,19 +635,19 @@ GameKeyEventHandler::getInstance()->removeListener(this->getMenuInputProcessor()
 
 
     auto StartCanvas::keyPressed(int32_t keyCode) -> void{
-this->keyPressedByDevice(keyCode, 0);
+this->keyPressedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto StartCanvas::keyReleased(int32_t keyCode) -> void{
-this->keyReleasedByDevice(keyCode, 0);
+this->keyReleasedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto StartCanvas::keyRepeated(int32_t keyCode) -> void{
-this->keyRepeatedByDevice(keyCode, 0);
+this->keyRepeatedByDevice(keyCode, int32_t(0));
     
 }
 
@@ -850,7 +852,7 @@ this->logUtil->putF("Trying to save the AI lol", this, "getCurrentStateHashtable
     auto StartCanvas::paint(Graphics* graphics) -> void{
 this->paintableInterface->paint(graphics);
     
-this->paintedSpecialAnimationInterface->paintXY(graphics, 0, 0);
+this->paintedSpecialAnimationInterface->paintXY(graphics, int32_t(0), int32_t(0));
     
 this->highScoresPaintable->paint(graphics);
     
@@ -866,7 +868,7 @@ this->progressPaintable->paint(graphics);
     auto StartCanvas::paintThreed(Graphics* graphics) -> void{
 this->paintableInterface->paintThreed(graphics);
     
-this->paintedSpecialAnimationInterface->paintThreedXYZ(graphics, 0, 0, 0);
+this->paintedSpecialAnimationInterface->paintThreedXYZ(graphics, int32_t(0), int32_t(0), int32_t(0));
     
 }
 
@@ -1284,7 +1286,7 @@ this->logUtil->putF("Wow the AI got a high score!", this, "isHighScoreSubmitted"
 
 
     auto StartCanvas::setSpecialAnimationInterface(SpecialAnimation* specialAnimationInterface) -> void{
-specialAnimationInterface->setFrame(0);
+specialAnimationInterface->setFrame(int32_t(0));
     
 this->specialAnimationInterface= specialAnimationInterface;
     

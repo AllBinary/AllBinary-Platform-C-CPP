@@ -64,7 +64,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-ABHashtable<Object*, Object*>* Feature::hashtable = StdUtil::getInstance()->createHashtable();
+decltype(Feature::hashtable) Feature::hashtable = StdUtil::getInstance()->createHashtable();
 
 Feature::Feature(std::string name){
 this->name= name;

@@ -55,7 +55,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-int32_t FinalPositionRaceTrackFactory::index = FinalPositionRaceTrackFactory::FIRST_POSITION;
+decltype(FinalPositionRaceTrackFactory::index) FinalPositionRaceTrackFactory::index = FinalPositionRaceTrackFactory::FIRST_POSITION;
 
 FinalPositionRaceTrackFactory::FinalPositionRaceTrackFactory(){
 }

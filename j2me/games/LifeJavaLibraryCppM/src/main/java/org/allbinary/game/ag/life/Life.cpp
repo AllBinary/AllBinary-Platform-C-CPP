@@ -74,7 +74,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new Life(0, 0);
+                        return new Life(static_cast<int16_t>(0), static_cast<int16_t>(0));
 
                 //: 
 } catch(Exception& e) 
@@ -88,7 +88,7 @@
 
 }
 
-Life* Life::NO_LIFE = Life::createLife();
+decltype(Life::NO_LIFE) Life::NO_LIFE = Life::createLife();
 
 Life::Life(int16_t lives, int16_t maxlives){
 this->maxlives= maxlives;
@@ -144,7 +144,7 @@ this->lives= this->startLives;
                         if(this->lives +lives <= this->getMaxlives())
                         
                                     {
-                                    this->lives= (this->lives +lives);
+                                    this->lives= static_cast<int16_t>((this->lives +lives));
     
 
                                     }
@@ -239,7 +239,7 @@ this->lives= this->startLives;
                         if(this->lives -lives >= 0)
                         
                                     {
-                                    this->lives= (this->lives -lives);
+                                    this->lives= static_cast<int16_t>((this->lives -lives));
     
 
                                     }

@@ -28,6 +28,8 @@
         #include "org/allbinary/game/configuration/LoadGameForm.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -100,7 +102,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/configuration/Object.h")
+#include "org/allbinary/game/configuration/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
+
 
 LoadGameForm::LoadGameForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MIDPUtil::getInstance()){
 
@@ -175,7 +182,7 @@ CommandForm::update();
                         if(list->size() > 0)
                         
                                     {
-                                    choiceGroup->setSelectedIndex(0, true);
+                                    choiceGroup->setSelectedIndex(int32_t(0), true);
     
 
                                     }
@@ -230,7 +237,7 @@ choiceGroup->append(JavaString::valueOf(anyType), NullImage::NULL_IMAGE);
                         
                                     {
                                     
-    ChoiceGroup* choiceGroup = dynamic_cast<ChoiceGroup*>(this->get(0));;
+    ChoiceGroup* choiceGroup = dynamic_cast<ChoiceGroup*>(this->get(int32_t(0)));;
     
 
 
@@ -262,7 +269,7 @@ choiceGroup->append(JavaString::valueOf(anyType), NullImage::NULL_IMAGE);
                         
                                     {
                                     
-    ChoiceGroup* choiceGroup = dynamic_cast<ChoiceGroup*>(this->get(0));;
+    ChoiceGroup* choiceGroup = dynamic_cast<ChoiceGroup*>(this->get(int32_t(0)));;
     
 
     int32_t value = JavaBoxes::value<int32_t>(Integer.valueOf(choiceGroup->getString(choiceGroup->getSelectedIndex())));;

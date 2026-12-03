@@ -121,7 +121,7 @@ currentPoints[0][index][1]= currentPoints2[index][1];
 }
 
 
-VectorAnimation::VectorAnimation(std::vector<std::vector<std::vector<int32_t>>> currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) : IndexedAnimation(animationBehavior), currentPoints(NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY_ARRAY), circularIndexUtil(CircularIndexUtil::createInstance(0)){
+VectorAnimation::VectorAnimation(std::vector<std::vector<std::vector<int32_t>>> currentPoints, BasicColor* basicColor, AnimationBehavior* animationBehavior) : IndexedAnimation(animationBehavior), currentPoints(NullUtil::getInstance()->NULL_INT_ARRAY_ARRAY_ARRAY), circularIndexUtil(CircularIndexUtil::createInstance(int32_t(0))){
 
                         //super/this constructor call is in the constructor initializer list.
                     

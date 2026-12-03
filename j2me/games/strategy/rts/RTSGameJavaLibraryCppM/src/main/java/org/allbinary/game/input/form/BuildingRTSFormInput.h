@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/RuntimeException.h"
@@ -91,6 +93,11 @@ class RaceTrackGeographicMapCellTypeFactory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/form/RTSFormInput.h"
+#if !__has_include("org/allbinary/game/input/form/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -267,6 +274,9 @@ public: BuildingRTSFormInput(std::vector<Group*> groupInterface, bool isUnitProd
 #endif
 #if __has_include("org/allbinary/game/input/form/RTSFormInput.h")
 #include "org/allbinary/game/input/form/RTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/Object.h")
+#include "org/allbinary/game/input/form/Object.h"
 #endif
 
         #endif

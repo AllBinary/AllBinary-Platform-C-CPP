@@ -36,6 +36,8 @@
         
             #include "java/lang/Object.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/RuntimeException.h"

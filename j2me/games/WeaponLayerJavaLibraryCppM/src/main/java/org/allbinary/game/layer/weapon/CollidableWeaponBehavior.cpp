@@ -87,7 +87,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* CollidableWeaponBehavior::NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil::getInstance()->NULL_OBJECT;
+decltype(CollidableWeaponBehavior::NULL_COLLIDABLE_WEAPON_BEHAVIOR) CollidableWeaponBehavior::NULL_COLLIDABLE_WEAPON_BEHAVIOR = NullUtil::getInstance()->NULL_OBJECT;
 
     auto CollidableWeaponBehavior::getNullInstance() -> CollidableWeaponBehavior*{
 

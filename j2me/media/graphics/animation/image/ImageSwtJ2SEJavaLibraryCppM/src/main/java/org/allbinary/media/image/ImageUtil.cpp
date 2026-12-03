@@ -380,7 +380,7 @@ gc->setAntialias(EclipseSWT::ON);
     
 gc->setInterpolation(EclipseSWT::HIGH);
     
-gc->drawImage(bufferedImage, 0, 0, bufferedImage->getBounds()->width, bufferedImage->getBounds()->height, 0, 0, newWidth, newHeight);
+gc->drawImage(bufferedImage, int32_t(0), int32_t(0), bufferedImage->getBounds()->width, bufferedImage->getBounds()->height, int32_t(0), int32_t(0), newWidth, newHeight);
     
 gc->dispose();
     
@@ -434,7 +434,7 @@ gc->setAntialias(EclipseSWT::ON);
     
 gc->setInterpolation(EclipseSWT::HIGH);
     
-gc->drawImage(image, 0, 0, image->getBounds()->width, image->getBounds()->height, 0, 0, width, height);
+gc->drawImage(image, int32_t(0), int32_t(0), image->getBounds()->width, image->getBounds()->height, int32_t(0), int32_t(0), width, height);
     
 }
 

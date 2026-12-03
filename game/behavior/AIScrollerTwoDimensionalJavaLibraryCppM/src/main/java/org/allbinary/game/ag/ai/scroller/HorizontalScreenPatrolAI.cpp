@@ -101,7 +101,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-int32_t HorizontalScreenPatrolAI::SOUND = SmallIntegerSingletonFactory::getInstance()->getAt(433);
+decltype(HorizontalScreenPatrolAI::SOUND) HorizontalScreenPatrolAI::SOUND = SmallIntegerSingletonFactory::getInstance()->getAt(433);
 
 HorizontalScreenPatrolAI::HorizontalScreenPatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : BasicAI(ownerLayerInterface, gameInput), keyDirection(Canvas::LEFT), displayInfoSingleton(DisplayInfoSingleton::getInstance()), firingX(this->displayInfoSingleton->getLastHalfWidth()), timeDelayHelper(new TimeDelayHelper(240)), secondaryPlayerQueue(SecondaryPlayerQueueFactory::getInstance()){
 

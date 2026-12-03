@@ -87,7 +87,7 @@ BasicProbabilityAIDataFactory::BasicProbabilityAIDataFactory() {
 
     SmallIntegerSingletonFactory* smallIntegerSingletonFactory = SmallIntegerSingletonFactory::getInstance();;
     
-likelyhoodIntegerArray[Canvas::UP][0]= smallIntegerSingletonFactory->getAt(0);
+likelyhoodIntegerArray[Canvas::UP][0]= smallIntegerSingletonFactory->getAt(int32_t(0));
     
 likelyhoodIntegerArray[Canvas::UP][1]= smallIntegerSingletonFactory->getAt(10);
     
@@ -118,17 +118,17 @@ likelyhoodIntegerArray[Canvas::KEY_NUM1][1]= smallIntegerSingletonFactory->getAt
 
     std::vector<int32_t> repeatLikelyhoodIntegerArray = std::vector<int32_t>(Canvas::KEY_NUM9 +1);;
     
-repeatLikelyhoodIntegerArray[Canvas::UP]= smallIntegerSingletonFactory->getAt(0);
+repeatLikelyhoodIntegerArray[Canvas::UP]= smallIntegerSingletonFactory->getAt(int32_t(0));
     
-repeatLikelyhoodIntegerArray[Canvas::DOWN]= smallIntegerSingletonFactory->getAt(0);
+repeatLikelyhoodIntegerArray[Canvas::DOWN]= smallIntegerSingletonFactory->getAt(int32_t(0));
     
-repeatLikelyhoodIntegerArray[Canvas::LEFT]= smallIntegerSingletonFactory->getAt(0);
+repeatLikelyhoodIntegerArray[Canvas::LEFT]= smallIntegerSingletonFactory->getAt(int32_t(0));
     
-repeatLikelyhoodIntegerArray[Canvas::RIGHT]= smallIntegerSingletonFactory->getAt(0);
+repeatLikelyhoodIntegerArray[Canvas::RIGHT]= smallIntegerSingletonFactory->getAt(int32_t(0));
     
-repeatLikelyhoodIntegerArray[Canvas::KEY_NUM7]= smallIntegerSingletonFactory->getAt(0);
+repeatLikelyhoodIntegerArray[Canvas::KEY_NUM7]= smallIntegerSingletonFactory->getAt(int32_t(0));
     
-repeatLikelyhoodIntegerArray[Canvas::KEY_NUM9]= smallIntegerSingletonFactory->getAt(0);
+repeatLikelyhoodIntegerArray[Canvas::KEY_NUM9]= smallIntegerSingletonFactory->getAt(int32_t(0));
     
 repeatLikelyhoodIntegerArray[Canvas::KEY_NUM1]= smallIntegerSingletonFactory->getAt(10);
     

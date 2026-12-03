@@ -186,11 +186,11 @@ graphics->drawRect(this->getX(), this->y, this->getWidth(), this->getHeight());
     
 graphics->setColor(this->getColor());
     
-graphics->drawString(this->TOTAL, this->textX, this->y, 0);
+graphics->drawString(this->TOTAL, this->textX, this->y, int32_t(0));
     
-graphics->drawChars(this->totalCharArray, 0, this->getPrimitiveLongUtil()->getCurrentTotalDigits(), this->textX +this->totalWidth, this->y, 0);
+graphics->drawChars(this->totalCharArray, int32_t(0), this->getPrimitiveLongUtil()->getCurrentTotalDigits(), this->textX +this->totalWidth, this->y, int32_t(0));
     
-graphics->drawString(this->rootNamesString, this->textX, this->textLine2Y, 0);
+graphics->drawString(this->rootNamesString, this->textX, this->textLine2Y, int32_t(0));
     
 }
 

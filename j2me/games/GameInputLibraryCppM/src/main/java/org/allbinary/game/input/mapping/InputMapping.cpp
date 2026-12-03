@@ -166,7 +166,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "InputMapping::remo
     
 this->mappedList->remove(mappedToInput);
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append("Removed: ");
     
@@ -182,7 +182,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, "InputMapping::remo
                                     }
                                 
                         else {
-                            stringBuffer->delete_(0, stringBuffer->length());
+                            stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append("Not Deleted: ");
     

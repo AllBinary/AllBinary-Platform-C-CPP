@@ -58,7 +58,7 @@
 #include "TouchButtonResource.h"
 #endif
 
-TouchButtonResource* TouchButtonTurnRightResource::instance = new TouchButtonTurnRightResource();
+decltype(TouchButtonTurnRightResource::instance) TouchButtonTurnRightResource::instance = new TouchButtonTurnRightResource();
 
     auto TouchButtonTurnRightResource::getInstance() -> TouchButtonResource*{
 

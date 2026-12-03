@@ -96,7 +96,7 @@
             
     auto OneRowSpriteIndexedAnimationFactory::createFactoryDX(Image* image, int32_t dx, AnimationBehaviorFactory* animationBehaviorFactory) -> OneRowSpriteIndexedAnimationFactory*{
 
-    OneRowSpriteIndexedAnimationFactory* oneRowSpriteIndexedAnimationFactory = new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), 0, 0, animationBehaviorFactory);;
+    OneRowSpriteIndexedAnimationFactory* oneRowSpriteIndexedAnimationFactory = new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), int32_t(0), int32_t(0), animationBehaviorFactory);;
     
 oneRowSpriteIndexedAnimationFactory->initW(dx);
     
@@ -114,7 +114,7 @@ oneRowSpriteIndexedAnimationFactory->initW(dx);
             
     auto OneRowSpriteIndexedAnimationFactory::createFactoryDXY(Image* image, int32_t dx, int32_t dy, AnimationBehaviorFactory* animationBehaviorFactory) -> OneRowSpriteIndexedAnimationFactory*{
 
-    OneRowSpriteIndexedAnimationFactory* oneRowSpriteIndexedAnimationFactory = new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), 0, 0, animationBehaviorFactory);;
+    OneRowSpriteIndexedAnimationFactory* oneRowSpriteIndexedAnimationFactory = new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), int32_t(0), int32_t(0), animationBehaviorFactory);;
     
 oneRowSpriteIndexedAnimationFactory->init(dx, dy);
     
@@ -137,7 +137,7 @@ oneRowSpriteIndexedAnimationFactory->init(dx, dy);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, 0, 0, animationBehaviorFactory);
+                        return new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), width, height, int32_t(0), int32_t(0), animationBehaviorFactory);
 }
 
 
@@ -150,7 +150,7 @@ oneRowSpriteIndexedAnimationFactory->init(dx, dy);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), 0, 0, animationBehaviorFactory);
+                        return new OneRowSpriteIndexedAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), int32_t(0), int32_t(0), animationBehaviorFactory);
 }
 
 
@@ -173,7 +173,7 @@ this->animationFactoryInitializationVisitor->dy= dy;
 
 
     auto OneRowSpriteIndexedAnimationFactory::initW(int32_t dx) -> void{
-this->init(dx, 0);
+this->init(dx, int32_t(0));
     
 this->animationFactoryInitializationVisitor->dx +=  -(this->animationFactoryInitializationVisitor->width>>2);
     

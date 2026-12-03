@@ -72,8 +72,8 @@
 #include "GeographicMapCellTypeFactory.h"
 #endif
 
-std::vector<GeographicMapCellType*> GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = {};
-auto GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_owner() -> GeographicMapCellType* { static std::unique_ptr<GeographicMapCellType> value(new GeographicMapCellType(Integer.MIN_VALUE, 0)); return value.get(); }
+decltype(GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY) GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = {};
+auto GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_owner() -> GeographicMapCellType* { static std::unique_ptr<GeographicMapCellType> value(new GeographicMapCellType(Integer.MIN_VALUE, int32_t(0))); return value.get(); }
 GeographicMapCellType* GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE = GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE_owner();
 
 GeographicMapCellType::GeographicMapCellType(int32_t type, int32_t reset) : logUtil(LogUtil::getInstance()){

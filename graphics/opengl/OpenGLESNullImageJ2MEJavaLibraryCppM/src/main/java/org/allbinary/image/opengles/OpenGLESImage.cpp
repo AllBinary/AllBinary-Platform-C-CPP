@@ -99,7 +99,7 @@
 //OpenGLESNullImageJ2MEJavaLibrary
 auto OpenGLESImage::NULL_OPENGL_IMAGE_owner() -> OpenGLESImage* { static std::unique_ptr<OpenGLESImage> value(new OpenGLESImage(NullImage::NULL_IMAGE, PlatformBitmapBaseFactory::NULL_PLATFORM_BITMAP_BASE_FACTORY, PlatformTextureBaseFactory::NULL_PLATFORM_TEXTURE_BASE_FACTORY)); return value.get(); }
 OpenGLESImage* OpenGLESImage::NULL_OPENGL_IMAGE = OpenGLESImage::NULL_OPENGL_IMAGE_owner();
-BasicArrayList* OpenGLESImage::texture2dList = new BasicArrayListD();
+decltype(OpenGLESImage::texture2dList) OpenGLESImage::texture2dList = new BasicArrayListD();
 
 OpenGLESImage::OpenGLESImage(Image* image, PlatformBitmapBaseFactory* bitmapFactory, PlatformTextureBaseFactory* textureFactory) : commonStrings(CommonStrings::getInstance()), openGLESImageProperties(new OpenGLESImageProperties()){
 this->openGLBitmap= bitmapFactory->createBitmap(image);

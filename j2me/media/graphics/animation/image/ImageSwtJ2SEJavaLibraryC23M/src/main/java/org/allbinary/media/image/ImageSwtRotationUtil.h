@@ -33,7 +33,7 @@ typedef struct CommonStrings CommonStrings;
 typedef struct SWT SWT;
 typedef struct GC GC;
 typedef struct ImageData ImageData;
-typedef struct Image Image;
+typedef struct EclipseImage EclipseImage;
 #pragma push_macro("C23_STRUCT_ONLY")
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
@@ -56,16 +56,16 @@ ImageSwtRotationUtil* ImageSwtRotationUtil_getInstance(void);
 
 void ImageSwtRotationUtil_init(ImageSwtRotationUtil* this);
 
-Image* ImageSwtRotationUtil_getRotatedImage(ImageSwtRotationUtil* this, Image* bufferedImage, int32_t totalAngle);
+EclipseImage* ImageSwtRotationUtil_getRotatedImage(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, int32_t totalAngle);
 
 
-Image* ImageSwtRotationUtil_rotateImage(ImageSwtRotationUtil* this, Image* originalSwtImage, Image* newSwtImage, GC* gc, int32_t totalAngle);
+EclipseImage* ImageSwtRotationUtil_rotateImage(ImageSwtRotationUtil* this, EclipseImage* originalSwtImage, EclipseImage* newSwtImage, GC* gc, int32_t totalAngle);
 
-Image* ImageSwtRotationUtil_getRotatedImageSWT(ImageSwtRotationUtil* this, Image* bufferedImage, Image* newSwtImage, GC* gc, int32_t totalAngle);
+EclipseImage* ImageSwtRotationUtil_getRotatedImageSWT(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, EclipseImage* newSwtImage, GC* gc, int32_t totalAngle);
 
-Image** ImageSwtRotationUtil_getRotatedImages(ImageSwtRotationUtil* this, Image* bufferedImage, int32_t numberOfFrames, int32_t totalAngle);
+EclipseImage** ImageSwtRotationUtil_getRotatedImages(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, int32_t numberOfFrames, int32_t totalAngle);
 
-Image* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, Image** bufferedImageArray);
+EclipseImage* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, EclipseImage** bufferedImageArray);
 #define ImageSwtRotationUtil_new0 ImageSwtRotationUtil_new
 #define ImageSwtRotationUtil_init0 ImageSwtRotationUtil_init
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
@@ -96,8 +96,8 @@ void ImageSwtRotationUtil_register(void);
 #include "org/allbinary/media/image/ImageUtil.h"
 #endif
 
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
 
 #endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGESWTROTATIONUTIL_H_AFTER_STRUCT

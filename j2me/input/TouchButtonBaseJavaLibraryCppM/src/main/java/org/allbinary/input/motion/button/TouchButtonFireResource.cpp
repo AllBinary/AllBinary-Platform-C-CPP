@@ -58,7 +58,7 @@
 #include "TouchButtonResource.h"
 #endif
 
-TouchButtonResource* TouchButtonFireResource::instance = new TouchButtonFireResource();
+decltype(TouchButtonFireResource::instance) TouchButtonFireResource::instance = new TouchButtonFireResource();
 
     auto TouchButtonFireResource::getInstance() -> TouchButtonResource*{
 

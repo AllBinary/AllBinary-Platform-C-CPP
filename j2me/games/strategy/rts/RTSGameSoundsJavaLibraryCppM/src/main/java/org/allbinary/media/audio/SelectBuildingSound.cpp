@@ -58,7 +58,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Sound* SelectBuildingSound::soundInterface = new SelectBuildingSound();
+decltype(SelectBuildingSound::soundInterface) SelectBuildingSound::soundInterface = new SelectBuildingSound();
 
 SelectBuildingSound::SelectBuildingSound() : CompositeSound("resource:/wav/select_building.wav"){
 

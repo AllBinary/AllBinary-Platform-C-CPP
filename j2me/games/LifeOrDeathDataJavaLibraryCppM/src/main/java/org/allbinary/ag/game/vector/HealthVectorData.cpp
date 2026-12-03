@@ -60,7 +60,7 @@
 
 HealthVectorData::HealthVectorData() {
         }
-        std::vector<std::vector<std::vector<int32_t>>> HealthVectorData::points = 
+        decltype(HealthVectorData::points) HealthVectorData::points = 
                                                         {
                                                             {{2,1},{3,2},{3,2},{4,1},{4,1},{5,1},{5,1},{6,2},{6,2},{6,3},{6,3},{3,6},{3,6},{0,3},{0,3},{0,2},{0,2},{1,1},{1,1},{2,1},{1000,1000}}
                                                         };

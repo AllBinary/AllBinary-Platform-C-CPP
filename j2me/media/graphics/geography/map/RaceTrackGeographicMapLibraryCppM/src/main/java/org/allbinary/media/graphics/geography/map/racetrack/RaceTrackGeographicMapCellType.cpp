@@ -28,11 +28,15 @@
         #include "org/allbinary/media/graphics/geography/map/racetrack/RaceTrackGeographicMapCellType.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
 #include <org/allbinary/string/CommonStrings.h>
 
@@ -58,7 +62,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
+
 
 RaceTrackGeographicMapCellType::RaceTrackGeographicMapCellType(std::string name, int32_t type, int32_t travelCost, int32_t reset) : GeographicMapCellType(type, reset){
 

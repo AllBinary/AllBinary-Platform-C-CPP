@@ -64,7 +64,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* ApplicationConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(ApplicationConfiguration::instance) ApplicationConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto ApplicationConfiguration::getInstance() -> ApplicationConfiguration*{
 

@@ -161,7 +161,7 @@ SimpleFileUtil* SimpleFileUtil::instance = SimpleFileUtil::instance_owner();
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->loadFileAsListReturnLine(inputStream, max, byteArray1, 0);;
+                        return this->loadFileAsListReturnLine(inputStream, max, byteArray1, int32_t(0));;
 }
 
 
@@ -239,7 +239,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->commonStrings->AD
 startIndex= index;
     
 
-        while(index < size -1 && byteArray[index] != '\n')
+        while(index < size -1 && byteArray[index] != static_cast<int8_t>('\n'))
         {
 index++;
     
@@ -250,7 +250,7 @@ index++;
                         
                                     {
                                     
-                        if(index > 0 && byteArray[index -1] == '\r')
+                        if(index > 0 && byteArray[index -1] == static_cast<int8_t>('\r'))
                         
                                     {
                                     returnLine= 1;

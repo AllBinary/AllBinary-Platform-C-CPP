@@ -102,7 +102,7 @@
 #include "AllBinaryGameLayer.h"
 #endif
 
-Object* CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil::getInstance()->NULL_OBJECT;
+decltype(CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER) CollidableCompositeLayer::NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil::getInstance()->NULL_OBJECT;
 
     auto CollidableCompositeLayer::getNullInstance() -> CollidableCompositeLayer*{
 

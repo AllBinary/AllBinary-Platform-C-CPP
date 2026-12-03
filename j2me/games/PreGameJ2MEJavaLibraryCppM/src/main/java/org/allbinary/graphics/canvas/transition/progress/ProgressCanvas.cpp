@@ -165,7 +165,7 @@ this->pathFindingThreadPool->runAPriorityTask();
                     
 this->backgroundBasicColor= backgroundBasicColor;
     
-this->gauge= new ABCustomGaugeItem(StringUtil::getInstance()->EMPTY_STRING, static_cast<int32_t>(this->maxValue), 0, backgroundBasicColor, foregroundBasicColor);
+this->gauge= new ABCustomGaugeItem(StringUtil::getInstance()->EMPTY_STRING, static_cast<int32_t>(this->maxValue), int32_t(0), backgroundBasicColor, foregroundBasicColor);
     
 }
 
@@ -219,7 +219,7 @@ this->gauge->setLabel(this->commonStrings->PLEASE_WAIT);
     
 this->setText(this->TEXT);
     
-this->setValue(0);
+this->setValue(int32_t(0));
     
 this->inGameProcessor= Processor::getInstance();
     
@@ -241,7 +241,7 @@ this->gauge->setLabel(this->backgroundLabel);
     
 this->setText(this->TEXT);
     
-this->setValue(0);
+this->setValue(int32_t(0));
     
 this->inGameProcessor= Processor::getInstance();
     
@@ -355,9 +355,9 @@ this->gauge->setValue(this->gauge->getValue() +this->getMaxValue() /value);
 
 
     auto ProgressCanvas::setValue(int32_t value) -> void{
-this->value= value;
+this->value= static_cast<float>(value);
     
-this->gauge->setValue(value);
+this->gauge->setValue(static_cast<float>(value));
     
 }
 
@@ -373,9 +373,9 @@ this->myFontProcessor->process(graphics);
     
 graphics->setColor(this->backgroundBasicColor->intValue());
     
-graphics->fillRect(0, 0, this->displayInfo->getLastWidth(), this->displayInfo->getLastHeight());
+graphics->fillRect(int32_t(0), int32_t(0), this->displayInfo->getLastWidth(), this->displayInfo->getLastHeight());
     
-this->gauge->paintXY(graphics, 0, 0);
+this->gauge->paintXY(graphics, int32_t(0), int32_t(0));
     
 this->hasPainted= true;
     

@@ -170,7 +170,7 @@ cosine= (next *this->noDecimalTrigTable->cos(static_cast<int32_t>(angle)));
     
 beamY=  -static_cast<int32_t>((cosine /this->noDecimalTrigTable->SCALE));
     
-weaponLayer= this->weaponLayerCircularStaticPool->getInstanceWeaponLayer(sourceLayerInterface, x +beamX, y +beamY, 0, static_cast<int32_t>(angle), static_cast<int32_t>(otherAngle), weaponProperties, scoreableInterface);
+weaponLayer= this->weaponLayerCircularStaticPool->getInstanceWeaponLayer(sourceLayerInterface, x +beamX, y +beamY, int32_t(0), static_cast<int32_t>(angle), static_cast<int32_t>(otherAngle), weaponProperties, scoreableInterface);
     
 allbinaryLayerManager->append(weaponLayer);
     

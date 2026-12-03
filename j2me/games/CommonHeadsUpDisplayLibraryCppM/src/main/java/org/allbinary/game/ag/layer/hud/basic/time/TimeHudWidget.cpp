@@ -151,7 +151,7 @@ this->totalDigits= this->timer->getCurrentTotalDigits();
 
 
     auto TimeHudWidget::paint(Graphics* graphics) -> void{
-BasicHud::paintDX(graphics, this->TIME_CHAR_ARRAY, 0, this->TIME_CHAR_ARRAY.size(), this->string, 0, this->totalDigits, this->offset);
+BasicHud::paintDX(graphics, this->TIME_CHAR_ARRAY, int32_t(0), this->TIME_CHAR_ARRAY.size(), this->string, int32_t(0), this->totalDigits, this->offset);
     
 }
 

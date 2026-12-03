@@ -83,7 +83,7 @@ GameStatisticsFactory* GameStatisticsFactory::instance = GameStatisticsFactory::
                         if(this->stringBuffer->length() > 12000)
                         
                                     {
-                                    this->stringBuffer->delete_(0, this->stringBuffer->length());
+                                    this->stringBuffer->delete_(int32_t(0), this->stringBuffer->length());
     
 this->stringBuffer->append("Old Stats Cleared");
     

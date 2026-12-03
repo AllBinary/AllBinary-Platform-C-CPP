@@ -144,7 +144,7 @@ this->list->add(partInterfaceArray[index]);
         {
 layerInterfaceFactoryInterface= dynamic_cast<CountedPickedUpLayerInterfaceFactory*>(countedBasicArrayList->objectArray[index]);
     
-this->list->add(new CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface));
+this->list->add(new CountedLayerInterfaceFactoryPart(int32_t(0), layerInterfaceFactoryInterface));
     
 }
 

@@ -28,6 +28,8 @@
         #include "org/allbinary/graphics/displayable/screen/CommandForm.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -106,8 +108,13 @@
 #elif __has_include("ScreenRepaintProcessorFactory.h")
 #include "ScreenRepaintProcessorFactory.h"
 #endif
+#if __has_include("org/allbinary/graphics/displayable/screen/Object.h")
+#include "org/allbinary/graphics/displayable/screen/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
-Object* CommandForm::NULL_COMMAND_FORM = NullUtil::getInstance()->NULL_OBJECT;
+decltype(CommandForm::NULL_COMMAND_FORM) CommandForm::NULL_COMMAND_FORM = NullUtil::getInstance()->NULL_OBJECT;
 
     auto CommandForm::getNullCommandForm() -> CommandForm*{
 

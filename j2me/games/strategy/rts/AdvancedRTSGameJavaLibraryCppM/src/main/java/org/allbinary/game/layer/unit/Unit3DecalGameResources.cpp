@@ -74,7 +74,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* Unit3DecalGameResources::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(Unit3DecalGameResources::instance) Unit3DecalGameResources::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto Unit3DecalGameResources::getInstance() -> BasicGameResources*{
 

@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -62,6 +66,11 @@ class ViewPositionBase;
 #include "CollidableDamageWeaponBehavior.h"
 #else
 class CollidableDamageWeaponBehavior;
+#endif
+#if !__has_include("org/allbinary/game/layer/weapon/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -103,6 +112,9 @@ public: DamageWeaponLayer(std::string name, RemoteInfo* remoteInfo, Movement* mo
 #endif
 #if __has_include("org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior.h")
 #include "org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
 #endif
 
         #endif

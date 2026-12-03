@@ -68,7 +68,7 @@
 
 CapitalEventHandlerFactory::CapitalEventHandlerFactory() {
         }
-        std::vector<CapitalEventHandler*> CapitalEventHandlerFactory::capitalEventHandlerArray = std::vector<CapitalEventHandler*>(10);
+        decltype(CapitalEventHandlerFactory::capitalEventHandlerArray) CapitalEventHandlerFactory::capitalEventHandlerArray = std::vector<CapitalEventHandler*>(10);
 int32_t CapitalEventHandlerFactory::javaStaticInitResult = CapitalEventHandlerFactory::javaStaticInit();
         auto CapitalEventHandlerFactory::javaStaticInit() -> int32_t {
                     

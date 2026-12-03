@@ -233,7 +233,7 @@ this->GeographicMapTopViewLayerBehavior::gravity();
                         if(hasSolidBlock)
                         
                                     {
-                                    velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+                                    velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
 this->previousGeographicMapCellPosition= SimpleGeographicMapCellPositionFactory::NULL_GEOGRAPHIC_MAP_CELL_POSITION;
     
@@ -371,7 +371,7 @@ topViewCharacterInterface->leftp();
                                     }
                                 
                         else {
-                            velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+                            velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
 
                         }
@@ -429,7 +429,7 @@ topViewCharacterInterface->rightp();
                                     }
                                 
                         else {
-                            velocityProperties->getVelocityXBasicDecimalP()->setint(0);
+                            velocityProperties->getVelocityXBasicDecimalP()->setint(int32_t(0));
     
 
                         }

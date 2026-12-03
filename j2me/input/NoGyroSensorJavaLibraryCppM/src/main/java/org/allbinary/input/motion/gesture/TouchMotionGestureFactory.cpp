@@ -66,7 +66,7 @@
 #include "MotionGestureInput.h"
 #endif
 
-Object* TouchMotionGestureFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(TouchMotionGestureFactory::instance) TouchMotionGestureFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto TouchMotionGestureFactory::getInstance() -> TouchMotionGestureFactory*{
 

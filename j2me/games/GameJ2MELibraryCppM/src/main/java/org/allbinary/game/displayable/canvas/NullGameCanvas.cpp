@@ -117,7 +117,7 @@ LogUtil::getInstance()->put(CommonStrings::getInstance()->EXCEPTION, "NullGameCa
 
 }
 
-Object* NullGameCanvas::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(NullGameCanvas::instance) NullGameCanvas::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto NullGameCanvas::getInstance() -> NullGameCanvas*{
 

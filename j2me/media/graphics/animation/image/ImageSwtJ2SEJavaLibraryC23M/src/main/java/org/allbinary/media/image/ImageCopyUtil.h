@@ -52,10 +52,10 @@ typedef struct org org;
 #undef C23_STRUCT_ONLY
 #define C23_STRUCT_ONLY 1
 #pragma pop_macro("C23_STRUCT_ONLY")
-typedef struct Image Image;
-typedef struct Image Image;
-typedef struct Image Image;
-typedef struct Image Image;
+typedef struct EclipseImage EclipseImage;
+typedef struct EclipseImage EclipseImage;
+typedef struct EclipseImage EclipseImage;
+typedef struct EclipseImage EclipseImage;
 
 typedef struct ImageCopyUtil ImageCopyUtil;
 struct ImageCopyUtil {

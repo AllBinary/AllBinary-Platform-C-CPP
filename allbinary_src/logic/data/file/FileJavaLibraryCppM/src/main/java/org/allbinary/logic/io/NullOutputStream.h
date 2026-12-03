@@ -74,7 +74,7 @@ class NullOutputStream: public OutputStream {
 
                 //@Throws(IOException.constructor)
             
-    public: void write(std::vector<int8_t> b, int32_t off, int32_t len);
+    public: void write(const std::vector<int8_t>& b, int32_t off, int32_t len);
 
     public: void close();
 

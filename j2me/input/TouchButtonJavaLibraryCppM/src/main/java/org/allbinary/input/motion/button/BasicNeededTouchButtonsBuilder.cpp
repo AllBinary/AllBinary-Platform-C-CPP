@@ -125,7 +125,7 @@ BasicNeededTouchButtonsBuilder::BasicNeededTouchButtonsBuilder() : logUtil(LogUt
     CommonButtons* commonButtons = CommonButtons::getInstance();;
     
 
-    Animation* animationInterface = NullAnimationFactory::getFactoryInstance()->getInstance(0);;
+    Animation* animationInterface = NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0));;
     
 
     TouchButton* UP = new TouchButton(BasicTouchInputFactory::getInstance()->UP, animationInterface, animationInterface, commonButtons->NORMAL_BUTTON, basicTouchButtonCellPositionFactory->SECOND_FROM_BOTTOM_LEFT, touchButtonLocationHelper->getColumnsRemainderHalf(), touchButtonLocationHelper->getRowsRemainderHalf());;

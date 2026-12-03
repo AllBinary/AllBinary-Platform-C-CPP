@@ -63,7 +63,7 @@
 #include "Sound.h"
 #endif
 
-Sound* ErrorSound::soundInterface = new ErrorSound();
+decltype(ErrorSound::soundInterface) ErrorSound::soundInterface = new ErrorSound();
 
 ErrorSound::ErrorSound() : CompositeSound("resource:/wav/error.wav"){
 

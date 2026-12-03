@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 class Animation;
 class AnimationBehaviorFactory;
 class AnimationInterfaceFactoryInterface;
@@ -61,6 +63,11 @@ class RotationAnimation;
 #include "AutoCompoundRotationAnimation.h"
 #else
 class AutoCompoundRotationAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/compound/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -103,6 +110,9 @@ public: AutoCompoundRotationAnimationInterfaceFactory(std::vector<AnimationInter
 #endif
 #if __has_include("org/allbinary/animation/compound/AutoCompoundRotationAnimation.h")
 #include "org/allbinary/animation/compound/AutoCompoundRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/Object.h")
+#include "org/allbinary/animation/compound/Object.h"
 #endif
 
         #endif

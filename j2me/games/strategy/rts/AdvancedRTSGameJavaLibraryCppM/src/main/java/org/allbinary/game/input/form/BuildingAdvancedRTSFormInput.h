@@ -33,6 +33,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 class AdvancedPlayerOwnedRTSLayers;
@@ -75,6 +77,11 @@ class DropCellPositionHistory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/input/form/BuildingRTSFormInput.h"
+#if !__has_include("org/allbinary/game/input/form/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -178,6 +185,9 @@ public: BuildingAdvancedRTSFormInput(std::vector<Group*> groupInterface, bool is
 #endif
 #if __has_include("org/allbinary/game/input/form/BuildingRTSFormInput.h")
 #include "org/allbinary/game/input/form/BuildingRTSFormInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/Object.h")
+#include "org/allbinary/game/input/form/Object.h"
 #endif
 
         #endif

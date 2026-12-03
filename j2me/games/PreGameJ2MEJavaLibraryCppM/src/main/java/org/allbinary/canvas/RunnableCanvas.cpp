@@ -435,7 +435,7 @@ this->runnableCanvasRefreshHelper->process();
                         if(this->isRunning() && !this->isSingleThread())
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 
     int64_t currentTimeMillis = this->systemWrapper->currentTimeMillis();;
@@ -451,7 +451,7 @@ this->processSleep();
                         if(!this->isPausable())
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->END_PAUSE)->appendlong(currentTimeMillis)), this, this->PROCESS_LOOP_SLEEP);
     

@@ -103,7 +103,7 @@ WebCommandProcessor* WebCommandProcessor::instance = WebCommandProcessor::instan
     auto WebCommandProcessor::process(CommandListener* midletCommandListener, Command* command, Canvas* canvas) -> void{
 
         try {
-            this->list->removeAt(0);
+            this->list->removeAt(int32_t(0));
     
 
                 //: 

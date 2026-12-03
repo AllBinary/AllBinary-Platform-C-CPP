@@ -59,7 +59,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* ABCustomItem::NULL_CUSTOM_ITEM = NullUtil::getInstance()->NULL_OBJECT;
+decltype(ABCustomItem::NULL_CUSTOM_ITEM) ABCustomItem::NULL_CUSTOM_ITEM = NullUtil::getInstance()->NULL_OBJECT;
 
     auto ABCustomItem::getNullInstance() -> ABCustomItem*{
 

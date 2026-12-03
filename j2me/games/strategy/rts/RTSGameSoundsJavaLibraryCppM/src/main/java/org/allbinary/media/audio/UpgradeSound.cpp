@@ -58,7 +58,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Sound* UpgradeSound::soundInterface = new UpgradeSound();
+decltype(UpgradeSound::soundInterface) UpgradeSound::soundInterface = new UpgradeSound();
 
 UpgradeSound::UpgradeSound() : CompositeSound("resource:/wav/upgrade.wav"){
 

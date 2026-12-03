@@ -161,14 +161,14 @@ name= stringUtil->EMPTY_STRING;
                                     }
                                 
                         else {
-                            stringMaker->delete_(0, stringMaker->length());
+                            stringMaker->delete_(int32_t(0), stringMaker->length());
     
 name= JavaString::valueOf(stringMaker->append(TEAM)->appendint(size));
     
 
                         }
                             
-this->list->add(new Group(name, (size +3)));
+this->list->add(new Group(name, static_cast<int16_t>((size +3))));
     
 size++;
     

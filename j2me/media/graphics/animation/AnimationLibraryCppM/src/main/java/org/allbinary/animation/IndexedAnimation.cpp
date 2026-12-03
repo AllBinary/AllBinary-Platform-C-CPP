@@ -80,6 +80,11 @@
 #elif __has_include("AnimationBehavior.h")
 #include "AnimationBehavior.h"
 #endif
+#if __has_include("org/allbinary/animation/Graphics.h")
+#include "org/allbinary/animation/Graphics.h"
+#elif __has_include("Graphics.h")
+#include "Graphics.h"
+#endif
 
 
 IndexedAnimation::IndexedAnimation(AnimationBehavior* animationBehavior) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()){
@@ -102,7 +107,7 @@ this->animationBehaviorP= animationBehavior;
     auto IndexedAnimation::reset() -> void{
 this->animationBehaviorP->reset();
     
-this->setFrame(0);
+this->setFrame(int32_t(0));
     
 }
 

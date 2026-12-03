@@ -130,10 +130,10 @@ AnimationFactorySpriteScaleUtil* AnimationFactorySpriteScaleUtil::instance = Ani
                         
                                     {
                                     
-    float scaleX = (scaleWidth) /(width);;
+    float scaleX = (static_cast<float>(scaleWidth)) /(static_cast<float>(width));;
     
 
-    float scaleY = (scaleHeight) /(height);;
+    float scaleY = (static_cast<float>(scaleHeight)) /(static_cast<float>(height));;
     
 
                         if((scaleX == 1.0 && scaleY == 1.0) || (scaleX == 0.0 || scaleY == 0.0))
@@ -163,7 +163,7 @@ sprite= spriteFactory->createSprite(scaledImage, width, height);
 
     int32_t by16Width = multiplesOf16Width *16;;
     
-scaleX= (by16Width) /width;
+scaleX= (static_cast<float>(by16Width)) /width;
     
 
     int32_t multiplesOf16Height = height2 /16;;
@@ -171,7 +171,7 @@ scaleX= (by16Width) /width;
 
     int32_t by16Height = multiplesOf16Height *16;;
     
-scaleY= (by16Height) /height;
+scaleY= (static_cast<float>(by16Height)) /height;
     
 
                         if(scaleWidth < width)

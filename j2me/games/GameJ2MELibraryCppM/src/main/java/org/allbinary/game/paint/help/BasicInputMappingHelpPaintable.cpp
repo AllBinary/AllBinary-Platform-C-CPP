@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 #include <org/allbinary/game/input/GameKey.h>
 
       
@@ -92,6 +94,11 @@
 #elif __has_include("HelpPaintable.h")
 #include "HelpPaintable.h"
 #endif
+#if __has_include("org/allbinary/game/paint/help/Object.h")
+#include "org/allbinary/game/paint/help/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
 BasicInputMappingHelpPaintable::BasicInputMappingHelpPaintable(std::vector<GameInputMapping*> gameInputMappingArray, BasicColor* basicColor) : HelpPaintable("Help Screen", BasicColorFactory::getInstance()->BLACK, basicColor), NONE(GameKeyFactory::getInstance()->NONE){
@@ -146,7 +153,7 @@ gameKey= gameInputMapping->getGameKey();
     
 list= gameKeyMapping->getInputMapping()->getMappedInput(gameKey);
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 keyInfo[index]= JavaString::valueOf(stringMaker->append(gameInputMapping->getName())->append(EQUAL)->append(this->get(list)));
     

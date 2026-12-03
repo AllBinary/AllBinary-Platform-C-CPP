@@ -97,7 +97,7 @@
 #include "GameConfiguration.h"
 #endif
 
-Object* GameConfigurationCentral::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
+decltype(GameConfigurationCentral::SINGLETON) GameConfigurationCentral::SINGLETON = NullUtil::getInstance()->NULL_OBJECT;
 
     auto GameConfigurationCentral::getInstance() -> GameConfigurationCentral*{
 
@@ -125,11 +125,11 @@ GameConfigurationCentral::GameConfigurationCentral() : logUtil(LogUtil::getInsta
     
 this->SCALE= new GameConfiguration("Scale", smallIntegerSingletonFactory->getAt(2), smallIntegerSingletonFactory->getAt(2), smallIntegerSingletonFactory->getAt(3));
     
-this->ORIENTATION= new GameConfiguration("Orientation", smallIntegerSingletonFactory->getAt(0), smallIntegerSingletonFactory->getAt(0), smallIntegerSingletonFactory->getAt(8));
+this->ORIENTATION= new GameConfiguration("Orientation", smallIntegerSingletonFactory->getAt(int32_t(0)), smallIntegerSingletonFactory->getAt(int32_t(0)), smallIntegerSingletonFactory->getAt(8));
     
-this->SENSOR_UPDATE_RATE= new GameConfiguration("Sensor Update Rate", smallIntegerSingletonFactory->getAt(0), smallIntegerSingletonFactory->getAt(0), smallIntegerSingletonFactory->getAt(3));
+this->SENSOR_UPDATE_RATE= new GameConfiguration("Sensor Update Rate", smallIntegerSingletonFactory->getAt(int32_t(0)), smallIntegerSingletonFactory->getAt(int32_t(0)), smallIntegerSingletonFactory->getAt(3));
     
-this->VIBRATION= new GameConfiguration("Vibration", smallIntegerSingletonFactory->getAt(0), smallIntegerSingletonFactory->getAt(0), smallIntegerSingletonFactory->getAt(3));
+this->VIBRATION= new GameConfiguration("Vibration", smallIntegerSingletonFactory->getAt(int32_t(0)), smallIntegerSingletonFactory->getAt(int32_t(0)), smallIntegerSingletonFactory->getAt(3));
     
 this->CHALLENGE_LEVEL= new GameConfiguration("Global Challenge Level", smallIntegerSingletonFactory->getAt(3), smallIntegerSingletonFactory->getAt(1), smallIntegerSingletonFactory->getAt(10));
     
@@ -147,7 +147,7 @@ this->PLAYER_INPUT_WAIT= new GameConfiguration("Input Wait", smallIntegerSinglet
     
 this->SPEED= new GameConfiguration("Game Speed (Device Specific)", smallIntegerSingletonFactory->getAt(5), smallIntegerSingletonFactory->getAt(1), smallIntegerSingletonFactory->getAt(10));
     
-this->SOUND_VOLUME= new GameConfiguration("Sound Volume", smallIntegerSingletonFactory->getAt(6), smallIntegerSingletonFactory->getAt(0), smallIntegerSingletonFactory->getAt(10));
+this->SOUND_VOLUME= new GameConfiguration("Sound Volume", smallIntegerSingletonFactory->getAt(6), smallIntegerSingletonFactory->getAt(int32_t(0)), smallIntegerSingletonFactory->getAt(10));
     
 this->MAX_GAME_OBJECTS= new GameConfiguration("Max Game Objects", smallIntegerSingletonFactory->getAt(20), smallIntegerSingletonFactory->getAt(1), smallIntegerSingletonFactory->getAt(50));
     
@@ -180,7 +180,7 @@ keyValuePersistance->loadAll(abeClientInformation);
                         
                                     {
                                     
-    ABHashtable<Object*, Object*>* hashtable = keyValuePersistance->get(0);;
+    ABHashtable<Object*, Object*>* hashtable = keyValuePersistance->get(int32_t(0));;
     
 
     Object* anyType = JavaBoxes::toObject(this->SCALE->getName());;

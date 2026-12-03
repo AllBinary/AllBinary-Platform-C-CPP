@@ -83,26 +83,26 @@ DirectionFactory* DirectionFactory::instance = DirectionFactory::instance_owner(
 }
 
 
-DirectionFactory::DirectionFactory() : LEFT(new Direction(CommonPhoneStrings::getInstance()->LEFT, "WEST", 0, 1)), RIGHT(new Direction(CommonPhoneStrings::getInstance()->RIGHT, "EAST", 1, 0)), DOWN(new Direction(CommonPhoneStrings::getInstance()->DOWN, "SOUTH", 2, 0)), UP(new Direction(CommonPhoneStrings::getInstance()->UP, "NORTH", 3, 0)), NOT_BORDERED_WITH(new Direction("NOT_BORDERED_WITH", "NOT_BORDERED_WITH", 8, 0)), NO_DIRECTION(new Direction("NO_DIRECTION", "NO_DIRECTION", 9, 0)), TOP(new Direction("TOP", "TOP", 10, 0)), BOTTOM(new Direction("BOTTOM", "BOTTOM", 11, 0)), ALL_DIRECTION(new Direction("ALL_DIRECTION", "ALL_DIRECTION", 12, 0)){
+DirectionFactory::DirectionFactory() : LEFT(new Direction(CommonPhoneStrings::getInstance()->LEFT, "WEST", int32_t(0), 1)), RIGHT(new Direction(CommonPhoneStrings::getInstance()->RIGHT, "EAST", 1, int32_t(0))), DOWN(new Direction(CommonPhoneStrings::getInstance()->DOWN, "SOUTH", 2, int32_t(0))), UP(new Direction(CommonPhoneStrings::getInstance()->UP, "NORTH", 3, int32_t(0))), NOT_BORDERED_WITH(new Direction("NOT_BORDERED_WITH", "NOT_BORDERED_WITH", 8, int32_t(0))), NO_DIRECTION(new Direction("NO_DIRECTION", "NO_DIRECTION", 9, int32_t(0))), TOP(new Direction("TOP", "TOP", 10, int32_t(0))), BOTTOM(new Direction("BOTTOM", "BOTTOM", 11, int32_t(0))), ALL_DIRECTION(new Direction("ALL_DIRECTION", "ALL_DIRECTION", 12, int32_t(0))){
 
     StringMaker* stringBuffer = new StringMaker();;
     
 
     CommonSeps* commonSeps = CommonSeps::getInstance();;
     
-this->UP_LEFT= new Direction("UP LEFT", JavaString::valueOf(stringBuffer->append(this->UP->getOtherName())->append(commonSeps->SPACE)->append(this->LEFT->getOtherName())), 4, 0);
+this->UP_LEFT= new Direction("UP LEFT", JavaString::valueOf(stringBuffer->append(this->UP->getOtherName())->append(commonSeps->SPACE)->append(this->LEFT->getOtherName())), 4, int32_t(0));
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
-this->UP_RIGHT= new Direction("UP RIGHT", JavaString::valueOf(stringBuffer->append(this->UP->getOtherName())->append(commonSeps->SPACE)->append(this->RIGHT->getOtherName())), 5, 0);
+this->UP_RIGHT= new Direction("UP RIGHT", JavaString::valueOf(stringBuffer->append(this->UP->getOtherName())->append(commonSeps->SPACE)->append(this->RIGHT->getOtherName())), 5, int32_t(0));
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
-this->DOWN_LEFT= new Direction("DOWN LEFT", JavaString::valueOf(stringBuffer->append(this->DOWN->getOtherName())->append(commonSeps->SPACE)->append(this->LEFT->getOtherName())), 6, 0);
+this->DOWN_LEFT= new Direction("DOWN LEFT", JavaString::valueOf(stringBuffer->append(this->DOWN->getOtherName())->append(commonSeps->SPACE)->append(this->LEFT->getOtherName())), 6, int32_t(0));
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
-this->DOWN_RIGHT= new Direction("DOWN RIGHT", JavaString::valueOf(stringBuffer->append(this->DOWN->getOtherName())->append(commonSeps->SPACE)->append(this->RIGHT->getOtherName())), 7, 0);
+this->DOWN_RIGHT= new Direction("DOWN RIGHT", JavaString::valueOf(stringBuffer->append(this->DOWN->getOtherName())->append(commonSeps->SPACE)->append(this->RIGHT->getOtherName())), 7, int32_t(0));
     
 }
 

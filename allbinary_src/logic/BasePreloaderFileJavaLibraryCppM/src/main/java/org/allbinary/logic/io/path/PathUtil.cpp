@@ -160,7 +160,7 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         if(indexOfFileExtensionDelmiter >= 0)
                         
                                     {
-                                    pathWithoutExtension= JavaString::substring(filePath, 0, indexOfFileExtensionDelmiter);
+                                    pathWithoutExtension= JavaString::substring(filePath, int32_t(0), indexOfFileExtensionDelmiter);
     
 
                                     }
@@ -209,7 +209,7 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
 
     auto PathUtil::isValidStart(std::string path) -> bool{
 
-                        if(path[0] == this->abPathData->SEPARATORCHAR || path[0] == '.')
+                        if(JavaString::charAt(path, int32_t(0)) == this->abPathData->SEPARATORCHAR || JavaString::charAt(path, int32_t(0)) == '.')
                         
                                     {
                                     
@@ -255,7 +255,7 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                                     }
                                 
 
-                        if(path[path.size() -1] == this->abPathData->SEPARATORCHAR)
+                        if(JavaString::charAt(path, JavaString::length(path) -1) == this->abPathData->SEPARATORCHAR)
                         
                                     {
                                     
@@ -389,7 +389,7 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                                     }
                                 
 
-                        if(path.size() == endIndex +1)
+                        if(JavaString::length(path) == endIndex +1)
                         
                                     {
                                     
@@ -398,13 +398,13 @@ PathUtil::PathUtil() : abPathData(AbPathData::getInstance()), filePathData(FileP
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->removeNameFromPath(JavaString::substring(path, 0, endIndex -1));;
+                        return this->removeNameFromPath(JavaString::substring(path, int32_t(0), endIndex -1));;
 
                                     }
                                 
                         else {
                             
-    std::string pathWithoutName = JavaString::substring(path, 0, endIndex);;
+    std::string pathWithoutName = JavaString::substring(path, int32_t(0), endIndex);;
     
 
 

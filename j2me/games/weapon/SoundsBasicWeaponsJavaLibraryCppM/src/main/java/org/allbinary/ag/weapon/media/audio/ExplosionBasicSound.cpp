@@ -59,7 +59,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Sound* ExplosionBasicSound::soundInterface = new ExplosionBasicSound();
+decltype(ExplosionBasicSound::soundInterface) ExplosionBasicSound::soundInterface = new ExplosionBasicSound();
 
 ExplosionBasicSound::ExplosionBasicSound() : CompositeSound("resource:/wav/explosion.wav"){
 

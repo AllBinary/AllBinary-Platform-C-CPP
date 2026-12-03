@@ -114,7 +114,7 @@ this->timeDelayHelper->delay= duration;
     
 this->myFontProcessor->process(graphics);
     
-graphics->drawString(this->VIBRATING, this->displayInfoSingleton->getLastHalfWidth() -(width>>1), 0, this->anchor);
+graphics->drawString(this->VIBRATING, this->displayInfoSingleton->getLastHalfWidth() -(width>>1), int32_t(0), this->anchor);
     
 
                                     }

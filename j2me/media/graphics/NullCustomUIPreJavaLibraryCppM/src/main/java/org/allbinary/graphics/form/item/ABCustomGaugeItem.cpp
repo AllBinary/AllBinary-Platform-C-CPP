@@ -53,7 +53,7 @@
 #include "ABCustomItem.h"
 #endif
 
-auto ABCustomGaugeItem::NULL_GAUGE_ITEM_owner() -> ABCustomGaugeItem* { static std::unique_ptr<ABCustomGaugeItem> value(new ABCustomGaugeItem(StringUtil::getInstance()->EMPTY_STRING, 1, 0, BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE)); return value.get(); }
+auto ABCustomGaugeItem::NULL_GAUGE_ITEM_owner() -> ABCustomGaugeItem* { static std::unique_ptr<ABCustomGaugeItem> value(new ABCustomGaugeItem(StringUtil::getInstance()->EMPTY_STRING, 1, int32_t(0), BasicColorFactory::getInstance()->BLACK, BasicColorFactory::getInstance()->WHITE)); return value.get(); }
 ABCustomGaugeItem* ABCustomGaugeItem::NULL_GAUGE_ITEM = ABCustomGaugeItem::NULL_GAUGE_ITEM_owner();
 
 ABCustomGaugeItem::ABCustomGaugeItem(std::string label, int32_t maxValue, int32_t initialValue, BasicColor* backgroundBasicColor, BasicColor* foregroundBasicColor) : ABCustomItem(label, backgroundBasicColor, foregroundBasicColor){

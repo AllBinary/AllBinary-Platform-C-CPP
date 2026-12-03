@@ -151,7 +151,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-DiveAndDirectionalTrackingAI::DiveAndDirectionalTrackingAI(AllBinaryLayer* ownerLayerInterface, ArtificialIntelligenceInterface* artificialIntelligenceInterface, GameInput* gameInput, Visitor* visitor) : BasicAI(ownerLayerInterface, gameInput), mathUtil(MathUtil::getInstance()), directionFactory(DirectionFactory::getInstance()), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()), timeDelayHelper(new TimeDelayHelper(500)), list(new BasicArrayListD()), directionToKeyMap({Canvas::LEFT,Canvas::DOWN,Canvas::UP,Canvas::RIGHT}), directionOfTarget(Direction::getInstance(0)), lastTrackingLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER), lastDirection(DirectionFactory::getInstance()->NO_DIRECTION){
+DiveAndDirectionalTrackingAI::DiveAndDirectionalTrackingAI(AllBinaryLayer* ownerLayerInterface, ArtificialIntelligenceInterface* artificialIntelligenceInterface, GameInput* gameInput, Visitor* visitor) : BasicAI(ownerLayerInterface, gameInput), mathUtil(MathUtil::getInstance()), directionFactory(DirectionFactory::getInstance()), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()), timeDelayHelper(new TimeDelayHelper(500)), list(new BasicArrayListD()), directionToKeyMap({Canvas::LEFT,Canvas::DOWN,Canvas::UP,Canvas::RIGHT}), directionOfTarget(Direction::getInstance(int32_t(0))), lastTrackingLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER), lastDirection(DirectionFactory::getInstance()->NO_DIRECTION){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -243,7 +243,7 @@ TrackingEventHandler::getInstance()->addListenerInterface(this);
                                     }
                                 
 
-    TrackingEvent* lastTrackingEvent = dynamic_cast<TrackingEvent*>(this->list->removeAt(0));;
+    TrackingEvent* lastTrackingEvent = dynamic_cast<TrackingEvent*>(this->list->removeAt(int32_t(0)));;
     
 this->lastTrackingLayerInterface= lastTrackingEvent->getLayerInterface();
     

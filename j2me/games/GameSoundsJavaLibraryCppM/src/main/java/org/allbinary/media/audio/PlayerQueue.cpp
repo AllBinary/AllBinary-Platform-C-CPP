@@ -128,7 +128,7 @@ PreLogUtil::put(this->commonStrings->EXCEPTION, this, this->commonStrings->ADD);
                         if(this->list->size() > 0)
                         
                                     {
-                                    sound= dynamic_cast<Sound*>(this->list->removeAt(0));
+                                    sound= dynamic_cast<Sound*>(this->list->removeAt(int32_t(0)));
     
 
                         if(sound != 
@@ -144,7 +144,7 @@ PreLogUtil::put(this->commonStrings->EXCEPTION, this, this->commonStrings->ADD);
 
         while(this->list->size() > this->max)
         {
-this->list->removeAt(0);
+this->list->removeAt(int32_t(0));
     
 }
 

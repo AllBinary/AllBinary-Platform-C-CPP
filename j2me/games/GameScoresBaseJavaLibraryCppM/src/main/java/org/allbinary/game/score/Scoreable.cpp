@@ -65,7 +65,7 @@
 #include "ScoreableInterface.h"
 #endif
 
-int32_t Scoreable::ID = SmallIntegerSingletonFactory::getInstance()->getAt(3);
+decltype(Scoreable::ID) Scoreable::ID = SmallIntegerSingletonFactory::getInstance()->getAt(3);
 
 Scoreable::Scoreable(int32_t points){
 this->points= points;

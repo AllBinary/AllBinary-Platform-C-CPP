@@ -112,6 +112,11 @@ class GameConfigurationUtil;
 #else
 class GameConfigurationCentral;
 #endif
+#if !__has_include("org/allbinary/game/configuration/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -239,6 +244,9 @@ public: GameOptionsForm(CommandListener* commandListener, std::string title, Bas
 #endif
 #if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/Object.h")
+#include "org/allbinary/game/configuration/Object.h"
 #endif
 
         #endif

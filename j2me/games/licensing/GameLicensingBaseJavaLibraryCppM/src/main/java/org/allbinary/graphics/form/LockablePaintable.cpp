@@ -76,7 +76,7 @@
 #endif
 
 
-LockablePaintable::LockablePaintable(int32_t lockedIndex) : animation(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LockedResources::getInstance()->LOCKED_DEMO_GAME_FEATURE_RESOURCE)->getInstance(0)){
+LockablePaintable::LockablePaintable(int32_t lockedIndex) : animation(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LockedResources::getInstance()->LOCKED_DEMO_GAME_FEATURE_RESOURCE)->getInstance(int32_t(0))){
 this->lockedIndex= lockedIndex;
     
 }

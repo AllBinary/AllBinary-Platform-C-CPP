@@ -105,7 +105,7 @@
 #include "InputMapping.h"
 #endif
 
-Object* InputToGameKeyMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(InputToGameKeyMapping::instance) InputToGameKeyMapping::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto InputToGameKeyMapping::getNullInstance() -> InputToGameKeyMapping*{
 

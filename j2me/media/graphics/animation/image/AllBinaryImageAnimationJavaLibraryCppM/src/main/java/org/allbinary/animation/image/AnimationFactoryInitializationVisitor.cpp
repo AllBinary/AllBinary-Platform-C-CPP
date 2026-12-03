@@ -85,9 +85,9 @@ AnimationFactoryInitializationVisitor::AnimationFactoryInitializationVisitor() {
 
     StringMaker* stringBuffer = new StringMaker();;
     
-stringBuffer->append(PositionStrings::getInstance()->DX_LABEL)->appendfloat(this->dx);
+stringBuffer->append(PositionStrings::getInstance()->DX_LABEL)->appendfloat(static_cast<float>(this->dx));
     
-stringBuffer->append(PositionStrings::getInstance()->DY_LABEL)->appendfloat(this->dy);
+stringBuffer->append(PositionStrings::getInstance()->DY_LABEL)->appendfloat(static_cast<float>(this->dy));
     
 stringBuffer->append(commonLabels->WIDTH_LABEL);
     

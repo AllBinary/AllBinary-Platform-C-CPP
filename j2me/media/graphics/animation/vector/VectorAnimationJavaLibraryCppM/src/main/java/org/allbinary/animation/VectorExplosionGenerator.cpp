@@ -203,7 +203,7 @@ frameIndex++;
                         if(!startFrame)
                         
                                     {
-                                    pointsBasicArrayList->removeAt(0);
+                                    pointsBasicArrayList->removeAt(int32_t(0));
     
 
                                     }

@@ -68,7 +68,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-Vertex::Vertex() : x(new BasicDecimal(0)), y(new BasicDecimal(0)), z(new BasicDecimal(0)){
+Vertex::Vertex() : x(new BasicDecimal(int32_t(0))), y(new BasicDecimal(int32_t(0))), z(new BasicDecimal(int32_t(0))){
 }
 
 

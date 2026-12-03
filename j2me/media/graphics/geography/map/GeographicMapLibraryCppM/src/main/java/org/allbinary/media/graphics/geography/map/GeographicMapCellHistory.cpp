@@ -122,7 +122,7 @@
 #include "BasicGeographicMap.h"
 #endif
 
-std::vector<GeographicMapCellHistory*> GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = {};
+decltype(GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY) GeographicMapCellHistory::NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = {};
 
 GeographicMapCellHistory::GeographicMapCellHistory() : logUtil(LogUtil::getInstance()), booleanFactory(BooleanFactory::getInstance()), animation(new TextAnimation(this->MISSED_INFO, AnimationBehavior::getInstance())), myFontProcessor(new UpdateMyFontProcessor(this)), RED(BasicColorFactory::getInstance()->RED->intValue()){
 this->list= new BasicArrayListD();
@@ -317,7 +317,7 @@ value= JavaBoxes::unbox<bool>(this->visitedList->get(index));
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return dynamic_cast<GeographicMapCellPosition*>(localList->get(0));
+                        return dynamic_cast<GeographicMapCellPosition*>(localList->get(int32_t(0)));
 }
 
 

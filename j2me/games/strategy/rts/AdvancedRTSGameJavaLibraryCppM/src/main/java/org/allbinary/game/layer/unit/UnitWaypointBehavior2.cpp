@@ -182,7 +182,7 @@ this->waypointPathRunnable= J2MEUtil::isHTML()
                                 new MultipassWaypointPathRunnable()
                                 :
 
-                            new WaypointPathRunnable();;
+                            new WaypointPathRunnable();
     
 }
 
@@ -462,7 +462,7 @@ this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->setTarget(this->assoc
     
 this->associatedAdvancedRTSGameLayer->getCaptionAnimationHelper()->update(this->unitWaypointStrings->TARGET, BasicColorFactory::getInstance()->GREEN);
     
-this->associatedAdvancedRTSGameLayer->setLoad(0);
+this->associatedAdvancedRTSGameLayer->setLoad(int32_t(0));
     
 this->setCurrentTargetDistance(anotherTargetDistance);
     
@@ -473,7 +473,7 @@ this->setTrackingWaypoint(false);
 this->targetList->clear();
     
 
-                        if(!this->isCloseRange(layerInterface, anotherTargetDistance) && this->canInsertWaypoint(0, this->currentTargetLayerInterfaceP))
+                        if(!this->isCloseRange(layerInterface, anotherTargetDistance) && this->canInsertWaypoint(int32_t(0), this->currentTargetLayerInterfaceP))
                         
                                     {
                                     
@@ -549,7 +549,7 @@ this->clearTarget();
                                     {
                                     this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->setTargetPathIgnoreNewPath(this->associatedAdvancedRTSGameLayer, this);
     
-this->insertWaypoint(0, this->currentTargetLayerInterfaceP);
+this->insertWaypoint(int32_t(0), this->currentTargetLayerInterfaceP);
     
 this->setRandomGeographicMapCellHistory(this->waypointPathsListP);
     
@@ -585,7 +585,7 @@ UnitWaypointBehavior::setGeographicMapCellHistoryPath(geographicMapCellPositionB
                         
                                     {
                                     
-    AdvancedRTSGameLayer* targetLayer = dynamic_cast<AdvancedRTSGameLayer*>(this->targetList->get(0));;
+    AdvancedRTSGameLayer* targetLayer = dynamic_cast<AdvancedRTSGameLayer*>(this->targetList->get(int32_t(0)));;
     
 this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->processWaypoint(this->associatedAdvancedRTSGameLayer, this, targetLayer, size);
     
@@ -1029,7 +1029,7 @@ this->removeWaypoint(waypointLayer, this->unitWaypointStrings->ALREADY_THERE);
                             
 }
 
-BasicArrayList* UnitWaypointBehavior2::runningWaypointPathList = new BasicArrayListD();
+decltype(UnitWaypointBehavior2::runningWaypointPathList) UnitWaypointBehavior2::runningWaypointPathList = new BasicArrayListD();
 
                 //@Throws(Exception.constructor)
             
@@ -1252,10 +1252,10 @@ UnitWaypointBehavior2::BuildingSteeringVisitor::BuildingSteeringVisitor() : posi
                         
                                     {
                                     
-    AllBinaryLayer* allbinaryLayer = dynamic_cast<AllBinaryLayer*>(this->getList()->get(0));;
+    AllBinaryLayer* allbinaryLayer = dynamic_cast<AllBinaryLayer*>(this->getList()->get(int32_t(0)));;
     
 
-    GeographicMapCellPosition* cellPosition = dynamic_cast<GeographicMapCellPosition*>(this->getPositionList()->get(0));;
+    GeographicMapCellPosition* cellPosition = dynamic_cast<GeographicMapCellPosition*>(this->getPositionList()->get(int32_t(0)));;
     
 
     bool clear = outer->buildingChase(allbinaryLayer, cellPosition);;

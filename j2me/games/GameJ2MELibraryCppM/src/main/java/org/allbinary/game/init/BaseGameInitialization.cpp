@@ -118,7 +118,7 @@
 #include "GameInitializationInterface.h"
 #endif
 
-auto BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION_owner() -> BaseGameInitialization* { static std::unique_ptr<BaseGameInitialization> value(new BaseGameInitialization({}, 0)); return value.get(); }
+auto BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION_owner() -> BaseGameInitialization* { static std::unique_ptr<BaseGameInitialization> value(new BaseGameInitialization(std::vector<ResourceInitialization*>{}, int32_t(0))); return value.get(); }
 BaseGameInitialization* BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION = BaseGameInitialization::NULL_BASE_GAME_INITIALIZATION_owner();
 
 BaseGameInitialization::BaseGameInitialization(std::vector<ResourceInitialization*> resourceInitializationArray, int32_t portion){

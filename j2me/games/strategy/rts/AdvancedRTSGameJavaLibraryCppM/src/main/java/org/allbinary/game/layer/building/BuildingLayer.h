@@ -123,6 +123,11 @@ class BuildingInfoHudPaintable;
 #else
 class AllBinaryEventObject;
 #endif
+#if !__has_include("org/allbinary/game/layer/building/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -399,6 +404,9 @@ public: BuildingLayer(RemoteInfo* remoteInfo, BuildingPropertiesFactory* buildin
 #endif
 #if __has_include("org/allbinary/game/layer/building/AllBinaryEventObject.h")
 #include "org/allbinary/game/layer/building/AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/layer/building/Object.h")
+#include "org/allbinary/game/layer/building/Object.h"
 #endif
 
         #endif

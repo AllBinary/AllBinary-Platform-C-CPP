@@ -138,7 +138,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, commonStrings->INIT, &e);
 
     std::string string = this->getString();;
     
-BasicGameResources::stringBuffer->delete_(0, BasicGameResources::stringBuffer->length());
+BasicGameResources::stringBuffer->delete_(int32_t(0), JavaString::length(BasicGameResources::stringBuffer));
     
 BasicGameResources::stringBuffer->append(ROOT);
     
@@ -148,7 +148,7 @@ BasicGameResources::stringBuffer->append(sizeString);
     
 this->RESOURCE= JavaString::valueOf(BasicGameResources::stringBuffer);
     
-BasicGameResources::stringBuffer->delete_(0, BasicGameResources::stringBuffer->length());
+BasicGameResources::stringBuffer->delete_(int32_t(0), JavaString::length(BasicGameResources::stringBuffer));
     
 BasicGameResources::stringBuffer->append(ROOT);
     

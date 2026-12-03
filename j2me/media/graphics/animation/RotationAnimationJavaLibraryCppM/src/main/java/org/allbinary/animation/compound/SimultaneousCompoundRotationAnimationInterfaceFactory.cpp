@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 #include <org/allbinary/animation/Animation.h>
 
       
@@ -78,6 +80,11 @@
 #include "org/allbinary/animation/compound/SimultaneousCompoundRotationAnimation.h"
 #elif __has_include("SimultaneousCompoundRotationAnimation.h")
 #include "SimultaneousCompoundRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/Object.h")
+#include "org/allbinary/animation/compound/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

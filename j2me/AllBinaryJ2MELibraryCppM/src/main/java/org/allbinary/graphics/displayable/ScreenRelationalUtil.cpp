@@ -98,10 +98,10 @@ ScreenRelationalUtil* ScreenRelationalUtil::instance = ScreenRelationalUtil::ins
     std::vector<int32_t> last = displayInfoSingleton->getLast();;
     
 
-    float width = last[displayInfoSingleton->WIDTH];;
+    float width = static_cast<float>(last[displayInfoSingleton->WIDTH]);;
     
 
-    float height = last[displayInfoSingleton->HEIGHT];;
+    float height = static_cast<float>(last[displayInfoSingleton->HEIGHT]);;
     
 
     float largestSize = width;;

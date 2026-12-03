@@ -35,6 +35,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/Integer.h"
@@ -156,8 +158,13 @@
 #elif __has_include("PlayersSingletonFactory.h")
 #include "PlayersSingletonFactory.h"
 #endif
+#if __has_include("org/allbinary/game/input/form/Object.h")
+#include "org/allbinary/game/input/form/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
-int32_t UnitRTSFormInput::DECAL_ID = SmallIntegerSingletonFactory::getInstance()->getAt(23);
+decltype(UnitRTSFormInput::DECAL_ID) UnitRTSFormInput::DECAL_ID = SmallIntegerSingletonFactory::getInstance()->getAt(23);
 
 UnitRTSFormInput::UnitRTSFormInput(std::vector<Group*> groupInterface) : RTSFormInput(groupInterface){
 

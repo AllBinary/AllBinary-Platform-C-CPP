@@ -77,7 +77,7 @@
 #include "Input.h"
 #endif
 
-Object* InputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(InputFactory::instance) InputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto InputFactory::getInstance() -> InputFactory*{
 
@@ -99,7 +99,7 @@ Object* InputFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 }
 
 
-InputFactory::InputFactory() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), MAX(SmallIntegerSingletonFactory::getInstance()->getMin()), inputIntegerArray(std::vector<Input*>(this->MAX)), NO_INPUT(new Input(0, this->commonStrings->UNKNOWN)){
+InputFactory::InputFactory() : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), MAX(SmallIntegerSingletonFactory::getInstance()->getMin()), inputIntegerArray(std::vector<Input*>(this->MAX)), NO_INPUT(new Input(int32_t(0), this->commonStrings->UNKNOWN)){
 
     int32_t size = this->inputIntegerArray.size();;
     

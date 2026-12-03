@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 class Canvas;
@@ -137,6 +139,11 @@ class RTSLayerUtil;
 #include "AllBinaryEventObject.h"
 #else
 class AllBinaryEventObject;
+#endif
+#if !__has_include("org/allbinary/game/layer/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -373,6 +380,9 @@ public: AdvancedRTSGameLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface* 
 #endif
 #if __has_include("org/allbinary/game/layer/AllBinaryEventObject.h")
 #include "org/allbinary/game/layer/AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Object.h")
+#include "org/allbinary/game/layer/Object.h"
 #endif
 
         #endif

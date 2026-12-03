@@ -65,7 +65,7 @@
 
 PartInterfaceUtil::PartInterfaceUtil() {
         }
-        std::vector<PartInterface*> PartInterfaceUtil::SINGLETON = {};
+        decltype(PartInterfaceUtil::SINGLETON) PartInterfaceUtil::SINGLETON = {};
 
     auto PartInterfaceUtil::getZeroArray() -> std::vector<PartInterface*>{
 

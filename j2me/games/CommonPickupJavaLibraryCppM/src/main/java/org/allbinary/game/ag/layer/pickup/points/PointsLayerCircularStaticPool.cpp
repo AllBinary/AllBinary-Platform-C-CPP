@@ -28,11 +28,15 @@
         #include "org/allbinary/game/ag/layer/pickup/points/PointsLayerCircularStaticPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -70,6 +74,11 @@
 #include "org/allbinary/game/ag/layer/pickup/points/PointsLayer.h"
 #elif __has_include("PointsLayer.h")
 #include "PointsLayer.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/points/Object.h")
+#include "org/allbinary/game/ag/layer/pickup/points/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

@@ -109,9 +109,9 @@
                         return new BasicWeaponPart(animationInterface, AllBinaryLayer::NULL_ALLBINARY_LAYER, WeaponProperties::NULL_WEAPON_PROPERTIES, NoScoreable::getInstance(), RelativeRelationship::NULL_RELATIVE_RELATIONSHIP);
 }
 
-BasicWeaponPart* BasicWeaponPart::NULL_BASIC_WEAPON_PART = BasicWeaponPart::createBasicWeaponPart(NullAnimationFactory::getFactoryInstance()->getInstance(0));
+decltype(BasicWeaponPart::NULL_BASIC_WEAPON_PART) BasicWeaponPart::NULL_BASIC_WEAPON_PART = BasicWeaponPart::createBasicWeaponPart(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)));
 
-BasicWeaponPart::BasicWeaponPart(Animation* animationInterface, AllBinaryLayer* sourceLayerInterface, WeaponProperties* weaponProperties, ScoreableInterface* scoreableInterface, RelativeRelationship* relativeRelationship) : animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(0)), ownerLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER), weaponProperties(WeaponProperties::NULL_WEAPON_PROPERTIES), scoreableInterface(NoScoreable::getInstance()), relativeRelationship(RelativeRelationship::NULL_RELATIVE_RELATIONSHIP){
+BasicWeaponPart::BasicWeaponPart(Animation* animationInterface, AllBinaryLayer* sourceLayerInterface, WeaponProperties* weaponProperties, ScoreableInterface* scoreableInterface, RelativeRelationship* relativeRelationship) : animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0))), ownerLayerInterface(AllBinaryLayer::NULL_ALLBINARY_LAYER), weaponProperties(WeaponProperties::NULL_WEAPON_PROPERTIES), scoreableInterface(NoScoreable::getInstance()), relativeRelationship(RelativeRelationship::NULL_RELATIVE_RELATIONSHIP){
 this->init(sourceLayerInterface, weaponProperties, scoreableInterface, relativeRelationship);
     
 this->setAnimationInterface(animationInterface);

@@ -114,7 +114,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* AllBinaryMidlet::NULL_ALLBINARY_MIDLET = NullUtil::getInstance()->NULL_OBJECT;
+decltype(AllBinaryMidlet::NULL_ALLBINARY_MIDLET) AllBinaryMidlet::NULL_ALLBINARY_MIDLET = NullUtil::getInstance()->NULL_OBJECT;
 
     auto AllBinaryMidlet::getNullInstance() -> AllBinaryMidlet*{
 

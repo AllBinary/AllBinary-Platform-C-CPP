@@ -204,7 +204,7 @@ closeable= JavaBoxes::toObject(idFile);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::fromChars(bytes, 0, size);
+                        return JavaString::fromChars(bytes, int32_t(0), size);
 
                                     }
                                 

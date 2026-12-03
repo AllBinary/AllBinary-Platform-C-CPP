@@ -68,7 +68,7 @@
 
 auto DownKeyEventHandler::instance_owner() -> DownKeyEventHandler* { static std::unique_ptr<DownKeyEventHandler> value(new DownKeyEventHandler()); return value.get(); }
 DownKeyEventHandler* DownKeyEventHandler::instance = DownKeyEventHandler::instance_owner();
-std::vector<DownKeyEventHandlerBase*> DownKeyEventHandler::instanceArray = 
+decltype(DownKeyEventHandler::instanceArray) DownKeyEventHandler::instanceArray = 
                                                         {
                                                             new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase(),new DownKeyEventHandlerBase()
                                                         };

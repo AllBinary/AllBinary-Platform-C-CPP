@@ -184,9 +184,9 @@ tile= this->tiledLayerP->getCell(columnIndex, rowIndex);
                                 
 tile--;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
-graphics->drawString(JavaString::valueOf(stringMaker->appendint(columnIndex)->append(commonSeps->COMMA)->appendint(rowIndex)->append(commonSeps->COLON)->appendint(tile)), x +5, y +10, 0);
+graphics->drawString(JavaString::valueOf(stringMaker->appendint(columnIndex)->append(commonSeps->COMMA)->appendint(rowIndex)->append(commonSeps->COLON)->appendint(tile)), x +5, y +10, int32_t(0));
     
 }
 

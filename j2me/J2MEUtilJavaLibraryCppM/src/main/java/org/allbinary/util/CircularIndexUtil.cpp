@@ -73,7 +73,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-auto CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL_owner() -> CircularIndexUtil* { static std::unique_ptr<CircularIndexUtil> value(new CircularIndexUtil(0, 0)); return value.get(); }
+auto CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL_owner() -> CircularIndexUtil* { static std::unique_ptr<CircularIndexUtil> value(new CircularIndexUtil(int32_t(0), int32_t(0))); return value.get(); }
 CircularIndexUtil* CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL = CircularIndexUtil::NULL_CIRCULAR_INDEX_UTIL_owner();
 
 CircularIndexUtil::CircularIndexUtil(int32_t index, int32_t size){
@@ -174,7 +174,7 @@ this->index= index;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new CircularIndexUtil(0, max);
+                        return new CircularIndexUtil(int32_t(0), max);
 }
 
 

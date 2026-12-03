@@ -68,7 +68,7 @@
 FlagGameResources::FlagGameResources() : NAME(StringUtil::getInstance()->EMPTY_STRING), RESOURCE_ICON_ANIMATION(StringUtil::getInstance()->EMPTY_STRING), RESOURCE_ICON_BUILD(StringUtil::getInstance()->EMPTY_STRING), RESOURCE_ICON(StringUtil::getInstance()->EMPTY_STRING){
 }
 
-const std::string FlagGameResources::ICON_BUILD = JavaString::valueOf("_icon") +JavaString::valueOf(FlagGameResources::BUILD);
+decltype(FlagGameResources::ICON_BUILD) FlagGameResources::ICON_BUILD = JavaString::valueOf("_icon") +JavaString::valueOf(FlagGameResources::BUILD);
 
                 //@Throws(Exception.constructor)
             
@@ -78,7 +78,7 @@ BasicGameResources::append(ROOT, sizeString);
 
     std::string string = GameGraphicsResourceUtil::getInstance()->getName();;
     
-BasicGameResources::stringBuffer->delete_(0, BasicGameResources::stringBuffer->length());
+BasicGameResources::stringBuffer->delete_(int32_t(0), JavaString::length(BasicGameResources::stringBuffer));
     
 BasicGameResources::stringBuffer->append(ROOT);
     
@@ -90,7 +90,7 @@ BasicGameResources::stringBuffer->append(sizeString);
     
 this->RESOURCE_DESTROY= JavaString::valueOf(BasicGameResources::stringBuffer);
     
-BasicGameResources::stringBuffer->delete_(0, BasicGameResources::stringBuffer->length());
+BasicGameResources::stringBuffer->delete_(int32_t(0), JavaString::length(BasicGameResources::stringBuffer));
     
 BasicGameResources::stringBuffer->append(FlagGameResources::ICON);
     
@@ -98,7 +98,7 @@ BasicGameResources::stringBuffer->append(ROOT);
     
 this->RESOURCE_ICON_ANIMATION= JavaString::valueOf(BasicGameResources::stringBuffer);
     
-BasicGameResources::stringBuffer->delete_(0, BasicGameResources::stringBuffer->length());
+BasicGameResources::stringBuffer->delete_(int32_t(0), JavaString::length(BasicGameResources::stringBuffer));
     
 BasicGameResources::stringBuffer->append(ROOT);
     
@@ -110,7 +110,7 @@ BasicGameResources::stringBuffer->append(this->ICON_SIZE);
     
 this->RESOURCE_ICON= JavaString::valueOf(BasicGameResources::stringBuffer);
     
-BasicGameResources::stringBuffer->delete_(0, BasicGameResources::stringBuffer->length());
+BasicGameResources::stringBuffer->delete_(int32_t(0), JavaString::length(BasicGameResources::stringBuffer));
     
 BasicGameResources::stringBuffer->append(ROOT);
     

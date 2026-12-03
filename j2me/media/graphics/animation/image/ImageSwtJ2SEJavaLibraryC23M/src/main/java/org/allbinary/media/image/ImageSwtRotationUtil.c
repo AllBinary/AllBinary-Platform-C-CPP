@@ -7,8 +7,80 @@
 #include "org/eclipse/swt/SWT.h"
 #include "org/eclipse/swt/graphics/GC.h"
 #include "org/eclipse/swt/graphics/ImageData.h"
-#include "org/eclipse/swt/graphics/Image.h"
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #include "org/allbinary/media/image/ImageUtil.h"
+#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
+#include "org/allbinary/media/image/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
+#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
+#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
+#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/EclipseRectangle.h")
+#include "org/eclipse/swt/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("java/util/EclipseRectangle.h")
+#include "java/util/EclipseRectangle.h"
+#elif __has_include("java/io/EclipseRectangle.h")
+#include "java/io/EclipseRectangle.h"
+#elif __has_include("java/lang/reflect/EclipseRectangle.h")
+#include "java/lang/reflect/EclipseRectangle.h"
+#elif __has_include("java/net/EclipseRectangle.h")
+#include "java/net/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
+#include "org/allbinary/media/image/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
+#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/EclipseRectangle.h")
+#include "org/allbinary/game/configuration/feature/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
+#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/EclipseRectangle.h")
+#include "org/eclipse/swt/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("java/util/EclipseRectangle.h")
+#include "java/util/EclipseRectangle.h"
+#elif __has_include("java/io/EclipseRectangle.h")
+#include "java/io/EclipseRectangle.h"
+#elif __has_include("java/lang/reflect/EclipseRectangle.h")
+#include "java/lang/reflect/EclipseRectangle.h"
+#elif __has_include("java/net/EclipseRectangle.h")
+#include "java/net/EclipseRectangle.h"
+#endif
 
 
 static ImageSwtRotationUtil* ImageSwtRotationUtil_instance;
@@ -16,7 +88,7 @@ static ImageSwtRotationUtil* ImageSwtRotationUtil_instance;
 
 
 
-static Image* ImageSwtRotationUtil_getRotatedImage2(ImageSwtRotationUtil* this, Image* bufferedImage, Image* newBufferedImage, GC* gc, float angle);
+static EclipseImage* ImageSwtRotationUtil_getRotatedImage2(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, EclipseImage* newBufferedImage, GC* gc, float angle);
 
 
 
@@ -74,7 +146,7 @@ ImageSwtRotationUtil* ImageSwtRotationUtil_new(void) {
 }
 
 
-Image* ImageSwtRotationUtil_getRotatedImage(ImageSwtRotationUtil* this, Image* bufferedImage, int32_t totalAngle) {
+EclipseImage* ImageSwtRotationUtil_getRotatedImage(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, int32_t totalAngle) {
         if (!Features_isFeature(this->features, this->gameFeatureFactory->POST_IMAGE_LOADING_MODIFICATION)) {
             LogUtil_putF(this->logUtil, this->NO_COPY, this, this->commonStrings->CONSTRUCTOR);
             return bufferedImage;
@@ -83,7 +155,7 @@ Image* ImageSwtRotationUtil_getRotatedImage(ImageSwtRotationUtil* this, Image* b
 }
 
 
-static Image* ImageSwtRotationUtil_getRotatedImage2(ImageSwtRotationUtil* this, Image* bufferedImage, Image* newBufferedImage, GC* gc, float angle) {
+static EclipseImage* ImageSwtRotationUtil_getRotatedImage2(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, EclipseImage* newBufferedImage, GC* gc, float angle) {
         if (!Features_isFeature(this->features, this->gameFeatureFactory->POST_IMAGE_LOADING_MODIFICATION)) {
             LogUtil_putF(this->logUtil, this->NO_COPY, this, this->commonStrings->CONSTRUCTOR);
             return bufferedImage;
@@ -92,18 +164,18 @@ static Image* ImageSwtRotationUtil_getRotatedImage2(ImageSwtRotationUtil* this, 
 }
 
 
-Image* ImageSwtRotationUtil_rotateImage(ImageSwtRotationUtil* this, Image* originalSwtImage, Image* newSwtImage, GC* gc, int32_t totalAngle) {
+EclipseImage* ImageSwtRotationUtil_rotateImage(ImageSwtRotationUtil* this, EclipseImage* originalSwtImage, EclipseImage* newSwtImage, GC* gc, int32_t totalAngle) {
         return ImageSwtRotationUtil_getRotatedImage2(this, originalSwtImage, newSwtImage, gc, totalAngle);
 }
 
 
-Image* ImageSwtRotationUtil_getRotatedImageSWT(ImageSwtRotationUtil* this, Image* bufferedImage, Image* newSwtImage, GC* gc, int32_t totalAngle) {
+EclipseImage* ImageSwtRotationUtil_getRotatedImageSWT(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, EclipseImage* newSwtImage, GC* gc, int32_t totalAngle) {
         return ImageSwtRotationUtil_getRotatedImage2(this, bufferedImage, newSwtImage, gc, totalAngle);
 }
 
 
-Image** ImageSwtRotationUtil_getRotatedImages(ImageSwtRotationUtil* this, Image* bufferedImage, int32_t numberOfFrames, int32_t totalAngle) {
-        Image** bufferedImageArray = ((Image**) java_array_new(sizeof(Image*), numberOfFrames));
+EclipseImage** ImageSwtRotationUtil_getRotatedImages(ImageSwtRotationUtil* this, EclipseImage* bufferedImage, int32_t numberOfFrames, int32_t totalAngle) {
+        EclipseImage** bufferedImageArray = ((EclipseImage**) java_array_new(sizeof(EclipseImage*), numberOfFrames));
         int32_t angle = 0;
         int32_t size = java_array_length(bufferedImageArray);
         for (int32_t index = 0; index < size; index++) {
@@ -114,7 +186,7 @@ Image** ImageSwtRotationUtil_getRotatedImages(ImageSwtRotationUtil* this, Image*
 }
 
 
-Image* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, Image** bufferedImageArray) {
+EclipseImage* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, EclipseImage** bufferedImageArray) {
         int32_t columns = 9;
         int32_t rows = 0;
         int32_t size = java_array_length(bufferedImageArray);
@@ -125,26 +197,26 @@ Image* ImageSwtRotationUtil_createSpriteImage(ImageSwtRotationUtil* this, Image*
         if (size % columns != 0) {
             rows++;
         }
-        Image* firstBufferedImage = bufferedImageArray[0];
-        ImageData* imageData = Image_getImageData(firstBufferedImage);
-        Image* bufferedImage = ImageUtil_create(this->imageUtil, imageData->width * columns, imageData->height * rows);
-        GC* gc = GC_new(bufferedImage);
-        JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
-        JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
+        EclipseImage* firstBufferedImage = bufferedImageArray[0];
+        ImageData* imageData = EclipseImage_getImageData(firstBufferedImage);
+        EclipseImage* bufferedImage = ImageUtil_create(this->imageUtil, imageData->width * columns, imageData->height * rows);
+        GC* gc = GC_new1(bufferedImage);
+        GC_setAntialias(gc, (SWT_staticInit(), SWT_ON));
+        GC_setInterpolation(gc, (SWT_staticInit(), SWT_HIGH));
         int32_t columnIndex = 0;
         int32_t rowIndex = 0;
-        Image* nextBufferedImage = nullptr;
+        EclipseImage* nextBufferedImage = nullptr;
         for (int32_t index = 0; index < size; index++) {
             if (index / 9 != 0 && index % 9 == 0) {
                 rowIndex++;
                 columnIndex = 0;
             }
             nextBufferedImage = bufferedImageArray[index];
-            imageData = Image_getImageData(nextBufferedImage);
-            JAVA_CALL(gc, drawImage, bufferedImage, 0, 0, Image_getBounds(bufferedImage)->width, Image_getBounds(bufferedImage)->height, imageData->width * columnIndex, imageData->height * rowIndex, imageData->width, imageData->height);
+            imageData = EclipseImage_getImageData(nextBufferedImage);
+            GC_drawImage(gc, bufferedImage, 0, 0, EclipseImage_getBounds(bufferedImage)->width, EclipseImage_getBounds(bufferedImage)->height, imageData->width * columnIndex, imageData->height * rowIndex, imageData->width, imageData->height);
             columnIndex++;
         }
-        JAVA_CALL(gc, dispose);
+        Resource_dispose(gc);
         return bufferedImage;
 }
 

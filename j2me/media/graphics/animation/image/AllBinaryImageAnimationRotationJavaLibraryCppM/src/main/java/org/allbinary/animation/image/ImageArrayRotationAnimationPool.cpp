@@ -84,7 +84,7 @@
 #include "ImageArrayRotationAnimationCacheable.h"
 #endif
 
-PoolInterface* ImageArrayRotationAnimationPool::IMAGE_ROTATION_ANIMATION_POOL = new ImageArrayRotationAnimationPool(new ImageArrayRotationAnimationCacheableInterfaceFactory());
+decltype(ImageArrayRotationAnimationPool::IMAGE_ROTATION_ANIMATION_POOL) ImageArrayRotationAnimationPool::IMAGE_ROTATION_ANIMATION_POOL = new ImageArrayRotationAnimationPool(new ImageArrayRotationAnimationCacheableInterfaceFactory());
 
 ImageArrayRotationAnimationPool::ImageArrayRotationAnimationPool(CacheableInterfaceFactoryInterface* cacheableInterfaceFactoryInterface) : BasicArrayListResetablePool(cacheableInterfaceFactoryInterface){
 

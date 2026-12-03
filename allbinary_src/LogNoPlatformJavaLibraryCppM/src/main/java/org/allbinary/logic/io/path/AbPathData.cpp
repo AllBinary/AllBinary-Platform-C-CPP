@@ -207,11 +207,11 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                                     }
                                 
 
-                        if(path.size() == endIndex +1)
+                        if(JavaString::length(path) == endIndex +1)
                         
                                     {
                                     
-    std::string categoryName = JavaString::substring(path, 0, endIndex);;
+    std::string categoryName = JavaString::substring(path, int32_t(0), endIndex);;
     
 
 
@@ -268,7 +268,7 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                                     }
                                 
 
-                        if(path.size() == endIndex +1)
+                        if(JavaString::length(path) == endIndex +1)
                         
                                     {
                                     
@@ -277,13 +277,13 @@ AbPathData::AbPathData() : EXTENSION_SEP(CommonSeps::getInstance()->PERIOD), SEP
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->removeNameFromPath(JavaString::substring(path, 0, endIndex -1));;
+                        return this->removeNameFromPath(JavaString::substring(path, int32_t(0), endIndex -1));;
 
                                     }
                                 
                         else {
                             
-    std::string pathWithoutName = JavaString::substring(path, 0, endIndex);;
+    std::string pathWithoutName = JavaString::substring(path, int32_t(0), endIndex);;
     
 
 

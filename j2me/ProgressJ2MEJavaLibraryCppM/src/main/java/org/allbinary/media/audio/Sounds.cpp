@@ -38,6 +38,8 @@
         
             #include "java/lang/Object.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/Integer.h"
@@ -155,7 +157,7 @@ this->soundsFactoryInterface->init();
     
 indexString= JavaString::valueOf(indexInteger);
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(commonLabels->INDEX_LABEL);
     

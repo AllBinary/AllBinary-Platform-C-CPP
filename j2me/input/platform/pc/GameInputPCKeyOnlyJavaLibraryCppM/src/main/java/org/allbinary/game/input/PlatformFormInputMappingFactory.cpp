@@ -82,7 +82,7 @@
 
 PlatformFormInputMappingFactory::PlatformFormInputMappingFactory() : logUtil(LogUtil::getInstance()), inputToGameKeyMapping(InputToGameKeyMapping::getNullInstance()) {
         }
-        Object* PlatformFormInputMappingFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(PlatformFormInputMappingFactory::instance) PlatformFormInputMappingFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto PlatformFormInputMappingFactory::getInstance() -> PlatformFormInputMappingFactory*{
 

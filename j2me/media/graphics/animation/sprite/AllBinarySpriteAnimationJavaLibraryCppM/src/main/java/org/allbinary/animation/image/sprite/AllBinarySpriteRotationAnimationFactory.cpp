@@ -99,7 +99,7 @@
             
     auto AllBinarySpriteRotationAnimationFactory::createWHDY(Image* image, int32_t dx, int32_t dy, AnimationBehaviorFactory* animationBehaviorFactory) -> AllBinarySpriteRotationAnimationFactory*{
 
-    AllBinarySpriteRotationAnimationFactory* spriteRotationAnimationFactory = new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), (image->getHeight()>>2), (image->getHeight()>>2), 0, 0, animationBehaviorFactory);;
+    AllBinarySpriteRotationAnimationFactory* spriteRotationAnimationFactory = new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), (image->getHeight()>>2), (image->getHeight()>>2), int32_t(0), int32_t(0), animationBehaviorFactory);;
     
 spriteRotationAnimationFactory->initWH(dx, dy);
     
@@ -122,7 +122,7 @@ spriteRotationAnimationFactory->initWH(dx, dy);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return AllBinarySpriteRotationAnimationFactory::createWHDY(image, 0, 0, animationBehaviorFactory);;
+                        return AllBinarySpriteRotationAnimationFactory::createWHDY(image, int32_t(0), int32_t(0), animationBehaviorFactory);;
 }
 
 
@@ -130,7 +130,7 @@ spriteRotationAnimationFactory->initWH(dx, dy);
             
     auto AllBinarySpriteRotationAnimationFactory::createDXY(Image* image, int32_t dx, int32_t dy, AnimationBehaviorFactory* animationBehaviorFactory) -> AllBinarySpriteRotationAnimationFactory*{
 
-    AllBinarySpriteRotationAnimationFactory* spriteRotationAnimationFactory = new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), 0, 0, animationBehaviorFactory);;
+    AllBinarySpriteRotationAnimationFactory* spriteRotationAnimationFactory = new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), int32_t(0), int32_t(0), animationBehaviorFactory);;
     
 spriteRotationAnimationFactory->init(dx, dy);
     
@@ -148,7 +148,7 @@ spriteRotationAnimationFactory->init(dx, dy);
             
     auto AllBinarySpriteRotationAnimationFactory::createDXYQ(Image* image, int32_t dx, int32_t dy, AnimationBehaviorFactory* animationBehaviorFactory) -> AllBinarySpriteRotationAnimationFactory*{
 
-    AllBinarySpriteRotationAnimationFactory* spriteRotationAnimationFactory = new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), (image->getHeight()>>2), (image->getHeight()>>2), 0, 0, animationBehaviorFactory);;
+    AllBinarySpriteRotationAnimationFactory* spriteRotationAnimationFactory = new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), (image->getHeight()>>2), (image->getHeight()>>2), int32_t(0), int32_t(0), animationBehaviorFactory);;
     
 spriteRotationAnimationFactory->init(dx, dy);
     
@@ -171,7 +171,7 @@ spriteRotationAnimationFactory->init(dx, dy);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), (image->getHeight()>>2), (image->getHeight()>>2), 0, 0, animationBehaviorFactory);
+                        return new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), (image->getHeight()>>2), (image->getHeight()>>2), int32_t(0), int32_t(0), animationBehaviorFactory);
 }
 
 
@@ -184,7 +184,7 @@ spriteRotationAnimationFactory->init(dx, dy);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), 0, 0, animationBehaviorFactory);
+                        return new AllBinarySpriteRotationAnimationFactory(image, PrimitiveIntUtil::getArrayInstance(), image->getHeight(), image->getHeight(), int32_t(0), int32_t(0), animationBehaviorFactory);
 }
 
 
@@ -268,7 +268,7 @@ this->animationFactoryInitializationVisitor->dy +=  -this->animationFactoryIniti
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->getInstance(0);;
+                        return this->getInstance(int32_t(0));;
 }
 
 

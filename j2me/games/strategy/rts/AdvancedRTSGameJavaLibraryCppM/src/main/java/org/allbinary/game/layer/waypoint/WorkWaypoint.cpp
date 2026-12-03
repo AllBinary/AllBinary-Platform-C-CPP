@@ -94,7 +94,7 @@
 #include "WaypointInfoHudPaintable.h"
 #endif
 
-int32_t WorkWaypoint::ID = SmallIntegerSingletonFactory::getInstance()->getAt(25);
+decltype(WorkWaypoint::ID) WorkWaypoint::ID = SmallIntegerSingletonFactory::getInstance()->getAt(25);
 
 WorkWaypoint::WorkWaypoint(PathFindingLayerInterface* ownerLayer) : Waypoint(ownerLayer, WorkSound::getInstance()){
 
@@ -196,7 +196,7 @@ unitLayer->setLoad(maxResourceLoad);
 
         while(this->getConnectedWaypointList()->size() > 0)
         {
-rtsLayer= dynamic_cast<RTSLayer*>(this->getConnectedWaypointList()->get(0));
+rtsLayer= dynamic_cast<RTSLayer*>(this->getConnectedWaypointList()->get(int32_t(0)));
     
 
                         if(rtsLayer->isDestroyed())
@@ -208,7 +208,7 @@ rtsLayer= dynamic_cast<RTSLayer*>(this->getConnectedWaypointList()->get(0));
                                     }
                                 
                         else {
-                            unitWaypointBehavior->insertWaypoint(0, rtsLayer);
+                            unitWaypointBehavior->insertWaypoint(int32_t(0), rtsLayer);
     
 break;
 

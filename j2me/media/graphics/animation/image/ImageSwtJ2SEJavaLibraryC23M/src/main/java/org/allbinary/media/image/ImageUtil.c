@@ -1,7 +1,7 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/image/ImageUtil.h"
 #include "org/eclipse/swt/SWT.h"
-#include "org/eclipse/swt/widgets/Canvas.h"
+#include "org/eclipse/swt/widgets/EclipseCanvas.h"
 #include "org/eclipse/swt/widgets/Composite.h"
 #include "org/eclipse/swt/graphics/GC.h"
 #include "org/eclipse/swt/graphics/ImageData.h"
@@ -13,9 +13,9 @@
 #include "org/eclipse/swt/events/PaintEvent.h"
 #include "org/eclipse/swt/events/PaintListener.h"
 #include "org/eclipse/swt/graphics/Transform.h"
-#include "org/eclipse/swt/widgets/Display.h"
+#include "org/eclipse/swt/widgets/EclipseDisplay.h"
 #include "org/microemu/app/BareMain.h"
-#include "org/eclipse/swt/graphics/Image.h"
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -60,11 +60,251 @@
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
+#include "org/allbinary/media/image/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/EclipseRectangle.h")
+#include "org/eclipse/swt/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
+#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/string/EclipseRectangle.h")
+#include "org/allbinary/logic/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/microemu/app/EclipseRectangle.h")
+#include "org/microemu/app/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("java/util/EclipseRectangle.h")
+#include "java/util/EclipseRectangle.h"
+#elif __has_include("java/io/EclipseRectangle.h")
+#include "java/io/EclipseRectangle.h"
+#elif __has_include("java/lang/reflect/EclipseRectangle.h")
+#include "java/lang/reflect/EclipseRectangle.h"
+#elif __has_include("java/net/EclipseRectangle.h")
+#include "java/net/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
+#include "org/allbinary/media/image/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/EclipseRectangle.h")
+#include "org/eclipse/swt/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
+#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/string/EclipseRectangle.h")
+#include "org/allbinary/logic/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/microemu/app/EclipseRectangle.h")
+#include "org/microemu/app/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("java/util/EclipseRectangle.h")
+#include "java/util/EclipseRectangle.h"
+#elif __has_include("java/io/EclipseRectangle.h")
+#include "java/io/EclipseRectangle.h"
+#elif __has_include("java/lang/reflect/EclipseRectangle.h")
+#include "java/lang/reflect/EclipseRectangle.h"
+#elif __has_include("java/net/EclipseRectangle.h")
+#include "java/net/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
+#include "org/allbinary/media/image/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/EclipseRectangle.h")
+#include "org/eclipse/swt/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
+#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/string/EclipseRectangle.h")
+#include "org/allbinary/logic/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/microemu/app/EclipseRectangle.h")
+#include "org/microemu/app/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("java/util/EclipseRectangle.h")
+#include "java/util/EclipseRectangle.h"
+#elif __has_include("java/io/EclipseRectangle.h")
+#include "java/io/EclipseRectangle.h"
+#elif __has_include("java/lang/reflect/EclipseRectangle.h")
+#include "java/lang/reflect/EclipseRectangle.h"
+#elif __has_include("java/net/EclipseRectangle.h")
+#include "java/net/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseRectangle.h")
+#include "org/allbinary/media/image/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/EclipseRectangle.h")
+#include "org/eclipse/swt/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/EclipseRectangle.h")
+#include "org/allbinary/logic/communication/log/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/logic/string/EclipseRectangle.h")
+#include "org/allbinary/logic/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/allbinary/string/EclipseRectangle.h")
+#include "org/allbinary/string/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/events/EclipseRectangle.h")
+#include "org/eclipse/swt/events/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/widgets/EclipseRectangle.h")
+#include "org/eclipse/swt/widgets/EclipseRectangle.h"
+#endif
+#if __has_include("org/microemu/app/EclipseRectangle.h")
+#include "org/microemu/app/EclipseRectangle.h"
+#endif
+#if __has_include("org/eclipse/swt/graphics/EclipseRectangle.h")
+#include "org/eclipse/swt/graphics/EclipseRectangle.h"
+#endif
+#if __has_include("java/util/EclipseRectangle.h")
+#include "java/util/EclipseRectangle.h"
+#elif __has_include("java/io/EclipseRectangle.h")
+#include "java/io/EclipseRectangle.h"
+#elif __has_include("java/lang/reflect/EclipseRectangle.h")
+#include "java/lang/reflect/EclipseRectangle.h"
+#elif __has_include("java/net/EclipseRectangle.h")
+#include "java/net/EclipseRectangle.h"
 #endif
 
 // Java anonymous class new PaintListener() { ... }
 typedef struct ImageUtil_Anon1 ImageUtil_Anon1;
-static void* ImageUtil_Anon1_alloc(void* outer_this, Image* image, int32_t dx, int32_t dy, int32_t width, int32_t height);
+static void* ImageUtil_Anon1_alloc(void* outer_this, EclipseImage* image, int32_t dx, int32_t dy, int32_t width, int32_t height);
 static void* ImageUtil_Anon1_initFields(void* java_self);
 
 
@@ -140,21 +380,21 @@ ImageUtil* ImageUtil_new(void) {
 }
 
 
-Image* ImageUtil_create(ImageUtil* this, int32_t width, int32_t height) {
-        Display* display = JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay);
-        return Image_new(display, width, height);
+EclipseImage* ImageUtil_create(ImageUtil* this, int32_t width, int32_t height) {
+        EclipseDisplay* display = JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay);
+        return EclipseImage_new3(display, width, height);
 }
 
 
 // throws Exception
-Image** ImageUtil_createBufferedImage(ImageUtil* this, Image** bufferedImageArray, int32_t percent, bool scale) {
+EclipseImage** ImageUtil_createBufferedImage(ImageUtil* this, EclipseImage** bufferedImageArray, int32_t percent, bool scale) {
         int32_t size = java_array_length(bufferedImageArray);
-        Image** scaledBufferedImageArray = ((Image**) java_array_new(sizeof(Image*), size));
-        Image* bufferedImage = nullptr;
+        EclipseImage** scaledBufferedImageArray = ((EclipseImage**) java_array_new(sizeof(EclipseImage*), size));
+        EclipseImage* bufferedImage = nullptr;
         ImageData* imageData = nullptr;
         for (int32_t index = 0; index < size; index++) {
             bufferedImage = bufferedImageArray[index];
-            imageData = Image_getImageData(bufferedImage);
+            imageData = EclipseImage_getImageData(bufferedImage);
             int32_t newWidth = (imageData->width * percent / 100);
             int32_t newHeight = (imageData->height * percent / 100);
             scaledBufferedImageArray[index] = ImageUtil_createBufferedImage5(this, bufferedImage, newWidth, newHeight, scale);
@@ -164,14 +404,14 @@ Image** ImageUtil_createBufferedImage(ImageUtil* this, Image** bufferedImageArra
 
 
 // throws Exception
-Image** ImageUtil_createBufferedImage2(ImageUtil* this, Image** bufferedImageArray, float percent, bool scale) {
+EclipseImage** ImageUtil_createBufferedImage2(ImageUtil* this, EclipseImage** bufferedImageArray, float percent, bool scale) {
         int32_t size = java_array_length(bufferedImageArray);
-        Image** scaledBufferedImageArray = ((Image**) java_array_new(sizeof(Image*), size));
-        Image* bufferedImage = nullptr;
+        EclipseImage** scaledBufferedImageArray = ((EclipseImage**) java_array_new(sizeof(EclipseImage*), size));
+        EclipseImage* bufferedImage = nullptr;
         ImageData* imageData = nullptr;
         for (int32_t index = 0; index < size; index++) {
             bufferedImage = bufferedImageArray[index];
-            imageData = Image_getImageData(bufferedImage);
+            imageData = EclipseImage_getImageData(bufferedImage);
             int32_t newWidth = ((int32_t) (((float) imageData->width) * percent));
             int32_t newHeight = ((int32_t) (((float) imageData->height) * percent));
             scaledBufferedImageArray[index] = ImageUtil_createBufferedImage5(this, bufferedImage, newWidth, newHeight, scale);
@@ -181,9 +421,9 @@ Image** ImageUtil_createBufferedImage2(ImageUtil* this, Image** bufferedImageArr
 
 
 // throws Exception
-Image** ImageUtil_createBufferedImage3(ImageUtil* this, Image** bufferedImageArray, int32_t width, int32_t height, bool scale) {
+EclipseImage** ImageUtil_createBufferedImage3(ImageUtil* this, EclipseImage** bufferedImageArray, int32_t width, int32_t height, bool scale) {
         int32_t size = java_array_length(bufferedImageArray);
-        Image** scaledBufferedImageArray = ((Image**) java_array_new(sizeof(Image*), size));
+        EclipseImage** scaledBufferedImageArray = ((EclipseImage**) java_array_new(sizeof(EclipseImage*), size));
         for (int32_t index = 0; index < size; index++) {
             scaledBufferedImageArray[index] = ImageUtil_createBufferedImage5(this, bufferedImageArray[index], width, height, scale);
         }
@@ -192,20 +432,20 @@ Image** ImageUtil_createBufferedImage3(ImageUtil* this, Image** bufferedImageArr
 
 
 // throws Exception
-Image* ImageUtil_createBufferedImage4(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight) {
+EclipseImage* ImageUtil_createBufferedImage4(ImageUtil* this, EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight) {
         return ImageUtil_createBufferedImage5(this, bufferedImage, newWidth, newHeight, true);
 }
 
 
 // throws Exception
-Image* ImageUtil_createBufferedImage5(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale) {
+EclipseImage* ImageUtil_createBufferedImage5(ImageUtil* this, EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale) {
         return ImageUtil_createBufferedImage6(this, bufferedImage, newWidth, newHeight, scale, false);
 }
 
 
 // throws Exception
-Image* ImageUtil_createBufferedImage6(ImageUtil* this, Image* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate) {
-        ImageData* imageData = Image_getImageData(bufferedImage);
+EclipseImage* ImageUtil_createBufferedImage6(ImageUtil* this, EclipseImage* bufferedImage, int32_t newWidth, int32_t newHeight, bool scale, bool allowTranslate) {
+        ImageData* imageData = EclipseImage_getImageData(bufferedImage);
         float width = ((float) imageData->width);
         float height = ((float) imageData->height);
         float d_newWidth = ((float) newWidth);
@@ -226,44 +466,44 @@ Image* ImageUtil_createBufferedImage6(ImageUtil* this, Image* bufferedImage, int
             dy = (((float) newHeight) - height) / 2.0f;
             LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendfloat(StringMaker_append(StringMaker_appendfloat(StringMaker_append(StringMaker_new(), "Translate dx: "), dx), " dy: "), dy)), this, this->CREATE_BUFFERED_IMAGE);
         }
-        Image* newBufferedImage = Image_new(JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay), newWidth, newHeight);
-        GC* gc = GC_new(newBufferedImage);
-        Transform* affineTransform = Transform_new(JAVA_CALL(gc, getDevice));
+        EclipseImage* newBufferedImage = EclipseImage_new3(JAVA_CALL((BareMain_staticInit(), BareMain_shell), getDisplay), newWidth, newHeight);
+        GC* gc = GC_new1(newBufferedImage);
+        Transform* affineTransform = Transform_new(Resource_getDevice(gc));
         Transform_scale(affineTransform, ratioX, ratioY);
         Transform_translate(affineTransform, dx, dy);
-        JAVA_CALL(gc, setTransform, affineTransform);
-        JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
-        JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
-        JAVA_CALL(gc, drawImage, bufferedImage, 0, 0, Image_getBounds(bufferedImage)->width, Image_getBounds(bufferedImage)->height, 0, 0, newWidth, newHeight);
-        JAVA_CALL(gc, dispose);
+        GC_setTransform(gc, affineTransform);
+        GC_setAntialias(gc, (SWT_staticInit(), SWT_ON));
+        GC_setInterpolation(gc, (SWT_staticInit(), SWT_HIGH));
+        GC_drawImage(gc, bufferedImage, 0, 0, EclipseImage_getBounds(bufferedImage)->width, EclipseImage_getBounds(bufferedImage)->height, 0, 0, newWidth, newHeight);
+        Resource_dispose(gc);
         return newBufferedImage;
 }
 
 
-Canvas* ImageUtil_drawTransformedImage(ImageUtil* this, Image* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height) {
-        Canvas* imageCanvas = Canvas_new(parent, (SWT_staticInit(), SWT_NONE));
-        Canvas_addPaintListener(imageCanvas, ImageUtil_Anon1_initFields(ImageUtil_Anon1_alloc(this, image, dx, dy, width, height)));
+EclipseCanvas* ImageUtil_drawTransformedImage(ImageUtil* this, EclipseImage* image, Composite* parent, int32_t dx, int32_t dy, int32_t width, int32_t height) {
+        EclipseCanvas* imageCanvas = EclipseCanvas_new2(parent, (SWT_staticInit(), SWT_NONE));
+        Control_addPaintListener(imageCanvas, ImageUtil_Anon1_initFields(ImageUtil_Anon1_alloc(this, image, dx, dy, width, height)));
         return imageCanvas;
 }
 
 
-const char* ImageUtil_toString(ImageUtil* this, Image* bufferedImage) {
+const char* ImageUtil_toString(ImageUtil* this, EclipseImage* bufferedImage) {
         CommonLabels* commonLabels = CommonLabels_getInstance();
         StringMaker* stringBuffer = StringMaker_new();
-        ImageData* imageData = Image_getImageData(bufferedImage);
+        ImageData* imageData = EclipseImage_getImageData(bufferedImage);
         StringMaker_append(stringBuffer, " org.eclipse.swt.graphics.Image: ");
         StringMaker_append(stringBuffer, commonLabels->WIDTH_LABEL);
         StringMaker_appendint(stringBuffer, imageData->width);
         StringMaker_append(stringBuffer, commonLabels->HEIGHT_LABEL);
         StringMaker_appendint(stringBuffer, imageData->height);
         StringMaker_append(stringBuffer, " Type: ");
-        StringMaker_appendint(stringBuffer, ((int32_t) imageData->type));
+        StringMaker_appendint(stringBuffer, imageData->type);
         return java_string_of(stringBuffer);
 }
 
 struct ImageUtil_Anon1 {
     void* outer_this;
-    Image* image;
+    EclipseImage* image;
     int32_t dx;
     int32_t dy;
     int32_t width;
@@ -277,7 +517,7 @@ static void ImageUtil_Anon1_paintControl(void* java_self, PaintEvent* event) {
     (void) java_anon;
     ImageUtil* this = java_anon->outer_this;
     (void) this;
-    Image* image = java_anon->image;
+    EclipseImage* image = java_anon->image;
     (void) image;
     int32_t dx = java_anon->dx;
     (void) dx;
@@ -287,12 +527,12 @@ static void ImageUtil_Anon1_paintControl(void* java_self, PaintEvent* event) {
     (void) width;
     int32_t height = java_anon->height;
     (void) height;
-                GC* gc = event->base.gc;
-                Transform* affineTransform = Transform_new(JAVA_CALL(gc, getDevice));
+                GC* gc = event->gc;
+                Transform* affineTransform = Transform_new(Resource_getDevice(gc));
                 Transform_translate(affineTransform, dx, dy);
-                JAVA_CALL(gc, setAntialias, (SWT_staticInit(), SWT_ON));
-                JAVA_CALL(gc, setInterpolation, (SWT_staticInit(), SWT_HIGH));
-                JAVA_CALL(gc, drawImage, image, 0, 0, Image_getBounds(image)->width, Image_getBounds(image)->height, 0, 0, width, height);
+                GC_setAntialias(gc, (SWT_staticInit(), SWT_ON));
+                GC_setInterpolation(gc, (SWT_staticInit(), SWT_HIGH));
+                GC_drawImage(gc, image, 0, 0, EclipseImage_getBounds(image)->width, EclipseImage_getBounds(image)->height, 0, 0, width, height);
 }
 
 static void ImageUtil_Anon1_register(void) {
@@ -305,7 +545,7 @@ static void ImageUtil_Anon1_register(void) {
     java_register_method("ImageUtil_Anon1", "paintControl", (void*) ImageUtil_Anon1_paintControl);
 }
 
-static void* ImageUtil_Anon1_alloc(void* outer_this, Image* image, int32_t dx, int32_t dy, int32_t width, int32_t height) {
+static void* ImageUtil_Anon1_alloc(void* outer_this, EclipseImage* image, int32_t dx, int32_t dy, int32_t width, int32_t height) {
     ImageUtil_Anon1_register();
     ImageUtil_Anon1* java_anon = java_object_alloc(sizeof(ImageUtil_Anon1), "ImageUtil_Anon1");
     java_anon->outer_this = outer_this;
@@ -322,7 +562,7 @@ static void* ImageUtil_Anon1_initFields(void* java_self) {
     (void) java_anon;
     ImageUtil* this = java_anon->outer_this;
     (void) this;
-    Image* image = java_anon->image;
+    EclipseImage* image = java_anon->image;
     (void) image;
     int32_t dx = java_anon->dx;
     (void) dx;

@@ -92,7 +92,7 @@ this->updateMaxWidth= 40;
 
     StringMaker* stringBuffer = new StringMaker();;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(this->LAP_STR);
     

@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 class GL;
@@ -82,6 +84,11 @@ class PickedUpLayerInterfaceFactoryInterface;
 #include "Group.h"
 #else
 class Group;
+#endif
+#if !__has_include("org/allbinary/game/layer/pickup/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -225,6 +232,9 @@ public: PickupLayer(std::string name, RemoteInfo* remoteInfo, int32_t total, Pic
 #endif
 #if __has_include("org/allbinary/game/layer/pickup/Group.h")
 #include "org/allbinary/game/layer/pickup/Group.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/Object.h")
+#include "org/allbinary/game/layer/pickup/Object.h"
 #endif
 
         #endif

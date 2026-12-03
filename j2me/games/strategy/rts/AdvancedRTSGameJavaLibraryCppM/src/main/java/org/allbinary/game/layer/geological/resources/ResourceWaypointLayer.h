@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 class SelectionHudPaintable;
@@ -71,6 +73,11 @@ class GeologicalResourceInfoHudPaintableSingleton;
 #include "GeologicalResourceInfoHudPaintable.h"
 #else
 class GeologicalResourceInfoHudPaintable;
+#endif
+#if !__has_include("org/allbinary/game/layer/geological/resources/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -125,6 +132,9 @@ public: ResourceWaypointLayer(RemoteInfo* remoteInfo, PathFindingLayerInterface*
 #endif
 #if __has_include("org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h")
 #include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geological/resources/Object.h")
+#include "org/allbinary/game/layer/geological/resources/Object.h"
 #endif
 
         #endif

@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/Integer.h"
@@ -93,8 +95,8 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-int32_t BasicAI::AI_VISITOR = SmallIntegerSingletonFactory::getInstance()->getAt(2);
-int32_t BasicAI::ID = SmallIntegerSingletonFactory::getInstance()->getAt(1);
+decltype(BasicAI::AI_VISITOR) BasicAI::AI_VISITOR = SmallIntegerSingletonFactory::getInstance()->getAt(2);
+decltype(BasicAI::ID) BasicAI::ID = SmallIntegerSingletonFactory::getInstance()->getAt(1);
 
 BasicAI::BasicAI(AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), gameKeyEventFactory(GameKeyEventFactory::getInstance()){
 this->ownerLayerInterface= ownerLayerInterface;

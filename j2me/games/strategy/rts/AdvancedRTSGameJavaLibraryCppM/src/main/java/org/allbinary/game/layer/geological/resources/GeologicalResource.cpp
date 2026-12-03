@@ -99,7 +99,7 @@ this->setTotal(this->initTotal);
                         if(this->getTotal() -value < 0)
                         
                                     {
-                                    this->setTotal(0);
+                                    this->setTotal(int32_t(0));
     
 
                                     }

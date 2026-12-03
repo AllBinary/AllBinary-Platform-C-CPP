@@ -116,30 +116,30 @@ this->name= name;
 
     int32_t alphaInt = ((tempValue>>24)&255);;
     
-this->alpha= alphaInt;
+this->alpha= static_cast<int16_t>(alphaInt);
     
-this->alphaComponent= (alphaInt) /255;
+this->alphaComponent= (static_cast<float>(alphaInt)) /255;
     
 
     int32_t redInt = ((tempValue>>16)&255);;
     
-this->red= redInt;
+this->red= static_cast<int16_t>(redInt);
     
-this->redComponent= (redInt) /255;
+this->redComponent= (static_cast<float>(redInt)) /255;
     
 
     int32_t greenInt = ((tempValue>>8)&255);;
     
-this->green= greenInt;
+this->green= static_cast<int16_t>(greenInt);
     
-this->greenComponent= (greenInt) /255;
+this->greenComponent= (static_cast<float>(greenInt)) /255;
     
 
     int32_t blueInt = ((tempValue)&255);;
     
-this->blue= blueInt;
+this->blue= static_cast<int16_t>(blueInt);
     
-this->blueComponent= (blueInt) /255;
+this->blueComponent= (static_cast<float>(blueInt)) /255;
     
 this->value= tempValue;
     

@@ -133,14 +133,14 @@
 #endif
 
 
-PlayerGameNotificationHud::PlayerGameNotificationHud(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor) : GameNotificationHud(location, direction, bufferZone, basicColor), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()), EMPTY_STRING(StringUtil::getInstance()->EMPTY_STRING), displayInfo(DisplayInfoSingleton::getInstance()), timeDelayHelper(new TimeDelayHelper(0)), gameNotification(new GameNotification()), permanentGameNotification(new GameNotification()), setAndRemoveProcessor(new SetAndRemoveProcessor(this)), nextUnremoveableProcessor(new NextUnremoveableProcessor(this)), processor(Processor::getInstance()), lastString(StringUtil::getInstance()->EMPTY_STRING), string(this->EMPTY_STRING), point(CustomGPoint::NULL_CUSTOM_POINT){
+PlayerGameNotificationHud::PlayerGameNotificationHud(int32_t location, int32_t direction, int32_t bufferZone, BasicColor* basicColor) : GameNotificationHud(location, direction, bufferZone, basicColor), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()), EMPTY_STRING(StringUtil::getInstance()->EMPTY_STRING), displayInfo(DisplayInfoSingleton::getInstance()), timeDelayHelper(new TimeDelayHelper(int32_t(0))), gameNotification(new GameNotification()), permanentGameNotification(new GameNotification()), setAndRemoveProcessor(new SetAndRemoveProcessor(this)), nextUnremoveableProcessor(new NextUnremoveableProcessor(this)), processor(Processor::getInstance()), lastString(StringUtil::getInstance()->EMPTY_STRING), string(this->EMPTY_STRING), point(CustomGPoint::NULL_CUSTOM_POINT){
 
                         //super/this constructor call is in the constructor initializer list.
                     
 
                             //For kotlin this is before the body of the constructor.
                     
-this->circularIndexUtil= CircularIndexUtil::createInstance(0);
+this->circularIndexUtil= CircularIndexUtil::createInstance(int32_t(0));
     
 
     GameNotificationEventHandler* gameNotificationEventHandler = GameNotificationEventHandler::getInstance();;
@@ -184,7 +184,7 @@ logUtil->put(commonStrings->EXCEPTION, this, commonStrings->UPDATE, &e);
 
 
     auto PlayerGameNotificationHud::getPoint(int32_t x, int32_t y) -> GPoint*{
-this->point= CustomGPoint::getInstance3(0, 0);
+this->point= CustomGPoint::getInstance3(int32_t(0), int32_t(0));
     
 this->point->setX(x);
     
@@ -290,7 +290,7 @@ this->circularIndexUtil->setSize(this->permanentGameNotification->getSize());
                 //@Throws(Exception.constructor)
             
     auto PlayerGameNotificationHud::setAndRemove() -> void{
-this->string= JavaBoxes::unbox<std::string>(this->gameNotification->stringList->removeAt(0));
+this->string= JavaBoxes::unbox<std::string>(this->gameNotification->stringList->removeAt(int32_t(0)));
     
 this->processor= this->setAndRemoveProcessor;
     
@@ -307,7 +307,7 @@ this->point->setX(this->getX());
 this->point->setY(this->getY());
     
 
-    int32_t time = JavaBoxes::unbox<int32_t>(this->gameNotification->timeList->removeAt(0));;
+    int32_t time = JavaBoxes::unbox<int32_t>(this->gameNotification->timeList->removeAt(int32_t(0)));;
     
 
     int32_t iTime = time *1000;;
@@ -323,7 +323,7 @@ this->point->setY(this->getY());
                                 
 this->timeDelayHelper->delay= iTime;
     
-this->setBasicColorP(dynamic_cast<BasicColor*>(this->gameNotification->colorList->removeAt(0)));
+this->setBasicColorP(dynamic_cast<BasicColor*>(this->gameNotification->colorList->removeAt(int32_t(0))));
     
 }
 

@@ -111,7 +111,7 @@ this->velocityProperties->setVelocityWithBigDecimal(speedBasicDecimal, angleFact
 
     int32_t yVector = static_cast<int32_t>((this->axisMathVectorUtil->calculateY(radius, angle) /scaleFactorValue));;
     
-layer->moveDXYZ(xVector, yVector, 0);
+layer->moveDXYZ(xVector, yVector, int32_t(0));
     
 }
 
@@ -119,7 +119,7 @@ layer->moveDXYZ(xVector, yVector, 0);
                 //@Throws(Exception.constructor)
             
     auto NoZBasicConstantVelocityMovement::process(AllBinaryGameLayer* layer) -> void{
-layer->moveDXYZ(this->velocityProperties->getVelocityXBasicDecimalP()->getScaled(), this->velocityProperties->getVelocityYBasicDecimalP()->getScaled(), 0);
+layer->moveDXYZ(this->velocityProperties->getVelocityXBasicDecimalP()->getScaled(), this->velocityProperties->getVelocityYBasicDecimalP()->getScaled(), int32_t(0));
     
 }
 

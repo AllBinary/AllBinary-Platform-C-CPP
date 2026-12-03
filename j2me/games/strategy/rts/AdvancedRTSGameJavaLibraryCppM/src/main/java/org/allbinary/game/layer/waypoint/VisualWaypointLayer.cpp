@@ -35,6 +35,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 #include <org/allbinary/game/layer/SelectionHudPaintable.h>
@@ -90,6 +92,11 @@
 #include "org/allbinary/game/layer/waypoint/WaypointInfoHudPaintable.h"
 #elif __has_include("WaypointInfoHudPaintable.h")
 #include "WaypointInfoHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/waypoint/Object.h")
+#include "org/allbinary/game/layer/waypoint/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

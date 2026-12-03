@@ -28,11 +28,15 @@
         #include "org/allbinary/game/layer/pickup/RaceTrackPickupLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -94,9 +98,14 @@
 #elif __has_include("CountedPickedUpLayerInterfaceFactory.h")
 #include "CountedPickedUpLayerInterfaceFactory.h"
 #endif
+#if __has_include("org/allbinary/game/layer/pickup/Object.h")
+#include "org/allbinary/game/layer/pickup/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
-RaceTrackPickupLayer::RaceTrackPickupLayer() : PickupLayer(NAME, RemoteInfo::REMOTE_INFO, 0, CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory::getFactoryInstance()->getInstance(0), new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0), new TileLayerPositionIntoViewPosition()), viewPositionEventHandler(ViewPositionEventHandler::getInstance()){
+RaceTrackPickupLayer::RaceTrackPickupLayer() : PickupLayer(NAME, RemoteInfo::REMOTE_INFO, int32_t(0), CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY, NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)), new Rectangle(PointFactory::getInstance()->ZERO_ZERO, int32_t(0), int32_t(0)), new TileLayerPositionIntoViewPosition()), viewPositionEventHandler(ViewPositionEventHandler::getInstance()){
 
                         //super/this constructor call is in the constructor initializer list.
                     

@@ -79,7 +79,7 @@
 #include "HealthListenerInterface.h"
 #endif
 
-auto Health::NULL_HEALTH_owner() -> Health* { static std::unique_ptr<Health> value(new Health(0)); return value.get(); }
+auto Health::NULL_HEALTH_owner() -> Health* { static std::unique_ptr<Health> value(new Health(int32_t(0))); return value.get(); }
 Health* Health::NULL_HEALTH = Health::NULL_HEALTH_owner();
 
 Health::Health(int32_t maxHealth) : healthListenerInterface(NullHealthListener::NULL_HEALTH_LISTENER){

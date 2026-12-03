@@ -94,7 +94,7 @@
 #include "LifeResources.h"
 #endif
 
-PickedUpLayerInterfaceFactoryInterface* LifePickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
+decltype(LifePickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface) LifePickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY;
 
                 //@Throws(Exception.constructor)
             
@@ -104,7 +104,7 @@ LifePickedUpLayerInterfaceFactory::pickedUpLayerInterfaceFactoryInterface= new L
 }
 
 
-LifePickedUpLayerInterfaceFactory::LifePickedUpLayerInterfaceFactory() : PickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->LIFE, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LifeResources::getInstance()->RESOURCE)->getInstance(0), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LifeResources::getInstance()->RESOURCE)->getInstance(0)), pool(new LifeLayerCircularStaticPool(new LifeLayerFactory(), 1)){
+LifePickedUpLayerInterfaceFactory::LifePickedUpLayerInterfaceFactory() : PickedUpLayerInterfaceFactory(PickedUpLayerTypeFactory::getInstance()->LIFE, IconLayerFactory::getInstance(FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LifeResources::getInstance()->RESOURCE)->getInstance(int32_t(0)), 10, 10), FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->get(LifeResources::getInstance()->RESOURCE)->getInstance(int32_t(0))), pool(new LifeLayerCircularStaticPool(new LifeLayerFactory(), 1)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

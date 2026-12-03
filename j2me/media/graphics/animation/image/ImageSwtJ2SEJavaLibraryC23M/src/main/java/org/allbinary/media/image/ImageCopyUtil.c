@@ -20,17 +20,17 @@
 #include "org/microemu/device/swt/SwtMutableImage.h"
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
 
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
 #if __has_include("org/allbinary/media/image/org.h")
 #include "org/allbinary/media/image/org.h"
@@ -295,7 +295,7 @@ Image* ImageCopyUtil_createImageScale(ImageCopyUtil* this, Image* originalImage,
         }
         Image* image = ImageCopyUtil_createImageWH(this, originalImage, newWidth, newHeight, true);
         if (Image_isMutable(image)) {
-            ImageData* originalImageData = Image_getImageData((((Image*) Image_getImage(originalImage))));
+            ImageData* originalImageData = EclipseImage_getImageData((((EclipseImage*) Image_getImage(originalImage))));
             SwtMutableImage* mutableImage2 = ((SwtMutableImage*) image);
             int32_t halfWidthDelta = (newWidth - Image_getWidth(originalImage)) / 2;
             int32_t halfHeightDelta = (newHeight - Image_getHeight(originalImage)) / 2;
@@ -311,11 +311,11 @@ Image* ImageCopyUtil_createImageScale(ImageCopyUtil* this, Image* originalImage,
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            JAVA_CALL(Image_getImageData((((Image*) SwtMutableImage_getImage(mutableImage2)))), setPixels, 0, 0, Image_getWidth(image), newPixelArray, 0);
+            JAVA_CALL(EclipseImage_getImageData((((EclipseImage*) SwtMutableImage_getImage(mutableImage2)))), setPixels, 0, 0, Image_getWidth(image), newPixelArray, 0);
             return image;
         } else {
             SwtImmutableImage* originalImmutableImage = ((SwtImmutableImage*) image);
-            ImageData* originalImageData = Image_getImageData((((Image*) Image_getImage(originalImage))));
+            ImageData* originalImageData = EclipseImage_getImageData((((EclipseImage*) Image_getImage(originalImage))));
             int32_t halfWidthDelta = (newWidth - Image_getWidth(originalImage)) / 2;
             int32_t halfHeightDelta = (newHeight - Image_getHeight(originalImage)) / 2;
             int32_t* originalPixelArray = ((int32_t*) java_array_new(sizeof(int32_t), Image_getWidth(originalImage) * Image_getHeight(originalImage)));
@@ -330,7 +330,7 @@ Image* ImageCopyUtil_createImageScale(ImageCopyUtil* this, Image* originalImage,
                     newPixelArray[index + (index2 * width)] = originalPixelArray[(index - halfWidthDelta) + ((index2 - halfHeightDelta) * width)];
                 }
             }
-            JAVA_CALL(Image_getImageData((((Image*) SwtImmutableImage_getImage(originalImmutableImage)))), setPixels, 0, 0, Image_getWidth(image), newPixelArray, 0);
+            JAVA_CALL(EclipseImage_getImageData((((EclipseImage*) SwtImmutableImage_getImage(originalImmutableImage)))), setPixels, 0, 0, Image_getWidth(image), newPixelArray, 0);
             return image;
         }
 }

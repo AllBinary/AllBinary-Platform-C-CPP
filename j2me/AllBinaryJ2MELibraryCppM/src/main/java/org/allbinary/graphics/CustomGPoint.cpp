@@ -58,7 +58,7 @@
 #include "GPoint.h"
 #endif
 
-auto CustomGPoint::NULL_CUSTOM_POINT_owner() -> CustomGPoint* { static std::unique_ptr<CustomGPoint> value(new CustomGPoint(0, 0, 0)); return value.get(); }
+auto CustomGPoint::NULL_CUSTOM_POINT_owner() -> CustomGPoint* { static std::unique_ptr<CustomGPoint> value(new CustomGPoint(int32_t(0), int32_t(0), int32_t(0))); return value.get(); }
 CustomGPoint* CustomGPoint::NULL_CUSTOM_POINT = CustomGPoint::NULL_CUSTOM_POINT_owner();
 
     auto CustomGPoint::getInstance(GPoint* point) -> CustomGPoint*{

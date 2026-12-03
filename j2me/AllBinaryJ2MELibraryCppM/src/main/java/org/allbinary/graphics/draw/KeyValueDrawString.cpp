@@ -81,7 +81,7 @@ this->labelX= x;
 
     auto KeyValueDrawString::updateMeasurement(Graphics* graphics) -> void{
 
-    int32_t labelWidth = graphics->getFont()->stringWidth(this->LABEL) -this->LABEL.size();;
+    int32_t labelWidth = graphics->getFont()->stringWidth(this->LABEL) -JavaString::length(this->LABEL);;
     
 this->valueX= labelWidth +this->labelX;
     
@@ -93,9 +93,9 @@ this->myFontProcessor= MyFontProcessor::getInstance();
     auto KeyValueDrawString::paint(Graphics* graphics, int32_t y) -> void{
 this->myFontProcessor->process(graphics);
     
-graphics->drawString(this->LABEL, this->labelX, y, 0);
+graphics->drawString(this->LABEL, this->labelX, y, int32_t(0));
     
-graphics->drawString(this->value, this->valueX, y, 0);
+graphics->drawString(this->value, this->valueX, y, int32_t(0));
     
 }
 

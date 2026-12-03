@@ -100,7 +100,7 @@ this->setCost(JavaString::valueOf((new StringMaker())->append(this->getUpgradeCo
 
 
     auto UpgradableWideRTSLayerPaintable::paint(Graphics* graphics) -> void{
-graphics->drawString(this->getCost(), this->upgradableRTSLayerHudPaintable->textX, this->upgradableRTSLayerHudPaintable->costY, 0);
+graphics->drawString(this->getCost(), this->upgradableRTSLayerHudPaintable->textX, this->upgradableRTSLayerHudPaintable->costY, int32_t(0));
     
 }
 

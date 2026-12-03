@@ -28,6 +28,8 @@
         #include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -65,10 +67,15 @@
 #elif __has_include("AllBinaryEventObjectFactoryInterface.h")
 #include "AllBinaryEventObjectFactoryInterface.h"
 #endif
+#if __has_include("org/allbinary/logic/util/event/Object.h")
+#include "org/allbinary/logic/util/event/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
 AllBinaryEventCircularPool::AllBinaryEventCircularPool(int32_t max){
-this->OBJECT_ARRAY= std::vector<Object*>(max);
+this->OBJECT_ARRAY= std::vector<Object>(max);
     
 this->circularIndexUtil= CircularIndexUtil::createInstance(max);
     
@@ -76,7 +83,7 @@ this->circularIndexUtil= CircularIndexUtil::createInstance(max);
 
 
     auto AllBinaryEventCircularPool::initAllBinaryEventCircularPool(AllBinaryEventObjectFactoryInterface* allBinaryEventObjectFactoryInterface) -> void{
-this->circularIndexUtil->setIndex(0);
+this->circularIndexUtil->setIndex(int32_t(0));
     
 
     int32_t size = this->circularIndexUtil->getSize();;

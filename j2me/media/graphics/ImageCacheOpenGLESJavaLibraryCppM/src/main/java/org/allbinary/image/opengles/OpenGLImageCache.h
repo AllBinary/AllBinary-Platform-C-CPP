@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -72,6 +74,11 @@ class SynchObject;
 #include "OpenGLESImage.h"
 #else
 class OpenGLESImage;
+#endif
+#if !__has_include("org/allbinary/image/opengles/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -167,6 +174,9 @@ public: OpenGLImageCache();
 #endif
 #if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/Object.h")
+#include "org/allbinary/image/opengles/Object.h"
 #endif
 
         #endif

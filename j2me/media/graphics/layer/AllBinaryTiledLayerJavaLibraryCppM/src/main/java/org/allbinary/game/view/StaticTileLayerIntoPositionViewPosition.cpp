@@ -68,10 +68,10 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Layer* StaticTileLayerIntoPositionViewPosition::tiledLayer = NullLayer::getInstance();
-AllBinaryLayer* StaticTileLayerIntoPositionViewPosition::layer = AllBinaryLayer::NULL_ALLBINARY_LAYER;
+decltype(StaticTileLayerIntoPositionViewPosition::tiledLayer) StaticTileLayerIntoPositionViewPosition::tiledLayer = NullLayer::getInstance();
+decltype(StaticTileLayerIntoPositionViewPosition::layer) StaticTileLayerIntoPositionViewPosition::layer = AllBinaryLayer::NULL_ALLBINARY_LAYER;
 
-StaticTileLayerIntoPositionViewPosition::StaticTileLayerIntoPositionViewPosition() : ViewPosition(0, 0, 0){
+StaticTileLayerIntoPositionViewPosition::StaticTileLayerIntoPositionViewPosition() : ViewPosition(int32_t(0), int32_t(0), int32_t(0)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

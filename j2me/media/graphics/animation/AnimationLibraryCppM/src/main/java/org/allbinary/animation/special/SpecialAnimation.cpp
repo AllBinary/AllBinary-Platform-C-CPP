@@ -28,6 +28,8 @@
         #include "org/allbinary/animation/special/SpecialAnimation.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -65,6 +67,11 @@
 #include "org/allbinary/animation/special/SpecialAnimationInterface.h"
 #elif __has_include("SpecialAnimationInterface.h")
 #include "SpecialAnimationInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/special/Graphics.h")
+#include "org/allbinary/animation/special/Graphics.h"
+#elif __has_include("Graphics.h")
+#include "Graphics.h"
 #endif
 
 auto SpecialAnimation::NULL_SPECIAL_ANIMATION_owner() -> SpecialAnimation* { static std::unique_ptr<SpecialAnimation> value(new SpecialAnimation(new IndexedAnimationBehavior(1, 250))); return value.get(); }

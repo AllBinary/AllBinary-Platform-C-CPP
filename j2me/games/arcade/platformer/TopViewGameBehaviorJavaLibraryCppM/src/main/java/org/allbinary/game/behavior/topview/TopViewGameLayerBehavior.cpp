@@ -90,7 +90,7 @@ this->isFallingWithoutJumpAttempt= true;
 
 
     auto TopViewGameLayerBehavior::land(VelocityProperties* velocityProperties) -> void{
-velocityProperties->getVelocityYBasicDecimalP()->setint(0);
+velocityProperties->getVelocityYBasicDecimalP()->setint(int32_t(0));
     
 this->landReset();
     

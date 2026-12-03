@@ -128,7 +128,7 @@ this->offsetY= SWTJOGLProcessor::getInstance()->isJOGL()
                                 adjustedFontHeight
                                 :
 
-                            0;;
+                            0;
     
 this->textChangeListener->onMeasure();
     
@@ -186,7 +186,7 @@ this->textChangeListener= textChangeListener;
     BasicArrayList* list = new BasicArrayListD();;
     
 
-                        if(text.size() > 0)
+                        if(JavaString::length(text) > 0)
                         
                                     {
                                     
@@ -211,7 +211,7 @@ endIndex= index;
                         if(index < 0)
                         
                                     {
-                                    endIndex= text.size();
+                                    endIndex= JavaString::length(text);
     
 
                                     }

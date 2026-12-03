@@ -87,7 +87,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-BasicLayerProcessor* DestroyedLayerProcessor::DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor::NULL_LAYER_PROCESSOR;
+decltype(DestroyedLayerProcessor::DESTROYED_LAYER_PROCESSOR) DestroyedLayerProcessor::DESTROYED_LAYER_PROCESSOR = BasicLayerProcessor::NULL_LAYER_PROCESSOR;
 
 DestroyedLayerProcessor::DestroyedLayerProcessor(){
 }

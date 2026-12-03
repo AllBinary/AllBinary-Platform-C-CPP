@@ -177,9 +177,9 @@ Animation::paintXY(graphics, x, y);
 
     int32_t xa = x +2;;
     
-graphics->drawString(this->DOLLAR, xa, y +adjustedCostY, 0);
+graphics->drawString(this->DOLLAR, xa, y +adjustedCostY, int32_t(0));
     
-graphics->drawChars(this->costString, 0, this->len, x +this->adjustedCostX, y +adjustedCostY, 0);
+graphics->drawChars(this->costString, int32_t(0), this->len, x +this->adjustedCostX, y +adjustedCostY, int32_t(0));
     
 }
 

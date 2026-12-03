@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 class StringMaker;
@@ -89,6 +91,11 @@ class AllBinaryTiledLayerFactoryInterface;
 #include "CustomMapGeneratorBaseFactory.h"
 #else
 class CustomMapGeneratorBaseFactory;
+#endif
+#if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -153,6 +160,9 @@ public: RaceTrackGeographicMap(RaceTrackInfo* raceTrackInfo, RaceTrackData* race
 #endif
 #if __has_include("org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h")
 #include "org/allbinary/media/graphics/geography/map/racetrack/CustomMapGeneratorBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Object.h"
 #endif
 
         #endif

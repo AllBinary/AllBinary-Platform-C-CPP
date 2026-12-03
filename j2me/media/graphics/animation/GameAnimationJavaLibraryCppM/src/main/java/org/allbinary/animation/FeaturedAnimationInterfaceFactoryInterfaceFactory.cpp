@@ -135,7 +135,7 @@ FeaturedAnimationInterfaceFactoryInterfaceFactory::FeaturedAnimationInterfaceFac
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->getRectangleXY(resource, 0, 0);;
+                        return this->getRectangleXY(resource, int32_t(0), int32_t(0));;
 }
 
 
@@ -388,7 +388,7 @@ stringBuffer->append(CommonSeps::getInstance()->SPACE);
 
     std::string result = JavaString::valueOf(stringBuffer);;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 
 

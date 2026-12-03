@@ -63,7 +63,7 @@
 #include "Sound.h"
 #endif
 //Use 8hz16bitmono for most J2ME
-Sound* SelectSound::soundInterface = new SelectSound();
+decltype(SelectSound::soundInterface) SelectSound::soundInterface = new SelectSound();
 
 SelectSound::SelectSound() : CompositeSound("resource:/wav/select.wav"){
 

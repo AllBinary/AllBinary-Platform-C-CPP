@@ -158,7 +158,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->commonStrings
                         if(features->isFeature(graphicsFeatureFactory->IMAGE_GRAPHICS))
                         
                                     {
-                                    stringBuffer->delete_(0, stringBuffer->length());
+                                    stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(this->IMAGE_GRAPHICS_ARRAY);
     

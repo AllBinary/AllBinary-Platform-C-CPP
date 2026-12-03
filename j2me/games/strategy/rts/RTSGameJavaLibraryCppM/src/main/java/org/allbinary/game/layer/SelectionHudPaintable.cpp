@@ -99,7 +99,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-SelectionHudPaintable::SelectionHudPaintable() : y(CommonButtons::getInstance()->STANDARD_BUTTON_SIZE +17), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), basicColor(BasicColorFactory::getInstance()->BLACK), name(StringUtil::getInstance()->EMPTY_STRING), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(0)), backgroundColor(BasicColorFactory::getInstance()->GREY->intValue()){
+SelectionHudPaintable::SelectionHudPaintable() : y(CommonButtons::getInstance()->STANDARD_BUTTON_SIZE +17), updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), basicColor(BasicColorFactory::getInstance()->BLACK), name(StringUtil::getInstance()->EMPTY_STRING), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0))), backgroundColor(BasicColorFactory::getInstance()->GREY->intValue()){
 this->update();
     
 this->primitiveLongUtil= PrimitiveLongUtil::createPowerOfTen(10000);
@@ -281,7 +281,7 @@ graphics->drawRect(this->getX(), this->y, this->getWidth(), this->getHeight());
     
 graphics->setColor(this->getColor());
     
-graphics->drawString(this->getName(), this->textX, this->y, 0);
+graphics->drawString(this->getName(), this->textX, this->y, int32_t(0));
     
 }
 

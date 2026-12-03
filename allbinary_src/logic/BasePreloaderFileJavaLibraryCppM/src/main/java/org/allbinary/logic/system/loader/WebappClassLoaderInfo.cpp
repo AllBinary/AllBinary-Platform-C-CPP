@@ -60,7 +60,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* WebappClassLoaderInfo::classLoader = NullUtil::getInstance()->NULL_OBJECT;
+decltype(WebappClassLoaderInfo::classLoader) WebappClassLoaderInfo::classLoader = NullUtil::getInstance()->NULL_OBJECT;
 
 WebappClassLoaderInfo::WebappClassLoaderInfo(){
 }

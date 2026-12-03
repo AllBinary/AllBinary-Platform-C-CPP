@@ -127,7 +127,7 @@
 #include "OpenGLFeature.h"
 #endif
 
-Object* OpenGLConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(OpenGLConfiguration::instance) OpenGLConfiguration::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto OpenGLConfiguration::getInstance() -> OpenGLConfiguration*{
 
@@ -407,7 +407,7 @@ closeable= dataOutputStream;
                                     }
                                 
                         else {
-                            dataOutputStream->writeInt(0);
+                            dataOutputStream->writeInt(int32_t(0));
     
 
                         }

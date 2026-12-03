@@ -28,11 +28,15 @@
         #include "org/allbinary/game/layer/weapon/DamageWeaponLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -78,6 +82,11 @@
 #include "org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior.h"
 #elif __has_include("CollidableDamageWeaponBehavior.h")
 #include "CollidableDamageWeaponBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

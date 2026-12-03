@@ -75,7 +75,7 @@
 
 NoHardware::NoHardware() {
         }
-        HardwareInterface* NoHardware::instance = new NoHardware();
+        decltype(NoHardware::instance) NoHardware::instance = new NoHardware();
 
     auto NoHardware::getInstance() -> HardwareInterface*{
 

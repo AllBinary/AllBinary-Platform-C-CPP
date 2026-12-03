@@ -70,9 +70,9 @@
 
 RectangleFactory::RectangleFactory() {
         }
-        auto RectangleFactory::SINGLETON_owner() -> Rectangle* { static std::unique_ptr<Rectangle> value(new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0)); return value.get(); }
+        auto RectangleFactory::SINGLETON_owner() -> Rectangle* { static std::unique_ptr<Rectangle> value(new Rectangle(PointFactory::getInstance()->ZERO_ZERO, int32_t(0), int32_t(0))); return value.get(); }
 Rectangle* RectangleFactory::SINGLETON = RectangleFactory::SINGLETON_owner();
-std::vector<std::vector<Rectangle*>> RectangleFactory::ARRAY_OF_ARRAYS = std::vector<std::vector<Rectangle*>>(0, std::vector<Rectangle*>(0));
+decltype(RectangleFactory::ARRAY_OF_ARRAYS) RectangleFactory::ARRAY_OF_ARRAYS = std::vector<std::vector<Rectangle*>>(0, std::vector<Rectangle*>(0));
 
 
 

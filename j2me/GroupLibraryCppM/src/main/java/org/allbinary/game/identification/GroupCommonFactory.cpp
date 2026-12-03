@@ -66,7 +66,7 @@
 
 GroupCommonFactory::GroupCommonFactory() : ID(SmallIntegerSingletonFactory::getInstance()->getAt(10)) {
         }
-        Object* GroupCommonFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(GroupCommonFactory::instance) GroupCommonFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto GroupCommonFactory::getInstance() -> GroupCommonFactory*{
 

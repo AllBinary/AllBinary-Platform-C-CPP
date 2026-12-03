@@ -128,7 +128,7 @@ ScrollCurrentSelectionForm::updateMeasurement(graphics);
 
     auto CommandCurrentSelectionForm::initAnimations() -> void{
 
-    Animation* nullAnimation = NullAnimationFactory::getFactoryInstance()->getInstance(0);;
+    Animation* nullAnimation = NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0));;
     
 
 

@@ -298,7 +298,7 @@ this->paintable->paint(graphics, index, dx, dy);
     
 this->rectPaintable->paint(graphics);
     
-graphics->drawString(this->getTitle(), this->x, this->y -this->fontHeight, 0);
+graphics->drawString(this->getTitle(), this->x, this->y -this->fontHeight, int32_t(0));
     
 
     ABCustomItem* item;;

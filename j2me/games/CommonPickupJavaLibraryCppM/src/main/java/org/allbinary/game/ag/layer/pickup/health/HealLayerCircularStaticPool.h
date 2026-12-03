@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -61,6 +65,11 @@ class AllBinaryLayerFactoryInterface;
 #include "HealLayer.h"
 #else
 class HealLayer;
+#endif
+#if !__has_include("org/allbinary/game/ag/layer/pickup/health/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -103,6 +112,9 @@ public: HealLayerCircularStaticPool(AllBinaryLayerFactoryInterface* allbinaryLay
 #endif
 #if __has_include("org/allbinary/game/ag/layer/pickup/health/HealLayer.h")
 #include "org/allbinary/game/ag/layer/pickup/health/HealLayer.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/Object.h")
+#include "org/allbinary/game/ag/layer/pickup/health/Object.h"
 #endif
 
         #endif

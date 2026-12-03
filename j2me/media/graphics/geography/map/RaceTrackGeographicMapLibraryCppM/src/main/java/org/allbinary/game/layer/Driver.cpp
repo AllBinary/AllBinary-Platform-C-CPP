@@ -65,10 +65,10 @@
 #include "Aggression.h"
 #endif
 
-auto Driver::NULL_DRIVER_owner() -> Driver* { static std::unique_ptr<Driver> value(new Driver(SmallIntegerSingletonFactory::getInstance()->getAt(0), SmallIntegerSingletonFactory::getInstance()->getAt(0), new Aggression(SmallIntegerSingletonFactory::getInstance()->getAt(0), SmallIntegerSingletonFactory::getInstance()->getAt(0), SmallIntegerSingletonFactory::getInstance()->getAt(0)))); return value.get(); }
+auto Driver::NULL_DRIVER_owner() -> Driver* { static std::unique_ptr<Driver> value(new Driver(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0)), SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0)), new Aggression(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0)), SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0)), SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0))))); return value.get(); }
 Driver* Driver::NULL_DRIVER = Driver::NULL_DRIVER_owner();
 
-Driver::Driver(int32_t turnSpeed, int32_t trackPathSelectionSkill, Aggression* aggression) : turnSpeed(SmallIntegerSingletonFactory::getInstance()->getAt(0)), trackPathSelectionSkill(SmallIntegerSingletonFactory::getInstance()->getAt(0)){
+Driver::Driver(int32_t turnSpeed, int32_t trackPathSelectionSkill, Aggression* aggression) : turnSpeed(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0))), trackPathSelectionSkill(SmallIntegerSingletonFactory::getInstance()->getAt(int32_t(0))){
 this->setTurnSpeed(turnSpeed);
     
 this->setTrackPathSelectionSkill(trackPathSelectionSkill);

@@ -63,7 +63,7 @@
 #include "Sound.h"
 #endif
 //Use 8hz16bitmono for most J2ME
-Sound* GameBeginSound::soundInterface = new GameBeginSound();
+decltype(GameBeginSound::soundInterface) GameBeginSound::soundInterface = new GameBeginSound();
 
 GameBeginSound::GameBeginSound() : CompositeSound("resource:/wav/begin.wav"){
 

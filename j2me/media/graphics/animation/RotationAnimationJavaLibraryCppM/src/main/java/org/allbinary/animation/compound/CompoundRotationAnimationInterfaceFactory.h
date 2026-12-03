@@ -34,6 +34,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 class Animation;
 class AnimationBehaviorFactory;
 class AnimationInterfaceFactoryInterface;
@@ -62,6 +64,11 @@ class ForcedLogUtil;
 #include "CompoundRotationAnimation.h"
 #else
 class CompoundRotationAnimation;
+#endif
+#if !__has_include("org/allbinary/animation/compound/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -107,6 +114,9 @@ public: CompoundRotationAnimationInterfaceFactory(std::vector<AnimationInterface
 #endif
 #if __has_include("org/allbinary/animation/compound/CompoundRotationAnimation.h")
 #include "org/allbinary/animation/compound/CompoundRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/Object.h")
+#include "org/allbinary/animation/compound/Object.h"
 #endif
 
         #endif

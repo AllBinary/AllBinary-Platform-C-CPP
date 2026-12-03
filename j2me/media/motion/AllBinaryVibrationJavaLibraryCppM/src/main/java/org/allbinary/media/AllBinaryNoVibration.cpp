@@ -61,7 +61,7 @@
 
 AllBinaryNoVibration::AllBinaryNoVibration() {
         }
-        AllBinaryVibrationME* AllBinaryNoVibration::NO_VIBRATION = new AllBinaryNoVibration();
+        decltype(AllBinaryNoVibration::NO_VIBRATION) AllBinaryNoVibration::NO_VIBRATION = new AllBinaryNoVibration();
 
     auto AllBinaryNoVibration::vibrate(int32_t duration, int32_t type, int32_t volume) -> void{
 }

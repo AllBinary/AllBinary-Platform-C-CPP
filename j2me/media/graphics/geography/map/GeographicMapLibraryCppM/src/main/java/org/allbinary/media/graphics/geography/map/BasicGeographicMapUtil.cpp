@@ -255,7 +255,7 @@ default: {
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, 0);;
+                        return this->getAllBinaryTiledLayerArray(geographicMapInterfaceArray, tiledLayerArray, int32_t(0));;
 }
 
 

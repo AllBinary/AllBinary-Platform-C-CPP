@@ -28,11 +28,15 @@
         #include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -88,6 +92,11 @@
 #elif __has_include("CollidableWeaponBehavior.h")
 #include "CollidableWeaponBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
                 //@Throws(Exception.constructor)
@@ -99,7 +108,7 @@
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->getProcedural(ExplosionResources::getInstance()->THIRD_EXPLOSION_RESOURCE)->getInstanceAnimation(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(0));;
+                        return FeaturedAnimationInterfaceFactoryInterfaceFactory::getInstance()->getProcedural(ExplosionResources::getInstance()->THIRD_EXPLOSION_RESOURCE)->getInstanceAnimation(NullIndexedAnimationFactory::getFactoryInstance()->getInstance(int32_t(0)));;
 }
 
 

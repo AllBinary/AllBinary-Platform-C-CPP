@@ -58,7 +58,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-auto ViewPositionBase::NULL_VIEW_POSITION_owner() -> ViewPositionBase* { static std::unique_ptr<ViewPositionBase> value(new ViewPositionBase(0, 0, 0)); return value.get(); }
+auto ViewPositionBase::NULL_VIEW_POSITION_owner() -> ViewPositionBase* { static std::unique_ptr<ViewPositionBase> value(new ViewPositionBase(int32_t(0), int32_t(0), int32_t(0))); return value.get(); }
 ViewPositionBase* ViewPositionBase::NULL_VIEW_POSITION = ViewPositionBase::NULL_VIEW_POSITION_owner();
 
 ViewPositionBase::ViewPositionBase(int32_t x, int32_t y, int32_t z) : GPoint(x, y, z){

@@ -28,6 +28,8 @@
         #include "org/allbinary/image/opengles/OpenGLImageCache.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -98,6 +100,11 @@
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
 #elif __has_include("OpenGLESImage.h")
 #include "OpenGLESImage.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/Object.h")
+#include "org/allbinary/image/opengles/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 //ImageCacheOpenGLESJavaLibrary
 

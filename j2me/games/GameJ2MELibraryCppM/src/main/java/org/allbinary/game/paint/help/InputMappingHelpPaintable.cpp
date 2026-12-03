@@ -208,13 +208,13 @@ list= this->keyMappingArray[index];
     
 keyMappings= this->get(list);
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 actionString= JavaString::valueOf(stringMaker->append(inputInfo[index])->append(commonSeps->COLON)->append(commonSeps->SPACE)->append(commonSeps->SPACE));
     
 updateMyFontProperties->actionStringArray[index]= actionString;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 updateMyFontProperties->keymappingBeginWidthArray[index]= (font->stringWidth(JavaString::valueOf(stringMaker->append(updateMyFontProperties->actionStringArray[index])->append(keyMappings)))>>1);
     
@@ -362,7 +362,7 @@ inputBasicColorArray[index][index2]= this->basicColor;
                         if(gameKey == selectedGameKey)
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append("Found: selected GameKey: ")->append(this->stringUtil->toString(selectedGameKey))), this, this->commonStrings->UPDATE);
     
@@ -375,7 +375,7 @@ actionBasicColor[index]= this->selectedBasicColor;
                         if(indexOfSelectedInput >= 0)
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append("Found: selected Input: ")->append(this->stringUtil->toString(selectedInput))), this, this->commonStrings->UPDATE);
     

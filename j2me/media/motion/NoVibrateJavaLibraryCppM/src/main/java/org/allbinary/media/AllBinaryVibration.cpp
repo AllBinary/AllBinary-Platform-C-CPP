@@ -66,7 +66,7 @@
 #include "AllBinaryNoVibration.h"
 #endif
 
-AllBinaryVibrationME* AllBinaryVibration::VIBRATION = AllBinaryNoVibration::NO_VIBRATION;
+decltype(AllBinaryVibration::VIBRATION) AllBinaryVibration::VIBRATION = AllBinaryNoVibration::NO_VIBRATION;
 
 AllBinaryVibration::AllBinaryVibration(){
 }

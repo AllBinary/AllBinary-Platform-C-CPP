@@ -121,13 +121,13 @@ this->animationInterface->onHealthChange(((this->healthInterface->getHealth() +(
 
 
     auto HealthIncludingLifeBar::paint(Graphics* graphics) -> void{
-this->animationInterface->paintXY(graphics, 0, 0);
+this->animationInterface->paintXY(graphics, int32_t(0), int32_t(0));
     
 }
 
 
     auto HealthIncludingLifeBar::paintThreed(Graphics* graphics) -> void{
-this->animationInterface->paintThreedXYZ(graphics, 0, 0, 0);
+this->animationInterface->paintThreedXYZ(graphics, int32_t(0), int32_t(0), int32_t(0));
     
 }
 

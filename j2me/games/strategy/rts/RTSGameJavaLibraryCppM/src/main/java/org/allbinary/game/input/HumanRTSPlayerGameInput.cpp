@@ -28,11 +28,15 @@
         #include "org/allbinary/game/input/HumanRTSPlayerGameInput.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -203,6 +207,16 @@
 #include "org/allbinary/game/input/SelectRTSLayerVisitorFactoryInterface.h"
 #elif __has_include("SelectRTSLayerVisitorFactoryInterface.h")
 #include "SelectRTSLayerVisitorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/AllBinaryEventObject.h")
+#include "org/allbinary/game/input/AllBinaryEventObject.h"
+#elif __has_include("AllBinaryEventObject.h")
+#include "AllBinaryEventObject.h"
+#endif
+#if __has_include("org/allbinary/game/input/Object.h")
+#include "org/allbinary/game/input/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 
@@ -407,7 +421,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, this->METHOD);
         {
 rtsLayer= dynamic_cast<RTSLayer*>(rtsLayerList->get(index));
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 
     ViewPositionBase* viewPosition = rtsLayer->getViewPosition();;
@@ -775,7 +789,7 @@ this->getRTSLayerInfoPaintable()->updateRTSLayerInfoSelection(this->multiSelectP
                         
                                     {
                                     
-    RTSLayer* rtsLayer = dynamic_cast<RTSLayer*>(list->get(0));;
+    RTSLayer* rtsLayer = dynamic_cast<RTSLayer*>(list->get(int32_t(0)));;
     
 this->getRTSLayerInfoPaintable()->updateRTSLayerInfoSelection(rtsLayer->createHudPaintable());
     

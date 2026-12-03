@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -73,6 +75,11 @@ template<typename T1> class ABStack;
 #include "ScreenRepaintProcessorFactory.h"
 #else
 class ScreenRepaintProcessorFactory;
+#endif
+#if !__has_include("org/allbinary/graphics/displayable/screen/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -169,6 +176,9 @@ public: CommandForm(CommandListener* commandListener, std::string formTitle, Bas
 #endif
 #if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h")
 #include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/screen/Object.h")
+#include "org/allbinary/graphics/displayable/screen/Object.h"
 #endif
 
         #endif

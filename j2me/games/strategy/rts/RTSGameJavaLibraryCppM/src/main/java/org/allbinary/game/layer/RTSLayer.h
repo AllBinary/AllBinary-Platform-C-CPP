@@ -150,6 +150,11 @@ class WaypointBehaviorBase;
 #else
 class SelectionHudPaintable;
 #endif
+#if !__has_include("org/allbinary/game/layer/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -625,6 +630,9 @@ class RTSLayer: public MultiPlayerGameLayer, public virtual TickableInterface, p
 #endif
 #if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
 #include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Object.h")
+#include "org/allbinary/game/layer/Object.h"
 #endif
 
         #endif

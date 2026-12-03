@@ -165,7 +165,7 @@ CollidableUnitBehavior::SimpleSteeringVisitor::SimpleSteeringVisitor() {
                         
                                     {
                                     
-    CollidableCompositeLayer* allbinaryLayer = dynamic_cast<CollidableCompositeLayer*>(this->getList()->get(0));;
+    CollidableCompositeLayer* allbinaryLayer = dynamic_cast<CollidableCompositeLayer*>(this->getList()->get(int32_t(0)));;
     
 
     bool clear = outer->steer(ownerLayer, allbinaryLayer);;
@@ -354,7 +354,7 @@ logUtil->put(commonStrings->EXCEPTION, this, "visit", &e);
                                     
     int32_t diff = ownerLayer->getWidth() +1;;
     
-this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, ownerLayer,  -diff, 0, partialPositionList);
+this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, ownerLayer,  -diff, int32_t(0), partialPositionList);
     
 
                         if(!dropCellPositionHistory->anyCellPositionWithDrop(partialPositionList))
@@ -375,7 +375,7 @@ ownerLayer->setPosition(x, y, ownerLayer->getZP());
 
                                     }
                                 
-this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, unitLayer, diff, 0, partialPositionList);
+this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, unitLayer, diff, int32_t(0), partialPositionList);
     
 
                         if(!dropCellPositionHistory->anyCellPositionWithDrop(partialPositionList))
@@ -406,7 +406,7 @@ unitLayer->setPosition(x, y, unitLayer->getZP());
                                     
     int32_t diff = ownerLayer->getHeight() +1;;
     
-this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, ownerLayer, 0,  -diff, partialPositionList);
+this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, ownerLayer, int32_t(0),  -diff, partialPositionList);
     
 
                         if(!dropCellPositionHistory->anyCellPositionWithDrop(partialPositionList))
@@ -427,7 +427,7 @@ ownerLayer->setPosition(x, y, ownerLayer->getZP());
 
                                     }
                                 
-this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, unitLayer, 0, diff, partialPositionList);
+this->layerPartialCellPositionsUtil->getAllDXY(basicGeographicMap, unitLayer, int32_t(0), diff, partialPositionList);
     
 
                         if(!dropCellPositionHistory->anyCellPositionWithDrop(partialPositionList))

@@ -118,7 +118,7 @@ this->maxTileId= maxTileId;
                                 )
                         
                                     {
-                                    new RaceTrackGeographicMapCellType(CommonStrings::getInstance()->UNKNOWN, type, 999, 0);
+                                    new RaceTrackGeographicMapCellType(CommonStrings::getInstance()->UNKNOWN, type, 999, int32_t(0));
     
 
                                     }
@@ -275,7 +275,7 @@ type= this->maxTileId -1;
                                 )
                         
                                     {
-                                    new RaceTrackGeographicMapCellType(commonStrings->START, type, 1, 0);
+                                    new RaceTrackGeographicMapCellType(commonStrings->START, type, 1, int32_t(0));
     
 
                                     }
@@ -292,7 +292,7 @@ type= this->maxTileId -2;
                                 )
                         
                                     {
-                                    new RaceTrackGeographicMapCellType(commonStrings->START, type, 1, 0);
+                                    new RaceTrackGeographicMapCellType(commonStrings->START, type, 1, int32_t(0));
     
 
                                     }

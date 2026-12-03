@@ -285,7 +285,7 @@ this->lastNegativeMin= this->NEGATIVE_MAX;
 
 
 SmallIntegerSingletonFactory::SmallIntegerSingletonFactory() : INTEGER_ARRAY(std::vector<int32_t>(this->NEGATIVE_MAX +this->POSITIVE_MAX)), STRING_ARRAY(std::vector<std::string>(this->NEGATIVE_MAX +this->POSITIVE_MAX)){
-this->initWithRange(23, 0);
+this->initWithRange(23, int32_t(0));
     
 }
 

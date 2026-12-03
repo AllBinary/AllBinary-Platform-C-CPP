@@ -91,7 +91,7 @@
 #endif
 
 
-CaptionAnimationHelper::CaptionAnimationHelper(Animation* captionAnimation, int32_t captionDx, int32_t captionDy, int32_t dx, int32_t dy) : timeHelper(new TimeDelayHelper(620)), textAnimation(new TextAnimation(StringUtil::getInstance()->EMPTY_STRING, AnimationBehavior::getInstance())), animation(NullAnimationFactory::getFactoryInstance()->getInstance(0)){
+CaptionAnimationHelper::CaptionAnimationHelper(Animation* captionAnimation, int32_t captionDx, int32_t captionDy, int32_t dx, int32_t dy) : timeHelper(new TimeDelayHelper(620)), textAnimation(new TextAnimation(StringUtil::getInstance()->EMPTY_STRING, AnimationBehavior::getInstance())), animation(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0))){
 this->captionAnimation= new CaptionAnimation(captionAnimation, this->textAnimation, captionDx, captionDy, dx, dy);
     
 }
@@ -131,7 +131,7 @@ this->captionAnimation= new CaptionAnimation(captionAnimation, this->textAnimati
                         if(this->timeHelper->isTime(GameTickTimeDelayHelperFactory::getInstance()->startTime))
                         
                                     {
-                                    this->animation= NullAnimationFactory::getFactoryInstance()->getInstance(0);
+                                    this->animation= NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0));
     
 
                                     }

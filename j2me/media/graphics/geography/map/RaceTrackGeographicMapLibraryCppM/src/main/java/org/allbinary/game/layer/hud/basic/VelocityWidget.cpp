@@ -188,7 +188,7 @@ this->set(this->velocity -value);
 
 
     auto VelocityWidget::paint(Graphics* graphics) -> void{
-BasicHud::paintDXY(graphics, this->string, 0, this->totalDigits, this->KILOMETERS_PER_HOUR_STR, 0, this->totalChars, this->offset2, this->offset);
+BasicHud::paintDXY(graphics, this->string, int32_t(0), this->totalDigits, this->KILOMETERS_PER_HOUR_STR, int32_t(0), this->totalChars, this->offset2, this->offset);
     
 }
 

@@ -69,11 +69,11 @@ this->charArray= std::vector<char>(20);
 
     auto StringMaker::append(std::string string) -> StringMaker*{
 
-    int32_t stringLength = string.size();;
+    int32_t stringLength = JavaString::length(string);;
     
 this->ensureCapacity(this->currentLength +stringLength);
     
-JavaString::getChars(string, 0, stringLength, this->charArray, this->currentLength);
+JavaString::getChars(string, int32_t(0), stringLength, this->charArray, this->currentLength);
     
 this->currentLength += stringLength;
     
@@ -256,7 +256,7 @@ this->charArray[this->currentLength++]= 'e';
 
     int32_t min = this->min(this->charArray.size(), newCapacity);;
     
-System.arraycopy(this->charArray, 0, copy, 0, min);
+System.arraycopy(this->charArray, int32_t(0), copy, int32_t(0), min);
     
 this->charArray= copy;
     
@@ -313,7 +313,7 @@ this->currentLength -= (end -start);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return std::string(this->charArray.begin() + 0, this->charArray.begin() + 0 + this->currentLength);
+                        return JavaString::fromChars(this->charArray, int32_t(0), this->currentLength);
 }
 
 

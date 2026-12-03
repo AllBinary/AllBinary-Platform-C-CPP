@@ -61,7 +61,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-BasicArrayList* LogConfigTypes::LOGGING = new BasicArrayListD();
+decltype(LogConfigTypes::LOGGING) LogConfigTypes::LOGGING = new BasicArrayListD();
 
 LogConfigTypes::LogConfigTypes(){
 }

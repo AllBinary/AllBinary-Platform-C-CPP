@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -59,6 +61,11 @@ class JsConstructor;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/util/BasicArrayList.h"
+#if !__has_include("org/allbinary/util/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -93,6 +100,9 @@ public: BasicArrayListS(int32_t size);
 #endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/Object.h")
+#include "org/allbinary/util/Object.h"
 #endif
 
         #endif

@@ -197,7 +197,7 @@ this->costArray[column][row]= node;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->search(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(0)), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(0)));;
+                        return this->search(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(int32_t(0))), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(int32_t(0))));;
 
                 //: 
 } catch(Exception& e) 
@@ -235,7 +235,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "search", &e);
                         if(multipassState->step == 1)
                         
                                     {
-                                    this->searchStart(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(0)), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(0)), multipassState);
+                                    this->searchStart(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(int32_t(0))), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(int32_t(0))), multipassState);
     
 
                                     }
@@ -250,7 +250,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "search", &e);
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return this->searchN(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(0)), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(0)), multipassState);;
+                        return this->searchN(dynamic_cast<PathFindingNode*>(startPathFindingNodeList->get(int32_t(0))), dynamic_cast<PathFindingNode*>(endPathFindingNodeList->get(int32_t(0))), multipassState);;
 
                                     }
                                 

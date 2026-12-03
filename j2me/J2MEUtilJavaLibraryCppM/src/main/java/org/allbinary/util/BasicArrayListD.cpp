@@ -28,11 +28,15 @@
         #include "org/allbinary/util/BasicArrayListD.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
 #include <jsinterop/annotations/JsType.h>
 
@@ -62,6 +66,11 @@
 #include "org/allbinary/util/BasicArrayListS.h"
 #elif __has_include("BasicArrayListS.h")
 #include "BasicArrayListS.h"
+#endif
+#if __has_include("org/allbinary/util/Object.h")
+#include "org/allbinary/util/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

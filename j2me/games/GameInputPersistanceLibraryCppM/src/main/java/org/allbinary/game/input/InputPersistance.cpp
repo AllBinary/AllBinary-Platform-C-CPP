@@ -229,7 +229,7 @@ recordStore->closeRecordStore();
 
     int32_t id = recordEnum->nextRecordId();;
     
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 this->logUtil->putF(JavaString::valueOf(stringBuffer->append(this->persistanceStrings->LOADING_ID)->appendint(id)), this, this->persistanceStrings->LOAD_ALL);
     
@@ -274,7 +274,7 @@ input= inputFactory->getInstanceById(static_cast<int32_t>(inputId));
                                 )
                         
                                     {
-                                    stringBuffer->delete_(0, stringBuffer->length());
+                                    stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 
                         if((dynamic_cast<const void*>(input) == dynamic_cast<const void*>(inputFactory->NO_INPUT)))
@@ -299,7 +299,7 @@ PreLogUtil::put(JavaString::valueOf(stringBuffer), this, this->persistanceString
                                 )
                         
                                     {
-                                    stringBuffer->delete_(0, stringBuffer->length());
+                                    stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append(this->persistanceStrings->ERROR_LOADING);
     
@@ -458,7 +458,7 @@ outputStream->writeUTF(inputIdAsString);
 
 savedGameBytes= byteArrayOutputStream->toByteArray();
     
-recordStore->addRecord(savedGameBytes, 0, savedGameBytes.size());
+recordStore->addRecord(savedGameBytes, int32_t(0), savedGameBytes.size());
     
 
                 //: 

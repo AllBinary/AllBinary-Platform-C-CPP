@@ -12,11 +12,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -48,6 +52,11 @@ class ViewPositionBase;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
+#if !__has_include("org/allbinary/game/layer/weapon/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -105,6 +114,9 @@ public: TempExplosionWeaponLayer(std::string name, Movement* movement, Animation
 #endif
 #if __has_include("org/allbinary/game/layer/weapon/SimpleWeaponLayer.h")
 #include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
 #endif
 
         #endif

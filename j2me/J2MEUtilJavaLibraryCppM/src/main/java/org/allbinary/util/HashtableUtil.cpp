@@ -150,7 +150,7 @@ valueCanBeNull= JavaBoxes::toObject(hashtable->get(keyCanBeNull));
 
         while(this->enumerationUtil->hasMoreElements(enumeration))
         {
-objectArray[index++]= this->enumerationUtil->nextElement(enumeration);
+objectArray[index++]= JavaBoxes::toObject(this->enumerationUtil->nextElement(enumeration));
     
 }
 

@@ -38,6 +38,8 @@
         
             #include "java/lang/ClassLoader.h"
         
+            #include "java/lang/Class.h"
+        
 #include <org/allbinary/logic/communication/log/LogUtil.h>
 
       
@@ -136,7 +138,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, commonStrings->INIT
                         if(JavaString::isEmpty(stringValidationUtil, pathString))
                         
                                     {
-                                    stringBuffer->delete_(0, stringBuffer->length());
+                                    stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append("No Path Provided. Using Process Path: ");
     
@@ -155,7 +157,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuffer), this, commonStrings->INIT
 
                                     }
                                 
-stringBuffer->delete_(0, stringBuffer->length());
+stringBuffer->delete_(int32_t(0), stringBuffer->length());
     
 stringBuffer->append("Webapp Path Set To: ");
     

@@ -28,6 +28,8 @@
         #include "org/allbinary/game/layer/NullRTSLayer.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -100,6 +102,81 @@
 #include "org/allbinary/game/layer/PlayerOwnedRTSLayers.h"
 #elif __has_include("PlayerOwnedRTSLayers.h")
 #include "PlayerOwnedRTSLayers.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicArrayList.h")
+#include "org/allbinary/game/layer/BasicArrayList.h"
+#elif __has_include("BasicArrayList.h")
+#include "BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h")
+#include "org/allbinary/game/layer/GeographicMapCellPositionAreaBase.h"
+#elif __has_include("GeographicMapCellPositionAreaBase.h")
+#include "GeographicMapCellPositionAreaBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SelectionHudPaintable.h")
+#include "org/allbinary/game/layer/SelectionHudPaintable.h"
+#elif __has_include("SelectionHudPaintable.h")
+#include "SelectionHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/PathFindingLayerInterface.h")
+#include "org/allbinary/game/layer/PathFindingLayerInterface.h"
+#elif __has_include("PathFindingLayerInterface.h")
+#include "PathFindingLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/RTSLayer2LogHelper.h")
+#include "org/allbinary/game/layer/RTSLayer2LogHelper.h"
+#elif __has_include("RTSLayer2LogHelper.h")
+#include "RTSLayer2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellHistory.h")
+#include "org/allbinary/game/layer/GeographicMapCellHistory.h"
+#elif __has_include("GeographicMapCellHistory.h")
+#include "GeographicMapCellHistory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GeographicMapCellPosition.h")
+#include "org/allbinary/game/layer/GeographicMapCellPosition.h"
+#elif __has_include("GeographicMapCellPosition.h")
+#include "GeographicMapCellPosition.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryLayer.h")
+#include "org/allbinary/game/layer/AllBinaryLayer.h"
+#elif __has_include("AllBinaryLayer.h")
+#include "AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/TrackingEvent.h")
+#include "org/allbinary/game/layer/TrackingEvent.h"
+#elif __has_include("TrackingEvent.h")
+#include "TrackingEvent.h"
+#endif
+#if __has_include("org/allbinary/game/layer/CaptionAnimationHelperBase.h")
+#include "org/allbinary/game/layer/CaptionAnimationHelperBase.h"
+#elif __has_include("CaptionAnimationHelperBase.h")
+#include "CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointBehaviorBase.h")
+#include "org/allbinary/game/layer/WaypointBehaviorBase.h"
+#elif __has_include("WaypointBehaviorBase.h")
+#include "WaypointBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointLogHelper.h")
+#include "org/allbinary/game/layer/WaypointLogHelper.h"
+#elif __has_include("WaypointLogHelper.h")
+#include "WaypointLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Waypoint2LogHelper.h")
+#include "org/allbinary/game/layer/Waypoint2LogHelper.h"
+#elif __has_include("Waypoint2LogHelper.h")
+#include "Waypoint2LogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/WaypointRunnableLogHelper.h")
+#include "org/allbinary/game/layer/WaypointRunnableLogHelper.h"
+#elif __has_include("WaypointRunnableLogHelper.h")
+#include "WaypointRunnableLogHelper.h"
+#endif
+#if __has_include("org/allbinary/game/layer/Group.h")
+#include "org/allbinary/game/layer/Group.h"
+#elif __has_include("Group.h")
+#include "Group.h"
 #endif
 
 

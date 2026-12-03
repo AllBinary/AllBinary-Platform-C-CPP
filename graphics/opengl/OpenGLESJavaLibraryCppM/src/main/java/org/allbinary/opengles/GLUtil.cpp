@@ -72,7 +72,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-GLUtil::GLUtil() : NULL_FLOAT_BUFFER(ByteBuffer::allocateDirect(0)->asFloatBuffer()) {
+GLUtil::GLUtil() : NULL_FLOAT_BUFFER(ByteBuffer::allocateDirect(int32_t(0))->asFloatBuffer()) {
         }
         auto GLUtil::instance_owner() -> GLUtil* { static std::unique_ptr<GLUtil> value(new GLUtil()); return value.get(); }
 GLUtil* GLUtil::instance = GLUtil::instance_owner();
@@ -103,7 +103,7 @@ buffer->put(p_b);
     
 buffer->put(p_c);
     
-this->position(buffer, 0);
+this->position(buffer, int32_t(0));
     
 
 
@@ -132,7 +132,7 @@ buffer->put(p_c);
     
 buffer->put(p_d);
     
-this->position(buffer, 0);
+this->position(buffer, int32_t(0));
     
 
 
@@ -164,13 +164,13 @@ b->order(ByteOrder::nativeOrder());
         {
 unsigned_= (static_cast<int32_t>(byteBuffer->get()))&0xFF;
     
-v= (unsigned_) /255;
+v= (static_cast<float>(unsigned_)) /255;
     
 buffer->put(v);
     
 }
 
-this->position(buffer, 0);
+this->position(buffer, int32_t(0));
     
 
 
@@ -223,10 +223,10 @@ this->position(buffer, 0);
     float dv = v -pivotV;;
     
 
-    float ru = (du *cosA -dv *sinA) +pivotU;;
+    float ru = static_cast<float>((du *cosA -dv *sinA)) +pivotU;;
     
 
-    float rv = (du *sinA +dv *cosA) +pivotV;;
+    float rv = static_cast<float>((du *sinA +dv *cosA)) +pivotV;;
     
 uvs[i]= ru;
     

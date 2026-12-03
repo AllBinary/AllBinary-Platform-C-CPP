@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
 #include <org/allbinary/game/identification/Group.h>
 
       
@@ -80,6 +82,11 @@
 #include "org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h"
 #elif __has_include("MultiplayerBehavior.h")
 #include "MultiplayerBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/Object.h")
+#include "org/allbinary/game/multiplayer/layer/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

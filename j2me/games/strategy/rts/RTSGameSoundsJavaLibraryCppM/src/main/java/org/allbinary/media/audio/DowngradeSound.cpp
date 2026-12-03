@@ -58,7 +58,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Sound* DowngradeSound::soundInterface = new DowngradeSound();
+decltype(DowngradeSound::soundInterface) DowngradeSound::soundInterface = new DowngradeSound();
 
 DowngradeSound::DowngradeSound() : CompositeSound("resource:/wav/downgrade.wav"){
 

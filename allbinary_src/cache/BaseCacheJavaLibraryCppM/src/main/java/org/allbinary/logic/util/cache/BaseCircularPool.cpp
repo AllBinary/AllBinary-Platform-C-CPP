@@ -103,7 +103,7 @@ this->circularIndexUtil->next();
 
 
     auto BaseCircularPool::init(AllBinaryObjectFactoryInterface* allBinaryObjectFactoryInterface) -> void{
-this->circularIndexUtil->setIndex(0);
+this->circularIndexUtil->setIndex(int32_t(0));
     
 
     int32_t size = this->circularIndexUtil->getSize();;

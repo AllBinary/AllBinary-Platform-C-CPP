@@ -56,8 +56,8 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-GameFeature* RaceTrackGameFeature::MINI_MAP = new RaceTrackGameFeature("Mini Map");
-GameFeature* RaceTrackGameFeature::AUTO_FINISH_AI = new RaceTrackGameFeature("Auto Finish AI");
+decltype(RaceTrackGameFeature::MINI_MAP) RaceTrackGameFeature::MINI_MAP = new RaceTrackGameFeature("Mini Map");
+decltype(RaceTrackGameFeature::AUTO_FINISH_AI) RaceTrackGameFeature::AUTO_FINISH_AI = new RaceTrackGameFeature("Auto Finish AI");
 
 RaceTrackGameFeature::RaceTrackGameFeature(std::string name) : GameFeature(name){
 

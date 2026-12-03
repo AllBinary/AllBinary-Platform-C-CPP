@@ -61,7 +61,7 @@
 auto NoTimeDelayHelper::SINGLETON_owner() -> NoTimeDelayHelper* { static std::unique_ptr<NoTimeDelayHelper> value(new NoTimeDelayHelper()); return value.get(); }
 NoTimeDelayHelper* NoTimeDelayHelper::SINGLETON = NoTimeDelayHelper::SINGLETON_owner();
 
-NoTimeDelayHelper::NoTimeDelayHelper() : TimeDelayHelper(0){
+NoTimeDelayHelper::NoTimeDelayHelper() : TimeDelayHelper(int32_t(0)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

@@ -40,6 +40,8 @@
         
             #include "java/lang/Comparable.h"
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Exception.h"
         
 #include <org/allbinary/logic/string/StringMaker.h>
@@ -83,7 +85,7 @@
 #include "PathFindingNodeCostInfo.h"
 #endif
 
-std::vector<std::vector<PathFindingNodeCost*>> PathFindingNodeCost::NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = std::vector<std::vector<PathFindingNodeCost*>>(0, std::vector<PathFindingNodeCost*>(0));
+decltype(PathFindingNodeCost::NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY) PathFindingNodeCost::NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY = std::vector<std::vector<PathFindingNodeCost*>>(0, std::vector<PathFindingNodeCost*>(0));
 
 PathFindingNodeCost::PathFindingNodeCost(Object* parent, GeographicMapCellPosition* geographicMapCellPosition, PathFindingNodeCostInfo* pathFindingNodeCostInfo) : PathFindingNode(parent, geographicMapCellPosition), commonSeps(CommonSeps::getInstance()){
 

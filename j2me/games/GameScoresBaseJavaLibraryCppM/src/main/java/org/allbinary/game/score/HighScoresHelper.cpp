@@ -69,7 +69,7 @@
 #endif
 
 
-HighScoresHelper::HighScoresHelper() : circularIndexUtil(CircularIndexUtil::createInstanceAt(0, 0)) {
+HighScoresHelper::HighScoresHelper() : circularIndexUtil(CircularIndexUtil::createInstanceAt(int32_t(0), int32_t(0))) {
         }
         
     auto HighScoresHelper::setHighScoresArray(std::vector<HighScores*> highScoresArrayP) -> void{

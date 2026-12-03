@@ -167,6 +167,11 @@
 #elif __has_include("SCALE.h")
 #include "SCALE.h"
 #endif
+#if __has_include("org/allbinary/game/configuration/Object.h")
+#include "org/allbinary/game/configuration/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
 
 
 GameOptionsForm::GameOptionsForm(CommandListener* commandListener, std::string title, BasicColor* backgrounBasicColor, BasicColor* foregroundBasicColor) : CommandForm(commandListener, title, backgrounBasicColor, foregroundBasicColor), meUtil(MIDPUtil::getInstance()){
@@ -317,7 +322,7 @@ this->meUtil->appendItem(this, textField);
         {
 gameConfiguration= dynamic_cast<GameConfiguration*>(list->objectArray[index]);
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(NAME)->append(JavaString::valueOf(gameConfiguration))), this, METHOD_NAME);
     

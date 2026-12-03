@@ -67,7 +67,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* UpOrientationInputToGameKeyEventAction::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(UpOrientationInputToGameKeyEventAction::instance) UpOrientationInputToGameKeyEventAction::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto UpOrientationInputToGameKeyEventAction::getInstance() -> GameKeyCompleteMotionGestureInputEvent*{
 

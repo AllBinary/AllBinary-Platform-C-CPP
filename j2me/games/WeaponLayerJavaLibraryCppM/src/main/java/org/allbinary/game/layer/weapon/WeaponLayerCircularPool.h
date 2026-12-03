@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -60,6 +64,11 @@ class AllBinaryLayer;
 #include "WeaponLayer.h"
 #else
 class WeaponLayer;
+#endif
+#if !__has_include("org/allbinary/game/layer/weapon/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -99,6 +108,9 @@ public: WeaponLayerCircularPool();
 #endif
 #if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
 #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
 #endif
 
         #endif

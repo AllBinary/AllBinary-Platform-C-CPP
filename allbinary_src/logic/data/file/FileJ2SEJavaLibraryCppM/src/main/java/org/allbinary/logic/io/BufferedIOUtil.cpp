@@ -99,7 +99,7 @@ BufferedIOUtil::BufferedIOUtil() {
         {
 line= tmpIn->readLine();
     
-tmpOut->write(line, 0, line.size());
+tmpOut->write(line, int32_t(0), JavaString::length(line));
     
 tmpOut->newLine();
     

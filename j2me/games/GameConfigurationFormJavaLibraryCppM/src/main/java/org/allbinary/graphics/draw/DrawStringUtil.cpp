@@ -118,7 +118,7 @@ DrawStringUtil* DrawStringUtil::instance = DrawStringUtil::instance_owner();
                 //: 
 } catch(Exception& e) 
             {
-PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stringLength: ")->appendint(string.size())->append(" offset: ")->appendint(offset)->append(" currentLength: ")->appendint(length)), this, "drawCenterString");
+PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stringLength: ")->appendint(JavaString::length(string))->append(" offset: ")->appendint(offset)->append(" currentLength: ")->appendint(length)), this, "drawCenterString");
     
 }
 
@@ -159,7 +159,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
                                     }
                                 
 
-    int32_t linePortion = string.size() /minTotalLines;;
+    int32_t linePortion = JavaString::length(string) /minTotalLines;;
     
 
     int32_t offset = 0;;
@@ -168,7 +168,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
     int32_t currentLength = linePortion;;
     
 
-    int32_t size = string.size();;
+    int32_t size = JavaString::length(string);;
     
 
         while(offset < size)
@@ -187,7 +187,7 @@ PreLogUtil::put(JavaString::valueOf((new StringMaker())->append("Exception: stri
                         
                                     {
                                     
-        while(currentLength > 0 && stringArray[index][offset +currentLength] != ' ')
+        while(currentLength > 0 && JavaString::charAt(stringArray[index], offset +currentLength) != ' ')
         {
 currentLength--;
     

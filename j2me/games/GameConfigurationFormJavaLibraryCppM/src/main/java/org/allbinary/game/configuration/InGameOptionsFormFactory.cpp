@@ -86,7 +86,7 @@
 
 InGameOptionsFormFactory::InGameOptionsFormFactory() : logUtil(LogUtil::getInstance()), SINGLETON(CommandForm::getNullCommandForm()) {
         }
-        Object* InGameOptionsFormFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(InGameOptionsFormFactory::instance) InGameOptionsFormFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto InGameOptionsFormFactory::getInstance() -> InGameOptionsFormFactory*{
 

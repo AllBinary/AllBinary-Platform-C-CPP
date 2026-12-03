@@ -100,10 +100,10 @@
 #include "PartInterface.h"
 #endif
 
-auto CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY_owner() -> CountedLayerInterfaceFactoryPart* { static std::unique_ptr<CountedLayerInterfaceFactoryPart> value(new CountedLayerInterfaceFactoryPart(0, CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY)); return value.get(); }
+auto CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY_owner() -> CountedLayerInterfaceFactoryPart* { static std::unique_ptr<CountedLayerInterfaceFactoryPart> value(new CountedLayerInterfaceFactoryPart(int32_t(0), CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY)); return value.get(); }
 CountedLayerInterfaceFactoryPart* CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY = CountedLayerInterfaceFactoryPart::NULL_COUNTED_LAYER_INTERFACE_FACTORY_owner();
 
-CountedLayerInterfaceFactoryPart::CountedLayerInterfaceFactoryPart(int32_t total, CountedPickedUpLayerInterfaceFactory* countedPickedUpLayerInterfaceFactory) : updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(0)), totalString(NullUtil::getInstance()->NULL_CHAR_ARRAY), countedPickedUpLayerInterfaceFactory(CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY){
+CountedLayerInterfaceFactoryPart::CountedLayerInterfaceFactoryPart(int32_t total, CountedPickedUpLayerInterfaceFactory* countedPickedUpLayerInterfaceFactory) : updateMyFontProcessor(new UpdateMyFontProcessor(this)), myFontProcessor(this->updateMyFontProcessor), animationInterface(NullAnimationFactory::getFactoryInstance()->getInstance(int32_t(0))), totalString(NullUtil::getInstance()->NULL_CHAR_ARRAY), countedPickedUpLayerInterfaceFactory(CountedPickedUpLayerInterfaceFactory::NULL_COUNTED_PICKUP_LAYER_FACTORY){
 this->primitiveLongUtil= PrimitiveLongUtil::createPowerOfTen(1000);
     
 this->init(total, countedPickedUpLayerInterfaceFactory);
@@ -115,7 +115,7 @@ this->init(total, countedPickedUpLayerInterfaceFactory);
 
     Font* font = graphics->getFont();;
     
-this->setXOffset(font->charsWidth(this->totalString, 0, this->primitiveLongUtil->getCurrentTotalDigits()) +(font->getSize()>>1));
+this->setXOffset(font->charsWidth(this->totalString, int32_t(0), this->primitiveLongUtil->getCurrentTotalDigits()) +(font->getSize()>>1));
     
 this->myFontProcessor= MyFontProcessor::getInstance();
     

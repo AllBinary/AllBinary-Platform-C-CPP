@@ -71,7 +71,7 @@ TextItemVisitor::TextItemVisitor(){
     std::string value = JavaBoxes::unbox<std::string>(anyType);;
     
 
-                        if(value.size() < 2)
+                        if(JavaString::length(value) < 2)
                         
                                     {
                                     

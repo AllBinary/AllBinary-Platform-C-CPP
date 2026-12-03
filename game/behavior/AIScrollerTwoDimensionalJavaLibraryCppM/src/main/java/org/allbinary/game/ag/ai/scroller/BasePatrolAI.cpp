@@ -86,10 +86,10 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-int32_t BasePatrolAI::MAX_DISTANCE = SmallIntegerSingletonFactory::getInstance()->getAt(2);
-int32_t BasePatrolAI::DIRECTION_ARRAY = SmallIntegerSingletonFactory::getInstance()->getAt(3);
-int32_t BasePatrolAI::FIRING_DISTANCE = SmallIntegerSingletonFactory::getInstance()->getAt(4);
-int32_t BasePatrolAI::SPEED = SmallIntegerSingletonFactory::getInstance()->getAt(5);
+decltype(BasePatrolAI::MAX_DISTANCE) BasePatrolAI::MAX_DISTANCE = SmallIntegerSingletonFactory::getInstance()->getAt(2);
+decltype(BasePatrolAI::DIRECTION_ARRAY) BasePatrolAI::DIRECTION_ARRAY = SmallIntegerSingletonFactory::getInstance()->getAt(3);
+decltype(BasePatrolAI::FIRING_DISTANCE) BasePatrolAI::FIRING_DISTANCE = SmallIntegerSingletonFactory::getInstance()->getAt(4);
+decltype(BasePatrolAI::SPEED) BasePatrolAI::SPEED = SmallIntegerSingletonFactory::getInstance()->getAt(5);
 
 BasePatrolAI::BasePatrolAI(ABHashtable<Object*, Object*>* hashtable, AllBinaryLayer* ownerLayerInterface, GameInput* gameInput) : BasicAI(ownerLayerInterface, gameInput), lastKeyDirection(Canvas::RIGHT), keyDirection(Canvas::RIGHT){
 

@@ -114,7 +114,7 @@ this->endSep= endSep;
     int32_t index = 0;;
     
 
-    int32_t size = string.size();;
+    int32_t size = JavaString::length(string);;
     
 
         while(index < size)
@@ -126,15 +126,15 @@ index= JavaString::indexOf(string, this->sep, index);
                         
                                     {
                                     
-    int32_t end = JavaString::indexOf(string, this->endSep, index +this->sep.size());;
+    int32_t end = JavaString::indexOf(string, this->endSep, index +JavaString::length(this->sep));;
     
 
                         if(end !=  -1)
                         
                                     {
-                                    tokenList->add(JavaString::substring(string, index +this->sep.size(), end -(this->endSep.size() -1)));
+                                    tokenList->add(JavaString::substring(string, index +JavaString::length(this->sep), end -(JavaString::length(this->endSep) -1)));
     
-index= end +this->endSep.size();
+index= end +JavaString::length(this->endSep);
     
 
                                     }
@@ -173,7 +173,7 @@ index= end +this->endSep.size();
     int32_t end = 0;;
     
 
-        while(index < string.size())
+        while(index < JavaString::length(string))
         {
 end= JavaString::indexOf(string, this->sep, index);
     
@@ -183,13 +183,13 @@ end= JavaString::indexOf(string, this->sep, index);
                                     {
                                     tokenVector->add(JavaString::substring(string, index, end));
     
-index= end +this->sep.size();
+index= end +JavaString::length(this->sep);
     
 
                                     }
                                 
                         else {
-                            tokenVector->add(JavaString::substring(string, index, string.size()));
+                            tokenVector->add(JavaString::substring(string, index, JavaString::length(string)));
     
 break;
 
@@ -237,7 +237,7 @@ end= JavaString::indexOf(string, this->sep);
                         if(end >= 0)
                         
                                     {
-                                    tokenHashtable->put(JavaString::substring(string, 0, end), JavaString::substring(string, end +1, string.size()));
+                                    tokenHashtable->put(JavaString::substring(string, int32_t(0), end), JavaString::substring(string, end +1, JavaString::length(string)));
     
 
                                     }

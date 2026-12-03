@@ -26,11 +26,15 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
 
 #include <org/allbinary/media/graphics/geography/map/GeographicMapCellType.h>
@@ -52,7 +56,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if !__has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
+
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
 
@@ -81,6 +90,9 @@ public: RaceTrackGeographicMapCellType(std::string name, int32_t type, int32_t t
         
 #if __has_include(<org/allbinary/media/graphics/geography/map/GeographicMapCellType.h>)
 #include <org/allbinary/media/graphics/geography/map/GeographicMapCellType.h>
+#endif
+#if __has_include("org/allbinary/media/graphics/geography/map/racetrack/Object.h")
+#include "org/allbinary/media/graphics/geography/map/racetrack/Object.h"
 #endif
 
         #endif

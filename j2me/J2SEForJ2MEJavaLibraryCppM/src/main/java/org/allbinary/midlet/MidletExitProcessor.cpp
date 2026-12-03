@@ -73,7 +73,7 @@ this->midlet= midlet;
                 //@Throws(Exception.constructor)
             
     auto MidletExitProcessor::process() -> void{
-System.exit(0);
+System.exit(int32_t(0));
     
 }
 

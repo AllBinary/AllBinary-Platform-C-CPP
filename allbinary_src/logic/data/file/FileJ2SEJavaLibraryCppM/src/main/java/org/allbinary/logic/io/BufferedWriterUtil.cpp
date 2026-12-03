@@ -141,7 +141,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuilder->append(this->commonString
 
     bool result = abFileDirectory->mkdirs();;
     
-stringBuilder->delete_(0, stringBuilder->length());
+stringBuilder->delete_(int32_t(0), stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(stringBuilder->append(this->commonLabels->RESULT_)->appendboolean(result)), this, this->commonStrings->CREATE);
     
@@ -193,7 +193,7 @@ this->logUtil->putF(JavaString::valueOf(stringBuilder->append(this->commonString
 
     bool result = abFileDirectory->mkdirs();;
     
-stringBuilder->delete_(0, stringBuilder->length());
+stringBuilder->delete_(int32_t(0), stringBuilder->length());
     
 this->logUtil->putF(JavaString::valueOf(stringBuilder->append(this->commonLabels->RESULT_)->appendboolean(result)), this, this->commonStrings->CREATE);
     
@@ -214,7 +214,7 @@ this->write(abFile, data);
 
     BufferedWriter* fileOut = new BufferedWriter(new FileWriter(AbFileNativeUtil::get(abFile)));;
     
-fileOut->write(data, 0, data.size());
+fileOut->write(data, int32_t(0), JavaString::length(data));
     
 fileOut->newLine();
     

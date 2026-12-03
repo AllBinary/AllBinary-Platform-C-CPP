@@ -73,6 +73,11 @@ class Memory;
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         #include "org/allbinary/image/ImageCacheBase.h"
+#if !__has_include("org/allbinary/image/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -167,6 +172,9 @@ public: ImageCache();
 #endif
 #if __has_include("org/allbinary/image/ImageCacheBase.h")
 #include "org/allbinary/image/ImageCacheBase.h"
+#endif
+#if __has_include("org/allbinary/image/Object.h")
+#include "org/allbinary/image/Object.h"
 #endif
 
         #endif

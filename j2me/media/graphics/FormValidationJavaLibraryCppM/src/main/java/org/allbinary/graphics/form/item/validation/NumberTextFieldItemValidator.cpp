@@ -123,7 +123,7 @@ this->maxChars= maxChars;
     std::string string = this->textFieldItem->getString();;
     
 
-    int32_t textLength = string.size();;
+    int32_t textLength = JavaString::length(string);;
     
 
                         if(textLength > 0 && textLength < this->maxChars)
@@ -184,13 +184,13 @@ result= BooleanFactory::getInstance()->FALSE;
     std::string string = this->textFieldItem->getString();;
     
 
-    int32_t textLength = string.size();;
+    int32_t textLength = JavaString::length(string);;
     
 
     std::string label = this->textFieldItem->getLabel();;
     
 
-    std::string name = JavaString::substring(label, 0, label.size() -2);;
+    std::string name = JavaString::substring(label, int32_t(0), JavaString::length(label) -2);;
     
 
     SmallIntegerSingletonFactory* smallIntegerSingletonFactory = SmallIntegerSingletonFactory::getInstance();;
@@ -211,7 +211,7 @@ result= BooleanFactory::getInstance()->FALSE;
                         if(number > this->min)
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to small")));
     
@@ -222,7 +222,7 @@ list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to small"))
                         if(number > this->max)
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to large")));
     
@@ -233,7 +233,7 @@ list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to large"))
                 //: 
 } catch(NumberFormatException& e) 
             {
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 list->add(JavaString::valueOf(stringMaker->append(name)->append(" is not a number")));
     
@@ -247,7 +247,7 @@ list->add(JavaString::valueOf(stringMaker->append(name)->append(" is not a numbe
                         if(textLength < 1)
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to short")));
     
@@ -258,7 +258,7 @@ list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to short"))
                         if(textLength > this->maxChars)
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 list->add(JavaString::valueOf(stringMaker->append(name)->append(" is to long")));
     

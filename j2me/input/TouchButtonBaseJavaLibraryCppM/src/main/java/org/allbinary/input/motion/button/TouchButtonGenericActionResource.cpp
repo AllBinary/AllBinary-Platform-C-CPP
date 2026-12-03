@@ -58,7 +58,7 @@
 #include "TouchButtonResource.h"
 #endif
 
-TouchButtonResource* TouchButtonGenericActionResource::instance = new TouchButtonGenericActionResource();
+decltype(TouchButtonGenericActionResource::instance) TouchButtonGenericActionResource::instance = new TouchButtonGenericActionResource();
 
     auto TouchButtonGenericActionResource::getInstance() -> TouchButtonResource*{
 

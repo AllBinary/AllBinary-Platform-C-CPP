@@ -443,19 +443,19 @@ this->repaintProcessor->process();
 
 
     auto GameCommandCanvas::keyPressed(int32_t keyCode) -> void{
-this->keyPressedByDevice(keyCode, 0);
+this->keyPressedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto GameCommandCanvas::keyReleased(int32_t keyCode) -> void{
-this->keyReleasedByDevice(keyCode, 0);
+this->keyReleasedByDevice(keyCode, int32_t(0));
     
 }
 
 
     auto GameCommandCanvas::keyRepeated(int32_t keyCode) -> void{
-this->keyRepeatedByDevice(keyCode, 0);
+this->keyRepeatedByDevice(keyCode, int32_t(0));
     
 }
 
@@ -463,7 +463,7 @@ this->keyRepeatedByDevice(keyCode, 0);
     auto GameCommandCanvas::keyPressedByDevice(int32_t keyCode, int32_t deviceId) -> void{
 this->logUtil->putF(JavaString::valueOf((new StringMaker())->append(CommonSeps::getInstance()->SPACE)->appendint(keyCode)), this, this->gameInputStrings->KEY_PRESSED);
     
-this->addGameKeyEvent(keyCode, 0, false);
+this->addGameKeyEvent(keyCode, int32_t(0), false);
     
 }
 

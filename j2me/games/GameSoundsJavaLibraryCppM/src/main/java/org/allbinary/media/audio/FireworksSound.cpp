@@ -63,7 +63,7 @@
 #include "Sound.h"
 #endif
 //Use 8hz16bitmono for most J2ME
-Sound* FireworksSound::soundInterface = new FireworksSound();
+decltype(FireworksSound::soundInterface) FireworksSound::soundInterface = new FireworksSound();
 
 FireworksSound::FireworksSound() : CompositeSound("resource:/wav/fireworks.wav"){
 

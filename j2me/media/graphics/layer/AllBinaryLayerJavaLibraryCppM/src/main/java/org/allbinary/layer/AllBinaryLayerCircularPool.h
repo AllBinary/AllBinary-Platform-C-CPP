@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -61,6 +63,11 @@ class CircularIndexUtil;
 #else
 class AllBinaryLayerFactoryInterface;
 #endif
+#if !__has_include("org/allbinary/layer/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -93,6 +100,9 @@ class AllBinaryLayerCircularPool: public BaseCircularPool {
 #endif
 #if __has_include("org/allbinary/layer/AllBinaryLayerFactoryInterface.h")
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/Object.h")
+#include "org/allbinary/layer/Object.h"
 #endif
 
         #endif

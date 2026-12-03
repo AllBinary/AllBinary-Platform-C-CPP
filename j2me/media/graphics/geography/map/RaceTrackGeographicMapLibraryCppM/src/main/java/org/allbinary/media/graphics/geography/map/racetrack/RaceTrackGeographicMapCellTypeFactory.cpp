@@ -83,7 +83,7 @@ RaceTrackGeographicMapCellTypeFactory* RaceTrackGeographicMapCellTypeFactory::in
 }
 
 
-RaceTrackGeographicMapCellTypeFactory::RaceTrackGeographicMapCellTypeFactory() : EMPTY_CELL_TYPE(new GeographicMapCellType(0,  -1)), EASY_CELL_TYPE(this->EMPTY_CELL_TYPE), FINISH_LINE_ROAD_CELL_TYPE(GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE){
+RaceTrackGeographicMapCellTypeFactory::RaceTrackGeographicMapCellTypeFactory() : EMPTY_CELL_TYPE(new GeographicMapCellType(int32_t(0),  -1)), EASY_CELL_TYPE(this->EMPTY_CELL_TYPE), FINISH_LINE_ROAD_CELL_TYPE(GeographicMapCellType::NULL_GEOGRAPHIC_MAP_CELL_TYPE){
 
     RaceTrackGeographicMapCellTypes* raceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes::getInstance();;
     

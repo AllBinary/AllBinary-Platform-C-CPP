@@ -85,11 +85,11 @@ TextItemUserIdentifierVisitor::TextItemUserIdentifierVisitor() : logUtil(LogUtil
     std::string value = JavaBoxes::unbox<std::string>(anyType);;
     
 
-                        if(value.size() < 2)
+                        if(JavaString::length(value) < 2)
                         
                                     {
                                     
-    char charValue = value[0];;
+    char charValue = JavaString::charAt(value, int32_t(0));;
     
 
     StringValidationUtil* stringValidationUtil = StringValidationUtil::getInstance();;

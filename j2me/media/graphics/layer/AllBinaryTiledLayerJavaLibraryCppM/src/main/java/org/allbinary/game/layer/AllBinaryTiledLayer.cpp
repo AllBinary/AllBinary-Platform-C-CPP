@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Class.h"
+        
             #include "java/lang/Integer.h"
         
 #include <javax/microedition/lcdui/Graphics.h>
@@ -79,7 +81,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-AllBinaryTiledLayer::AllBinaryTiledLayer(int32_t dataId, int32_t width, int32_t height, int32_t cellWidth, int32_t cellHeight) : Layer(0, 0){
+AllBinaryTiledLayer::AllBinaryTiledLayer(int32_t dataId, int32_t width, int32_t height, int32_t cellWidth, int32_t cellHeight) : Layer(int32_t(0), int32_t(0)){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -92,7 +94,7 @@ this->setLayerWidth(width);
     
 this->setLayerHeight(height);
     
-Layer::setPosition(0, 0, 0);
+Layer::setPosition(int32_t(0), int32_t(0), int32_t(0));
     
 this->cellWidth= cellWidth;
     

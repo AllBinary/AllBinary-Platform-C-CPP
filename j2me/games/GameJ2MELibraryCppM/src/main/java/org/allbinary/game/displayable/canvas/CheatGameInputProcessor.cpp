@@ -92,7 +92,7 @@
 #include "AllBinaryGameCanvas.h"
 #endif
 
-SpecialGameInputInterface* CheatGameInputProcessor::inputProcessor = SpecialGameInputFactory::NO_SPECIAL_GAME_INPUT;
+decltype(CheatGameInputProcessor::inputProcessor) CheatGameInputProcessor::inputProcessor = SpecialGameInputFactory::NO_SPECIAL_GAME_INPUT;
 
 CheatGameInputProcessor::CheatGameInputProcessor(AllBinaryGameCanvas* gameCanvas) : PlayerGameInput(new BasicArrayListD(), new BasicArrayListD(),  -1), gameKeyFactory(GameKeyFactory::getInstance()){
 

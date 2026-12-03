@@ -60,7 +60,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-std::vector<Direction*> Direction::directionArray = std::vector<Direction*>(13);
+decltype(Direction::directionArray) Direction::directionArray = std::vector<Direction*>(13);
 
 Direction::Direction(std::string name, std::string otherName, int32_t value, int32_t frameFactor){
 this->name= name;

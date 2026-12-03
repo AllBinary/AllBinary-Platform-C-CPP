@@ -63,7 +63,7 @@
 #include "GameState.h"
 #endif
 
-Object* GameStateFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(GameStateFactory::instance) GameStateFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto GameStateFactory::getInstance() -> GameStateFactory*{
 

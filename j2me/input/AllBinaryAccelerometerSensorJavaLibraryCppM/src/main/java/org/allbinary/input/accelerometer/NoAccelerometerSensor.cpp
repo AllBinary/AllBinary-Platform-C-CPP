@@ -28,6 +28,8 @@
         #include "org/allbinary/input/accelerometer/NoAccelerometerSensor.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>

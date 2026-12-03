@@ -70,7 +70,7 @@
 
 URLGLOBALS::URLGLOBALS() {
         }
-        UrlGlobalsInterface* URLGLOBALS::urlGlobalsInterface = AppUrlGlobals::NULL_APP_URL_GLOBALS;
+        decltype(URLGLOBALS::urlGlobalsInterface) URLGLOBALS::urlGlobalsInterface = AppUrlGlobals::NULL_APP_URL_GLOBALS;
 
     auto URLGLOBALS::init(UrlGlobalsInterface* urlGlobalsInterface) -> void{
 URLGLOBALS::urlGlobalsInterface= urlGlobalsInterface;

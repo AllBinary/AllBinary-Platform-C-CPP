@@ -376,7 +376,7 @@ this->getConnectedWaypointList()->clear();
         while(this->getConnectedWaypointList()->size() > 0)
         {
 
-    CollidableDestroyableDamageableLayer* rtsLayer = dynamic_cast<CollidableDestroyableDamageableLayer*>(this->getConnectedWaypointList()->get(0));;
+    CollidableDestroyableDamageableLayer* rtsLayer = dynamic_cast<CollidableDestroyableDamageableLayer*>(this->getConnectedWaypointList()->get(int32_t(0)));;
     
 
                         if(rtsLayer->isDestroyed())
@@ -390,7 +390,7 @@ this->getConnectedWaypointList()->clear();
                         else {
                             unitLayer->handleCost(this->ownerLayer);
     
-unitWaypointBehavior->insertWaypoint(0, rtsLayer);
+unitWaypointBehavior->insertWaypoint(int32_t(0), rtsLayer);
     
 break;
 

@@ -160,13 +160,13 @@ this->full[index]= 0;
                         if(AndroidUtil::isAndroid())
                         
                                     {
-                                    this->scaleLargestTo= 640;
+                                    this->scaleLargestTo= static_cast<float>(640);
     
 
                                     }
                                 
                         else {
-                            this->scaleLargestTo= 1080;
+                            this->scaleLargestTo= static_cast<float>(1080);
     
 
                         }
@@ -219,7 +219,7 @@ this->full[index]= 0;
 
 
     auto DisplayInfoSingleton::setScaleLargestTo(int32_t scaleLargestTo) -> void{
-this->scaleLargestTo= scaleLargestTo;
+this->scaleLargestTo= static_cast<float>(scaleLargestTo);
     
 }
 
@@ -249,7 +249,7 @@ this->logUtil->putF(JavaString::valueOf(stringMaker->append(CommonLabels::getIns
 
     int32_t aFullHeight = aLastHeight;;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->FULL_WIDTH)->appendint(aFullWidth)->append(this->FULL_HEIGHT)->appendint(aFullHeight)->append(JavaString::valueOf(this))), this, this->SET_LAST_SIZE_METHOD_NAME);
     
@@ -283,7 +283,7 @@ aLastHeight= aLastHeight *operatingSystemInterface->getOverScanYPercent() /100;
     
 this->ratio= aLastHeight /this->scaleLargestTo;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->ADJUSTING_FOR_SCALING_IN_PORTRAIT)->appendfloat(this->displayRatio)), this, this->SET_LAST_SIZE_METHOD_NAME);
     
@@ -291,7 +291,7 @@ aLastWidth= static_cast<int32_t>((aLastWidth *this->displayRatio));
     
 aLastHeight= static_cast<int32_t>((aLastHeight *this->displayRatio));
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                                     }
@@ -299,7 +299,7 @@ this->scalableListener->scale(this->ratio);
                         else {
                             this->ratio= 1.0;
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                         }
@@ -316,7 +316,7 @@ this->scalableListener->scale(this->ratio);
     
 this->ratio= aLastWidth /this->scaleLargestTo;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->ADJUSTING_FOR_SCALING_IN_LANDSCAPE)->appendfloat(this->displayRatio)), this, this->SET_LAST_SIZE_METHOD_NAME);
     
@@ -324,7 +324,7 @@ aLastWidth= static_cast<int32_t>((aLastWidth *this->displayRatio));
     
 aLastHeight= static_cast<int32_t>((aLastHeight *this->displayRatio));
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                                     }
@@ -332,7 +332,7 @@ this->scalableListener->scale(this->ratio);
                         else {
                             this->ratio= 1.0;
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                         }
@@ -343,7 +343,7 @@ this->scalableListener->scale(this->ratio);
 
                                     }
                                 
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->LAST_WIDTH)->appendint(aLastWidth)->append(this->LAST_HEIGHT)->appendint(aLastHeight)), this, this->SET_LAST_SIZE_METHOD_NAME);
     
@@ -420,7 +420,7 @@ this->add(this->SET_LAST_SIZE_METHOD_NAME);
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->REASON)->append(reason)), this, this->FIRE_METHOD_NAME);
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(this->toStringAppend(stringMaker), this, this->FIRE_METHOD_NAME);
     
@@ -511,7 +511,7 @@ this->logUtil->putF(JavaString::valueOf(stringMaker->append(CommonLabels::getIns
                         if(!features->isDefault(openGLFeatureFactory->OPENGL) || this->last[this->WIDTH] != aLastWidth || this->last[this->HEIGHT] != aLastHeight)
                         
                                     {
-                                    stringMaker->delete_(0, stringMaker->length());
+                                    stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->UPDATE_FROM_ORIENTATION_CHANGE)), this, this->commonStrings->UPDATE);
     
@@ -545,7 +545,7 @@ aLastHeight= aLastHeight *operatingSystemInterface->getOverScanYPercent() /100;
     
 this->ratio= aLastHeight /this->scaleLargestTo;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->ADJUSTING_FOR_SCALING_IN_PORTRAIT)->appendfloat(this->displayRatio)), this, this->commonStrings->UPDATE);
     
@@ -553,7 +553,7 @@ aLastWidth= static_cast<int32_t>((aLastWidth *this->displayRatio));
     
 aLastHeight= static_cast<int32_t>((aLastHeight *this->displayRatio));
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                                     }
@@ -561,7 +561,7 @@ this->scalableListener->scale(this->ratio);
                         else {
                             this->ratio= 1.0;
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                         }
@@ -578,7 +578,7 @@ this->scalableListener->scale(this->ratio);
     
 this->ratio= aLastWidth /this->scaleLargestTo;
     
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->ADJUSTING_FOR_SCALING_IN_LANDSCAPE)->appendfloat(this->displayRatio)), this, this->commonStrings->UPDATE);
     
@@ -586,7 +586,7 @@ aLastWidth= static_cast<int32_t>((aLastWidth *this->displayRatio));
     
 aLastHeight= static_cast<int32_t>((aLastHeight *this->displayRatio));
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                                     }
@@ -594,7 +594,7 @@ this->scalableListener->scale(this->ratio);
                         else {
                             this->ratio= 1.0;
     
-this->scalableListener->scale(this->ratio);
+this->scalableListener->scale(static_cast<float>(this->ratio));
     
 
                         }
@@ -605,7 +605,7 @@ this->scalableListener->scale(this->ratio);
 
                                     }
                                 
-stringMaker->delete_(0, stringMaker->length());
+stringMaker->delete_(int32_t(0), stringMaker->length());
     
 this->logUtil->putF(JavaString::valueOf(stringMaker->append(this->UPDATE_FROM_ORIENTATION_CHANGE)->append(this->LAST_WIDTH)->appendint(aLastWidth)->append(this->LAST_HEIGHT)->appendint(aLastHeight)), this, this->commonStrings->UPDATE);
     

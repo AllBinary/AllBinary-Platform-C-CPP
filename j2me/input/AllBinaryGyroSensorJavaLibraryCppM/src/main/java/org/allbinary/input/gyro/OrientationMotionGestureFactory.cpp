@@ -64,7 +64,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* OrientationMotionGestureFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(OrientationMotionGestureFactory::instance) OrientationMotionGestureFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto OrientationMotionGestureFactory::getInstance() -> OrientationMotionGestureFactory*{
 

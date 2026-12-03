@@ -135,7 +135,7 @@ this->totalRefreshes++;
                         
                                     {
                                     
-    int16_t time = (this->totalRefreshes /(elapsed>>this->DEFAULT_SCALE_FACTOR));;
+    int16_t time = static_cast<int16_t>((this->totalRefreshes /(elapsed>>this->DEFAULT_SCALE_FACTOR)));;
     
 
 

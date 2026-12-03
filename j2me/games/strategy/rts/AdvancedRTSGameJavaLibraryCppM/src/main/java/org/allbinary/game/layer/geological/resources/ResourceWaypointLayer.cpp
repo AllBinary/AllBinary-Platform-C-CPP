@@ -36,6 +36,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
 #include <org/allbinary/game/layer/SelectionHudPaintable.h>
@@ -89,6 +91,11 @@
 #include "org/allbinary/game/layer/geological/resources/GeologicalResourceInfoHudPaintable.h"
 #elif __has_include("GeologicalResourceInfoHudPaintable.h")
 #include "GeologicalResourceInfoHudPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/geological/resources/Object.h")
+#include "org/allbinary/game/layer/geological/resources/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

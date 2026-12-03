@@ -26,6 +26,8 @@
         #undef JAVA_COMPLETE_TYPES
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
@@ -59,6 +61,11 @@ class CircularIndexUtil;
 #else
 class CustomGPoint;
 #endif
+#if !__has_include("org/allbinary/graphics/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -87,6 +94,9 @@ public: GPointCircularPool(int32_t size);
 #endif
 #if __has_include("org/allbinary/graphics/CustomGPoint.h")
 #include "org/allbinary/graphics/CustomGPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/Object.h")
+#include "org/allbinary/graphics/Object.h"
 #endif
 
         #endif

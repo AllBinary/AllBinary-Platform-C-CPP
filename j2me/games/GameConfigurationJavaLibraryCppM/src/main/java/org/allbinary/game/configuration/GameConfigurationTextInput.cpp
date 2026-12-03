@@ -67,7 +67,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-ABHashtable<Object*, Object*>* GameConfigurationTextInput::hashtable = StdUtil::getInstance()->createHashtable();
+decltype(GameConfigurationTextInput::hashtable) GameConfigurationTextInput::hashtable = StdUtil::getInstance()->createHashtable();
 auto GameConfigurationTextInput::SIMULATOR_IP_owner() -> GameConfigurationTextInput* { static std::unique_ptr<GameConfigurationTextInput> value(new GameConfigurationTextInput("IP: ", "192.168.1.3")); return value.get(); }
 GameConfigurationTextInput* GameConfigurationTextInput::SIMULATOR_IP = GameConfigurationTextInput::SIMULATOR_IP_owner();
 auto GameConfigurationTextInput::SIMULATOR_PORT_owner() -> GameConfigurationTextInput* { static std::unique_ptr<GameConfigurationTextInput> value(new GameConfigurationTextInput("Port: ", "8010")); return value.get(); }

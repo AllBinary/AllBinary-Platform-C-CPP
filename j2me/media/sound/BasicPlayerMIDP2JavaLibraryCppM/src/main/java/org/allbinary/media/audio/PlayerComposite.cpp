@@ -105,7 +105,7 @@
 #endif
 //BasicPlayerMIDP2
 
-PlayerComposite::PlayerComposite(Player* player, int32_t repeatTime) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), timeElapsedHelper(new TimeDelayHelper(0)), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()){
+PlayerComposite::PlayerComposite(Player* player, int32_t repeatTime) : logUtil(LogUtil::getInstance()), commonStrings(CommonStrings::getInstance()), timeElapsedHelper(new TimeDelayHelper(int32_t(0))), gameTickTimeDelayHelper(GameTickTimeDelayHelperFactory::getInstance()){
 this->player= player;
     
 this->timeElapsedHelper->delay= repeatTime;

@@ -93,7 +93,7 @@ ByteUtil::ByteUtil(){
         {
 currentByte= array[index];
     
-bytes[index]= (currentByte ^ mask);
+bytes[index]= static_cast<int8_t>((currentByte ^ mask));
     
 index++;
     
@@ -122,7 +122,7 @@ index++;
 
         while(index < size)
         {
-bytes[index]= ~array[index];
+bytes[index]= static_cast<int8_t>(~array[index]);
     
 index++;
     

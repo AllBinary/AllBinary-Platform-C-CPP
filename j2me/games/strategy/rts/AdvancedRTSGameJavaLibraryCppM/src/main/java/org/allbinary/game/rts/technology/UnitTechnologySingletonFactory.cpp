@@ -74,15 +74,15 @@ UnitTechnologySingletonFactory::UnitTechnologySingletonFactory(){
 
 
     auto UnitTechnologySingletonFactory::init() -> void{
-this->setDamage(0);
+this->setDamage(int32_t(0));
     
-this->setHealth(0);
+this->setHealth(int32_t(0));
     
-this->setReload(0);
+this->setReload(int32_t(0));
     
-this->setRepair(0);
+this->setRepair(int32_t(0));
     
-this->setSpeed(0);
+this->setSpeed(int32_t(0));
     
 }
 

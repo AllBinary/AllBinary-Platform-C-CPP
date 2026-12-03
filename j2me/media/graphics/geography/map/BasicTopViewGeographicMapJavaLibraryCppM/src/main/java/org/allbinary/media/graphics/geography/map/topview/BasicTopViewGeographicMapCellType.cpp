@@ -130,7 +130,7 @@ type= typeAsInteger;
                                 )
                         
                                     {
-                                    new RaceTrackGeographicMapCellType(name, type, cost, 0);
+                                    new RaceTrackGeographicMapCellType(name, type, cost, int32_t(0));
     
 
                                     }

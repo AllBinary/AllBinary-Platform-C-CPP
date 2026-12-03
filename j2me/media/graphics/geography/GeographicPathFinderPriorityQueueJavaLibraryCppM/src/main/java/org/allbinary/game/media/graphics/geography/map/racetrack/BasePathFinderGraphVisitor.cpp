@@ -108,7 +108,7 @@ startPathFindingNode= dynamic_cast<PathFindingNode*>(startPathFindingNodeList->g
     
 pathList->remove(startPathFindingNode->geographicMapCellPosition);
     
-pathList->addAt(0, startPathFindingNode->geographicMapCellPosition);
+pathList->addAt(int32_t(0), startPathFindingNode->geographicMapCellPosition);
     
 }
 

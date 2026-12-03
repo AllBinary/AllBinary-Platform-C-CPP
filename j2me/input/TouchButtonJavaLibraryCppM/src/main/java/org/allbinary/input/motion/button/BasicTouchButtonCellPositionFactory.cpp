@@ -84,11 +84,11 @@ this->logUtil->putF(this->commonStrings->START, this, this->commonStrings->CONST
     
 cellPositionFactory->init(touchButtonLocationHelper->getTotalColumns(), touchButtonLocationHelper->getTotalRows());
     
-this->TOP_LEFT= cellPositionFactory->getInstanceColRow(0, 0);
+this->TOP_LEFT= cellPositionFactory->getInstanceColRow(int32_t(0), int32_t(0));
     
-this->TOP_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -1, 0);
+this->TOP_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -1, int32_t(0));
     
-this->BOTTOM_LEFT= cellPositionFactory->getInstanceColRow(0, touchButtonLocationHelper->getTotalRows() -1);
+this->BOTTOM_LEFT= cellPositionFactory->getInstanceColRow(int32_t(0), touchButtonLocationHelper->getTotalRows() -1);
     
 this->BOTTOM_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -1, touchButtonLocationHelper->getTotalRows() -1);
     
@@ -100,7 +100,7 @@ this->SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT= cellPositionFactory->getInstanceColR
     
 this->BOTTOM_SECOND_FROM_LEFT= cellPositionFactory->getInstanceColRow(1, touchButtonLocationHelper->getTotalRows() -1);
     
-this->SECOND_FROM_BOTTOM_LEFT= cellPositionFactory->getInstanceColRow(0, touchButtonLocationHelper->getTotalRows() -2);
+this->SECOND_FROM_BOTTOM_LEFT= cellPositionFactory->getInstanceColRow(int32_t(0), touchButtonLocationHelper->getTotalRows() -2);
     
 this->SECOND_FROM_BOTTOM_SECOND_FROM_LEFT= cellPositionFactory->getInstanceColRow(1, touchButtonLocationHelper->getTotalRows() -2);
     
@@ -108,7 +108,7 @@ this->SECOND_FROM_BOTTOM_SECOND_FROM_LEFT= cellPositionFactory->getInstanceColRo
                         if(touchButtonLocationHelper->getTotalRows() > 2)
                         
                                     {
-                                    this->SECOND_FROM_TOP_LEFT= cellPositionFactory->getInstanceColRow(0, 1);
+                                    this->SECOND_FROM_TOP_LEFT= cellPositionFactory->getInstanceColRow(int32_t(0), 1);
     
 this->SECOND_FROM_TOP_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -1, 1);
     
@@ -131,7 +131,7 @@ this->SECOND_FROM_TOP_RIGHT= cellPositionFactory->NONE;
     
 this->FOURTH_FROM_BOTTOM_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -1, touchButtonLocationHelper->getTotalRows() -4);
     
-this->THIRD_FROM_BOTTOM_LEFT= cellPositionFactory->getInstanceColRow(0, touchButtonLocationHelper->getTotalRows() -3);
+this->THIRD_FROM_BOTTOM_LEFT= cellPositionFactory->getInstanceColRow(int32_t(0), touchButtonLocationHelper->getTotalRows() -3);
     
 
                                     }
@@ -158,9 +158,9 @@ this->BOTTOM_THIRD_FROM_RIGHT= cellPositionFactory->getInstanceColRow(touchButto
     
 this->BOTTOM_FOURTH_FROM_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -4, touchButtonLocationHelper->getTotalRows() -1);
     
-this->TOP_SECOND_FROM_LEFT= cellPositionFactory->getInstanceColRow(1, 0);
+this->TOP_SECOND_FROM_LEFT= cellPositionFactory->getInstanceColRow(1, int32_t(0));
     
-this->TOP_SECOND_FROM_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -2, 0);
+this->TOP_SECOND_FROM_RIGHT= cellPositionFactory->getInstanceColRow(touchButtonLocationHelper->getTotalColumns() -2, int32_t(0));
     
 
                                     }

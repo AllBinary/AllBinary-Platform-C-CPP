@@ -74,7 +74,7 @@
 #endif
 
 
-Intermission::Intermission() : timeElapsedHelper(new TimeDelayHelper(0)), intermissionEnableListener(NullIntermissionEnableListener::getInstance()){
+Intermission::Intermission() : timeElapsedHelper(new TimeDelayHelper(int32_t(0))), intermissionEnableListener(NullIntermissionEnableListener::getInstance()){
 }
 
 

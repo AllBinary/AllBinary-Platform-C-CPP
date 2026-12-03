@@ -313,7 +313,7 @@ this->wait();
 }
 
 
-    Runnable* runnable = dynamic_cast<Runnable*>(this->taskQueue->removeAt(0));;
+    Runnable* runnable = dynamic_cast<Runnable*>(this->taskQueue->removeAt(int32_t(0)));;
     
 
 

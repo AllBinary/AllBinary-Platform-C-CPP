@@ -88,7 +88,7 @@ motionGesturesHandler->addListenerInterface(new GameMotionGestureListener(Motion
     auto TouchJ2ME::pointerDragged(int32_t x, int32_t y) -> void{
 
         try {
-            this->motionRecognizer->processDraggedMotionEvent(x, y, DEVICE_ID, 0);
+            this->motionRecognizer->processDraggedMotionEvent(x, y, DEVICE_ID, int32_t(0));
     
 
                 //: 
@@ -107,7 +107,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "pointerDragged", &e);
     auto TouchJ2ME::pointerPressed(int32_t x, int32_t y) -> void{
 
         try {
-            this->motionRecognizer->processStartMotionEvent(x, y, DEVICE_ID, 0);
+            this->motionRecognizer->processStartMotionEvent(x, y, DEVICE_ID, int32_t(0));
     
 
                 //: 
@@ -126,7 +126,7 @@ this->logUtil->put(commonStrings->EXCEPTION, this, "pointerPressed", &e);
     auto TouchJ2ME::pointerReleased(int32_t x, int32_t y) -> void{
 
         try {
-            this->motionRecognizer->processEndMotionEvent(x, y, DEVICE_ID, 0);
+            this->motionRecognizer->processEndMotionEvent(x, y, DEVICE_ID, int32_t(0));
     
 
                 //: 

@@ -13,17 +13,17 @@
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #endif
 
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
 #if __has_include("org/allbinary/media/image/org.h")
 #include "org/allbinary/media/image/org.h"
@@ -99,12 +99,12 @@ void ImageRotationUtil_rotateImage(ImageRotationUtil* this, Image* originalImage
                 PreLogUtil_put(java_concat(java_concat(java_concat("OpenGL but image is: ", java_string_of(image)), " type: "), java_string_of(Image_getType(image))), this, "rotateImage");
             }
         }
-        Image* originalSwtImage = (((Image*) Image_getImage(originalImage2)));
+        EclipseImage* originalSwtImage = (((EclipseImage*) Image_getImage(originalImage2)));
         GC* gc = nullptr;
-        Image* copySwtImage = nullptr;
+        EclipseImage* copySwtImage = nullptr;
         if (Image_isMutable(image)) {
             SwtMutableImage* swtImage = ((SwtMutableImage*) image);
-            copySwtImage = ((Image*) SwtMutableImage_getImage(swtImage));
+            copySwtImage = ((EclipseImage*) SwtMutableImage_getImage(swtImage));
             gc = SwtMutableImage_getGc(swtImage);
             ImageSwtRotationUtil_rotateImage(this->imageSwtRotationUtil, originalSwtImage, copySwtImage, gc, totalAngle);
         } else {

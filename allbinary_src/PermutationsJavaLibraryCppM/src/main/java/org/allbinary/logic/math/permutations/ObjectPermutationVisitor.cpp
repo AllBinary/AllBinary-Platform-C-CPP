@@ -68,7 +68,7 @@ this->data= data;
 
 
     auto ObjectPermutationVisitor::visit(Object* anyType) -> Object*{
-this->stringBuilder->delete_(0, stringBuilder->length());
+this->stringBuilder->delete_(int32_t(0), stringBuilder->length());
     
 this->print(this->data, stringBuilder);
     

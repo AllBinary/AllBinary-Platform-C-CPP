@@ -61,7 +61,7 @@
 
 NullAudioFormat::NullAudioFormat() {
         }
-        auto NullAudioFormat::NULL_AUDIO_FORMAT_owner() -> AudioFormat* { static std::unique_ptr<AudioFormat> value(new AudioFormat(AudioFormat::Encoding->PCM_UNSIGNED, 0.0, 0, 0, 0, 0.0, false)); return value.get(); }
+        auto NullAudioFormat::NULL_AUDIO_FORMAT_owner() -> AudioFormat* { static std::unique_ptr<AudioFormat> value(new AudioFormat(AudioFormat::Encoding->PCM_UNSIGNED, 0.0, int32_t(0), int32_t(0), int32_t(0), 0.0, false)); return value.get(); }
 AudioFormat* NullAudioFormat::NULL_AUDIO_FORMAT = NullAudioFormat::NULL_AUDIO_FORMAT_owner();
 
 

@@ -176,7 +176,7 @@ this->nameP= this->EMPTY_STRING;
                         //if statement needs to be on the same line and ternary does not work the same way.
                         
                         
-                        return JavaString::substring(aPath, 0, beginIndex);;
+                        return JavaString::substring(aPath, int32_t(0), beginIndex);;
 
                                     }
                                 
@@ -232,7 +232,7 @@ this->hasSchemaP= false;
                                     beginIndex++;
     
 
-        while(tempPath[beginIndex] == this->abPathData->SEPARATORCHAR || tempPath[beginIndex] == filePathData->SEPARATORCHAR)
+        while(JavaString::charAt(tempPath, beginIndex) == this->abPathData->SEPARATORCHAR || JavaString::charAt(tempPath, beginIndex) == filePathData->SEPARATORCHAR)
         {
 beginIndex++;
     
@@ -252,7 +252,7 @@ this->numberOfSeps++;
                                 
 }
 
-tempPath= JavaString::substring(tempPath, beginIndex, tempPath.size());
+tempPath= JavaString::substring(tempPath, beginIndex, JavaString::length(tempPath));
     
 
                                     }

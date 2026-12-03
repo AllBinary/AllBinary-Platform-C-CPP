@@ -74,7 +74,7 @@
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
-Object* GeologicalGameResources::instance = NullUtil::getInstance()->NULL_OBJECT;
+decltype(GeologicalGameResources::instance) GeologicalGameResources::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto GeologicalGameResources::getInstance() -> BasicGameResources*{
 

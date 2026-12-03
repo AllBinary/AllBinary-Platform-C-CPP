@@ -120,7 +120,7 @@ CollidableDestroyableDamageableBehavior::CollidableDestroyableDamageableBehavior
 
     CollidableDestroyableDamageableLayer* collidableDestroyableDamageableLayer = dynamic_cast<CollidableDestroyableDamageableLayer*>(collidableInterfaceCompositeInterface);;
     
-ownerCollidableDestroyableDamageableLayer->damage(collidableDestroyableDamageableLayer->getDamage(0), 0);
+ownerCollidableDestroyableDamageableLayer->damage(collidableDestroyableDamageableLayer->getDamage(int32_t(0)), int32_t(0));
     
 }
 

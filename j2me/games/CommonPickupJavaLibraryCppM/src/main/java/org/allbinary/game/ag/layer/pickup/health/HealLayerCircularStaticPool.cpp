@@ -28,11 +28,15 @@
         #include "org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -73,6 +77,11 @@
 #include "org/allbinary/game/ag/layer/pickup/health/HealLayer.h"
 #elif __has_include("HealLayer.h")
 #include "HealLayer.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/Object.h")
+#include "org/allbinary/game/ag/layer/pickup/health/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

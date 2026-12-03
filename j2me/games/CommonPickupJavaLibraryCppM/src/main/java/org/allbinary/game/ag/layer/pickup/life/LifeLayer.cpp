@@ -80,7 +80,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-LifeLayer::LifeLayer() : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, 0, 0), ViewPosition::getInstanceD()){
+LifeLayer::LifeLayer() : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING, new Rectangle(PointFactory::getInstance()->ZERO_ZERO, int32_t(0), int32_t(0)), ViewPosition::getInstanceD()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -95,7 +95,7 @@ LifeLayer::LifeLayer() : AllBinaryLayer(StringUtil::getInstance()->EMPTY_STRING,
 
 
     auto LifeLayer::visit(Life* lifeInterface) -> void{
-lifeInterface->add(1);
+lifeInterface->add(static_cast<int16_t>(1));
     
 }
 

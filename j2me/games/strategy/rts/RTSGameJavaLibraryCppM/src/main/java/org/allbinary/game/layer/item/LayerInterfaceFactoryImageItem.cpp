@@ -76,7 +76,7 @@
         //Current folder imports from return types, extended types, and scope (deduplicated)
         
 
-LayerInterfaceFactoryImageItem::LayerInterfaceFactoryImageItem(std::string label, Image* img, int32_t layout, std::string altText, BasicColor* basicColor, std::vector<Animation*> animationArray, LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface) : ABCustomImageItem(label, img, layout, altText, basicColor, 0){
+LayerInterfaceFactoryImageItem::LayerInterfaceFactoryImageItem(std::string label, Image* img, int32_t layout, std::string altText, BasicColor* basicColor, std::vector<Animation*> animationArray, LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface) : ABCustomImageItem(label, img, layout, altText, basicColor, int32_t(0)){
 
                         //super/this constructor call is in the constructor initializer list.
                     

@@ -71,7 +71,7 @@
 
 RaceGameStateFactory::RaceGameStateFactory() : START_GAME_STATE(GameStateFactory::getInstance()->createGameState("START_GAME_STATE")), YELLOW_LIGHT_GAME_STATE(GameStateFactory::getInstance()->createGameState("YELLOW_LIGHT_GAME_STATE")), RED_LIGHT_GAME_STATE(GameStateFactory::getInstance()->createGameState("RED_LIGHT_GAME_STATE")) {
         }
-        Object* RaceGameStateFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
+        decltype(RaceGameStateFactory::instance) RaceGameStateFactory::instance = NullUtil::getInstance()->NULL_OBJECT;
 
     auto RaceGameStateFactory::getInstance() -> RaceGameStateFactory*{
 

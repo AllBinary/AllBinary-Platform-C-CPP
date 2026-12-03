@@ -94,31 +94,7 @@
 #endif
 //This is not actually VBO impl
 
-OpenGLESGL11VBOImage::OpenGLESGL11VBOImage(Image* image, PlatformBitmapBaseFactory* bitmapFactory, PlatformTextureBaseFactory* textureFactory) : OpenGLESImage(image, bitmapFactory, textureFactory), glUtil(GLUtil::getInstance()), textureVertexFloatBuffer(ByteBuffer::allocateDirect(4 *4 *2)->order(ByteOrder::nativeOrder())->asFloatBuffer()), regionRectangleFloatArray({
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-
-                                //Otherwise - values - DoubleLiteralExpr
-}), regionRectangleVertexFloatBuffer(ByteBuffer::allocateDirect(4 *4 *3)->order(ByteOrder::nativeOrder())->asFloatBuffer()), regionTextureRectangleFloatArray(std::vector<float>(8)), regionTextureVertexFloatBuffer(ByteBuffer::allocateDirect(4 *4 *2)->order(ByteOrder::nativeOrder())->asFloatBuffer()){
+OpenGLESGL11VBOImage::OpenGLESGL11VBOImage(Image* image, PlatformBitmapBaseFactory* bitmapFactory, PlatformTextureBaseFactory* textureFactory) : OpenGLESImage(image, bitmapFactory, textureFactory), glUtil(GLUtil::getInstance()), textureVertexFloatBuffer(ByteBuffer::allocateDirect(4 *4 *2)->order(ByteOrder::nativeOrder())->asFloatBuffer()), regionRectangleFloatArray({0,0,0,0,0,0,0,0,0,0,0,0}), regionRectangleVertexFloatBuffer(ByteBuffer::allocateDirect(4 *4 *3)->order(ByteOrder::nativeOrder())->asFloatBuffer()), regionTextureRectangleFloatArray(std::vector<float>(8)), regionTextureVertexFloatBuffer(ByteBuffer::allocateDirect(4 *4 *2)->order(ByteOrder::nativeOrder())->asFloatBuffer()){
 
                         //super/this constructor call is in the constructor initializer list.
                     
@@ -164,7 +140,7 @@ this->textureVertexFloatBuffer->rewind();
                         if(OpenGLESImage::initTexture(gl10))
                         
                                     {
-                                    this->textureFactory->load(gl10, GL10::GL_TEXTURE_2D, 0, this, 0, true);
+                                    this->textureFactory->load(gl10, GL10::GL_TEXTURE_2D, int32_t(0), this, int32_t(0), true);
     
 gl10->glDisable(GL10::GL_TEXTURE_2D);
     
@@ -209,9 +185,9 @@ this->regionTextureRectangleFloatArray[6]= this->regionTextureRectangleFloatArra
     
 this->regionTextureRectangleFloatArray[7]= this->regionTextureRectangleFloatArray[5];
     
-this->glUtil->position(this->regionRectangleVertexFloatBuffer, 0);
+this->glUtil->position(this->regionRectangleVertexFloatBuffer, int32_t(0));
     
-gl->glVertexPointer(3, GL10::GL_FLOAT, 0, this->regionRectangleVertexFloatBuffer);
+gl->glVertexPointer(3, GL10::GL_FLOAT, int32_t(0), this->regionRectangleVertexFloatBuffer);
     
 gl->glEnableClientState(GL10::GL_VERTEX_ARRAY);
     
@@ -221,11 +197,11 @@ gl->glBindTexture(GL10::GL_TEXTURE_2D, this->openGLESImageProperties->textureID)
     
 gl->glEnableClientState(GL10::GL_TEXTURE_COORD_ARRAY);
     
-this->glUtil->position(this->regionTextureVertexFloatBuffer, 0);
+this->glUtil->position(this->regionTextureVertexFloatBuffer, int32_t(0));
     
-gl->glTexCoordPointer(2, GL10::GL_FLOAT, 0, this->regionTextureVertexFloatBuffer);
+gl->glTexCoordPointer(2, GL10::GL_FLOAT, int32_t(0), this->regionTextureVertexFloatBuffer);
     
-gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, 0, 4);
+gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, int32_t(0), 4);
     
 gl->glDisableClientState(GL10::GL_VERTEX_ARRAY);
     
@@ -239,11 +215,11 @@ gl->glDisable(GL10::GL_TEXTURE_2D);
     auto OpenGLESGL11VBOImage::draw(GL10* gl, int32_t x, int32_t y, int32_t z) -> void{
 this->regionRectangleFloatArray[0]= x;
     
-this->regionRectangleFloatArray[7]= (DisplayInfoSingleton::getInstance()->getLastHeight() -y);
+this->regionRectangleFloatArray[7]= static_cast<float>((DisplayInfoSingleton::getInstance()->getLastHeight() -y));
     
 this->regionRectangleFloatArray[1]= this->regionRectangleFloatArray[7] -this->getHeight();
     
-this->regionRectangleFloatArray[3]= (x +this->getWidth());
+this->regionRectangleFloatArray[3]= static_cast<float>((x +this->getWidth()));
     
 this->regionRectangleFloatArray[4]= this->regionRectangleFloatArray[1];
     
@@ -253,9 +229,9 @@ this->regionRectangleFloatArray[9]= this->regionRectangleFloatArray[3];
     
 this->regionRectangleFloatArray[10]= this->regionRectangleFloatArray[7];
     
-this->glUtil->position(this->regionRectangleVertexFloatBuffer, 0);
+this->glUtil->position(this->regionRectangleVertexFloatBuffer, int32_t(0));
     
-gl->glVertexPointer(3, GL10::GL_FLOAT, 0, this->regionRectangleVertexFloatBuffer);
+gl->glVertexPointer(3, GL10::GL_FLOAT, int32_t(0), this->regionRectangleVertexFloatBuffer);
     
 gl->glEnableClientState(GL10::GL_VERTEX_ARRAY);
     
@@ -265,11 +241,11 @@ gl->glBindTexture(GL10::GL_TEXTURE_2D, this->openGLESImageProperties->textureID)
     
 gl->glEnableClientState(GL10::GL_TEXTURE_COORD_ARRAY);
     
-this->glUtil->position(this->textureVertexFloatBuffer, 0);
+this->glUtil->position(this->textureVertexFloatBuffer, int32_t(0));
     
-gl->glTexCoordPointer(2, GL10::GL_FLOAT, 0, this->textureVertexFloatBuffer);
+gl->glTexCoordPointer(2, GL10::GL_FLOAT, int32_t(0), this->textureVertexFloatBuffer);
     
-gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, 0, 4);
+gl->glDrawArrays(GL10::GL_TRIANGLE_STRIP, int32_t(0), 4);
     
 gl->glDisableClientState(GL10::GL_VERTEX_ARRAY);
     

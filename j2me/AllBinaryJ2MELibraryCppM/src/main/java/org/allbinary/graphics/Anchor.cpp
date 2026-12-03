@@ -61,7 +61,7 @@
 
 Anchor::Anchor() {
         }
-        int32_t Anchor::TOP_LEFT = Graphics::TOP&Graphics::LEFT;
+        decltype(Anchor::TOP_LEFT) Anchor::TOP_LEFT = Graphics::TOP&Graphics::LEFT;
 
 
 

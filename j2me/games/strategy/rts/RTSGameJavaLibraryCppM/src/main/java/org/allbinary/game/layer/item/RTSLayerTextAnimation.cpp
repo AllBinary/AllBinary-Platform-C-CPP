@@ -102,7 +102,7 @@ Animation::paintXY(graphics, x, y);
 
     int32_t adjustedCostY = this->image->getHeight() -this->fontHeight;;
     
-graphics->drawString(this->text, x, y +adjustedCostY, 0);
+graphics->drawString(this->text, x, y +adjustedCostY, int32_t(0));
     
 }
 

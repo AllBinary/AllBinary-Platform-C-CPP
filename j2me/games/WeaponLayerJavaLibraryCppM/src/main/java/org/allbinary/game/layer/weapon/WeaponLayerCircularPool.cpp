@@ -28,11 +28,15 @@
         #include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
             #include "java/lang/Exception.h"
         
@@ -70,6 +74,11 @@
 #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
 #elif __has_include("WeaponLayer.h")
 #include "WeaponLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/Object.h")
+#include "org/allbinary/game/layer/weapon/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
 #endif
 
 

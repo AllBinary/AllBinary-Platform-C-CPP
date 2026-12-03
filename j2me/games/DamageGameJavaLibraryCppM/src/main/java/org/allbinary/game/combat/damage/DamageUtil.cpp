@@ -95,7 +95,7 @@ DamageUtil::DamageUtil() : logUtil(LogUtil::getInstance()){
                 //@Throws(Exception.constructor)
             
     auto DamageUtil::process(DamageableInterface* damageableInterface, DamageableInterface* damageableInterface2) -> void{
-damageableInterface->damage(damageableInterface2->getDamage(0), 0);
+damageableInterface->damage(damageableInterface2->getDamage(int32_t(0)), int32_t(0));
     
 }
 
@@ -107,7 +107,7 @@ damageableInterface->damage(damageableInterface2->getDamage(0), 0);
     CollidableDestroyableDamageableLayer* collidableDestroyableDamageableLayer = dynamic_cast<CollidableDestroyableDamageableLayer*>(collidableInterfaceCompositeInterface);;
     
 
-    int32_t damage = collidableDestroyableDamageableLayer->getDamage(0);;
+    int32_t damage = collidableDestroyableDamageableLayer->getDamage(int32_t(0));;
     
 
                         if(damage > 20000)

@@ -68,7 +68,7 @@
 
 WaypointEventHandlerFactory::WaypointEventHandlerFactory() {
         }
-        std::vector<WaypointEventHandler*> WaypointEventHandlerFactory::eventHandlerArray = 
+        decltype(WaypointEventHandlerFactory::eventHandlerArray) WaypointEventHandlerFactory::eventHandlerArray = 
                                                         {
                                                             new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler(),new WaypointEventHandler()
                                                         };

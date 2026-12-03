@@ -21,32 +21,32 @@
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #endif
 
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
-#if __has_include("org/eclipse/swt/graphics/Image.h")
-#include "org/eclipse/swt/graphics/Image.h"
+#if __has_include("org/eclipse/swt/graphics/EclipseImage.h")
+#include "org/eclipse/swt/graphics/EclipseImage.h"
 #endif
 #if __has_include("org/allbinary/media/image/org.h")
 #include "org/allbinary/media/image/org.h"
@@ -142,20 +142,20 @@ void ImageModifierUtil_setBasicColorP(ImageModifierUtil* this, BasicColor* basic
 
 
 void ImageModifierUtil_setColor(ImageModifierUtil* this, Image* unusedOriginalImage, Image* image, int32_t imageIndex, BasicColor* basicColor) {
-        Image* newBufferedImage = nullptr;
+        EclipseImage* newBufferedImage = nullptr;
         if (Image_isMutable(image)) {
             SwtMutableImage* swtImage = ((SwtMutableImage*) image);
-            newBufferedImage = ((Image*) SwtMutableImage_getImage(swtImage));
+            newBufferedImage = ((EclipseImage*) SwtMutableImage_getImage(swtImage));
         } else {
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
-            newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
+            newBufferedImage = ((EclipseImage*) SwtImmutableImage_getImage(swtImage));
         }
-        int16_t r = basicColor->red;
-        int16_t g = basicColor->green;
-        int16_t b = basicColor->blue;
+        int16_t r = ((int16_t) basicColor->red);
+        int16_t g = ((int16_t) basicColor->green);
+        int16_t b = ((int16_t) basicColor->blue);
         int32_t width = Image_getWidth(image);
         int32_t height = Image_getHeight(image);
-        ImageData* imageData = Image_getImageData(newBufferedImage);
+        ImageData* imageData = EclipseImage_getImageData(newBufferedImage);
         if (imageData->depth == 24) {
             int32_t rx = 0;
             int32_t gx = 0;
@@ -189,13 +189,13 @@ void ImageModifierUtil_changeColor(ImageModifierUtil* this, Image* unusedOrigina
                 return;
             }
         }
-        Image* newBufferedImage = nullptr;
+        EclipseImage* newBufferedImage = nullptr;
         if (Image_isMutable(image)) {
             SwtMutableImage* swtImage = ((SwtMutableImage*) image);
-            newBufferedImage = ((Image*) SwtMutableImage_getImage(swtImage));
+            newBufferedImage = ((EclipseImage*) SwtMutableImage_getImage(swtImage));
         } else {
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
-            newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
+            newBufferedImage = ((EclipseImage*) SwtImmutableImage_getImage(swtImage));
         }
         float MAX = 255.0f;
         float r = (((float) basicColor->red)) / MAX;
@@ -204,7 +204,7 @@ void ImageModifierUtil_changeColor(ImageModifierUtil* this, Image* unusedOrigina
         int32_t rx = 0;
         int32_t gx = 0;
         int32_t bx = 0;
-        ImageData* imageData = Image_getImageData(newBufferedImage);
+        ImageData* imageData = EclipseImage_getImageData(newBufferedImage);
         if (imageData->depth == 24) {
             int32_t size = java_array_length(imageData->data);
             for (int32_t index = 0; index < size; index += 4) {
@@ -237,15 +237,15 @@ void ImageModifierUtil_setAlpha(ImageModifierUtil* this, Image* unusedOriginalIm
 
 void ImageModifierUtil_setAlphaSWT(ImageModifierUtil* this, Image* image, int32_t alphaInt) {
         int8_t alpha = ((int8_t) alphaInt);
-        Image* newBufferedImage = nullptr;
+        EclipseImage* newBufferedImage = nullptr;
         if (Image_isMutable(image)) {
             SwtMutableImage* swtImage = ((SwtMutableImage*) image);
-            newBufferedImage = ((Image*) SwtMutableImage_getImage(swtImage));
+            newBufferedImage = ((EclipseImage*) SwtMutableImage_getImage(swtImage));
         } else {
             SwtImmutableImage* swtImage = ((SwtImmutableImage*) image);
-            newBufferedImage = ((Image*) SwtImmutableImage_getImage(swtImage));
+            newBufferedImage = ((EclipseImage*) SwtImmutableImage_getImage(swtImage));
         }
-        Image_getImageData(newBufferedImage)->alpha = alpha;
+        EclipseImage_getImageData(newBufferedImage)->alpha = ((int32_t) alpha);
 }
 
 

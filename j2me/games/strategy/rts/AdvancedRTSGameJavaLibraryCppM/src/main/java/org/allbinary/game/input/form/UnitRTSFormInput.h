@@ -33,6 +33,8 @@
             #include "java/lang/String.h"
 
         
+            #include "java/lang/Object.h"
+        
             #include "java/lang/Exception.h"
         
             #include "java/lang/Integer.h"
@@ -93,6 +95,11 @@ class AssignWaypointsUtil;
 #include "PlayersSingletonFactory.h"
 #else
 class PlayersSingletonFactory;
+#endif
+#if !__has_include("org/allbinary/game/input/form/Object.h") && __has_include("Object.h")
+#include "Object.h"
+#else
+class Object;
 #endif
 
                                 
@@ -224,6 +231,9 @@ public: UnitRTSFormInput(std::vector<Group*> groupInterface);
 #endif
 #if __has_include("org/allbinary/game/input/form/PlayersSingletonFactory.h")
 #include "org/allbinary/game/input/form/PlayersSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/form/Object.h")
+#include "org/allbinary/game/input/form/Object.h"
 #endif
 
         #endif

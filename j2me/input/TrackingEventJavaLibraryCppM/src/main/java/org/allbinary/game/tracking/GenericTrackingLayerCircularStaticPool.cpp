@@ -28,11 +28,15 @@
         #include "org/allbinary/game/tracking/GenericTrackingLayerCircularStaticPool.h"
         
 
+            #include <vector>
+        
             #include <cstdint>
             #include <memory>
             #include <string>
             #include "java/lang/String.h"
 
+        
+            #include "java/lang/Object.h"
         
 #include <org/allbinary/layer/AllBinaryLayerCircularPool.h>
 
@@ -55,7 +59,12 @@
 
                                         
         //Current folder imports from return types, extended types, and scope (deduplicated)
-        
+        #if __has_include("org/allbinary/game/tracking/Object.h")
+#include "org/allbinary/game/tracking/Object.h"
+#elif __has_include("Object.h")
+#include "Object.h"
+#endif
+
 auto GenericTrackingLayerCircularStaticPool::SINGLETON_owner() -> GenericTrackingLayerCircularStaticPool* { static std::unique_ptr<GenericTrackingLayerCircularStaticPool> value(new GenericTrackingLayerCircularStaticPool()); return value.get(); }
 GenericTrackingLayerCircularStaticPool* GenericTrackingLayerCircularStaticPool::SINGLETON = GenericTrackingLayerCircularStaticPool::SINGLETON_owner();
 

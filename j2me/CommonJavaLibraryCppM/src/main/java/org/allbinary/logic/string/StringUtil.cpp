@@ -117,7 +117,7 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
     int32_t count = 0;;
     
 
-    int32_t size = string.size();;
+    int32_t size = JavaString::length(string);;
     
 
 
@@ -127,7 +127,7 @@ StringUtil::StringUtil() : INIT_STRING(""), ONE_EMPTY_STRING_ARRAY(
     int32_t index = 0;index < size; index++)
         {
 
-                        if(string[index] == aChar)
+                        if(JavaString::charAt(string, index) == aChar)
                         
                                     {
                                     count++;

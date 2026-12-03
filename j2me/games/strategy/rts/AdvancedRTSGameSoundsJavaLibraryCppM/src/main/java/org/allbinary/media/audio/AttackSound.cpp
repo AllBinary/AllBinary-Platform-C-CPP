@@ -62,7 +62,7 @@
 #include "Sound.h"
 #endif
 
-Sound* AttackSound::soundInterface = new AttackSound();
+decltype(AttackSound::soundInterface) AttackSound::soundInterface = new AttackSound();
 
 AttackSound::AttackSound() : CompositeSound("resource:/wav/attack.wav"){
 
