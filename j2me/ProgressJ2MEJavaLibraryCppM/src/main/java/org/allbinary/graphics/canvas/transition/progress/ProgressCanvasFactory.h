@@ -69,7 +69,7 @@ class ProgressCanvas;
         
 class ProgressCanvasFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* PROGRESS_FORM_SCREEN;
 

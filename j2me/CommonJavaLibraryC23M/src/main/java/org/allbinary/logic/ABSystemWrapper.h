@@ -25,8 +25,12 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 #include "java/lang/System.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABSystemWrapper ABSystemWrapper;
 struct ABSystemWrapper {
@@ -48,5 +52,15 @@ void ABSystemWrapper_staticInit(void);
 void ABSystemWrapper_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_ABSYSTEMWRAPPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_ABSYSTEMWRAPPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_ABSYSTEMWRAPPER_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+#include "java/lang/System.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_ABSYSTEMWRAPPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -65,7 +65,7 @@ class GameState;
         
 class GameStateFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

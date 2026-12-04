@@ -71,7 +71,7 @@ class CommonStrings;
         
 class GameGraphicsResourceUtil
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

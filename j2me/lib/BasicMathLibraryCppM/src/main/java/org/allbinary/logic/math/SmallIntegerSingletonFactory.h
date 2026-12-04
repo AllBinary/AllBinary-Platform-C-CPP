@@ -69,7 +69,7 @@ class StringMaker;
         
 class SmallIntegerSingletonFactory
             : public virtual Object
-         {
+             {
 
     private: static SmallIntegerSingletonFactory* instance_owner();
     private: static SmallIntegerSingletonFactory* instance;

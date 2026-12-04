@@ -29,12 +29,16 @@ typedef struct AbFileInterface AbFileInterface;
 typedef struct TsUtil TsUtil;
 typedef struct AbPath AbPath;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/File.h"
 #include "java/io/FileFilter.h"
 #include "java/io/FilenameFilter.h"
 #include "java/io/IOException.h"
 #include "java/net/URI.h"
 #include "org/allbinary/logic/io/file/AbFileInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbFile AbFile;
 struct AbFile {
@@ -160,5 +164,19 @@ void AbFile_staticInit(void);
 void AbFile_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_FILE_ABFILE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_FILE_ABFILE_H_AFTER_STRUCT
+
+#include "java/io/File.h"
+#include "java/io/FileFilter.h"
+#include "java/io/FilenameFilter.h"
+#include "java/io/IOException.h"
+#include "java/net/URI.h"
+#include "org/allbinary/logic/io/file/AbFileInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

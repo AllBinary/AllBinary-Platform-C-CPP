@@ -64,7 +64,7 @@ class MIDPUtil;
         //ImageCacheBaseJavaLibrary - J2ME
 class ImageFactory
             : public virtual Object
-         {
+             {
 
     private: static ImageFactory* instance_owner();
     private: static ImageFactory* instance;

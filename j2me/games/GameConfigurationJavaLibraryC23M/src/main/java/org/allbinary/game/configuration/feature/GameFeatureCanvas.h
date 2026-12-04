@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Canvas Canvas;
 typedef struct Graphics Graphics;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/Canvas.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameFeatureCanvas GameFeatureCanvas;
 struct GameFeatureCanvas {
@@ -198,5 +202,14 @@ void GameFeatureCanvas_staticInit(void);
 void GameFeatureCanvas_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATURECANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATURECANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATURECANVAS_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/Canvas.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATURECANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

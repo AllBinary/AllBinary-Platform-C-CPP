@@ -66,7 +66,7 @@ class LockableFeature;
         
 class ThirdPartyInApplicationPurchase
             : public virtual Object
-        , public virtual ThirdPartyInApplicationPurchaseInterface {
+            , public virtual ThirdPartyInApplicationPurchaseInterface {
 
 
             

@@ -11,7 +11,9 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/part/PartInterface.h")
 #include "org/allbinary/game/part/PartInterface.h"
+#endif
 #if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
 #endif

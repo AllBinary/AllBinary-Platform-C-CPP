@@ -46,7 +46,7 @@ class JsType;
         
 class MathUtil
             : public virtual Object
-         {
+             {
 
     private: static MathUtil* instance_owner();
     private: static MathUtil* instance;

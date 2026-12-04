@@ -64,7 +64,7 @@ class Log;
         //ActualPlatform
 /*actual*/ class LogUtil
             : public virtual Object
-         {
+             {
 
     private: static LogUtil* instance_owner();
     private: static LogUtil* instance;

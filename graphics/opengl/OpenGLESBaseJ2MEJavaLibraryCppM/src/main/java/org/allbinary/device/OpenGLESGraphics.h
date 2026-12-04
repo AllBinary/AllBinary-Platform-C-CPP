@@ -61,7 +61,7 @@ class NullGL10;
         
 class OpenGLESGraphics
             : public virtual Object
-        , public virtual OpenGLSurfaceChangedInterface, public virtual GraphicsInterface {
+            , public virtual OpenGLSurfaceChangedInterface, public virtual GraphicsInterface {
 
     /*protected*/ public: CommonStrings* commonStrings;
 

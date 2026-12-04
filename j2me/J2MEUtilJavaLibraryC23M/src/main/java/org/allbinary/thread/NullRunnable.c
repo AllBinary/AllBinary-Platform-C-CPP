@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thread/NullRunnable.h"
+#if __has_include("org/allbinary/thread/ARunnable.h")
 #include "org/allbinary/thread/ARunnable.h"
+#endif
 
 
 static NullRunnable* NullRunnable_instance;

@@ -77,7 +77,7 @@ class URLGLOBALS;
         
 class Globals
             : public virtual Object
-         {
+             {
 
     private: static Globals* instance_owner();
     private: static Globals* instance;

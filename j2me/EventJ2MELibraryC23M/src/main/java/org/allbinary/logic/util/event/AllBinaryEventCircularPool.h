@@ -28,7 +28,11 @@
 typedef struct AllBinaryEventObjectFactoryInterface AllBinaryEventObjectFactoryInterface;
 typedef struct BaseCircularPool BaseCircularPool;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/cache/BaseCircularPool.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryEventCircularPool AllBinaryEventCircularPool;
 struct AllBinaryEventCircularPool {
@@ -55,5 +59,14 @@ void AllBinaryEventCircularPool_staticInit(void);
 void AllBinaryEventCircularPool_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_ALLBINARYEVENTCIRCULARPOOL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_EVENT_ALLBINARYEVENTCIRCULARPOOL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_EVENT_ALLBINARYEVENTCIRCULARPOOL_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/cache/BaseCircularPool.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_ALLBINARYEVENTCIRCULARPOOL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

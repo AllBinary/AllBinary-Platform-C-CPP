@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct StringMaker StringMaker;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CacheType CacheType;
 struct CacheType {
@@ -51,5 +55,13 @@ void CacheType_staticInit(void);
 void CacheType_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHETYPE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHETYPE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHETYPE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHETYPE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

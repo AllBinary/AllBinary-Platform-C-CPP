@@ -134,7 +134,7 @@ FeaturedResourceRelativeRelationshipFactory::FeaturedResourceRelativeRelationshi
     BasicArrayList* list = featureInterface->getResourceRelativeRelationshipList(resource);;
     
 
-                        if(list != this->basicArrayListUtil->getImmutableInstance())
+                        if((dynamic_cast<const void*>(list) != dynamic_cast<const void*>(this->basicArrayListUtil->getImmutableInstance())))
                         
                                     {
                                     

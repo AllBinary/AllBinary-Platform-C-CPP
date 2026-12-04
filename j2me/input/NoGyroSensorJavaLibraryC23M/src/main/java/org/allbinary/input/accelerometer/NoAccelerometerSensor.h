@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct AllBinaryOrientationSensor AllBinaryOrientationSensor;
 typedef struct Orientation Orientation;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoAccelerometerSensor NoAccelerometerSensor;
 struct NoAccelerometerSensor {
@@ -71,8 +75,17 @@ void NoAccelerometerSensor_staticInit(void);
 void NoAccelerometerSensor_register(void);
 
 
+#endif // ORG_ALLBINARY_INPUT_ACCELEROMETER_NOACCELEROMETERSENSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_ACCELEROMETER_NOACCELEROMETERSENSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_ACCELEROMETER_NOACCELEROMETERSENSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+
+
 #if __has_include("org/allbinary/logic/math/Orientation.h")
 #include "org/allbinary/logic/math/Orientation.h"
 #endif
 
-#endif // ORG_ALLBINARY_INPUT_ACCELEROMETER_NOACCELEROMETERSENSOR_H
+#endif // ORG_ALLBINARY_INPUT_ACCELEROMETER_NOACCELEROMETERSENSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -50,7 +50,7 @@ class OpenGLESGraphics;
         
 class OpenGLESNullGraphicsFactory
             : public virtual Object
-         {
+             {
 
     private: static OpenGLESGraphics* instance_owner();
     private: static OpenGLESGraphics* instance;

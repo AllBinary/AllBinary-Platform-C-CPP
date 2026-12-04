@@ -60,7 +60,7 @@ class AbeClientInformationInterface;
         
 class ThirdPartyStore
             : public virtual Object
-         {
+             {
 
     private: bool authorized= false;
 

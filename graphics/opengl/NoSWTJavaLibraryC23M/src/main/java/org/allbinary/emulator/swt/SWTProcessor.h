@@ -25,9 +25,13 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
-typedef struct Display Display;
+typedef struct EclipseDisplay EclipseDisplay;
 typedef struct NullRunnable NullRunnable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Runnable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SWTProcessor SWTProcessor;
 struct SWTProcessor {
@@ -40,12 +44,21 @@ void SWTProcessor_init(SWTProcessor* this);
 
 SWTProcessor* SWTProcessor_getInstance(void);
 
-void SWTProcessor_process(SWTProcessor* this, Display* display);
+void SWTProcessor_process(SWTProcessor* this, EclipseDisplay* display);
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
 void SWTProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SWTProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_EMULATOR_SWT_SWTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_EMULATOR_SWT_SWTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_EMULATOR_SWT_SWTPROCESSOR_H_AFTER_STRUCT
+
+#include "java/lang/Runnable.h"
+
+
+
+#endif // ORG_ALLBINARY_EMULATOR_SWT_SWTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

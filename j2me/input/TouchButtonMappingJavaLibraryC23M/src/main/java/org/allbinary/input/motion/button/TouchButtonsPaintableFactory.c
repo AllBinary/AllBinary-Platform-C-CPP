@@ -2,7 +2,9 @@
 #include "org/allbinary/input/motion/button/TouchButtonsPaintableFactory.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonsPaintable.h")
 #include "org/allbinary/input/motion/button/TouchButtonsPaintable.h"
+#endif
 
 
 

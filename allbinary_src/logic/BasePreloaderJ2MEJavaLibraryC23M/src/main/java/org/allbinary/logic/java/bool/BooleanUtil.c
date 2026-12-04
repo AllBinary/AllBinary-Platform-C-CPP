@@ -3,7 +3,9 @@
 #include "org/allbinary/TsUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringValidationUtil.h"
+#if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
 #include "org/allbinary/logic/java/bool/BooleanFactory.h"
+#endif
 
 
 static BooleanUtil* BooleanUtil_instance;

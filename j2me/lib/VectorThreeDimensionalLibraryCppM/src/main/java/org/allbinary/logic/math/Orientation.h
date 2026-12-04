@@ -65,7 +65,7 @@ class BasicDecimal;
         
 class Orientation
             : public virtual Object
-         {
+             {
 
     private: static Orientation* NONE_owner();
     public: static Orientation* NONE;

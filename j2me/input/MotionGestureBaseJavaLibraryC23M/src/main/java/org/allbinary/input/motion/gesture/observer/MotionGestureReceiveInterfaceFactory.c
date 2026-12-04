@@ -2,9 +2,15 @@
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureReceiveInterfaceFactory.h"
 #include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h"
 #include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfigurationFactory.h"
+#if __has_include("org/allbinary/input/motion/gesture/observer/ResolveCompleteMotionGestureListener.h")
 #include "org/allbinary/input/motion/gesture/observer/ResolveCompleteMotionGestureListener.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/NullCompleteMotionGestureReceiver.h")
 #include "org/allbinary/input/motion/gesture/observer/NullCompleteMotionGestureReceiver.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h")
 #include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+#endif
 
 
 

@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/TestInputExample.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/game/input/TestInputInterface.h")
 #include "org/allbinary/game/input/TestInputInterface.h"
+#endif
 
 
 

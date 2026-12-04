@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/time/RendererInitializedStupidTimerFactory.h"
+#if __has_include("org/allbinary/time/StupidTimer.h")
 #include "org/allbinary/time/StupidTimer.h"
+#endif
 
 
 static StupidTimer* RendererInitializedStupidTimerFactory_instance;

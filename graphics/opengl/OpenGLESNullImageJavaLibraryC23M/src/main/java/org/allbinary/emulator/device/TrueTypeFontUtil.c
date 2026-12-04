@@ -4,7 +4,9 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#if __has_include("org/allbinary/emulator/device/TrueTypeFontUtilBase.h")
 #include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+#endif
 
 
 static TrueTypeFontUtil* TrueTypeFontUtil_instance;

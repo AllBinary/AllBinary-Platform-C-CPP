@@ -28,7 +28,11 @@
 typedef struct GameInitializationInterfaceFactoryInterface GameInitializationInterfaceFactoryInterface;
 typedef struct BaseGameInitialization BaseGameInitialization;
 typedef struct GameInitializationInterface GameInitializationInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicBuildGameInitializerFactory BasicBuildGameInitializerFactory;
 struct BasicBuildGameInitializerFactory {
@@ -47,5 +51,14 @@ void BasicBuildGameInitializerFactory_staticInit(void);
 void BasicBuildGameInitializerFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INIT_BASICBUILDGAMEINITIALIZERFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INIT_BASICBUILDGAMEINITIALIZERFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INIT_BASICBUILDGAMEINITIALIZERFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INIT_BASICBUILDGAMEINITIALIZERFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

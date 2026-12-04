@@ -84,7 +84,7 @@ class NumberOnOwnGroupSequenceAI;
         
 class NumberOnOwnGroupSequenceAIFactory
             : public virtual Object
-         {
+             {
 
 
             

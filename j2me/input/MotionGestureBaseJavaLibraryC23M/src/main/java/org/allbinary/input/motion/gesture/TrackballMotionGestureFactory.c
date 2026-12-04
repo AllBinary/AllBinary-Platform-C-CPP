@@ -2,7 +2,9 @@
 #include "org/allbinary/input/motion/gesture/TrackballMotionGestureFactory.h"
 #include "org/allbinary/game/input/InputFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

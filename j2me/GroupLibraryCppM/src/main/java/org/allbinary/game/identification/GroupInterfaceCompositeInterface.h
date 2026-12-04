@@ -64,7 +64,7 @@ class Group;
         
 class GroupInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::vector<Group*> getGroupInterface() = 0;
 

@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/InitUpdatePaintableInterface.h")
 #include "org/allbinary/graphics/paint/InitUpdatePaintableInterface.h"
+#endif
 
 
 

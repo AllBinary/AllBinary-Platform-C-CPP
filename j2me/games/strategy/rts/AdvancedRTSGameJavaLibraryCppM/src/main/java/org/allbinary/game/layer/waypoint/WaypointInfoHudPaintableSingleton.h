@@ -64,7 +64,7 @@ class WaypointInfoHudPaintable;
         
 class WaypointInfoHudPaintableSingleton
             : public virtual Object
-         {
+             {
 
     private: static WaypointInfoHudPaintable* instance_owner();
     private: static WaypointInfoHudPaintable* instance;

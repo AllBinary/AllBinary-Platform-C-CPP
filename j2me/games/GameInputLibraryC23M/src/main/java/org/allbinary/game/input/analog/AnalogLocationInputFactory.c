@@ -2,7 +2,9 @@
 #include "org/allbinary/game/input/analog/AnalogLocationInputFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/input/analog/AnalogLocationInput.h")
 #include "org/allbinary/game/input/analog/AnalogLocationInput.h"
+#endif
 
 
 static AnalogLocationInputFactory* AnalogLocationInputFactory_instance;

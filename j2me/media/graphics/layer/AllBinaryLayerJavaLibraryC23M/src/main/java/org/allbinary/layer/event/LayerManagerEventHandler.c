@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/layer/event/LayerManagerEventListener.h")
 #include "org/allbinary/layer/event/LayerManagerEventListener.h"
+#endif
+#if __has_include("org/allbinary/layer/event/LayerManagerEvent.h")
 #include "org/allbinary/layer/event/LayerManagerEvent.h"
+#endif
+#if __has_include("org/allbinary/layer/event/LayerManagerEventListenerInterface.h")
 #include "org/allbinary/layer/event/LayerManagerEventListenerInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

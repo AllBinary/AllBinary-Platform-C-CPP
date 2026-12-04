@@ -67,7 +67,7 @@ class NullUtil;
         
 class RaceTrackData
             : public virtual Object
-         {
+             {
 
     private: Image* tileSetImage;
 

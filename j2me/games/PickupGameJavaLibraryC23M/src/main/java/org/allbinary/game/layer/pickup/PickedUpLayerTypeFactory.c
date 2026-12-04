@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

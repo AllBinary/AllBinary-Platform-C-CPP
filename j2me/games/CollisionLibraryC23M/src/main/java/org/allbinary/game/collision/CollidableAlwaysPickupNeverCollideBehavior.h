@@ -29,7 +29,11 @@ typedef struct CollidableNeverCollideBehavior CollidableNeverCollideBehavior;
 typedef struct CollisionTypeFactory CollisionTypeFactory;
 typedef struct CollisionType CollisionType;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CollidableAlwaysPickupNeverCollideBehavior CollidableAlwaysPickupNeverCollideBehavior;
 struct CollidableAlwaysPickupNeverCollideBehavior {
@@ -89,5 +93,14 @@ void CollidableAlwaysPickupNeverCollideBehavior_staticInit(void);
 void CollidableAlwaysPickupNeverCollideBehavior_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

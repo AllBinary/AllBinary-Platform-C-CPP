@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/button/TouchScreenTypeFactory.h"
+#if __has_include("org/allbinary/input/motion/button/TouchScreenFactory.h")
 #include "org/allbinary/input/motion/button/TouchScreenFactory.h"
+#endif
 
 
 static TouchScreenTypeFactory* TouchScreenTypeFactory_instance;

@@ -5,9 +5,15 @@
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
 #include "org/allbinary/graphics/opengles/OpenGLUtil.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
+#if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageAnimation.h")
 #include "org/allbinary/animation/image/ImageAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageAnimation.h"
+#endif
 
 
 

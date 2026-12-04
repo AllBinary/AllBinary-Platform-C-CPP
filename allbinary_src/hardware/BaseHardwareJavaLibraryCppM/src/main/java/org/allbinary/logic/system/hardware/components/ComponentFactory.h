@@ -67,7 +67,7 @@ class Component;
         
 class ComponentFactory
             : public virtual Object
-         {
+             {
 
     private: static ComponentFactory* instance_owner();
     private: static ComponentFactory* instance;

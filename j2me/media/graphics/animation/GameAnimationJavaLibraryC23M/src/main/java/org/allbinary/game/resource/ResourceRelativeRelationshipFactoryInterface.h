@@ -28,7 +28,11 @@
 typedef struct GameFeatureControlledInterface GameFeatureControlledInterface;
 typedef struct RelativeRelationship RelativeRelationship;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/configuration/feature/GameFeatureControlledInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ResourceRelativeRelationshipFactoryInterface ResourceRelativeRelationshipFactoryInterface;
 struct ResourceRelativeRelationshipFactoryInterface {
@@ -51,8 +55,17 @@ static inline void ResourceRelativeRelationshipFactoryInterface_addResourceRelat
 #define ResourceRelativeRelationshipFactoryInterface_isLoadingLevel GameFeatureControlledInterface_isLoadingLevel
 
 
+#endif // ORG_ALLBINARY_GAME_RESOURCE_RESOURCERELATIVERELATIONSHIPFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_RESOURCE_RESOURCERELATIVERELATIONSHIPFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_RESOURCE_RESOURCERELATIVERELATIONSHIPFACTORYINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/configuration/feature/GameFeatureControlledInterface.h"
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_RESOURCE_RESOURCERELATIVERELATIONSHIPFACTORYINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_RESOURCE_RESOURCERELATIVERELATIONSHIPFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

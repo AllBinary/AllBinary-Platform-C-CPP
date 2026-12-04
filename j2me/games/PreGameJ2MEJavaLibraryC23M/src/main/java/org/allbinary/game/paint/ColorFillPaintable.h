@@ -29,7 +29,11 @@ typedef struct ColorFillBasePaintable ColorFillBasePaintable;
 typedef struct Graphics Graphics;
 typedef struct BasicColor BasicColor;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ColorFillPaintable ColorFillPaintable;
 struct ColorFillPaintable {
@@ -68,9 +72,18 @@ void ColorFillPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ColorFillPaintable_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_PAINT_COLORFILLPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PAINT_COLORFILLPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PAINT_COLORFILLPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+
 #if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_PAINT_COLORFILLPAINTABLE_H
+#endif // ORG_ALLBINARY_GAME_PAINT_COLORFILLPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

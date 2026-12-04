@@ -29,6 +29,10 @@ typedef struct CollidableBaseBehavior CollidableBaseBehavior;
 typedef struct CollidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface;
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct LayerManager LayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryCollisionManager AllBinaryCollisionManager;
 struct AllBinaryCollisionManager {
@@ -52,5 +56,13 @@ void AllBinaryCollisionManager_staticInit(void);
 void AllBinaryCollisionManager_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_COLLISION_LAYER_ALLBINARYCOLLISIONMANAGER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_LAYER_ALLBINARYCOLLISIONMANAGER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_LAYER_ALLBINARYCOLLISIONMANAGER_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_LAYER_ALLBINARYCOLLISIONMANAGER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

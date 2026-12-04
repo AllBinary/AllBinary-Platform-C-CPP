@@ -29,6 +29,10 @@ typedef struct TerrainEventFactory TerrainEventFactory;
 typedef struct TerrainEvent TerrainEvent;
 typedef struct BasicTerrainInfo BasicTerrainInfo;
 typedef struct AllBinaryEventCircularPool AllBinaryEventCircularPool;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TerrainEventCircularStaticPool TerrainEventCircularStaticPool;
 struct TerrainEventCircularStaticPool {
@@ -49,9 +53,17 @@ void TerrainEventCircularStaticPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TerrainEventCircularStaticPool_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTCIRCULARSTATICPOOL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTCIRCULARSTATICPOOL_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/logic/util/event/AllBinaryEventCircularPool.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTCIRCULARSTATICPOOL_H
+#endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

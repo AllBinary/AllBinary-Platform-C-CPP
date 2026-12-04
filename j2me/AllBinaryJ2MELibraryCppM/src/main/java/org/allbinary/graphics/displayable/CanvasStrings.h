@@ -61,7 +61,7 @@ class BasicArrayListUtil;
         
 class CanvasStrings
             : public virtual Object
-         {
+             {
 
     private: static CanvasStrings* instance_owner();
     private: static CanvasStrings* instance;

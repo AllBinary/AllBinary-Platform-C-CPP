@@ -59,7 +59,7 @@
         
 class CommonStateStrings
             : public virtual Object
-         {
+             {
 
     private: static CommonStateStrings* instance_owner();
     private: static CommonStateStrings* instance;

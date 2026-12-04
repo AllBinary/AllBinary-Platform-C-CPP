@@ -15,7 +15,9 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/EnumerationUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

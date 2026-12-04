@@ -59,7 +59,7 @@
         
 class SimpleWeaponProperties
             : public virtual Object
-         {
+             {
 
 
             

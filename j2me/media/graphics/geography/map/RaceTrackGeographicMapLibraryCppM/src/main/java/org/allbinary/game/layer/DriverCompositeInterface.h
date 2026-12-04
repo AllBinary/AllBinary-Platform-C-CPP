@@ -62,7 +62,7 @@ class Driver;
         
 class DriverCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Driver* getDriver() = 0;
 

@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#if __has_include("org/allbinary/game/configuration/feature/GameFeature.h")
 #include "org/allbinary/game/configuration/feature/GameFeature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
 #include "org/allbinary/game/configuration/feature/Feature.h"
+#endif
 
 
 static GameFeatureFactory* GameFeatureFactory_instance;

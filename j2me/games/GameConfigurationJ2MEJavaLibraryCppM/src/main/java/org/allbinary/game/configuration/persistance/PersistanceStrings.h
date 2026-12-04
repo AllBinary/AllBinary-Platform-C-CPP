@@ -59,7 +59,7 @@
         
 class PersistanceStrings
             : public virtual Object
-         {
+             {
 
     private: static PersistanceStrings* instance_owner();
     private: static PersistanceStrings* instance;

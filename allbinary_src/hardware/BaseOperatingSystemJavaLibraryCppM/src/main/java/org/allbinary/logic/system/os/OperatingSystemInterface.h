@@ -58,7 +58,7 @@ class CharacterSet;
         
 class OperatingSystemInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::string getName() = 0;
 

@@ -5,8 +5,12 @@
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/image/ImageArrayAnimation.h")
 #include "org/allbinary/animation/image/ImageArrayAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayAnimation.h"
+#endif
 
 
 

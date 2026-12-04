@@ -62,7 +62,7 @@ class BasicArrayListD;
         
 class AllBinarySensorManager
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

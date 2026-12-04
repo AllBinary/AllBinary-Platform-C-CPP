@@ -61,7 +61,7 @@ class AllBinaryLayer;
         
 class CollisionHelper
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: AllBinaryLayer* sourceLayerInterface;
 

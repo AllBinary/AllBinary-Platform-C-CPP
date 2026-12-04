@@ -131,7 +131,7 @@ this->setInitialized(true);
     BasicArrayList* list = this->getResourceRelativeRelationshipList(resource);;
     
 
-                        if(list == this->basicArrayListUtil->getImmutableInstance())
+                        if((dynamic_cast<const void*>(list) == dynamic_cast<const void*>(this->basicArrayListUtil->getImmutableInstance())))
                         
                                     {
                                     list= new BasicArrayListD();

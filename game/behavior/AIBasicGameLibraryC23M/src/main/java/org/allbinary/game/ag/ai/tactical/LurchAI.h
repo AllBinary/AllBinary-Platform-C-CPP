@@ -31,7 +31,11 @@ typedef struct GameInput GameInput;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/BasicAI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LurchAI LurchAI;
 struct LurchAI {
@@ -88,5 +92,14 @@ void LurchAI_staticInit(void);
 void LurchAI_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_AI_TACTICAL_LURCHAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_TACTICAL_LURCHAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_TACTICAL_LURCHAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/BasicAI.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_TACTICAL_LURCHAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

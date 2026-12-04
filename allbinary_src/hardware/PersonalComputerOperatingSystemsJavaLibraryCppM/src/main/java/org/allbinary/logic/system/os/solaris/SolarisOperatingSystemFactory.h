@@ -74,7 +74,7 @@ class SolarisOS;
         
 class SolarisOperatingSystemFactory
             : public virtual Object
-         {
+             {
 
     private: static SolarisOperatingSystemFactory* instance_owner();
     private: static SolarisOperatingSystemFactory* instance;

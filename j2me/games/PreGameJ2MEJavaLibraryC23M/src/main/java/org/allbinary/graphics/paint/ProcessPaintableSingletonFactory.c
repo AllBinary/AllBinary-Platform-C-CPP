@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/paint/ProcessPaintableSingletonFactory.h"
+#if __has_include("org/allbinary/graphics/paint/ProcessPaintable.h")
 #include "org/allbinary/graphics/paint/ProcessPaintable.h"
+#endif
 
 
 static ProcessPaintable* ProcessPaintableSingletonFactory_SINGLETON;

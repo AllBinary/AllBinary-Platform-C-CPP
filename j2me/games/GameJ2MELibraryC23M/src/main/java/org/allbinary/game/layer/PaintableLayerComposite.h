@@ -29,7 +29,11 @@ typedef struct Graphics Graphics;
 typedef struct Paintable Paintable;
 typedef struct PaintableInterface PaintableInterface;
 typedef struct Layer Layer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/Paintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PaintableLayerComposite PaintableLayerComposite;
 struct PaintableLayerComposite {
@@ -55,9 +59,18 @@ void PaintableLayerComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PaintableLayerComposite_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PAINTABLELAYERCOMPOSITE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PAINTABLELAYERCOMPOSITE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PAINTABLELAYERCOMPOSITE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/Paintable.h"
+
 #if __has_include("org/allbinary/layer/Layer.h")
 #include "org/allbinary/layer/Layer.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_LAYER_PAINTABLELAYERCOMPOSITE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_PAINTABLELAYERCOMPOSITE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

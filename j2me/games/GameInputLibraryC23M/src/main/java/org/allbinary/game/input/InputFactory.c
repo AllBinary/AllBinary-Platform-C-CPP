@@ -5,7 +5,9 @@
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CryptInterface CryptInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoCrypt NoCrypt;
 struct NoCrypt {
@@ -46,5 +50,14 @@ void NoCrypt_staticInit(void);
 void NoCrypt_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_NOCRYPT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_NOCRYPT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_NOCRYPT_H_AFTER_STRUCT
+
+#include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_NOCRYPT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

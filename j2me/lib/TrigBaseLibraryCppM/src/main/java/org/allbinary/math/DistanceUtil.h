@@ -60,7 +60,7 @@ class MathUtil;
         
 class DistanceUtil
             : public virtual Object
-         {
+             {
 
     private: static DistanceUtil* instance_owner();
     private: static DistanceUtil* instance;

@@ -31,7 +31,11 @@ typedef struct LayerManagerNoDebug LayerManagerNoDebug;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct LayerManagerEvent LayerManagerEvent;
 typedef struct LayerManagerEventHandler LayerManagerEventHandler;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/LayerManager.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 struct AllBinaryLayerManager {
@@ -88,6 +92,14 @@ void AllBinaryLayerManager_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryLayerManager_register(void);
 
+
+#endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYERMANAGER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_ALLBINARYLAYERMANAGER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_ALLBINARYLAYERMANAGER_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/LayerManager.h"
+
 #if __has_include("org/allbinary/layer/event/LayerManagerEvent.h")
 #include "org/allbinary/layer/event/LayerManagerEvent.h"
 #endif
@@ -99,4 +111,5 @@ void AllBinaryLayerManager_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYERMANAGER_H
+#endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYERMANAGER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -46,9 +46,13 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct Movement Movement;
 typedef struct ViewPositionBase ViewPositionBase;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
 #include "org/allbinary/game/tick/TickableInterface.h"
 // #include "org/allbinary/view/ViewPosition.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WeaponLayer WeaponLayer;
 struct WeaponLayer {
@@ -457,6 +461,16 @@ void WeaponLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void WeaponLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
+#include "org/allbinary/game/tick/TickableInterface.h"
+// #include "org/allbinary/view/ViewPosition.h"
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -489,4 +503,5 @@ void WeaponLayer_register(void);
 #include "org/allbinary/physics/movement/Movement.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

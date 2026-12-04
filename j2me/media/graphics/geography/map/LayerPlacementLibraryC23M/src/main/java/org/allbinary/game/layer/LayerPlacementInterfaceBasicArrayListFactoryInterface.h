@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LayerPlacementInterfaceBasicArrayListFactoryInterface LayerPlacementInterfaceBasicArrayListFactoryInterface;
 struct LayerPlacementInterfaceBasicArrayListFactoryInterface {
@@ -45,8 +49,16 @@ static inline int32_t* LayerPlacementInterfaceBasicArrayListFactoryInterface_get
 }
 
 
+#endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACEMENTINTERFACEBASICARRAYLISTFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_LAYERPLACEMENTINTERFACEBASICARRAYLISTFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_LAYERPLACEMENTINTERFACEBASICARRAYLISTFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACEMENTINTERFACEBASICARRAYLISTFACTORYINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACEMENTINTERFACEBASICARRAYLISTFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

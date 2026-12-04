@@ -6,7 +6,9 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h")
 #include "org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif

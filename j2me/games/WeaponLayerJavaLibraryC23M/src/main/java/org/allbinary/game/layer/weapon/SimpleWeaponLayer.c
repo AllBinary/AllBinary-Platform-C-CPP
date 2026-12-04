@@ -8,8 +8,12 @@
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/physics/movement/Movement.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
 #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h")
 #include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
+#endif
 #if __has_include("org/allbinary/game/layer/weapon/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/weapon/ProceduralAnimationInterfaceFactoryInterface.h"
 #endif
@@ -36,6 +40,9 @@
 #endif
 #if __has_include("org/allbinary/view/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/view/ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"

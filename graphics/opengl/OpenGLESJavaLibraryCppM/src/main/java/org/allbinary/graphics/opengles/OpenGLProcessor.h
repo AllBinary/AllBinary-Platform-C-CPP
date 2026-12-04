@@ -48,7 +48,7 @@ class CommonStrings;
         
 class OpenGLProcessor
             : public virtual Object
-         {
+             {
 
 
             

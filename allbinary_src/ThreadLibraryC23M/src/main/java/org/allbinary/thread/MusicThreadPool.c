@@ -2,7 +2,9 @@
 #include "org/allbinary/thread/MusicThreadPool.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/thread/ThreadPool.h")
 #include "org/allbinary/thread/ThreadPool.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

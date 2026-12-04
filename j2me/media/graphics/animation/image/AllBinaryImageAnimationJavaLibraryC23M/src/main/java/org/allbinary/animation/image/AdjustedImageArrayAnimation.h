@@ -29,7 +29,11 @@ typedef struct ImageArrayAnimation ImageArrayAnimation;
 typedef struct Graphics Graphics;
 typedef struct Image Image;
 typedef struct AnimationBehavior AnimationBehavior;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/ImageArrayAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AdjustedImageArrayAnimation AdjustedImageArrayAnimation;
 struct AdjustedImageArrayAnimation {
@@ -176,5 +180,14 @@ void AdjustedImageArrayAnimation_staticInit(void);
 void AdjustedImageArrayAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/ImageArrayAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

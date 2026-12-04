@@ -70,7 +70,7 @@ class AnimationFrameToImageUtil;
         
 class IndexedAnimationToImageArrayUtil
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

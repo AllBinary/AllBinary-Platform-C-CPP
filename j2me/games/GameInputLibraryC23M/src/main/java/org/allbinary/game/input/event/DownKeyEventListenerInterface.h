@@ -27,8 +27,12 @@
 #include "allbinary_java.h"
 typedef struct GameKeyEvent GameKeyEvent;
 typedef struct EventListenerInterface EventListenerInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DownKeyEventListenerInterface DownKeyEventListenerInterface;
 struct DownKeyEventListenerInterface {
@@ -49,5 +53,15 @@ static inline void DownKeyEventListenerInterface_onDownKey(void* this, int32_t k
 #define DownKeyEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_EVENT_DOWNKEYEVENTLISTENERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_EVENT_DOWNKEYEVENTLISTENERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_EVENT_DOWNKEYEVENTLISTENERINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#include "java/lang/Integer.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_EVENT_DOWNKEYEVENTLISTENERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

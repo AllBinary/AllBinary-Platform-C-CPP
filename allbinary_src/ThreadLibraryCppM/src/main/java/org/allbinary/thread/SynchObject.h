@@ -59,7 +59,7 @@
         
 class SynchObject
             : public virtual Object
-         {
+             {
 
 
             

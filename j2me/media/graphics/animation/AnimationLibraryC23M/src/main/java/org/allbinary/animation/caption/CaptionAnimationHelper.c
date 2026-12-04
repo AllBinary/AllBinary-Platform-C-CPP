@@ -9,8 +9,12 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/animation/caption/CaptionAnimationHelperBase.h")
 #include "org/allbinary/animation/caption/CaptionAnimationHelperBase.h"
+#endif
+#if __has_include("org/allbinary/animation/caption/CaptionAnimation.h")
 #include "org/allbinary/animation/caption/CaptionAnimation.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -40,6 +44,9 @@
 #endif
 #if __has_include("org/allbinary/logic/string/GameTickTimeDelayHelper.h")
 #include "org/allbinary/logic/string/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"

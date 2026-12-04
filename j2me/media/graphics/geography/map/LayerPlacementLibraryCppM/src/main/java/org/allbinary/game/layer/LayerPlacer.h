@@ -85,7 +85,7 @@ class LayerPlacementTypeFactory;
         
 class LayerPlacer
             : public virtual Object
-         {
+             {
 
     private: EnumerationUtil* enumerationUtil;
 

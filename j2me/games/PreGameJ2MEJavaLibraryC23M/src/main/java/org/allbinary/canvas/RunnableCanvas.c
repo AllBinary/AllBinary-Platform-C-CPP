@@ -14,8 +14,12 @@
 #include "org/allbinary/thread/ThreadObjectUtil.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/canvas/Processor.h")
 #include "org/allbinary/canvas/Processor.h"
+#endif
+#if __has_include("org/allbinary/canvas/RunnableCanvasRefreshHelper.h")
 #include "org/allbinary/canvas/RunnableCanvasRefreshHelper.h"
+#endif
 #if __has_include("org/allbinary/canvas/GameRunnable.h")
 #include "org/allbinary/canvas/GameRunnable.h"
 #endif
@@ -66,6 +70,9 @@
 #endif
 #if __has_include("org/allbinary/util/GameRunnable.h")
 #include "org/allbinary/util/GameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameRunnable.h")
+#include "org/allbinary/game/displayable/canvas/GameRunnable.h"
 #endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"

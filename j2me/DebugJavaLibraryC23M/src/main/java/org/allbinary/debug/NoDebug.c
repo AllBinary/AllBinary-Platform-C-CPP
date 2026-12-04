@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/debug/NoDebug.h"
+#if __has_include("org/allbinary/debug/DebugInterface.h")
 #include "org/allbinary/debug/DebugInterface.h"
+#endif
 
 
 static DebugInterface* NoDebug_SINGLETON;

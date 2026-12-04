@@ -61,7 +61,7 @@
         
 class GDResources
             : public virtual Object
-         {
+             {
 
     private: static GDResources* instance_owner();
     private: static GDResources* instance;

@@ -7,8 +7,12 @@
 #include "org/allbinary/graphics/color/BasicColorUtil.h"
 #include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
+#if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
 #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/sprite/AdjustedSpriteIndexedAnimation.h")
 #include "org/allbinary/animation/image/sprite/AdjustedSpriteIndexedAnimation.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorUtil.h")
 #include "org/allbinary/graphics/color/BasicColorUtil.h"
 #endif

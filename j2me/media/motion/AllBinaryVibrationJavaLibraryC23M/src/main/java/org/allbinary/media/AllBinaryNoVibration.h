@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AllBinaryVibrationME AllBinaryVibrationME;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/AllBinaryVibrationME.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryNoVibration AllBinaryNoVibration;
 struct AllBinaryNoVibration {
@@ -45,5 +49,14 @@ void AllBinaryNoVibration_staticInit(void);
 void AllBinaryNoVibration_register(void);
 
 
-
 #endif // ORG_ALLBINARY_MEDIA_ALLBINARYNOVIBRATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_ALLBINARYNOVIBRATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_ALLBINARYNOVIBRATION_H_AFTER_STRUCT
+
+#include "org/allbinary/media/AllBinaryVibrationME.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_ALLBINARYNOVIBRATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

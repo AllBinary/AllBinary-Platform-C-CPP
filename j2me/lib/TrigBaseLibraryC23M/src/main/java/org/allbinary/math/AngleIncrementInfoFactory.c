@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/math/AngleIncrementInfoFactory.h"
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
 #include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
+#endif
 
 
 static AngleIncrementInfoFactory* AngleIncrementInfoFactory_instance;

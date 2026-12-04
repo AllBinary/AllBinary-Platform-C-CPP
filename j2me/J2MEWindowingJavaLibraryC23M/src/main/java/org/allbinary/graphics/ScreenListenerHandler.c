@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/ScreenListenerHandler.h"
+#if __has_include("org/allbinary/graphics/ScreenEmptyListener.h")
 #include "org/allbinary/graphics/ScreenEmptyListener.h"
+#endif
+#if __has_include("org/allbinary/graphics/ScreenListenerInterface.h")
 #include "org/allbinary/graphics/ScreenListenerInterface.h"
+#endif
 
 
 static ScreenListenerHandler* ScreenListenerHandler_instance;

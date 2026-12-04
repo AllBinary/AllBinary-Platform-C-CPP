@@ -65,7 +65,7 @@ class RTSFormInput;
         
 class NullRTSFormInputFactory
             : public virtual Object
-         {
+             {
 
     private: static RTSFormInput* SINGLETON_owner();
     private: static RTSFormInput* SINGLETON;

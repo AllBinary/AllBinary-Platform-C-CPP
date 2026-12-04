@@ -5,8 +5,12 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/input/PCKeyFactory.h")
 #include "org/allbinary/game/input/PCKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

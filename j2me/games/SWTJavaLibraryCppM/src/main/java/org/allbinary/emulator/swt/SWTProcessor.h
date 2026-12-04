@@ -63,7 +63,7 @@ class EclipseDisplay;
         
 class SWTProcessor
             : public virtual Object
-         {
+             {
 
     private: static SWTProcessor* instance_owner();
     private: static SWTProcessor* instance;

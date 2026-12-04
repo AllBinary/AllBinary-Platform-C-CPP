@@ -47,7 +47,7 @@ class MIDlet;
         
 class EmulatorViewInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setMidlet(MIDlet* midlet) = 0;
 

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thread/ABRunnable.h"
+#if __has_include("org/allbinary/thread/RunnableInterface.h")
 #include "org/allbinary/thread/RunnableInterface.h"
+#endif
 
 
 

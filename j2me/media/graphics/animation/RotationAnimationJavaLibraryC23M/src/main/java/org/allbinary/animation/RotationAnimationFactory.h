@@ -34,8 +34,12 @@ typedef struct GameConfigurationCentral GameConfigurationCentral;
 typedef struct AngleFactory AngleFactory;
 typedef struct AngleInfo AngleInfo;
 typedef struct ScaleProperties ScaleProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RotationAnimationFactory RotationAnimationFactory;
 struct RotationAnimationFactory {
@@ -65,5 +69,15 @@ void RotationAnimationFactory_staticInit(void);
 void RotationAnimationFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

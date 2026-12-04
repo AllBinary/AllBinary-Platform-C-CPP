@@ -57,7 +57,7 @@
         
 class RTSInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool isSelfUpgradeable() = 0;
 

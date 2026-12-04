@@ -60,7 +60,7 @@ class JsType;
         
 class CommonPhoneStrings
             : public virtual Object
-         {
+             {
 
     private: static CommonPhoneStrings* instance_owner();
     private: static CommonPhoneStrings* instance;

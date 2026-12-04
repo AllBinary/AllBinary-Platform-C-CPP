@@ -33,8 +33,12 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct BasicDecimal BasicDecimal;
 typedef struct AxisMathVectorUtil AxisMathVectorUtil;
 typedef struct AngleFactory AngleFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface.h"
 #include "org/allbinary/physics/movement/Movement.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicConstantVelocityMovement BasicConstantVelocityMovement;
 struct BasicConstantVelocityMovement {
@@ -74,6 +78,15 @@ void BasicConstantVelocityMovement_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicConstantVelocityMovement_register(void);
 
+
+#endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_BASICCONSTANTVELOCITYMOVEMENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_PHYSICS_MOVEMENT_BASICCONSTANTVELOCITYMOVEMENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_PHYSICS_MOVEMENT_BASICCONSTANTVELOCITYMOVEMENT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/physics/velocity/VelocityInterfaceCompositeInterface.h"
+#include "org/allbinary/physics/movement/Movement.h"
+
 #if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
 #include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
 #endif
@@ -91,4 +104,5 @@ void BasicConstantVelocityMovement_register(void);
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 
-#endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_BASICCONSTANTVELOCITYMOVEMENT_H
+#endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_BASICCONSTANTVELOCITYMOVEMENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

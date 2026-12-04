@@ -29,10 +29,14 @@ typedef struct NamedInterface NamedInterface;
 typedef struct PositionInterface PositionInterface;
 typedef struct GroupInterfaceCompositeInterface GroupInterfaceCompositeInterface;
 typedef struct PaintableInterface PaintableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/identification/GroupInterfaceCompositeInterface.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
 #include "org/allbinary/layer/NamedInterface.h"
 #include "org/allbinary/layer/PositionInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LayerInterface LayerInterface;
 struct LayerInterface {
@@ -137,5 +141,17 @@ static inline int32_t LayerInterface_getType(void* this) {
 #define LayerInterface_setPosition PositionInterface_setPosition
 
 
-
 #endif // ORG_ALLBINARY_LAYER_LAYERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_LAYERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_LAYERINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/identification/GroupInterfaceCompositeInterface.h"
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+#include "org/allbinary/layer/NamedInterface.h"
+#include "org/allbinary/layer/PositionInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LAYER_LAYERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

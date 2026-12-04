@@ -61,7 +61,7 @@ class Graphics;
         
 class TestInputExample
             : public virtual Object
-        , public virtual TestInputInterface {
+            , public virtual TestInputInterface {
 
 
             

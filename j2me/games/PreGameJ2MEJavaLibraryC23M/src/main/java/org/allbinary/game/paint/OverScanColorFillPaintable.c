@@ -2,7 +2,9 @@
 #include "org/allbinary/game/paint/OverScanColorFillPaintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/game/paint/ColorFillPaintable.h")
 #include "org/allbinary/game/paint/ColorFillPaintable.h"
+#endif
 
 
 

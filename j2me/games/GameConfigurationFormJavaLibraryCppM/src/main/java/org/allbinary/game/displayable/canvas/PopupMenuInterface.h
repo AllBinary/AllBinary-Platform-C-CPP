@@ -59,7 +59,7 @@
         
 class PopupMenuInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

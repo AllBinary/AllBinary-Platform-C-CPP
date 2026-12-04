@@ -3,9 +3,15 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
 #include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfoFactory.h")
 #include "org/allbinary/math/AngleIncrementInfoFactory.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
+#endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif

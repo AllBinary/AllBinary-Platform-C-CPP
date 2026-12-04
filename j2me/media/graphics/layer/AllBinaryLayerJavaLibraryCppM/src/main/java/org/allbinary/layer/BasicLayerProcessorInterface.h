@@ -64,7 +64,7 @@ class AllBinaryLayerManager;
         
 class BasicLayerProcessorInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

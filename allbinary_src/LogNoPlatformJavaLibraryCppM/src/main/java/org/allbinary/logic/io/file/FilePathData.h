@@ -60,7 +60,7 @@
         
 class FilePathData
             : public virtual Object
-         {
+             {
 
     private: static FilePathData* instance_owner();
     private: static FilePathData* instance;

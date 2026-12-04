@@ -73,7 +73,7 @@ class CommonStrings;
         //J2SE - J2ME
 class ResourceUtil
             : public virtual Object
-         {
+             {
 
     private: static Object* classLoader;
 

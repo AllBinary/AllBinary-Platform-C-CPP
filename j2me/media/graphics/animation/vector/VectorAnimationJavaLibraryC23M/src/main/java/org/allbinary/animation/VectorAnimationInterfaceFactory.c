@@ -3,10 +3,18 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimation.h")
 #include "org/allbinary/animation/VectorAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

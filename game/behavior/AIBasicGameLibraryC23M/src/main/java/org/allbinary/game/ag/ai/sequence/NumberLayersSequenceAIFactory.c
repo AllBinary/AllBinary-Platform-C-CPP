@@ -3,7 +3,9 @@
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #include "org/allbinary/game/input/GameInput.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/ag/ai/sequence/NumberLayersSequenceAI.h")
 #include "org/allbinary/game/ag/ai/sequence/NumberLayersSequenceAI.h"
+#endif
 
 
 

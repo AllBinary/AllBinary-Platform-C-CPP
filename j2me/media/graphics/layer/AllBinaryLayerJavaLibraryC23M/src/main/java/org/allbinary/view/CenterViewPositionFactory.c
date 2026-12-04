@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/view/CenterViewPositionFactory.h"
+#if __has_include("org/allbinary/view/CenterStaticViewPositionFactory.h")
 #include "org/allbinary/view/CenterStaticViewPositionFactory.h"
+#endif
 
 
 

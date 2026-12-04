@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/J2MEKeyFactory.h"
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#endif
 
 
 static J2MEKeyFactory* J2MEKeyFactory_instance;

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/midlet/LicensedDemoSetupFactory.h"
+#if __has_include("org/allbinary/game/midlet/DemoSetup.h")
 #include "org/allbinary/game/midlet/DemoSetup.h"
+#endif
 
 
 

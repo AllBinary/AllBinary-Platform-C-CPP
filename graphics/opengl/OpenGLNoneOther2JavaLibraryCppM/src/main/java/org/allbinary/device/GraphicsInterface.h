@@ -59,7 +59,7 @@ class FontDebugBase;
         
 class GraphicsInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setFontDebug(Font* font, FontDebugBase* fontDebug) = 0;
 

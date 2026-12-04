@@ -4,8 +4,12 @@
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/RotationAnimation.h"
+#if __has_include("org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h")
 #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/AutoCompoundRotationAnimation.h")
 #include "org/allbinary/animation/compound/AutoCompoundRotationAnimation.h"
+#endif
 
 
 
@@ -49,7 +53,7 @@ Animation** AutoCompoundRotationAnimationInterfaceFactory_createArray(AutoCompou
 }
 
 
-Animation* AutoCompoundRotationAnimationInterfaceFactory_createAnimation(AutoCompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray) {
+Animation* (AutoCompoundRotationAnimationInterfaceFactory_createAnimation)(AutoCompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray) {
         return AutoCompoundRotationAnimation_new(((RotationAnimation**) animationInterfaceArray), AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
 }
 

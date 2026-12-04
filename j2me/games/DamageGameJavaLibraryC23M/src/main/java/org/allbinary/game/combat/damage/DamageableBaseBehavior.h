@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct DamageableInterface DamageableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/combat/damage/DamageableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DamageableBaseBehavior DamageableBaseBehavior;
 struct DamageableBaseBehavior {
@@ -50,5 +54,14 @@ void DamageableBaseBehavior_staticInit(void);
 void DamageableBaseBehavior_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEBASEBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEBASEBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEBASEBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/combat/damage/DamageableInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEBASEBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

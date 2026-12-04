@@ -45,7 +45,7 @@
         
 class OpenGLThreadUtil
             : public virtual Object
-         {
+             {
 
     private: static OpenGLThreadUtil* instance_owner();
     private: static OpenGLThreadUtil* instance;

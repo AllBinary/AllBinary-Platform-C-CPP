@@ -29,6 +29,10 @@ typedef struct ArtificialIntelligenceInterface ArtificialIntelligenceInterface;
 typedef struct GameInput GameInput;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ArtificialIntelligenceInterfaceFactoryInterface ArtificialIntelligenceInterfaceFactoryInterface;
 struct ArtificialIntelligenceInterfaceFactoryInterface {
@@ -43,8 +47,16 @@ static inline ArtificialIntelligenceInterface* ArtificialIntelligenceInterfaceFa
 }
 
 
+#endif // ORG_ALLBINARY_GAME_AI_ARTIFICIALINTELLIGENCEINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AI_ARTIFICIALINTELLIGENCEINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AI_ARTIFICIALINTELLIGENCEINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AI_ARTIFICIALINTELLIGENCEINTERFACEFACTORYINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_AI_ARTIFICIALINTELLIGENCEINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

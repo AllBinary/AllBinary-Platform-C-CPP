@@ -3,8 +3,12 @@
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#if __has_include("org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h")
 #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h")
 #include "org/allbinary/animation/compound/SimultaneousCompoundIndexedAnimation.h"
+#endif
 
 
 
@@ -48,7 +52,7 @@ Animation** SimultaneousCompoundIndexedAnimationInterfaceFactory_createArray(Sim
 }
 
 
-Animation* SimultaneousCompoundIndexedAnimationInterfaceFactory_createAnimation(SimultaneousCompoundIndexedAnimationInterfaceFactory* this, Animation** animationArray) {
+Animation* (SimultaneousCompoundIndexedAnimationInterfaceFactory_createAnimation)(SimultaneousCompoundIndexedAnimationInterfaceFactory* this, Animation** animationArray) {
         return SimultaneousCompoundIndexedAnimation_new(animationArray, AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
 }
 

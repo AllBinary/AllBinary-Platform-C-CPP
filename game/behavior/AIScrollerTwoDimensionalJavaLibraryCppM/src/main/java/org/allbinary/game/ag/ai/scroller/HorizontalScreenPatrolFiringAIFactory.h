@@ -71,7 +71,7 @@ class HorizontalScreenPatrolAI;
         
 class HorizontalScreenPatrolFiringAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

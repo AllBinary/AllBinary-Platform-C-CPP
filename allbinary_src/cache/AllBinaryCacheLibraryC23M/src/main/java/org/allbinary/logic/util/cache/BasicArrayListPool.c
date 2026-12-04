@@ -1,10 +1,18 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/cache/BasicArrayListPool.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/logic/util/cache/AbstractArrayListPool.h")
 #include "org/allbinary/logic/util/cache/AbstractArrayListPool.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/BasicArrayListCacheable.h")
 #include "org/allbinary/logic/util/cache/BasicArrayListCacheable.h"
+#endif
 
 
 

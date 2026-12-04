@@ -30,6 +30,10 @@ typedef struct DisplayChangeEventListener DisplayChangeEventListener;
 typedef struct BasicEventHandler BasicEventHandler;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameLevelDisplayChangeEventListenersFactory GameLevelDisplayChangeEventListenersFactory;
 struct GameLevelDisplayChangeEventListenersFactory {
@@ -50,9 +54,17 @@ void GameLevelDisplayChangeEventListenersFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameLevelDisplayChangeEventListenersFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_GAMELEVELDISPLAYCHANGEEVENTLISTENERSFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_GAMELEVELDISPLAYCHANGEEVENTLISTENERSFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_GAMELEVELDISPLAYCHANGEEVENTLISTENERSFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_GAMELEVELDISPLAYCHANGEEVENTLISTENERSFACTORY_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_GAMELEVELDISPLAYCHANGEEVENTLISTENERSFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -26,9 +26,13 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicArrayListS BasicArrayListS;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 #include "org/allbinary/util/BasicArrayListS.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicArrayListD BasicArrayListD;
 struct BasicArrayListD {
@@ -113,5 +117,16 @@ void BasicArrayListD_staticInit(void);
 void BasicArrayListD_register(void);
 
 
-
 #endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTD_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_UTIL_BASICARRAYLISTD_H_AFTER_STRUCT
+#define ORG_ALLBINARY_UTIL_BASICARRAYLISTD_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsConstructor.h"
+#include "org/allbinary/util/BasicArrayListS.h"
+
+
+
+#endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTD_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -3,8 +3,12 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/util/ArrayUtil.h")
 #include "org/allbinary/util/ArrayUtil.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListS.h")
 #include "org/allbinary/util/BasicArrayListS.h"
+#endif
 #if __has_include("org/allbinary/string/CommonLabels.h")
 #include "org/allbinary/string/CommonLabels.h"
 #endif
@@ -43,6 +47,15 @@
 #endif
 #if __has_include("jsinterop/annotations/Any.h")
 #include "jsinterop/annotations/Any.h"
+#endif
+#if __has_include("java/util/Any.h")
+#include "java/util/Any.h"
+#elif __has_include("java/io/Any.h")
+#include "java/io/Any.h"
+#elif __has_include("java/lang/reflect/Any.h")
+#include "java/lang/reflect/Any.h"
+#elif __has_include("java/net/Any.h")
+#include "java/net/Any.h"
 #endif
 
 
@@ -141,14 +154,14 @@ void BasicArrayList_addAt(BasicArrayList* this, int32_t index, void* element) {
         }
         BasicArrayList_ensureCapacity(this, this->currentIndex + 1);
         java_array_copy(this->objectArray, index, this->objectArray, index + 1, this->currentIndex - index);
-        this->objectArray[index] = element;
+        this->objectArray[index] = JAVA_BOX(element);
         this->currentIndex++;
 }
 
 
 bool BasicArrayList_add(BasicArrayList* this, void* anyType) {
         BasicArrayList_ensureCapacity(this, this->currentIndex + 1);
-        this->objectArray[this->currentIndex++] = anyType;
+        this->objectArray[this->currentIndex++] = JAVA_BOX(anyType);
         return true;
 }
 
@@ -167,7 +180,7 @@ void* BasicArrayList_removeAt(BasicArrayList* this, int32_t index) {
         if (numMoved > 0) {
             java_array_copy(this->objectArray, index + 1, this->objectArray, index, numMoved);
         }
-        this->objectArray[--this->currentIndex] = nullptr;
+        this->objectArray[--this->currentIndex] = JAVA_BOX(nullptr);
         return JAVA_BOX(oldValue);
 }
 
@@ -180,7 +193,7 @@ bool BasicArrayList_remove(BasicArrayList* this, void* anyType) {
                     if (numMoved > 0) {
                         java_array_copy(this->objectArray, index + 1, this->objectArray, index, numMoved);
                     }
-                    this->objectArray[--this->currentIndex] = nullptr;
+                    this->objectArray[--this->currentIndex] = JAVA_BOX(nullptr);
                     return true;
                 }
             }
@@ -191,7 +204,7 @@ bool BasicArrayList_remove(BasicArrayList* this, void* anyType) {
                     if (numMoved > 0) {
                         java_array_copy(this->objectArray, index + 1, this->objectArray, index, numMoved);
                     }
-                    this->objectArray[--this->currentIndex] = nullptr;
+                    this->objectArray[--this->currentIndex] = JAVA_BOX(nullptr);
                     return true;
                 }
             }
@@ -217,7 +230,7 @@ bool BasicArrayList_addAll2(BasicArrayList* this, BasicArrayList* list) {
         BasicArrayList_ensureCapacity(this, this->currentIndex + list->currentIndex);
         int32_t listSize = list->currentIndex;
         for (int32_t index = 0; index < listSize; index++) {
-            this->objectArray[this->currentIndex++] = list->objectArray[index];
+            this->objectArray[this->currentIndex++] = JAVA_BOX(list->objectArray[index]);
         }
         return true;
 }
@@ -317,14 +330,14 @@ void* BasicArrayList_set(BasicArrayList* this, int32_t index, void* element) {
             java_throw(java_exception_new("IndexOutOfBoundsException", java_string_of(stringBuffer)));
         }
         void* oldValue = this->objectArray[index];
-        this->objectArray[index] = element;
+        this->objectArray[index] = JAVA_BOX(element);
         return JAVA_BOX(oldValue);
 }
 
 
 void BasicArrayList_clear(BasicArrayList* this) {
         for (int32_t i = 0; i < this->currentIndex; i++) {
-            this->objectArray[i] = nullptr;
+            this->objectArray[i] = JAVA_BOX(nullptr);
         }
         this->currentIndex = 0;
 }
@@ -356,7 +369,7 @@ void** BasicArrayList_toArrayType(BasicArrayList* this, void** objectArray) {
         }
         java_array_copy(this->objectArray, 0, objectArray, 0, this->currentIndex);
         if (java_array_length(objectArray) > this->currentIndex) {
-            objectArray[this->currentIndex] = nullptr;
+            objectArray[this->currentIndex] = JAVA_BOX(nullptr);
         }
         return objectArray;
 }

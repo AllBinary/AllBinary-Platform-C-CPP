@@ -61,7 +61,7 @@ class BasicArrayListD;
         
 class LockableFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static LockableFeatureFactory* instance_owner();
     private: static LockableFeatureFactory* instance;

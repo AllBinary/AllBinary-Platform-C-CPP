@@ -79,7 +79,7 @@ class Controllable2;
         //BasicPlayer
 class PlayerComposite
             : public virtual Object
-        , public virtual Controllable, public virtual Player {
+            , public virtual Controllable, public virtual Player {
 
     /*protected*/ public: LogUtil* logUtil;
 

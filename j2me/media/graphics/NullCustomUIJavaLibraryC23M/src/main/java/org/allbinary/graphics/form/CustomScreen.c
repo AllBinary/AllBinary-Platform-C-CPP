@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/CustomScreen.h"
+#if __has_include("org/allbinary/graphics/form/CustomDisplayable.h")
 #include "org/allbinary/graphics/form/CustomDisplayable.h"
+#endif
 
 
 

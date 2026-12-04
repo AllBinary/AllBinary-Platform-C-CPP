@@ -31,8 +31,12 @@ typedef struct GameKeyEventSourceInterface GameKeyEventSourceInterface;
 typedef struct GameKeyEvent GameKeyEvent;
 typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct MotionGestureInput MotionGestureInput;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
 #include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameKeyCompleteMotionGestureInputEvent GameKeyCompleteMotionGestureInputEvent;
 struct GameKeyCompleteMotionGestureInputEvent {
@@ -83,18 +87,28 @@ void GameKeyCompleteMotionGestureInputEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameKeyCompleteMotionGestureInputEvent_register(void);
 
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
-#include "org/allbinary/game/input/event/GameKeyEvent.h"
-#endif
-
-#if __has_include("org/allbinary/game/input/GameKey.h")
-#include "org/allbinary/game/input/GameKey.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
-#include "org/allbinary/game/input/event/GameKeyEvent.h"
-#endif
 
 #endif // ORG_ALLBINARY_GAME_INPUT_MOTION_ACTION_GAMEKEYCOMPLETEMOTIONGESTUREINPUTEVENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MOTION_ACTION_GAMEKEYCOMPLETEMOTIONGESTUREINPUTEVENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MOTION_ACTION_GAMEKEYCOMPLETEMOTIONGESTUREINPUTEVENT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#include "org/allbinary/game/input/GameKeyEventSourceInterface.h"
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
+
+#if __has_include("org/allbinary/game/input/GameKey.h")
+#include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
+#include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MOTION_ACTION_GAMEKEYCOMPLETEMOTIONGESTUREINPUTEVENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

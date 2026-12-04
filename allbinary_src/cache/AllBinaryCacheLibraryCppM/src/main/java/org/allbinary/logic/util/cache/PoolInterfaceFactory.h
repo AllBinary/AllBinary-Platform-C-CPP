@@ -81,7 +81,7 @@ class CachePolicy;
         
 class PoolInterfaceFactory
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -74,7 +74,7 @@ class CommonSeps;
         //Do not use in client code for money related things.
 class MyRandomFactory
             : public virtual Object
-         {
+             {
 
     private: static MyRandomFactory* instance_owner();
     private: static MyRandomFactory* instance;

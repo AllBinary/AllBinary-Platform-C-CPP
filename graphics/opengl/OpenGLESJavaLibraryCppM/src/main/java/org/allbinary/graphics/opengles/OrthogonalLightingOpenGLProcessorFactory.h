@@ -69,7 +69,7 @@ class OpenGLProcessor;
         
 class OrthogonalLightingOpenGLProcessorFactory
             : public virtual Object
-         {
+             {
 
     private: static OrthogonalLightingOpenGLProcessorFactory* instance_owner();
     private: static OrthogonalLightingOpenGLProcessorFactory* instance;

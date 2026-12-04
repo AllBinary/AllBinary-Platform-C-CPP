@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct DebugInterface DebugInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/debug/DebugInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoDebug NoDebug;
 struct NoDebug {
@@ -54,5 +58,14 @@ void NoDebug_staticInit(void);
 void NoDebug_register(void);
 
 
-
 #endif // ORG_ALLBINARY_DEBUG_NODEBUG_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_DEBUG_NODEBUG_H_AFTER_STRUCT
+#define ORG_ALLBINARY_DEBUG_NODEBUG_H_AFTER_STRUCT
+
+#include "org/allbinary/debug/DebugInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_DEBUG_NODEBUG_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -63,7 +63,7 @@ class BasicArrayListUtil;
         
 class DropLayerFactory
             : public virtual Object
-         {
+             {
 
     private: static DropLayerFactory* DROP_LAYER_FACTORY_owner();
     private: static DropLayerFactory* DROP_LAYER_FACTORY;

@@ -59,7 +59,7 @@
         
 class GameType
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

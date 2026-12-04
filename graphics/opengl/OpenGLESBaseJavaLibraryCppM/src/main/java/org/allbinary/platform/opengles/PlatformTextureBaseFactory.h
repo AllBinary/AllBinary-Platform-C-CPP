@@ -62,7 +62,7 @@ class CommonStrings;
         
 class PlatformTextureBaseFactory
             : public virtual Object
-         {
+             {
 
     private: static PlatformTextureBaseFactory* NULL_PLATFORM_TEXTURE_BASE_FACTORY_owner();
     public: static PlatformTextureBaseFactory* NULL_PLATFORM_TEXTURE_BASE_FACTORY;

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/configuration/feature/TouchFeatureFactory.h"
+#if __has_include("org/allbinary/game/configuration/feature/TouchFeature.h")
 #include "org/allbinary/game/configuration/feature/TouchFeature.h"
+#endif
 
 
 static TouchFeatureFactory* TouchFeatureFactory_instance;

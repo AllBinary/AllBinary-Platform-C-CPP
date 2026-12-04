@@ -9,7 +9,9 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h")
 #include "org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

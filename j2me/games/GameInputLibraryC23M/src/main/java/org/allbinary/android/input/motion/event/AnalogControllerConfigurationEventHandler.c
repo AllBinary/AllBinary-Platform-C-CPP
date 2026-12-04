@@ -5,8 +5,12 @@
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventListenerInterface.h")
 #include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h")
 #include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

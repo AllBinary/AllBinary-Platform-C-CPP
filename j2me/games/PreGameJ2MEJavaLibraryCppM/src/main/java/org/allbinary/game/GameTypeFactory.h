@@ -67,7 +67,7 @@ class GameType;
         
 class GameTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static GameTypeFactory* instance_owner();
     private: static GameTypeFactory* instance;

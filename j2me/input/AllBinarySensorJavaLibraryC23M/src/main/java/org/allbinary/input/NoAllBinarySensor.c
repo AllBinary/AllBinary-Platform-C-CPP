@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/NoAllBinarySensor.h"
+#if __has_include("org/allbinary/input/AllBinarySensor.h")
 #include "org/allbinary/input/AllBinarySensor.h"
+#endif
 
 
 static NoAllBinarySensor* NoAllBinarySensor_instance;

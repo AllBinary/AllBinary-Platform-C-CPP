@@ -61,7 +61,7 @@
         
 class NullThread
             : public virtual Object
-         {
+             {
 
     private: static Thread* NULL_THREAD_owner();
     public: static Thread* NULL_THREAD;

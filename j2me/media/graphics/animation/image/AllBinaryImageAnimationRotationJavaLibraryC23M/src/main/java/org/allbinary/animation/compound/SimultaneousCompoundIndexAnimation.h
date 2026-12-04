@@ -30,7 +30,11 @@ typedef struct Graphics Graphics;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct IndexedAnimation IndexedAnimation;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimultaneousCompoundIndexAnimation SimultaneousCompoundIndexAnimation;
 struct SimultaneousCompoundIndexAnimation {
@@ -55,7 +59,7 @@ void SimultaneousCompoundIndexAnimation_previousFrame(SimultaneousCompoundIndexA
 
 void SimultaneousCompoundIndexAnimation_nextFrame(SimultaneousCompoundIndexAnimation* this);
 
-void SimultaneousCompoundIndexAnimation_setSequence(SimultaneousCompoundIndexAnimation* this, int32_t* sequence);
+void (SimultaneousCompoundIndexAnimation_setSequence)(SimultaneousCompoundIndexAnimation* this, int32_t* sequence);
 
 int32_t* SimultaneousCompoundIndexAnimation_getSequence(SimultaneousCompoundIndexAnimation* this);
 
@@ -68,6 +72,7 @@ void SimultaneousCompoundIndexAnimation_set(SimultaneousCompoundIndexAnimation* 
 IndexedAnimation** SimultaneousCompoundIndexAnimation_getAnimationInterfaceArray(SimultaneousCompoundIndexAnimation* this);
 
 void SimultaneousCompoundIndexAnimation_setAnimationInterfaceArray(SimultaneousCompoundIndexAnimation* this, IndexedAnimation** animationInterfaceArray);
+#define SimultaneousCompoundIndexAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (SimultaneousCompoundIndexAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define SimultaneousCompoundIndexAnimation_new2 SimultaneousCompoundIndexAnimation_new
 #define SimultaneousCompoundIndexAnimation_init2 SimultaneousCompoundIndexAnimation_init
 #ifndef SimultaneousCompoundIndexAnimation_getAnimationBehavior
@@ -139,5 +144,14 @@ void SimultaneousCompoundIndexAnimation_staticInit(void);
 void SimultaneousCompoundIndexAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

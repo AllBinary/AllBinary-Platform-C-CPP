@@ -88,7 +88,7 @@ class BasicArrayListD;
         
 class HighScoreNamePersistanceSingleton
             : public virtual Object
-         {
+             {
 
     private: static HighScoreNamePersistanceSingleton* SINGLETON_owner();
     private: static HighScoreNamePersistanceSingleton* SINGLETON;

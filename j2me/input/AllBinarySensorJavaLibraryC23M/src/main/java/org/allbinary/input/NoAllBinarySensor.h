@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AllBinarySensor AllBinarySensor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/AllBinarySensor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoAllBinarySensor NoAllBinarySensor;
 struct NoAllBinarySensor {
@@ -65,5 +69,14 @@ void NoAllBinarySensor_staticInit(void);
 void NoAllBinarySensor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_NOALLBINARYSENSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_NOALLBINARYSENSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_NOALLBINARYSENSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/input/AllBinarySensor.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_NOALLBINARYSENSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

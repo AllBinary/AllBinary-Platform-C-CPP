@@ -2,8 +2,12 @@
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h"
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#endif
 
 
 PickedUpLayerInterfaceFactoryBase* PickedUpLayerInterfaceFactoryBase_NULL_PICKED_UP_LAYER_FACTORY_BASE;

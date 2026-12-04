@@ -29,7 +29,11 @@ typedef struct GLHolder GLHolder;
 typedef struct RatioProcessor RatioProcessor;
 typedef struct Font Font;
 typedef struct MIDlet MIDlet;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Runnable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //SWTWithoutJOGL
 typedef struct SWTJOGLProcessor SWTJOGLProcessor;
@@ -86,9 +90,18 @@ void SWTJOGLProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SWTJOGLProcessor_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_THREED_SWTJOGLPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_THREED_SWTJOGLPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_THREED_SWTJOGLPROCESSOR_H_AFTER_STRUCT
+
+#include "java/lang/Runnable.h"
+
 #if __has_include("org/allbinary/graphics/threed/GLHolder.h")
 #include "org/allbinary/graphics/threed/GLHolder.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_THREED_SWTJOGLPROCESSOR_H
+#endif // ORG_ALLBINARY_GRAPHICS_THREED_SWTJOGLPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

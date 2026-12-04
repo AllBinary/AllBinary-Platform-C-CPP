@@ -57,7 +57,7 @@
         
 class FireWireInterface
             : public virtual Object
-         {
+             {
 
 };
 

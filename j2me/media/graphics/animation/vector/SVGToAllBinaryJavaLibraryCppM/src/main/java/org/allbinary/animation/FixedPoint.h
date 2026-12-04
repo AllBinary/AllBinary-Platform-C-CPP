@@ -45,7 +45,7 @@
         
 class FixedPoint
             : public virtual Object
-         {
+             {
 
     private: static FixedPoint* instance_owner();
     private: static FixedPoint* instance;

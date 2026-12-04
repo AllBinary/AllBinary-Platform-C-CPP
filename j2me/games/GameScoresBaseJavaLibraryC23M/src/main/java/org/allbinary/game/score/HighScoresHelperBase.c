@@ -3,10 +3,18 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/LastFetchHighScoresFactory.h")
 #include "org/allbinary/game/score/LastFetchHighScoresFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/NullHighScoresSingletonFactory.h")
 #include "org/allbinary/game/score/NullHighScoresSingletonFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

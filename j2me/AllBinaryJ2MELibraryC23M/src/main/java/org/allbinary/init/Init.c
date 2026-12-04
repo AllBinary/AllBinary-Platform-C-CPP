@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/init/Init.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/init/InitInterface.h")
 #include "org/allbinary/init/InitInterface.h"
+#endif
 
 
 

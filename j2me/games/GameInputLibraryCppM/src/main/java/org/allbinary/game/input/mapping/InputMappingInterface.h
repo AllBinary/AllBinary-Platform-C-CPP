@@ -61,7 +61,7 @@ class Input;
         
 class InputMappingInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

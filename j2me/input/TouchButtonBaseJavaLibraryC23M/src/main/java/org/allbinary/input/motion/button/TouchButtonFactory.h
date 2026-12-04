@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TouchButtonFactory TouchButtonFactory;
 struct TouchButtonFactory {
@@ -57,12 +61,20 @@ void TouchButtonFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TouchButtonFactory_register(void);
 
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONFACTORY_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

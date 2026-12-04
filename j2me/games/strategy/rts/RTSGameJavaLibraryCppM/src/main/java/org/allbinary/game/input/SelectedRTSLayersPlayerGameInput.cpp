@@ -499,7 +499,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->gameInputStrings-
 this->paintSelectedRTSLayersList= BasicArrayListUtil::getInstance()->getImmutableInstance();
     
 
-                        if(selectedLayer == CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(selectedLayer) == dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     this->deselectAll();
@@ -571,7 +571,7 @@ this->logUtil->putF(JavaString::valueOf((new StringMaker())->append("Preselected
                                     }
                                 
 
-                        if(selectedLayer != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(selectedLayer) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     this->selectedRTSLayersList->add(selectedLayer);

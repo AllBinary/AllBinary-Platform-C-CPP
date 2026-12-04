@@ -64,7 +64,7 @@ class BasicVelocityProperties;
         
 class VelocityBehaviorBase
             : public virtual Object
-         {
+             {
 
 
             

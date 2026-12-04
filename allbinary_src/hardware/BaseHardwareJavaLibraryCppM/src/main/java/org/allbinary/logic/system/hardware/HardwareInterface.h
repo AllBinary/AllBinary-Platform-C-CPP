@@ -61,7 +61,7 @@ template<typename T1, typename T2> class ABHashtable;
         
 class HardwareInterface
             : public virtual Object
-         {
+             {
 
     public: virtual HardwareComponentInterface* getComponent(int32_t index) = 0;
 

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
 
 
 static GameTickTimeDelayHelper* GameTickTimeDelayHelperFactory_instance;

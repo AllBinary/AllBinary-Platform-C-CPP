@@ -28,7 +28,11 @@
 typedef struct PointFactory PointFactory;
 typedef struct Rectangle Rectangle;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FormUtil FormUtil;
 struct FormUtil {
@@ -48,8 +52,17 @@ void FormUtil_staticInit(void);
 void FormUtil_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMUTIL_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/communication/log/LogUtil.h"
+
+
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMUTIL_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

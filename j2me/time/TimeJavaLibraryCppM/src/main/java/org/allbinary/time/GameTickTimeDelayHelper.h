@@ -63,7 +63,7 @@
         
 class GameTickTimeDelayHelper
             : public virtual Object
-         {
+             {
 
     public: int64_t timeDelta= 0;
 

@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct LayerManager LayerManager;
 typedef struct LayerManagerNoDebug LayerManagerNoDebug;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/LayerManager.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OptimizedArtificialIntelligenceLayerManager OptimizedArtificialIntelligenceLayerManager;
 struct OptimizedArtificialIntelligenceLayerManager {
@@ -76,5 +80,14 @@ void OptimizedArtificialIntelligenceLayerManager_staticInit(void);
 void OptimizedArtificialIntelligenceLayerManager_register(void);
 
 
-
 #endif // ORG_ALLBINARY_AI_OPTIMIZEDARTIFICIALINTELLIGENCELAYERMANAGER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_AI_OPTIMIZEDARTIFICIALINTELLIGENCELAYERMANAGER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_AI_OPTIMIZEDARTIFICIALINTELLIGENCELAYERMANAGER_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/LayerManager.h"
+
+
+
+#endif // ORG_ALLBINARY_AI_OPTIMIZEDARTIFICIALINTELLIGENCELAYERMANAGER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

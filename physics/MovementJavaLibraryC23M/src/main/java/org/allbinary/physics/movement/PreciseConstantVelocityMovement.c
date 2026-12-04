@@ -5,7 +5,9 @@
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #include "org/allbinary/logic/math/MathUtil.h"
 #include "org/allbinary/logic/math/ScaleFactorFactory.h"
+#if __has_include("org/allbinary/physics/movement/BasicConstantVelocityMovement.h")
 #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
+#endif
 #if __has_include("org/allbinary/logic/math/ScaleFactorFactory.h")
 #include "org/allbinary/logic/math/ScaleFactorFactory.h"
 #endif

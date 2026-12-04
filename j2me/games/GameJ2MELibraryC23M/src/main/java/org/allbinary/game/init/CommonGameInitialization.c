@@ -10,7 +10,9 @@
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/init/BaseGameInitialization.h")
 #include "org/allbinary/game/init/BaseGameInitialization.h"
+#endif
 #if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif

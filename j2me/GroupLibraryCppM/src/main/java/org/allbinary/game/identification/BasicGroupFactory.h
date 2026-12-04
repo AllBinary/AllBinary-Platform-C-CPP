@@ -67,7 +67,7 @@ class Group;
         
 class BasicGroupFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

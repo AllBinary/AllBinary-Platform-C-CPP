@@ -61,7 +61,7 @@ class CommonStrings;
         
 class PlayerStateUtil
             : public virtual Object
-         {
+             {
 
     private: static PlayerStateUtil* instance_owner();
     private: static PlayerStateUtil* instance;

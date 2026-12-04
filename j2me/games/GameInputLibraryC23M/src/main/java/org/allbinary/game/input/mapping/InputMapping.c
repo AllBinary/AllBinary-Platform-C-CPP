@@ -10,7 +10,9 @@
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif

@@ -59,7 +59,7 @@
         
 class ProgressEndListener
             : public virtual Object
-         {
+             {
 
     private: static ProgressEndListener* instance_owner();
     public: static ProgressEndListener* instance;

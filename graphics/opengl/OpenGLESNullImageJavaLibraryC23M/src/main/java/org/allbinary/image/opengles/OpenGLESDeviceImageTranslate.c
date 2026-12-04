@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/image/opengles/OpenGLESDeviceImageTranslate.h"
 #include "javax/microedition/khronos/opengles/GL10.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageTranslate.h")
 #include "org/allbinary/image/opengles/OpenGLESImageTranslate.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
+#endif
 
 
 

@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct GameAdStateBase GameAdStateBase;
 typedef struct SoftwareInformation SoftwareInformation;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameAdStateFactoryInterface GameAdStateFactoryInterface;
 struct GameAdStateFactoryInterface {
@@ -41,5 +45,13 @@ static inline GameAdStateBase* GameAdStateFactoryInterface_getInstanceForApp(voi
 }
 
 
-
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_GAMEADSTATEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_GAMEADSTATEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_GAMEADSTATEFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_GAMEADSTATEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

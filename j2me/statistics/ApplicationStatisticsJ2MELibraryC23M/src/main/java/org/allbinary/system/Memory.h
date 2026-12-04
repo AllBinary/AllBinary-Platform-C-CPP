@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct StringMaker StringMaker;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Runtime.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //ActualPlatform
 typedef struct Memory Memory;
@@ -45,5 +49,14 @@ void Memory_staticInit(void);
 void Memory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_SYSTEM_MEMORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_SYSTEM_MEMORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_SYSTEM_MEMORY_H_AFTER_STRUCT
+
+#include "java/lang/Runtime.h"
+
+
+
+#endif // ORG_ALLBINARY_SYSTEM_MEMORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

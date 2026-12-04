@@ -146,7 +146,7 @@ BasicArrayList* NumberTextFieldItemValidator_toList(NumberTextFieldItemValidator
         StringMaker* stringMaker = StringMaker_new();
         if (textLength > 0 && textLength < this->maxChars) {
             JAVA_TRY {
-                int32_t number = SmallIntegerSingletonFactory_createInstance(smallIntegerSingletonFactory, ((int32_t) strtol(ABTextFieldItem_getString(this->textFieldItem), nullptr, 10)));
+                int32_t number = ((int32_t) java_unbox_int64_nullable(SmallIntegerSingletonFactory_createInstance(smallIntegerSingletonFactory, ((int32_t) strtol(ABTextFieldItem_getString(this->textFieldItem), nullptr, 10)))));
                 if (Integer_intValue(number) > this->min) {
                     StringMaker_delete(stringMaker, 0, StringMaker_length(stringMaker));
                     BasicArrayList_add(list, java_string_of(StringMaker_append(StringMaker_append(stringMaker, name), " is to small")));

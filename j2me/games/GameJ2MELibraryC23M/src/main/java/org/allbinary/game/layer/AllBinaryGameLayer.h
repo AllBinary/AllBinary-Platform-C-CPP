@@ -48,9 +48,13 @@ typedef struct BasicArrayListD BasicArrayListD;
 typedef struct ViewPositionBase ViewPositionBase;
 typedef struct ViewPositionEvent ViewPositionEvent;
 typedef struct ViewPositionEventListenerInterface ViewPositionEventListenerInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/view/event/ViewPositionEventListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryGameLayer AllBinaryGameLayer;
 struct AllBinaryGameLayer {
@@ -253,6 +257,16 @@ void AllBinaryGameLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryGameLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_ALLBINARYGAMELAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_ALLBINARYGAMELAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_ALLBINARYGAMELAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#include "org/allbinary/layer/AllBinaryLayer.h"
+#include "org/allbinary/view/event/ViewPositionEventListenerInterface.h"
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
@@ -273,4 +287,5 @@ void AllBinaryGameLayer_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_ALLBINARYGAMELAYER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_ALLBINARYGAMELAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

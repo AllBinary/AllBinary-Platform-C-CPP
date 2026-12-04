@@ -64,7 +64,7 @@ class LicenseLoadingType;
         
 class LicenseLoadingTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static LicenseLoadingTypeFactory* instance_owner();
     private: static LicenseLoadingTypeFactory* instance;

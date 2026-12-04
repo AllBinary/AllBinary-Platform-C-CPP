@@ -72,7 +72,7 @@ class InputProbability;
         
 class BasicProbabilityAIDataFactory
             : public virtual Object
-         {
+             {
 
 
             

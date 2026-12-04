@@ -28,6 +28,10 @@
 typedef struct GameInfo GameInfo;
 typedef struct MyCanvas MyCanvas;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct EndGameInfo EndGameInfo;
 struct EndGameInfo {
@@ -57,5 +61,13 @@ void EndGameInfo_staticInit(void);
 void EndGameInfo_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ENDGAMEINFO_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ENDGAMEINFO_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ENDGAMEINFO_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ENDGAMEINFO_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

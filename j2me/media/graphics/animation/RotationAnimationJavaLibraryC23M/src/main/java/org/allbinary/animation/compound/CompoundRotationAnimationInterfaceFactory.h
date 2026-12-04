@@ -32,7 +32,11 @@ typedef struct AnimationBehaviorFactory AnimationBehaviorFactory;
 typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
 typedef struct RotationAnimation RotationAnimation;
 typedef struct ForcedLogUtil ForcedLogUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CompoundRotationAnimationInterfaceFactory CompoundRotationAnimationInterfaceFactory;
 struct CompoundRotationAnimationInterfaceFactory {
@@ -46,7 +50,8 @@ void CompoundRotationAnimationInterfaceFactory_init(CompoundRotationAnimationInt
 
 Animation** CompoundRotationAnimationInterfaceFactory_createArray(CompoundRotationAnimationInterfaceFactory* this, int32_t size);
 
-Animation* CompoundRotationAnimationInterfaceFactory_createAnimation(CompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray);
+Animation* (CompoundRotationAnimationInterfaceFactory_createAnimation)(CompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray);
+#define CompoundRotationAnimationInterfaceFactory_createAnimation(java_this, a1) _Generic((a1), Animation**: (CompoundRotationAnimationInterfaceFactory_createAnimation)((java_this), _Generic((a1), Animation**: (a1), default: (Animation**) 0)), default: CompoundAnimationInterfaceFactory_createAnimation((void*) (java_this), _Generic((a1), Animation**: 0, default: (a1))))
 #define CompoundRotationAnimationInterfaceFactory_new2 CompoundRotationAnimationInterfaceFactory_new
 #define CompoundRotationAnimationInterfaceFactory_init2 CompoundRotationAnimationInterfaceFactory_init
 #ifndef CompoundRotationAnimationInterfaceFactory_getInstance
@@ -64,8 +69,17 @@ void CompoundRotationAnimationInterfaceFactory_staticInit(void);
 void CompoundRotationAnimationInterfaceFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

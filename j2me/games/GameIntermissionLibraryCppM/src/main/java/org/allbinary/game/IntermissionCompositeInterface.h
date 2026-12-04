@@ -62,7 +62,7 @@ class IntermissionInterface;
         
 class IntermissionCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual IntermissionInterface* getStartIntermissionInterface() = 0;
 

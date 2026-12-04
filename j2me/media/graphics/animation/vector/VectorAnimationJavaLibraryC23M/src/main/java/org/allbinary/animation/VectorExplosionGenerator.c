@@ -7,8 +7,12 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListS.h"
+#if __has_include("org/allbinary/animation/VectorExplosionType.h")
 #include "org/allbinary/animation/VectorExplosionType.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
 #include "org/allbinary/animation/VectorAnimationUtil.h"
+#endif
 
 
 static VectorExplosionGenerator* VectorExplosionGenerator_instance;

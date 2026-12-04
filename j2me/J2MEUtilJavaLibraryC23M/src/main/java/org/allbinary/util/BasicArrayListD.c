@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/util/BasicArrayListS.h")
 #include "org/allbinary/util/BasicArrayListS.h"
+#endif
 
 
 

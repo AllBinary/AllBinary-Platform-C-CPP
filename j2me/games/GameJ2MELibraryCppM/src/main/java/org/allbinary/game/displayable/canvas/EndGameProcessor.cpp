@@ -107,7 +107,7 @@ this->gameCanvas= gameCanvas;
     HighScores* highScores = highScoresBase->getSelectedHighScores();;
     
 
-                        if(highScores != NullHighScoresSingletonFactory::getInstance())
+                        if((dynamic_cast<const void*>(highScores) != dynamic_cast<const void*>(NullHighScoresSingletonFactory::getInstance())))
                         
                                     {
                                     highScoresBase->selectHighScores();

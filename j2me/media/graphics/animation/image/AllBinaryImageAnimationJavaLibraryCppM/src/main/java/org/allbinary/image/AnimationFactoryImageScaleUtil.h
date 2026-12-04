@@ -70,7 +70,7 @@ class ImageJ2MEScaleUtil;
         
 class AnimationFactoryImageScaleUtil
             : public virtual Object
-         {
+             {
 
     private: static AnimationFactoryImageScaleUtil* instance_owner();
     private: static AnimationFactoryImageScaleUtil* instance;

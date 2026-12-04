@@ -8,8 +8,12 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/resource/FeaturedResourceFactory.h")
 #include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h")
 #include "org/allbinary/game/resource/ResourceRelativeRelationshipFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif

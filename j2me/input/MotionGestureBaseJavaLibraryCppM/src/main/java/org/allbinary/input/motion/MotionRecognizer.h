@@ -61,7 +61,7 @@
         
 class MotionRecognizer
             : public virtual Object
-         {
+             {
 
 
             

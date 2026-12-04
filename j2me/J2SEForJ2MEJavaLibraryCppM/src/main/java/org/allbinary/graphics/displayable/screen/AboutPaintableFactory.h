@@ -65,7 +65,7 @@ class StringUtil;
         
 class AboutPaintableFactory
             : public virtual Object
-         {
+             {
 
     private: static AboutPaintableFactory* instance_owner();
     private: static AboutPaintableFactory* instance;

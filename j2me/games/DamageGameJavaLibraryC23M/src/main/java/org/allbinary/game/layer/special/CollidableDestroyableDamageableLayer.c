@@ -20,7 +20,9 @@
 #include "org/allbinary/math/PositionStrings.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
 #include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

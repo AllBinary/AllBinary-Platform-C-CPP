@@ -37,6 +37,10 @@ typedef struct ImageCache ImageCache;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OnDemandLoader OnDemandLoader;
 struct OnDemandLoader {
@@ -60,6 +64,13 @@ void OnDemandLoader_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OnDemandLoader_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDLOADER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDLOADER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDLOADER_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/resource/BaseResourceAnimationInterfaceFactoryInterfaceFactory.h"
 #endif
@@ -71,4 +82,5 @@ void OnDemandLoader_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDLOADER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDLOADER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

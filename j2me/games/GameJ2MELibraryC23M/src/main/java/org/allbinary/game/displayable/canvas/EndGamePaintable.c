@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/displayable/canvas/EndGamePaintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 

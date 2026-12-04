@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct Image Image;
 typedef struct Anchor Anchor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageRotationUtil ImageRotationUtil;
 struct ImageRotationUtil {
@@ -49,8 +53,16 @@ void ImageRotationUtil_staticInit(void);
 void ImageRotationUtil_register(void);
 
 
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEROTATIONUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_IMAGE_IMAGEROTATIONUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_IMAGE_IMAGEROTATIONUTIL_H_AFTER_STRUCT
+
+
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEROTATIONUTIL_H
+#endif // ORG_ALLBINARY_MEDIA_IMAGE_IMAGEROTATIONUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

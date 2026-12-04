@@ -59,7 +59,7 @@
         
 class ScreenCapture
             : public virtual Object
-         {
+             {
 
 
             

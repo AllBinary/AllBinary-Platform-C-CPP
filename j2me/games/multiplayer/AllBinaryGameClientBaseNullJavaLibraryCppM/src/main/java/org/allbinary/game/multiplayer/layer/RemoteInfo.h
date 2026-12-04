@@ -52,7 +52,7 @@ class StringUtil;
         
 class RemoteInfo
             : public virtual Object
-         {
+             {
 
     public: static inline const int32_t NEW_PLAYER_ID = 0;
 

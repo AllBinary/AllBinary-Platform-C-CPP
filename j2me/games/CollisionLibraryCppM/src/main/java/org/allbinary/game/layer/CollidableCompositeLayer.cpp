@@ -132,7 +132,7 @@ CollidableCompositeLayer::CollidableCompositeLayer(std::string name, Rectangle* 
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(collidableBaseBehaviorFactory != CollidableNeverCollideBehaviorFactory::getInstance())
+                        if((dynamic_cast<const void*>(collidableBaseBehaviorFactory) != dynamic_cast<const void*>(CollidableNeverCollideBehaviorFactory::getInstance())))
                         
                                     {
                                     this->setCollidableInferface(collidableBaseBehaviorFactory->createBehavior());

@@ -6,7 +6,9 @@
 #include "org/allbinary/logic/system/security/crypt/jcehelper/AbCrypt.h"
 #include "org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/system/security/crypt/DatabaseEncoder.h")
 #include "org/allbinary/logic/system/security/crypt/DatabaseEncoder.h"
+#endif
 #if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h")
 #include "org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h"
 #endif

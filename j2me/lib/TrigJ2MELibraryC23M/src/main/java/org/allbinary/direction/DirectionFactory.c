@@ -3,7 +3,9 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonPhoneStrings.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/direction/Direction.h")
 #include "org/allbinary/direction/Direction.h"
+#endif
 #if __has_include("org/allbinary/string/CommonPhoneStrings.h")
 #include "org/allbinary/string/CommonPhoneStrings.h"
 #endif

@@ -59,7 +59,7 @@
         
 class RendererStateFactory
             : public virtual Object
-         {
+             {
 
     private: static RendererStateFactory* instance_owner();
     private: static RendererStateFactory* instance;

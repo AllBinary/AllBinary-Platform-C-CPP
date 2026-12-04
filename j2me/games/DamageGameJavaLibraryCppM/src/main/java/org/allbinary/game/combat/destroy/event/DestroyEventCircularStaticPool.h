@@ -74,7 +74,7 @@ class DestroyedEvent;
         
 class DestroyEventCircularStaticPool
             : public virtual Object
-         {
+             {
 
     private: static DestroyEventCircularStaticPool* instance_owner();
     private: static DestroyEventCircularStaticPool* instance;

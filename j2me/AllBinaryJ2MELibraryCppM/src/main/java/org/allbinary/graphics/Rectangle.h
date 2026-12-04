@@ -67,7 +67,7 @@ class GPoint;
         
 class Rectangle
             : public virtual Object
-         {
+             {
 
     private: GPoint* point;
 

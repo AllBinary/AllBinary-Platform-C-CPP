@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "javax/microedition/lcdui/PostLoadPlatformImage.h"
+#if __has_include("javax/microedition/lcdui/PlatformImage.h")
 #include "javax/microedition/lcdui/PlatformImage.h"
+#endif
 
 
 static PostLoadPlatformImage* PostLoadPlatformImage_instance;

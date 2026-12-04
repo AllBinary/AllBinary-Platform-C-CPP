@@ -65,7 +65,7 @@ class LockableFeature;
         
 class LockedUtil
             : public virtual Object
-        , public virtual LockedUtilInterface {
+            , public virtual LockedUtilInterface {
 
     private: static LockedUtil* instance_owner();
     private: static LockedUtil* instance;

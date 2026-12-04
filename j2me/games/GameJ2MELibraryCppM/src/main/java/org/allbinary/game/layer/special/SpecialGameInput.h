@@ -65,7 +65,7 @@ class AllBinaryLayerManager;
         
 class SpecialGameInput
             : public virtual Object
-        , public virtual SpecialGameInputInterface {
+            , public virtual SpecialGameInputInterface {
 
 
             

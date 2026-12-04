@@ -25,8 +25,12 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/DataInputStream.h"
 #include "java/io/InputStream.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbDataInputStream AbDataInputStream;
 struct AbDataInputStream {
@@ -171,5 +175,15 @@ void AbDataInputStream_staticInit(void);
 void AbDataInputStream_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_ABDATAINPUTSTREAM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_ABDATAINPUTSTREAM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_ABDATAINPUTSTREAM_H_AFTER_STRUCT
+
+#include "java/io/DataInputStream.h"
+#include "java/io/InputStream.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_ABDATAINPUTSTREAM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

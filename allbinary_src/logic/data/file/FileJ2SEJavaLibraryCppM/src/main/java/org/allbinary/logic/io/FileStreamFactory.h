@@ -74,7 +74,7 @@ class AbFileOutputStream;
         
 class FileStreamFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* SINGLETON;
 

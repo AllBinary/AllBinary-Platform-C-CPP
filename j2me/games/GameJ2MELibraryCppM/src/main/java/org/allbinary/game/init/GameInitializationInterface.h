@@ -61,7 +61,7 @@ class AbeClientInformationInterface;
         
 class GameInitializationInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

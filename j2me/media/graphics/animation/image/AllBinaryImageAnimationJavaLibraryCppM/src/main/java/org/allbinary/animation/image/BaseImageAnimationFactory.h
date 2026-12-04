@@ -79,7 +79,7 @@ class AnimationFactoryInitializationVisitor;
         
 class BaseImageAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
                 //@Throws(Exception.constructor)
             

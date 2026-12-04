@@ -65,7 +65,7 @@ template<typename T1, typename T2> class ABHashtable;
         
 class ArtificialIntelligenceInterfaceFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

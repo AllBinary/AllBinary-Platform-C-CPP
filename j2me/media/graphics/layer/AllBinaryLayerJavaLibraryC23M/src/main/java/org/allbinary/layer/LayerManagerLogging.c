@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/layer/LayerManagerLoggingBase.h")
 #include "org/allbinary/layer/LayerManagerLoggingBase.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManager.h")
 #include "org/allbinary/layer/LayerManager.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

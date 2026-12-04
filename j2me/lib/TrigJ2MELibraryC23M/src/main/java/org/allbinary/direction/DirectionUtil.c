@@ -2,8 +2,12 @@
 #include "org/allbinary/direction/DirectionUtil.h"
 #include "org/allbinary/math/Angle.h"
 #include "org/allbinary/math/AngleFactory.h"
+#if __has_include("org/allbinary/direction/DirectionFactory.h")
 #include "org/allbinary/direction/DirectionFactory.h"
+#endif
+#if __has_include("org/allbinary/direction/Direction.h")
 #include "org/allbinary/direction/Direction.h"
+#endif
 
 
 static DirectionUtil* DirectionUtil_instance;

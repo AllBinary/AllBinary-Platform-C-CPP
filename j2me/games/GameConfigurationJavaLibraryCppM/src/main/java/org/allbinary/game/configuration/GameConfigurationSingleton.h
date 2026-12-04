@@ -68,7 +68,7 @@ class GameConfiguration;
         
 class GameConfigurationSingleton
             : public virtual Object
-         {
+             {
 
     private: static GameConfigurationSingleton* SINGLETON_owner();
     private: static GameConfigurationSingleton* SINGLETON;

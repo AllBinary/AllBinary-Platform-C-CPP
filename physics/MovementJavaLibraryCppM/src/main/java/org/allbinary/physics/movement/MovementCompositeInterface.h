@@ -62,7 +62,7 @@ class Movement;
         
 class MovementCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Movement* getMovement() = 0;
 

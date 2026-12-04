@@ -2,7 +2,9 @@
 #include "org/allbinary/physics/movement/Movement.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#if __has_include("org/allbinary/physics/movement/MovementInterface.h")
 #include "org/allbinary/physics/movement/MovementInterface.h"
+#endif
 
 
 

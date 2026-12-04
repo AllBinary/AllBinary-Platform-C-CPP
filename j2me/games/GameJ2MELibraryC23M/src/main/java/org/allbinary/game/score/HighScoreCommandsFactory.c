@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/score/HighScoreCommandsFactory.h"
 #include "javax/microedition/lcdui/Command.h"
+#if __has_include("org/allbinary/game/score/HighScoreCommandsBaseFactory.h")
 #include "org/allbinary/game/score/HighScoreCommandsBaseFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoreCommands.h")
 #include "org/allbinary/game/score/HighScoreCommands.h"
+#endif
 
 
 static HighScoreCommandsFactory* HighScoreCommandsFactory_instance;

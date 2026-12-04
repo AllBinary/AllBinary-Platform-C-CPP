@@ -29,11 +29,15 @@ typedef struct AngleFactory AngleFactory;
 typedef struct FrameUtil FrameUtil;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct StringMaker StringMaker;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsProperty.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AngleIncrementInfo AngleIncrementInfo;
 struct AngleIncrementInfo {
@@ -64,9 +68,22 @@ void AngleIncrementInfo_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AngleIncrementInfo_register(void);
 
+
+#endif // ORG_ALLBINARY_MATH_ANGLEINCREMENTINFO_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MATH_ANGLEINCREMENTINFO_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MATH_ANGLEINCREMENTINFO_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsProperty.h"
+// #include "jsinterop/annotations/JsMethod.h"
+// #include "jsinterop/annotations/JsConstructor.h"
+#include "java/lang/Integer.h"
+
 #if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_MATH_ANGLEINCREMENTINFO_H
+#endif // ORG_ALLBINARY_MATH_ANGLEINCREMENTINFO_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

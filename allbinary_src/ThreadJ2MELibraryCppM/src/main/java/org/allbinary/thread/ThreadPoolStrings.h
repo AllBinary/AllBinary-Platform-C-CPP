@@ -59,7 +59,7 @@
         
 class ThreadPoolStrings
             : public virtual Object
-         {
+             {
 
     private: static ThreadPoolStrings* instance_owner();
     private: static ThreadPoolStrings* instance;

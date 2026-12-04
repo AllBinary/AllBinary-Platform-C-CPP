@@ -68,7 +68,7 @@
         //NoPlatform
 class LogFormatUtil
             : public virtual Object
-         {
+             {
 
     private: static inline LogFormatUtil* instance;
 

@@ -29,8 +29,12 @@ typedef struct RectangleFilledAnimation RectangleFilledAnimation;
 typedef struct Graphics Graphics;
 typedef struct BasicColor BasicColor;
 typedef struct ColorCompositeInterface ColorCompositeInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/color/ColorCompositeInterface.h"
 #include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RectangleFilledAdjustedAnimation RectangleFilledAdjustedAnimation;
 struct RectangleFilledAdjustedAnimation {
@@ -115,8 +119,18 @@ void RectangleFilledAdjustedAnimation_staticInit(void);
 void RectangleFilledAdjustedAnimation_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_VECTOR_RECTANGLEFILLEDADJUSTEDANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTOR_RECTANGLEFILLEDADJUSTEDANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTOR_RECTANGLEFILLEDADJUSTEDANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/color/ColorCompositeInterface.h"
+#include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_VECTOR_RECTANGLEFILLEDADJUSTEDANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_VECTOR_RECTANGLEFILLEDADJUSTEDANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

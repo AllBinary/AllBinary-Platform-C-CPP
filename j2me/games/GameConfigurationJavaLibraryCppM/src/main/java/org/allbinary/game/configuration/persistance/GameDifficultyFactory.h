@@ -59,7 +59,7 @@
         
 class GameDifficultyFactory
             : public virtual Object
-         {
+             {
 
     private: static GameDifficultyFactory* instance_owner();
     private: static GameDifficultyFactory* instance;

@@ -62,7 +62,7 @@ class Image;
         
 class PreResourceImageUtil
             : public virtual Object
-         {
+             {
 
     private: static PreResourceImageUtil* instance_owner();
     private: static PreResourceImageUtil* instance;

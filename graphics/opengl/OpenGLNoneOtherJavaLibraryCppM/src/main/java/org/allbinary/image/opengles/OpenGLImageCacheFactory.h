@@ -60,7 +60,7 @@ class ImageCache;
         //OpenGLNoneOtherJavaLibrary
 class OpenGLImageCacheFactory
             : public virtual Object
-         {
+             {
 
     private: static ImageCache* IMAGE_CACHE;
 

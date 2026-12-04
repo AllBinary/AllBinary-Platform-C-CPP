@@ -28,7 +28,11 @@
 typedef struct CollidableBaseBehaviorFactory CollidableBaseBehaviorFactory;
 typedef struct CollidableNeverCollideBehavior CollidableNeverCollideBehavior;
 typedef struct CollidableBaseBehavior CollidableBaseBehavior;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CollidableNeverCollideBehaviorFactory CollidableNeverCollideBehaviorFactory;
 struct CollidableNeverCollideBehaviorFactory {
@@ -48,9 +52,18 @@ void CollidableNeverCollideBehaviorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollidableNeverCollideBehaviorFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIORFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIORFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIORFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+
 #if __has_include("org/allbinary/game/collision/CollidableNeverCollideBehavior.h")
 #include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIORFACTORY_H
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIORFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -82,7 +82,7 @@ class NullHighScoresSingletonFactory;
         
 class HighScoresHelperBase
             : public virtual Object
-        , public virtual HighScoresHelperBaseInterface {
+            , public virtual HighScoresHelperBaseInterface {
 
 
             

@@ -64,7 +64,7 @@ class ViewPositionBase;
         
 class ViewPositionFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

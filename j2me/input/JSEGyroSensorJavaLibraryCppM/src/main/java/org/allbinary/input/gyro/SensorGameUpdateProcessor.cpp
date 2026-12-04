@@ -109,7 +109,7 @@ this->inputSensor= inputSensor;
 
     auto SensorGameUpdateProcessor::isAnySensor() -> bool{
 
-                        if(this->inputSensor == NoAllBinarySensor::getInstance())
+                        if((dynamic_cast<const void*>(this->inputSensor) == dynamic_cast<const void*>(NoAllBinarySensor::getInstance())))
                         
                                     {
                                     

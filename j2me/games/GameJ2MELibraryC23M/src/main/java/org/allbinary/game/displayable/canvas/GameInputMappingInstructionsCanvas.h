@@ -35,7 +35,11 @@ typedef struct ColorFillPaintableFactory ColorFillPaintableFactory;
 typedef struct Anchor Anchor;
 typedef struct DrawStringUtil DrawStringUtil;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameInputMappingInstructionsCanvas GameInputMappingInstructionsCanvas;
 struct GameInputMappingInstructionsCanvas {
@@ -356,6 +360,14 @@ void GameInputMappingInstructionsCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInputMappingInstructionsCanvas_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMEINPUTMAPPINGINSTRUCTIONSCANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMEINPUTMAPPINGINSTRUCTIONSCANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMEINPUTMAPPINGINSTRUCTIONSCANVAS_H_AFTER_STRUCT
+
+#include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+
 #if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"
 #endif
@@ -367,4 +379,5 @@ void GameInputMappingInstructionsCanvas_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMEINPUTMAPPINGINSTRUCTIONSCANVAS_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMEINPUTMAPPINGINSTRUCTIONSCANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

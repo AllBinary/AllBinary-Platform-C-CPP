@@ -63,7 +63,7 @@ class DisplayInfoSingleton;
         
 class FormUtil
             : public virtual Object
-         {
+             {
 
     private: static FormUtil* instance_owner();
     private: static FormUtil* instance;

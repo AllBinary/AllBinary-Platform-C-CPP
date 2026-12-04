@@ -62,7 +62,7 @@ class LayerPlacementInterfaceBasicArrayListFactoryInterface;
         
 class GameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory
             : public virtual Object
-         {
+             {
 
     public: virtual LayerPlacementInterfaceBasicArrayListFactoryInterface* getInstance(int32_t level) = 0;
 

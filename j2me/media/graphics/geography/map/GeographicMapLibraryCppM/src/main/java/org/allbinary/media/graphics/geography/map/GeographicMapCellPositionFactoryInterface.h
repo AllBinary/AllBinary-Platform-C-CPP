@@ -69,7 +69,7 @@ class BasicGeographicMap;
         
 class GeographicMapCellPositionFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

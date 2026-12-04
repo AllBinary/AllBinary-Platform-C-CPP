@@ -72,7 +72,7 @@ class WaypointBehaviorBase;
         
 class AdvancedRTSProperties
             : public virtual Object
-         {
+             {
 
     public: static AdvancedRTSProperties* createPropertiesSimulated();
 

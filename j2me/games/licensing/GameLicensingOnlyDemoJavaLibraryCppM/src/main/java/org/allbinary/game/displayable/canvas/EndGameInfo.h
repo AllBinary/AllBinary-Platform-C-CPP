@@ -62,7 +62,7 @@ class StringUtil;
         
 class EndGameInfo
             : public virtual Object
-         {
+             {
 
 
             

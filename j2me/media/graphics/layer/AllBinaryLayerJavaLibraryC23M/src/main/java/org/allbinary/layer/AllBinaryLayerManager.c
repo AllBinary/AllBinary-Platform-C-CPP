@@ -2,10 +2,18 @@
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/layer/event/LayerManagerEvent.h"
 #include "org/allbinary/layer/event/LayerManagerEventHandler.h"
+#if __has_include("org/allbinary/layer/LayerManager.h")
 #include "org/allbinary/layer/LayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerProcessor.h")
 #include "org/allbinary/layer/LayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManagerNoDebug.h")
 #include "org/allbinary/layer/LayerManagerNoDebug.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 
 
 

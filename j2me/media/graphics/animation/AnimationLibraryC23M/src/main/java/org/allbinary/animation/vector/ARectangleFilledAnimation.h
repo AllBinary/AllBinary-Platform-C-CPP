@@ -14,7 +14,11 @@
 typedef struct RectangleFilledAnimation RectangleFilledAnimation;
 typedef struct Graphics Graphics;
 typedef struct BasicColorFactory BasicColorFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ARectangleFilledAnimation ARectangleFilledAnimation;
 struct ARectangleFilledAnimation {
@@ -102,5 +106,14 @@ void ARectangleFilledAnimation_staticInit(void);
 void ARectangleFilledAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_VECTOR_ARECTANGLEFILLEDANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTOR_ARECTANGLEFILLEDANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTOR_ARECTANGLEFILLEDANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_VECTOR_ARECTANGLEFILLEDANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

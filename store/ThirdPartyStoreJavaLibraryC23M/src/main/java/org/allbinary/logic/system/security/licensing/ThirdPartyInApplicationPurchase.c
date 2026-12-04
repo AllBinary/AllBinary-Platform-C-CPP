@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchase.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchaseInterface.h")
 #include "org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchaseInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h")
 #include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

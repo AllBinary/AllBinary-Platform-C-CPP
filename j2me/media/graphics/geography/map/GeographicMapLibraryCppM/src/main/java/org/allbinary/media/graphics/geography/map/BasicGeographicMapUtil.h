@@ -75,7 +75,7 @@ class BasicGeographicMap;
         
 class BasicGeographicMapUtil
             : public virtual Object
-         {
+             {
 
     private: static BasicGeographicMapUtil* instance_owner();
     private: static BasicGeographicMapUtil* instance;

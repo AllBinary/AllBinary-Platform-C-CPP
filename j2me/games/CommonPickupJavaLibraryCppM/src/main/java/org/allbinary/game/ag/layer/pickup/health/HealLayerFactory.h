@@ -68,7 +68,7 @@ class HealLayer;
         
 class HealLayerFactory
             : public virtual Object
-        , public virtual AllBinaryLayerFactoryInterface {
+            , public virtual AllBinaryLayerFactoryInterface {
 
 
             

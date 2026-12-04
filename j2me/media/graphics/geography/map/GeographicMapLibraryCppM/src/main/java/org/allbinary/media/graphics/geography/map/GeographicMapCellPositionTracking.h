@@ -88,7 +88,7 @@ class GeographicMapCompositeInterface;
         
 class GeographicMapCellPositionTracking
             : public virtual Object
-         {
+             {
 
     private: GeographicMapCellPosition* currentGeographicMapCellPosition;
 

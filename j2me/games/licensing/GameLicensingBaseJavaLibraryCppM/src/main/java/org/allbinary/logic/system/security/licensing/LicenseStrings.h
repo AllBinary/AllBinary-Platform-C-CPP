@@ -59,7 +59,7 @@
         
 class LicenseStrings
             : public virtual Object
-         {
+             {
 
     private: static LicenseStrings* instance_owner();
     private: static LicenseStrings* instance;

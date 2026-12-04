@@ -2,9 +2,15 @@
 #include "org/allbinary/game/input/J2MEGameInputMapping.h"
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if __has_include("org/allbinary/game/input/J2MEKeyFactory.h")
 #include "org/allbinary/game/input/J2MEKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/persistance/GamePersistanceStrings.h")
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
 #endif
@@ -19,6 +25,9 @@
 #endif
 #if __has_include("org/allbinary/logic/system/security/licensing/InputToGameKeyMapping.h")
 #include "org/allbinary/logic/system/security/licensing/InputToGameKeyMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
 
 

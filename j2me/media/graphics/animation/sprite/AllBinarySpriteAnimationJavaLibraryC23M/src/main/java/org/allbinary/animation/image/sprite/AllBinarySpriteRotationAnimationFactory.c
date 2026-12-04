@@ -7,8 +7,12 @@
 #include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
+#if __has_include("org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h")
 #include "org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/sprite/AllBinaryAdjustedSpriteRotationAnimation.h")
 #include "org/allbinary/animation/image/sprite/AllBinaryAdjustedSpriteRotationAnimation.h"
+#endif
 
 
 

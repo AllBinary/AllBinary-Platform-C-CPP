@@ -18,7 +18,9 @@
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
 #include "org/allbinary/input/motion/button/CancelTouchButtonInputFactory.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
 #include "org/allbinary/game/init/GameInitializationInterface.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/event/ChangedGameFeatureListener.h")
 #include "org/allbinary/game/configuration/event/ChangedGameFeatureListener.h"
 #endif
@@ -81,6 +83,9 @@
 #endif
 #if __has_include("org/allbinary/logic/system/security/licensing/PersistentInputMapping.h")
 #include "org/allbinary/logic/system/security/licensing/PersistentInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
 #endif
 #if __has_include("org/allbinary/game/input/PlatformInputMappingFactory.h")
 #include "org/allbinary/game/input/PlatformInputMappingFactory.h"
@@ -157,6 +162,9 @@
 #if __has_include("org/allbinary/logic/system/security/licensing/PersistentInputMapping.h")
 #include "org/allbinary/logic/system/security/licensing/PersistentInputMapping.h"
 #endif
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#endif
 #if __has_include("org/allbinary/game/input/PlatformInputMappingFactory.h")
 #include "org/allbinary/game/input/PlatformInputMappingFactory.h"
 #endif
@@ -225,6 +233,9 @@
 #endif
 #if __has_include("org/allbinary/logic/system/security/licensing/BasicArrayList.h")
 #include "org/allbinary/logic/system/security/licensing/BasicArrayList.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"

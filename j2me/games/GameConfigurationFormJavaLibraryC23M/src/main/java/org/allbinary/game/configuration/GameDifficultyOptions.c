@@ -161,7 +161,7 @@ int32_t GameDifficultyOptions_getSelectedId(GameDifficultyOptions* this) {
 
 int32_t GameDifficultyOptions_getSelectedText(GameDifficultyOptions* this) {
         ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get((void*) this, 0));
-        int32_t value = ((int32_t) (java_string_of(ChoiceGroup_getString(choiceGroup, ChoiceGroup_getSelectedIndex(choiceGroup)))));
+        int32_t value = ((int32_t) (((int32_t) strtol(ChoiceGroup_getString(choiceGroup, ChoiceGroup_getSelectedIndex(choiceGroup)), nullptr, 10))));
         return value;
 }
 

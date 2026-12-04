@@ -50,7 +50,7 @@ class OpenGLProcessor;
         
 class NullOpenGLProcessorFactory
             : public virtual Object
-         {
+             {
 
     private: static OpenGLProcessor* instance_owner();
     private: static OpenGLProcessor* instance;

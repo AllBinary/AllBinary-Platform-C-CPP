@@ -28,7 +28,11 @@
 typedef struct CollidableBaseBehavior CollidableBaseBehavior;
 typedef struct CollidableInterfaceCompositeInterface CollidableInterfaceCompositeInterface;
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CollidableNeverCollideBehavior CollidableNeverCollideBehavior;
 struct CollidableNeverCollideBehavior {
@@ -73,5 +77,14 @@ void CollidableNeverCollideBehavior_staticInit(void);
 void CollidableNeverCollideBehavior_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLENEVERCOLLIDEBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

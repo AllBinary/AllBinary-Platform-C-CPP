@@ -28,9 +28,13 @@
 typedef struct GameInfo GameInfo;
 typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/DataOutputStream.h"
 #include "java/lang/Long.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScore HighScore;
 struct HighScore {
@@ -68,12 +72,23 @@ void HighScore_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScore_register(void);
 
-#if __has_include("org/allbinary/game/GameInfo.h")
-#include "org/allbinary/game/GameInfo.h"
-#endif
-
-#if __has_include("org/allbinary/game/GameInfo.h")
-#include "org/allbinary/game/GameInfo.h"
-#endif
 
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORE_H_AFTER_STRUCT
+
+#include "java/io/ByteArrayOutputStream.h"
+#include "java/io/DataOutputStream.h"
+#include "java/lang/Long.h"
+
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
+
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

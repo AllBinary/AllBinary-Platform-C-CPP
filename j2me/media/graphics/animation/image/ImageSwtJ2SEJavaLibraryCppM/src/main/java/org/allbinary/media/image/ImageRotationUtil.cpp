@@ -90,6 +90,11 @@
 #elif __has_include("SwtOpenGLESImageBridge.h")
 #include "SwtOpenGLESImageBridge.h"
 #endif
+#if __has_include("org/allbinary/media/image/EclipseImage.h")
+#include "org/allbinary/media/image/EclipseImage.h"
+#elif __has_include("EclipseImage.h")
+#include "EclipseImage.h"
+#endif
 
 auto ImageRotationUtil::instance_owner() -> ImageRotationUtil* { static std::unique_ptr<ImageRotationUtil> value(new ImageRotationUtil()); return value.get(); }
 ImageRotationUtil* ImageRotationUtil::instance = ImageRotationUtil::instance_owner();
@@ -146,7 +151,7 @@ openGLESImage->openGLESImageProperties->angle= totalAngle;
                                     }
                                 
 
-    Image* originalSwtImage = (dynamic_cast<Image*>(originalImage2->getImage()));;
+    EclipseImage* originalSwtImage = (dynamic_cast<EclipseImage*>(originalImage2->getImage()));;
     
 
     EclipseGC* gc = 
@@ -154,7 +159,7 @@ openGLESImage->openGLESImageProperties->angle= totalAngle;
             ;;
     
 
-    Image* copySwtImage = 
+    EclipseImage* copySwtImage = 
                 nullptr
             ;;
     
@@ -165,7 +170,7 @@ openGLESImage->openGLESImageProperties->angle= totalAngle;
                                     
     SwtMutableImage* swtImage = dynamic_cast<SwtMutableImage*>(image);;
     
-copySwtImage= dynamic_cast<Image*>(swtImage->getImage());
+copySwtImage= dynamic_cast<EclipseImage*>(swtImage->getImage());
     
 gc= swtImage->getGc();
     

@@ -5,7 +5,9 @@
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

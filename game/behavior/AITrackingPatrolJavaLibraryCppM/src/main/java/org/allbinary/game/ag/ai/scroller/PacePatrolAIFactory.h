@@ -77,7 +77,7 @@ class PacePatrolAI;
         
 class PacePatrolAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

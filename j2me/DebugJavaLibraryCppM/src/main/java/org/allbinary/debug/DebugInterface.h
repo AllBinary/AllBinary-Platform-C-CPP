@@ -57,7 +57,7 @@
         
 class DebugInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void start() = 0;
 

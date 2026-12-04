@@ -57,7 +57,7 @@
         
 class NamedInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::string getName() = 0;
 

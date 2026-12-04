@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/hardware/components/interfaces/NoHardwareComponent.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h")
 #include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

@@ -74,7 +74,7 @@ class NumberStringHud;
         
 class NumberStringHudFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

@@ -67,7 +67,7 @@ class BasicArrayListUtil;
         
 class PathCacheFactory
             : public virtual Object
-         {
+             {
 
     private: static PathCacheFactory* pathFactory_owner();
     private: static PathCacheFactory* pathFactory;

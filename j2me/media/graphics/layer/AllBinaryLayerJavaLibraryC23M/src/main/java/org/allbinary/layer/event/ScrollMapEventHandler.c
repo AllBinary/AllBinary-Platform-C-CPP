@@ -2,8 +2,12 @@
 #include "org/allbinary/layer/event/ScrollMapEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/layer/event/ScrollMapEventListenerInterface.h")
 #include "org/allbinary/layer/event/ScrollMapEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/event/ScrollMapEvent.h")
 #include "org/allbinary/layer/event/ScrollMapEvent.h"
+#endif
 
 
 static ScrollMapEventHandler* ScrollMapEventHandler_SINGLETON;

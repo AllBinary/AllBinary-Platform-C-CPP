@@ -112,7 +112,7 @@ InGameOptionsFormFactory::InGameOptionsFormFactory() : logUtil(LogUtil::getInsta
 
         try {
             
-                        if(this->SINGLETON == CommandForm::getNullCommandForm())
+                        if((dynamic_cast<const void*>(this->SINGLETON) == dynamic_cast<const void*>(CommandForm::getNullCommandForm())))
                         
                                     {
                                     initInterface->init();

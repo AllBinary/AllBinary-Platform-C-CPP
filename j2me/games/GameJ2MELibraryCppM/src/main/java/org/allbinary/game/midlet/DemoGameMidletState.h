@@ -59,7 +59,7 @@
         
 class DemoGameMidletState
             : public virtual Object
-         {
+             {
 
 public: DemoGameMidletState();
 

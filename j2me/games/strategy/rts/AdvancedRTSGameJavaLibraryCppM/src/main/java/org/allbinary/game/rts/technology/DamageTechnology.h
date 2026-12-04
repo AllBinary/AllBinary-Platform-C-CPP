@@ -65,7 +65,7 @@ class UnitTechnologySingletonFactory;
         
 class DamageTechnology
             : public virtual Object
-        , public virtual RTSInterface {
+            , public virtual RTSInterface {
 
     private: int32_t level= 0;
 

@@ -2,8 +2,12 @@
 #include "org/allbinary/graphics/RelativeRelationship.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

@@ -63,7 +63,7 @@ class PointFactory;
         
 class GameGlobalsFactory
             : public virtual Object
-         {
+             {
 
     private: static GameGlobalsFactory* instance_owner();
     private: static GameGlobalsFactory* instance;

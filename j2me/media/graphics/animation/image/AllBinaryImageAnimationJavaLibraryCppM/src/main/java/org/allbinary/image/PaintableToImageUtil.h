@@ -69,7 +69,7 @@ class GameFeatureImageCacheFactory;
         
 class PaintableToImageUtil
             : public virtual Object
-         {
+             {
 
     private: static PaintableToImageUtil* instance_owner();
     private: static PaintableToImageUtil* instance;

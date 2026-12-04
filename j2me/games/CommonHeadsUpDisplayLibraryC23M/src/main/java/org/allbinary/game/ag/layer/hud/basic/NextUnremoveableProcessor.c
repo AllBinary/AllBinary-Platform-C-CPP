@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h"
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h")
 #include "org/allbinary/game/ag/layer/hud/basic/PlayerGameNotificationHud.h"
+#endif
 
 
 

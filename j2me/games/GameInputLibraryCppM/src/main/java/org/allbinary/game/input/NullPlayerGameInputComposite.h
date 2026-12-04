@@ -74,7 +74,7 @@ class PlayerGameInput;
         
 class NullPlayerGameInputComposite
             : public virtual Object
-        , public virtual PlayerGameInputCompositeInterface {
+            , public virtual PlayerGameInputCompositeInterface {
 
     private: static NullPlayerGameInputComposite* NULL_PLAYER_GAME_INPUT_COMPOSITE_owner();
     public: static NullPlayerGameInputComposite* NULL_PLAYER_GAME_INPUT_COMPOSITE;

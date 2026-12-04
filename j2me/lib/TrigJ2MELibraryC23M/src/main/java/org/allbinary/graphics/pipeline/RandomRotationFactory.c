@@ -3,7 +3,9 @@
 #include "org/allbinary/game/rand/MyRandomFactory.h"
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h")
 #include "org/allbinary/graphics/pipeline/BasicGraphicsPipeline.h"
+#endif
 
 
 static RandomRotationFactory* RandomRotationFactory_instance;

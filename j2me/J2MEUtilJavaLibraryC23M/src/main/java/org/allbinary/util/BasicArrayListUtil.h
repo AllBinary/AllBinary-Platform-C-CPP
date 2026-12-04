@@ -32,10 +32,14 @@ typedef struct MyRandomFactory MyRandomFactory;
 typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonPhoneStrings CommonPhoneStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsProperty.h"
 #include "java/lang/System.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicArrayListUtil BasicArrayListUtil;
 struct BasicArrayListUtil {
@@ -66,6 +70,17 @@ void BasicArrayListUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicArrayListUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_UTIL_BASICARRAYLISTUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_UTIL_BASICARRAYLISTUTIL_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsMethod.h"
+// #include "jsinterop/annotations/JsProperty.h"
+#include "java/lang/System.h"
+
 #if __has_include("org/allbinary/game/rand/MyRandomFactory.h")
 #include "org/allbinary/game/rand/MyRandomFactory.h"
 #endif
@@ -74,4 +89,5 @@ void BasicArrayListUtil_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTUTIL_H
+#endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

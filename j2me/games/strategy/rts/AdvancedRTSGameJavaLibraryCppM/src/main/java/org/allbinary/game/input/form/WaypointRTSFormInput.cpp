@@ -251,11 +251,11 @@ this->noMoneyGameNotificationEvent->setBasicColorP(geographicMapInterface->getFo
 RTSFormInput::process(layerManager);
     
 
-                        if(this->isStickyItemSelected() || associatedRtsLayer == CollidableDestroyableDamageableLayer::getNullInstance())
+                        if(this->isStickyItemSelected() || (dynamic_cast<const void*>(associatedRtsLayer) == dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     
-                        if(this->isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer::getNullInstance())
+                        if(this->isStickyItemSelected() && (dynamic_cast<const void*>(associatedRtsLayer) == dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     

@@ -77,7 +77,7 @@ class PathFindingLayerInterface;
         
 class WaypointBehaviorBase
             : public virtual Object
-        , public virtual TickableInterface {
+            , public virtual TickableInterface {
 
     private: BasicArrayList* ownedWaypointList;
 

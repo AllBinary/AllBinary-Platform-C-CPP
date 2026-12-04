@@ -69,7 +69,7 @@ class CommonStrings;
         
 class Layer
             : public virtual Object
-         {
+             {
 
     public: static int32_t ID;
 

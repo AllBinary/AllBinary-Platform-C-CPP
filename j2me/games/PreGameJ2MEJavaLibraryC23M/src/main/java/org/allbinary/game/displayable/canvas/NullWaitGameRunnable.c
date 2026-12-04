@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#endif
 
 
 static GameRunnable* NullWaitGameRunnable_instance;

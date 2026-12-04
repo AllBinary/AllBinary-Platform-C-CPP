@@ -15,16 +15,36 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
 #include "org/allbinary/media/image/ImageCompleteUtil.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonBlankResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonBlankResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonGenericActionResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonGenericActionResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStartResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStartResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonUpResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonUpResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonDownResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonDownResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonTurnLeftResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonTurnLeftResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonTurnRightResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonTurnRightResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStrafeLeftResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonStrafeRightResource.h"
+#endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif
@@ -90,6 +110,9 @@
 #endif
 #if __has_include("org/allbinary/media/image/GenericOperatingSystem.h")
 #include "org/allbinary/media/image/GenericOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #endif
 #if __has_include("org/allbinary/logic/system/os/OperatingSystemFactory.h")
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
@@ -144,6 +167,9 @@
 #endif
 #if __has_include("org/allbinary/media/image/GenericOperatingSystem.h")
 #include "org/allbinary/media/image/GenericOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #endif
 #if __has_include("org/allbinary/logic/system/os/OperatingSystemFactory.h")
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"

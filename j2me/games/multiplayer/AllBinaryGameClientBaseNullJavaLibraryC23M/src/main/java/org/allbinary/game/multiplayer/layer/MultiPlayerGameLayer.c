@@ -3,9 +3,15 @@
 #include "org/allbinary/game/identification/Group.h"
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h")
 #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/RemoteInfo.h")
 #include "org/allbinary/game/multiplayer/layer/RemoteInfo.h"
+#endif
+#if __has_include("org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h")
 #include "org/allbinary/game/multiplayer/layer/MultiplayerBehavior.h"
+#endif
 
 
 

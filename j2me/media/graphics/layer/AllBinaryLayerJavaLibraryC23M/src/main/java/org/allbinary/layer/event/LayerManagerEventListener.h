@@ -28,7 +28,11 @@
 typedef struct LayerManagerEventListenerInterface LayerManagerEventListenerInterface;
 typedef struct LayerManagerEvent LayerManagerEvent;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/event/LayerManagerEventListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LayerManagerEventListener LayerManagerEventListener;
 struct LayerManagerEventListener {
@@ -50,5 +54,14 @@ void LayerManagerEventListener_staticInit(void);
 void LayerManagerEventListener_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LAYER_EVENT_LAYERMANAGEREVENTLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_EVENT_LAYERMANAGEREVENTLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_EVENT_LAYERMANAGEREVENTLISTENER_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/event/LayerManagerEventListenerInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LAYER_EVENT_LAYERMANAGEREVENTLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

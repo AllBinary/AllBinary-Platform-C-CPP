@@ -26,8 +26,12 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AnimationListenerInterface AnimationListenerInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Runnable.h"
 #include "org/allbinary/animation/transition/AnimationListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RunAtEndAnimationListener RunAtEndAnimationListener;
 struct RunAtEndAnimationListener {
@@ -53,5 +57,15 @@ void RunAtEndAnimationListener_staticInit(void);
 void RunAtEndAnimationListener_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_RUNATENDANIMATIONLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_TRANSITION_RUNATENDANIMATIONLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_TRANSITION_RUNATENDANIMATIONLISTENER_H_AFTER_STRUCT
+
+#include "java/lang/Runnable.h"
+#include "org/allbinary/animation/transition/AnimationListenerInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_TRANSITION_RUNATENDANIMATIONLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

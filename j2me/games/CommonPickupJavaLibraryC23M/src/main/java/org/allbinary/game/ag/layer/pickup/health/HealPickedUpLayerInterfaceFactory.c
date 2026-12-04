@@ -6,9 +6,15 @@
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h")
 #include "org/allbinary/game/ag/layer/pickup/health/HealLayerCircularStaticPool.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/HealLayerFactory.h")
 #include "org/allbinary/game/ag/layer/pickup/health/HealLayerFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/pickup/health/HealthResources.h")
 #include "org/allbinary/game/ag/layer/pickup/health/HealthResources.h"
+#endif
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
 #endif
@@ -39,6 +45,9 @@
 #if __has_include("org/allbinary/layer/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/layer/AnimationInterfaceFactoryInterface.h"
 #endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
 #endif
@@ -68,6 +77,9 @@
 #endif
 #if __has_include("org/allbinary/layer/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/layer/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"

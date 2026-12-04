@@ -12,7 +12,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CustomDisplayable CustomDisplayable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/CustomDisplayable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CustomScreen CustomScreen;
 struct CustomScreen {
@@ -31,5 +35,14 @@ void CustomScreen_staticInit(void);
 void CustomScreen_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_CUSTOMSCREEN_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_CUSTOMSCREEN_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_CUSTOMSCREEN_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/CustomDisplayable.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_CUSTOMSCREEN_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

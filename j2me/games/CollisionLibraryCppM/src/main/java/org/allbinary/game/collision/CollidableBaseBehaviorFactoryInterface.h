@@ -62,7 +62,7 @@ class CollidableBaseBehavior;
         
 class CollidableBaseBehaviorFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual CollidableBaseBehavior* createBehavior() = 0;
 

@@ -69,7 +69,7 @@ class Player;
         //like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
 class MIDPUtil
             : public virtual Object
-         {
+             {
 
     private: static MIDPUtil* instance_owner();
     private: static MIDPUtil* instance;

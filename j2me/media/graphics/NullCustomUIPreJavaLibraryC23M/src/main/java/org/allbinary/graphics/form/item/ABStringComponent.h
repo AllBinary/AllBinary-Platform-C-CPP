@@ -13,6 +13,10 @@
 #include "allbinary_java.h"
 typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABStringComponent ABStringComponent;
 struct ABStringComponent {
@@ -38,8 +42,16 @@ void ABStringComponent_staticInit(void);
 void ABStringComponent_register(void);
 
 
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABSTRINGCOMPONENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABSTRINGCOMPONENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABSTRINGCOMPONENT_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABSTRINGCOMPONENT_H
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABSTRINGCOMPONENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

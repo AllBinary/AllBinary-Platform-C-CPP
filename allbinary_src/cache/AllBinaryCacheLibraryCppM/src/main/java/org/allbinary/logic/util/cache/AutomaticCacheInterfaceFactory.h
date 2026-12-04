@@ -81,7 +81,7 @@ class CachePolicy;
         
 class AutomaticCacheInterfaceFactory
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

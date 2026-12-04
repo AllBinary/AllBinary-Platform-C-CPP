@@ -30,7 +30,11 @@ typedef struct TouchButtonRecognizer TouchButtonRecognizer;
 typedef struct CancelTouchButtonInputFactory CancelTouchButtonInputFactory;
 typedef struct TouchButtonInput TouchButtonInput;
 typedef struct GameKeyEvent GameKeyEvent;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/motion/button/ReleaseHelper.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MultitouchReleaseHelper MultitouchReleaseHelper;
 struct MultitouchReleaseHelper {
@@ -51,5 +55,14 @@ void MultitouchReleaseHelper_staticInit(void);
 void MultitouchReleaseHelper_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_MULTITOUCHRELEASEHELPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_BUTTON_MULTITOUCHRELEASEHELPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_BUTTON_MULTITOUCHRELEASEHELPER_H_AFTER_STRUCT
+
+#include "org/allbinary/input/motion/button/ReleaseHelper.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_MULTITOUCHRELEASEHELPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

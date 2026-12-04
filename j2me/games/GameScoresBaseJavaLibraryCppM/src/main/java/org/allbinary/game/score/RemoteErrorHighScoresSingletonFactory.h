@@ -65,7 +65,7 @@ class HighScores;
         
 class RemoteErrorHighScoresSingletonFactory
             : public virtual Object
-         {
+             {
 
     private: static HighScores* SINGLETON_owner();
     private: static HighScores* SINGLETON;

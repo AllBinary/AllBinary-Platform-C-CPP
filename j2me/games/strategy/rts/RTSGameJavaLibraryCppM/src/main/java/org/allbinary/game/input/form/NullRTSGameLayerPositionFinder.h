@@ -63,7 +63,7 @@ class DropCellPositionHistory;
         
 class NullRTSGameLayerPositionFinder
             : public virtual Object
-        , public virtual LayerPositionFinderInterface {
+            , public virtual LayerPositionFinderInterface {
 
     private: static NullRTSGameLayerPositionFinder* instance_owner();
     private: static NullRTSGameLayerPositionFinder* instance;

@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GameCanvasRunnableInterface GameCanvasRunnableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DemoGameMidletJs DemoGameMidletJs;
 struct DemoGameMidletJs {
@@ -40,8 +44,16 @@ static inline GameCanvasRunnableInterface* DemoGameMidletJs_createDemoGameCanvas
 }
 
 
+#endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETJS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETJS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETJS_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETJS_H
+#endif // ORG_ALLBINARY_GAME_MIDLET_DEMOGAMEMIDLETJS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

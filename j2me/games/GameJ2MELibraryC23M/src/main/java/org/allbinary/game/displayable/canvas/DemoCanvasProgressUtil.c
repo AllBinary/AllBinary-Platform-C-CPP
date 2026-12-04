@@ -4,7 +4,9 @@
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.h"
 #include "org/allbinary/graphics/paint/PaintableComposite.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#if __has_include("org/allbinary/game/displayable/canvas/DemoCanvas.h")
 #include "org/allbinary/game/displayable/canvas/DemoCanvas.h"
+#endif
 
 
 

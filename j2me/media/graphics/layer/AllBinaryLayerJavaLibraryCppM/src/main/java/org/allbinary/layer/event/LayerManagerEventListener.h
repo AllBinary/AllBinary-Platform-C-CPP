@@ -68,7 +68,7 @@ class LayerManagerEvent;
         
 class LayerManagerEventListener
             : public virtual Object
-        , public virtual LayerManagerEventListenerInterface {
+            , public virtual LayerManagerEventListenerInterface {
 
 
             

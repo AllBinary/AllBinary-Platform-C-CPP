@@ -37,8 +37,12 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct MathUtil MathUtil;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/BasicAI.h"
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FlockingAI FlockingAI;
 struct FlockingAI {
@@ -91,5 +95,15 @@ void FlockingAI_staticInit(void);
 void FlockingAI_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_FLOCKINGAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_SCROLLER_FLOCKINGAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_SCROLLER_FLOCKINGAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/BasicAI.h"
+#include "java/lang/Integer.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLER_FLOCKINGAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

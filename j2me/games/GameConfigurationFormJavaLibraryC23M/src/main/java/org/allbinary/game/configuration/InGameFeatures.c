@@ -38,6 +38,9 @@
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h"
 #endif
@@ -64,6 +67,9 @@
 #endif
 #if __has_include("org/allbinary/input/gyro/ABHashtable.h")
 #include "org/allbinary/input/gyro/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
@@ -112,6 +118,9 @@
 #endif
 #if __has_include("org/allbinary/input/gyro/ABHashtable.h")
 #include "org/allbinary/input/gyro/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"

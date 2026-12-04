@@ -44,7 +44,11 @@ typedef struct CompleteMotionGestureInputToGameMotionGestureInput CompleteMotion
 typedef struct BasicTouchInputFactory BasicTouchInputFactory;
 typedef struct CancelTouchButtonInputFactory CancelTouchButtonInputFactory;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/init/GameInitializationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BaseGameInitialization BaseGameInitialization;
 struct BaseGameInitialization {
@@ -93,9 +97,18 @@ void BaseGameInitialization_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseGameInitialization_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INIT_BASEGAMEINITIALIZATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INIT_BASEGAMEINITIALIZATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INIT_BASEGAMEINITIALIZATION_H_AFTER_STRUCT
+
+#include "org/allbinary/game/init/GameInitializationInterface.h"
+
 #if __has_include("org/allbinary/game/resource/ResourceInitialization.h")
 #include "org/allbinary/game/resource/ResourceInitialization.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INIT_BASEGAMEINITIALIZATION_H
+#endif // ORG_ALLBINARY_GAME_INIT_BASEGAMEINITIALIZATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

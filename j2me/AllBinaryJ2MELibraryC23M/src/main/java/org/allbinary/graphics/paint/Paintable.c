@@ -2,7 +2,9 @@
 #include "org/allbinary/graphics/paint/Paintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#endif
 
 
 

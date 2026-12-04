@@ -30,7 +30,11 @@ typedef struct NullCanvas NullCanvas;
 typedef struct GameKeyEvent GameKeyEvent;
 typedef struct MotionGestureEvent MotionGestureEvent;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoMenuInputProcessor NoMenuInputProcessor;
 struct NoMenuInputProcessor {
@@ -111,5 +115,14 @@ void NoMenuInputProcessor_staticInit(void);
 void NoMenuInputProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NOMENUINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NOMENUINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NOMENUINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NOMENUINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

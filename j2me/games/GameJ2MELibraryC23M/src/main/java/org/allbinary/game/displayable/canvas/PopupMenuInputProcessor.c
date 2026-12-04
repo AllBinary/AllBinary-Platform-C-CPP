@@ -12,8 +12,12 @@
 #include "org/allbinary/math/RectangleCollisionUtil.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/input/GameInputStrings.h")
 #include "org/allbinary/game/input/GameInputStrings.h"
 #endif

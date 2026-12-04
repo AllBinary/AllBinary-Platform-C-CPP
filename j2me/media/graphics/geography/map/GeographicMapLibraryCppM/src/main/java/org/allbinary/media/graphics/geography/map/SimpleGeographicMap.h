@@ -84,7 +84,7 @@ class GeographicMapCellPosition;
         
 class SimpleGeographicMap
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: CommonStrings* commonStrings;
 

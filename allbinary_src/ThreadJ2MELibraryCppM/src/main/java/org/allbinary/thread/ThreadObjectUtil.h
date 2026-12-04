@@ -62,7 +62,7 @@ class PriorityRunnable;
         
 class ThreadObjectUtil
             : public virtual Object
-         {
+             {
 
     private: static ThreadObjectUtil* instance_owner();
     private: static ThreadObjectUtil* instance;

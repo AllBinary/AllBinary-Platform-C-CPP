@@ -8,14 +8,30 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/math/RectangleCollisionUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h")
 #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/ReleaseHelper.h")
 #include "org/allbinary/input/motion/button/ReleaseHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchScreenFactory.h")
 #include "org/allbinary/input/motion/button/TouchScreenFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/MultitouchReleaseHelper.h")
 #include "org/allbinary/input/motion/button/MultitouchReleaseHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonFactory.h")
 #include "org/allbinary/input/motion/button/TouchButtonFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#endif
 #if __has_include("org/allbinary/input/motion/button/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/input/motion/button/UpGameKeyEventHandlerBase.h"
 #endif
@@ -43,6 +59,9 @@
 #if __has_include("org/allbinary/util/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/util/UpGameKeyEventHandlerBase.h"
 #endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
+#endif
 #if __has_include("org/allbinary/input/motion/button/DownGameKeyEventHandlerBase.h")
 #include "org/allbinary/input/motion/button/DownGameKeyEventHandlerBase.h"
 #endif
@@ -69,6 +88,9 @@
 #endif
 #if __has_include("org/allbinary/util/DownGameKeyEventHandlerBase.h")
 #include "org/allbinary/util/DownGameKeyEventHandlerBase.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h"
 #endif
 
 

@@ -28,7 +28,11 @@
 typedef struct MovementInterface MovementInterface;
 typedef struct AllBinaryGameLayer AllBinaryGameLayer;
 typedef struct BasicDecimal BasicDecimal;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/physics/movement/MovementInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Movement Movement;
 struct Movement {
@@ -53,5 +57,14 @@ void Movement_staticInit(void);
 void Movement_register(void);
 
 
-
 #endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENT_H_AFTER_STRUCT
+
+#include "org/allbinary/physics/movement/MovementInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

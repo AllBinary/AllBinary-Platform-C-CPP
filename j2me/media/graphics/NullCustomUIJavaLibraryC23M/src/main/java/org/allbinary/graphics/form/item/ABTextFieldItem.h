@@ -17,7 +17,11 @@ typedef struct Font Font;
 typedef struct BasicColor BasicColor;
 typedef struct StringUtil StringUtil;
 typedef struct Visitor Visitor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/ABTextItem.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABTextFieldItem ABTextFieldItem;
 struct ABTextFieldItem {
@@ -109,9 +113,18 @@ void ABTextFieldItem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ABTextFieldItem_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABTEXTFIELDITEM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABTEXTFIELDITEM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABTEXTFIELDITEM_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/ABTextItem.h"
+
 #if __has_include("javax/microedition/lcdui/Font.h")
 #include "javax/microedition/lcdui/Font.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABTEXTFIELDITEM_H
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABTEXTFIELDITEM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

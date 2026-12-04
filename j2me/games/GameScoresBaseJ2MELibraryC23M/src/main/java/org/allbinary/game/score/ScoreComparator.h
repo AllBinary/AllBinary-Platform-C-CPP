@@ -28,12 +28,16 @@
 typedef struct RecordComparator RecordComparator;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/DataInputStream.h"
 #include "java/io/EOFException.h"
 #include "java/io/IOException.h"
 #include "javax/microedition/rms/RecordComparator.h"
 #include "java/lang/Long.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ScoreComparator ScoreComparator;
 struct ScoreComparator {
@@ -61,9 +65,23 @@ void ScoreComparator_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ScoreComparator_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_SCORE_SCORECOMPARATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_SCORECOMPARATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_SCORECOMPARATOR_H_AFTER_STRUCT
+
+#include "java/io/ByteArrayInputStream.h"
+#include "java/io/DataInputStream.h"
+#include "java/io/EOFException.h"
+#include "java/io/IOException.h"
+#include "javax/microedition/rms/RecordComparator.h"
+#include "java/lang/Long.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_SCORE_SCORECOMPARATOR_H
+#endif // ORG_ALLBINARY_GAME_SCORE_SCORECOMPARATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

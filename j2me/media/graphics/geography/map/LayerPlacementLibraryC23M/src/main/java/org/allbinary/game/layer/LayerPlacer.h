@@ -36,7 +36,11 @@ typedef struct LayerInterfaceVisitor LayerInterfaceVisitor;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct EnumerationUtil EnumerationUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Enumeration.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LayerPlacer LayerPlacer;
 struct LayerPlacer {
@@ -62,6 +66,14 @@ void LayerPlacer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LayerPlacer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_LAYERPLACER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_LAYERPLACER_H_AFTER_STRUCT
+
+#include "java/util/Enumeration.h"
+
 #if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"
 #endif
@@ -76,4 +88,5 @@ void LayerPlacer_register(void);
 #include "org/allbinary/graphics/GPoint.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_LAYERPLACER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

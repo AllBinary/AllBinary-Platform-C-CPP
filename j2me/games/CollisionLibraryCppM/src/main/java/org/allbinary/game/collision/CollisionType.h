@@ -59,7 +59,7 @@
         
 class CollisionType
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

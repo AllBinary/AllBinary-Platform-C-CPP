@@ -2,7 +2,9 @@
 #include "org/allbinary/game/health/HealthBarTwodAnimation.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
 #include "org/allbinary/game/health/HealthBarAnimation.h"
+#endif
 #if __has_include("org/allbinary/game/health/ViewPositionBase.h")
 #include "org/allbinary/game/health/ViewPositionBase.h"
 #endif
@@ -11,6 +13,9 @@
 #endif
 #if __has_include("org/allbinary/layer/ViewPositionBase.h")
 #include "org/allbinary/layer/ViewPositionBase.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
+#include "org/allbinary/view/ViewPositionBase.h"
 #endif
 
 

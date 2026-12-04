@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/PlatformKeyFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/allbinary/game/input/PCGameKey.h")
 #include "org/allbinary/game/input/PCGameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/PCKeyFactory.h")
 #include "org/allbinary/game/input/PCKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

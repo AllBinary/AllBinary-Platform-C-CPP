@@ -69,7 +69,7 @@ class ShakeAnimationListener;
         
 class ShakeAnimationListenerFactory
             : public virtual Object
-         {
+             {
 
     public: static ShakeAnimationListener* getInstance();
 

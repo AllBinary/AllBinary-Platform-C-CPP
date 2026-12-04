@@ -2,8 +2,12 @@
 #include "org/allbinary/game/tracking/TrackingEventCircularStaticPool.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
+#if __has_include("org/allbinary/game/tracking/TrackingEventFactory.h")
 #include "org/allbinary/game/tracking/TrackingEventFactory.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
 #include "org/allbinary/game/tracking/TrackingEvent.h"
+#endif
 
 
 static TrackingEventCircularStaticPool* TrackingEventCircularStaticPool_instance;

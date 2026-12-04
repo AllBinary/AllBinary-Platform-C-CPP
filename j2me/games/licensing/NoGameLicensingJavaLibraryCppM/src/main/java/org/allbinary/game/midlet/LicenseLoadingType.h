@@ -59,7 +59,7 @@
         
 class LicenseLoadingType
             : public virtual Object
-         {
+             {
 
 public: LicenseLoadingType(std::string name);
 

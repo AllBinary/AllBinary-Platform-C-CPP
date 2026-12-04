@@ -62,7 +62,7 @@
         
 class TimeUtil
             : public virtual Object
-         {
+             {
 
     private: static TimeUtil* instance_owner();
     private: static TimeUtil* instance;

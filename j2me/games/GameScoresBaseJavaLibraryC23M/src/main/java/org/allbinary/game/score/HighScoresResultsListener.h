@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct HighScores HighScores;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoresResultsListener HighScoresResultsListener;
 struct HighScoresResultsListener {
@@ -40,5 +44,13 @@ static inline void HighScoresResultsListener_setHighScoresArray(void* this, High
 }
 
 
-
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESRESULTSLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORESRESULTSLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORESRESULTSLISTENER_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESRESULTSLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

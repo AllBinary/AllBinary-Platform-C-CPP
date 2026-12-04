@@ -2,7 +2,9 @@
 #include "org/allbinary/game/displayable/canvas/StartIntermissionProcessor.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/TimeDelayHelper.h")
 #include "org/allbinary/game/displayable/canvas/TimeDelayHelper.h"
 #endif
@@ -15,17 +17,8 @@
 #if __has_include("org/allbinary/string/TimeDelayHelper.h")
 #include "org/allbinary/string/TimeDelayHelper.h"
 #endif
-#if __has_include("org/allbinary/game/displayable/canvas/IntermissionInterface.h")
-#include "org/allbinary/game/displayable/canvas/IntermissionInterface.h"
-#endif
-#if __has_include("org/allbinary/canvas/IntermissionInterface.h")
-#include "org/allbinary/canvas/IntermissionInterface.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/IntermissionInterface.h")
-#include "org/allbinary/logic/communication/log/IntermissionInterface.h"
-#endif
-#if __has_include("org/allbinary/string/IntermissionInterface.h")
-#include "org/allbinary/string/IntermissionInterface.h"
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/game/displayable/canvas/IntermissionInterface.h")
 #include "org/allbinary/game/displayable/canvas/IntermissionInterface.h"
@@ -38,6 +31,24 @@
 #endif
 #if __has_include("org/allbinary/string/IntermissionInterface.h")
 #include "org/allbinary/string/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/game/IntermissionInterface.h")
+#include "org/allbinary/game/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/IntermissionInterface.h")
+#include "org/allbinary/game/displayable/canvas/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/canvas/IntermissionInterface.h")
+#include "org/allbinary/canvas/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/IntermissionInterface.h")
+#include "org/allbinary/logic/communication/log/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/string/IntermissionInterface.h")
+#include "org/allbinary/string/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/game/IntermissionInterface.h")
+#include "org/allbinary/game/IntermissionInterface.h"
 #endif
 
 

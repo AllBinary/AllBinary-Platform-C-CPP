@@ -2,7 +2,9 @@
 #include "org/allbinary/game/displayable/canvas/BaseMenuBehavior.h"
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEvent.h"
 #include "org/allbinary/graphics/paint/NullPaintable.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 static BaseMenuBehavior* BaseMenuBehavior_instance;

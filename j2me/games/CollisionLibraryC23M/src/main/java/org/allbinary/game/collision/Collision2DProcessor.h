@@ -13,7 +13,11 @@
 #include "allbinary_java.h"
 typedef struct CollisionProcessor CollisionProcessor;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/collision/CollisionProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Collision2DProcessor Collision2DProcessor;
 struct Collision2DProcessor {
@@ -31,5 +35,14 @@ void Collision2DProcessor_staticInit(void);
 void Collision2DProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLISION2DPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_COLLISION2DPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_COLLISION2DPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/collision/CollisionProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLISION2DPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -11,10 +11,18 @@
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickupableInterface.h")
 #include "org/allbinary/game/layer/pickup/PickupableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
 #endif
@@ -62,6 +70,9 @@
 #endif
 #if __has_include("org/allbinary/view/BasicLayerProcessor.h")
 #include "org/allbinary/view/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
+#include "org/allbinary/layer/BasicLayerProcessor.h"
 #endif
 
 

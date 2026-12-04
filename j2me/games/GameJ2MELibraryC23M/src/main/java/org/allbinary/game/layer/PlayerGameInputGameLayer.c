@@ -9,7 +9,9 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/view/StaticViewPosition.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayer.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

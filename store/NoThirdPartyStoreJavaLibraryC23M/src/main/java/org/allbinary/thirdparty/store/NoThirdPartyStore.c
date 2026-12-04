@@ -2,7 +2,9 @@
 #include "org/allbinary/thirdparty/store/NoThirdPartyStore.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if __has_include("org/allbinary/thirdparty/store/ThirdPartyStore.h")
 #include "org/allbinary/thirdparty/store/ThirdPartyStore.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

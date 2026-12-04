@@ -63,7 +63,7 @@ class GeographicPathFinderBase;
         
 class PathFindingInfoInterface
             : public virtual Object
-         {
+             {
 
     public: virtual BasicArrayList* getStartPathFindingNodeList() = 0;
 

@@ -72,7 +72,7 @@ class NoPlayer;
         
 class Sound
             : public virtual Object
-        , public virtual SoundInterface, public virtual Runnable {
+            , public virtual SoundInterface, public virtual Runnable {
 
     private: std::string resource;
 

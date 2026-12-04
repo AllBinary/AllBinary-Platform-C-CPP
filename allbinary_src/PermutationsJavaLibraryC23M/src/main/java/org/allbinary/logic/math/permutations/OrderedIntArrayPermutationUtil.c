@@ -2,7 +2,9 @@
 #include "org/allbinary/logic/math/permutations/OrderedIntArrayPermutationUtil.h"
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/logic/math/permutations/IntPermutationVisitor.h")
 #include "org/allbinary/logic/math/permutations/IntPermutationVisitor.h"
+#endif
 
 
 static OrderedIntArrayPermutationUtil* OrderedIntArrayPermutationUtil_instance;

@@ -18,6 +18,9 @@
 #if __has_include("org/allbinary/layer/ViewPositionBase.h")
 #include "org/allbinary/layer/ViewPositionBase.h"
 #endif
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
+#include "org/allbinary/view/ViewPositionBase.h"
+#endif
 #if __has_include("org/allbinary/game/health/ViewPositionBase.h")
 #include "org/allbinary/game/health/ViewPositionBase.h"
 #endif
@@ -32,6 +35,9 @@
 #endif
 #if __has_include("org/allbinary/layer/ViewPositionBase.h")
 #include "org/allbinary/layer/ViewPositionBase.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
+#include "org/allbinary/view/ViewPositionBase.h"
 #endif
 
 

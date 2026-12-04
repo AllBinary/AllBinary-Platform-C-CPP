@@ -25,6 +25,9 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/NullUtil.h"
 // #include "org/allbinary/logic/java/exception/ExceptionUtil.h"
 // #include "org/allbinary/logic/string/StringMaker.h"
@@ -32,6 +35,7 @@
 // #include "org/allbinary/string/CommonLabels.h"
 // #include "org/allbinary/string/CommonSeps.h"
 // #include "org/allbinary/time/TimeStampUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //NoPlatform
 typedef struct LogFormatUtil LogFormatUtil;
@@ -59,5 +63,20 @@ void LogFormatUtil_staticInit(void);
 void LogFormatUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/NullUtil.h"
+// #include "org/allbinary/logic/java/exception/ExceptionUtil.h"
+// #include "org/allbinary/logic/string/StringMaker.h"
+// #include "org/allbinary/logic/string/StringUtil.h"
+// #include "org/allbinary/string/CommonLabels.h"
+// #include "org/allbinary/string/CommonSeps.h"
+// #include "org/allbinary/time/TimeStampUtil.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

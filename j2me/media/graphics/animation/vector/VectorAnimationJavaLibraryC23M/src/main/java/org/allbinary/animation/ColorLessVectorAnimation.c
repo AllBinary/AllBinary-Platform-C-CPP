@@ -2,8 +2,12 @@
 #include "org/allbinary/animation/ColorLessVectorAnimation.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#if __has_include("org/allbinary/animation/VectorAnimation.h")
 #include "org/allbinary/animation/VectorAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

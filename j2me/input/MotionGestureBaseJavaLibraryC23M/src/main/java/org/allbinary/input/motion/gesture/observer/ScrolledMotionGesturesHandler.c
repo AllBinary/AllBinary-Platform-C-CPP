@@ -2,8 +2,12 @@
 #include "org/allbinary/input/motion/gesture/observer/ScrolledMotionGesturesHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h")
 #include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+#endif
 
 
 static ScrolledMotionGesturesHandler* ScrolledMotionGesturesHandler_SINGLETON;

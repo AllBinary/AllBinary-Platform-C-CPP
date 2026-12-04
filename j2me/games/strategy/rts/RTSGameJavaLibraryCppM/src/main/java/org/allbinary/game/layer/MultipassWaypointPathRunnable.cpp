@@ -276,7 +276,7 @@ this->pathFindingInfo= JavaBoxes::toObject(this->targetPathFindingLayer->getWayp
 this->list= this->targetPathFindingLayer->getWaypointBehavior()->getWaypoint()->getPathsList(geographicMapCellPosition, localPathFindingInfo, this->multipassState);
     
 
-                        if(this->list != this->basicArrayListUtil->getImmutableInstance())
+                        if((dynamic_cast<const void*>(this->list) != dynamic_cast<const void*>(this->basicArrayListUtil->getImmutableInstance())))
                         
                                     {
                                     this->END_RUNNABLE->run();
@@ -320,7 +320,7 @@ this->finish();
 this->list= this->targetPathFindingLayer->getWaypointBehavior()->getWaypoint()->getPathsList(geographicMapCellPosition, localPathFindingInfo, this->multipassState);
     
 
-                        if(this->list != this->basicArrayListUtil->getImmutableInstance())
+                        if((dynamic_cast<const void*>(this->list) != dynamic_cast<const void*>(this->basicArrayListUtil->getImmutableInstance())))
                         
                                     {
                                     this->END_RUNNABLE->run();

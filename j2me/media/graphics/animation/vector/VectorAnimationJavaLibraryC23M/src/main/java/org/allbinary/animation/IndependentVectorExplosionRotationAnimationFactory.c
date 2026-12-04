@@ -3,12 +3,24 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/vector/VectorInfo.h"
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationFactoryInterface.h")
 #include "org/allbinary/animation/VectorAnimationFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorRotationGenerator.h")
 #include "org/allbinary/animation/VectorRotationGenerator.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorExplosionGenerator.h")
 #include "org/allbinary/animation/VectorExplosionGenerator.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

@@ -66,7 +66,7 @@ class RaceTrackGeographicMap;
         
 class RaceTrackGeographicMapInterfaceFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

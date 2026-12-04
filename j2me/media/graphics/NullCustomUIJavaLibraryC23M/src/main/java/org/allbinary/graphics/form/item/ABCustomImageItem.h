@@ -15,7 +15,11 @@ typedef struct ABCustomItem ABCustomItem;
 typedef struct Image Image;
 typedef struct NullImage NullImage;
 typedef struct BasicColor BasicColor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABCustomImageItem ABCustomImageItem;
 struct ABCustomImageItem {
@@ -79,8 +83,17 @@ void ABCustomImageItem_staticInit(void);
 void ABCustomImageItem_register(void);
 
 
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABCUSTOMIMAGEITEM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABCUSTOMIMAGEITEM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABCUSTOMIMAGEITEM_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/ABCustomItem.h"
+
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABCUSTOMIMAGEITEM_H
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_ABCUSTOMIMAGEITEM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

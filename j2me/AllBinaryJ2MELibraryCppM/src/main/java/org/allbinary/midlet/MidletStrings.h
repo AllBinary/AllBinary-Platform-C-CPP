@@ -59,7 +59,7 @@
         
 class MidletStrings
             : public virtual Object
-         {
+             {
 
     private: static MidletStrings* instance_owner();
     private: static MidletStrings* instance;

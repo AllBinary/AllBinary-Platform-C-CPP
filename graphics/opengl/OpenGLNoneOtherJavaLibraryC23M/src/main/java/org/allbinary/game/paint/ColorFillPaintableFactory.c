@@ -3,9 +3,15 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
+#if __has_include("org/allbinary/game/paint/ColorFillPaintable.h")
 #include "org/allbinary/game/paint/ColorFillPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/OverScanColorFillPaintable.h")
 #include "org/allbinary/game/paint/OverScanColorFillPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
 #include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#endif
 #if __has_include("org/allbinary/logic/system/os/OperatingSystemFactory.h")
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
 #endif

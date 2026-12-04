@@ -59,7 +59,7 @@ class GL10;
         
 class Renderer
             : public virtual Object
-         {
+             {
 
     public: virtual void onSurfaceCreated(GL10* gl, EGLConfig* config) = 0;
 

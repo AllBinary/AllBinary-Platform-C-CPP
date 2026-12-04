@@ -52,7 +52,7 @@ class CompleteMotionGestureInputEvent;
         
 class CompleteMotionGestureInputEventListener
             : public virtual Object
-        , public virtual CompleteMotionGestureInputEventListenerInterface {
+            , public virtual CompleteMotionGestureInputEventListenerInterface {
 
 
             

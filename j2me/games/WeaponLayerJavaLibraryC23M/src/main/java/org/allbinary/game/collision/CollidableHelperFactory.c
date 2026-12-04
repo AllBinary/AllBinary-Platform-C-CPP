@@ -3,8 +3,12 @@
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/collision/SourceCollisionHelper.h")
 #include "org/allbinary/game/collision/SourceCollisionHelper.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionHelper.h")
 #include "org/allbinary/game/collision/CollisionHelper.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif

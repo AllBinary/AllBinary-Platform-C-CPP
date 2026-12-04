@@ -146,7 +146,7 @@ int32_t LoadGameForm_getSelectedId(LoadGameForm* this) {
 int32_t LoadGameForm_getSelectedText(LoadGameForm* this) {
         if (this->areChoices) {
             ChoiceGroup* choiceGroup = ((ChoiceGroup*) Form_get((void*) this, 0));
-            int32_t value = ((int32_t) (java_string_of(ChoiceGroup_getString(choiceGroup, ChoiceGroup_getSelectedIndex(choiceGroup)))));
+            int32_t value = ((int32_t) (((int32_t) strtol(ChoiceGroup_getString(choiceGroup, ChoiceGroup_getSelectedIndex(choiceGroup)), nullptr, 10))));
             return value;
         } else {
             return -1;

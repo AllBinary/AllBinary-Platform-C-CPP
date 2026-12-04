@@ -57,7 +57,7 @@
         
 class IdentifierInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int32_t getId() = 0;
 

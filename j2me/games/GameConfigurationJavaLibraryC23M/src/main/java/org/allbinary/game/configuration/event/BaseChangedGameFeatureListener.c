@@ -11,8 +11,12 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/configuration/event/GameFeatureListenerInterface.h")
 #include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/GameFeatureEvent.h")
 #include "org/allbinary/game/configuration/event/GameFeatureEvent.h"
+#endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif

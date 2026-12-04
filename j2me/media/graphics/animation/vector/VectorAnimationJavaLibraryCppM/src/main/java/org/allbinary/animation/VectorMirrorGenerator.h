@@ -75,7 +75,7 @@ class VectorAnimationUtil;
         
 class VectorMirrorGenerator
             : public virtual Object
-         {
+             {
 
     private: static VectorMirrorGenerator* instance_owner();
     private: static VectorMirrorGenerator* instance;

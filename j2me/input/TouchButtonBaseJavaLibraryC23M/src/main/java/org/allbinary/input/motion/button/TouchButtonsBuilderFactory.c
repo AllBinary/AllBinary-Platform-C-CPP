@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/button/TouchButtonsBuilderFactory.h"
+#if __has_include("org/allbinary/input/motion/button/NoButtonsTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/NoButtonsTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#endif
 
 
 TouchButtonsBuilderFactory* TouchButtonsBuilderFactory_NO_TOUCH_BUTTON_BUILDER_FACTORY;

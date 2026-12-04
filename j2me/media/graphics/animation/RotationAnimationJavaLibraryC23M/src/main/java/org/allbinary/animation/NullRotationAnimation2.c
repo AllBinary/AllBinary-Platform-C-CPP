@@ -4,8 +4,12 @@
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/math/AngleInfo.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/animation/NullRotationAnimation.h")
 #include "org/allbinary/animation/NullRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimationBehavior.h")
 #include "org/allbinary/animation/IndexedAnimationBehavior.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif

@@ -59,7 +59,7 @@
         
 class AbeClientInformationData
             : public virtual Object
-         {
+             {
 
     private: static AbeClientInformationData* instance_owner();
     private: static AbeClientInformationData* instance;

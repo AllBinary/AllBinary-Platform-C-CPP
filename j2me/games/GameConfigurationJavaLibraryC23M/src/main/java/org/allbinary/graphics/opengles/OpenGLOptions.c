@@ -4,7 +4,9 @@
 #include "org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureFactory.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif

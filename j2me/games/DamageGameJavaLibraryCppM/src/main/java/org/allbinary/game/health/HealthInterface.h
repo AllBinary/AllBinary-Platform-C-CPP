@@ -62,7 +62,7 @@ class HealthListenerInterface;
         
 class HealthInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool isAlive() = 0;
 

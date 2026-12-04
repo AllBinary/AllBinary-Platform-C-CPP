@@ -31,7 +31,11 @@ typedef struct GPoint GPoint;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CurrentlyPressedTouchButtonSingletonDebug CurrentlyPressedTouchButtonSingletonDebug;
 struct CurrentlyPressedTouchButtonSingletonDebug {
@@ -91,5 +95,14 @@ void CurrentlyPressedTouchButtonSingletonDebug_staticInit(void);
 void CurrentlyPressedTouchButtonSingletonDebug_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_CURRENTLYPRESSEDTOUCHBUTTONSINGLETONDEBUG_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_BUTTON_CURRENTLYPRESSEDTOUCHBUTTONSINGLETONDEBUG_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_BUTTON_CURRENTLYPRESSEDTOUCHBUTTONSINGLETONDEBUG_H_AFTER_STRUCT
+
+#include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_CURRENTLYPRESSEDTOUCHBUTTONSINGLETONDEBUG_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

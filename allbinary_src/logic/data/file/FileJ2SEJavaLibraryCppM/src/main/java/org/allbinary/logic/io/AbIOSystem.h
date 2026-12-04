@@ -59,7 +59,7 @@
         
 class AbIOSystem
             : public virtual Object
-         {
+             {
 
     private: static AbIOSystem* instance_owner();
     private: static AbIOSystem* instance;

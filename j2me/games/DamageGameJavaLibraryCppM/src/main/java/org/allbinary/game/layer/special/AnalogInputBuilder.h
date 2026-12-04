@@ -128,7 +128,7 @@ class SpecialAnalogRightTriggerGameInputProcessor;
         
 class AnalogInputBuilder
             : public virtual Object
-         {
+             {
 
     private: static AnalogInputBuilder* instance_owner();
     private: static AnalogInputBuilder* instance;

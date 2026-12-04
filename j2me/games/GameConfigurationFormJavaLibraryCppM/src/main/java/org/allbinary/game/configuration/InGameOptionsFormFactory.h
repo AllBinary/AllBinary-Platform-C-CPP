@@ -73,7 +73,7 @@ class InGameOptionsForm;
         
 class InGameOptionsFormFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

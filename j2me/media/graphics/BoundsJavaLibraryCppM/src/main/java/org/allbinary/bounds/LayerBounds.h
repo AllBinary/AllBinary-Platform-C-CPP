@@ -71,7 +71,7 @@ class BoundsVisitorInterface;
         
 class LayerBounds
             : public virtual Object
-        , public virtual BoundsChangeEventListener {
+            , public virtual BoundsChangeEventListener {
 
     /*protected*/ public: LogUtil* logUtil;
 

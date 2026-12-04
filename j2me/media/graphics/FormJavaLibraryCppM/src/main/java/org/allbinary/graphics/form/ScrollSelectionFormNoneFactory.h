@@ -64,7 +64,7 @@ class ScrollSelectionForm;
         
 class ScrollSelectionFormNoneFactory
             : public virtual Object
-         {
+             {
 
     public: static ScrollSelectionForm* getInstance();
 

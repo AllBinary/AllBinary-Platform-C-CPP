@@ -5,8 +5,12 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/TimeDelayHelper.h")
 #include "org/allbinary/game/displayable/canvas/TimeDelayHelper.h"
 #endif
@@ -18,6 +22,9 @@
 #endif
 #if __has_include("org/allbinary/string/TimeDelayHelper.h")
 #include "org/allbinary/string/TimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"

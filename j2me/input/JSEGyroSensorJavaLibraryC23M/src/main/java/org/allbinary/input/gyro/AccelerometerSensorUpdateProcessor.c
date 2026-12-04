@@ -38,6 +38,9 @@
 #if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
 #endif
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
 #if __has_include("org/allbinary/canvas/AllBinaryOrientationSensor.h")
 #include "org/allbinary/canvas/AllBinaryOrientationSensor.h"
 #endif
@@ -59,6 +62,9 @@
 #if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
 #endif
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
 #if __has_include("org/allbinary/canvas/AllBinaryOrientationSensor.h")
 #include "org/allbinary/canvas/AllBinaryOrientationSensor.h"
 #endif
@@ -76,6 +82,9 @@
 #endif
 #if __has_include("org/allbinary/input/accelerometer/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/accelerometer/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
 #endif
 
 

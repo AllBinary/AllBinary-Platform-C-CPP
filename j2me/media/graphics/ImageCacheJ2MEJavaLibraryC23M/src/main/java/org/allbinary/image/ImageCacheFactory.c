@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/image/ImageCacheFactory.h"
+#if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"
+#endif
 
 
 static ImageCache* ImageCacheFactory_IMAGE_CACHE;

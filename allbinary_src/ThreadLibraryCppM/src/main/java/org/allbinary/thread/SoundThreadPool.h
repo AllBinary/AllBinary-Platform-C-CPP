@@ -64,7 +64,7 @@ class ThreadPool;
         
 class SoundThreadPool
             : public virtual Object
-         {
+             {
 
     private: static ThreadPool* instance_owner();
     private: static ThreadPool* instance;

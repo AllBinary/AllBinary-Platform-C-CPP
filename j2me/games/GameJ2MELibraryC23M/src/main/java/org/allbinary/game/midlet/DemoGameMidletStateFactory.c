@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/midlet/DemoGameMidletStateFactory.h"
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
 #include "org/allbinary/game/midlet/DemoGameMidletState.h"
+#endif
 
 
 static DemoGameMidletStateFactory* DemoGameMidletStateFactory_STATE;

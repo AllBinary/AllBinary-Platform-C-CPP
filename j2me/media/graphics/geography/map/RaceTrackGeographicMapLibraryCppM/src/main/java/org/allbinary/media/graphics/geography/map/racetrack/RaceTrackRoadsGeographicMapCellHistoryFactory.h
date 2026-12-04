@@ -60,7 +60,7 @@ class GeographicMapCellHistory;
         
 class RaceTrackRoadsGeographicMapCellHistoryFactory
             : public virtual Object
-         {
+             {
 
     private: static GeographicMapCellHistory* geographicMapCellHistory_owner();
     private: static GeographicMapCellHistory* geographicMapCellHistory;

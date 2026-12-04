@@ -63,7 +63,7 @@ class ABCustomItem;
         
 class ItemIndexPaintable
             : public virtual Object
-         {
+             {
 
     private: static ItemIndexPaintable* instance_owner();
     private: static ItemIndexPaintable* instance;

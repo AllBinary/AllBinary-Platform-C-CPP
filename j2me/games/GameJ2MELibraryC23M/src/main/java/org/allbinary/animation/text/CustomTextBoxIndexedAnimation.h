@@ -36,10 +36,14 @@ typedef struct BasicColor BasicColor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct CustomTextBox CustomTextBox;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/game/input/event/RawKeyEventListener.h"
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/animation/text/TextInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CustomTextBoxIndexedAnimation CustomTextBoxIndexedAnimation;
 struct CustomTextBoxIndexedAnimation {
@@ -167,6 +171,17 @@ void CustomTextBoxIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomTextBoxIndexedAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimation.h"
+#include "org/allbinary/game/input/event/RawKeyEventListener.h"
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#include "org/allbinary/animation/text/TextInterface.h"
+
 #if __has_include("org/allbinary/graphics/form/item/CustomTextBox.h")
 #include "org/allbinary/graphics/form/item/CustomTextBox.h"
 #endif
@@ -175,4 +190,5 @@ void CustomTextBoxIndexedAnimation_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -49,7 +49,7 @@ class OpenGLESImageExclusionUtil;
         // Shares image operations between the SWT and OpenGL implementations. 
 class SwtOpenGLESImageBridge
             : public virtual Object
-         {
+             {
 
     public: static Image* addImage(OpenGLUtil* util, Image* image);
 

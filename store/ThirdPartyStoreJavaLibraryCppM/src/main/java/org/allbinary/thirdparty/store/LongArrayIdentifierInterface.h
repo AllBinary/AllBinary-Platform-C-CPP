@@ -59,7 +59,7 @@
         
 class LongArrayIdentifierInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::vector<int64_t> getLongArrayIdentifier() = 0;
 

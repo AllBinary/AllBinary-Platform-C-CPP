@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/configuration/event/ChangedGameFeatureListener.h"
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#if __has_include("org/allbinary/game/configuration/event/BaseChangedGameFeatureListener.h")
 #include "org/allbinary/game/configuration/event/BaseChangedGameFeatureListener.h"
+#endif
 
 
 static ChangedGameFeatureListener* ChangedGameFeatureListener_gameFeatureListener;

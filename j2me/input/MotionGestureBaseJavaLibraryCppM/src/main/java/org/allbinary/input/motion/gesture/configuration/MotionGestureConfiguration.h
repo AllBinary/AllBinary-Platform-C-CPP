@@ -66,7 +66,7 @@ class BasicArrayListD;
         
 class MotionGestureConfiguration
             : public virtual Object
-         {
+             {
 
     private: bool diagonalMotionGestureAllowed = true;
 

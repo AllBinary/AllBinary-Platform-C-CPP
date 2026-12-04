@@ -64,7 +64,7 @@ class ProcessPaintable;
         
 class ProcessPaintableSingletonFactory
             : public virtual Object
-         {
+             {
 
     private: static ProcessPaintable* SINGLETON_owner();
     private: static ProcessPaintable* SINGLETON;

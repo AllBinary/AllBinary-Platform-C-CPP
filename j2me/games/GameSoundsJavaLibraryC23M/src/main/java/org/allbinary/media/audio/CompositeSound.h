@@ -28,7 +28,11 @@
 typedef struct Sound Sound;
 typedef struct PlayerComposite PlayerComposite;
 typedef struct AllBinaryMediaManager AllBinaryMediaManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/audio/Sound.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CompositeSound CompositeSound;
 struct CompositeSound {
@@ -64,5 +68,14 @@ void CompositeSound_staticInit(void);
 void CompositeSound_register(void);
 
 
-
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_COMPOSITESOUND_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_COMPOSITESOUND_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_COMPOSITESOUND_H_AFTER_STRUCT
+
+#include "org/allbinary/media/audio/Sound.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_COMPOSITESOUND_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

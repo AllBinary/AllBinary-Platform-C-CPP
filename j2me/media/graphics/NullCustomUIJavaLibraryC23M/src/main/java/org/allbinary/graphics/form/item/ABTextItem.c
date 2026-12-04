@@ -2,9 +2,15 @@
 #include "org/allbinary/graphics/form/item/ABTextItem.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/graphics/form/item/CustomCustomItem.h")
 #include "org/allbinary/graphics/form/item/CustomCustomItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItemInterface.h")
 #include "org/allbinary/graphics/form/item/ABCustomItemInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABStringComponent.h")
 #include "org/allbinary/graphics/form/item/ABStringComponent.h"
+#endif
 
 
 

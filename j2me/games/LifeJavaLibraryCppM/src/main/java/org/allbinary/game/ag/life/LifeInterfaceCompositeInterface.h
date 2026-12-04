@@ -62,7 +62,7 @@ class Life;
         
 class LifeInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Life* getLifeInterface() = 0;
 

@@ -59,7 +59,7 @@
         //TouchJ2MENone
 class TouchJ2ME
             : public virtual Object
-         {
+             {
 
 public: TouchJ2ME();
 

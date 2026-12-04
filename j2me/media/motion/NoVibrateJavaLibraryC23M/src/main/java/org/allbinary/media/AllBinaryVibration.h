@@ -28,7 +28,11 @@
 typedef struct AllBinaryVibrationME AllBinaryVibrationME;
 typedef struct AllBinaryNoVibration AllBinaryNoVibration;
 typedef struct GameConfigurationCentral GameConfigurationCentral;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/AllBinaryVibrationME.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryVibration AllBinaryVibration;
 struct AllBinaryVibration {
@@ -53,5 +57,14 @@ void AllBinaryVibration_staticInit(void);
 void AllBinaryVibration_register(void);
 
 
-
 #endif // ORG_ALLBINARY_MEDIA_ALLBINARYVIBRATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_ALLBINARYVIBRATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_ALLBINARYVIBRATION_H_AFTER_STRUCT
+
+#include "org/allbinary/media/AllBinaryVibrationME.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_ALLBINARYVIBRATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

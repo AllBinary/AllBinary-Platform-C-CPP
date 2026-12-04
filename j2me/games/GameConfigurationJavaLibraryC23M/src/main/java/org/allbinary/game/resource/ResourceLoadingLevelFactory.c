@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/resource/ResourceLoadingLevelFactory.h"
+#if __has_include("org/allbinary/game/resource/ResourceLoadingLevel.h")
 #include "org/allbinary/game/resource/ResourceLoadingLevel.h"
+#endif
 
 
 static ResourceLoadingLevelFactory* ResourceLoadingLevelFactory_instance;

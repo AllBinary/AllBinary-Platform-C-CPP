@@ -62,7 +62,7 @@ class JsConstructor;
         
 class RectangleCollisionUtil
             : public virtual Object
-         {
+             {
 
     private: static RectangleCollisionUtil* instance_owner();
     private: static RectangleCollisionUtil* instance;

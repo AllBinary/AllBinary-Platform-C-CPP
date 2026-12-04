@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct PickupProcessorInterface PickupProcessorInterface;
 typedef struct PickedUpLayerInterface PickedUpLayerInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PickupBehaviorInterface PickupBehaviorInterface;
 struct PickupBehaviorInterface {
@@ -46,5 +50,13 @@ static inline void PickupBehaviorInterface_doPickupLayer(void* this, PickedUpLay
 }
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPBEHAVIORINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPBEHAVIORINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPBEHAVIORINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPBEHAVIORINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

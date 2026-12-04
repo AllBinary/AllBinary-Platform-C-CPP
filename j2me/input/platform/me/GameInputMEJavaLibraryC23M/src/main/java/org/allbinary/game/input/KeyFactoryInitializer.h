@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Init Init;
 typedef struct LogUtil LogUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/init/Init.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct KeyFactoryInitializer KeyFactoryInitializer;
 struct KeyFactoryInitializer {
@@ -45,9 +49,18 @@ void KeyFactoryInitializer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void KeyFactoryInitializer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_KEYFACTORYINITIALIZER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_KEYFACTORYINITIALIZER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_KEYFACTORYINITIALIZER_H_AFTER_STRUCT
+
+#include "org/allbinary/init/Init.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INPUT_KEYFACTORYINITIALIZER_H
+#endif // ORG_ALLBINARY_GAME_INPUT_KEYFACTORYINITIALIZER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

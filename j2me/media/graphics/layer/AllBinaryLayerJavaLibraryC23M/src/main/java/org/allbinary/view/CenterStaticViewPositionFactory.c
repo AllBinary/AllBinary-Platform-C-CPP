@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/view/CenterStaticViewPositionFactory.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#if __has_include("org/allbinary/view/StaticViewPosition.h")
 #include "org/allbinary/view/StaticViewPosition.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
 #include "org/allbinary/view/ViewPositionBase.h"
+#endif
 
 
 

@@ -2,7 +2,9 @@
 #include "org/allbinary/logic/util/cache/BaseCircularPool.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/logic/util/cache/AllBinaryObjectFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/AllBinaryObjectFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -63,7 +65,7 @@ void BaseCircularPool_initMethod(BaseCircularPool* this, AllBinaryObjectFactoryI
         CircularIndexUtil_setIndex(this->circularIndexUtil, 0);
         int32_t size = CircularIndexUtil_getSize(this->circularIndexUtil);
         for (int32_t index = 0; index < size; index++) {
-            this->OBJECT_ARRAY[index] = AllBinaryObjectFactoryInterface_getInstance(allBinaryObjectFactoryInterface);
+            this->OBJECT_ARRAY[index] = JAVA_BOX(AllBinaryObjectFactoryInterface_getInstance(allBinaryObjectFactoryInterface));
         }
 }
 

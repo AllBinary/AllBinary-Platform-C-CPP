@@ -29,7 +29,11 @@ typedef struct CollisionType CollisionType;
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct NamedInterface NamedInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/NamedInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CollidableInterface CollidableInterface;
 struct CollidableInterface {
@@ -60,5 +64,14 @@ static inline CollisionType* CollidableInterface_getCollisionTypeWith(void* this
 #define CollidableInterface_getName NamedInterface_getName
 
 
-
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/NamedInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

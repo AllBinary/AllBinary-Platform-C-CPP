@@ -2,7 +2,9 @@
 #include "org/allbinary/game/displayable/canvas/DemoGameStartupRunnable.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/displayable/canvas/DemoCanvas.h")
 #include "org/allbinary/game/displayable/canvas/DemoCanvas.h"
+#endif
 
 
 

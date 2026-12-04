@@ -109,7 +109,7 @@ class TouchButton;
         
 class TouchButtonRecognizer
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

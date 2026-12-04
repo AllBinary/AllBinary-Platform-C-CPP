@@ -64,7 +64,7 @@ class Feature;
         
 class MainFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static MainFeatureFactory* instance_owner();
     private: static MainFeatureFactory* instance;

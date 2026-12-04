@@ -88,7 +88,7 @@ class FormType;
         
 class CommandCurrentSelectionFormFactory
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

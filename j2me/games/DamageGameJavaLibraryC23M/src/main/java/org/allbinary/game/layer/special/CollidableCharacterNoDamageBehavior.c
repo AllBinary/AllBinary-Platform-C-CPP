@@ -6,8 +6,12 @@
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h")
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
 #if __has_include("org/allbinary/game/layer/special/CollidableBaseBehavior.h")
 #include "org/allbinary/game/layer/special/CollidableBaseBehavior.h"
 #endif
@@ -29,6 +33,9 @@
 #if __has_include("org/allbinary/logic/communication/log/CollidableBaseBehavior.h")
 #include "org/allbinary/logic/communication/log/CollidableBaseBehavior.h"
 #endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
 #if __has_include("org/allbinary/game/layer/special/PickupBehavior.h")
 #include "org/allbinary/game/layer/special/PickupBehavior.h"
 #endif
@@ -49,6 +56,9 @@
 #endif
 #if __has_include("org/allbinary/logic/communication/log/PickupBehavior.h")
 #include "org/allbinary/logic/communication/log/PickupBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickupBehavior.h")
+#include "org/allbinary/game/layer/pickup/PickupBehavior.h"
 #endif
 
 

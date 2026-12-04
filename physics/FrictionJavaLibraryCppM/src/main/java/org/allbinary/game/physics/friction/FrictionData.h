@@ -59,7 +59,7 @@
         
 class FrictionData
             : public virtual Object
-         {
+             {
 
     private: static inline const int32_t FRICTION_DENOMINATOR = 100;
 

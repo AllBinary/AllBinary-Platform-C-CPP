@@ -6,7 +6,9 @@
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #include "org/allbinary/logic/math/vector/AxisMathVectorUtil.h"
 #include "org/allbinary/math/AngleFactory.h"
+#if __has_include("org/allbinary/physics/movement/Movement.h")
 #include "org/allbinary/physics/movement/Movement.h"
+#endif
 #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #endif

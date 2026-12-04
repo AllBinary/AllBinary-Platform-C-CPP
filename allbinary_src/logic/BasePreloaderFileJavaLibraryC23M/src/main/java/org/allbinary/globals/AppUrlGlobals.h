@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct UrlGlobalsInterface UrlGlobalsInterface;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/globals/UrlGlobalsInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //implements
 typedef struct AppUrlGlobals AppUrlGlobals;
@@ -56,5 +60,14 @@ void AppUrlGlobals_staticInit(void);
 void AppUrlGlobals_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GLOBALS_APPURLGLOBALS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GLOBALS_APPURLGLOBALS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GLOBALS_APPURLGLOBALS_H_AFTER_STRUCT
+
+#include "org/allbinary/globals/UrlGlobalsInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GLOBALS_APPURLGLOBALS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

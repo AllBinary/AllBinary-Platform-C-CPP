@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/button/TouchButtonVisitor.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
 
 
 

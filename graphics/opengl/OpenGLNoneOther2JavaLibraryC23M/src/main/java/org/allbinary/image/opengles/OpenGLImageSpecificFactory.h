@@ -25,9 +25,13 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 // #include "org/allbinary/logic/string/StringMaker.h"
 // #include "org/allbinary/logic/string/StringUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLImageSpecificFactory OpenGLImageSpecificFactory;
 struct OpenGLImageSpecificFactory {
@@ -45,5 +49,16 @@ void OpenGLImageSpecificFactory_staticInit(void);
 void OpenGLImageSpecificFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGESPECIFICFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGESPECIFICFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGESPECIFICFACTORY_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/communication/log/PreLogUtil.h"
+// #include "org/allbinary/logic/string/StringMaker.h"
+// #include "org/allbinary/logic/string/StringUtil.h"
+
+
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLIMAGESPECIFICFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

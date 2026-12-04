@@ -8,8 +8,12 @@
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/media/ScaleProperties.h"
 #include "org/allbinary/media/image/ImageToRotationImageArrayUtil.h"
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif

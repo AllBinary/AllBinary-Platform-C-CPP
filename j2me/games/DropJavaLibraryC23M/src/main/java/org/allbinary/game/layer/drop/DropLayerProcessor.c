@@ -3,7 +3,9 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/layer/drop/DropLayerInterface.h")
 #include "org/allbinary/game/layer/drop/DropLayerInterface.h"
+#endif
 
 
 static BasicLayerProcessor* DropLayerProcessor_LAYER_PROCESSOR;

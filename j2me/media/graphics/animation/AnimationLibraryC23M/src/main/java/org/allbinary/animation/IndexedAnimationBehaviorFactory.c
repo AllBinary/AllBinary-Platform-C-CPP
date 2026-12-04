@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/IndexedAnimationBehaviorFactory.h"
+#if __has_include("org/allbinary/animation/AnimationBehaviorFactory.h")
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimationBehavior.h")
 #include "org/allbinary/animation/IndexedAnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 
 
 

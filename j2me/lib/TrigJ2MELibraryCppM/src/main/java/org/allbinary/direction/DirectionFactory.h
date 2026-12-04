@@ -67,7 +67,7 @@ class Direction;
         
 class DirectionFactory
             : public virtual Object
-         {
+             {
 
     private: static DirectionFactory* instance_owner();
     private: static DirectionFactory* instance;

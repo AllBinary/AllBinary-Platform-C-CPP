@@ -35,7 +35,11 @@ typedef struct StringMaker StringMaker;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FeaturedResourceRelativeRelationshipFactory FeaturedResourceRelativeRelationshipFactory;
 struct FeaturedResourceRelativeRelationshipFactory {
@@ -68,6 +72,14 @@ void FeaturedResourceRelativeRelationshipFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void FeaturedResourceRelativeRelationshipFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_RESOURCE_FEATUREDRESOURCERELATIVERELATIONSHIPFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_RESOURCE_FEATUREDRESOURCERELATIVERELATIONSHIPFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_RESOURCE_FEATUREDRESOURCERELATIVERELATIONSHIPFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif
@@ -76,4 +88,5 @@ void FeaturedResourceRelativeRelationshipFactory_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_RESOURCE_FEATUREDRESOURCERELATIVERELATIONSHIPFACTORY_H
+#endif // ORG_ALLBINARY_GAME_RESOURCE_FEATUREDRESOURCERELATIVERELATIONSHIPFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

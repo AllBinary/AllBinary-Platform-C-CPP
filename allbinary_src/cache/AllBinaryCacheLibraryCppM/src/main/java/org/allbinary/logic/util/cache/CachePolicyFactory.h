@@ -66,7 +66,7 @@ class CachePolicy;
         
 class CachePolicyFactory
             : public virtual Object
-         {
+             {
 
     private: static CachePolicyFactory* instance_owner();
     private: static CachePolicyFactory* instance;

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/pickup/PickupCompositeInterface.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickupBehavior.h")
 #include "org/allbinary/game/layer/pickup/PickupBehavior.h"
+#endif
 
 
 

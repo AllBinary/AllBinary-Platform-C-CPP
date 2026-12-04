@@ -72,7 +72,7 @@ class CollisionHelper;
         
 class CollidableHelperFactory
             : public virtual Object
-         {
+             {
 
     public: static CollisionHelper* getInstance();
 

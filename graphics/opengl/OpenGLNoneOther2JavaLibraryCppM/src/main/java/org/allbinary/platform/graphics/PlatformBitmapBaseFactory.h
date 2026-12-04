@@ -65,7 +65,7 @@ class PlatformBitmapBase;
         
 class PlatformBitmapBaseFactory
             : public virtual Object
-         {
+             {
 
     private: static PlatformBitmapBaseFactory* NULL_PLATFORM_BITMAP_BASE_FACTORY_owner();
     public: static PlatformBitmapBaseFactory* NULL_PLATFORM_BITMAP_BASE_FACTORY;

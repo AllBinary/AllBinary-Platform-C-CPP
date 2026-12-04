@@ -9,8 +9,12 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/ag/ai/NumberInSameGroupSequence.h")
 #include "org/allbinary/game/ag/ai/NumberInSameGroupSequence.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/NumberOnOwnGroupSequenceAI.h")
 #include "org/allbinary/game/ag/ai/NumberOnOwnGroupSequenceAI.h"
+#endif
 
 
 
@@ -77,7 +81,7 @@ ArtificialIntelligenceInterface* NumberOnOwnGroupSequenceAIFactory_getInstance(N
         }
         int32_t* numberOnSameTeam = ((int32_t*) java_array_new(sizeof(int32_t), BasicArrayList_size(list)));
         for (int32_t index = 0; index < java_array_length(numberOnSameTeam); index++) {
-            numberOnSameTeam[index] = ((int32_t) java_unbox_int64(list->objectArray[index]));
+            numberOnSameTeam[index] = ((int32_t) java_unbox_int64_nullable(list->objectArray[index]));
         }
         return NumberOnOwnGroupSequenceAI_new(numberOnSameTeam, artificialIntelligenceInterface, ownerLayerInterface, gameInput);
 }

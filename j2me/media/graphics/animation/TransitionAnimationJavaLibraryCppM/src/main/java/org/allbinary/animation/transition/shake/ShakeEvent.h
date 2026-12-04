@@ -59,7 +59,7 @@
         
 class ShakeEvent
             : public virtual Object
-         {
+             {
 
 public: ShakeEvent();
 

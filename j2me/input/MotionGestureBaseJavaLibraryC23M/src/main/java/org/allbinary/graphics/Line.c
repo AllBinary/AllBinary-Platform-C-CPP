@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/Line.h"
+#if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"
+#endif
 
 
 

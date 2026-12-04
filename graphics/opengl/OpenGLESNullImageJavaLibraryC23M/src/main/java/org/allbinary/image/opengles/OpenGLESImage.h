@@ -39,8 +39,12 @@ typedef struct PlatformTextureBaseFactory PlatformTextureBaseFactory;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //OpenGLESNullImageJavaLibrary
 typedef struct OpenGLESImage OpenGLESImage;
@@ -124,6 +128,15 @@ void OpenGLESImage_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLESImage_register(void);
 
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESIMAGE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESIMAGE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESIMAGE_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/Image.h"
+#include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+
 #if __has_include("org/allbinary/platform/graphics/PlatformBitmapBase.h")
 #include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
 #endif
@@ -147,4 +160,5 @@ void OpenGLESImage_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESIMAGE_H
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESIMAGE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

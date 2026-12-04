@@ -2,7 +2,9 @@
 #include "org/allbinary/animation/special/SpecialAnimation.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/animation/IndexedAnimationBehavior.h"
+#if __has_include("org/allbinary/animation/special/SpecialAnimationInterface.h")
 #include "org/allbinary/animation/special/SpecialAnimationInterface.h"
+#endif
 
 
 static SpecialAnimation* SpecialAnimation_NULL_SPECIAL_ANIMATION;

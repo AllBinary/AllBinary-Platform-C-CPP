@@ -46,7 +46,7 @@ class GL;
         
 class OpenGLSurfaceChangedInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -64,7 +64,7 @@ class LayerPlacementType;
         
 class BasicLayerPlacement
             : public virtual Object
-         {
+             {
 
     private: LayerPlacementType* layerType;
 

@@ -7,9 +7,15 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/media/audio/TimeBaseInterface.h")
 #include "org/allbinary/media/audio/TimeBaseInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Controllable2.h")
 #include "org/allbinary/media/audio/Controllable2.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullControl.h")
 #include "org/allbinary/media/audio/NullControl.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

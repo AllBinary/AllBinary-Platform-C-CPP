@@ -64,7 +64,7 @@ class StatePaintable;
         
 class StatePaintableFactory
             : public virtual Object
-         {
+             {
 
     private: static StatePaintable* instance_owner();
     private: static StatePaintable* instance;

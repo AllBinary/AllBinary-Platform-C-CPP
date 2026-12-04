@@ -59,7 +59,7 @@ class GeographicMapCellPosition;
         
 class LayerPositionFinderInterface
             : public virtual Object
-         {
+             {
 
     public: virtual AllBinaryLayer* getLayerInterface(GeographicMapCellPosition* geographicMapCellPosition) = 0;
 

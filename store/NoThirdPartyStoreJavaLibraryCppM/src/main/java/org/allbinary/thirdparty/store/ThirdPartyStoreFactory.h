@@ -69,7 +69,7 @@ class ThirdPartyStore;
         
 class ThirdPartyStoreFactory
             : public virtual Object
-         {
+             {
 
     private: static NoThirdPartyStore* instance_owner();
     private: static NoThirdPartyStore* instance;

@@ -62,7 +62,7 @@ class StringMaker;
         
 class RegistrationConfiguration
             : public virtual Object
-         {
+             {
 
     private: static RegistrationConfiguration* SINGLETON_owner();
     private: static RegistrationConfiguration* SINGLETON;

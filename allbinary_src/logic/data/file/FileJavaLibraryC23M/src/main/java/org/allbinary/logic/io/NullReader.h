@@ -25,8 +25,12 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/IOException.h"
 #include "java/io/Reader.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullReader NullReader;
 struct NullReader {
@@ -40,7 +44,7 @@ void NullReader_init(NullReader* this);
 
 int32_t NullReader_read1(NullReader* this);
 
-int32_t NullReader_read4(NullReader* this, uint16_t* cbuf, int32_t off, int32_t len);
+int32_t (NullReader_read4)(NullReader* this, uint16_t* cbuf, int32_t off, int32_t len);
 
 bool NullReader_ready(NullReader* this);
 
@@ -48,6 +52,8 @@ int64_t NullReader_skip(NullReader* this, int64_t n);
 
 void NullReader_close(NullReader* this);
 #define NullReader_read(...) JAVA_OVERLOADED(NullReader_read, __VA_ARGS__)
+#define NullReader_read2(java_this, ...) Reader_read2((void*) (java_this), __VA_ARGS__)
+#define NullReader_read4(java_this, a1, a2, a3) _Generic((a1), uint16_t*: (NullReader_read4)((java_this), _Generic((a1), uint16_t*: (a1), default: (uint16_t*) 0), a2, a3), default: Reader_read4((void*) (java_this), _Generic((a1), uint16_t*: 0, default: (a1)), a2, a3))
 #ifndef NullReader_reset
 #define NullReader_reset Reader_reset
 #endif
@@ -78,5 +84,15 @@ void NullReader_staticInit(void);
 void NullReader_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_NULLREADER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_NULLREADER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_NULLREADER_H_AFTER_STRUCT
+
+#include "java/io/IOException.h"
+#include "java/io/Reader.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_NULLREADER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

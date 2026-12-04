@@ -53,7 +53,7 @@ class PreLogUtil;
         
 class OpenGLLogUtil
             : public virtual Object
-         {
+             {
 
     private: static OpenGLLogUtil* instance_owner();
     private: static OpenGLLogUtil* instance;

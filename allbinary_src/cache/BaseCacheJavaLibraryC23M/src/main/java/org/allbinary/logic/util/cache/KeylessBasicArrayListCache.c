@@ -4,7 +4,9 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/logic/util/cache/IndexedBasicArrayListCache.h")
 #include "org/allbinary/logic/util/cache/IndexedBasicArrayListCache.h"
+#endif
 
 
 

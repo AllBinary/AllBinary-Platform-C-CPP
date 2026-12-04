@@ -32,6 +32,10 @@ typedef struct StringUtil StringUtil;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct TimeStampUtil TimeStampUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //ActualPlatform
 typedef struct LogFormatUtil LogFormatUtil;
@@ -71,6 +75,13 @@ void LogFormatUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LogFormatUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -88,4 +99,5 @@ void LogFormatUtil_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H
+#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFORMATUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

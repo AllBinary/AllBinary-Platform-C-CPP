@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct VelocityBehaviorBase VelocityBehaviorBase;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoDragVelocityBehavior NoDragVelocityBehavior;
 struct NoDragVelocityBehavior {
@@ -52,5 +56,14 @@ void NoDragVelocityBehavior_staticInit(void);
 void NoDragVelocityBehavior_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_NODRAGVELOCITYBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_NODRAGVELOCITYBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_NODRAGVELOCITYBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_NODRAGVELOCITYBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

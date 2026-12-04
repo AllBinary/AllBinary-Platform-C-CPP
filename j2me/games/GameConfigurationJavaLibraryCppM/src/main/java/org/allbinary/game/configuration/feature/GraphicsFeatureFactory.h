@@ -65,7 +65,7 @@ class GraphicsFeature;
         
 class GraphicsFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static GraphicsFeatureFactory* instance_owner();
     private: static GraphicsFeatureFactory* instance;

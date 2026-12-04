@@ -61,7 +61,7 @@ class JsMethod;
         
 class CacheableInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Object* getKey() = 0;
 

@@ -9,14 +9,30 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickupBehaviorInterface.h")
 #include "org/allbinary/game/layer/pickup/PickupBehaviorInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickupProcessorInterface.h")
 #include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -52,6 +68,9 @@
 #endif
 #if __has_include("org/allbinary/string/Health.h")
 #include "org/allbinary/string/Health.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
+#include "org/allbinary/game/health/Health.h"
 #endif
 
 

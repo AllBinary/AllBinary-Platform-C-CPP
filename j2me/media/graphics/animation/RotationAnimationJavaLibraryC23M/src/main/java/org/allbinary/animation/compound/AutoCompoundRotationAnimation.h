@@ -37,8 +37,12 @@ typedef struct Angle Angle;
 typedef struct AngleFactory AngleFactory;
 typedef struct AngleInfo AngleInfo;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/RotationAnimation.h"
 #include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AutoCompoundRotationAnimation AutoCompoundRotationAnimation;
 struct AutoCompoundRotationAnimation {
@@ -68,7 +72,7 @@ void AutoCompoundRotationAnimation_previousRotation(AutoCompoundRotationAnimatio
 
 void AutoCompoundRotationAnimation_nextRotation(AutoCompoundRotationAnimation* this);
 
-void AutoCompoundRotationAnimation_setSequence(AutoCompoundRotationAnimation* this, int32_t* sequence);
+void (AutoCompoundRotationAnimation_setSequence)(AutoCompoundRotationAnimation* this, int32_t* sequence);
 
 int32_t* AutoCompoundRotationAnimation_getSequence(AutoCompoundRotationAnimation* this);
 
@@ -99,6 +103,7 @@ RotationAnimation** AutoCompoundRotationAnimation_getAnimationInterfaceArray(Aut
 void AutoCompoundRotationAnimation_setAnimationInterfaceArray(AutoCompoundRotationAnimation* this, RotationAnimation** animationInterfaceArray);
 
 void AutoCompoundRotationAnimation_set(AutoCompoundRotationAnimation* this, GL* gl);
+#define AutoCompoundRotationAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (AutoCompoundRotationAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define AutoCompoundRotationAnimation_new2 AutoCompoundRotationAnimation_new
 #define AutoCompoundRotationAnimation_init2 AutoCompoundRotationAnimation_init
 #ifndef AutoCompoundRotationAnimation_nextRotationX
@@ -185,6 +190,15 @@ void AutoCompoundRotationAnimation_staticInit(void);
 void AutoCompoundRotationAnimation_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_AUTOCOMPOUNDROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_COMPOUND_AUTOCOMPOUNDROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_COMPOUND_AUTOCOMPOUNDROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/RotationAnimation.h"
+#include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+
+
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif
@@ -192,4 +206,5 @@ void AutoCompoundRotationAnimation_register(void);
 #include "org/allbinary/math/AngleInfo.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_AUTOCOMPOUNDROTATIONANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_AUTOCOMPOUNDROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

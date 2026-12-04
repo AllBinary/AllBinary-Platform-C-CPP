@@ -4,8 +4,12 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/layer/LayerManager.h"
+#if __has_include("org/allbinary/game/collision/OptimizedAllBinaryCollisionLayerManager.h")
 #include "org/allbinary/game/collision/OptimizedAllBinaryCollisionLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
 
 
 

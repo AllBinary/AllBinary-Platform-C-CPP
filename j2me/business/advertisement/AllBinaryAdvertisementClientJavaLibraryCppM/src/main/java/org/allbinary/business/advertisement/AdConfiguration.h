@@ -63,7 +63,7 @@ class GameState;
         
 class AdConfiguration
             : public virtual Object
-         {
+             {
 
     public: std::string INNERACTIVE;
 

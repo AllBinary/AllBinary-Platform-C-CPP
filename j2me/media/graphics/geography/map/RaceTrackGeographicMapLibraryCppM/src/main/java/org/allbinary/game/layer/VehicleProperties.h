@@ -65,7 +65,7 @@ class VehicleFrictionProperties;
         
 class VehicleProperties
             : public virtual Object
-         {
+             {
 
     private: VelocityProperties* velocityProperties;
 

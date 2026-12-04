@@ -31,9 +31,13 @@ typedef struct BasicColor BasicColor;
 typedef struct ColorCompositeInterface ColorCompositeInterface;
 typedef struct PositionInterface PositionInterface;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/graphics/color/ColorCompositeInterface.h"
 #include "org/allbinary/layer/PositionInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LineAnimation LineAnimation;
 struct LineAnimation {
@@ -114,8 +118,19 @@ void LineAnimation_staticInit(void);
 void LineAnimation_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_VECTOR_LINEANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTOR_LINEANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTOR_LINEANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/Animation.h"
+#include "org/allbinary/graphics/color/ColorCompositeInterface.h"
+#include "org/allbinary/layer/PositionInterface.h"
+
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_VECTOR_LINEANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_VECTOR_LINEANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -71,7 +71,7 @@ class CommonStrings;
         
 class KeySpecFactory
             : public virtual Object
-         {
+             {
 
     private: static KeySpecFactory* instance_owner();
     private: static KeySpecFactory* instance;

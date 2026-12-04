@@ -75,7 +75,7 @@ class AboutCommandProcessor;
         
 class WebCommandProcessor
             : public virtual Object
-         {
+             {
 
     private: static WebCommandProcessor* instance_owner();
     private: static WebCommandProcessor* instance;

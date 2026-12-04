@@ -9,8 +9,12 @@
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/media/audio/TimeBaseInterface.h")
 #include "org/allbinary/media/audio/TimeBaseInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Controllable2.h")
 #include "org/allbinary/media/audio/Controllable2.h"
+#endif
 
 
 

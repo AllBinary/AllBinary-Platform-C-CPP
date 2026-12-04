@@ -72,7 +72,7 @@ class CommonStrings;
         
 class LicenseServerInitFileUtil
             : public virtual Object
-         {
+             {
 
 
             

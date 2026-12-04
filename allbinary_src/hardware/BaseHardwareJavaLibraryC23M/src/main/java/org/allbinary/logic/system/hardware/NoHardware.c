@@ -4,7 +4,9 @@
 #include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
 #include "org/allbinary/logic/system/hardware/components/interfaces/NoHardwareComponent.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/logic/system/hardware/HardwareInterface.h")
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif

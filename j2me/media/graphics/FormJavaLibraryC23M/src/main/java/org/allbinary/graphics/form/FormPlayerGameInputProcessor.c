@@ -10,6 +10,9 @@
 #if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
 #endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
 
 
 

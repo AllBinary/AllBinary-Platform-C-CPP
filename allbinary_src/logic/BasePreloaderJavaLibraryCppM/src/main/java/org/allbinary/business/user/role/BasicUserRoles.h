@@ -68,7 +68,7 @@ class BasicUserRole;
         
 class BasicUserRoles
             : public virtual Object
-         {
+             {
 
     private: static BasicUserRoles* instance_owner();
     private: static BasicUserRoles* instance;

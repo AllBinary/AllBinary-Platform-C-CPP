@@ -12,7 +12,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/util/BasicArrayListD.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct XmlRpcHandler XmlRpcHandler;
 struct XmlRpcHandler {
@@ -27,5 +31,14 @@ static inline void* XmlRpcHandler_execute(void* this, const char* method, BasicA
 }
 
 
-
 #endif // ORG_APACHE_XMLRPC_XMLRPCHANDLER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_APACHE_XMLRPC_XMLRPCHANDLER_H_AFTER_STRUCT
+#define ORG_APACHE_XMLRPC_XMLRPCHANDLER_H_AFTER_STRUCT
+
+// #include "org/allbinary/util/BasicArrayListD.h"
+
+
+
+#endif // ORG_APACHE_XMLRPC_XMLRPCHANDLER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

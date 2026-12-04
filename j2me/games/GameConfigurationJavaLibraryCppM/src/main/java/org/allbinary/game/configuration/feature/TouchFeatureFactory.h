@@ -64,7 +64,7 @@ class TouchFeature;
         
 class TouchFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static TouchFeatureFactory* instance_owner();
     private: static TouchFeatureFactory* instance;

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/gyro/SingleSensorGameUpdateProcessor.h"
+#if __has_include("org/allbinary/input/gyro/SensorGameUpdateProcessor.h")
 #include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+#endif
 
 
 

@@ -77,7 +77,7 @@ class DownGameKeyEventHandler;
         
 class GameKeyEventHandler
             : public virtual Object
-         {
+             {
 
     private: static GameKeyEventHandler* instance_owner();
     private: static GameKeyEventHandler* instance;

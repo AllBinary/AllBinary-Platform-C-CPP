@@ -79,7 +79,7 @@ class PathFindingLayerInterface;
         
 class WaypointPathRunnableBase
             : public virtual Object
-        , public virtual RunnableInterface, public virtual PriorityRunnable {
+            , public virtual RunnableInterface, public virtual PriorityRunnable {
 
 
             

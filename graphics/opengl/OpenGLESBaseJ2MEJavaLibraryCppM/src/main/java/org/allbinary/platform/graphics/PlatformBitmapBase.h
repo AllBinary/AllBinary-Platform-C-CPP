@@ -61,7 +61,7 @@ class NullImage;
         
 class PlatformBitmapBase
             : public virtual Object
-         {
+             {
 
 
             

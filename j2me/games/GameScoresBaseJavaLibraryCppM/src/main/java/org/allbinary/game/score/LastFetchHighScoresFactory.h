@@ -72,7 +72,7 @@ class HighScores;
         
 class LastFetchHighScoresFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

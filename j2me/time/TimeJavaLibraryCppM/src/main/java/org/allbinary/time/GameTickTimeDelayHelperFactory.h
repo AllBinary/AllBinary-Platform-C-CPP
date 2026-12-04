@@ -64,7 +64,7 @@ class GameTickTimeDelayHelper;
         
 class GameTickTimeDelayHelperFactory
             : public virtual Object
-         {
+             {
 
     private: static GameTickTimeDelayHelper* instance_owner();
     private: static GameTickTimeDelayHelper* instance;

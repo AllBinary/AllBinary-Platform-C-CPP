@@ -28,9 +28,13 @@
 typedef struct StringMaker StringMaker;
 typedef struct PositionStrings PositionStrings;
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GPoint GPoint;
 struct GPoint {
@@ -69,5 +73,16 @@ void GPoint_staticInit(void);
 void GPoint_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_GPOINT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_GPOINT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_GPOINT_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsMethod.h"
+// #include "jsinterop/annotations/JsConstructor.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_GPOINT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

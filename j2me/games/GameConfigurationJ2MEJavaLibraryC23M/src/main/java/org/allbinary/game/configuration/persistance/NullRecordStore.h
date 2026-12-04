@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct RecordStore RecordStore;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/rms/RecordStore.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullRecordStore NullRecordStore;
 struct NullRecordStore {
@@ -103,5 +107,14 @@ void NullRecordStore_staticInit(void);
 void NullRecordStore_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_NULLRECORDSTORE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_NULLRECORDSTORE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_NULLRECORDSTORE_H_AFTER_STRUCT
+
+#include "javax/microedition/rms/RecordStore.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_PERSISTANCE_NULLRECORDSTORE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

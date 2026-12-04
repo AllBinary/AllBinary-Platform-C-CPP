@@ -62,7 +62,7 @@ class ViewPositionBase;
         
 class GameLayerUtil
             : public virtual Object
-         {
+             {
 
     public: static bool isOnScreen(AllBinaryLayer* layer);
 

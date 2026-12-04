@@ -63,7 +63,7 @@ class MyCanvas;
         
 class CustomGameMenuUtil
             : public virtual Object
-         {
+             {
 
     public: static void add(MyCanvas* canvas);
 

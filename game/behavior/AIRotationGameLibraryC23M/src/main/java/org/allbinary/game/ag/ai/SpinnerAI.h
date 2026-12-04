@@ -30,7 +30,11 @@ typedef struct BasicAI BasicAI;
 typedef struct GameInput GameInput;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/BasicAI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SpinnerAI SpinnerAI;
 struct SpinnerAI {
@@ -83,5 +87,14 @@ void SpinnerAI_staticInit(void);
 void SpinnerAI_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_AI_SPINNERAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_SPINNERAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_SPINNERAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/BasicAI.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_SPINNERAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -3,7 +3,9 @@
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/input/NormalJ2MEGameInputMapping.h")
 #include "org/allbinary/game/input/NormalJ2MEGameInputMapping.h"
+#endif
 
 
 static PlatformInputMappingFactory* PlatformInputMappingFactory_instance;

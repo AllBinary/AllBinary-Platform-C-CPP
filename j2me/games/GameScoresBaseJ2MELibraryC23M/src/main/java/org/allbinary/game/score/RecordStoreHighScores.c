@@ -21,9 +21,15 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScore.h")
 #include "org/allbinary/game/score/HighScore.h"
+#endif
+#if __has_include("org/allbinary/game/score/ScoreComparator.h")
 #include "org/allbinary/game/score/ScoreComparator.h"
+#endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif

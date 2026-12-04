@@ -30,7 +30,11 @@ typedef struct AllBinaryGameLayer AllBinaryGameLayer;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct LayerProcessor LayerProcessor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/LayerProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OptimizedTickableLayerProcessor OptimizedTickableLayerProcessor;
 struct OptimizedTickableLayerProcessor {
@@ -59,5 +63,14 @@ void OptimizedTickableLayerProcessor_staticInit(void);
 void OptimizedTickableLayerProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_TICK_OPTIMIZEDTICKABLELAYERPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_TICK_OPTIMIZEDTICKABLELAYERPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_TICK_OPTIMIZEDTICKABLELAYERPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/LayerProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_TICK_OPTIMIZEDTICKABLELAYERPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

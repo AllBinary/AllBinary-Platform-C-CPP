@@ -2,9 +2,15 @@
 #include "org/allbinary/game/input/NullPlayerGameInputComposite.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/game/input/PlayerGameInputCompositeInterface.h")
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/NoPlayerGameInput.h")
 #include "org/allbinary/game/input/NoPlayerGameInput.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

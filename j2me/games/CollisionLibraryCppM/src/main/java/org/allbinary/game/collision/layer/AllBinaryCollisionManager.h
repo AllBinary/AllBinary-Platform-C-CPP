@@ -65,7 +65,7 @@ class LayerManager;
         
 class AllBinaryCollisionManager
             : public virtual Object
-         {
+             {
 
     private: static AllBinaryCollisionManager* allBinaryCollisionManager_owner();
     private: static AllBinaryCollisionManager* allBinaryCollisionManager;

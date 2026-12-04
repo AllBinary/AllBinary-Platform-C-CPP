@@ -115,7 +115,7 @@ int32_t TweenedImageAnimation_getSize(TweenedImageAnimation* this) {
 }
 
 
-void TweenedImageAnimation_setSequence(TweenedImageAnimation* this, int32_t* sequence) {
+void (TweenedImageAnimation_setSequence)(TweenedImageAnimation* this, int32_t* sequence) {
 }
 
 

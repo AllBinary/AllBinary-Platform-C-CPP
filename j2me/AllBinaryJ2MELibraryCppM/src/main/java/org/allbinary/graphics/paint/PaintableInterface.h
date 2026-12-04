@@ -58,7 +58,7 @@ class Graphics;
         
 class PaintableInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void paint(Graphics* graphics) = 0;
 

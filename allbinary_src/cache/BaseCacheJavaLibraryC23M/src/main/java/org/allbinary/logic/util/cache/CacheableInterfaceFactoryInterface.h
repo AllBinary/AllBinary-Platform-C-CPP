@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CacheableInterface CacheableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CacheableInterfaceFactoryInterface CacheableInterfaceFactoryInterface;
 struct CacheableInterfaceFactoryInterface {
@@ -40,5 +44,13 @@ static inline CacheableInterface* CacheableInterfaceFactoryInterface_getInstance
 }
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEABLEINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEABLEINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEABLEINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEABLEINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

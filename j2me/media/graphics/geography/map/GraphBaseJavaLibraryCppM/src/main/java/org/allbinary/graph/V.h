@@ -45,7 +45,7 @@
         
 class V
             : public virtual Object
-         {
+             {
 
 
             

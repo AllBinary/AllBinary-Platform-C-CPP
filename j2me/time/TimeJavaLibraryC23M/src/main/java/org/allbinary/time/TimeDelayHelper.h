@@ -28,8 +28,12 @@
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonLabels CommonLabels;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/System.h"
 #include "java/lang/Long.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TimeDelayHelper TimeDelayHelper;
 struct TimeDelayHelper {
@@ -82,5 +86,15 @@ void TimeDelayHelper_staticInit(void);
 void TimeDelayHelper_register(void);
 
 
-
 #endif // ORG_ALLBINARY_TIME_TIMEDELAYHELPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_TIME_TIMEDELAYHELPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_TIME_TIMEDELAYHELPER_H_AFTER_STRUCT
+
+#include "java/lang/System.h"
+#include "java/lang/Long.h"
+
+
+
+#endif // ORG_ALLBINARY_TIME_TIMEDELAYHELPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

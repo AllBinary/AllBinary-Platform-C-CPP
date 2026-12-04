@@ -38,8 +38,12 @@ typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct CommonStrings CommonStrings;
 typedef struct ViewPositionBase ViewPositionBase;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/part/PartInterface.h"
 #include "org/allbinary/game/part/weapon/SalvoInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicWeaponPart BasicWeaponPart;
 struct BasicWeaponPart {
@@ -88,6 +92,15 @@ void BasicWeaponPart_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicWeaponPart_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_PART_WEAPON_BASICWEAPONPART_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PART_WEAPON_BASICWEAPONPART_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PART_WEAPON_BASICWEAPONPART_H_AFTER_STRUCT
+
+#include "org/allbinary/game/part/PartInterface.h"
+#include "org/allbinary/game/part/weapon/SalvoInterface.h"
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -114,4 +127,5 @@ void BasicWeaponPart_register(void);
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_PART_WEAPON_BASICWEAPONPART_H
+#endif // ORG_ALLBINARY_GAME_PART_WEAPON_BASICWEAPONPART_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -75,7 +75,7 @@ class StringUtil;
         //J2SE - PC
 class ResourceUtil
             : public virtual Object
-         {
+             {
 
     private: static ResourceUtil* instance_owner();
     private: static ResourceUtil* instance;

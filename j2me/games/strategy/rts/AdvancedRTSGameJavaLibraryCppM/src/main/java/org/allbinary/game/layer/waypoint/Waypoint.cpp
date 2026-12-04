@@ -203,7 +203,7 @@ this->clearPaths();
     BasicArrayList* pathsList = this->paths[columnIndex][rowIndex];;
     
 
-                        if(pathsList != this->basicArrayListUtil->getImmutableInstance())
+                        if((dynamic_cast<const void*>(pathsList) != dynamic_cast<const void*>(this->basicArrayListUtil->getImmutableInstance())))
                         
                                     {
                                     BasicGeographicMapExtractedPathsCacheFactory::getInstance()->release(pathsList);
@@ -238,7 +238,7 @@ this->clearPaths();
     BasicArrayList* pathsList = this->paths[geographicMapCellPosition->getColumn()][geographicMapCellPosition->getRow()];;
     
 
-                        if(pathsList == this->basicArrayListUtil->getImmutableInstance())
+                        if((dynamic_cast<const void*>(pathsList) == dynamic_cast<const void*>(this->basicArrayListUtil->getImmutableInstance())))
                         
                                     {
                                     pathsList= this->createPaths(geographicMapCellPosition);

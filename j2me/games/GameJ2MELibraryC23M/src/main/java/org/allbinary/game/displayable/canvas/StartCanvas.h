@@ -118,10 +118,14 @@ typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/RunnableCanvas.h"
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct StartCanvas StartCanvas;
 struct StartCanvas {
@@ -554,6 +558,17 @@ void StartCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void StartCanvas_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_STARTCANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_STARTCANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_STARTCANVAS_H_AFTER_STRUCT
+
+#include "org/allbinary/canvas/RunnableCanvas.h"
+#include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
+#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#include "org/allbinary/game/displayable/canvas/MenuListener.h"
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -670,4 +685,5 @@ void StartCanvas_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_STARTCANVAS_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_STARTCANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

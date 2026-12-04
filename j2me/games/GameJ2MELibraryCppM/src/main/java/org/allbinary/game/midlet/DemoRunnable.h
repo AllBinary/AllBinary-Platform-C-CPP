@@ -89,7 +89,7 @@ class DemoGameMidletEventHandler;
         
 class DemoRunnable
             : public virtual Object
-        , public virtual Runnable {
+            , public virtual Runnable {
 
     /*protected*/ public: LogUtil* logUtil;
 

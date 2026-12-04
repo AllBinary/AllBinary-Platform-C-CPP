@@ -2,9 +2,15 @@
 #include "org/allbinary/animation/NullAnimationFactory.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#endif
 
 // Java anonymous class new Animation() { ... }
 typedef struct NullAnimationFactory_Anon1 NullAnimationFactory_Anon1;

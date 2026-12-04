@@ -59,7 +59,7 @@
         
 class OpenGLBitmapConfig
             : public virtual Object
-         {
+             {
 
     public: Object* bitmapConfig;
 

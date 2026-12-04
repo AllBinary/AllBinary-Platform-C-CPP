@@ -61,7 +61,7 @@ class LogUtil;
         
 class CommandUriAction
             : public virtual Object
-         {
+             {
 
     private: static CommandUriAction* instance_owner();
     private: static CommandUriAction* instance;

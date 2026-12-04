@@ -71,7 +71,7 @@ class NoGyroSensor;
         
 class GyroSensorFactory
             : public virtual Object
-         {
+             {
 
     private: static inline AllBinaryOrientationSensor* allBinaryGyroSensor;
 

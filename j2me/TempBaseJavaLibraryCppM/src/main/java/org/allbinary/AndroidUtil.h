@@ -59,7 +59,7 @@
         
 class AndroidUtil
             : public virtual Object
-         {
+             {
 
     public: static bool isMemoryRestrictive();
 

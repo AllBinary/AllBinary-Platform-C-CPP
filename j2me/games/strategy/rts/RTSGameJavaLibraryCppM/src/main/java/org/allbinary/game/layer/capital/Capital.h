@@ -59,7 +59,7 @@
         
 class Capital
             : public virtual Object
-         {
+             {
 
     private: int32_t value= 0;
 

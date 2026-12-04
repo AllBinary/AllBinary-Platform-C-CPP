@@ -69,7 +69,7 @@ class BasicTopViewGeographicMapCellTypeFactory;
         
 class TopViewCharacterBehavior
             : public virtual Object
-         {
+             {
 
 
             

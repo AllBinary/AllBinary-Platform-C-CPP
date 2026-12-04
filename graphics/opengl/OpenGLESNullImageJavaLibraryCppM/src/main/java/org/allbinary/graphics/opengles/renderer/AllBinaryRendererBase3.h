@@ -66,7 +66,7 @@ class BasicArrayListD;
         
 class AllBinaryRendererBase3
             : public virtual Object
-         {
+             {
 
 
             

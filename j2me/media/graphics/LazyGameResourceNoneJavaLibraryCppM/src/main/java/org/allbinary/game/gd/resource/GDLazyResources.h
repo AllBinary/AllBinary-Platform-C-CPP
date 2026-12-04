@@ -61,7 +61,7 @@
         
 class GDLazyResources
             : public virtual Object
-         {
+             {
 
     private: static GDLazyResources* instance_owner();
     private: static GDLazyResources* instance;

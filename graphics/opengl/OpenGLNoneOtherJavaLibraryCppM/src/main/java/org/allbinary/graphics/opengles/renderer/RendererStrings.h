@@ -59,7 +59,7 @@
         
 class RendererStrings
             : public virtual Object
-         {
+             {
 
     private: static RendererStrings* instance_owner();
     private: static RendererStrings* instance;

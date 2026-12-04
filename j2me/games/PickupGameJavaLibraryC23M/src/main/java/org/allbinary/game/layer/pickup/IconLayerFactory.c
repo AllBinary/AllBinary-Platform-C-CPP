@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/pickup/IconLayerFactory.h"
 #include "org/allbinary/animation/Animation.h"
+#if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
 #include "org/allbinary/game/layer/pickup/IconLayer.h"
+#endif
 
 
 

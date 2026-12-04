@@ -32,8 +32,12 @@ typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/game/input/CompleteMotionGestureInputInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CompleteMotionGestureInputEvent CompleteMotionGestureInputEvent;
 struct CompleteMotionGestureInputEvent {
@@ -69,6 +73,15 @@ void CompleteMotionGestureInputEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompleteMotionGestureInputEvent_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENT_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#include "org/allbinary/game/input/CompleteMotionGestureInputInterface.h"
+
 #if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
 #endif
@@ -80,4 +93,5 @@ void CompleteMotionGestureInputEvent_register(void);
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENT_H
+#endif // ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -2,8 +2,12 @@
 #include "org/allbinary/game/input/mapping/event/InputMappingEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h")
 #include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h")
 #include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
+#endif
 
 
 static InputMappingEventHandler* InputMappingEventHandler_gameKeyEventHandler;

@@ -68,7 +68,7 @@ class Graphics;
         
 class OpenGLESStrings
             : public virtual Object
-         {
+             {
 
 
             

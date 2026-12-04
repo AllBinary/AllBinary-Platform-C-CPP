@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/configuration/persistance/GameConfigurationPersistanceSingleton.h"
+#if __has_include("org/allbinary/game/configuration/persistance/KeyValuePersistance.h")
 #include "org/allbinary/game/configuration/persistance/KeyValuePersistance.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/GamePersistanceStrings.h")
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
+#endif
 
 
 static GameConfigurationPersistanceSingleton* GameConfigurationPersistanceSingleton_GAME_PERSISTANCE;

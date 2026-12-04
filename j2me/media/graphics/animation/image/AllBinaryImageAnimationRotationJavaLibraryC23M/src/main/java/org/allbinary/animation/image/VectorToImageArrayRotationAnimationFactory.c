@@ -14,8 +14,12 @@
 #include "org/allbinary/media/ScaleProperties.h"
 #include "org/allbinary/media/image/ImageToRotationImageArrayUtil.h"
 #include "org/allbinary/vector/VectorInfo.h"
+#if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#endif
 #if __has_include("org/allbinary/image/AnimationFrameToImageUtil.h")
 #include "org/allbinary/image/AnimationFrameToImageUtil.h"
 #endif

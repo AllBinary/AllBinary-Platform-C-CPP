@@ -3,7 +3,9 @@
 #include "org/allbinary/canvas/RunnableCanvas.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#endif
 
 
 

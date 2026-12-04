@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicVelocityInterface BasicVelocityInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VelocityInterface VelocityInterface;
 struct VelocityInterface {
@@ -88,5 +92,14 @@ static inline void VelocityInterface_setMaxReverseVelocity(void* this, int32_t m
 #define VelocityInterface_addVelocityi BasicVelocityInterface_addVelocityi
 
 
-
 #endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_VELOCITYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_VELOCITYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_VELOCITYINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_VELOCITYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

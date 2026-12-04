@@ -64,7 +64,7 @@ class BaseTouchInput;
         
 class NoButtonsTouchInputFactory
             : public virtual Object
-         {
+             {
 
     private: static BaseTouchInput* instance_owner();
     private: static BaseTouchInput* instance;

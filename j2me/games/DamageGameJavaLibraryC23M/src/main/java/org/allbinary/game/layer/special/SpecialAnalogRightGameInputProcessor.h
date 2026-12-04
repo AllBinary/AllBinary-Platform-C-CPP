@@ -29,7 +29,11 @@ typedef struct SpecialGameInputProcessor SpecialGameInputProcessor;
 typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
 typedef struct GameKeyEvent GameKeyEvent;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/special/SpecialGameInputProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SpecialAnalogRightGameInputProcessor SpecialAnalogRightGameInputProcessor;
 struct SpecialAnalogRightGameInputProcessor {
@@ -65,5 +69,14 @@ void SpecialAnalogRightGameInputProcessor_staticInit(void);
 void SpecialAnalogRightGameInputProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGRIGHTGAMEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGRIGHTGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGRIGHTGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/special/SpecialGameInputProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIALANALOGRIGHTGAMEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

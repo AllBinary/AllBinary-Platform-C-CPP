@@ -16,7 +16,9 @@
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h")
 #include "org/allbinary/input/motion/button/TouchButtonsMappingPaintable.h"
+#endif
 #if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventHandler.h"
 #endif

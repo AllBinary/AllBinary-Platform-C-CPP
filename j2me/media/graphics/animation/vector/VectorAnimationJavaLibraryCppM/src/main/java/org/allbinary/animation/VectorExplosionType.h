@@ -59,7 +59,7 @@
         
 class VectorExplosionType
             : public virtual Object
-         {
+             {
 
 
             

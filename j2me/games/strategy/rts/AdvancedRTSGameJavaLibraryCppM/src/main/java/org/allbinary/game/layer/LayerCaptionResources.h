@@ -59,7 +59,7 @@
         
 class LayerCaptionResources
             : public virtual Object
-         {
+             {
 
     private: static LayerCaptionResources* instance_owner();
     private: static LayerCaptionResources* instance;

@@ -33,11 +33,15 @@ typedef struct MathUtil MathUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 // #include "jsinterop/annotations/JsProperty.h"
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoDecimalTrigTable NoDecimalTrigTable;
 struct NoDecimalTrigTable {
@@ -71,9 +75,22 @@ void NoDecimalTrigTable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NoDecimalTrigTable_register(void);
 
+
+#endif // ORG_ALLBINARY_MATH_NODECIMALTRIGTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MATH_NODECIMALTRIGTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MATH_NODECIMALTRIGTABLE_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsMethod.h"
+// #include "jsinterop/annotations/JsConstructor.h"
+// #include "jsinterop/annotations/JsProperty.h"
+#include "java/lang/Integer.h"
+
 #if __has_include("org/allbinary/logic/math/MathUtil.h")
 #include "org/allbinary/logic/math/MathUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_MATH_NODECIMALTRIGTABLE_H
+#endif // ORG_ALLBINARY_MATH_NODECIMALTRIGTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

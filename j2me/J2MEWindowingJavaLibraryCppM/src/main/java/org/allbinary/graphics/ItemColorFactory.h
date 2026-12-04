@@ -59,7 +59,7 @@
         
 class ItemColorFactory
             : public virtual Object
-         {
+             {
 
     private: static ItemColorFactory* instance_owner();
     private: static ItemColorFactory* instance;

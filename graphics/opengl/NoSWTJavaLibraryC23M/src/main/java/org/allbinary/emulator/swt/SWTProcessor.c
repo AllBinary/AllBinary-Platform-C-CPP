@@ -1,6 +1,6 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/emulator/swt/SWTProcessor.h"
-#include "org/eclipse/swt/widgets/Display.h"
+#include "org/eclipse/swt/widgets/EclipseDisplay.h"
 #include "org/allbinary/thread/NullRunnable.h"
 
 
@@ -49,7 +49,7 @@ SWTProcessor* SWTProcessor_getInstance(void) {
 }
 
 
-void SWTProcessor_process(SWTProcessor* this, Display* display) {
-        Display_sleep(display);
+void SWTProcessor_process(SWTProcessor* this, EclipseDisplay* display) {
+        EclipseDisplay_sleep(display);
 }
 

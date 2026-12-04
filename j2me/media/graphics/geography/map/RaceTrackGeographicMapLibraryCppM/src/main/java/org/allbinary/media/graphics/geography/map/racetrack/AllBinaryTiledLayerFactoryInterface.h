@@ -56,7 +56,7 @@ class RaceTrackData;
         
 class AllBinaryTiledLayerFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

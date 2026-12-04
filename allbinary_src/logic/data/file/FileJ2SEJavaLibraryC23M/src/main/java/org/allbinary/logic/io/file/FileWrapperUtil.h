@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct AbFile AbFile;
 typedef struct PreLogUtil PreLogUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/File.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FileWrapperUtil FileWrapperUtil;
 struct FileWrapperUtil {
@@ -47,5 +51,14 @@ void FileWrapperUtil_staticInit(void);
 void FileWrapperUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_FILEWRAPPERUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_FILE_FILEWRAPPERUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_FILE_FILEWRAPPERUTIL_H_AFTER_STRUCT
+
+#include "java/io/File.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_FILE_FILEWRAPPERUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

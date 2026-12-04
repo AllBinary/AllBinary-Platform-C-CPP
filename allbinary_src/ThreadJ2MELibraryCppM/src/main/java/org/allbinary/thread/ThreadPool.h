@@ -100,7 +100,7 @@ class PriorityRunnable;
         
 class ThreadPool
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string ROOT_NAME = "-PooledThread-";
 

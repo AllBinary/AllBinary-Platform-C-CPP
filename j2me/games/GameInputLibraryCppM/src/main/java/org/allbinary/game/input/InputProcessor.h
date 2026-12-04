@@ -65,7 +65,7 @@ class GameInputStrings;
         
 class InputProcessor
             : public virtual Object
-         {
+             {
 
 
             

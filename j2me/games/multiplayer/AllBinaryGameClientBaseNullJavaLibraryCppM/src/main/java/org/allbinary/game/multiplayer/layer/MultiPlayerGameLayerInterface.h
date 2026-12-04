@@ -62,7 +62,7 @@ class MultiplayerBehavior;
         
 class MultiPlayerGameLayerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual MultiplayerBehavior* getMultiplayerBehavior() = 0;
 

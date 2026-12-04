@@ -2,7 +2,9 @@
 #include "org/allbinary/android/input/motion/AnalogControllerHelper.h"
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/android/input/motion/AnalogControllerConfigurationFactory.h")
 #include "org/allbinary/android/input/motion/AnalogControllerConfigurationFactory.h"
+#endif
 
 
 

@@ -64,7 +64,7 @@ class JsProperty;
         
 class AllBinaryEventObject
             : public virtual Object
-         {
+             {
 
     private: static AllBinaryEventObject* NULL_EVENT_owner();
     public: static AllBinaryEventObject* NULL_EVENT;

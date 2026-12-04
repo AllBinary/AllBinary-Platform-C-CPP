@@ -8,7 +8,9 @@
 #include "org/allbinary/logic/string/StringValidationUtil.h"
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/system/security/licensing/ClientInformation.h")
 #include "org/allbinary/logic/system/security/licensing/ClientInformation.h"
+#endif
 #if __has_include("org/allbinary/logic/system/os/OperatingSystemFactory.h")
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
 #endif

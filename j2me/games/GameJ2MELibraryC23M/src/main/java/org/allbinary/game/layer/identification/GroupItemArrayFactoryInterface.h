@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct Group Group;
 typedef struct ABCustomItem ABCustomItem;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GroupItemArrayFactoryInterface GroupItemArrayFactoryInterface;
 struct GroupItemArrayFactoryInterface {
@@ -41,5 +45,13 @@ static inline ABCustomItem** GroupItemArrayFactoryInterface_getInstance(void* th
 }
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_IDENTIFICATION_GROUPITEMARRAYFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_IDENTIFICATION_GROUPITEMARRAYFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_IDENTIFICATION_GROUPITEMARRAYFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_IDENTIFICATION_GROUPITEMARRAYFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

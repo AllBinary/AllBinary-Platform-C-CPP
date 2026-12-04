@@ -69,7 +69,7 @@ class NumberLayersSequenceAI;
         
 class NumberLayersSequenceAIFactory
             : public virtual Object
-         {
+             {
 
 
             

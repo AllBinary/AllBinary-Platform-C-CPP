@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/os/NoOperatingSystem.h"
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+#endif
 
 
 GenericOperatingSystem* NoOperatingSystem_NO_OPERATING_SYSTEM;

@@ -2,7 +2,9 @@
 #include "org/allbinary/business/advertisement/BottomLimiter.h"
 #include "org/allbinary/game/GameAdState.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#if __has_include("org/allbinary/business/advertisement/GameAdStateFactory.h")
 #include "org/allbinary/business/advertisement/GameAdStateFactory.h"
+#endif
 
 
 static BottomLimiter* BottomLimiter_instance;

@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/image/ImageToRotationImageArrayUtil.h"
 #include "javax/microedition/lcdui/Image.h"
+#if __has_include("org/allbinary/media/image/ImageRotationUtil.h")
 #include "org/allbinary/media/image/ImageRotationUtil.h"
+#endif
 
 
 static ImageToRotationImageArrayUtil* ImageToRotationImageArrayUtil_instance;

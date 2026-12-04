@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct TextFieldItemValidator TextFieldItemValidator;
 typedef struct ABTextFieldItem ABTextFieldItem;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/validation/TextFieldItemValidator.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UsernameValidator UsernameValidator;
 struct UsernameValidator {
@@ -67,5 +71,14 @@ void UsernameValidator_staticInit(void);
 void UsernameValidator_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_USERNAMEVALIDATOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_USERNAMEVALIDATOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_USERNAMEVALIDATOR_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/validation/TextFieldItemValidator.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_VALIDATION_USERNAMEVALIDATOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

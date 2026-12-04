@@ -64,7 +64,7 @@ class AllBinaryLayer;
         
 class DropCellPositionHistory
             : public virtual Object
-         {
+             {
 
     private: static DropCellPositionHistory* SINGLETON_owner();
     private: static DropCellPositionHistory* SINGLETON;

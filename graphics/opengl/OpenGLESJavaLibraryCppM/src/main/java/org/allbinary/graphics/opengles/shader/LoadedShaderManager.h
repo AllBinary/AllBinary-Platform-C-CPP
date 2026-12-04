@@ -64,7 +64,7 @@ class ShaderManager;
         
 class LoadedShaderManager
             : public virtual Object
-         {
+             {
 
     private: static ShaderManager* instance_owner();
     private: static ShaderManager* instance;

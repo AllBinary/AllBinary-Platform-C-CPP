@@ -28,9 +28,13 @@
 typedef struct BasicArrayList BasicArrayList;
 typedef struct NullUtil NullUtil;
 typedef struct StringMaker StringMaker;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicArrayListS BasicArrayListS;
 struct BasicArrayListS {
@@ -115,5 +119,16 @@ void BasicArrayListS_staticInit(void);
 void BasicArrayListS_register(void);
 
 
-
 #endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_UTIL_BASICARRAYLISTS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_UTIL_BASICARRAYLISTS_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsConstructor.h"
+#include "org/allbinary/util/BasicArrayList.h"
+
+
+
+#endif // ORG_ALLBINARY_UTIL_BASICARRAYLISTS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

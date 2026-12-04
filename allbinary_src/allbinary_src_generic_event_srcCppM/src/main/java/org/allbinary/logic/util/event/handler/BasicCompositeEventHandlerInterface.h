@@ -62,7 +62,7 @@ class BasicEventHandlerInterface;
         
 class BasicCompositeEventHandlerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual BasicEventHandlerInterface* getEventHandler() = 0;
 

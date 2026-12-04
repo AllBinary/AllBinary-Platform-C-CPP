@@ -66,7 +66,7 @@ class FilePathData;
         //Used to correct user input for paths
 class FilePathUtil
             : public virtual Object
-         {
+             {
 
     public: static std::string adjust(std::string path);
 

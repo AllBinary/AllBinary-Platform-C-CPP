@@ -28,7 +28,11 @@
 typedef struct CollidableBaseBehaviorFactory CollidableBaseBehaviorFactory;
 typedef struct CollidableAlwaysPickupNeverCollideBehavior CollidableAlwaysPickupNeverCollideBehavior;
 typedef struct CollidableBaseBehavior CollidableBaseBehavior;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CollidableAlwaysPickupNeverCollideBehaviorFactory CollidableAlwaysPickupNeverCollideBehaviorFactory;
 struct CollidableAlwaysPickupNeverCollideBehaviorFactory {
@@ -48,9 +52,18 @@ void CollidableAlwaysPickupNeverCollideBehaviorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CollidableAlwaysPickupNeverCollideBehaviorFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIORFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIORFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIORFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+
 #if __has_include("org/allbinary/game/collision/CollidableAlwaysPickupNeverCollideBehavior.h")
 #include "org/allbinary/game/collision/CollidableAlwaysPickupNeverCollideBehavior.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIORFACTORY_H
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEALWAYSPICKUPNEVERCOLLIDEBEHAVIORFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

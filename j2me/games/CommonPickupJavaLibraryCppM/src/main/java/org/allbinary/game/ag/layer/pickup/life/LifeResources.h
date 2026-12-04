@@ -59,7 +59,7 @@
         
 class LifeResources
             : public virtual Object
-         {
+             {
 
     private: static LifeResources* SINGLETON_owner();
     private: static LifeResources* SINGLETON;

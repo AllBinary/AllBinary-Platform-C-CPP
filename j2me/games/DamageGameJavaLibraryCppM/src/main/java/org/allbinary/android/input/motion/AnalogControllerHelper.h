@@ -68,7 +68,7 @@ class AnalogControllerConfigurationFactory;
         
 class AnalogControllerHelper
             : public virtual Object
-         {
+             {
 
     private: int32_t reduceTimeFactor;
 

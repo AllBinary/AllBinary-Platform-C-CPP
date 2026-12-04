@@ -78,7 +78,7 @@ class VectorAnimationUtil;
         
 class VectorRotationGenerator
             : public virtual Object
-         {
+             {
 
     private: static VectorRotationGenerator* instance_owner();
     private: static VectorRotationGenerator* instance;

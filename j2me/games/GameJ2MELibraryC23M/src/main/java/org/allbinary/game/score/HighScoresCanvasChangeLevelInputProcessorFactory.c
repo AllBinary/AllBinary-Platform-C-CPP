@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/score/HighScoresCanvasChangeLevelInputProcessorFactory.h"
 #include "org/allbinary/game/score/displayable/HighScoresCanvas.h"
+#if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h")
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresCanvasLevelChangeInputProcessor.h")
 #include "org/allbinary/game/score/HighScoresCanvasLevelChangeInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#endif
 
 
 

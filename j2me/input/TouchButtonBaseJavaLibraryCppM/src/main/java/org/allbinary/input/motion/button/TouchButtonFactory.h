@@ -63,7 +63,7 @@ class BasicArrayListUtil;
         
 class TouchButtonFactory
             : public virtual Object
-         {
+             {
 
     private: static TouchButtonFactory* SINGLETON_owner();
     private: static TouchButtonFactory* SINGLETON;

@@ -64,7 +64,7 @@ class SWTProcessor;
         
 class SWTProcessorUtil
             : public virtual Object
-         {
+             {
 
     private: static SWTProcessorUtil* instance_owner();
     private: static SWTProcessorUtil* instance;

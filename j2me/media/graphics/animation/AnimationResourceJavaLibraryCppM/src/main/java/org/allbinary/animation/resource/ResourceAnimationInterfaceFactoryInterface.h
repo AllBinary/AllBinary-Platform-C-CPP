@@ -60,7 +60,7 @@ class BasicAnimationInterfaceFactoryInterface;
         
 class ResourceAnimationInterfaceFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

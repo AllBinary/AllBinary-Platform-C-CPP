@@ -3,8 +3,12 @@
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/resource/FeaturedResourceFactory.h")
 #include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/resource/FeaturedResourceRelativeRelationshipFactory.h")
 #include "org/allbinary/game/resource/FeaturedResourceRelativeRelationshipFactory.h"
+#endif
 
 
 static FeatureResourceInitializationUtil* FeatureResourceInitializationUtil_instance;

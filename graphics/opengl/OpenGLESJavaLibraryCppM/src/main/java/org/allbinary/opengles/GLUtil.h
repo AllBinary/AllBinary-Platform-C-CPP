@@ -67,7 +67,7 @@
         
 class GLUtil
             : public virtual Object
-         {
+             {
 
     private: static GLUtil* instance_owner();
     private: static GLUtil* instance;

@@ -62,7 +62,7 @@ class TiledMap;
         
 class TileMapPlacementVisitor
             : public virtual Object
-         {
+             {
 
 
             

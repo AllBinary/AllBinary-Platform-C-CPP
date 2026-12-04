@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "javax/microedition/lcdui/PlatformImage.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("javax/microedition/lcdui/NullImage.h")
 #include "javax/microedition/lcdui/NullImage.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Graphics.h")
 #include "javax/microedition/lcdui/Graphics.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/security/crypt/jcehelper/SecretComposite.h"
 #include "org/allbinary/logic/java/byteutil/ByteUtil.h"
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h")
 #include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
+#endif
 
 
 
@@ -55,7 +57,7 @@ SecretComposite* SecretComposite_new(SecretKey* secretKey, Cipher* cipher, int8_
 
 
 // throws Exception
-int8_t* SecretComposite_encrypt(SecretComposite* this, int8_t* array) {
+int8_t* (SecretComposite_encrypt)(SecretComposite* this, int8_t* array) {
         array = SecretComposite_mutilate(this, array);
         Cipher_initMethod(this->cipher, (Cipher_staticInit(), Cipher_ENCRYPT_MODE), this->secretKey);
         return Cipher_doFinal(this->cipher, array);
@@ -63,7 +65,7 @@ int8_t* SecretComposite_encrypt(SecretComposite* this, int8_t* array) {
 
 
 // throws Exception
-int8_t* SecretComposite_decrypt(SecretComposite* this, int8_t* array) {
+int8_t* (SecretComposite_decrypt)(SecretComposite* this, int8_t* array) {
         Cipher_initMethod(this->cipher, (Cipher_staticInit(), Cipher_DECRYPT_MODE), this->secretKey);
         return SecretComposite_mutilate(this, Cipher_doFinal(this->cipher, array));
 }

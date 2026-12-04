@@ -2,8 +2,12 @@
 #include "org/allbinary/logic/math/permutations/OrderedObjectArrayPermutationUtil.h"
 #include "org/allbinary/TsUtil.h"
 #include "org/allbinary/logic/util/visitor/Visitor.h"
+#if __has_include("org/allbinary/logic/math/permutations/ComparableObject.h")
 #include "org/allbinary/logic/math/permutations/ComparableObject.h"
+#endif
+#if __has_include("org/allbinary/logic/math/permutations/ObjectPermutationVisitor.h")
 #include "org/allbinary/logic/math/permutations/ObjectPermutationVisitor.h"
+#endif
 
 
 static OrderedObjectArrayPermutationUtil* OrderedObjectArrayPermutationUtil_instance;
@@ -85,8 +89,8 @@ void OrderedObjectArrayPermutationUtil_getNext(OrderedObjectArrayPermutationUtil
 
 void OrderedObjectArrayPermutationUtil_swap(OrderedObjectArrayPermutationUtil* this, void** data, int32_t a, int32_t b) {
         void* temp = data[a];
-        data[a] = data[b];
-        data[b] = temp;
+        data[a] = JAVA_BOX(data[b]);
+        data[b] = JAVA_BOX(temp);
 }
 
 
@@ -117,7 +121,7 @@ void OrderedObjectArrayPermutationUtil_main(const char** args) {
         int32_t TOTAL = 7;
         void** data = ((void**) java_array_new(sizeof(void*), TOTAL));
         for (int32_t i = 0; i < TOTAL; i++) {
-            data[i] = ComparableObject_new();
+            data[i] = JAVA_BOX(ComparableObject_new());
         }
         Arrays_sort(data);
         ObjectPermutationVisitor* permutationVisitor = ObjectPermutationVisitor_new(data);

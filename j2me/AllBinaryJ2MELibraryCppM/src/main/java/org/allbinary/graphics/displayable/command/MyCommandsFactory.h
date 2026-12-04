@@ -61,7 +61,7 @@ class StringUtil;
         
 class MyCommandsFactory
             : public virtual Object
-         {
+             {
 
     private: static MyCommandsFactory* instance_owner();
     private: static MyCommandsFactory* instance;

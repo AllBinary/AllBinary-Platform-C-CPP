@@ -62,7 +62,7 @@ class AllBinaryLayerManager;
         
 class SalvoInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

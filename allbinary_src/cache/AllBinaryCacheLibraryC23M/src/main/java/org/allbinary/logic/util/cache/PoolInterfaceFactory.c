@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/cache/PoolInterfaceFactory.h"
+#if __has_include("org/allbinary/logic/util/cache/PoolInterface.h")
 #include "org/allbinary/logic/util/cache/PoolInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/PoolType.h")
 #include "org/allbinary/logic/util/cache/PoolType.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CachePolicy.h")
 #include "org/allbinary/logic/util/cache/CachePolicy.h"
+#endif
 
 
 

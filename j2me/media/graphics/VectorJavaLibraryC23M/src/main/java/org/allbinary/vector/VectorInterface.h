@@ -25,6 +25,10 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VectorInterface VectorInterface;
 struct VectorInterface {
@@ -44,5 +48,13 @@ static inline void VectorInterface_setPoints(void* this, int32_t*** currentPoint
 }
 
 
-
 #endif // ORG_ALLBINARY_VECTOR_VECTORINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_VECTOR_VECTORINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_VECTOR_VECTORINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_VECTOR_VECTORINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

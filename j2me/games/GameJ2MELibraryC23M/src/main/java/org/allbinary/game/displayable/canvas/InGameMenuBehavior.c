@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/displayable/canvas/InGameMenuBehavior.h"
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEvent.h"
+#if __has_include("org/allbinary/game/displayable/canvas/BaseMenuBehavior.h")
 #include "org/allbinary/game/displayable/canvas/BaseMenuBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasNonBotPaintable.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasNonBotPaintable.h"
+#endif
 
 
 static InGameMenuBehavior* InGameMenuBehavior_instanceC;

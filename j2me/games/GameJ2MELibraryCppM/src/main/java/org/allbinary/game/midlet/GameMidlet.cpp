@@ -597,7 +597,7 @@ this->setDemo();
                             this->logUtil->putF("GameCanvasRunnableInterface is available", this, START_APP);
     
 
-                        if(gameCanvasRunnableInterface == this->getCurrentDisplayable())
+                        if((dynamic_cast<const void*>(gameCanvasRunnableInterface) == dynamic_cast<const void*>(this->getCurrentDisplayable())))
                         
                                     {
                                     this->unPauseAppBackground(false);

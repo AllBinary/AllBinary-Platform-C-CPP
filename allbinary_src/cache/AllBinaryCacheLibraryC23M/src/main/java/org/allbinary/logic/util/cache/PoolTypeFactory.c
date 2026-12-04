@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/cache/PoolTypeFactory.h"
+#if __has_include("org/allbinary/logic/util/cache/PoolType.h")
 #include "org/allbinary/logic/util/cache/PoolType.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheTypeFactory.h")
 #include "org/allbinary/logic/util/cache/CacheTypeFactory.h"
+#endif
 
 
 static PoolTypeFactory* PoolTypeFactory_instance;

@@ -189,7 +189,7 @@ void SimultaneousCompoundRotationAnimation_nextRotation(SimultaneousCompoundRota
 }
 
 
-void SimultaneousCompoundRotationAnimation_setSequence(SimultaneousCompoundRotationAnimation* this, int32_t* sequence) {
+void (SimultaneousCompoundRotationAnimation_setSequence)(SimultaneousCompoundRotationAnimation* this, int32_t* sequence) {
 }
 
 

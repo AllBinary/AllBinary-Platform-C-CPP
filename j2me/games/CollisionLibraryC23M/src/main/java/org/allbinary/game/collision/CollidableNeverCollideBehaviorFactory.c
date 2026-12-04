@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/collision/CollidableNeverCollideBehaviorFactory.h"
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehaviorFactory.h")
 #include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableNeverCollideBehavior.h")
 #include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
 
 
 static CollidableNeverCollideBehaviorFactory* CollidableNeverCollideBehaviorFactory_instanceC;

@@ -3,9 +3,15 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/input/event/PressGameKeyEventHandler.h")
 #include "org/allbinary/game/input/event/PressGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandler.h")
 #include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandler.h")
 #include "org/allbinary/game/input/event/DownGameKeyEventHandler.h"
+#endif
 #if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
 #endif
@@ -18,6 +24,9 @@
 #if __has_include("org/allbinary/string/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/string/UpGameKeyEventHandlerBase.h"
 #endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
+#endif
 #if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h")
 #include "org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h"
 #endif
@@ -29,6 +38,9 @@
 #endif
 #if __has_include("org/allbinary/string/DownGameKeyEventHandlerBase.h")
 #include "org/allbinary/string/DownGameKeyEventHandlerBase.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h"
 #endif
 
 

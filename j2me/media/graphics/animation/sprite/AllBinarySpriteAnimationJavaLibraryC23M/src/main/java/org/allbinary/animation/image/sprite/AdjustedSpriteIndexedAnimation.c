@@ -5,7 +5,9 @@
 #include "javax/microedition/lcdui/game/Sprite.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
 #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#endif
 
 
 
@@ -56,19 +58,19 @@ AdjustedSpriteIndexedAnimation* AdjustedSpriteIndexedAnimation_new(Sprite* sprit
 
 void AdjustedSpriteIndexedAnimation_paintFrame(AdjustedSpriteIndexedAnimation* this, Graphics* graphics, int32_t frame, int32_t x, int32_t y) {
         SpriteIndexedAnimation_setFrame((void*) this, frame);
-        Layer_setPosition(this->base.sprite, x + this->dx, y + this->dy);
+        GameLayer_setPosition(this->base.sprite, x + this->dx, y + this->dy);
         SpriteIndexedAnimation_paint((&this->base), graphics);
 }
 
 
 void AdjustedSpriteIndexedAnimation_paintXY(AdjustedSpriteIndexedAnimation* this, Graphics* g, int32_t x, int32_t y) {
-        Layer_setPosition(this->base.sprite, x + this->dx, y + this->dy);
+        GameLayer_setPosition(this->base.sprite, x + this->dx, y + this->dy);
         SpriteIndexedAnimation_paint((&this->base), g);
 }
 
 
 void AdjustedSpriteIndexedAnimation_paint(AdjustedSpriteIndexedAnimation* this, Graphics* g) {
-        Layer_setPosition(this->base.sprite, this->dx, this->dy);
+        GameLayer_setPosition(this->base.sprite, this->dx, this->dy);
         SpriteIndexedAnimation_paint((&this->base), g);
 }
 

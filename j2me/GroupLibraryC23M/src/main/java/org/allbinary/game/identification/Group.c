@@ -2,8 +2,12 @@
 #include "org/allbinary/game/identification/Group.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/game/identification/GroupInterface.h")
 #include "org/allbinary/game/identification/GroupInterface.h"
+#endif
+#if __has_include("org/allbinary/game/identification/GroupCommonFactory.h")
 #include "org/allbinary/game/identification/GroupCommonFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

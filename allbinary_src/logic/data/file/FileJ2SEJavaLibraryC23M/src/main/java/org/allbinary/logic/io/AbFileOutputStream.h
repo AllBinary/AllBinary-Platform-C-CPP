@@ -26,9 +26,13 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AbFile AbFile;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/FileNotFoundException.h"
 #include "java/io/FileOutputStream.h"
 // #include "org/allbinary/logic/io/file/AbFileNativeUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbFileOutputStream AbFileOutputStream;
 struct AbFileOutputStream {
@@ -91,5 +95,16 @@ void AbFileOutputStream_staticInit(void);
 void AbFileOutputStream_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_ABFILEOUTPUTSTREAM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_ABFILEOUTPUTSTREAM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_ABFILEOUTPUTSTREAM_H_AFTER_STRUCT
+
+#include "java/io/FileNotFoundException.h"
+#include "java/io/FileOutputStream.h"
+// #include "org/allbinary/logic/io/file/AbFileNativeUtil.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_ABFILEOUTPUTSTREAM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -65,7 +65,7 @@ class JsProperty;
         
 class CircularIndexUtil
             : public virtual Object
-         {
+             {
 
     private: static CircularIndexUtil* NULL_CIRCULAR_INDEX_UTIL_owner();
     public: static CircularIndexUtil* NULL_CIRCULAR_INDEX_UTIL;

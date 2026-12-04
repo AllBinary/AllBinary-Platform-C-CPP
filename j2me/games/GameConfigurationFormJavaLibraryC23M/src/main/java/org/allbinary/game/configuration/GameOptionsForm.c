@@ -23,12 +23,24 @@
 #include "org/allbinary/util/HashtableUtil.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/configuration/GameConfigurationTextInput.h")
 #include "org/allbinary/game/configuration/GameConfigurationTextInput.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h")
 #include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationGauge.h")
 #include "org/allbinary/game/configuration/GameConfigurationGauge.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationUtil.h")
 #include "org/allbinary/game/configuration/GameConfigurationUtil.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h"
 #endif
@@ -211,7 +223,7 @@ void GameOptionsForm_save(GameOptionsForm* this, AbeClientInformationInterface* 
         int32_t size2 = BasicArrayList_size(list);
         int32_t integer = 0;
         for (int32_t index = 0; index < size2; index++) {
-            integer = ((int32_t) java_unbox_int64(list->objectArray[index]));
+            integer = ((int32_t) java_unbox_int64_nullable(list->objectArray[index]));
             BasicPersitance_delete(keyValuePersistance, abeClientInformation, Integer_intValue(integer));
         }
 }

@@ -54,7 +54,7 @@ int32_t NullReader_read1(NullReader* this) {
 
 // throws IOException
 // Java overloaded method: C needs a different name
-int32_t NullReader_read4(NullReader* this, uint16_t* cbuf, int32_t off, int32_t len) {
+int32_t (NullReader_read4)(NullReader* this, uint16_t* cbuf, int32_t off, int32_t len) {
         return -1;
 }
 

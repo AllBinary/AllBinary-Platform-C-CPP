@@ -62,7 +62,7 @@ class NullUtil;
         
 class PrimitiveIntUtil
             : public virtual Object
-         {
+             {
 
     public: static std::vector<int32_t> getArrayInstance();
 

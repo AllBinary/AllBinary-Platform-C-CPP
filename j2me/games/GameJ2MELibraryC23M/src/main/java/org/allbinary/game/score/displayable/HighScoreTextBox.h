@@ -46,7 +46,11 @@ typedef struct GenericOperatingSystem GenericOperatingSystem;
 typedef struct OperatingSystemFactory OperatingSystemFactory;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 typedef struct InApplicationPurchaseFactory InApplicationPurchaseFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/CustomTextBox.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoreTextBox HighScoreTextBox;
 struct HighScoreTextBox {
@@ -389,6 +393,14 @@ void HighScoreTextBox_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoreTextBox_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCORETEXTBOX_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCORETEXTBOX_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCORETEXTBOX_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/CustomTextBox.h"
+
 #if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"
 #endif
@@ -400,4 +412,5 @@ void HighScoreTextBox_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCORETEXTBOX_H
+#endif // ORG_ALLBINARY_GAME_SCORE_DISPLAYABLE_HIGHSCORETEXTBOX_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

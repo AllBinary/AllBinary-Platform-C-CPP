@@ -29,7 +29,11 @@ typedef struct ImageArrayRotationAnimationCacheable ImageArrayRotationAnimationC
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct CacheableInterface CacheableInterface;
 typedef struct CacheableInterfaceFactoryInterface CacheableInterfaceFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageArrayRotationAnimationCacheableInterfaceFactory ImageArrayRotationAnimationCacheableInterfaceFactory;
 struct ImageArrayRotationAnimationCacheableInterfaceFactory {
@@ -47,8 +51,17 @@ void ImageArrayRotationAnimationCacheableInterfaceFactory_staticInit(void);
 void ImageArrayRotationAnimationCacheableInterfaceFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLEINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLEINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLEINTERFACEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+
+
 #if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLEINTERFACEFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLEINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

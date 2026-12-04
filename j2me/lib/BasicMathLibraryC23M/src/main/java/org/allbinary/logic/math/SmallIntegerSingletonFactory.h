@@ -29,7 +29,11 @@ typedef struct AndroidUtil AndroidUtil;
 typedef struct J2MEUtil J2MEUtil;
 typedef struct LogUtil LogUtil;
 typedef struct StringMaker StringMaker;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 struct SmallIntegerSingletonFactory {
@@ -71,5 +75,14 @@ void SmallIntegerSingletonFactory_staticInit(void);
 void SmallIntegerSingletonFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_MATH_SMALLINTEGERSINGLETONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_MATH_SMALLINTEGERSINGLETONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_MATH_SMALLINTEGERSINGLETONFACTORY_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_MATH_SMALLINTEGERSINGLETONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

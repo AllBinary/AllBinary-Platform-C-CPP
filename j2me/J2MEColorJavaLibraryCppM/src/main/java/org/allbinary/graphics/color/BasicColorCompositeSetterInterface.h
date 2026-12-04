@@ -64,7 +64,7 @@ class BasicColor;
         
 class BasicColorCompositeSetterInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setBasicColorP(BasicColor* basicColor) = 0;
 

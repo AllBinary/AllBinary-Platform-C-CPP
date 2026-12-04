@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/configuration/GameConfigurationGauge.h"
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#endif
 
 
 

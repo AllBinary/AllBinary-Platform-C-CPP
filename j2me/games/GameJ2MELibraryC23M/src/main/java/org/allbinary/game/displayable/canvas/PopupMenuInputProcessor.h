@@ -39,10 +39,14 @@ typedef struct MotionGestureEvent MotionGestureEvent;
 typedef struct RectangleCollisionUtil RectangleCollisionUtil;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 // #include "org/allbinary/logic/string/StringMaker.h"
 // #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PopupMenuInputProcessor PopupMenuInputProcessor;
 struct PopupMenuInputProcessor {
@@ -134,6 +138,17 @@ void PopupMenuInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PopupMenuInputProcessor_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPMENUINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPMENUINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPMENUINPUTPROCESSOR_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/communication/log/PreLogUtil.h"
+// #include "org/allbinary/logic/string/StringMaker.h"
+// #include "org/allbinary/string/CommonSeps.h"
+#include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"
 #endif
@@ -145,4 +160,5 @@ void PopupMenuInputProcessor_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPMENUINPUTPROCESSOR_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPMENUINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

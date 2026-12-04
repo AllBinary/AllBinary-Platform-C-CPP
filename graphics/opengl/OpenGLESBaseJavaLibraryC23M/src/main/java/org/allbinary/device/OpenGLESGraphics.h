@@ -20,9 +20,13 @@ typedef struct Graphics Graphics;
 typedef struct FontDebugBase FontDebugBase;
 typedef struct OpenGLSurfaceChangedInterface OpenGLSurfaceChangedInterface;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
 #include "org/allbinary/device/GraphicsInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLESGraphics OpenGLESGraphics;
 struct OpenGLESGraphics {
@@ -174,6 +178,16 @@ void OpenGLESGraphics_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLESGraphics_register(void);
 
+
+#endif // ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICS_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/Graphics.h"
+#include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#include "org/allbinary/device/GraphicsInterface.h"
+
 #if __has_include("javax/microedition/khronos/opengles/GL10.h")
 #include "javax/microedition/khronos/opengles/GL10.h"
 #endif
@@ -185,4 +199,5 @@ void OpenGLESGraphics_register(void);
 #include "javax/microedition/khronos/opengles/GL10.h"
 #endif
 
-#endif // ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICS_H
+#endif // ORG_ALLBINARY_DEVICE_OPENGLESGRAPHICS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

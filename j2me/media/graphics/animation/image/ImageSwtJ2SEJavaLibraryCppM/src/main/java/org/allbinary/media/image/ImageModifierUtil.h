@@ -73,6 +73,11 @@ class SwtMutableImage;
 #else
 class ImageCopyUtil;
 #endif
+#if !__has_include("org/allbinary/media/image/EclipseImage.h") && __has_include("EclipseImage.h")
+#include "EclipseImage.h"
+#else
+class EclipseImage;
+#endif
 #if !__has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h") && __has_include("SwtOpenGLESImageBridge.h")
 #include "SwtOpenGLESImageBridge.h"
 #else
@@ -85,7 +90,7 @@ class SwtOpenGLESImageBridge;
         
 class ImageModifierUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageModifierUtil* instance_owner();
     private: static ImageModifierUtil* instance;
@@ -166,6 +171,9 @@ class ImageModifierUtil
 #endif
 #if __has_include("org/allbinary/media/image/ImageCopyUtil.h")
 #include "org/allbinary/media/image/ImageCopyUtil.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseImage.h")
+#include "org/allbinary/media/image/EclipseImage.h"
 #endif
 #if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"

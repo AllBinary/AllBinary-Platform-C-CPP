@@ -35,7 +35,11 @@ typedef struct Anchor Anchor;
 typedef struct MyCanvas MyCanvas;
 typedef struct ProcessPaintable ProcessPaintable;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/ProcessPaintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BufferedGameCanvasPaintHelper BufferedGameCanvasPaintHelper;
 struct BufferedGameCanvasPaintHelper {
@@ -69,6 +73,14 @@ void BufferedGameCanvasPaintHelper_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BufferedGameCanvasPaintHelper_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BUFFEREDGAMECANVASPAINTHELPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BUFFEREDGAMECANVASPAINTHELPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BUFFEREDGAMECANVASPAINTHELPER_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/ProcessPaintable.h"
+
 #if __has_include("javax/microedition/lcdui/Canvas.h")
 #include "javax/microedition/lcdui/Canvas.h"
 #endif
@@ -80,4 +92,5 @@ void BufferedGameCanvasPaintHelper_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BUFFEREDGAMECANVASPAINTHELPER_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BUFFEREDGAMECANVASPAINTHELPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

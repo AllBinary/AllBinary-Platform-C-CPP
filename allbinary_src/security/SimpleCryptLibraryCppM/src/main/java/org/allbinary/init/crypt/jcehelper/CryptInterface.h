@@ -59,7 +59,7 @@
         
 class CryptInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::vector<int8_t> encrypt(std::vector<int8_t> array) = 0;
 

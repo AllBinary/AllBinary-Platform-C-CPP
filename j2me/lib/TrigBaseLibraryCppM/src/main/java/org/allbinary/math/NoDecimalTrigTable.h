@@ -89,7 +89,7 @@ class Angle;
         
 class NoDecimalTrigTable
             : public virtual Object
-         {
+             {
 
     private: static NoDecimalTrigTable* instance_owner();
     private: static NoDecimalTrigTable* instance;

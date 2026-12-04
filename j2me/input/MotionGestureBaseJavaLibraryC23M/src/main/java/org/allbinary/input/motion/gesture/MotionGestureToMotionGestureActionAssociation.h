@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct CompleteMotionGestureInputEvent CompleteMotionGestureInputEvent;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MotionGestureToMotionGestureActionAssociation MotionGestureToMotionGestureActionAssociation;
 struct MotionGestureToMotionGestureActionAssociation {
@@ -55,18 +59,26 @@ void MotionGestureToMotionGestureActionAssociation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionGestureToMotionGestureActionAssociation_register(void);
 
-#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
-#include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-
-#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
-#include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
-#endif
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTURETOMOTIONGESTUREACTIONASSOCIATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTURETOMOTIONGESTUREACTIONASSOCIATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTURETOMOTIONGESTUREACTIONASSOCIATION_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
+#include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
+#include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTURETOMOTIONGESTUREACTIONASSOCIATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

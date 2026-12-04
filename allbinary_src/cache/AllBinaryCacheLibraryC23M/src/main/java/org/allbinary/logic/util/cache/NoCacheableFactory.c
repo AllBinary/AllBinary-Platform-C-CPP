@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/cache/NoCacheableFactory.h"
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#endif
 
 
 

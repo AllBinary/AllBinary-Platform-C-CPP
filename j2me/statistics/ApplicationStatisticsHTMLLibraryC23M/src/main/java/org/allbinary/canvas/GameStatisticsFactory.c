@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/canvas/GameStatisticsFactory.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/canvas/BaseGameStatistics.h")
 #include "org/allbinary/canvas/BaseGameStatistics.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

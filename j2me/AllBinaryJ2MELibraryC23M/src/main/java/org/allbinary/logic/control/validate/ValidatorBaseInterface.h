@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Boolean.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ValidatorBaseInterface ValidatorBaseInterface;
 struct ValidatorBaseInterface {
@@ -57,6 +61,14 @@ static inline BasicArrayList* ValidatorBaseInterface_toList(void* this) {
 }
 
 
+#endif // ORG_ALLBINARY_LOGIC_CONTROL_VALIDATE_VALIDATORBASEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_CONTROL_VALIDATE_VALIDATORBASEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_CONTROL_VALIDATE_VALIDATORBASEINTERFACE_H_AFTER_STRUCT
+
+#include "java/lang/Boolean.h"
+
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif
@@ -64,4 +76,5 @@ static inline BasicArrayList* ValidatorBaseInterface_toList(void* this) {
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_CONTROL_VALIDATE_VALIDATORBASEINTERFACE_H
+#endif // ORG_ALLBINARY_LOGIC_CONTROL_VALIDATE_VALIDATORBASEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

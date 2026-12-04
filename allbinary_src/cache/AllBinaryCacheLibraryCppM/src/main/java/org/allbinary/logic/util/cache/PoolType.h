@@ -64,7 +64,7 @@ class CacheType;
         
 class PoolType
             : public virtual Object
-         {
+             {
 
     private: CacheType* cacheType;
 

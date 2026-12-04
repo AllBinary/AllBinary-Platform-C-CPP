@@ -10,8 +10,12 @@
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/graphics/form/item/CommandTextItem.h")
 #include "org/allbinary/graphics/form/item/CommandTextItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#endif
 #if __has_include("org/allbinary/graphics/form/ScreenInfo.h")
 #include "org/allbinary/graphics/form/ScreenInfo.h"
 #endif
@@ -78,7 +82,7 @@ ABCustomItem** CommandTextItemArrayFactory_getInstance(CommandTextItemArrayFacto
         for (int32_t index = 0; index < size; index++) {
             command = ((Command*) VectorUtil_elementAt(vectorUtil, vector, index));
             if (Command_getPriority(command) < priorityLimit) {
-                bool aBoolean = ((bool) java_unbox_int64(Visitor_visit(this->visitorInterface, command)));
+                bool aBoolean = ((bool) java_unbox_int64_nullable(Visitor_visit(this->visitorInterface, command)));
                 if (Boolean_booleanValue(aBoolean)) {
                     textItem = CommandTextItem_new(command, (ImageItem_staticInit(), ImageItem_LAYOUT_DEFAULT), StringUtil_getInstance()->EMPTY_STRING, backgroundBasicColor, foregroundBasicColor);
                     BasicArrayList_add(this->list, textItem);

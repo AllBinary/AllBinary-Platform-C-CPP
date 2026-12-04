@@ -78,7 +78,7 @@ class AllBinaryJ2METiledLayer;
         
 class AllBinaryTiledLayerFactory
             : public virtual Object
-        , public virtual AllBinaryTiledLayerFactoryInterface {
+            , public virtual AllBinaryTiledLayerFactoryInterface {
 
 
             

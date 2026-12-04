@@ -29,6 +29,10 @@ typedef struct ScreenRepaintProcessor ScreenRepaintProcessor;
 typedef struct Displayable Displayable;
 typedef struct J2MEUtil J2MEUtil;
 typedef struct Processor Processor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ScreenRepaintProcessorFactory ScreenRepaintProcessorFactory;
 struct ScreenRepaintProcessorFactory {
@@ -51,8 +55,16 @@ void ScreenRepaintProcessorFactory_staticInit(void);
 void ScreenRepaintProcessorFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_SCREENREPAINTPROCESSORFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_SCREENREPAINTPROCESSORFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_SCREENREPAINTPROCESSORFACTORY_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/canvas/Processor.h")
 #include "org/allbinary/canvas/Processor.h"
 #endif
 
-#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_SCREENREPAINTPROCESSORFACTORY_H
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_SCREENREPAINTPROCESSORFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

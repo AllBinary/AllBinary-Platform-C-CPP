@@ -75,7 +75,7 @@ class ArtificialIntelligenceInterfaceFactoryInterface;
         
 class ArtificialIntelligenceInterfaceFactoryInterfaceFactory
             : public virtual Object
-         {
+             {
 
     private: static ArtificialIntelligenceInterfaceFactoryInterfaceFactory* SINGLETON_owner();
     private: static ArtificialIntelligenceInterfaceFactoryInterfaceFactory* SINGLETON;

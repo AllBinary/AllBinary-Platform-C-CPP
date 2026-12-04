@@ -31,6 +31,10 @@ typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct NullUtil NullUtil;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PlatformFormInputMappingFactory PlatformFormInputMappingFactory;
 struct PlatformFormInputMappingFactory {
@@ -50,6 +54,13 @@ void PlatformFormInputMappingFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlatformFormInputMappingFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_PLATFORMFORMINPUTMAPPINGFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_PLATFORMFORMINPUTMAPPINGFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_PLATFORMFORMINPUTMAPPINGFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
@@ -61,4 +72,5 @@ void PlatformFormInputMappingFactory_register(void);
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_PLATFORMFORMINPUTMAPPINGFACTORY_H
+#endif // ORG_ALLBINARY_GAME_INPUT_PLATFORMFORMINPUTMAPPINGFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

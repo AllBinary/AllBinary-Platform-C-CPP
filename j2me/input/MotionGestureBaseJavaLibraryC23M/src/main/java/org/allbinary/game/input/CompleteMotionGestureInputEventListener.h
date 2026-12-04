@@ -14,7 +14,11 @@
 typedef struct CompleteMotionGestureInputEventListenerInterface CompleteMotionGestureInputEventListenerInterface;
 typedef struct CompleteMotionGestureInputEvent CompleteMotionGestureInputEvent;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CompleteMotionGestureInputEventListener CompleteMotionGestureInputEventListener;
 struct CompleteMotionGestureInputEventListener {
@@ -34,5 +38,14 @@ void CompleteMotionGestureInputEventListener_staticInit(void);
 void CompleteMotionGestureInputEventListener_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENTLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENTLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENTLISTENER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_COMPLETEMOTIONGESTUREINPUTEVENTLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

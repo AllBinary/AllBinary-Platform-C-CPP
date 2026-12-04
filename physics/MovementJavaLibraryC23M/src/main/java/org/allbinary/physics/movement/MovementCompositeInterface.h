@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Movement Movement;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MovementCompositeInterface MovementCompositeInterface;
 struct MovementCompositeInterface {
@@ -40,5 +44,13 @@ static inline Movement* MovementCompositeInterface_getMovement(void* this) {
 }
 
 
-
 #endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENTCOMPOSITEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENTCOMPOSITEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENTCOMPOSITEINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_PHYSICS_MOVEMENT_MOVEMENTCOMPOSITEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -64,7 +64,7 @@ class SpecialGameInput;
         
 class SpecialGameInputFactory
             : public virtual Object
-         {
+             {
 
     private: static SpecialGameInput* NO_SPECIAL_GAME_INPUT_owner();
     public: static SpecialGameInput* NO_SPECIAL_GAME_INPUT;

@@ -62,7 +62,7 @@ class BasicArrayList;
         
 class InGameFeatureChoiceGroups
             : public virtual Object
-         {
+             {
 
     private: static InGameFeatureChoiceGroups* gameFeatureChoiceGroupsExclusive_owner();
     private: static InGameFeatureChoiceGroups* gameFeatureChoiceGroupsExclusive;

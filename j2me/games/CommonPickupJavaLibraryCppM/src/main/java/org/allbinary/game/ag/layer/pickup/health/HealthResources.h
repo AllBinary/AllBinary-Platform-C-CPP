@@ -59,7 +59,7 @@
         
 class HealthResources
             : public virtual Object
-         {
+             {
 
     private: static HealthResources* SINGLETON_owner();
     private: static HealthResources* SINGLETON;

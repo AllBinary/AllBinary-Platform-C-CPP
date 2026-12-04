@@ -59,7 +59,7 @@
         
 class ShapeType
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

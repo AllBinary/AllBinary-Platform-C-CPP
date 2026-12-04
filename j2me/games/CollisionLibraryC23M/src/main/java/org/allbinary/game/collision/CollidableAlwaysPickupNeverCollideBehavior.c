@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/collision/CollidableAlwaysPickupNeverCollideBehavior.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/collision/CollidableNeverCollideBehavior.h")
 #include "org/allbinary/game/collision/CollidableNeverCollideBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionTypeFactory.h")
 #include "org/allbinary/game/collision/CollisionTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionType.h")
 #include "org/allbinary/game/collision/CollisionType.h"
+#endif
 
 
 

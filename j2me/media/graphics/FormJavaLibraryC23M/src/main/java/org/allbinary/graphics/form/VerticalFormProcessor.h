@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct ScrollCurrentSelectionForm ScrollCurrentSelectionForm;
 typedef struct Processor Processor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/Processor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VerticalFormProcessor VerticalFormProcessor;
 struct VerticalFormProcessor {
@@ -54,9 +58,18 @@ void VerticalFormProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VerticalFormProcessor_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_VERTICALFORMPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_VERTICALFORMPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_VERTICALFORMPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/canvas/Processor.h"
+
 #if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_FORM_VERTICALFORMPROCESSOR_H
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_VERTICALFORMPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

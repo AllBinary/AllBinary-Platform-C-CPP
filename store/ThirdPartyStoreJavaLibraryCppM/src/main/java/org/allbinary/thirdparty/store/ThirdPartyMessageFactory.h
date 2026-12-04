@@ -59,7 +59,7 @@
         
 class ThirdPartyMessageFactory
             : public virtual Object
-         {
+             {
 
     private: static ThirdPartyMessageFactory* instance_owner();
     private: static ThirdPartyMessageFactory* instance;

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "javax/microedition/lcdui/NullImage.h"
+#if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
+#endif
 
 
 Image** NullImage_NULL_IMAGE_ARRAY;

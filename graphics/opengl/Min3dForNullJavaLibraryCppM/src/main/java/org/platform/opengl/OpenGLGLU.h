@@ -50,7 +50,7 @@ class GL10;
         
 class OpenGLGLU
             : public virtual Object
-         {
+             {
 
     private: static OpenGLGLU* instance_owner();
     private: static OpenGLGLU* instance;

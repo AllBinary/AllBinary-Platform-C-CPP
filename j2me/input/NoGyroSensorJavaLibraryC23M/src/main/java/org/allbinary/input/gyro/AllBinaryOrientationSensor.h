@@ -29,7 +29,11 @@ typedef struct CompleteMotionGestureInputEventListenerInterface CompleteMotionGe
 typedef struct NoCompleteMotionGestureInputEventListener NoCompleteMotionGestureInputEventListener;
 typedef struct AllBinarySensor AllBinarySensor;
 typedef struct Orientation Orientation;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/AllBinarySensor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryOrientationSensor AllBinaryOrientationSensor;
 struct AllBinaryOrientationSensor {
@@ -71,6 +75,14 @@ void AllBinaryOrientationSensor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryOrientationSensor_register(void);
 
+
+#endif // ORG_ALLBINARY_INPUT_GYRO_ALLBINARYORIENTATIONSENSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_GYRO_ALLBINARYORIENTATIONSENSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_GYRO_ALLBINARYORIENTATIONSENSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/input/AllBinarySensor.h"
+
 #if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
 #endif
@@ -79,4 +91,5 @@ void AllBinaryOrientationSensor_register(void);
 #include "org/allbinary/logic/math/Orientation.h"
 #endif
 
-#endif // ORG_ALLBINARY_INPUT_GYRO_ALLBINARYORIENTATIONSENSOR_H
+#endif // ORG_ALLBINARY_INPUT_GYRO_ALLBINARYORIENTATIONSENSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

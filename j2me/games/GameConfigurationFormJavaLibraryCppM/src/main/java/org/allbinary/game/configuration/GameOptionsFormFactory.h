@@ -71,7 +71,7 @@ class GameOptionsForm;
         
 class GameOptionsFormFactory
             : public virtual Object
-         {
+             {
 
     private: static GameOptionsFormFactory* instance_owner();
     private: static GameOptionsFormFactory* instance;

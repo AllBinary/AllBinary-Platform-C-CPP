@@ -30,7 +30,11 @@ typedef struct GL10 GL10;
 typedef struct Image Image;
 typedef struct BasicColor BasicColor;
 typedef struct OpenGLESImage OpenGLESImage;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TrueTypeFontUtil TrueTypeFontUtil;
 struct TrueTypeFontUtil {
@@ -66,6 +70,14 @@ void TrueTypeFontUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TrueTypeFontUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_EMULATOR_DEVICE_TRUETYPEFONTUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_EMULATOR_DEVICE_TRUETYPEFONTUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_EMULATOR_DEVICE_TRUETYPEFONTUTIL_H_AFTER_STRUCT
+
+#include "org/allbinary/emulator/device/TrueTypeFontUtilBase.h"
+
 #if __has_include("org/allbinary/image/opengles/OpenGLESImage.h")
 #include "org/allbinary/image/opengles/OpenGLESImage.h"
 #endif
@@ -74,4 +86,5 @@ void TrueTypeFontUtil_register(void);
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_EMULATOR_DEVICE_TRUETYPEFONTUTIL_H
+#endif // ORG_ALLBINARY_EMULATOR_DEVICE_TRUETYPEFONTUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -19,7 +19,9 @@
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
 #include "org/allbinary/logic/system/security/licensing/InApplicationPurchaseFactory.h"
+#if __has_include("org/allbinary/game/score/displayable/HighScoreUtil.h")
 #include "org/allbinary/game/score/displayable/HighScoreUtil.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -92,6 +94,9 @@
 #if __has_include("org/allbinary/logic/system/security/licensing/ABTextFieldItem.h")
 #include "org/allbinary/logic/system/security/licensing/ABTextFieldItem.h"
 #endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
 #if __has_include("org/allbinary/PostGameCommandFactory.h")
 #include "org/allbinary/PostGameCommandFactory.h"
 #endif
@@ -157,6 +162,9 @@
 #endif
 #if __has_include("org/allbinary/logic/system/security/licensing/ABTextFieldItem.h")
 #include "org/allbinary/logic/system/security/licensing/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
 #endif
 
 

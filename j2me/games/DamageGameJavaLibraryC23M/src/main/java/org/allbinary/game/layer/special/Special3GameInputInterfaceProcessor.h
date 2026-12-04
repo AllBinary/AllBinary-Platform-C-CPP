@@ -29,7 +29,11 @@ typedef struct SpecialGameInputInterfaceProcessor SpecialGameInputInterfaceProce
 typedef struct SpecialGameInputInterface SpecialGameInputInterface;
 typedef struct GameKeyEvent GameKeyEvent;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/special/SpecialGameInputInterfaceProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Special3GameInputInterfaceProcessor Special3GameInputInterfaceProcessor;
 struct Special3GameInputInterfaceProcessor {
@@ -65,5 +69,14 @@ void Special3GameInputInterfaceProcessor_staticInit(void);
 void Special3GameInputInterfaceProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIAL3GAMEINPUTINTERFACEPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIAL3GAMEINPUTINTERFACEPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIAL3GAMEINPUTINTERFACEPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/special/SpecialGameInputInterfaceProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_SPECIAL_SPECIAL3GAMEINPUTINTERFACEPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

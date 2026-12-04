@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/physics/velocity/NoDragVelocityBehavior.h"
+#if __has_include("org/allbinary/game/physics/velocity/VelocityBehaviorBase.h")
 #include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+#endif
 
 
 NoDragVelocityBehavior* NoDragVelocityBehavior_instance;

@@ -61,7 +61,7 @@ class Paintable;
         
 class FullScreenPaintableFactory
             : public virtual Object
-         {
+             {
 
     private: static FullScreenPaintableFactory* instance_owner();
     private: static FullScreenPaintableFactory* instance;

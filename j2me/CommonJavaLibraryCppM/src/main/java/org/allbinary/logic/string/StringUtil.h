@@ -65,7 +65,7 @@ class JsProperty;
         
 class StringUtil
             : public virtual Object
-         {
+             {
 
     private: static StringUtil* instance_owner();
     private: static StringUtil* instance;

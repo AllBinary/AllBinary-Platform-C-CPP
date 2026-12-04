@@ -63,7 +63,7 @@ class AngleInfo;
         
 class ImageArrayRotationAnimationInfo
             : public virtual Object
-         {
+             {
 
     private: std::vector<Image*> imageArray;
 

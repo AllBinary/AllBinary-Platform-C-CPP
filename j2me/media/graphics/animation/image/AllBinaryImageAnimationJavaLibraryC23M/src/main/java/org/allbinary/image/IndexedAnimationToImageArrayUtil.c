@@ -2,7 +2,9 @@
 #include "org/allbinary/image/IndexedAnimationToImageArrayUtil.h"
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/animation/IndexedAnimation.h"
+#if __has_include("org/allbinary/image/AnimationFrameToImageUtil.h")
 #include "org/allbinary/image/AnimationFrameToImageUtil.h"
+#endif
 
 
 

@@ -7,17 +7,39 @@
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
 #include "org/allbinary/graphics/form/ItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/VerticalFormProcessor.h")
 #include "org/allbinary/graphics/form/VerticalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/VerticalItemIndexDx.h")
 #include "org/allbinary/graphics/form/VerticalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/HorizontalFormProcessor.h")
 #include "org/allbinary/graphics/form/HorizontalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/HorizontalItemIndexDx.h")
 #include "org/allbinary/graphics/form/HorizontalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/TempHorizontalFormProcessor.h")
 #include "org/allbinary/graphics/form/TempHorizontalFormProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/TempHorizontalItemIndexDx.h")
 #include "org/allbinary/graphics/form/TempHorizontalItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#endif
 
 
 

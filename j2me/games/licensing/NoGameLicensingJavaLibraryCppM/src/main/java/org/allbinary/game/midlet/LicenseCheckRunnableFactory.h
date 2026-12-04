@@ -66,7 +66,7 @@ class SpecialDemoGameMidlet;
         
 class LicenseCheckRunnableFactory
             : public virtual Object
-         {
+             {
 
 
             

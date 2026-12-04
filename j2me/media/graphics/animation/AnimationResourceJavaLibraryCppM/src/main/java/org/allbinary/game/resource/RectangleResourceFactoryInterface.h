@@ -62,7 +62,7 @@ class Rectangle;
         
 class RectangleResourceFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

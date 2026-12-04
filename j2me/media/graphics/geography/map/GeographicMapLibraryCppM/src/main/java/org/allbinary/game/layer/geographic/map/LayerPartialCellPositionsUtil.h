@@ -66,7 +66,7 @@ class SimpleGeographicMapCellPositionFactory;
         
 class LayerPartialCellPositionsUtil
             : public virtual Object
-         {
+             {
 
     private: static LayerPartialCellPositionsUtil* instance_owner();
     private: static LayerPartialCellPositionsUtil* instance;

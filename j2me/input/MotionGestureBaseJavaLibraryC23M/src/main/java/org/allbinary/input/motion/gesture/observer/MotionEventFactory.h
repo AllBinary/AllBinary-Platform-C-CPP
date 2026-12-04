@@ -32,7 +32,11 @@ typedef struct MotionGestureInput MotionGestureInput;
 typedef struct TouchMotionGestureFactory TouchMotionGestureFactory;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct AllBinaryEventObjectFactoryInterface AllBinaryEventObjectFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MotionEventFactory MotionEventFactory;
 struct MotionEventFactory {
@@ -55,8 +59,17 @@ void MotionEventFactory_staticInit(void);
 void MotionEventFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONEVENTFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONEVENTFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONEVENTFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+
+
 #if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #endif
 
-#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONEVENTFACTORY_H
+#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONEVENTFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

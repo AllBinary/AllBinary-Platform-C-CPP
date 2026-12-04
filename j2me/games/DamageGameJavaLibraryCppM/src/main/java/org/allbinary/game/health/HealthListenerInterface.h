@@ -57,7 +57,7 @@
         
 class HealthListenerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void onHealthChange() = 0;
 

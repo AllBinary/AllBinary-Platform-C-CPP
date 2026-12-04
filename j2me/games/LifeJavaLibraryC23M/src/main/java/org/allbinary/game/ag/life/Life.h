@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct LifeInterface LifeInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ag/life/LifeInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Life Life;
 struct Life {
@@ -70,5 +74,14 @@ void Life_staticInit(void);
 void Life_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_LIFE_LIFE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LIFE_LIFE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LIFE_LIFE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ag/life/LifeInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_LIFE_LIFE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -75,7 +75,7 @@ class NoGameGameNotificationHud;
         
 class NoGameNotificationHudSingleton
             : public virtual Object
-         {
+             {
 
     private: static NoGameNotificationHudSingleton* instance_owner();
     private: static NoGameNotificationHudSingleton* instance;

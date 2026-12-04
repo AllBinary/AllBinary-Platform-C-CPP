@@ -64,7 +64,7 @@ class InputProcessor;
         
 class InputProcessorFactory
             : public virtual Object
-         {
+             {
 
     private: static InputProcessorFactory* instance_owner();
     private: static InputProcessorFactory* instance;

@@ -99,7 +99,7 @@ this->selectedRTSLayersPlayerGameInput= selectedRTSLayersPlayerGameInput;
     CollidableDestroyableDamageableLayer* selectedLayer = dynamic_cast<CollidableDestroyableDamageableLayer*>(anyType);;
     
 
-                        if(selectedLayer != CollidableDestroyableDamageableLayer::getNullInstance() && selectedLayer->getType() == BuildingLayer::getStaticType())
+                        if((dynamic_cast<const void*>(selectedLayer) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && selectedLayer->getType() == BuildingLayer::getStaticType())
                         
                                     {
                                     

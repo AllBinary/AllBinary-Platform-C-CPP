@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/io/DataOutputStreamFactory.h"
 #include "org/allbinary/logic/io/file/AbFile.h"
+#if __has_include("org/allbinary/logic/io/AbFileOutputStream.h")
 #include "org/allbinary/logic/io/AbFileOutputStream.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbDataOutputStream.h")
 #include "org/allbinary/logic/io/AbDataOutputStream.h"
+#endif
+#if __has_include("org/allbinary/logic/io/FileStreamFactory.h")
 #include "org/allbinary/logic/io/FileStreamFactory.h"
+#endif
 
 
 static DataOutputStreamFactory* DataOutputStreamFactory_instance;

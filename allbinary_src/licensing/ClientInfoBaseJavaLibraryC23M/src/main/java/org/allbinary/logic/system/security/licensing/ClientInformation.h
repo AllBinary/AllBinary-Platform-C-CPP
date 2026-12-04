@@ -39,7 +39,11 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 // This is the information sent to the license server
 typedef struct ClientInformation ClientInformation;
@@ -103,6 +107,14 @@ void ClientInformation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ClientInformation_register(void);
 
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+
 #if __has_include("org/allbinary/TsUtil.h")
 #include "org/allbinary/TsUtil.h"
 #endif
@@ -123,4 +135,5 @@ void ClientInformation_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATION_H
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -64,7 +64,7 @@ class LogUtil;
         
 class ThreadUtil
             : public virtual Object
-         {
+             {
 
     private: static ThreadUtil* instance_owner();
     private: static ThreadUtil* instance;

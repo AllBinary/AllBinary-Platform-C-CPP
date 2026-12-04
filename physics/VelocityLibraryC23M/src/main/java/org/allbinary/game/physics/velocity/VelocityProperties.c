@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
 #include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/VelocityInterface.h")
 #include "org/allbinary/game/physics/velocity/VelocityInterface.h"
+#endif
 
 
 VelocityProperties* VelocityProperties_NULL_VELOCITY_PROPERTIES;

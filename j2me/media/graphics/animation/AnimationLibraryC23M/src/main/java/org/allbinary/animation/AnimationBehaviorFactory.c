@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 
 
 static AnimationBehaviorFactory* AnimationBehaviorFactory_instance;

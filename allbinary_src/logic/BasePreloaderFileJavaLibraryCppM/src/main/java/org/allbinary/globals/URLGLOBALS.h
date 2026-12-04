@@ -71,7 +71,7 @@ class UrlGlobalsInterface;
         
 class URLGLOBALS
             : public virtual Object
-         {
+             {
 
     private: static UrlGlobalsInterface* urlGlobalsInterface;
 

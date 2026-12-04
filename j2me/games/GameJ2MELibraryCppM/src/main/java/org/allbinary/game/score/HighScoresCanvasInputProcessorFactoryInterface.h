@@ -63,7 +63,7 @@ class HighScoresCanvasInputProcessor;
         
 class HighScoresCanvasInputProcessorFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual HighScoresCanvasInputProcessor* getInstance(HighScoresCanvas* highScoresCanvas) = 0;
 

@@ -70,7 +70,7 @@ class BasicColor;
         
 class BasicColorArrayIndexer
             : public virtual Object
-         {
+             {
 
     private: std::vector<BasicColor*> basicColorArray;
 

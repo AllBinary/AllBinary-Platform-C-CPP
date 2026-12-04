@@ -91,7 +91,7 @@ class ScalableListener;
         
 class DisplayInfoSingleton
             : public virtual Object
-         {
+             {
 
     private: static DisplayInfoSingleton* SINGLETON_owner();
     private: static DisplayInfoSingleton* SINGLETON;

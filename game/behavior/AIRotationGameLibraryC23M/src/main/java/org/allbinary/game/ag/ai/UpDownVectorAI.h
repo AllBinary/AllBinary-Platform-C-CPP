@@ -32,7 +32,11 @@ typedef struct VelocityInterfaceCompositeInterface VelocityInterfaceCompositeInt
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct BasicDecimal BasicDecimal;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/BasicAI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UpDownVectorAI UpDownVectorAI;
 struct UpDownVectorAI {
@@ -84,9 +88,18 @@ void UpDownVectorAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void UpDownVectorAI_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_UPDOWNVECTORAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_UPDOWNVECTORAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_UPDOWNVECTORAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/BasicAI.h"
+
 #if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
 #include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_UPDOWNVECTORAI_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_UPDOWNVECTORAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

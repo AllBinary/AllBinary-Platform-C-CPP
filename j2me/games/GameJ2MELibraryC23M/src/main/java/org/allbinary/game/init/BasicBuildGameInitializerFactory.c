@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/init/BasicBuildGameInitializerFactory.h"
+#if __has_include("org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h")
 #include "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/init/BaseGameInitialization.h")
 #include "org/allbinary/game/init/BaseGameInitialization.h"
+#endif
+#if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
 #include "org/allbinary/game/init/GameInitializationInterface.h"
+#endif
 
 
 BasicBuildGameInitializerFactory* BasicBuildGameInitializerFactory_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY;

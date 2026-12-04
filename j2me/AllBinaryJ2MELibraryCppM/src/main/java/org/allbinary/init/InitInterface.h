@@ -59,7 +59,7 @@
         
 class InitInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

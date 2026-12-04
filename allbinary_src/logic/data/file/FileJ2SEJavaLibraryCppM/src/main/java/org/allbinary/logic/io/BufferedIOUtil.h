@@ -68,7 +68,7 @@ class StringUtil;
         
 class BufferedIOUtil
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -33,8 +33,12 @@ typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/awt/Desktop.h"
 #include "java/net/URI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WebCommandProcessor WebCommandProcessor;
 struct WebCommandProcessor {
@@ -55,6 +59,15 @@ void WebCommandProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void WebCommandProcessor_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_WEBCOMMANDPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_WEBCOMMANDPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_WEBCOMMANDPROCESSOR_H_AFTER_STRUCT
+
+#include "java/awt/Desktop.h"
+#include "java/net/URI.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
@@ -66,4 +79,5 @@ void WebCommandProcessor_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_WEBCOMMANDPROCESSOR_H
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_WEBCOMMANDPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

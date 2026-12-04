@@ -28,6 +28,10 @@
 typedef struct WeaponProperties WeaponProperties;
 typedef struct ScoreableInterface ScoreableInterface;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SalvoInterface SalvoInterface;
 struct SalvoInterface {
@@ -47,5 +51,13 @@ static inline void SalvoInterface_processScore(void* this, AllBinaryLayerManager
 }
 
 
-
 #endif // ORG_ALLBINARY_GAME_PART_WEAPON_SALVOINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PART_WEAPON_SALVOINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PART_WEAPON_SALVOINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_PART_WEAPON_SALVOINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

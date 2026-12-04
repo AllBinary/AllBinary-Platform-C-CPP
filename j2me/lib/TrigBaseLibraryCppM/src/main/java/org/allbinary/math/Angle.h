@@ -62,7 +62,7 @@ class JsConstructor;
         
 class Angle
             : public virtual Object
-         {
+             {
 
     private: int16_t value;
 

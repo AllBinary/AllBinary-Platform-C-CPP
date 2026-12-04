@@ -25,7 +25,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Long.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SmallLongFactory SmallLongFactory;
 struct SmallLongFactory {
@@ -60,5 +64,14 @@ void SmallLongFactory_staticInit(void);
 void SmallLongFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_MATH_SMALLLONGFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_MATH_SMALLLONGFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_MATH_SMALLLONGFACTORY_H_AFTER_STRUCT
+
+#include "java/lang/Long.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_MATH_SMALLLONGFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

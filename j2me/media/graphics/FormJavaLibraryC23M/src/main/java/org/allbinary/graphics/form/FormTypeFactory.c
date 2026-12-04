@@ -2,7 +2,9 @@
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

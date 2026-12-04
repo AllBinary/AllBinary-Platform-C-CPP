@@ -52,7 +52,7 @@ class AnalogLocationInput;
         
 class AnalogLocationInputFactory
             : public virtual Object
-         {
+             {
 
     private: static AnalogLocationInputFactory* instance_owner();
     private: static AnalogLocationInputFactory* instance;

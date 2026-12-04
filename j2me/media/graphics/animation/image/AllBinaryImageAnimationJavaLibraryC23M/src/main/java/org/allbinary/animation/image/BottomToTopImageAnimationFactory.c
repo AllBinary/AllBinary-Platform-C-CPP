@@ -4,8 +4,12 @@
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
+#if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/BottomToTopImageAnimation.h")
 #include "org/allbinary/animation/image/BottomToTopImageAnimation.h"
+#endif
 
 
 

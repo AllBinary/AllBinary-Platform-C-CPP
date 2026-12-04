@@ -60,7 +60,7 @@ class Graphics;
         
 class Tracking
             : public virtual Object
-         {
+             {
 
 public: Tracking();
 

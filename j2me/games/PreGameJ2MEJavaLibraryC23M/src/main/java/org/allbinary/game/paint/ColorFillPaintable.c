@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#if __has_include("org/allbinary/game/paint/ColorFillBasePaintable.h")
 #include "org/allbinary/game/paint/ColorFillBasePaintable.h"
+#endif
 
 
 

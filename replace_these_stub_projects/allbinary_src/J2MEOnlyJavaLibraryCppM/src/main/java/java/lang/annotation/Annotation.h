@@ -45,7 +45,7 @@
         
 class Annotation
             : public virtual Object
-         {
+             {
 
     public: virtual Class* annotationType() = 0;
 

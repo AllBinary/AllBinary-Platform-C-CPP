@@ -2,10 +2,18 @@
 #include "org/allbinary/game/midlet/SpecialDemoGameMidlet.h"
 #include "org/allbinary/logic/system/security/licensing/ClientInformationFactory.h"
 #include "org/allbinary/logic/system/security/licensing/LicenseServerInitFileUtil.h"
+#if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
 #include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/LicenseLoadingType.h")
 #include "org/allbinary/game/midlet/LicenseLoadingType.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/LicensedDemoSetupFactory.h")
 #include "org/allbinary/game/midlet/LicensedDemoSetupFactory.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/LicenseCheckRunnableFactory.h")
 #include "org/allbinary/game/midlet/LicenseCheckRunnableFactory.h"
+#endif
 
 
 

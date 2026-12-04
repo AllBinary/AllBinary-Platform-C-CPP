@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/ScreenCaptureNoneFactory.h"
+#if __has_include("org/allbinary/graphics/ScreenCapture.h")
 #include "org/allbinary/graphics/ScreenCapture.h"
+#endif
 
 
 static ScreenCapture* ScreenCaptureNoneFactory_instance;

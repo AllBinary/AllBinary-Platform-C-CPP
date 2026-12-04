@@ -59,7 +59,7 @@
         
 class SequenceInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setSequence(std::vector<int32_t> sequence) = 0;
 

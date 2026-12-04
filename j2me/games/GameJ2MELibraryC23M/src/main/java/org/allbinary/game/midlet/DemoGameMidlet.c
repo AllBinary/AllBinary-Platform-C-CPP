@@ -9,9 +9,15 @@
 #include "org/allbinary/thread/PrimaryThreadPool.h"
 #include "org/allbinary/game/displayable/canvas/NullGameCanvasRunnable.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/midlet/GameMidlet.h")
 #include "org/allbinary/game/midlet/GameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoRunnable.h")
 #include "org/allbinary/game/midlet/DemoRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/CreateGameRunnable.h")
 #include "org/allbinary/game/midlet/CreateGameRunnable.h"
+#endif
 #if __has_include("org/allbinary/game/midlet/ThreadPool.h")
 #include "org/allbinary/game/midlet/ThreadPool.h"
 #endif
@@ -41,6 +47,9 @@
 #endif
 #if __has_include("org/allbinary/util/ThreadPool.h")
 #include "org/allbinary/util/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
 #endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
@@ -74,6 +83,9 @@
 #endif
 #if __has_include("org/allbinary/util/ThreadPool.h")
 #include "org/allbinary/util/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
 #endif
 
 

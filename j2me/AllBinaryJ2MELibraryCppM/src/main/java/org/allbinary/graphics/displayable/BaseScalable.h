@@ -60,7 +60,7 @@
         
 class BaseScalable
             : public virtual Object
-        , public virtual ScalableListener {
+            , public virtual ScalableListener {
 
 
             

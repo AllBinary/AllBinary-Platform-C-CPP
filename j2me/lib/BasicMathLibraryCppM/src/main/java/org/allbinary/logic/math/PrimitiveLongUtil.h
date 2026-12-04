@@ -76,7 +76,7 @@ class MathUtil;
         
 class PrimitiveLongUtil
             : public virtual Object
-         {
+             {
 
     public: static PrimitiveLongUtil* createPowerOfTen(int32_t powerOfTen);
 

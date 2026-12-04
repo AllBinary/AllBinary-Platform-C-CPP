@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct CacheableInterfaceFactoryInterface CacheableInterfaceFactoryInterface;
 typedef struct CacheableInterface CacheableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoCacheableFactory NoCacheableFactory;
 struct NoCacheableFactory {
@@ -48,5 +52,14 @@ void NoCacheableFactory_staticInit(void);
 void NoCacheableFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_NOCACHEABLEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_CACHE_NOCACHEABLEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_CACHE_NOCACHEABLEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/cache/CacheableInterfaceFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_NOCACHEABLEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

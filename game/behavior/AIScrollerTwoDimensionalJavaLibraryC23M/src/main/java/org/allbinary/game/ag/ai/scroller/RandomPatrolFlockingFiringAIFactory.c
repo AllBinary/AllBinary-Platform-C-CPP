@@ -5,8 +5,12 @@
 #include "org/allbinary/game/input/GameInput.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/scroller/RandomPatrolAI.h")
 #include "org/allbinary/game/ag/ai/scroller/RandomPatrolAI.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/scroller/TimedFireAI.h")
 #include "org/allbinary/game/ag/ai/scroller/TimedFireAI.h"
+#endif
 
 
 

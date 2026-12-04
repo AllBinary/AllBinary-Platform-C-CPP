@@ -29,7 +29,11 @@ typedef struct VectorAnimationFactoryInterface VectorAnimationFactoryInterface;
 typedef struct VectorAnimation VectorAnimation;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct BasicColor BasicColor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/VectorAnimationFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VectorAnimationFactory VectorAnimationFactory;
 struct VectorAnimationFactory {
@@ -47,5 +51,14 @@ void VectorAnimationFactory_staticInit(void);
 void VectorAnimationFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTORANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTORANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/VectorAnimationFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

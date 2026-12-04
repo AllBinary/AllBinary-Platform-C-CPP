@@ -32,7 +32,11 @@ typedef struct BasicColor BasicColor;
 typedef struct Angle Angle;
 typedef struct AngleFactory AngleFactory;
 typedef struct AngleInfo AngleInfo;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/VectorBaseRotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VectorRotationAnimation VectorRotationAnimation;
 struct VectorRotationAnimation {
@@ -220,5 +224,14 @@ void VectorRotationAnimation_staticInit(void);
 void VectorRotationAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_VECTORROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTORROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTORROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/VectorBaseRotationAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_VECTORROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

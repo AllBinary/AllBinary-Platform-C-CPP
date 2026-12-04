@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/layer/event/LayerManagerEventListener.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#if __has_include("org/allbinary/layer/event/LayerManagerEventListenerInterface.h")
 #include "org/allbinary/layer/event/LayerManagerEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/event/LayerManagerEvent.h")
 #include "org/allbinary/layer/event/LayerManagerEvent.h"
+#endif
 
 
 

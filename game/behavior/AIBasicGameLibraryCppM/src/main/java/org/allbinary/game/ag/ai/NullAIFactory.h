@@ -69,7 +69,7 @@ class NullAI;
         
 class NullAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
     private: static NullAI* NULL_AI_owner();
     private: static NullAI* NULL_AI;

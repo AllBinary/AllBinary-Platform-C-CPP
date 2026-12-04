@@ -2,8 +2,12 @@
 #include "org/allbinary/graphics/form/item/SelectableTextItem.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/graphics/form/item/ABTextItem.h")
 #include "org/allbinary/graphics/form/item/ABTextItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABStringComponent.h")
 #include "org/allbinary/graphics/form/item/ABStringComponent.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif

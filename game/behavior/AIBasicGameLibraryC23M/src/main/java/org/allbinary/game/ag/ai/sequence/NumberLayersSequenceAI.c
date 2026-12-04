@@ -4,7 +4,9 @@
 #include "org/allbinary/game/input/GameInput.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/ag/ai/sequence/SequenceAI.h")
 #include "org/allbinary/game/ag/ai/sequence/SequenceAI.h"
+#endif
 
 
 

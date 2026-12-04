@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/InputProcessor.h"
 #include "javax/microedition/lcdui/Canvas.h"
+#if __has_include("org/allbinary/game/input/GameInputStrings.h")
 #include "org/allbinary/game/input/GameInputStrings.h"
+#endif
 
 
 

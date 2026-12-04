@@ -28,7 +28,11 @@
 typedef struct InputMappingEventListenerInterface InputMappingEventListenerInterface;
 typedef struct InputMappingEvent InputMappingEvent;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullInputMappingEventListener NullInputMappingEventListener;
 struct NullInputMappingEventListener {
@@ -49,5 +53,14 @@ void NullInputMappingEventListener_staticInit(void);
 void NullInputMappingEventListener_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_EVENT_NULLINPUTMAPPINGEVENTLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MAPPING_EVENT_NULLINPUTMAPPINGEVENTLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MAPPING_EVENT_NULLINPUTMAPPINGEVENTLISTENER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_EVENT_NULLINPUTMAPPINGEVENTLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

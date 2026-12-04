@@ -28,7 +28,11 @@
 typedef struct LifeLayer LifeLayer;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerFactoryInterface AllBinaryLayerFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LifeLayerFactory LifeLayerFactory;
 struct LifeLayerFactory {
@@ -46,8 +50,17 @@ void LifeLayerFactory_staticInit(void);
 void LifeLayerFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+
+
 #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERFACTORY_H
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

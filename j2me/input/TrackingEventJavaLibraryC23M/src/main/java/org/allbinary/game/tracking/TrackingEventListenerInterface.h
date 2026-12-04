@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct TrackingEvent TrackingEvent;
 typedef struct EventListenerInterface EventListenerInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TrackingEventListenerInterface TrackingEventListenerInterface;
 struct TrackingEventListenerInterface {
@@ -43,5 +47,14 @@ static inline void TrackingEventListenerInterface_onMovement(void* this, Trackin
 #define TrackingEventListenerInterface_onEvent EventListenerInterface_onEvent
 
 
-
 #endif // ORG_ALLBINARY_GAME_TRACKING_TRACKINGEVENTLISTENERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_TRACKING_TRACKINGEVENTLISTENERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_TRACKING_TRACKINGEVENTLISTENERINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/EventListenerInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_TRACKING_TRACKINGEVENTLISTENERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

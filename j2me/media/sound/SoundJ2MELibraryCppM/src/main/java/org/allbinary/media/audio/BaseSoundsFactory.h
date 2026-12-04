@@ -69,7 +69,7 @@ class Sound;
         
 class BaseSoundsFactory
             : public virtual Object
-        , public virtual SoundsFactoryInterface {
+            , public virtual SoundsFactoryInterface {
 
 
             

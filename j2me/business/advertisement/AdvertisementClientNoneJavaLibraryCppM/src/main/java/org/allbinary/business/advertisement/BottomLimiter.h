@@ -66,7 +66,7 @@ class GameAdStateFactory;
         
 class BottomLimiter
             : public virtual Object
-         {
+             {
 
     private: static BottomLimiter* instance_owner();
     private: static BottomLimiter* instance;

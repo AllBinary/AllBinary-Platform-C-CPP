@@ -2,7 +2,9 @@
 #include "org/allbinary/game/input/NormalJ2MEDefaultGameInputMapping.h"
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/persistance/GamePersistanceStrings.h")
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
 #endif

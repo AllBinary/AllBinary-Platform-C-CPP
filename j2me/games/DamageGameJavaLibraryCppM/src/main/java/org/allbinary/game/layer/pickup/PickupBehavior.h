@@ -108,7 +108,7 @@ class CountedPickedUpLayerInterfaceFactory;
         
 class PickupBehavior
             : public virtual Object
-        , public virtual PickupBehaviorInterface {
+            , public virtual PickupBehaviorInterface {
 
     public: static Object* NULL_PICKUP_BEHAVIOR;
 

@@ -33,7 +33,11 @@ typedef struct Animation Animation;
 typedef struct AnimationBehaviorFactory AnimationBehaviorFactory;
 typedef struct OpenGLUtil OpenGLUtil;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageAnimationFactory ImageAnimationFactory;
 struct ImageAnimationFactory {
@@ -77,8 +81,17 @@ void ImageAnimationFactory_staticInit(void);
 void ImageAnimationFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

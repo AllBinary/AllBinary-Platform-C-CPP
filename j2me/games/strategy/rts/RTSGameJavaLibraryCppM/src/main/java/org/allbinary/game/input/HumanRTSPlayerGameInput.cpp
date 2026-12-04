@@ -461,7 +461,7 @@ this->getSelectedBuildingPlayerGameInput()->addSelectedRTSLayer(rtsLayer);
     CollidableDestroyableDamageableLayer* gameLayer = this->getSelectedBuildingPlayerGameInput()->getLastSelectedRtsLayer();;
     
 
-                        if(gameLayer != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(gameLayer) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     
@@ -596,7 +596,7 @@ this->setSelectedRtsLayer(CollidableDestroyableDamageableLayer::getNullInstance(
     ScrollSelectionForm* scrollSelectionForm = rtsLayer->getScrollSelectionForm();;
     
 
-                        if(scrollSelectionForm != ScrollSelectionForm::getNullScrollSelectionForm() && this->getRtsPlayerLayerInterface()->getGroupInterface()[0] == rtsLayer->getGroupInterface()[0])
+                        if((dynamic_cast<const void*>(scrollSelectionForm) != dynamic_cast<const void*>(ScrollSelectionForm::getNullScrollSelectionForm())) && this->getRtsPlayerLayerInterface()->getGroupInterface()[0] == rtsLayer->getGroupInterface()[0])
                         
                                     {
                                     this->updateForm(scrollSelectionForm, rtsLayer->getRTSFormInput());
@@ -633,7 +633,7 @@ this->setSelectedRtsFormInput(rtfFormInput);
             
     auto HumanRTSPlayerGameInput::setSelectedRTSLayer(CollidableDestroyableDamageableLayer* rtSLayer, GeographicMapCellPosition* geographicMapCellPosition) -> void{
 
-                        if(rtSLayer != CollidableDestroyableDamageableLayer::getNullInstance() && this->getRtsPlayerLayerInterface()->getGroupInterface()[0] != rtSLayer->getGroupInterface()[0])
+                        if((dynamic_cast<const void*>(rtSLayer) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && this->getRtsPlayerLayerInterface()->getGroupInterface()[0] != rtSLayer->getGroupInterface()[0])
                         
                                     {
                                     this->getRtsPlayerLayerInterface()->add(ErrorSound::getInstance());
@@ -654,7 +654,7 @@ GameNotificationEventHandler::getInstance()->fireEvent(this->notYoursGameNotific
     AllBinaryGameCanvas* gameCanvas = this->getGameCanvas();;
     
 
-                        if(rtSLayer != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(rtSLayer) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     this->getRtsPlayerLayerInterface()->add(SelectBuildingSound::getInstance());

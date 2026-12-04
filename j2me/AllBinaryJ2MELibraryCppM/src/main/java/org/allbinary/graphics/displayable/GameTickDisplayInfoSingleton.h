@@ -64,7 +64,7 @@ class DisplayInfoSingleton;
         
 class GameTickDisplayInfoSingleton
             : public virtual Object
-         {
+             {
 
     private: static GameTickDisplayInfoSingleton* instance_owner();
     private: static GameTickDisplayInfoSingleton* instance;

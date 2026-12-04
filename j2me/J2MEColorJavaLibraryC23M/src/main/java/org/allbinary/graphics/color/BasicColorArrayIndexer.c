@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/color/BasicColorArrayIndexer.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 
 

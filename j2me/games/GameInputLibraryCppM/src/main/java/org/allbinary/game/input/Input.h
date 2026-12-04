@@ -61,7 +61,7 @@ class StringUtil;
         
 class Input
             : public virtual Object
-         {
+             {
 
     private: int32_t id= 0;
 

@@ -7,7 +7,9 @@
 #include "org/allbinary/graphics/Anchor.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/media/image/ImageCreationUtil.h")
 #include "org/allbinary/media/image/ImageCreationUtil.h"
+#endif
 #if __has_include("javax/microedition/lcdui/Graphics.h")
 #include "javax/microedition/lcdui/Graphics.h"
 #endif

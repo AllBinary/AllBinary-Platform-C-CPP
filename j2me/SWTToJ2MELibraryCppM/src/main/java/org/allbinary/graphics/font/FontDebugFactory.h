@@ -61,7 +61,7 @@ class Graphics;
         
 class FontDebugFactory
             : public virtual Object
-         {
+             {
 
     private: static FontDebugFactory* instance_owner();
     private: static FontDebugFactory* instance;

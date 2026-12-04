@@ -77,7 +77,7 @@ class BasicTerrainInfo;
         
 class TerrainEventCircularStaticPool
             : public virtual Object
-         {
+             {
 
     private: static TerrainEventCircularStaticPool* instance_owner();
     private: static TerrainEventCircularStaticPool* instance;

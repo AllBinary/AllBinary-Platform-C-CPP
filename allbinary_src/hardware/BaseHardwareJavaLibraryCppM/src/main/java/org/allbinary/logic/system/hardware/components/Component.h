@@ -59,7 +59,7 @@
         
 class Component
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

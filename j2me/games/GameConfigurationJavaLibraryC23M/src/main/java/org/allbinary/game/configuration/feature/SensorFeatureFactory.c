@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/configuration/feature/SensorFeatureFactory.h"
+#if __has_include("org/allbinary/game/configuration/feature/SensorFeature.h")
 #include "org/allbinary/game/configuration/feature/SensorFeature.h"
+#endif
 
 
 static SensorFeatureFactory* SensorFeatureFactory_instance;

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/IndexedAnimationBehavior.h"
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 
 
 

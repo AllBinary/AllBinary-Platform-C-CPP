@@ -4,7 +4,9 @@
 #include "org/allbinary/game/physics/acceleration/GravityUtil.h"
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#if __has_include("org/allbinary/physics/movement/BasicConstantVelocityMovement.h")
 #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
+#endif
 
 
 

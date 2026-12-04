@@ -62,7 +62,7 @@ class StringMaker;
         
 class PrimitiveArrayToString
             : public virtual Object
-         {
+             {
 
     public: static std::string toString(std::vector<float> floats);
 

@@ -70,7 +70,7 @@ class ViewPositionBase;
         
 class CenterStaticViewPositionFactory
             : public virtual Object
-         {
+             {
 
 public: CenterStaticViewPositionFactory();
 

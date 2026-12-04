@@ -65,7 +65,7 @@ class StringUtil;
         
 class StringValidationUtil
             : public virtual Object
-         {
+             {
 
     private: static StringValidationUtil* instance_owner();
     private: static StringValidationUtil* instance;

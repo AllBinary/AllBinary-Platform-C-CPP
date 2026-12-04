@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/LayerPlacementTypeFactory.h"
 #include "org/allbinary/direction/DirectionFactory.h"
+#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
 #include "org/allbinary/game/layer/LayerPlacementType.h"
+#endif
 #if __has_include("org/allbinary/direction/DirectionFactory.h")
 #include "org/allbinary/direction/DirectionFactory.h"
 #endif

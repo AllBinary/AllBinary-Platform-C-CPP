@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct LogConfigType LogConfigType;
 typedef struct LogConfigTypes LogConfigTypes;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LogConfigTypeFactory LogConfigTypeFactory;
 struct LogConfigTypeFactory {
@@ -54,9 +58,17 @@ void LogConfigTypeFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LogConfigTypeFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPEFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/logic/communication/log/config/type/LogConfigType.h")
 #include "org/allbinary/logic/communication/log/config/type/LogConfigType.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPEFACTORY_H
+#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_CONFIG_TYPE_LOGCONFIGTYPEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

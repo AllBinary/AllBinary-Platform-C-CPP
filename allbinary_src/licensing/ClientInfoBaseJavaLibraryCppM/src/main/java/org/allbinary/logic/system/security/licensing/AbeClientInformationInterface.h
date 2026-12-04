@@ -62,7 +62,7 @@ class BasicArrayList;
         
 class AbeClientInformationInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void init() = 0;
 

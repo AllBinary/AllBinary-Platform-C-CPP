@@ -15,8 +15,12 @@ typedef struct Canvas Canvas;
 typedef struct Command Command;
 typedef struct CommandListener CommandListener;
 typedef struct Graphics Graphics;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Stack.h"
 #include "javax/microedition/lcdui/Canvas.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullCanvas NullCanvas;
 struct NullCanvas {
@@ -187,5 +191,15 @@ void NullCanvas_staticInit(void);
 void NullCanvas_register(void);
 
 
-
 #endif // JAVAX_MICROEDITION_LCDUI_NULLCANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVAX_MICROEDITION_LCDUI_NULLCANVAS_H_AFTER_STRUCT
+#define JAVAX_MICROEDITION_LCDUI_NULLCANVAS_H_AFTER_STRUCT
+
+#include "java/util/Stack.h"
+#include "javax/microedition/lcdui/Canvas.h"
+
+
+
+#endif // JAVAX_MICROEDITION_LCDUI_NULLCANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

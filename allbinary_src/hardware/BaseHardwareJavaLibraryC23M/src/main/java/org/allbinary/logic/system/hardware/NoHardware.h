@@ -30,7 +30,11 @@ typedef struct StdUtil StdUtil;
 typedef struct HardwareComponentInterface HardwareComponentInterface;
 typedef struct NoHardwareComponent NoHardwareComponent;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoHardware NoHardware;
 struct NoHardware {
@@ -56,6 +60,14 @@ void NoHardware_staticInit(void);
 void NoHardware_register(void);
 
 
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_NOHARDWARE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_NOHARDWARE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_NOHARDWARE_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+
+
 #if __has_include("org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h")
 #include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
 #endif
@@ -63,4 +75,5 @@ void NoHardware_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_NOHARDWARE_H
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_NOHARDWARE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

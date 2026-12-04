@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CompositeShaderUpdater CompositeShaderUpdater;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimpleCompositeShaderUpdater SimpleCompositeShaderUpdater;
 struct SimpleCompositeShaderUpdater {
@@ -60,5 +64,14 @@ void SimpleCompositeShaderUpdater_staticInit(void);
 void SimpleCompositeShaderUpdater_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SIMPLECOMPOSITESHADERUPDATER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SIMPLECOMPOSITESHADERUPDATER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SIMPLECOMPOSITESHADERUPDATER_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SIMPLECOMPOSITESHADERUPDATER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/combat/destroy/DestroyableInterface.h")
 #include "org/allbinary/game/combat/destroy/DestroyableInterface.h"
+#endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif

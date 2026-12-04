@@ -91,7 +91,7 @@ class GameFeatureUtil;
         
 class GameFeatureFormUtil
             : public virtual Object
-         {
+             {
 
     private: static GameFeatureFormUtil* instance_owner();
     private: static GameFeatureFormUtil* instance;

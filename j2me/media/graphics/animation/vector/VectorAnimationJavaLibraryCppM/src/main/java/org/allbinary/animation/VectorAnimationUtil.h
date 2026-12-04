@@ -63,7 +63,7 @@ class BasicArrayList;
         
 class VectorAnimationUtil
             : public virtual Object
-         {
+             {
 
     private: static VectorAnimationUtil* instance_owner();
     private: static VectorAnimationUtil* instance;

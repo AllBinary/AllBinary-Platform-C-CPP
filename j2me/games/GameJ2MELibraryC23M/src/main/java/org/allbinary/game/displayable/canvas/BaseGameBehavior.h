@@ -33,7 +33,11 @@ typedef struct Features Features;
 typedef struct CurrentDisplayableFactory CurrentDisplayableFactory;
 typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/displayable/canvas/DemoGameBehavior.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BaseGameBehavior BaseGameBehavior;
 struct BaseGameBehavior {
@@ -73,5 +77,14 @@ void BaseGameBehavior_staticInit(void);
 void BaseGameBehavior_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASEGAMEBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASEGAMEBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASEGAMEBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/displayable/canvas/DemoGameBehavior.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASEGAMEBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

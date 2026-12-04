@@ -53,7 +53,7 @@ class NullUtil;
         
 class XmlRpcClient
             : public virtual Object
-        , public virtual XmlRpcHandler {
+            , public virtual XmlRpcHandler {
 
     private: URL* url;
 

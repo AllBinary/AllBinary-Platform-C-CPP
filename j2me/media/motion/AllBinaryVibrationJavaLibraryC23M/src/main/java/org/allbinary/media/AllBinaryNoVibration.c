@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/AllBinaryNoVibration.h"
+#if __has_include("org/allbinary/media/AllBinaryVibrationME.h")
 #include "org/allbinary/media/AllBinaryVibrationME.h"
+#endif
 
 
 AllBinaryVibrationME* AllBinaryNoVibration_NO_VIBRATION;

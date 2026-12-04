@@ -179,10 +179,10 @@ this->wanderPathsList= new BasicArrayListD();
     
 this->waypointPathRunnable= J2MEUtil::isHTML()
                         ?
-                                new MultipassWaypointPathRunnable()
+                                static_cast<WaypointPathRunnableBase*>(new MultipassWaypointPathRunnable())
                                 :
 
-                            new WaypointPathRunnable();
+                            static_cast<WaypointPathRunnableBase*>(new WaypointPathRunnable());
     
 }
 
@@ -392,7 +392,7 @@ this->processTargetList();
     bool isShorterThanCurrentTargetDistance = this->getCurrentTargetDistance() > anotherTargetDistance;;
     
 
-    bool isCurrentTargetDestroyed = this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer::getNullInstance() && this->currentTargetLayerInterfaceP->isDestroyed();;
+    bool isCurrentTargetDestroyed = (dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && this->currentTargetLayerInterfaceP->isDestroyed();;
     
 this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->processPossibleTarget(this->associatedAdvancedRTSGameLayer, this, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed);
     
@@ -520,7 +520,7 @@ this->setWaypointPathsList(list);
             
     auto UnitWaypointBehavior2::setTargetPath() -> void{
 
-                        if(this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     
@@ -544,7 +544,7 @@ this->clearTarget();
                                     }
                                 
 
-                        if(this->currentTargetLayerInterfaceP == this->waypointPathRunnable->getTargetLayer())
+                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) == dynamic_cast<const void*>(this->waypointPathRunnable->getTargetLayer())))
                         
                                     {
                                     this->associatedAdvancedRTSGameLayer->waypoint2LogHelperP->setTargetPathIgnoreNewPath(this->associatedAdvancedRTSGameLayer, this);
@@ -620,7 +620,7 @@ this->removeWaypoint(targetLayer, this->unitWaypointStrings->WAYPOINT_DESTROYED)
                                     }
                                 
 
-                        if(this->currentGeographicMapCellHistoryP->isAllVisited2() && this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if(this->currentGeographicMapCellHistoryP->isAllVisited2() && (dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     
@@ -863,7 +863,7 @@ this->targetWithoutCachedPathLayerInterface= CollidableDestroyableDamageableLaye
 }
 
 
-                        if(this->targetWithoutCachedPathLayerInterface != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(this->targetWithoutCachedPathLayerInterface) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     this->waitingOnTargetPath= true;
@@ -884,7 +884,7 @@ this->getPossibleTargetList()->clear();
             
     auto UnitWaypointBehavior2::processTargeting() -> void{
 
-                        if(this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer::getNullInstance() && (this->isInSensorRange(this->currentTargetLayerInterfaceP, this->getCurrentTargetDistance()) || this->isTrackingWaypoint()))
+                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && (this->isInSensorRange(this->currentTargetLayerInterfaceP, this->getCurrentTargetDistance()) || this->isTrackingWaypoint()))
                         
                                     {
                                     
@@ -1182,7 +1182,7 @@ TrackingEventHandler::getInstance()->fireEvent(this->associatedAdvancedRTSGameLa
     StringMaker* stringBuffer = new StringMaker();;
     
 
-                        if(this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     stringBuffer->append(UnitWaypointBehavior2::TARGET_LAYER);

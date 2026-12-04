@@ -60,7 +60,7 @@ class CommandListener;
         
 class LicenseUtil
             : public virtual Object
-         {
+             {
 
     private: static LicenseUtil* instance_owner();
     private: static LicenseUtil* instance;

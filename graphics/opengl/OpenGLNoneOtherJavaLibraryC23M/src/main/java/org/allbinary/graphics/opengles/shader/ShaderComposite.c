@@ -4,12 +4,24 @@
 #include "org/allbinary/graphics/opengles/NullOpenGLProcessorFactory.h"
 #include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/Shader.h")
 #include "org/allbinary/graphics/opengles/shader/Shader.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
 #include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ModelViewProjection.h")
 #include "org/allbinary/graphics/opengles/shader/ModelViewProjection.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/NullOpenGLTextureProcessor.h")
 #include "org/allbinary/graphics/opengles/shader/NullOpenGLTextureProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
 #include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

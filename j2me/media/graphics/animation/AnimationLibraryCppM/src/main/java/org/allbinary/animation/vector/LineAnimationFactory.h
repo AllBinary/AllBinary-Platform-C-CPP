@@ -70,7 +70,7 @@ class LineAnimation;
         
 class LineAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
     private: BasicColor* basicColor;
 

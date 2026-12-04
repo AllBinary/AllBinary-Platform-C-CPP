@@ -27,6 +27,9 @@
 #if __has_include("org/allbinary/string/MotionGestureRecognizer.h")
 #include "org/allbinary/string/MotionGestureRecognizer.h"
 #endif
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureRecognizer.h")
+#include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"
+#endif
 
 
 

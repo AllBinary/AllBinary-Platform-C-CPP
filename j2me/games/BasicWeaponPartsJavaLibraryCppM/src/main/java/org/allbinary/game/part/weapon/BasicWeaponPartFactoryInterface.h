@@ -64,7 +64,7 @@ class BasicWeaponPart;
         
 class BasicWeaponPartFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

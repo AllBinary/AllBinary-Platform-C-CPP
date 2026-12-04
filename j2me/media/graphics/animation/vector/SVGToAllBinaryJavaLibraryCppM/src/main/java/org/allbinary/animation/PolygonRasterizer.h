@@ -57,7 +57,7 @@ class FixedPoint;
         
 class PolygonRasterizer
             : public virtual Object
-         {
+             {
 
     private: static PolygonRasterizer* instance_owner();
     private: static PolygonRasterizer* instance;

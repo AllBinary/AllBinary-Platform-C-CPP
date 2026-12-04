@@ -62,7 +62,7 @@ class GeographicMapCellPosition;
         
 class CurrentGeographicMapCellPositionInterface
             : public virtual Object
-         {
+             {
 
     public: virtual GeographicMapCellPosition* getCurrentGeographicMapCellPosition() = 0;
 

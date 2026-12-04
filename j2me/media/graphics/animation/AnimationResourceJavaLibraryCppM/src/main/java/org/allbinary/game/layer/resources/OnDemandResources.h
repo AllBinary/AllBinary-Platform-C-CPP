@@ -64,7 +64,7 @@ class LogUtil;
         
 class OnDemandResources
             : public virtual Object
-         {
+             {
 
     private: static OnDemandResources* NULL_ON_DEMAND_RESOURCES_owner();
     public: static OnDemandResources* NULL_ON_DEMAND_RESOURCES;

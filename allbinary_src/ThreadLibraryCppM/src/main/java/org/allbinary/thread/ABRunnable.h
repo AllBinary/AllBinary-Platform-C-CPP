@@ -62,7 +62,7 @@
         
 class ABRunnable
             : public virtual Object
-        , public virtual RunnableInterface {
+            , public virtual RunnableInterface {
 
 
             

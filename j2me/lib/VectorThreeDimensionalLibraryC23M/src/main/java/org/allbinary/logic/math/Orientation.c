@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/math/Orientation.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 
 
 Orientation* Orientation_NONE;

@@ -62,7 +62,7 @@ class CommonSeps;
         
 class SoftwareInformation
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

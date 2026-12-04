@@ -62,7 +62,7 @@ class GameNotificationHud;
         
 class GameNotificationHudCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual GameNotificationHud* getGameNotificationHud() = 0;
 

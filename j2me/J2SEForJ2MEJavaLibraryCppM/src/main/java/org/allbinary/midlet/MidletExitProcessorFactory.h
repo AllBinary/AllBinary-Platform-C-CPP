@@ -68,7 +68,7 @@ class MidletExitProcessor;
         
 class MidletExitProcessorFactory
             : public virtual Object
-         {
+             {
 
     private: static MidletExitProcessorFactory* instance_owner();
     private: static MidletExitProcessorFactory* instance;

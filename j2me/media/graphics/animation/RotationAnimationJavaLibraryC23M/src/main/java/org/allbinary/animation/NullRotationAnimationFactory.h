@@ -31,8 +31,12 @@ typedef struct RotationAnimation RotationAnimation;
 typedef struct NullRotationAnimation2 NullRotationAnimation2;
 typedef struct Animation Animation;
 typedef struct ScaleProperties ScaleProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullRotationAnimationFactory NullRotationAnimationFactory;
 struct NullRotationAnimationFactory {
@@ -61,6 +65,15 @@ void NullRotationAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullRotationAnimationFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+
 #if __has_include("org/allbinary/animation/RotationAnimation.h")
 #include "org/allbinary/animation/RotationAnimation.h"
 #endif
@@ -69,4 +82,5 @@ void NullRotationAnimationFactory_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

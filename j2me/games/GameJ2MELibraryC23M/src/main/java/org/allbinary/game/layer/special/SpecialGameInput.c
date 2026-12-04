@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
 #include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+#endif
 
 
 

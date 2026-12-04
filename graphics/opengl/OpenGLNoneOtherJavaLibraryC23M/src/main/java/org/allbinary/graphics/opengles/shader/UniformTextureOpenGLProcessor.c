@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/shader/UniformTextureOpenGLProcessor.h"
 #include "javax/microedition/khronos/opengles/GL10.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h")
 #include "org/allbinary/graphics/opengles/shader/OpenGLObject3dProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderComposite.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+#endif
 
 
 

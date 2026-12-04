@@ -57,7 +57,7 @@
         
 class HardwareComponentInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool compareTo(HardwareComponentInterface* componentInterface) = 0;
 

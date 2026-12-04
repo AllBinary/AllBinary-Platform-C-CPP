@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/paint/NullInitUpdatePaintable.h"
+#if __has_include("org/allbinary/graphics/paint/InitUpdatePaintable.h")
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+#endif
 
 
 static NullInitUpdatePaintable* NullInitUpdatePaintable_SINGLETON;

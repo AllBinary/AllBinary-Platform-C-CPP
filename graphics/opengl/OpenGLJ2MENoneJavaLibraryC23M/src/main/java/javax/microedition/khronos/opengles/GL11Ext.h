@@ -12,7 +12,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GL GL;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/khronos/opengles/GL.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GL11Ext GL11Ext;
 struct GL11Ext {
@@ -23,5 +27,14 @@ struct GL11Ext {
 void GL11Ext_staticInit(void);
 
 
-
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H_AFTER_STRUCT
+#define JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H_AFTER_STRUCT
+
+#include "javax/microedition/khronos/opengles/GL.h"
+
+
+
+#endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

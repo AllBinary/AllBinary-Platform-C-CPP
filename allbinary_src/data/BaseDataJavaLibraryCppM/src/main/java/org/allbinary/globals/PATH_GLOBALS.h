@@ -62,7 +62,7 @@ class CommonStrings;
         
 class PATH_GLOBALS
             : public virtual Object
-         {
+             {
 
     private: static PATH_GLOBALS* instance_owner();
     private: static PATH_GLOBALS* instance;

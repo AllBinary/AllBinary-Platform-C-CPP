@@ -65,7 +65,7 @@ class HighScores;
         
 class NullHighScoresSingletonFactory
             : public virtual Object
-         {
+             {
 
     private: static HighScores* SINGLETON_owner();
     private: static HighScores* SINGLETON;

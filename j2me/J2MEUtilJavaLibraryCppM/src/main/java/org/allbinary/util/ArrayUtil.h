@@ -57,7 +57,7 @@ class JsMethod;
         
 class ArrayUtil
             : public virtual Object
-         {
+             {
 
     private: static ArrayUtil* instance_owner();
     private: static ArrayUtil* instance;

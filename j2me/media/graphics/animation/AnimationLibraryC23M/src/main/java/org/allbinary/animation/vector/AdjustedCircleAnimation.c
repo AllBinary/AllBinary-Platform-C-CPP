@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/AndroidUtil.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/animation/vector/CircleAnimation.h")
 #include "org/allbinary/animation/vector/CircleAnimation.h"
+#endif
 
 
 

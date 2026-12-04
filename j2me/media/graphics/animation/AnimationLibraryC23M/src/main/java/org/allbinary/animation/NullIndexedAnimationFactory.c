@@ -1,11 +1,21 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/NullIndexedAnimationFactory.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/NullIndexedAnimationInner.h")
 #include "org/allbinary/animation/NullIndexedAnimationInner.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#endif
 
 
 IndexedAnimation** NullIndexedAnimationFactory_NULL_INDEXED_ANIMATION_ARRAY;

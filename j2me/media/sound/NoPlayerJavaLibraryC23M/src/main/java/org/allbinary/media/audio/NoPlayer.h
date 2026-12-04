@@ -29,7 +29,11 @@ typedef struct BasicPlayer BasicPlayer;
 typedef struct NullControl NullControl;
 typedef struct Control Control;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/audio/BasicPlayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoPlayer NoPlayer;
 struct NoPlayer {
@@ -108,8 +112,17 @@ void NoPlayer_staticInit(void);
 void NoPlayer_register(void);
 
 
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_NOPLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_NOPLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_NOPLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/media/audio/BasicPlayer.h"
+
+
 #if __has_include("javax/microedition/media/Control.h")
 #include "javax/microedition/media/Control.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_AUDIO_NOPLAYER_H
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_NOPLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

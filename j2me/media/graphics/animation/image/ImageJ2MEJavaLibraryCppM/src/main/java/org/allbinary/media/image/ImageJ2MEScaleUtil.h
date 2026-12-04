@@ -64,7 +64,7 @@ class Image;
         
 class ImageJ2MEScaleUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageJ2MEScaleUtil* instance_owner();
     private: static ImageJ2MEScaleUtil* instance;

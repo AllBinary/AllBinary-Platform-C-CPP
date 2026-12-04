@@ -68,7 +68,7 @@ class BasicArrayListS;
         //This is a very fast and simple resizable list.
 class BasicArrayList
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string SIZE = ", Size: ";
 

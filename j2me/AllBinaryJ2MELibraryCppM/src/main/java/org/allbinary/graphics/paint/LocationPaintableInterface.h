@@ -58,7 +58,7 @@ class Graphics;
         
 class LocationPaintableInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void paintXY(Graphics* graphics, int32_t x, int32_t y) = 0;
 

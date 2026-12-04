@@ -62,7 +62,7 @@ class BasicColor;
         
 class Paintable
             : public virtual Object
-        , public virtual PaintableInterface {
+            , public virtual PaintableInterface {
 
 
             

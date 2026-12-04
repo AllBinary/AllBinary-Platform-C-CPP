@@ -31,8 +31,12 @@ typedef struct IndexedAnimation IndexedAnimation;
 typedef struct NullIndexedAnimationInner NullIndexedAnimationInner;
 typedef struct Animation Animation;
 typedef struct ScaleProperties ScaleProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullIndexedAnimationFactory NullIndexedAnimationFactory;
 struct NullIndexedAnimationFactory {
@@ -61,6 +65,15 @@ void NullIndexedAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullIndexedAnimationFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_NULLINDEXEDANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_NULLINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_NULLINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif
@@ -69,4 +82,5 @@ void NullIndexedAnimationFactory_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_NULLINDEXEDANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_NULLINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

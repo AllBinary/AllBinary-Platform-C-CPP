@@ -57,7 +57,7 @@
         
 class IndexedAnimationInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
 };
 

@@ -62,7 +62,7 @@ class DirectionalInterface;
         
 class DirectionalCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual DirectionalInterface* getDirectionalInterface() = 0;
 

@@ -33,9 +33,13 @@ typedef struct BasicColor BasicColor;
 typedef struct NullUtil NullUtil;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "javax/microedition/lcdui/NullImage.h"
 #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VectorAnimation VectorAnimation;
 struct VectorAnimation {
@@ -67,7 +71,7 @@ int32_t VectorAnimation_getAnimationSize(VectorAnimation* this);
 
 int32_t VectorAnimation_getSize(VectorAnimation* this);
 
-void VectorAnimation_setSequence(VectorAnimation* this, int32_t* sequence);
+void (VectorAnimation_setSequence)(VectorAnimation* this, int32_t* sequence);
 
 int32_t* VectorAnimation_getSequence(VectorAnimation* this);
 
@@ -88,6 +92,7 @@ int32_t** VectorAnimation_getPoints(VectorAnimation* this, int32_t frame);
 void VectorAnimation_setPoints(VectorAnimation* this, int32_t*** currentPoints);
 
 BasicColor* VectorAnimation_getBasicColorP(VectorAnimation* this);
+#define VectorAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (VectorAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define VectorAnimation_new3 VectorAnimation_new
 #define VectorAnimation_init3 VectorAnimation_init
 #ifndef VectorAnimation_getAnimationBehavior
@@ -146,6 +151,16 @@ void VectorAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VectorAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTORANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTORANIMATION_H_AFTER_STRUCT
+
+// #include "javax/microedition/lcdui/NullImage.h"
+#include "org/allbinary/animation/IndexedAnimation.h"
+#include "org/allbinary/animation/VectorAnimationInterface.h"
+
 #if __has_include("org/allbinary/util/CircularIndexUtil.h")
 #include "org/allbinary/util/CircularIndexUtil.h"
 #endif
@@ -154,4 +169,5 @@ void VectorAnimation_register(void);
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

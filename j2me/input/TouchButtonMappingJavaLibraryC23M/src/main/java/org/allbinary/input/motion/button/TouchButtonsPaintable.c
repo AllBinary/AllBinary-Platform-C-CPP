@@ -4,8 +4,12 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/color/BasicColorSetUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonFactory.h")
 #include "org/allbinary/input/motion/button/TouchButtonFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#endif
 
 
 

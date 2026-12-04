@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/transition/RunAtEndAnimationListener.h"
+#if __has_include("org/allbinary/animation/transition/AnimationListenerInterface.h")
 #include "org/allbinary/animation/transition/AnimationListenerInterface.h"
+#endif
 
 
 

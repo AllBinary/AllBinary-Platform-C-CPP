@@ -59,7 +59,7 @@
         
 class BasicTouchButtonCellPositionFactory
             : public virtual Object
-         {
+             {
 
     public: static void init();
 

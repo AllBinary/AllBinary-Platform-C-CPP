@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/TempHorizontalItemIndexDx.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
 #include "org/allbinary/graphics/form/ItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
 
 
 

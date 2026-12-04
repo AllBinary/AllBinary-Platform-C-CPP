@@ -334,7 +334,7 @@ this->addSeparator(pointVector);
     int32_t index = 0;index <= CIRCLE_SEGMENTS; index++)
         {
 
-    double angle = (Math::PI *2.0d *index) /CIRCLE_SEGMENTS;;
+    double angle = (Math::PI *2.0 *index) /CIRCLE_SEGMENTS;;
     
 
     int32_t x = static_cast<int32_t>(Math::round(cx +(Math::cos(angle) *radius)));;

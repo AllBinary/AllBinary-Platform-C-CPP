@@ -63,7 +63,7 @@ template<typename T1> class ABVector;
         //NoPlatform
 class StdUtil
             : public virtual Object
-         {
+             {
 
     private: static inline StdUtil* instance;
 

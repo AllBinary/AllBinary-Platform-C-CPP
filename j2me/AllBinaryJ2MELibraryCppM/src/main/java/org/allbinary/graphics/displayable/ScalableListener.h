@@ -57,7 +57,7 @@
         
 class ScalableListener
             : public virtual Object
-         {
+             {
 
     public: virtual float getRatio(float ratio) = 0;
 

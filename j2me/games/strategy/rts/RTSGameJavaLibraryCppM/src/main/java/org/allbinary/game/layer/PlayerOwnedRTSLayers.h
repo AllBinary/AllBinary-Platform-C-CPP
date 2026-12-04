@@ -62,7 +62,7 @@ class BasicArrayListD;
         
 class PlayerOwnedRTSLayers
             : public virtual Object
-         {
+             {
 
 
             

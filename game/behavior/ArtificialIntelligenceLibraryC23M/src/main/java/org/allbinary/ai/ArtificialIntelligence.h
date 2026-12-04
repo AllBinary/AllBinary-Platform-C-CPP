@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct ArtificialIntelligenceInterface ArtificialIntelligenceInterface;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ArtificialIntelligence ArtificialIntelligence;
 struct ArtificialIntelligence {
@@ -53,5 +57,14 @@ void ArtificialIntelligence_staticInit(void);
 void ArtificialIntelligence_register(void);
 
 
-
 #endif // ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCE_H_AFTER_STRUCT
+
+#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_AI_ARTIFICIALINTELLIGENCE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

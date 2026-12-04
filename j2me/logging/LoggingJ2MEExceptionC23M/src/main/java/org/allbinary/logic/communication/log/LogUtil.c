@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/communication/log/LogFormatUtil.h")
 #include "org/allbinary/logic/communication/log/LogFormatUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/LogFactory.h")
 #include "org/allbinary/logic/communication/log/LogFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/Log.h")
 #include "org/allbinary/logic/communication/log/Log.h"
+#endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif

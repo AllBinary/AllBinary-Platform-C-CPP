@@ -68,7 +68,7 @@ class CacheableInterface;
         
 class CacheInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

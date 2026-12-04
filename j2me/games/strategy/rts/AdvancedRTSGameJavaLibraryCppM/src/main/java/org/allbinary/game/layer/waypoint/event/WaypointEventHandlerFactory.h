@@ -67,7 +67,7 @@ class WaypointEventHandler;
         
 class WaypointEventHandlerFactory
             : public virtual Object
-         {
+             {
 
     private: static std::vector<WaypointEventHandler*> eventHandlerArray;
 

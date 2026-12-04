@@ -6,8 +6,12 @@
 #include "org/allbinary/graphics/opengles/CurrentDisplayableFactory.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if __has_include("org/allbinary/game/displayable/canvas/DemoGameBehavior.h")
 #include "org/allbinary/game/displayable/canvas/DemoGameBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/business/advertisement/GameAdStateFactory.h")
 #include "org/allbinary/business/advertisement/GameAdStateFactory.h"
 #endif

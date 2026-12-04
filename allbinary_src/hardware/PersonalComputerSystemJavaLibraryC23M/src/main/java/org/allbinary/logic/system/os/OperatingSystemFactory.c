@@ -11,10 +11,18 @@
 #include "org/allbinary/logic/system/os/solaris/SolarisOperatingSystemFactory.h"
 #include "org/allbinary/logic/system/os/windows/WindowsOperatingSystemFactory.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/system/os/NoOperatingSystem.h")
 #include "org/allbinary/logic/system/os/NoOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/OperatingSystems.h")
 #include "org/allbinary/logic/system/os/OperatingSystems.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/SystemProperties.h")
 #include "org/allbinary/logic/system/os/SystemProperties.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

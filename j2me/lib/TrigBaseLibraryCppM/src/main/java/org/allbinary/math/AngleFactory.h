@@ -87,7 +87,7 @@ class FrameUtil;
         
 class AngleFactory
             : public virtual Object
-         {
+             {
 
     private: static AngleFactory* instance_owner();
     private: static AngleFactory* instance;

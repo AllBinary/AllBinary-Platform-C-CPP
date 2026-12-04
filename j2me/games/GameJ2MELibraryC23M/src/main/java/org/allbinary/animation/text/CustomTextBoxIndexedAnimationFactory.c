@@ -9,8 +9,12 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/text/CustomTextBox2.h")
 #include "org/allbinary/animation/text/CustomTextBox2.h"
+#endif
+#if __has_include("org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h")
 #include "org/allbinary/animation/text/CustomTextBoxIndexedAnimation.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -53,6 +57,9 @@
 #if __has_include("org/allbinary/media/AllBinaryGameLayerManager.h")
 #include "org/allbinary/media/AllBinaryGameLayerManager.h"
 #endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#endif
 #if __has_include("org/allbinary/animation/text/AllBinaryGameLayerManager.h")
 #include "org/allbinary/animation/text/AllBinaryGameLayerManager.h"
 #endif
@@ -88,6 +95,9 @@
 #endif
 #if __has_include("org/allbinary/media/AllBinaryGameLayerManager.h")
 #include "org/allbinary/media/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #endif
 
 

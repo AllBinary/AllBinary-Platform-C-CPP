@@ -59,7 +59,7 @@
         
 class FullScreenInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool isFullScreenMode() = 0;
 

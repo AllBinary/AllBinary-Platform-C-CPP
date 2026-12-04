@@ -26,8 +26,12 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/io/file/FilePathData.h"
 // #include "org/allbinary/logic/string/StringUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbPathData AbPathData;
 struct AbPathData {
@@ -50,5 +54,15 @@ void AbPathData_staticInit(void);
 void AbPathData_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_PATH_ABPATHDATA_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_PATH_ABPATHDATA_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_PATH_ABPATHDATA_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/io/file/FilePathData.h"
+// #include "org/allbinary/logic/string/StringUtil.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_PATH_ABPATHDATA_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
 #include "org/allbinary/graphics/form/ItemPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/PaintableForm.h")
 #include "org/allbinary/graphics/form/PaintableForm.h"
+#endif
 
 
 static ItemPaintableFactory* ItemPaintableFactory_instance;

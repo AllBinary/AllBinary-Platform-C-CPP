@@ -64,7 +64,7 @@ class ThrustAIVisitor;
         
 class ThrustAIVisitorFactory
             : public virtual Object
-         {
+             {
 
     private: static ThrustAIVisitor* instance_owner();
     private: static ThrustAIVisitor* instance;

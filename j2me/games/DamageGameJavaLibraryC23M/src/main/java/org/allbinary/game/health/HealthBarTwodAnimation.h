@@ -28,7 +28,11 @@
 typedef struct HealthBarAnimation HealthBarAnimation;
 typedef struct Graphics Graphics;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/health/HealthBarAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HealthBarTwodAnimation HealthBarTwodAnimation;
 struct HealthBarTwodAnimation {
@@ -109,5 +113,14 @@ void HealthBarTwodAnimation_staticInit(void);
 void HealthBarTwodAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBARTWODANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_HEALTH_HEALTHBARTWODANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_HEALTH_HEALTHBARTWODANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/game/health/HealthBarAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBARTWODANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

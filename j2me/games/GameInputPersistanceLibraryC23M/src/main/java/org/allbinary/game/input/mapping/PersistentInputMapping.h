@@ -41,7 +41,11 @@ typedef struct CommonStrings CommonStrings;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct EnumerationUtil EnumerationUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Enumeration.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //GameInputPersistanceLibrary
 typedef struct PersistentInputMapping PersistentInputMapping;
@@ -92,6 +96,14 @@ void PersistentInputMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PersistentInputMapping_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_PERSISTENTINPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MAPPING_PERSISTENTINPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MAPPING_PERSISTENTINPUTMAPPING_H_AFTER_STRUCT
+
+#include "java/util/Enumeration.h"
+
 #if __has_include("org/allbinary/game/input/InputPersistance.h")
 #include "org/allbinary/game/input/InputPersistance.h"
 #endif
@@ -115,4 +127,5 @@ void PersistentInputMapping_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_PERSISTENTINPUTMAPPING_H
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_PERSISTENTINPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

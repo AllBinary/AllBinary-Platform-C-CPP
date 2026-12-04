@@ -63,7 +63,7 @@ class SmallIntegerSingletonFactory;
         
 class GroupCommonFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

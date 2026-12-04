@@ -7,10 +7,18 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/ThrustAIVisitorFactory.h")
 #include "org/allbinary/game/ag/ai/ThrustAIVisitorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/BasicProbabilityAIDataFactory.h")
 #include "org/allbinary/game/ag/ai/BasicProbabilityAIDataFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/LastKeyAIVisitorFactory.h")
 #include "org/allbinary/game/ag/ai/LastKeyAIVisitorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h")
 #include "org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h"
+#endif
 
 
 

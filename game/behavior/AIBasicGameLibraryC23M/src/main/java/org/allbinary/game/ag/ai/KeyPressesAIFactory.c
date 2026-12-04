@@ -5,8 +5,12 @@
 #include "org/allbinary/game/input/GameInput.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/MultiKeyPressesAI.h")
 #include "org/allbinary/game/ag/ai/MultiKeyPressesAI.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/KeyPressesAI.h")
 #include "org/allbinary/game/ag/ai/KeyPressesAI.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/InputFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/InputFeatureFactory.h"
 #endif

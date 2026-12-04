@@ -2,7 +2,9 @@
 #include "org/allbinary/game/tracking/TrackingEvent.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
+#endif
 
 
 

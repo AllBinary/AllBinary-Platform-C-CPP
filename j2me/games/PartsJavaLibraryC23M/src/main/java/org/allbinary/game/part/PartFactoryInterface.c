@@ -2,7 +2,9 @@
 #include "org/allbinary/game/part/PartFactoryInterface.h"
 #include "org/allbinary/graphics/RelativeRelationship.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/part/PartInterface.h")
 #include "org/allbinary/game/part/PartInterface.h"
+#endif
 
 
 

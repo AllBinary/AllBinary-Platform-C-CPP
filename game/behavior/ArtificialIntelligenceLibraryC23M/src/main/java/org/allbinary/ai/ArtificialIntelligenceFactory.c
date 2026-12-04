@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/ai/ArtificialIntelligenceFactory.h"
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceFactoryInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/ai/ArtificialIntelligence.h")
 #include "org/allbinary/ai/ArtificialIntelligence.h"
+#endif
 
 
 

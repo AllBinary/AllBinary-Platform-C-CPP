@@ -71,7 +71,7 @@ class RandomPatrolAI;
         
 class RandomPatrolAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

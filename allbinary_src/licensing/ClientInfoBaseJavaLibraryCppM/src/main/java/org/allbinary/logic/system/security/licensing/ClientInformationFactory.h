@@ -67,7 +67,7 @@ class ClientInformation;
         
 class ClientInformationFactory
             : public virtual Object
-         {
+             {
 
 
             

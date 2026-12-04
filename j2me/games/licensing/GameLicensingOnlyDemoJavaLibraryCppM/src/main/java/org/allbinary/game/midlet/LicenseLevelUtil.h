@@ -59,7 +59,7 @@
         
 class LicenseLevelUtil
             : public virtual Object
-         {
+             {
 
     private: static LicenseLevelUtil* instance_owner();
     private: static LicenseLevelUtil* instance;

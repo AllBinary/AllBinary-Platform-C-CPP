@@ -71,7 +71,7 @@ class WeaponLayer;
         
 class WeaponLayerArrayLayerCircularStaticPool
             : public virtual Object
-         {
+             {
 
     private: static WeaponLayerArrayLayerCircularStaticPool* instance_owner();
     private: static WeaponLayerArrayLayerCircularStaticPool* instance;

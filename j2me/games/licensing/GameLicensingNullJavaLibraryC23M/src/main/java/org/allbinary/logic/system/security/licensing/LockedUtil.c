@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
+#if __has_include("org/allbinary/logic/system/security/licensing/LockedUtilInterface.h")
 #include "org/allbinary/logic/system/security/licensing/LockedUtilInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h")
 #include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+#endif
 
 
 static LockedUtil* LockedUtil_instance;

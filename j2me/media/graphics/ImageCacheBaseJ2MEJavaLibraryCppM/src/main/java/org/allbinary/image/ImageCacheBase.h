@@ -81,7 +81,7 @@ class ImageFactory;
         
 class ImageCacheBase
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

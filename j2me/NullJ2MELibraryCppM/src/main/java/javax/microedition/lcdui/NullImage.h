@@ -66,7 +66,7 @@ class Image;
         
 class NullImage
             : public virtual Object
-         {
+             {
 
     public: static std::vector<Image*> NULL_IMAGE_ARRAY;
 

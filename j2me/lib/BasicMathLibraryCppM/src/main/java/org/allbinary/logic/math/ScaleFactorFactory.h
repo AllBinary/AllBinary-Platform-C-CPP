@@ -59,7 +59,7 @@
         
 class ScaleFactorFactory
             : public virtual Object
-         {
+             {
 
     private: static ScaleFactorFactory* instance_owner();
     private: static ScaleFactorFactory* instance;

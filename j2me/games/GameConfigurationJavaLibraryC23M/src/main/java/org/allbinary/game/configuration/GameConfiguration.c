@@ -6,7 +6,9 @@
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h")
 #include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -36,6 +38,9 @@
 #endif
 #if __has_include("org/allbinary/logic/string/ABHashtable.h")
 #include "org/allbinary/logic/string/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/game/configuration/event/GameFeatureEventHandler.h")
 #include "org/allbinary/game/configuration/event/GameFeatureEventHandler.h"

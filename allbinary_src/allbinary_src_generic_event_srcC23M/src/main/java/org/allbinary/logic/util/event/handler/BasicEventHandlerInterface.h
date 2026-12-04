@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventListenerInterface EventListenerInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicEventHandlerInterface BasicEventHandlerInterface;
 struct BasicEventHandlerInterface {
@@ -56,5 +60,13 @@ static inline void BasicEventHandlerInterface_removeListener(void* this, EventLi
 }
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLERINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLERINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLERINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLERINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

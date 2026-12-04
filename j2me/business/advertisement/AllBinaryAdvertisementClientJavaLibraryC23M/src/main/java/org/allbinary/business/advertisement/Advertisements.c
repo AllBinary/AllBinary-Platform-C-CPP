@@ -4,7 +4,9 @@
 #include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/business/advertisement/AdvertisementProcessorInterface.h")
 #include "org/allbinary/business/advertisement/AdvertisementProcessorInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/system/security/licensing/LockedUtil.h")
 #include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
 #endif

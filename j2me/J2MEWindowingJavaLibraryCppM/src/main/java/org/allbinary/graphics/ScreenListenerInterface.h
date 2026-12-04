@@ -57,7 +57,7 @@
         
 class ScreenListenerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void onFullScreen(bool isFullScreen) = 0;
 

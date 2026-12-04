@@ -37,8 +37,12 @@ typedef struct PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFact
 typedef struct PickedUpLayerTypeFactory PickedUpLayerTypeFactory;
 typedef struct PickupProcessorInterface PickupProcessorInterface;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
 #include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Points30kPickedUpLayerInterfaceFactory Points30kPickedUpLayerInterfaceFactory;
 struct Points30kPickedUpLayerInterfaceFactory {
@@ -84,6 +88,15 @@ void Points30kPickedUpLayerInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Points30kPickedUpLayerInterfaceFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTS30KPICKEDUPLAYERINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTS30KPICKEDUPLAYERINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTS30KPICKEDUPLAYERINTERFACEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
+#include "org/allbinary/game/layer/pickup/PickupProcessorInterface.h"
+
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
 #endif
@@ -95,4 +108,5 @@ void Points30kPickedUpLayerInterfaceFactory_register(void);
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTS30KPICKEDUPLAYERINTERFACEFACTORY_H
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_POINTS_POINTS30KPICKEDUPLAYERINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

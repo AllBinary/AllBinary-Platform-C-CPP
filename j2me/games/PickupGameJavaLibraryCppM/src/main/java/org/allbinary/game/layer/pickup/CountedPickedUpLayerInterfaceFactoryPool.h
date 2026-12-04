@@ -61,7 +61,7 @@ class BasicArrayListD;
         
 class CountedPickedUpLayerInterfaceFactoryPool
             : public virtual Object
-         {
+             {
 
     private: static CountedPickedUpLayerInterfaceFactoryPool* SINGLETON_owner();
     private: static CountedPickedUpLayerInterfaceFactoryPool* SINGLETON;

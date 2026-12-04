@@ -42,6 +42,9 @@
 #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
 #if __has_include("org/allbinary/animation/AnimationEventHandler.h")
 #include "org/allbinary/animation/AnimationEventHandler.h"
 #endif
@@ -165,7 +168,7 @@ int32_t CaptionIndexedAnimation_getSize(CaptionIndexedAnimation* this) {
 }
 
 
-void CaptionIndexedAnimation_setSequence(CaptionIndexedAnimation* this, int32_t* sequence) {
+void (CaptionIndexedAnimation_setSequence)(CaptionIndexedAnimation* this, int32_t* sequence) {
 }
 
 

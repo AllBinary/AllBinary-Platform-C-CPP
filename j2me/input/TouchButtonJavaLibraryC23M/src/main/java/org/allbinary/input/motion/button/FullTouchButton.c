@@ -6,9 +6,15 @@
 #include "org/allbinary/graphics/GPoint.h"
 #include "org/allbinary/graphics/PointFactory.h"
 #include "org/allbinary/graphics/Rectangle.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonResource.h"
+#endif
 #if __has_include("org/allbinary/input/motion/button/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/input/motion/button/AnimationInterfaceFactoryInterface.h"
 #endif
@@ -29,6 +35,9 @@
 #endif
 #if __has_include("org/allbinary/graphics/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/graphics/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
@@ -53,6 +62,9 @@
 #endif
 #if __has_include("org/allbinary/graphics/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/graphics/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"

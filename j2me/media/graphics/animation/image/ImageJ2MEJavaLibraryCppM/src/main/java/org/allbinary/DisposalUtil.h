@@ -61,7 +61,7 @@ class EclipseResource;
         
 class DisposalUtil
             : public virtual Object
-         {
+             {
 
     private: static DisposalUtil* instance_owner();
     private: static DisposalUtil* instance;

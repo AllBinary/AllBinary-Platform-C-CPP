@@ -30,6 +30,10 @@ typedef struct CollisionHelper CollisionHelper;
 typedef struct Features Features;
 typedef struct GameFeatureFactory GameFeatureFactory;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CollidableHelperFactory CollidableHelperFactory;
 struct CollidableHelperFactory {
@@ -47,5 +51,13 @@ void CollidableHelperFactory_staticInit(void);
 void CollidableHelperFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEHELPERFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEHELPERFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEHELPERFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_COLLIDABLEHELPERFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

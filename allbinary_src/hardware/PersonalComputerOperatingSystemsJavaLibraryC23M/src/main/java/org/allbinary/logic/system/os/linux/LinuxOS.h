@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GenericOperatingSystem GenericOperatingSystem;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LinuxOS LinuxOS;
 struct LinuxOS {
@@ -74,5 +78,14 @@ void LinuxOS_staticInit(void);
 void LinuxOS_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_OS_LINUX_LINUXOS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_OS_LINUX_LINUXOS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_OS_LINUX_LINUXOS_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_OS_LINUX_LINUXOS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

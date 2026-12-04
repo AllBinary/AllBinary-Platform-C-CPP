@@ -27,8 +27,12 @@
 #include "allbinary_java.h"
 typedef struct IndexedAnimationInterface IndexedAnimationInterface;
 typedef struct ColorCompositeInterface ColorCompositeInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/color/ColorCompositeInterface.h"
 #include "org/allbinary/animation/IndexedAnimationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VectorAnimationInterface VectorAnimationInterface;
 struct VectorAnimationInterface {
@@ -47,5 +51,15 @@ static inline int32_t** VectorAnimationInterface_getPoints(void* this, int32_t f
 #define VectorAnimationInterface_getBasicColorP ColorCompositeInterface_getBasicColorP
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTORANIMATIONINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTORANIMATIONINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/color/ColorCompositeInterface.h"
+#include "org/allbinary/animation/IndexedAnimationInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_VECTORANIMATIONINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

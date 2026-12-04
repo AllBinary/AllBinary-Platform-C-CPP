@@ -67,7 +67,7 @@ class Image;
         
 class ChoiceGroupImageFactory
             : public virtual Object
-         {
+             {
 
     private: static ChoiceGroupImageFactory* instance_owner();
     private: static ChoiceGroupImageFactory* instance;

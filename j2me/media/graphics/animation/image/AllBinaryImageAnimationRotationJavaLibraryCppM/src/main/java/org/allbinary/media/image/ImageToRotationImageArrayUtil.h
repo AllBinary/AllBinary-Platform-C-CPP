@@ -69,7 +69,7 @@ class ImageRotationUtil;
         
 class ImageToRotationImageArrayUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageToRotationImageArrayUtil* instance_owner();
     private: static ImageToRotationImageArrayUtil* instance;

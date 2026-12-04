@@ -71,7 +71,7 @@ class CommonStrings;
         
 class MyFormUtil
             : public virtual Object
-         {
+             {
 
     private: static MyFormUtil* instance_owner();
     private: static MyFormUtil* instance;

@@ -27,8 +27,12 @@
 #include "allbinary_java.h"
 typedef struct PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface;
 typedef struct LayerInterfaceFactoryInterface LayerInterfaceFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CountedPickedUpLayerInterfaceFactoryInterface CountedPickedUpLayerInterfaceFactoryInterface;
 struct CountedPickedUpLayerInterfaceFactoryInterface {
@@ -52,5 +56,15 @@ static inline int32_t CountedPickedUpLayerInterfaceFactoryInterface_getTotal(voi
 #define CountedPickedUpLayerInterfaceFactoryInterface_getNextInstance LayerInterfaceFactoryInterface_getNextInstance
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_COUNTEDPICKEDUPLAYERINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PICKUP_COUNTEDPICKEDUPLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PICKUP_COUNTEDPICKEDUPLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_COUNTEDPICKEDUPLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

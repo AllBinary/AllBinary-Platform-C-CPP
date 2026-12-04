@@ -5,7 +5,9 @@
 #include "org/allbinary/graphics/displayable/MyCanvas.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#endif
 
 
 

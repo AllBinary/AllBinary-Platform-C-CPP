@@ -59,7 +59,7 @@
         
 class GameFeatureControlledInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

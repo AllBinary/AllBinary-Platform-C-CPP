@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ViewPosition ViewPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/view/ViewPosition.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct StaticViewPosition StaticViewPosition;
 struct StaticViewPosition {
@@ -96,5 +100,14 @@ void StaticViewPosition_staticInit(void);
 void StaticViewPosition_register(void);
 
 
-
 #endif // ORG_ALLBINARY_VIEW_STATICVIEWPOSITION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_VIEW_STATICVIEWPOSITION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_VIEW_STATICVIEWPOSITION_H_AFTER_STRUCT
+
+#include "org/allbinary/view/ViewPosition.h"
+
+
+
+#endif // ORG_ALLBINARY_VIEW_STATICVIEWPOSITION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

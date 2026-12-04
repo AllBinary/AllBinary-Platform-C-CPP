@@ -28,7 +28,11 @@
 typedef struct EmulatorViewInterface EmulatorViewInterface;
 typedef struct Displayable Displayable;
 typedef struct MIDlet MIDlet;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/view/EmulatorViewInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullEmulatorView NullEmulatorView;
 struct NullEmulatorView {
@@ -51,5 +55,14 @@ void NullEmulatorView_staticInit(void);
 void NullEmulatorView_register(void);
 
 
-
 #endif // ORG_ALLBINARY_VIEW_NULLEMULATORVIEW_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_VIEW_NULLEMULATORVIEW_H_AFTER_STRUCT
+#define ORG_ALLBINARY_VIEW_NULLEMULATORVIEW_H_AFTER_STRUCT
+
+#include "org/allbinary/view/EmulatorViewInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_VIEW_NULLEMULATORVIEW_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

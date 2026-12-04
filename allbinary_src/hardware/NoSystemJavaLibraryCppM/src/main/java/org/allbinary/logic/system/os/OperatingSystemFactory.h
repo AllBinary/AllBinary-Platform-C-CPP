@@ -76,7 +76,7 @@ class GenericOperatingSystem;
         
 class OperatingSystemFactory
             : public virtual Object
-         {
+             {
 
     private: static OperatingSystemFactory* instance_owner();
     private: static OperatingSystemFactory* instance;

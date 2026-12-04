@@ -11,7 +11,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/security/Provider.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BouncyCastleProvider BouncyCastleProvider;
 struct BouncyCastleProvider {
@@ -105,6 +109,9 @@ void BouncyCastleProvider_setParameter(BouncyCastleProvider* this, const char* p
 #ifndef BouncyCastleProvider_getVersion
 #define BouncyCastleProvider_getVersion Provider_getVersion
 #endif
+#ifndef BouncyCastleProvider_removeService
+#define BouncyCastleProvider_removeService Provider_removeService
+#endif
 #ifndef BouncyCastleProvider_getService
 #define BouncyCastleProvider_getService Provider_getService
 #endif
@@ -125,9 +132,6 @@ void BouncyCastleProvider_setParameter(BouncyCastleProvider* this, const char* p
 #endif
 #ifndef BouncyCastleProvider_putService
 #define BouncyCastleProvider_putService Provider_putService
-#endif
-#ifndef BouncyCastleProvider_removeService
-#define BouncyCastleProvider_removeService Provider_removeService
 #endif
 #ifndef BouncyCastleProvider_remove
 #define BouncyCastleProvider_remove Properties_remove
@@ -390,5 +394,14 @@ void BouncyCastleProvider_staticInit(void);
 void BouncyCastleProvider_register(void);
 
 
-
 #endif // ORG_BOUNCYCASTLE_JCE_PROVIDER_BOUNCYCASTLEPROVIDER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_BOUNCYCASTLE_JCE_PROVIDER_BOUNCYCASTLEPROVIDER_H_AFTER_STRUCT
+#define ORG_BOUNCYCASTLE_JCE_PROVIDER_BOUNCYCASTLEPROVIDER_H_AFTER_STRUCT
+
+#include "java/security/Provider.h"
+
+
+
+#endif // ORG_BOUNCYCASTLE_JCE_PROVIDER_BOUNCYCASTLEPROVIDER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

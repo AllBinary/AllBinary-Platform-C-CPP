@@ -68,7 +68,7 @@ class BasicGraphicsPipeline;
         
 class RandomTranslation
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -2,19 +2,45 @@
 #include "org/allbinary/game/layer/special/AnalogInputBuilder.h"
 #include "javax/microedition/lcdui/Canvas.h"
 #include "org/allbinary/game/input/GameInputProcessor.h"
+#if __has_include("org/allbinary/game/layer/special/SpecialUpGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialUpGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialDownGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialDownGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialRightGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialLeftGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/Special1GameInputProcessor.h")
 #include "org/allbinary/game/layer/special/Special1GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/Special3GameInputProcessor.h")
 #include "org/allbinary/game/layer/special/Special3GameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogUpGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogUpGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogDownGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogDownGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogRightGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogRightGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogLeftGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogLeftGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogLeftTriggerGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogLeftTriggerGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialAnalogRightTriggerGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialAnalogRightTriggerGameInputProcessor.h"
+#endif
 
 
 static AnalogInputBuilder* AnalogInputBuilder_instance;

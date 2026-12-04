@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/layer/pickup/life/LifeLayerFactory.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayer.h")
 #include "org/allbinary/game/ag/layer/pickup/life/LifeLayer.h"
+#endif
 
 
 

@@ -57,7 +57,7 @@
         
 class MediaInterface
             : public virtual Object
-         {
+             {
 
 };
 

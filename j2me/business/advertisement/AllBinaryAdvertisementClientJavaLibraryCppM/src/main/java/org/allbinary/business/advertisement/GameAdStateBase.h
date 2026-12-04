@@ -78,7 +78,7 @@ class Advertisements;
         
 class GameAdStateBase
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: AdConfiguration* adConfigurationP;
 

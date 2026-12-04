@@ -59,7 +59,7 @@
         
 class FormType
             : public virtual Object
-         {
+             {
 
     public: std::string name;
 

@@ -44,7 +44,7 @@ class Graphics;
         
 class ABCustomItemInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int32_t getMinimumWidth() = 0;
 

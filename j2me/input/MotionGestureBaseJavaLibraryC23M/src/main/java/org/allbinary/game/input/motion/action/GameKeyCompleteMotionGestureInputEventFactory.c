@@ -5,7 +5,9 @@
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h")
 #include "org/allbinary/game/input/motion/action/GameKeyCompleteMotionGestureInputEvent.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

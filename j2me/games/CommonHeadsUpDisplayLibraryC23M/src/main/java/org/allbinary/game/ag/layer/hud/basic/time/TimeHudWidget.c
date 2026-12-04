@@ -5,7 +5,9 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h")
 #include "org/allbinary/game/ag/layer/hud/basic/time/HudTimer.h"
+#endif
 #if __has_include("org/allbinary/logic/math/PrimitiveLongSingleton.h")
 #include "org/allbinary/logic/math/PrimitiveLongSingleton.h"
 #endif

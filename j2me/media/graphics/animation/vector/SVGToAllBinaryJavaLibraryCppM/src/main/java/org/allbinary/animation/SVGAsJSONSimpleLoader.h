@@ -91,7 +91,7 @@ class ShapeType;
         
 class SVGAsJSONSimpleLoader
             : public virtual Object
-         {
+             {
 
     private: static SVGAsJSONSimpleLoader* instance_owner();
     private: static SVGAsJSONSimpleLoader* instance;

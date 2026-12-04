@@ -32,8 +32,12 @@ typedef struct Group Group;
 typedef struct CollidableDestroyableDamageableLayer CollidableDestroyableDamageableLayer;
 typedef struct Rectangle Rectangle;
 typedef struct ViewPositionBase ViewPositionBase;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MultiPlayerGameLayer MultiPlayerGameLayer;
 struct MultiPlayerGameLayer {
@@ -406,5 +410,15 @@ void MultiPlayerGameLayer_staticInit(void);
 void MultiPlayerGameLayer_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_MULTIPLAYER_LAYER_MULTIPLAYERGAMELAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_MULTIPLAYER_LAYER_MULTIPLAYERGAMELAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_MULTIPLAYER_LAYER_MULTIPLAYERGAMELAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayerInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_MULTIPLAYER_LAYER_MULTIPLAYERGAMELAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

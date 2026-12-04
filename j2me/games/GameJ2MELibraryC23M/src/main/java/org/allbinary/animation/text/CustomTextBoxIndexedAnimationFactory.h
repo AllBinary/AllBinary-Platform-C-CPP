@@ -37,8 +37,12 @@ typedef struct AllBinaryGameCanvas AllBinaryGameCanvas;
 typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct ScaleProperties ScaleProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 // #include "org/allbinary/string/CommonStrings.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CustomTextBoxIndexedAnimationFactory CustomTextBoxIndexedAnimationFactory;
 struct CustomTextBoxIndexedAnimationFactory {
@@ -63,6 +67,15 @@ void CustomTextBoxIndexedAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CustomTextBoxIndexedAnimationFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+// #include "org/allbinary/string/CommonStrings.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
@@ -74,4 +87,5 @@ void CustomTextBoxIndexedAnimationFactory_register(void);
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOXINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

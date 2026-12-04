@@ -29,7 +29,11 @@ typedef struct AbPath AbPath;
 typedef struct AbPathData AbPathData;
 typedef struct PathUtil PathUtil;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/io/path/AbPath.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbFilePath AbFilePath;
 struct AbFilePath {
@@ -78,5 +82,14 @@ void AbFilePath_staticInit(void);
 void AbFilePath_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_PATH_ABFILEPATH_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_PATH_ABFILEPATH_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_PATH_ABFILEPATH_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/io/path/AbPath.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_PATH_ABFILEPATH_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

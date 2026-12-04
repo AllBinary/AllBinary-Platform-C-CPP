@@ -2,8 +2,12 @@
 #include "org/allbinary/math/AngleIncrementInfo.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -88,7 +92,7 @@ const char* AngleIncrementInfo_toString(AngleIncrementInfo* this) {
 
 
 int32_t AngleIncrementInfo_getClosestGeneralDirection(AngleIncrementInfo* this, int16_t angle) {
-        int32_t closestDirection = SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 360);
+        int32_t closestDirection = ((int32_t) java_unbox_int64_nullable(SmallIntegerSingletonFactory_getAt(SmallIntegerSingletonFactory_getInstance(), 360)));
         if (Integer_intValue(this->UP_FRAME) - ((int32_t) angle) < Integer_intValue(closestDirection) - ((int32_t) angle)) {
             closestDirection = this->UP_FRAME;
         }

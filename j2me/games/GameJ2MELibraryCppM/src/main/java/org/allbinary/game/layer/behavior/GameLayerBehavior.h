@@ -59,7 +59,7 @@
         
 class GameLayerBehavior
             : public virtual Object
-         {
+             {
 
 
             

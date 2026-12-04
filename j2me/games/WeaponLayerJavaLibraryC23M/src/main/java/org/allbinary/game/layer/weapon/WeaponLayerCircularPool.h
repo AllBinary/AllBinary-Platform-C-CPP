@@ -30,7 +30,11 @@ typedef struct WeaponProperties WeaponProperties;
 typedef struct ScoreableInterface ScoreableInterface;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerCircularPool AllBinaryLayerCircularPool;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WeaponLayerCircularPool WeaponLayerCircularPool;
 struct WeaponLayerCircularPool {
@@ -60,5 +64,14 @@ void WeaponLayerCircularPool_staticInit(void);
 void WeaponLayerCircularPool_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERCIRCULARPOOL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERCIRCULARPOOL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERCIRCULARPOOL_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERCIRCULARPOOL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

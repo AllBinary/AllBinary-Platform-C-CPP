@@ -1,7 +1,26 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/globals/URLGLOBALS.h"
+#if __has_include("org/allbinary/globals/AppUrlGlobals.h")
 #include "org/allbinary/globals/AppUrlGlobals.h"
+#endif
+#if __has_include("org/allbinary/globals/UrlGlobalsInterface.h")
 #include "org/allbinary/globals/UrlGlobalsInterface.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
+#include "org/allbinary/globals/URLGLOBALS.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
+#include "org/allbinary/globals/URLGLOBALS.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
+#include "org/allbinary/globals/URLGLOBALS.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
+#include "org/allbinary/globals/URLGLOBALS.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
+#include "org/allbinary/globals/URLGLOBALS.h"
+#endif
 
 
 static UrlGlobalsInterface* URLGLOBALS_urlGlobalsInterface;
@@ -47,22 +66,22 @@ void URLGLOBALS_initMethod(UrlGlobalsInterface* urlGlobalsInterface) {
 
 
 bool URLGLOBALS_isTestingMode(void) {
-        return ((bool (*)(const void*, ...)) java_method_of(((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface)), "isTestingMode"))(((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface)));
+        return UrlGlobalsInterface_isTestingMode((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface));
 }
 
 
 const char* URLGLOBALS_getWebappPath(void) {
-        return JAVA_CALL((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface), getWebappPath);
+        return UrlGlobalsInterface_getWebappPath((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface));
 }
 
 
 const char* URLGLOBALS_getTestHtmlPath(void) {
-        return JAVA_CALL((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface), getTestHtmlPath);
+        return UrlGlobalsInterface_getTestHtmlPath((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface));
 }
 
 
 // throws Exception
 const char* URLGLOBALS_getMainPath(void) {
-        return JAVA_CALL((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface), getMainPath);
+        return UrlGlobalsInterface_getMainPath((URLGLOBALS_staticInit(), URLGLOBALS_urlGlobalsInterface));
 }
 

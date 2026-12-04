@@ -77,7 +77,7 @@ class ColorFillBasePaintable;
         
 class ColorFillPaintableFactory
             : public virtual Object
-         {
+             {
 
     private: static ColorFillPaintableFactory* instance_owner();
     private: static ColorFillPaintableFactory* instance;

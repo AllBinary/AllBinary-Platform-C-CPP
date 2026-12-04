@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct SensorGameUpdateProcessor SensorGameUpdateProcessor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SingleSensorGameUpdateProcessor SingleSensorGameUpdateProcessor;
 struct SingleSensorGameUpdateProcessor {
@@ -58,5 +62,14 @@ void SingleSensorGameUpdateProcessor_staticInit(void);
 void SingleSensorGameUpdateProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_GYRO_SINGLESENSORGAMEUPDATEPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_GYRO_SINGLESENSORGAMEUPDATEPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_GYRO_SINGLESENSORGAMEUPDATEPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_GYRO_SINGLESENSORGAMEUPDATEPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

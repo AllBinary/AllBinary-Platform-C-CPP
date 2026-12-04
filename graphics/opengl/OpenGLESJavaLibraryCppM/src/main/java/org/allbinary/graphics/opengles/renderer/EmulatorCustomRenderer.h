@@ -74,7 +74,7 @@ class RendererStrings;
         
 class EmulatorCustomRenderer
             : public virtual Object
-         {
+             {
 
 
             

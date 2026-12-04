@@ -52,7 +52,7 @@ class FixedPoint;
         
 class PGUtil
             : public virtual Object
-         {
+             {
 
     private: static PGUtil* instance_owner();
     private: static PGUtil* instance;

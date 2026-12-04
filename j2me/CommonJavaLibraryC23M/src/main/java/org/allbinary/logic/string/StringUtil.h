@@ -25,10 +25,14 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 // #include "jsinterop/annotations/JsProperty.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct StringUtil StringUtil;
 struct StringUtil {
@@ -62,5 +66,17 @@ void StringUtil_staticInit(void);
 void StringUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_STRING_STRINGUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_STRING_STRINGUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_STRING_STRINGUTIL_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsMethod.h"
+// #include "jsinterop/annotations/JsConstructor.h"
+// #include "jsinterop/annotations/JsProperty.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_STRING_STRINGUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

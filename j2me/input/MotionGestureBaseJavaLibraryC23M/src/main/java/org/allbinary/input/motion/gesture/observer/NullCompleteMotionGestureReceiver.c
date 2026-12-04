@@ -3,7 +3,9 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h")
 #include "org/allbinary/input/motion/gesture/observer/CompleteMotionGestureListenerInterface.h"
+#endif
 
 
 

@@ -57,7 +57,7 @@
         
 class ResizableListenerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void onResizable(bool isResizable) = 0;
 

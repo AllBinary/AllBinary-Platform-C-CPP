@@ -65,7 +65,7 @@ class AbFileNativeUtil;
         
 class BufferedLineReader
             : public virtual Object
-         {
+             {
 
     private: BufferedReader* tmpIn;
 

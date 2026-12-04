@@ -18,8 +18,12 @@
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/graphics/hud/HudGraphicsPosition.h")
 #include "org/allbinary/game/graphics/hud/HudGraphicsPosition.h"
+#endif
+#if __has_include("org/allbinary/game/graphics/hud/BasicHudFactory.h")
 #include "org/allbinary/game/graphics/hud/BasicHudFactory.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

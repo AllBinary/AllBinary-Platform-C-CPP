@@ -10,7 +10,9 @@
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/math/AngleInfo.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/animation/compound/CompoundAnimationInterface.h")
 #include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif
@@ -190,7 +192,7 @@ void CompoundRotationAnimation_nextRotation(CompoundRotationAnimation* this) {
 }
 
 
-void CompoundRotationAnimation_setSequence(CompoundRotationAnimation* this, int32_t* sequence) {
+void (CompoundRotationAnimation_setSequence)(CompoundRotationAnimation* this, int32_t* sequence) {
 }
 
 

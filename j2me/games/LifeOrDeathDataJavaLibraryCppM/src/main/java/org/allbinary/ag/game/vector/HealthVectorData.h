@@ -61,7 +61,7 @@
         
 class HealthVectorData
             : public virtual Object
-         {
+             {
 
     public: static std::vector<std::vector<std::vector<int32_t>>> points;
 

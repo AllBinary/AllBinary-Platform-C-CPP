@@ -2,7 +2,9 @@
 #include "org/allbinary/game/ag/layer/pickup/FallingPickupLayerFactory.h"
 #include "org/allbinary/game/multiplayer/layer/RemoteInfo.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/ag/layer/pickup/FallingPickupLayer.h")
 #include "org/allbinary/game/ag/layer/pickup/FallingPickupLayer.h"
+#endif
 
 
 

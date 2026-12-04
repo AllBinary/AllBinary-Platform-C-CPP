@@ -73,7 +73,7 @@ class ImageCreationUtil;
         
 class ImageCopyUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageCopyUtil* instance_owner();
     private: static ImageCopyUtil* instance;

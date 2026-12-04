@@ -65,7 +65,7 @@ class BasicColor;
         
 class OpenGLImageUtilBase
             : public virtual Object
-         {
+             {
 
 
             

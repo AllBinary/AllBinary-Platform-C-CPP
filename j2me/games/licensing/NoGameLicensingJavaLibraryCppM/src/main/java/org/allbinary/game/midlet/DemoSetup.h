@@ -64,7 +64,7 @@ class GameMidlet;
         
 class DemoSetup
             : public virtual Object
-         {
+             {
 
 
             

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/io/path/AbPathUtil.h"
+#if __has_include("org/allbinary/logic/io/path/AbPath.h")
 #include "org/allbinary/logic/io/path/AbPath.h"
+#endif
 
 
 static AbPathUtil* AbPathUtil_instance;

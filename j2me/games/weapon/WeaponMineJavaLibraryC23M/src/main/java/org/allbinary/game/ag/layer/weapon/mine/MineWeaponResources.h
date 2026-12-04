@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct BasicGameResources BasicGameResources;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/resources/BasicGameResources.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MineWeaponResources MineWeaponResources;
 struct MineWeaponResources {
@@ -57,5 +61,14 @@ void MineWeaponResources_staticInit(void);
 void MineWeaponResources_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINEWEAPONRESOURCES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINEWEAPONRESOURCES_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINEWEAPONRESOURCES_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/resources/BasicGameResources.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINEWEAPONRESOURCES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

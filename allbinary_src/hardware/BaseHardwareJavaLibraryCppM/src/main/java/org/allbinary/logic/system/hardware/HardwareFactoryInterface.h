@@ -57,7 +57,7 @@
         
 class HardwareFactoryInterface
             : public virtual Object
-         {
+             {
 
 };
 

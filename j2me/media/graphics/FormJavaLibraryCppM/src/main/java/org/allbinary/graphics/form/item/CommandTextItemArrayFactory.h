@@ -83,7 +83,7 @@ class ABCustomItem;
         
 class CommandTextItemArrayFactory
             : public virtual Object
-         {
+             {
 
     private: BasicArrayList* list;
 

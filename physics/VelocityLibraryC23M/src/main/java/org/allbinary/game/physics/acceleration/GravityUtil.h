@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicVelocityProperties BasicVelocityProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GravityUtil GravityUtil;
 struct GravityUtil {
@@ -46,5 +50,13 @@ void GravityUtil_staticInit(void);
 void GravityUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_PHYSICS_ACCELERATION_GRAVITYUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PHYSICS_ACCELERATION_GRAVITYUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PHYSICS_ACCELERATION_GRAVITYUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_PHYSICS_ACCELERATION_GRAVITYUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -66,7 +66,7 @@ class AbFile;
         
 class FileFactory
             : public virtual Object
-         {
+             {
 
     private: static FileFactory* instance_owner();
     private: static FileFactory* instance;

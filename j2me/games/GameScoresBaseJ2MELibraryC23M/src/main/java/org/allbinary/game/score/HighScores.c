@@ -5,8 +5,12 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/score/HighScoresInterface.h")
 #include "org/allbinary/game/score/HighScoresInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScore.h")
 #include "org/allbinary/game/score/HighScore.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif

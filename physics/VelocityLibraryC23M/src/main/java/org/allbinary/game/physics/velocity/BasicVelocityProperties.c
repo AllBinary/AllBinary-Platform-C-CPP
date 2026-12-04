@@ -10,7 +10,9 @@
 #include "org/allbinary/math/Angle.h"
 #include "org/allbinary/math/PositionStrings.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityInterface.h")
 #include "org/allbinary/game/physics/velocity/BasicVelocityInterface.h"
+#endif
 
 
 

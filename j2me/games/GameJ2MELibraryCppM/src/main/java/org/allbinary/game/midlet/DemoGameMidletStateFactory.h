@@ -64,7 +64,7 @@ class DemoGameMidletState;
         
 class DemoGameMidletStateFactory
             : public virtual Object
-         {
+             {
 
     private: static DemoGameMidletStateFactory* STATE_owner();
     private: static DemoGameMidletStateFactory* STATE;

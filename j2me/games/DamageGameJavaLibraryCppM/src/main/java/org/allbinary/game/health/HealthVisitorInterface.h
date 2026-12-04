@@ -62,7 +62,7 @@ class HealthInterface;
         
 class HealthVisitorInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void visit(HealthInterface* healthInterface) = 0;
 

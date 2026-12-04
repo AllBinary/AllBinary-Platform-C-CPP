@@ -59,7 +59,7 @@
         
 class LayerPlacementType
             : public virtual Object
-         {
+             {
 
     private: int32_t type;
 

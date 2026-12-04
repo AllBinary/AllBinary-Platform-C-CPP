@@ -69,7 +69,7 @@ class GeographicMapCellType;
         
 class GeographicMapCellTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static GeographicMapCellTypeFactory* instance_owner();
     private: static GeographicMapCellTypeFactory* instance;

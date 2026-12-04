@@ -68,7 +68,7 @@ class TouchButtonLocationHelper;
         
 class BasicTouchButtonCellPositionFactory
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

@@ -67,7 +67,7 @@ class GroupCommonFactory;
         
 class Group
             : public virtual Object
-        , public virtual GroupInterface {
+            , public virtual GroupInterface {
 
     private: std::string name;
 

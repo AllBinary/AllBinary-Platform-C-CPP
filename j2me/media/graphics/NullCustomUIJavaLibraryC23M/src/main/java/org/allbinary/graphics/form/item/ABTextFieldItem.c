@@ -5,7 +5,9 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/logic/util/visitor/Visitor.h"
+#if __has_include("org/allbinary/graphics/form/item/ABTextItem.h")
 #include "org/allbinary/graphics/form/item/ABTextItem.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

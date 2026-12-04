@@ -67,7 +67,7 @@ class RaceTrackFrictionProperties;
         
 class RaceTrackInfo
             : public virtual Object
-         {
+             {
 
     private: int32_t id;
 

@@ -69,7 +69,7 @@ class BaseTouchInput;
         
 class TouchButtonsBuilderFactory
             : public virtual Object
-         {
+             {
 
     private: static TouchButtonsBuilderFactory* NO_TOUCH_BUTTON_BUILDER_FACTORY_owner();
     public: static TouchButtonsBuilderFactory* NO_TOUCH_BUTTON_BUILDER_FACTORY;

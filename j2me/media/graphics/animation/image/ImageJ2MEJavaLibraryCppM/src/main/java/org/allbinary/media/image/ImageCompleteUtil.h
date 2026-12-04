@@ -62,7 +62,7 @@ class Image;
         
 class ImageCompleteUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageCompleteUtil* instance_owner();
     private: static ImageCompleteUtil* instance;

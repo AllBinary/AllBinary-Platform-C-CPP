@@ -61,7 +61,7 @@
         
 class CharArrayFactory
             : public virtual Object
-         {
+             {
 
     private: static CharArrayFactory* instance_owner();
     private: static CharArrayFactory* instance;

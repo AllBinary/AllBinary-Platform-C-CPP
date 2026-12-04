@@ -69,7 +69,7 @@ class Feature;
         
 class GameFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static GameFeatureFactory* instance_owner();
     private: static GameFeatureFactory* instance;

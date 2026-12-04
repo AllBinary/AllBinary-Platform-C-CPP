@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAICompositeVisitorFactory.h"
 #include "org/allbinary/logic/util/visitor/Visitor.h"
+#if __has_include("org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h")
 #include "org/allbinary/game/ag/ai/DiveAndDirectionalTrackingAI.h"
+#endif
 
 
 

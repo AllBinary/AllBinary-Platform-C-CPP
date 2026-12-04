@@ -25,6 +25,9 @@
 #if __has_include("org/allbinary/logic/string/Font.h")
 #include "org/allbinary/logic/string/Font.h"
 #endif
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
+#endif
 
 
 

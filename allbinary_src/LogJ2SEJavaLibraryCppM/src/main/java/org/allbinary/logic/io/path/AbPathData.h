@@ -62,7 +62,7 @@ class CommonSeps;
         
 class AbPathData
             : public virtual Object
-         {
+             {
 
     private: static AbPathData* instance_owner();
     private: static AbPathData* instance;

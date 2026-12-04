@@ -61,7 +61,7 @@ class StringUtil;
         
 class GameInputMapping
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

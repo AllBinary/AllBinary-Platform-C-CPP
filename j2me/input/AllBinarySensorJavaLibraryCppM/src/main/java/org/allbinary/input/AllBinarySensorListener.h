@@ -57,7 +57,7 @@
         
 class AllBinarySensorListener
             : public virtual Object
-         {
+             {
 
     public: virtual void onSensorChange() = 0;
 

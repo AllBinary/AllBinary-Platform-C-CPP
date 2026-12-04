@@ -40,7 +40,11 @@ typedef struct HighScoresFactoryInterface HighScoresFactoryInterface;
 typedef struct ProgressCanvasFactory ProgressCanvasFactory;
 typedef struct BasicLayerProcessor BasicLayerProcessor;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CombatGameCanvas CombatGameCanvas;
 struct CombatGameCanvas {
@@ -844,9 +848,18 @@ void CombatGameCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CombatGameCanvas_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_COMBAT_CANVAS_COMBATGAMECANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COMBAT_CANVAS_COMBATGAMECANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COMBAT_CANVAS_COMBATGAMECANVAS_H_AFTER_STRUCT
+
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+
 #if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
 #include "org/allbinary/layer/BasicLayerProcessor.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_COMBAT_CANVAS_COMBATGAMECANVAS_H
+#endif // ORG_ALLBINARY_GAME_COMBAT_CANVAS_COMBATGAMECANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

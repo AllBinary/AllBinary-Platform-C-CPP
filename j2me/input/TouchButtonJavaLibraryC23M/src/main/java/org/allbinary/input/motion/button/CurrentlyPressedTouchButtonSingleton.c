@@ -2,7 +2,9 @@
 #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
 
 
 static CurrentlyPressedTouchButtonSingleton* CurrentlyPressedTouchButtonSingleton_instance;

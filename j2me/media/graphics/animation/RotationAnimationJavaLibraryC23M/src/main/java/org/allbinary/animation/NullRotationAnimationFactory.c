@@ -1,11 +1,21 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/NullRotationAnimationFactory.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/RotationAnimation.h")
 #include "org/allbinary/animation/RotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/NullRotationAnimation2.h")
 #include "org/allbinary/animation/NullRotationAnimation2.h"
+#endif
+#if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
+#endif
 
 
 static NullRotationAnimationFactory* NullRotationAnimationFactory_NULL_ROTATION_ANIMATION_FACTORY;

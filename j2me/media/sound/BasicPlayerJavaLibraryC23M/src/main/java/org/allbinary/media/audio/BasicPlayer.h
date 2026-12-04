@@ -35,8 +35,12 @@ typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/media/Player.h"
 #include "org/allbinary/media/audio/Controllable2.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //BasicPlayerJavaLibrary
 typedef struct BasicPlayer BasicPlayer;
@@ -99,6 +103,15 @@ void BasicPlayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicPlayer_register(void);
 
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_BASICPLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_BASICPLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_BASICPLAYER_H_AFTER_STRUCT
+
+#include "javax/microedition/media/Player.h"
+#include "org/allbinary/media/audio/Controllable2.h"
+
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif
@@ -110,4 +123,5 @@ void BasicPlayer_register(void);
 #include "javax/microedition/media/Control.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_AUDIO_BASICPLAYER_H
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_BASICPLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

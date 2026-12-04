@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/HorizontalFormProcessor.h"
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
 
 
 

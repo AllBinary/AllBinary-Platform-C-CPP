@@ -64,7 +64,7 @@ class StringUtil;
         
 class KeyValueDrawString
             : public virtual Object
-        , public virtual UpdateMyFontInterface {
+            , public virtual UpdateMyFontInterface {
 
     private: MyFontProcessor* myFontProcessor;
 

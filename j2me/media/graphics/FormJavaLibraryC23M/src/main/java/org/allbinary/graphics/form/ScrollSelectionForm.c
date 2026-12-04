@@ -15,19 +15,45 @@
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/graphics/form/PaintableForm.h")
 #include "org/allbinary/graphics/form/PaintableForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
 #include "org/allbinary/graphics/form/ItemIndexPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemIndexDx.h")
 #include "org/allbinary/graphics/form/ItemIndexDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
 #include "org/allbinary/graphics/form/ItemPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormTypeFactory.h")
 #include "org/allbinary/graphics/form/FormTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h")
 #include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h")
 #include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h")
 #include "org/allbinary/graphics/form/ScrollSelectionFormVerticalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h")
 #include "org/allbinary/graphics/form/ScrollSelectionFormVericalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h")
 #include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h")
 #include "org/allbinary/graphics/form/ScrollSelectionFormHorizontalDx.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

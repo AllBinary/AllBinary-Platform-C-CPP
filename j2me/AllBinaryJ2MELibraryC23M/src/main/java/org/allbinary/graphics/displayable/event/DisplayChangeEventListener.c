@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
+#if __has_include("org/allbinary/graphics/displayable/event/DisplayChangeEvent.h")
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEvent.h"
+#endif
 
 
 

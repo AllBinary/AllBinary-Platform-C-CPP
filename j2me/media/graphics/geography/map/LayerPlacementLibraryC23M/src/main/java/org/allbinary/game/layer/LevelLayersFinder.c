@@ -62,7 +62,7 @@ BasicArrayList* LevelLayersFinder_get(LevelLayersFinder* this, ABHashtable* hash
         int32_t cachedIntegerCanBeNull = 0;
         while (EnumerationUtil_hasMoreElements(this->enumerationUtil, enumeration)) {
             layerHashtableCanBeNull = ((ABHashtable*) Hashtable_get(hashtable, ((void*) EnumerationUtil_nextElement(this->enumerationUtil, enumeration))));
-            integerCanBeNull = ((int32_t) java_unbox_int64(Hashtable_get(layerHashtableCanBeNull, ((void*) (Layer_staticInit(), Layer_ID)))));
+            integerCanBeNull = ((int32_t) java_unbox_int64_nullable(Hashtable_get(layerHashtableCanBeNull, ((void*) (Layer_staticInit(), Layer_ID)))));
             cachedIntegerCanBeNull = SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, Integer_intValue(integerCanBeNull));
             if (!BasicArrayList_contains(list, JAVA_BOX(cachedIntegerCanBeNull))) {
                 BasicArrayList_add(list, JAVA_BOX(cachedIntegerCanBeNull));

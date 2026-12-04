@@ -70,7 +70,7 @@ class RunnableCanvas;
         
 class FullScreenUtil
             : public virtual Object
-         {
+             {
 
     private: static FullScreenUtil* instance_owner();
     private: static FullScreenUtil* instance;

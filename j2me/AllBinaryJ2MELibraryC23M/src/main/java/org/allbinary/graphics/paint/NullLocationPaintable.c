@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/paint/NullLocationPaintable.h"
+#if __has_include("org/allbinary/graphics/paint/LocationPaintable.h")
 #include "org/allbinary/graphics/paint/LocationPaintable.h"
+#endif
 
 
 static NullLocationPaintable* NullLocationPaintable_instanceC;

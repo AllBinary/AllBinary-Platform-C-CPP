@@ -34,12 +34,16 @@ typedef struct NullUtil NullUtil;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct BouncyCastleProvider BouncyCastleProvider;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/security/Security.h"
 #include "java/security/spec/KeySpec.h"
 #include "javax/crypto/Cipher.h"
 #include "javax/crypto/SecretKey.h"
 #include "javax/crypto/SecretKeyFactory.h"
 #include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbCrypt AbCrypt;
 struct AbCrypt {
@@ -66,6 +70,19 @@ void AbCrypt_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AbCrypt_register(void);
 
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_ABCRYPT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_ABCRYPT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_ABCRYPT_H_AFTER_STRUCT
+
+#include "java/security/Security.h"
+#include "java/security/spec/KeySpec.h"
+#include "javax/crypto/Cipher.h"
+#include "javax/crypto/SecretKey.h"
+#include "javax/crypto/SecretKeyFactory.h"
+#include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
+
 #if __has_include("org/allbinary/TsUtil.h")
 #include "org/allbinary/TsUtil.h"
 #endif
@@ -74,4 +91,5 @@ void AbCrypt_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_ABCRYPT_H
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_CRYPT_JCEHELPER_ABCRYPT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

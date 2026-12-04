@@ -32,7 +32,11 @@ typedef struct AnimationBehaviorFactory AnimationBehaviorFactory;
 typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
 typedef struct RotationAnimation RotationAnimation;
 typedef struct ForcedLogUtil ForcedLogUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimultaneousCompoundRotationAnimationInterfaceFactory SimultaneousCompoundRotationAnimationInterfaceFactory;
 struct SimultaneousCompoundRotationAnimationInterfaceFactory {
@@ -46,7 +50,8 @@ void SimultaneousCompoundRotationAnimationInterfaceFactory_init(SimultaneousComp
 
 Animation** SimultaneousCompoundRotationAnimationInterfaceFactory_createArray(SimultaneousCompoundRotationAnimationInterfaceFactory* this, int32_t size);
 
-Animation* SimultaneousCompoundRotationAnimationInterfaceFactory_createAnimation(SimultaneousCompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray);
+Animation* (SimultaneousCompoundRotationAnimationInterfaceFactory_createAnimation)(SimultaneousCompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray);
+#define SimultaneousCompoundRotationAnimationInterfaceFactory_createAnimation(java_this, a1) _Generic((a1), Animation**: (SimultaneousCompoundRotationAnimationInterfaceFactory_createAnimation)((java_this), _Generic((a1), Animation**: (a1), default: (Animation**) 0)), default: CompoundAnimationInterfaceFactory_createAnimation((void*) (java_this), _Generic((a1), Animation**: 0, default: (a1))))
 #define SimultaneousCompoundRotationAnimationInterfaceFactory_new2 SimultaneousCompoundRotationAnimationInterfaceFactory_new
 #define SimultaneousCompoundRotationAnimationInterfaceFactory_init2 SimultaneousCompoundRotationAnimationInterfaceFactory_init
 #ifndef SimultaneousCompoundRotationAnimationInterfaceFactory_getInstance
@@ -64,8 +69,17 @@ void SimultaneousCompoundRotationAnimationInterfaceFactory_staticInit(void);
 void SimultaneousCompoundRotationAnimationInterfaceFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

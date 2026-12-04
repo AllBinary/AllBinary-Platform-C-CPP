@@ -30,7 +30,11 @@ typedef struct Graphics Graphics;
 typedef struct NumberStringHud NumberStringHud;
 typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ScoreHudWidget ScoreHudWidget;
 struct ScoreHudWidget {
@@ -146,5 +150,14 @@ void ScoreHudWidget_staticInit(void);
 void ScoreHudWidget_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_SCORE_SCOREHUDWIDGET_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_SCORE_SCOREHUDWIDGET_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_SCORE_SCOREHUDWIDGET_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ag/layer/hud/basic/NumberStringHud.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_SCORE_SCOREHUDWIDGET_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

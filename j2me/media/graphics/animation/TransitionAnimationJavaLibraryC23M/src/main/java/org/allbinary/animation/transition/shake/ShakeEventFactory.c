@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/transition/shake/ShakeEventFactory.h"
+#if __has_include("org/allbinary/animation/transition/shake/ShakeEvent.h")
 #include "org/allbinary/animation/transition/shake/ShakeEvent.h"
+#endif
 
 
 static ShakeEventFactory* ShakeEventFactory_instance;

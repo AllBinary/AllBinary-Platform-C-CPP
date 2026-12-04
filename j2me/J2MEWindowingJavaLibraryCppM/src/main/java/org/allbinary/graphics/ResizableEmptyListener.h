@@ -60,7 +60,7 @@
         
 class ResizableEmptyListener
             : public virtual Object
-        , public virtual ResizableListenerInterface {
+            , public virtual ResizableListenerInterface {
 
 
             

@@ -12,10 +12,14 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GL GL;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/nio/Buffer.h"
 #include "java/nio/FloatBuffer.h"
 #include "java/nio/IntBuffer.h"
 #include "javax/microedition/khronos/opengles/GL.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GL10 GL10;
 struct GL10 {
@@ -772,5 +776,17 @@ static inline void GL10_glTexEnvfv4(void* this, int32_t target, int32_t pname, F
 }
 
 
-
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL10_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL10_H_AFTER_STRUCT
+#define JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL10_H_AFTER_STRUCT
+
+#include "java/nio/Buffer.h"
+#include "java/nio/FloatBuffer.h"
+#include "java/nio/IntBuffer.h"
+#include "javax/microedition/khronos/opengles/GL.h"
+
+
+
+#endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL10_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

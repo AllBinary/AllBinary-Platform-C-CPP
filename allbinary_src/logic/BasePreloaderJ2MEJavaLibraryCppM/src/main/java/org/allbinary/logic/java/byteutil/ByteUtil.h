@@ -61,7 +61,7 @@
         
 class ByteUtil
             : public virtual Object
-         {
+             {
 
     private: static ByteUtil* instance_owner();
     private: static ByteUtil* instance;

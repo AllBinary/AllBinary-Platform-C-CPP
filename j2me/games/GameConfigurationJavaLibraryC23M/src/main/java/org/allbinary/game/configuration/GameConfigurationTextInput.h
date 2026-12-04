@@ -29,6 +29,10 @@ typedef struct TextField TextField;
 typedef struct StdUtil StdUtil;
 typedef struct StringUtil StringUtil;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameConfigurationTextInput GameConfigurationTextInput;
 struct GameConfigurationTextInput {
@@ -61,12 +65,20 @@ void GameConfigurationTextInput_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameConfigurationTextInput_register(void);
 
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
-
-#if __has_include("org/allbinary/util/ABHashtable.h")
-#include "org/allbinary/util/ABHashtable.h"
-#endif
 
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATIONTEXTINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATIONTEXTINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATIONTEXTINPUT_H_AFTER_STRUCT
+
+
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATIONTEXTINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

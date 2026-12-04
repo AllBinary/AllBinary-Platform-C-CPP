@@ -3,8 +3,12 @@
 #include "org/allbinary/logic/java/bool/BooleanFactory.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/input/event/VirtualKeyboardEvent.h")
 #include "org/allbinary/input/event/VirtualKeyboardEvent.h"
+#endif
+#if __has_include("org/allbinary/input/event/VirtualKeyboardEventListenerInterface.h")
 #include "org/allbinary/input/event/VirtualKeyboardEventListenerInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
 #include "org/allbinary/logic/java/bool/BooleanFactory.h"
 #endif

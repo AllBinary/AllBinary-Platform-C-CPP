@@ -78,7 +78,7 @@ class CollisionThreedProcessor;
         
 class LayerCollisionUtil
             : public virtual Object
-         {
+             {
 
     private: static LayerCollisionUtil* instance_owner();
     private: static LayerCollisionUtil* instance;

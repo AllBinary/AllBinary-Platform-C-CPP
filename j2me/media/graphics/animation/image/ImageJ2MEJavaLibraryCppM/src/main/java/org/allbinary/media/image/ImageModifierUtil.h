@@ -63,7 +63,7 @@ class BasicColor;
         
 class ImageModifierUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageModifierUtil* instance_owner();
     private: static ImageModifierUtil* instance;

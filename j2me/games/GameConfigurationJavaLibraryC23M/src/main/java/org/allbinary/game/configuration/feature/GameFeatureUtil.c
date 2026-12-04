@@ -9,9 +9,15 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/EnumerationUtil.h"
 #include "org/allbinary/util/HashtableUtil.h"
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
 #include "org/allbinary/game/configuration/feature/Feature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureChoiceGroups.h"
+#endif
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif

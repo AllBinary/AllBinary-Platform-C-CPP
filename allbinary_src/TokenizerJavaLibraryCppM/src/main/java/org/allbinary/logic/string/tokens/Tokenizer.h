@@ -67,7 +67,7 @@ class BasicArrayListD;
         
 class Tokenizer
             : public virtual Object
-         {
+             {
 
     private: std::string sep;
 

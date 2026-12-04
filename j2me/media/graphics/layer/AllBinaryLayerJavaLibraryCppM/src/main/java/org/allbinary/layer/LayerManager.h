@@ -70,7 +70,7 @@ class Layer;
         
 class LayerManager
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

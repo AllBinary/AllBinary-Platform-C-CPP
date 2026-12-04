@@ -28,6 +28,10 @@
 typedef struct PickedUpLayerType PickedUpLayerType;
 typedef struct Animation Animation;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PickedUpLayerInterfaceFactoryInterface PickedUpLayerInterfaceFactoryInterface;
 struct PickedUpLayerInterfaceFactoryInterface {
@@ -52,6 +56,13 @@ static inline Animation* PickedUpLayerInterfaceFactoryInterface_getAnimationInte
 }
 
 
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -59,4 +70,5 @@ static inline Animation* PickedUpLayerInterfaceFactoryInterface_getAnimationInte
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORYINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

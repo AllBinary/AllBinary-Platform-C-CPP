@@ -66,7 +66,7 @@ class PartInterface;
         
 class PartInterfaceUtil
             : public virtual Object
-         {
+             {
 
     private: static std::vector<PartInterface*> SINGLETON;
 

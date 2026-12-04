@@ -59,7 +59,7 @@
         
 class HudResources
             : public virtual Object
-         {
+             {
 
     private: static HudResources* instance_owner();
     private: static HudResources* instance;

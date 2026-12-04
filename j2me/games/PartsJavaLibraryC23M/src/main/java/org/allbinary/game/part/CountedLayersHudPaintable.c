@@ -7,8 +7,12 @@
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/part/PartInterface.h")
 #include "org/allbinary/game/part/PartInterface.h"
+#endif
+#if __has_include("org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h")
 #include "org/allbinary/game/part/CountedLayerInterfaceFactoryPart.h"
+#endif
 
 
 static int32_t CountedLayersHudPaintable_XXStringWidth = 0;

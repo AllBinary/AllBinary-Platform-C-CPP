@@ -2,7 +2,9 @@
 #include "org/allbinary/animation/vector/ARectangleFilledAnimation.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
+#if __has_include("org/allbinary/animation/vector/RectangleFilledAnimation.h")
 #include "org/allbinary/animation/vector/RectangleFilledAnimation.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

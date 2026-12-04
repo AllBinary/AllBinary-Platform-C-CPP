@@ -32,7 +32,11 @@ typedef struct ShaderInitializer ShaderInitializer;
 typedef struct ModelViewProjection ModelViewProjection;
 typedef struct NullOpenGLProcessorFactory NullOpenGLProcessorFactory;
 typedef struct OpenGLProcessor OpenGLProcessor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PlatformShaderComposite PlatformShaderComposite;
 struct PlatformShaderComposite {
@@ -51,5 +55,14 @@ void PlatformShaderComposite_staticInit(void);
 void PlatformShaderComposite_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_PLATFORMSHADERCOMPOSITE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_PLATFORMSHADERCOMPOSITE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_PLATFORMSHADERCOMPOSITE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/opengles/shader/ShaderComposite.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_PLATFORMSHADERCOMPOSITE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

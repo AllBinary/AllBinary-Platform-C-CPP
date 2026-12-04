@@ -64,7 +64,7 @@ class BasicArrayListD;
         
 class GameLevelDisplayChangeEventListenersFactory
             : public virtual Object
-         {
+             {
 
     private: static GameLevelDisplayChangeEventListenersFactory* instance_owner();
     private: static GameLevelDisplayChangeEventListenersFactory* instance;

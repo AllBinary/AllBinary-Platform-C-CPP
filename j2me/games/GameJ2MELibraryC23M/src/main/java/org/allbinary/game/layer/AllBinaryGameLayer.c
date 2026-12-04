@@ -17,9 +17,15 @@
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/view/ViewPositionBase.h"
 #include "org/allbinary/view/event/ViewPositionEvent.h"
+#if __has_include("org/allbinary/game/layer/SWTUtil.h")
 #include "org/allbinary/game/layer/SWTUtil.h"
+#endif
+#if __has_include("org/allbinary/game/layer/SWTBlackPaintable.h")
 #include "org/allbinary/game/layer/SWTBlackPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/layer/GameLayerUtil.h")
 #include "org/allbinary/game/layer/GameLayerUtil.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

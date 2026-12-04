@@ -62,7 +62,7 @@ class Canvas;
         
 class PostGameCommandFactory
             : public virtual Object
-         {
+             {
 
     private: static PostGameCommandFactory* instance_owner();
     private: static PostGameCommandFactory* instance;

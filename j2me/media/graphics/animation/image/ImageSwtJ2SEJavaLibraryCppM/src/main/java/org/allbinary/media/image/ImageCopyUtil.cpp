@@ -117,6 +117,11 @@
 #elif __has_include("SwtOpenGLESImageBridge.h")
 #include "SwtOpenGLESImageBridge.h"
 #endif
+#if __has_include("org/allbinary/media/image/EclipseImage.h")
+#include "org/allbinary/media/image/EclipseImage.h"
+#elif __has_include("EclipseImage.h")
+#include "EclipseImage.h"
+#endif
 
 auto ImageCopyUtil::instance_owner() -> ImageCopyUtil* { static std::unique_ptr<ImageCopyUtil> value(new ImageCopyUtil()); return value.get(); }
 ImageCopyUtil* ImageCopyUtil::instance = ImageCopyUtil::instance_owner();
@@ -690,7 +695,7 @@ image= SwtOpenGLESImageBridge::addImage(this->openGLUtil, image);
                         
                                     {
                                     
-    EclipseImageData* originalImageData = (dynamic_cast<Image*>(originalImage->getImage()))->getImageData();;
+    EclipseImageData* originalImageData = (dynamic_cast<EclipseImage*>(originalImage->getImage()))->getImageData();;
     
 
     SwtMutableImage* mutableImage2 = dynamic_cast<SwtMutableImage*>(image);;
@@ -744,7 +749,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
 
 }
 
-(dynamic_cast<Image*>(mutableImage2->getImage()))->getImageData()->setPixels(int32_t(0), int32_t(0), image->getWidth(), newPixelArray, int32_t(0));
+(dynamic_cast<EclipseImage*>(mutableImage2->getImage()))->getImageData()->setPixels(int32_t(0), int32_t(0), image->getWidth(), newPixelArray, int32_t(0));
     
 
 
@@ -761,7 +766,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
     SwtImmutableImage* originalImmutableImage = dynamic_cast<SwtImmutableImage*>(image);;
     
 
-    EclipseImageData* originalImageData = (dynamic_cast<Image*>(originalImage->getImage()))->getImageData();;
+    EclipseImageData* originalImageData = (dynamic_cast<EclipseImage*>(originalImage->getImage()))->getImageData();;
     
 
     int32_t halfWidthDelta = (newWidth -originalImage->getWidth()) /2;;
@@ -812,7 +817,7 @@ newPixelArray[index +(index2 *width)]= originalPixelArray[(index -halfWidthDelta
 
 }
 
-(dynamic_cast<Image*>(originalImmutableImage->getImage()))->getImageData()->setPixels(int32_t(0), int32_t(0), image->getWidth(), newPixelArray, int32_t(0));
+(dynamic_cast<EclipseImage*>(originalImmutableImage->getImage()))->getImageData()->setPixels(int32_t(0), int32_t(0), image->getWidth(), newPixelArray, int32_t(0));
     
 
 

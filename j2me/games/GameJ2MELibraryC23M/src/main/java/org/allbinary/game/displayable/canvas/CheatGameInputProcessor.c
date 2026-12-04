@@ -8,7 +8,9 @@
 #include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 
 
 SpecialGameInputInterface* CheatGameInputProcessor_inputProcessor;

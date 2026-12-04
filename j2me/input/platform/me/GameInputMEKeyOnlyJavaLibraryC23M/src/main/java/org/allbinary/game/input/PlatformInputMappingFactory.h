@@ -29,6 +29,10 @@ typedef struct NormalJ2MEGameInputMapping NormalJ2MEGameInputMapping;
 typedef struct PersistentInputMapping PersistentInputMapping;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PlatformInputMappingFactory PlatformInputMappingFactory;
 struct PlatformInputMappingFactory {
@@ -48,6 +52,13 @@ void PlatformInputMappingFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlatformInputMappingFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_PLATFORMINPUTMAPPINGFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_PLATFORMINPUTMAPPINGFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_PLATFORMINPUTMAPPINGFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
 #endif
@@ -59,4 +70,5 @@ void PlatformInputMappingFactory_register(void);
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_PLATFORMINPUTMAPPINGFACTORY_H
+#endif // ORG_ALLBINARY_GAME_INPUT_PLATFORMINPUTMAPPINGFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

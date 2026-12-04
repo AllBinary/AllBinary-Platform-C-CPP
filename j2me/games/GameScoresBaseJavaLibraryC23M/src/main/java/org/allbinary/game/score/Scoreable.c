@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/score/Scoreable.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
+#if __has_include("org/allbinary/game/score/ScoreableInterface.h")
 #include "org/allbinary/game/score/ScoreableInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif

@@ -61,7 +61,7 @@ class CommonSeps;
         
 class MathData
             : public virtual Object
-         {
+             {
 
     private: static MathData* instance_owner();
     private: static MathData* instance;

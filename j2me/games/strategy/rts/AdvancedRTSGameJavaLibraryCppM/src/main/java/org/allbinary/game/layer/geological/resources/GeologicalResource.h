@@ -61,7 +61,7 @@
         
 class GeologicalResource
             : public virtual Object
-         {
+             {
 
     private: int32_t total= 0;
 

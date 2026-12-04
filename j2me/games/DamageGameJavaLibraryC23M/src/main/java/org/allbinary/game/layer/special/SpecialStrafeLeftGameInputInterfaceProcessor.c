@@ -2,8 +2,12 @@
 #include "org/allbinary/game/layer/special/SpecialStrafeLeftGameInputInterfaceProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterfaceProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialGameInputInterfaceProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputInterface.h")
 #include "org/allbinary/game/layer/special/SpecialGameInputInterface.h"
+#endif
 
 
 

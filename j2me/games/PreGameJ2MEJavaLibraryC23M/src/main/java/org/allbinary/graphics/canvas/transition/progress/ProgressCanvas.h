@@ -51,9 +51,13 @@ typedef struct StringUtil StringUtil;
 typedef struct AllBinaryMidlet AllBinaryMidlet;
 typedef struct PathFindingThreadPool PathFindingThreadPool;
 typedef struct ThreadPool ThreadPool;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/RunnableCanvas.h"
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ProgressCanvas ProgressCanvas;
 struct ProgressCanvas {
@@ -435,6 +439,16 @@ void ProgressCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ProgressCanvas_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSCANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSCANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSCANVAS_H_AFTER_STRUCT
+
+#include "org/allbinary/canvas/RunnableCanvas.h"
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+
 #if __has_include("org/allbinary/canvas/Processor.h")
 #include "org/allbinary/canvas/Processor.h"
 #endif
@@ -458,4 +472,5 @@ void ProgressCanvas_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSCANVAS_H
+#endif // ORG_ALLBINARY_GRAPHICS_CANVAS_TRANSITION_PROGRESS_PROGRESSCANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

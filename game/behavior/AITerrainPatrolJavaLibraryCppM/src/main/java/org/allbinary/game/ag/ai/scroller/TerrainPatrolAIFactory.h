@@ -77,7 +77,7 @@ class TerrainPatrolAI;
         
 class TerrainPatrolAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

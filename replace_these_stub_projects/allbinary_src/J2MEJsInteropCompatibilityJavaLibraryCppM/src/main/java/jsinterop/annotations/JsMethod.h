@@ -45,7 +45,7 @@
         //J2SE to J2ME compatibility
 class JsMethod
             : public virtual Object
-         {
+             {
 
 };
 

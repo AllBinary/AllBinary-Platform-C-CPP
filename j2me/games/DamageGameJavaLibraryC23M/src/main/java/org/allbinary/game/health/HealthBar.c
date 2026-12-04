@@ -2,10 +2,18 @@
 #include "org/allbinary/game/health/HealthBar.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/health/HealthListenerInterface.h")
 #include "org/allbinary/game/health/HealthListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthBarAnimation.h")
 #include "org/allbinary/game/health/HealthBarAnimation.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthInterface.h")
 #include "org/allbinary/game/health/HealthInterface.h"
+#endif
+#if __has_include("org/allbinary/game/health/Health.h")
 #include "org/allbinary/game/health/Health.h"
+#endif
 
 
 

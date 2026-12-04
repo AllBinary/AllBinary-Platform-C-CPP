@@ -59,7 +59,7 @@
         
 class SWTUtil
             : public virtual Object
-         {
+             {
 
     public: static inline bool isSWT = true;
 

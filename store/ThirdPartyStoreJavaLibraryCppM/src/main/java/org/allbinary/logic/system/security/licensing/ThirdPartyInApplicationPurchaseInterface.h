@@ -64,7 +64,7 @@ class LockableFeature;
         
 class ThirdPartyInApplicationPurchaseInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool isPurchased(LockableFeature* lockableFeature) = 0;
 

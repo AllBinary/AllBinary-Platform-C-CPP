@@ -2,7 +2,9 @@
 #include "org/allbinary/game/input/NoPlayerGameInput.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
 #include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
 
 
 static NoPlayerGameInput* NoPlayerGameInput_SINGLETON;

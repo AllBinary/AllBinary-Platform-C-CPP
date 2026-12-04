@@ -29,9 +29,13 @@ typedef struct ResourceAnimationInterfaceFactoryInterface ResourceAnimationInter
 typedef struct GameFeatureControlledInterface GameFeatureControlledInterface;
 typedef struct RectangleResourceFactoryInterface RectangleResourceFactoryInterface;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/configuration/feature/GameFeatureControlledInterface.h"
 #include "org/allbinary/game/resource/RectangleResourceFactoryInterface.h"
 #include "org/allbinary/animation/resource/ResourceAnimationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FeatureResourceAnimationInterfaceFactoryInterface FeatureResourceAnimationInterfaceFactoryInterface;
 struct FeatureResourceAnimationInterfaceFactoryInterface {
@@ -52,8 +56,19 @@ static inline ABHashtable* FeatureResourceAnimationInterfaceFactoryInterface_get
 #define FeatureResourceAnimationInterfaceFactoryInterface_isLoadingLevel GameFeatureControlledInterface_isLoadingLevel
 
 
+#endif // ORG_ALLBINARY_ANIMATION_RESOURCE_FEATURERESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_RESOURCE_FEATURERESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_RESOURCE_FEATURERESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/configuration/feature/GameFeatureControlledInterface.h"
+#include "org/allbinary/game/resource/RectangleResourceFactoryInterface.h"
+#include "org/allbinary/animation/resource/ResourceAnimationInterfaceFactoryInterface.h"
+
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_RESOURCE_FEATURERESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H
+#endif // ORG_ALLBINARY_ANIMATION_RESOURCE_FEATURERESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

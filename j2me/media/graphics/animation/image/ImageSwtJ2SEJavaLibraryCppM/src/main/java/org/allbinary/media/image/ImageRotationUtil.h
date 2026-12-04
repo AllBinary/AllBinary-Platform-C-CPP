@@ -72,6 +72,11 @@ class ImageSwtRotationUtil;
 #else
 class SwtOpenGLESImageBridge;
 #endif
+#if !__has_include("org/allbinary/media/image/EclipseImage.h") && __has_include("EclipseImage.h")
+#include "EclipseImage.h"
+#else
+class EclipseImage;
+#endif
 
                                 
         #pragma pop_macro("JAVA_COMPLETE_TYPES")
@@ -79,7 +84,7 @@ class SwtOpenGLESImageBridge;
         
 class ImageRotationUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageRotationUtil* instance_owner();
     private: static ImageRotationUtil* instance;
@@ -135,6 +140,9 @@ private: ImageRotationUtil();
 #endif
 #if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
+#endif
+#if __has_include("org/allbinary/media/image/EclipseImage.h")
+#include "org/allbinary/media/image/EclipseImage.h"
 #endif
 
         #endif

@@ -8,7 +8,9 @@
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

@@ -64,7 +64,7 @@ class AllBinaryMidlet;
         
 class MidletCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setMidlet(MIDlet* midlet) = 0;
 

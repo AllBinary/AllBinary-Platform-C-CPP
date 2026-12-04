@@ -76,7 +76,7 @@ class CompleteMotionGestureListenerInterface;
         
 class MotionGestureReceiveInterfaceFactory
             : public virtual Object
-         {
+             {
 
     public: static CompleteMotionGestureListenerInterface* getInstance();
 

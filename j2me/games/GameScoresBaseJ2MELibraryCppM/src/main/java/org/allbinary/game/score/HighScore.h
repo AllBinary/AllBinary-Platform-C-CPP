@@ -70,7 +70,7 @@ class CommonSeps;
         
 class HighScore
             : public virtual Object
-         {
+             {
 
     private: int32_t id;
 

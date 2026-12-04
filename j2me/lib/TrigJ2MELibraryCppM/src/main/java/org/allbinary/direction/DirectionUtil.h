@@ -73,7 +73,7 @@ class Direction;
         
 class DirectionUtil
             : public virtual Object
-         {
+             {
 
     private: static DirectionUtil* instance_owner();
     private: static DirectionUtil* instance;

@@ -60,7 +60,7 @@ class GL10;
         
 class OpenGLESImageProcessor
             : public virtual Object
-         {
+             {
 
     private: static OpenGLESImageProcessor* instance_owner();
     private: static OpenGLESImageProcessor* instance;

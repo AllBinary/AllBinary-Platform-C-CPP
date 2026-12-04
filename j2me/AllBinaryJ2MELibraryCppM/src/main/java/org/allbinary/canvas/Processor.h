@@ -61,7 +61,7 @@
         
 class Processor
             : public virtual Object
-         {
+             {
 
     private: static Processor* SINGLETON_owner();
     private: static Processor* SINGLETON;

@@ -209,7 +209,7 @@ this->associatedAdvancedRTSGameLayer->waypointLogHelperP->onWaypointEvent(this->
             
     auto UnitWaypointBehavior::addWaypointFromBuilding(AdvancedRTSGameLayer* advancedRTSGameLayer) -> void{
 
-                        if(advancedRTSGameLayer == PrimaryWaypointHelper::getInstance()->getWaypointLayer() || advancedRTSGameLayer->getParentLayer() == this->associatedAdvancedRTSGameLayer->getParentLayer())
+                        if((dynamic_cast<const void*>(advancedRTSGameLayer) == dynamic_cast<const void*>(PrimaryWaypointHelper::getInstance()->getWaypointLayer())) || advancedRTSGameLayer->getParentLayer() == this->associatedAdvancedRTSGameLayer->getParentLayer())
                         
                                     {
                                     
@@ -449,7 +449,7 @@ this->associatedAdvancedRTSGameLayer->setClosestGeographicMapCellHistory(pathsLi
 this->associatedAdvancedRTSGameLayer->waypointLogHelperP->needToMove(this->associatedAdvancedRTSGameLayer, this);
     
 
-                        if(this->isTrackingWaypoint() || this->sensorAction == SensorActionFactory::getInstance()->EVADE || (this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer::getNullInstance() && this->getCurrentTargetDistance() >= this->longWeaponRange +this->currentTargetLayerInterfaceP->getHalfHeight()))
+                        if(this->isTrackingWaypoint() || this->sensorAction == SensorActionFactory::getInstance()->EVADE || ((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())) && this->getCurrentTargetDistance() >= this->longWeaponRange +this->currentTargetLayerInterfaceP->getHalfHeight()))
                         
                                     {
                                     this->repeatedToLong->setStartTimeTNT();
@@ -503,7 +503,7 @@ stringBuffer->append(" getCurrentTargetLayerInterface: ");
 stringBuffer->append(StringUtil::getInstance()->toString(this->currentTargetLayerInterfaceP));
     
 
-                        if(this->currentTargetLayerInterfaceP != CollidableDestroyableDamageableLayer::getNullInstance())
+                        if((dynamic_cast<const void*>(this->currentTargetLayerInterfaceP) != dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     stringBuffer->append(" Target Range: ");

@@ -57,7 +57,7 @@
         
 class AnimationListenerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void onPlatformAnimationStart() = 0;
 

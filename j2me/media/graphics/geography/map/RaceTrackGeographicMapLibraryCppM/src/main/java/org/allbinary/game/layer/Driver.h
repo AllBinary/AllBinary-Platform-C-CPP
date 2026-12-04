@@ -67,7 +67,7 @@ class Aggression;
         
 class Driver
             : public virtual Object
-         {
+             {
 
     private: static Driver* NULL_DRIVER_owner();
     public: static Driver* NULL_DRIVER;

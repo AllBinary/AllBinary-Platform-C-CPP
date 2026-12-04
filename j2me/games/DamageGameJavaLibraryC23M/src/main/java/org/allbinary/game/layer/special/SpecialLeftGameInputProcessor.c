@@ -2,8 +2,12 @@
 #include "org/allbinary/game/layer/special/SpecialLeftGameInputProcessor.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInputProcessor.h")
 #include "org/allbinary/game/layer/special/SpecialGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
 
 
 

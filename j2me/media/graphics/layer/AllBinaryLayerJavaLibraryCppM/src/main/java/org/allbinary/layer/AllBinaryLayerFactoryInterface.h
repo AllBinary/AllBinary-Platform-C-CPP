@@ -64,7 +64,7 @@ class AllBinaryLayer;
         
 class AllBinaryLayerFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

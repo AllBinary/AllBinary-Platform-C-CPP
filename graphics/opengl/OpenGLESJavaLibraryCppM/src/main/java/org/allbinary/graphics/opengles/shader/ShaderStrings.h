@@ -59,7 +59,7 @@
         
 class ShaderStrings
             : public virtual Object
-         {
+             {
 
     private: static ShaderStrings* instance_owner();
     private: static ShaderStrings* instance;

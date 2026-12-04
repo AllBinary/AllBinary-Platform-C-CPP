@@ -60,7 +60,7 @@ class Canvas;
         
 class GameKeyUtil
             : public virtual Object
-         {
+             {
 
     private: static GameKeyUtil* instance_owner();
     private: static GameKeyUtil* instance;

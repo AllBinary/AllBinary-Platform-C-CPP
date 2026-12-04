@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/OnlyTouchButtonRecognizer.h"
 #include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
+#if __has_include("org/allbinary/input/motion/MotionRecognizer.h")
 #include "org/allbinary/input/motion/MotionRecognizer.h"
+#endif
 
 
 

@@ -3,8 +3,12 @@
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

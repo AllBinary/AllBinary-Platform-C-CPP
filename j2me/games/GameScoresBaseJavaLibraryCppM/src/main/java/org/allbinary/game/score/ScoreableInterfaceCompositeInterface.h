@@ -62,7 +62,7 @@ class Scoreable;
         
 class ScoreableInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Scoreable* getScoreableInterface() = 0;
 

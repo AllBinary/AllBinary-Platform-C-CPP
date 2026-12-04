@@ -58,7 +58,7 @@ class JsConstructor;
         
 class StringMaker
             : public virtual Object
-         {
+             {
 
     private: std::vector<char> charArray;
 

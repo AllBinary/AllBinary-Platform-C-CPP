@@ -69,7 +69,7 @@ class DebugInterface;
         
 class DebugFactory
             : public virtual Object
-         {
+             {
 
     public: static DebugInterface* getInstance();
 

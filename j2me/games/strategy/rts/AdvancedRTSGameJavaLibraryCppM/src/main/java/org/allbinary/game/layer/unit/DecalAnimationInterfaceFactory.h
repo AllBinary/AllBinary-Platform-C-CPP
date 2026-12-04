@@ -67,7 +67,7 @@ class BasicColorFactory;
         
 class DecalAnimationInterfaceFactory
             : public virtual Object
-         {
+             {
 
     private: static DecalAnimationInterfaceFactory* instance_owner();
     private: static DecalAnimationInterfaceFactory* instance;

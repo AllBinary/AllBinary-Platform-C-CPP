@@ -30,6 +30,10 @@ typedef struct Features Features;
 typedef struct GameFeatureChoiceGroups GameFeatureChoiceGroups;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLOptions OpenGLOptions;
 struct OpenGLOptions {
@@ -47,5 +51,13 @@ void OpenGLOptions_staticInit(void);
 void OpenGLOptions_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLOPTIONS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLOPTIONS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLOPTIONS_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLOPTIONS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -73,7 +73,7 @@ class CommandFormInputProcessor;
         
 class CommandRunnable
             : public virtual Object
-        , public virtual Runnable {
+            , public virtual Runnable {
 
     /*protected*/ public: LogUtil* logUtil;
 

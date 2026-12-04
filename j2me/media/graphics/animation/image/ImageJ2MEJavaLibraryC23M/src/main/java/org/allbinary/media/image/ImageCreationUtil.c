@@ -11,11 +11,17 @@
 #if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"
 #endif
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#endif
 #if __has_include("org/allbinary/media/image/ImageCache.h")
 #include "org/allbinary/media/image/ImageCache.h"
 #endif
 #if __has_include("javax/microedition/lcdui/ImageCache.h")
 #include "javax/microedition/lcdui/ImageCache.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
 #endif
 #if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"

@@ -60,7 +60,7 @@ class BasicArrayList;
         
 class GameInputProcessorInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

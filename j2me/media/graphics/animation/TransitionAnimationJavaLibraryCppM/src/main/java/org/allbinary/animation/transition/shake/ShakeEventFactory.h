@@ -64,7 +64,7 @@ class ShakeEvent;
         
 class ShakeEventFactory
             : public virtual Object
-         {
+             {
 
     private: static ShakeEventFactory* instance_owner();
     private: static ShakeEventFactory* instance;

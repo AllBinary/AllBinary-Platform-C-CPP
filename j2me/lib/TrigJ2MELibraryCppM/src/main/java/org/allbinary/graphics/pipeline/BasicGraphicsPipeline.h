@@ -67,7 +67,7 @@ class BasicArrayListD;
         
 class BasicGraphicsPipeline
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: BasicArrayList* pointBasicArrayList;
 

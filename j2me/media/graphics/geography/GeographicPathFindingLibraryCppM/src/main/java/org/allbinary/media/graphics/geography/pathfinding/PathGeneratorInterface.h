@@ -67,7 +67,7 @@ class PathFindingInfo;
         
 class PathGeneratorInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

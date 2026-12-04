@@ -72,7 +72,7 @@ class RatioProcessor;
         //OpenGLNone
 class SWTJOGLProcessor
             : public virtual Object
-        , public virtual Runnable {
+            , public virtual Runnable {
 
     private: static SWTJOGLProcessor* instance_owner();
     private: static SWTJOGLProcessor* instance;

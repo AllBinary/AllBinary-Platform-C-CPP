@@ -59,7 +59,7 @@ class ScrollSelectionForm;
         
 class RTSLayerFormFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual ScrollSelectionForm* getInstance(RTSLayer* rtsLayer) = 0;
 

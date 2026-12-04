@@ -3,8 +3,12 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/apache/xmlrpc/XmlRpcHandler.h")
 #include "org/apache/xmlrpc/XmlRpcHandler.h"
+#endif
+#if __has_include("org/apache/xmlrpc/XmlRpcException.h")
 #include "org/apache/xmlrpc/XmlRpcException.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

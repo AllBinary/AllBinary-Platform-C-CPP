@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/ResizableEmptyListener.h"
+#if __has_include("org/allbinary/graphics/ResizableListenerInterface.h")
 #include "org/allbinary/graphics/ResizableListenerInterface.h"
+#endif
 
 
 

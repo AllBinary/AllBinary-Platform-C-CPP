@@ -33,7 +33,11 @@ typedef struct RotationAnimation RotationAnimation;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct AngleInfo AngleInfo;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/RotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HackRotationSpriteIndexedAnimation HackRotationSpriteIndexedAnimation;
 struct HackRotationSpriteIndexedAnimation {
@@ -65,9 +69,10 @@ void HackRotationSpriteIndexedAnimation_setFrame(HackRotationSpriteIndexedAnimat
 
 int32_t HackRotationSpriteIndexedAnimation_getFrame(HackRotationSpriteIndexedAnimation* this);
 
-void HackRotationSpriteIndexedAnimation_setSequence(HackRotationSpriteIndexedAnimation* this, int32_t* sequence);
+void (HackRotationSpriteIndexedAnimation_setSequence)(HackRotationSpriteIndexedAnimation* this, int32_t* sequence);
 
 int32_t* HackRotationSpriteIndexedAnimation_getSequence(HackRotationSpriteIndexedAnimation* this);
+#define HackRotationSpriteIndexedAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (HackRotationSpriteIndexedAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define HackRotationSpriteIndexedAnimation_new4 HackRotationSpriteIndexedAnimation_new
 #define HackRotationSpriteIndexedAnimation_init4 HackRotationSpriteIndexedAnimation_init
 #ifndef HackRotationSpriteIndexedAnimation_nextRotationX
@@ -180,6 +185,14 @@ void HackRotationSpriteIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HackRotationSpriteIndexedAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_HACKROTATIONSPRITEINDEXEDANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_HACKROTATIONSPRITEINDEXEDANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_HACKROTATIONSPRITEINDEXEDANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/RotationAnimation.h"
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
@@ -188,4 +201,5 @@ void HackRotationSpriteIndexedAnimation_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_HACKROTATIONSPRITEINDEXEDANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_HACKROTATIONSPRITEINDEXEDANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

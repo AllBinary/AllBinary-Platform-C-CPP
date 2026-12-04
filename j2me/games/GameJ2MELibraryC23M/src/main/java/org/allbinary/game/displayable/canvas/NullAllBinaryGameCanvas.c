@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Command.h"
 #include "javax/microedition/lcdui/CommandListener.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
+#endif
 
 
 NullAllBinaryGameCanvas* NullAllBinaryGameCanvas_NULL_ALLBINARY_GAME_CANVAS;

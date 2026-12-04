@@ -68,7 +68,7 @@ class AllBinaryGameCanvas;
         
 class BaseMenuBehavior
             : public virtual Object
-         {
+             {
 
     private: static BaseMenuBehavior* instance_owner();
     private: static BaseMenuBehavior* instance;

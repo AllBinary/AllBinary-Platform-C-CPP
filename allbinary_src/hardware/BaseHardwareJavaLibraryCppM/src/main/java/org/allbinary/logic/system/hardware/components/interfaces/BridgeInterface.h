@@ -57,7 +57,7 @@
         
 class BridgeInterface
             : public virtual Object
-         {
+             {
 
 };
 

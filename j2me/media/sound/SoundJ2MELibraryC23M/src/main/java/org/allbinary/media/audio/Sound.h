@@ -30,8 +30,12 @@ typedef struct NoPlayer NoPlayer;
 typedef struct Player Player;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Runnable.h"
 #include "org/allbinary/media/audio/SoundInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Sound Sound;
 struct Sound {
@@ -64,12 +68,22 @@ void Sound_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Sound_register(void);
 
-#if __has_include("javax/microedition/media/Player.h")
-#include "javax/microedition/media/Player.h"
-#endif
-
-#if __has_include("javax/microedition/media/Player.h")
-#include "javax/microedition/media/Player.h"
-#endif
 
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_SOUND_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_SOUND_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_SOUND_H_AFTER_STRUCT
+
+#include "java/lang/Runnable.h"
+#include "org/allbinary/media/audio/SoundInterface.h"
+
+#if __has_include("javax/microedition/media/Player.h")
+#include "javax/microedition/media/Player.h"
+#endif
+
+#if __has_include("javax/microedition/media/Player.h")
+#include "javax/microedition/media/Player.h"
+#endif
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_SOUND_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

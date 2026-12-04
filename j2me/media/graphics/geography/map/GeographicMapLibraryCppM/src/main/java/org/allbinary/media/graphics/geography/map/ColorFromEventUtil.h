@@ -72,7 +72,7 @@ class BasicGeographicMap;
         
 class ColorFromEventUtil
             : public virtual Object
-         {
+             {
 
     private: static ColorFromEventUtil* instance_owner();
     private: static ColorFromEventUtil* instance;

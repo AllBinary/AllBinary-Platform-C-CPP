@@ -61,7 +61,7 @@ class BasicDecimal;
         
 class MovementInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void init(BasicDecimal* speedBasicDecimal, int32_t angle, int32_t otherAngle) = 0;
 

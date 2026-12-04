@@ -57,7 +57,7 @@
         
 class EthernetInterface
             : public virtual Object
-         {
+             {
 
 };
 

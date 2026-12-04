@@ -46,7 +46,7 @@ class CustomGPoint;
         
 class AnalogLocationInput
             : public virtual Object
-         {
+             {
 
     private: static AnalogLocationInput* NULL_ANALOG_LOCATION_INPUT_owner();
     public: static AnalogLocationInput* NULL_ANALOG_LOCATION_INPUT;

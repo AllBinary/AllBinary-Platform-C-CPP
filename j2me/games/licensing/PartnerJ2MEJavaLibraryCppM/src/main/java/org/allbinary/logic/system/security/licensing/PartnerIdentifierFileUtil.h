@@ -69,7 +69,7 @@ class CommonStrings;
         
 class PartnerIdentifierFileUtil
             : public virtual Object
-         {
+             {
 
     private: static PartnerIdentifierFileUtil* instance_owner();
     private: static PartnerIdentifierFileUtil* instance;

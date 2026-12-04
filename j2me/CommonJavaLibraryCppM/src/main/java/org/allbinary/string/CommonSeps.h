@@ -63,7 +63,7 @@ class JsProperty;
         
 class CommonSeps
             : public virtual Object
-         {
+             {
 
     private: static CommonSeps* instance_owner();
     private: static CommonSeps* instance;

@@ -32,7 +32,11 @@ typedef struct RecordStore RecordStore;
 typedef struct RecordStoreException RecordStoreException;
 typedef struct RecordStoreNotOpenException RecordStoreNotOpenException;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/System.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //J2ME
 typedef struct TsUtil TsUtil;
@@ -75,5 +79,14 @@ void TsUtil_staticInit(void);
 void TsUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_TSUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_TSUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_TSUTIL_H_AFTER_STRUCT
+
+#include "java/lang/System.h"
+
+
+
+#endif // ORG_ALLBINARY_TSUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

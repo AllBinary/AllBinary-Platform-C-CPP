@@ -4,7 +4,9 @@
 #include "org/allbinary/game/combat/damage/DamageUtil.h"
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
+#if __has_include("org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h")
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
+#endif
 
 
 

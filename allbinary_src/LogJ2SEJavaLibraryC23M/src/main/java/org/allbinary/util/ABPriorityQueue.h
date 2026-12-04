@@ -25,7 +25,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/PriorityQueue.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABPriorityQueue ABPriorityQueue;
 struct ABPriorityQueue {
@@ -149,5 +153,14 @@ void ABPriorityQueue_staticInit(void);
 void ABPriorityQueue_register(void);
 
 
-
 #endif // ORG_ALLBINARY_UTIL_ABPRIORITYQUEUE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_UTIL_ABPRIORITYQUEUE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_UTIL_ABPRIORITYQUEUE_H_AFTER_STRUCT
+
+#include "java/util/PriorityQueue.h"
+
+
+
+#endif // ORG_ALLBINARY_UTIL_ABPRIORITYQUEUE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -30,6 +30,10 @@ typedef struct GenericOperatingSystem GenericOperatingSystem;
 typedef struct OperatingSystems OperatingSystems;
 typedef struct LinuxHardware LinuxHardware;
 typedef struct WindowsHardware WindowsHardware;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HardwareFactory HardwareFactory;
 struct HardwareFactory {
@@ -53,5 +57,13 @@ void HardwareFactory_staticInit(void);
 void HardwareFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

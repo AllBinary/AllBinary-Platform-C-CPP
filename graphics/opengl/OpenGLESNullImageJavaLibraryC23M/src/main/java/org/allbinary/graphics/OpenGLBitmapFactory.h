@@ -17,9 +17,13 @@ typedef struct Image Image;
 typedef struct NullUtil NullUtil;
 typedef struct PlatformBitmapBase PlatformBitmapBase;
 typedef struct PlatformBitmapBaseFactory PlatformBitmapBaseFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/IOException.h"
 #include "java/io/InputStream.h"
 #include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLBitmapFactory OpenGLBitmapFactory;
 struct OpenGLBitmapFactory {
@@ -44,6 +48,16 @@ void OpenGLBitmapFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OpenGLBitmapFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPFACTORY_H_AFTER_STRUCT
+
+#include "java/io/IOException.h"
+#include "java/io/InputStream.h"
+#include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
+
 #if __has_include("org/allbinary/graphics/OpenGLBitmapConfig.h")
 #include "org/allbinary/graphics/OpenGLBitmapConfig.h"
 #endif
@@ -52,4 +66,5 @@ void OpenGLBitmapFactory_register(void);
 #include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
 #endif
 
-#endif // ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPFACTORY_H
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLBITMAPFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

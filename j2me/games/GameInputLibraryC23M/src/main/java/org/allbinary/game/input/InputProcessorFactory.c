@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/InputProcessorFactory.h"
+#if __has_include("org/allbinary/game/input/InputProcessor.h")
 #include "org/allbinary/game/input/InputProcessor.h"
+#endif
 
 
 static InputProcessorFactory* InputProcessorFactory_instance;

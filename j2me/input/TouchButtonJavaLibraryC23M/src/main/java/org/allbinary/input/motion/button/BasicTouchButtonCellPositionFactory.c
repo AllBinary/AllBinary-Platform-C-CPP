@@ -4,7 +4,9 @@
 #include "org/allbinary/graphics/CellPositionFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#endif
 
 
 

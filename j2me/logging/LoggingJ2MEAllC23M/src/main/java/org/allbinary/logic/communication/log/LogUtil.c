@@ -4,8 +4,12 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/communication/log/LogFormatUtil.h")
 #include "org/allbinary/logic/communication/log/LogFormatUtil.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/Log.h")
 #include "org/allbinary/logic/communication/log/Log.h"
+#endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/button/TouchButtonStartResource.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonResource.h"
+#endif
 
 
 static TouchButtonResource* TouchButtonStartResource_instance;

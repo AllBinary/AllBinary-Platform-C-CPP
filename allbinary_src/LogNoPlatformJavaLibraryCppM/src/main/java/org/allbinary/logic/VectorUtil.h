@@ -60,7 +60,7 @@
         
 class VectorUtil
             : public virtual Object
-         {
+             {
 
     private: static VectorUtil* instance_owner();
     private: static VectorUtil* instance;

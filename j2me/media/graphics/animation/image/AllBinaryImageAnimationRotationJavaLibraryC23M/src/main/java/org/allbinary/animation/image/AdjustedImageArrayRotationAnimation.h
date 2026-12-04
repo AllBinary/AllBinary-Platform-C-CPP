@@ -31,7 +31,11 @@ typedef struct Graphics Graphics;
 typedef struct Image Image;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct AngleInfo AngleInfo;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/ImageArrayRotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //TWB - Adjustments should be done in the resource creation and not at the animation level
 typedef struct AdjustedImageArrayRotationAnimation AdjustedImageArrayRotationAnimation;
@@ -231,5 +235,14 @@ void AdjustedImageArrayRotationAnimation_staticInit(void);
 void AdjustedImageArrayRotationAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/ImageArrayRotationAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_ADJUSTEDIMAGEARRAYROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -30,7 +30,11 @@ typedef struct SingleLayerLayerManager SingleLayerLayerManager;
 typedef struct LayerManager LayerManager;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/LayerProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SingleLayerLayerProcessor SingleLayerLayerProcessor;
 struct SingleLayerLayerProcessor {
@@ -60,5 +64,14 @@ void SingleLayerLayerProcessor_staticInit(void);
 void SingleLayerLayerProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LAYER_SINGLELAYERLAYERPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_SINGLELAYERLAYERPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_SINGLELAYERLAYERPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/LayerProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_LAYER_SINGLELAYERLAYERPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

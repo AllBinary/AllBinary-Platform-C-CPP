@@ -28,6 +28,10 @@
 typedef struct AnalogControllerConfigurationEvent AnalogControllerConfigurationEvent;
 typedef struct AnalogControllerConfigurationEventHandler AnalogControllerConfigurationEventHandler;
 typedef struct ScaleFactorFactory ScaleFactorFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AnalogControllerConfigurationFactory AnalogControllerConfigurationFactory;
 struct AnalogControllerConfigurationFactory {
@@ -54,9 +58,17 @@ void AnalogControllerConfigurationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnalogControllerConfigurationFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_ANALOGCONTROLLERCONFIGURATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANDROID_INPUT_MOTION_ANALOGCONTROLLERCONFIGURATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANDROID_INPUT_MOTION_ANALOGCONTROLLERCONFIGURATIONFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h")
 #include "org/allbinary/android/input/motion/event/AnalogControllerConfigurationEvent.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_ANALOGCONTROLLERCONFIGURATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANDROID_INPUT_MOTION_ANALOGCONTROLLERCONFIGURATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

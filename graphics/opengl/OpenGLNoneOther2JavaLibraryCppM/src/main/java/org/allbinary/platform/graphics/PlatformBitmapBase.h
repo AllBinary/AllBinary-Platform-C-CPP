@@ -63,7 +63,7 @@ class BasicColorFactory;
         
 class PlatformBitmapBase
             : public virtual Object
-         {
+             {
 
     private: static PlatformBitmapBase* NULL_PLATFORM_BITMAP_BASE_owner();
     public: static PlatformBitmapBase* NULL_PLATFORM_BITMAP_BASE;

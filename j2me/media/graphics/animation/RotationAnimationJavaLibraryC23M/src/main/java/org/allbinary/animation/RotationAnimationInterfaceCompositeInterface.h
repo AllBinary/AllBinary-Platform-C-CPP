@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct IndexedAnimationInterfaceCompositeInterface IndexedAnimationInterfaceCompositeInterface;
 typedef struct RotationAnimation RotationAnimation;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimationInterfaceCompositeInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RotationAnimationInterfaceCompositeInterface RotationAnimationInterfaceCompositeInterface;
 struct RotationAnimationInterfaceCompositeInterface {
@@ -47,5 +51,14 @@ static inline void RotationAnimationInterfaceCompositeInterface_setFrame(void* t
 }
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACECOMPOSITEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACECOMPOSITEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACECOMPOSITEINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimationInterfaceCompositeInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACECOMPOSITEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

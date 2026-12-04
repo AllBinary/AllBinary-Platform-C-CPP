@@ -14,8 +14,12 @@
 #include "org/allbinary/logic/math/J2SEMath.h"
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h")
 #include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/MotionGestureInput.h")
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
+#endif
 #if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"
 #endif

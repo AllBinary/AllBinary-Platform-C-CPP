@@ -6,7 +6,9 @@
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/animation/compound/CompoundAnimationInterface.h")
 #include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+#endif
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -117,7 +119,7 @@ void CompoundIndexedAnimation_previousFrame(CompoundIndexedAnimation* this) {
 }
 
 
-void CompoundIndexedAnimation_setSequence(CompoundIndexedAnimation* this, int32_t* sequence) {
+void (CompoundIndexedAnimation_setSequence)(CompoundIndexedAnimation* this, int32_t* sequence) {
 }
 
 

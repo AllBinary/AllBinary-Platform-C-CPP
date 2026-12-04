@@ -13,7 +13,11 @@
 #include "allbinary_java.h"
 typedef struct AdConfiguration AdConfiguration;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/business/advertisement/AdConfiguration.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AppNameLicensingAdConfiguration AppNameLicensingAdConfiguration;
 struct AppNameLicensingAdConfiguration {
@@ -50,5 +54,14 @@ void AppNameLicensingAdConfiguration_staticInit(void);
 void AppNameLicensingAdConfiguration_register(void);
 
 
-
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_APPNAMELICENSINGADCONFIGURATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_APPNAMELICENSINGADCONFIGURATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_APPNAMELICENSINGADCONFIGURATION_H_AFTER_STRUCT
+
+#include "org/allbinary/business/advertisement/AdConfiguration.h"
+
+
+
+#endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_APPNAMELICENSINGADCONFIGURATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

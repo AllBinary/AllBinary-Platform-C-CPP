@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListener.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#endif
 
 
 

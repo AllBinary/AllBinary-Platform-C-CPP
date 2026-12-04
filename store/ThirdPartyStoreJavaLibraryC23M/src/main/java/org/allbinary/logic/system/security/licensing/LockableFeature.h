@@ -25,6 +25,10 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LockableFeature LockableFeature;
 struct LockableFeature {
@@ -45,5 +49,13 @@ void LockableFeature_staticInit(void);
 void LockableFeature_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_LOCKABLEFEATURE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_LOCKABLEFEATURE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_LOCKABLEFEATURE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_LOCKABLEFEATURE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

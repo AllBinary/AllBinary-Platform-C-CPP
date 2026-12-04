@@ -18,6 +18,9 @@
 #if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
 #include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
 #endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
 
 
 

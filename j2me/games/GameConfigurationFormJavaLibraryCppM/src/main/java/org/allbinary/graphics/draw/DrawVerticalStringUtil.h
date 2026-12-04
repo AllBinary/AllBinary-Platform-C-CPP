@@ -73,7 +73,7 @@ class StringUtil;
         
 class DrawVerticalStringUtil
             : public virtual Object
-         {
+             {
 
     private: static DrawVerticalStringUtil* instance_owner();
     private: static DrawVerticalStringUtil* instance;

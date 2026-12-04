@@ -28,7 +28,11 @@
 typedef struct CollisionHelper CollisionHelper;
 typedef struct CollidableCompositeLayer CollidableCompositeLayer;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/collision/CollisionHelper.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SourceCollisionHelper SourceCollisionHelper;
 struct SourceCollisionHelper {
@@ -55,5 +59,14 @@ void SourceCollisionHelper_staticInit(void);
 void SourceCollisionHelper_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_COLLISION_SOURCECOLLISIONHELPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COLLISION_SOURCECOLLISIONHELPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COLLISION_SOURCECOLLISIONHELPER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/collision/CollisionHelper.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_COLLISION_SOURCECOLLISIONHELPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

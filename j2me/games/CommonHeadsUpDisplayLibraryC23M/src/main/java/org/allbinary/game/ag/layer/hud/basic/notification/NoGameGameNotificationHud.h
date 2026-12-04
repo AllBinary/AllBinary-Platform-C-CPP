@@ -28,7 +28,11 @@
 typedef struct GameNotificationHud GameNotificationHud;
 typedef struct BasicHudFactory BasicHudFactory;
 typedef struct BasicColorFactory BasicColorFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoGameGameNotificationHud NoGameGameNotificationHud;
 struct NoGameGameNotificationHud {
@@ -140,5 +144,14 @@ void NoGameGameNotificationHud_staticInit(void);
 void NoGameGameNotificationHud_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_NOGAMEGAMENOTIFICATIONHUD_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_NOGAMEGAMENOTIFICATIONHUD_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_NOGAMEGAMENOTIFICATIONHUD_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ag/layer/hud/basic/notification/GameNotificationHud.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_NOGAMEGAMENOTIFICATIONHUD_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

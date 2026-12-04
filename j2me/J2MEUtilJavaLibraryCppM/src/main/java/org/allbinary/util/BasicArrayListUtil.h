@@ -85,7 +85,7 @@ class BasicArrayListD;
         
 class BasicArrayListUtil
             : public virtual Object
-         {
+             {
 
     private: static BasicArrayListUtil* instance_owner();
     private: static BasicArrayListUtil* instance;

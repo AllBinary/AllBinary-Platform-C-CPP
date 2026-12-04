@@ -71,7 +71,7 @@ class SelectedRTSLayersPlayerGameInput;
         
 class SelectRTSLayerVisitorFactory
             : public virtual Object
-        , public virtual SelectRTSLayerVisitorFactoryInterface {
+            , public virtual SelectRTSLayerVisitorFactoryInterface {
 
     private: static SelectRTSLayerVisitorFactory* instance_owner();
     private: static SelectRTSLayerVisitorFactory* instance;

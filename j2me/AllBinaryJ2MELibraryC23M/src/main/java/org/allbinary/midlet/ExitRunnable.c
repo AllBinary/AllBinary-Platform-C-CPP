@@ -4,7 +4,9 @@
 #include "org/allbinary/canvas/Processor.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
 #include "org/allbinary/midlet/AllBinaryMidlet.h"
+#endif
 
 
 

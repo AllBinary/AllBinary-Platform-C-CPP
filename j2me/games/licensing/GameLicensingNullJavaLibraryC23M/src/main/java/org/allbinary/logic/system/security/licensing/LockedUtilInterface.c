@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/security/licensing/LockedUtilInterface.h"
+#if __has_include("org/allbinary/logic/system/security/licensing/LockableFeature.h")
 #include "org/allbinary/logic/system/security/licensing/LockableFeature.h"
+#endif
 
 
 

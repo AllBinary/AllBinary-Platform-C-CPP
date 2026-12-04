@@ -64,7 +64,7 @@ class ScaleFactorFactory;
         
 class AnalogControllerConfigurationFactory
             : public virtual Object
-         {
+             {
 
     private: static AnalogControllerConfigurationFactory* instance_owner();
     private: static AnalogControllerConfigurationFactory* instance;

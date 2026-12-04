@@ -7,7 +7,9 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListS.h"
+#if __has_include("org/allbinary/animation/VectorAnimationUtil.h")
 #include "org/allbinary/animation/VectorAnimationUtil.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

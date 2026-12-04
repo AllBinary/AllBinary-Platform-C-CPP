@@ -59,7 +59,7 @@ class CommandListener;
         
 class DisplayableInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void addCommand(Command* cmd) = 0;
 

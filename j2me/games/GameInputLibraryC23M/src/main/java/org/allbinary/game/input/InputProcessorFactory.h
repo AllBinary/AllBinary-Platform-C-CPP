@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct InputProcessor InputProcessor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InputProcessorFactory InputProcessorFactory;
 struct InputProcessorFactory {
@@ -44,9 +48,17 @@ void InputProcessorFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputProcessorFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_INPUTPROCESSORFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_INPUTPROCESSORFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_INPUTPROCESSORFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/game/input/InputProcessor.h")
 #include "org/allbinary/game/input/InputProcessor.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INPUT_INPUTPROCESSORFACTORY_H
+#endif // ORG_ALLBINARY_GAME_INPUT_INPUTPROCESSORFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

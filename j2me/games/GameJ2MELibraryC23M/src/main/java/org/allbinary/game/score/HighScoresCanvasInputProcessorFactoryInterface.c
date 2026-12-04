@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h"
 #include "org/allbinary/game/score/displayable/HighScoresCanvas.h"
+#if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#endif
 
 
 

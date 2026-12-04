@@ -74,7 +74,7 @@ class BasicArrayList;
         //ArkTs does not have this.  So this is for the ArkTs build.
 class EnumerationUtil
             : public virtual Object
-         {
+             {
 
     private: static EnumerationUtil* instance_owner();
     private: static EnumerationUtil* instance;

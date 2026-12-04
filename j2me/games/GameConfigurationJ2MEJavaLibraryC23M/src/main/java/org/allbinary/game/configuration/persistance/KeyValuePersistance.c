@@ -11,10 +11,18 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/HashtableUtil.h"
+#if __has_include("org/allbinary/game/configuration/persistance/BasicPersitance.h")
 #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordStore.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordStore.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordFilter.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordFilter.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordComparator.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordComparator.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

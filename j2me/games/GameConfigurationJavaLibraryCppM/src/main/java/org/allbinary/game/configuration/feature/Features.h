@@ -103,7 +103,7 @@ class MainFeatureFactory;
         
 class Features
             : public virtual Object
-         {
+             {
 
     private: static Object* SINGLETON;
 

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/cache/CachePolicyFactory.h"
+#if __has_include("org/allbinary/logic/util/cache/CachePolicy.h")
 #include "org/allbinary/logic/util/cache/CachePolicy.h"
+#endif
 
 
 static CachePolicyFactory* CachePolicyFactory_instance;

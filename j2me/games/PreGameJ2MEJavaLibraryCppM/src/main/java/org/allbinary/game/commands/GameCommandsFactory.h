@@ -64,7 +64,7 @@ class CommonStrings;
         
 class GameCommandsFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

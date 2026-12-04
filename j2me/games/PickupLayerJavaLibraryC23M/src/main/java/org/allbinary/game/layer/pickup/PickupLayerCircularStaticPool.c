@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/pickup/PickupLayerCircularStaticPool.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickupLayer.h")
 #include "org/allbinary/game/layer/pickup/PickupLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryInterface.h"
+#endif
 
 
 static PickupLayerCircularStaticPool* PickupLayerCircularStaticPool_SINGLETON;

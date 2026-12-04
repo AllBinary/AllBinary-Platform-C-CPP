@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/Intermission.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/game/IntermissionInterface.h")
 #include "org/allbinary/game/IntermissionInterface.h"
+#endif
+#if __has_include("org/allbinary/game/NullIntermissionEnableListener.h")
 #include "org/allbinary/game/NullIntermissionEnableListener.h"
+#endif
+#if __has_include("org/allbinary/game/IntermissionEnableListenerInterface.h")
 #include "org/allbinary/game/IntermissionEnableListenerInterface.h"
+#endif
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"
 #endif

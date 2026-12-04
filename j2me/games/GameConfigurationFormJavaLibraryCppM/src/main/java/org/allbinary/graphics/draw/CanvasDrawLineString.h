@@ -69,7 +69,7 @@ class DrawStringUtil;
         
 class CanvasDrawLineString
             : public virtual Object
-        , public virtual UpdateMyFontInterface {
+            , public virtual UpdateMyFontInterface {
 
     private: static CanvasDrawLineString* NULL_CANVAS_DRAW_LINE_STRING_owner();
     public: static CanvasDrawLineString* NULL_CANVAS_DRAW_LINE_STRING;

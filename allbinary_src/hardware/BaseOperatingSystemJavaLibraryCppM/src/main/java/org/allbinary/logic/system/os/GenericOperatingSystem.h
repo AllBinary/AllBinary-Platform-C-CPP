@@ -70,7 +70,7 @@ class SystemProperties;
         
 class GenericOperatingSystem
             : public virtual Object
-        , public virtual OperatingSystemInterface {
+            , public virtual OperatingSystemInterface {
 
     private: std::string osName;
 

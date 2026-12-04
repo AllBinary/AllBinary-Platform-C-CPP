@@ -29,7 +29,11 @@ typedef struct GameKeyFactory GameKeyFactory;
 typedef struct GamePersistanceStrings GamePersistanceStrings;
 typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct PersistentInputMapping PersistentInputMapping;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NormalJ2MEDefaultGameInputMapping NormalJ2MEDefaultGameInputMapping;
 struct NormalJ2MEDefaultGameInputMapping {
@@ -84,5 +88,14 @@ void NormalJ2MEDefaultGameInputMapping_staticInit(void);
 void NormalJ2MEDefaultGameInputMapping_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEDEFAULTGAMEINPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

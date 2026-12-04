@@ -28,6 +28,10 @@
 typedef struct GenericOperatingSystem GenericOperatingSystem;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
 struct AbeClientInformationInterface {
@@ -107,6 +111,13 @@ static inline const char* AbeClientInformationInterface_toShortString(void* this
 }
 
 
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_ABECLIENTINFORMATIONINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_ABECLIENTINFORMATIONINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_ABECLIENTINFORMATIONINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #endif
@@ -117,4 +128,5 @@ static inline const char* AbeClientInformationInterface_toShortString(void* this
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_ABECLIENTINFORMATIONINTERFACE_H
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_ABECLIENTINFORMATIONINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

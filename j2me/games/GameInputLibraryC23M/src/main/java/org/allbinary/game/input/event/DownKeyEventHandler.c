@@ -2,7 +2,9 @@
 #include "org/allbinary/game/input/event/DownKeyEventHandler.h"
 #include "org/allbinary/game/input/LocalPlayerInputIdFactory.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/input/event/DownKeyEventHandlerBase.h")
 #include "org/allbinary/game/input/event/DownKeyEventHandlerBase.h"
+#endif
 
 
 static DownKeyEventHandler* DownKeyEventHandler_instance;

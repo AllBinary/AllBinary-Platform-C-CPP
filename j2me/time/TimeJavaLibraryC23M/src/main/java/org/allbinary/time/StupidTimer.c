@@ -8,7 +8,9 @@
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/thread/ThreadObjectUtil.h"
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -81,7 +83,7 @@ StupidTimer* StupidTimer_new(void) {
 
 
 static bool StupidTimer_visitBool(StupidTimer* this, Visitor* visitorInterface) {
-        bool result = ((bool) java_unbox_int64(Visitor_visit(visitorInterface, this->nullUtil->NULL_OBJECT)));
+        bool result = ((bool) java_unbox_int64_nullable(Visitor_visit(visitorInterface, this->nullUtil->NULL_OBJECT)));
         bool result2 = Boolean_booleanValue(result);
         return result2;
 }

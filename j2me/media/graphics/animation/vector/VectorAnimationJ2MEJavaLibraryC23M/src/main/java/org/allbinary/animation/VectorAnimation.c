@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimationInterface.h")
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -169,7 +175,7 @@ int32_t VectorAnimation_getSize(VectorAnimation* this) {
 }
 
 
-void VectorAnimation_setSequence(VectorAnimation* this, int32_t* sequence) {
+void (VectorAnimation_setSequence)(VectorAnimation* this, int32_t* sequence) {
 }
 
 

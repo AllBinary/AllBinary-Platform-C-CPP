@@ -69,7 +69,7 @@ class PathFindingLayerInterface;
         
 class RTSLayerLogHelper
             : public virtual Object
-         {
+             {
 
     private: static RTSLayerLogHelper* instance_owner();
     private: static RTSLayerLogHelper* instance;

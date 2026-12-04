@@ -72,7 +72,7 @@ class SpinnerAI;
         
 class SpinnerAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

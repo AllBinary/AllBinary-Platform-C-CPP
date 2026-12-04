@@ -63,7 +63,7 @@ class IntermissionEnableListenerInterface;
         
 class IntermissionInterface
             : public virtual Object
-         {
+             {
 
     public: virtual TimeDelayHelper* getTimeDelayHelper() = 0;
 

@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct BasicAnimationInterfaceFactoryInterface BasicAnimationInterfaceFactoryInterface;
 typedef struct Animation Animation;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ProceduralAnimationInterfaceFactoryInterface ProceduralAnimationInterfaceFactoryInterface;
 struct ProceduralAnimationInterfaceFactoryInterface {
@@ -42,5 +46,14 @@ static inline Animation* ProceduralAnimationInterfaceFactoryInterface_getInstanc
 }
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_PROCEDURALANIMATIONINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_PROCEDURALANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_PROCEDURALANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_PROCEDURALANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

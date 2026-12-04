@@ -62,7 +62,7 @@ class NullUtil;
         
 class WebappClassLoaderInfo
             : public virtual Object
-         {
+             {
 
     private: static Object* classLoader;
 //@Synchronized //TWB - This is not allowed for CPP native. Instead use Coroutine logic instead.

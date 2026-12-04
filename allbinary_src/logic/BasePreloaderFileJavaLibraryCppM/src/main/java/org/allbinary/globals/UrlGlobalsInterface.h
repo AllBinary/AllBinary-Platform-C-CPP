@@ -62,7 +62,7 @@ class StringUtil;
         
 class UrlGlobalsInterface
             : public virtual Object
-         {
+             {
 
 
             

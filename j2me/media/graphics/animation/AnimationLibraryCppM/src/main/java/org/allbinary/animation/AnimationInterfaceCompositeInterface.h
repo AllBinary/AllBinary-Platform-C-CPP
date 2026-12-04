@@ -62,7 +62,7 @@ class Animation;
         
 class AnimationInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Animation* getAnimationInterface() = 0;
 

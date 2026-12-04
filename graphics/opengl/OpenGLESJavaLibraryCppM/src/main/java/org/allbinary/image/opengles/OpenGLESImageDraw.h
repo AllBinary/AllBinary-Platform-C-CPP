@@ -60,7 +60,7 @@ class GL10;
         
 class OpenGLESImageDraw
             : public virtual Object
-         {
+             {
 
     private: static OpenGLESImageDraw* instance_owner();
     private: static OpenGLESImageDraw* instance;

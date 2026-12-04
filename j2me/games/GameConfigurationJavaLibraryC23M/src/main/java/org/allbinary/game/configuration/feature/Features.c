@@ -12,12 +12,24 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
 #include "org/allbinary/game/configuration/feature/Feature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/InputFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/InputFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/SensorFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/SensorFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/TouchFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/TouchFeatureFactory.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/MainFeatureFactory.h")
 #include "org/allbinary/game/configuration/feature/MainFeatureFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

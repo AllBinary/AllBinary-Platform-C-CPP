@@ -92,7 +92,7 @@ this->toggle(false, this->LIST);
 
     auto TouchButtonFactory::toggle(bool save, BasicArrayList* list) -> void{
 
-                        if(list != BasicArrayListUtil::getInstance()->getImmutableInstance())
+                        if((dynamic_cast<const void*>(list) != dynamic_cast<const void*>(BasicArrayListUtil::getInstance()->getImmutableInstance())))
                         
                                     {
                                     this->savedList= list;

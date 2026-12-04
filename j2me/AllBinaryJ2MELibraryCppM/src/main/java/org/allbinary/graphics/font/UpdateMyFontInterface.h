@@ -58,7 +58,7 @@ class Graphics;
         
 class UpdateMyFontInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void updateMeasurement(Graphics* graphics) = 0;
 

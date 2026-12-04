@@ -5,8 +5,12 @@
 #include "javax/microedition/lcdui/Font.h"
 #include "org/allbinary/graphics/font/FontDebugBase.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/device/GraphicsInterface.h")
 #include "org/allbinary/device/GraphicsInterface.h"
+#endif
+#if __has_include("org/allbinary/device/NullGL10.h")
 #include "org/allbinary/device/NullGL10.h"
+#endif
 
 
 

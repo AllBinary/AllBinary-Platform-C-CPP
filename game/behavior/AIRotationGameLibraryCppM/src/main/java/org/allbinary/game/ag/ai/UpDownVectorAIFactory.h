@@ -71,7 +71,7 @@ class UpDownVectorAI;
         
 class UpDownVectorAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

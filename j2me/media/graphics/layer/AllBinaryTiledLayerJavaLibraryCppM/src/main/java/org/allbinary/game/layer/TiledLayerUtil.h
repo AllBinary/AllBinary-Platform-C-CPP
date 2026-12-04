@@ -64,7 +64,7 @@ class AllBinaryTiledLayer;
         
 class TiledLayerUtil
             : public virtual Object
-         {
+             {
 
     private: static TiledLayerUtil* instance_owner();
     private: static TiledLayerUtil* instance;

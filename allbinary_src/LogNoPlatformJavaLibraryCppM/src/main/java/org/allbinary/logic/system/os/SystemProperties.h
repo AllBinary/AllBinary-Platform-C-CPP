@@ -61,7 +61,7 @@
         //NoPlatform
 class SystemProperties
             : public virtual Object
-         {
+             {
 
     private: static inline SystemProperties* instance;
 

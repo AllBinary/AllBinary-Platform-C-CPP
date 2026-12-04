@@ -78,7 +78,7 @@ class GeographicMapCellPosition;
         
 class MultiGeographicMapBehavior
             : public virtual Object
-         {
+             {
 
 
             

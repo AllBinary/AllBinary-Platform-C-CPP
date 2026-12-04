@@ -77,7 +77,7 @@ class FileStreamFactory;
         
 class DataOutputStreamFactory
             : public virtual Object
-         {
+             {
 
     private: static DataOutputStreamFactory* instance_owner();
     private: static DataOutputStreamFactory* instance;

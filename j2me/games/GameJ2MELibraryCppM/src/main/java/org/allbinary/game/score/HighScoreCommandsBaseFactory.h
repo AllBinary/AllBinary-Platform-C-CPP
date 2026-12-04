@@ -66,7 +66,7 @@ class LogUtil;
         
 class HighScoreCommandsBaseFactory
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

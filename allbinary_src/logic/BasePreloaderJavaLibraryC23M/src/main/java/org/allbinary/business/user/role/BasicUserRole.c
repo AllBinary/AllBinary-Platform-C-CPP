@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/business/user/role/BasicUserRole.h"
+#if __has_include("org/allbinary/business/user/role/BasicUserRoles.h")
 #include "org/allbinary/business/user/role/BasicUserRoles.h"
+#endif
 
 
 

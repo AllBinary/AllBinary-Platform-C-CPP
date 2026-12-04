@@ -13,9 +13,15 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/HashtableUtil.h"
+#if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/Feature.h")
 #include "org/allbinary/game/configuration/feature/Feature.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureUtil.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

@@ -2,7 +2,9 @@
 #include "org/allbinary/math/RectangleCollisionPointUtil.h"
 #include "org/allbinary/graphics/GPoint.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/math/RectangleCollisionUtil.h")
 #include "org/allbinary/math/RectangleCollisionUtil.h"
+#endif
 
 
 

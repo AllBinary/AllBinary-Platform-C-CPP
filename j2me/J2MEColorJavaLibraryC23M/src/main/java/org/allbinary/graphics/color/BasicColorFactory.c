@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/BasicColorUtil.h")
 #include "org/allbinary/graphics/color/BasicColorUtil.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

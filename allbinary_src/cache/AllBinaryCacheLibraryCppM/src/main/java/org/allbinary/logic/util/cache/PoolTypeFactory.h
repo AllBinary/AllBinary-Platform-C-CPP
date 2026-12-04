@@ -55,7 +55,7 @@ class CacheTypeFactory;
         
 class PoolTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static PoolTypeFactory* instance_owner();
     private: static PoolTypeFactory* instance;

@@ -9,7 +9,9 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/math/AngleFactory.h"
+#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif

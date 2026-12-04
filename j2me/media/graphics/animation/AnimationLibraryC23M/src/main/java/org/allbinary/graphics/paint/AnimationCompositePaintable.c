@@ -2,7 +2,9 @@
 #include "org/allbinary/graphics/paint/AnimationCompositePaintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/animation/Animation.h"
+#if __has_include("org/allbinary/graphics/paint/InitUpdatePaintable.h")
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+#endif
 
 
 

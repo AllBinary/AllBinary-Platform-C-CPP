@@ -109,7 +109,7 @@ SystemHardwareFactory::SystemHardwareFactory() : logUtil(LogUtil::getInstance())
 
         try {
             
-                        if(this->hardwareInterface == NoHardware::getInstance())
+                        if((dynamic_cast<const void*>(this->hardwareInterface) == dynamic_cast<const void*>(NoHardware::getInstance())))
                         
                                     {
                                     this->hardwareInterface= HardwareFactory::getInstance()->getInstance(operatingSystemInterface);

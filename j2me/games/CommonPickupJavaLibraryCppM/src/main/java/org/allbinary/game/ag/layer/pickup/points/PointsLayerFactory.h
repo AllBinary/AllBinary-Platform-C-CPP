@@ -68,7 +68,7 @@ class PointsLayer;
         
 class PointsLayerFactory
             : public virtual Object
-        , public virtual AllBinaryLayerFactoryInterface {
+            , public virtual AllBinaryLayerFactoryInterface {
 
     private: int32_t points;
 

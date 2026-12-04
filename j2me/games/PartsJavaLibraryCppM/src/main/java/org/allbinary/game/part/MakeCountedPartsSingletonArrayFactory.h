@@ -81,7 +81,7 @@ class PartInterface;
         
 class MakeCountedPartsSingletonArrayFactory
             : public virtual Object
-         {
+             {
 
     private: static MakeCountedPartsSingletonArrayFactory* instance_owner();
     private: static MakeCountedPartsSingletonArrayFactory* instance;

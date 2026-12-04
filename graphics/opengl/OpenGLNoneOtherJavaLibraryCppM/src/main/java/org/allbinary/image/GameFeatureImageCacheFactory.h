@@ -69,7 +69,7 @@ class ImageCache;
         
 class GameFeatureImageCacheFactory
             : public virtual Object
-         {
+             {
 
     public: static ImageCache* getInstance();
 

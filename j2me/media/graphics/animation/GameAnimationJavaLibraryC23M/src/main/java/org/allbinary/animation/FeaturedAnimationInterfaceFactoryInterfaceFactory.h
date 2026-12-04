@@ -40,7 +40,11 @@ typedef struct StringUtil StringUtil;
 typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FeaturedAnimationInterfaceFactoryInterfaceFactory FeaturedAnimationInterfaceFactoryInterfaceFactory;
 struct FeaturedAnimationInterfaceFactoryInterfaceFactory {
@@ -79,8 +83,17 @@ void FeaturedAnimationInterfaceFactoryInterfaceFactory_staticInit(void);
 void FeaturedAnimationInterfaceFactoryInterfaceFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_FEATUREDANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_FEATUREDANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_FEATUREDANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/resource/FeaturedResourceFactory.h"
+
+
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_FEATUREDANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_FEATUREDANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

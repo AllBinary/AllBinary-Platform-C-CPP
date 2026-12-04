@@ -63,7 +63,7 @@ class StringUtil;
         
 class UpdateMyFontProperties
             : public virtual Object
-         {
+             {
 
 
             

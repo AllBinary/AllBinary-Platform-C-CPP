@@ -59,7 +59,7 @@
         
 class TitleResource
             : public virtual Object
-         {
+             {
 
     public: static inline const std::string RESOURCE_TITLE = "/title_sprite_100_by_100.png";
 

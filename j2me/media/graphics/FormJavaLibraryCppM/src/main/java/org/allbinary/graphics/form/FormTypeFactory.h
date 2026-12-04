@@ -66,7 +66,7 @@ class FormType;
         
 class FormTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static FormTypeFactory* instance_owner();
     private: static FormTypeFactory* instance;

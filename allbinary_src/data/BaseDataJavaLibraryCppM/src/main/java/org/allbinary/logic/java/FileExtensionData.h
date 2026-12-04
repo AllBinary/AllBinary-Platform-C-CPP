@@ -59,7 +59,7 @@
         
 class FileExtensionData
             : public virtual Object
-         {
+             {
 
     private: static FileExtensionData* instance_owner();
     private: static FileExtensionData* instance;

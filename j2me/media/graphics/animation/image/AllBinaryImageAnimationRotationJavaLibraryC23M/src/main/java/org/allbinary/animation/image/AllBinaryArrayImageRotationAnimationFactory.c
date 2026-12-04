@@ -9,9 +9,15 @@
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/math/AngleInfo.h"
 #include "org/allbinary/media/image/ImageToRotationImageArrayUtil.h"
+#if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif

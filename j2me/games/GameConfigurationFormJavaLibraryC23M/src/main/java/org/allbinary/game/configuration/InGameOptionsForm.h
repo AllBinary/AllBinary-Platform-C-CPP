@@ -34,7 +34,11 @@ typedef struct InGameFeatureChoiceGroups InGameFeatureChoiceGroups;
 typedef struct BasicColor BasicColor;
 typedef struct CommandForm CommandForm;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/displayable/screen/CommandForm.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InGameOptionsForm InGameOptionsForm;
 struct InGameOptionsForm {
@@ -273,9 +277,18 @@ void InGameOptionsForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InGameOptionsForm_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_INGAMEOPTIONSFORM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CONFIGURATION_INGAMEOPTIONSFORM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CONFIGURATION_INGAMEOPTIONSFORM_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/displayable/screen/CommandForm.h"
+
 #if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_CONFIGURATION_INGAMEOPTIONSFORM_H
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_INGAMEOPTIONSFORM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

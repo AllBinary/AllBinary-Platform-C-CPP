@@ -65,7 +65,7 @@ class BasicUserRoles;
         
 class BasicUserRole
             : public virtual Object
-        , public virtual Serializable {
+            , public virtual Serializable {
 
     private: int32_t m_int_RoleId;
 

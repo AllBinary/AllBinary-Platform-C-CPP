@@ -10,7 +10,9 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/math/NoDecimalTrigTable.h"
+#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#endif
 
 
 

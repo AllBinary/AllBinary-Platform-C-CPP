@@ -25,8 +25,12 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/awt/event/KeyEvent.h"
 // #include "jsinterop/annotations/JsType.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABKeyEventWrapper ABKeyEventWrapper;
 struct ABKeyEventWrapper {
@@ -232,5 +236,15 @@ void ABKeyEventWrapper_staticInit(void);
 void ABKeyEventWrapper_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_ABKEYEVENTWRAPPER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_ABKEYEVENTWRAPPER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_ABKEYEVENTWRAPPER_H_AFTER_STRUCT
+
+#include "java/awt/event/KeyEvent.h"
+// #include "jsinterop/annotations/JsType.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_ABKEYEVENTWRAPPER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

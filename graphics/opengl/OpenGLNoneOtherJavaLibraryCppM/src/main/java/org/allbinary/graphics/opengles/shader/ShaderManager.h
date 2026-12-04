@@ -64,7 +64,7 @@ class BasicArrayList;
         
 class ShaderManager
             : public virtual Object
-         {
+             {
 
     private: static ShaderManager* instance_owner();
     private: static ShaderManager* instance;

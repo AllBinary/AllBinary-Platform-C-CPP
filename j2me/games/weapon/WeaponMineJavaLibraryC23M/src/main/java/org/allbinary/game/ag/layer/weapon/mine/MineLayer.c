@@ -10,7 +10,9 @@
 #include "org/allbinary/physics/movement/NoMovementFactory.h"
 #include "org/allbinary/view/ViewPositionBase.h"
 #include "org/allbinary/view/event/ViewPositionEventHandler.h"
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h"
+#endif
 #if __has_include("org/allbinary/physics/movement/NoMovementFactory.h")
 #include "org/allbinary/physics/movement/NoMovementFactory.h"
 #endif
@@ -49,6 +51,9 @@
 #endif
 #if __has_include("org/allbinary/view/event/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/view/event/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
@@ -91,6 +96,9 @@
 #endif
 #if __has_include("org/allbinary/view/event/PlayerQueue.h")
 #include "org/allbinary/view/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 
 

@@ -59,7 +59,7 @@
         
 class AndroidInfoFactory
             : public virtual Object
-         {
+             {
 
     private: static AndroidInfoFactory* instance_owner();
     private: static AndroidInfoFactory* instance;

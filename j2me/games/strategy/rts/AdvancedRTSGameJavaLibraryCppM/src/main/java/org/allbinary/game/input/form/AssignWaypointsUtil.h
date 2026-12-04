@@ -76,7 +76,7 @@ class PrimaryWaypointHelper;
         
 class AssignWaypointsUtil
             : public virtual Object
-         {
+             {
 
     private: static AssignWaypointsUtil* instance_owner();
     private: static AssignWaypointsUtil* instance;

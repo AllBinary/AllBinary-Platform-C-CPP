@@ -31,7 +31,11 @@ typedef struct Input Input;
 typedef struct GamePersistanceStrings GamePersistanceStrings;
 typedef struct PersistentInputMapping PersistentInputMapping;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct J2MEGameInputMapping J2MEGameInputMapping;
 struct J2MEGameInputMapping {
@@ -86,5 +90,14 @@ void J2MEGameInputMapping_staticInit(void);
 void J2MEGameInputMapping_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_J2MEGAMEINPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_J2MEGAMEINPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_J2MEGAMEINPUTMAPPING_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_J2MEGAMEINPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

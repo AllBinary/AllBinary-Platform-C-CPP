@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/part/PartInterfaceUtil.h"
+#if __has_include("org/allbinary/game/part/PartInterface.h")
 #include "org/allbinary/game/part/PartInterface.h"
+#endif
 
 
 static PartInterface** PartInterfaceUtil_SINGLETON;

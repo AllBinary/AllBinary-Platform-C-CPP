@@ -73,7 +73,7 @@ class MineLayerFactory;
         
 class MineLayerCircularStaticPool
             : public virtual Object
-         {
+             {
 
     private: static WeaponLayerCircularPool* WEAPON_LAYER_CIRCULAR_STATIC_POOL_owner();
     private: static WeaponLayerCircularPool* WEAPON_LAYER_CIRCULAR_STATIC_POOL;

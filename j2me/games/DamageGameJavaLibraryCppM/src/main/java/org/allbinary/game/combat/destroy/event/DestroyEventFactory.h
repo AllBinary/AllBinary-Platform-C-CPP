@@ -67,7 +67,7 @@ class DestroyedEvent;
         
 class DestroyEventFactory
             : public virtual Object
-        , public virtual AllBinaryEventObjectFactoryInterface {
+            , public virtual AllBinaryEventObjectFactoryInterface {
 
     private: AllBinaryGameCanvas* combatGameCanvas;
 

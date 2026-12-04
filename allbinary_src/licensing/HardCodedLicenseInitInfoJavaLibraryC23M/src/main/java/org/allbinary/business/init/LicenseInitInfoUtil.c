@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/business/init/LicenseInitInfoUtil.h"
+#if __has_include("org/allbinary/business/init/LicenseInitInfo.h")
 #include "org/allbinary/business/init/LicenseInitInfo.h"
+#endif
 
 
 static LicenseInitInfoUtil* LicenseInitInfoUtil_instance;

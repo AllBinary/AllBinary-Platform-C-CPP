@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/ai/ArtificialIntelligence.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
+#endif
 
 
 

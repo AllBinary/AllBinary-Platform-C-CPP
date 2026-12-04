@@ -70,7 +70,7 @@ class GeographicMapCellPosition;
         
 class GeographicMapDirectionUtil
             : public virtual Object
-         {
+             {
 
     private: static GeographicMapDirectionUtil* instance_owner();
     private: static GeographicMapDirectionUtil* instance;

@@ -45,7 +45,7 @@
         
 class E
             : public virtual Object
-         {
+             {
 
     private: static E* e_owner();
     private: static E* e;

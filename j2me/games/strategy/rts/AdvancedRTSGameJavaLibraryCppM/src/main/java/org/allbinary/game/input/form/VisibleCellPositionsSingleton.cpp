@@ -227,7 +227,7 @@ this->visibleCellPositions= temp;
 
         
                         for (
-    int32_t index2 = this->visibleCellPositions[0].length -1;index2 >= 0; index2--)
+    int32_t index2 = this->visibleCellPositions[0].size() -1;index2 >= 0; index2--)
         {
 this->visibleCellPositions[index][index2]= this->stationaryVisibleCellPositions[index][index2];
     

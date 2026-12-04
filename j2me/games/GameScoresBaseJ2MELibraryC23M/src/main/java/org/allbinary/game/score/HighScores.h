@@ -32,7 +32,11 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/score/HighScoresInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScores HighScores;
 struct HighScores {
@@ -75,12 +79,21 @@ void HighScores_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScores_register(void);
 
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
-
-#if __has_include("org/allbinary/util/BasicArrayList.h")
-#include "org/allbinary/util/BasicArrayList.h"
-#endif
 
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORES_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORES_H_AFTER_STRUCT
+
+#include "org/allbinary/game/score/HighScoresInterface.h"
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#if __has_include("org/allbinary/util/BasicArrayList.h")
+#include "org/allbinary/util/BasicArrayList.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

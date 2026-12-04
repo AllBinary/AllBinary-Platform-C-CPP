@@ -65,6 +65,9 @@
 #if __has_include("org/allbinary/logic/system/security/licensing/ProgressCanvas.h")
 #include "org/allbinary/logic/system/security/licensing/ProgressCanvas.h"
 #endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/combat/canvas/ProgressCanvas.h")
 #include "org/allbinary/game/combat/canvas/ProgressCanvas.h"
 #endif
@@ -112,6 +115,9 @@
 #endif
 #if __has_include("org/allbinary/logic/system/security/licensing/ProgressCanvas.h")
 #include "org/allbinary/logic/system/security/licensing/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
 #endif
 #if __has_include("org/allbinary/game/layer/identification/GroupLayerManagerListener.h")
 #include "org/allbinary/game/layer/identification/GroupLayerManagerListener.h"

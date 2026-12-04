@@ -61,7 +61,7 @@ class BasicArrayListD;
         
 class LogConfigTypes
             : public virtual Object
-         {
+             {
 
     public: static BasicArrayList* LOGGING;
 

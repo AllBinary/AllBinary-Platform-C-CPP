@@ -71,7 +71,7 @@ class Input;
         
 class InputFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

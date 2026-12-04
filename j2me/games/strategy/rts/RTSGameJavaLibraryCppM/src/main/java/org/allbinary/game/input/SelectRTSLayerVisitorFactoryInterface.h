@@ -63,7 +63,7 @@ class SelectedRTSLayersPlayerGameInput;
         
 class SelectRTSLayerVisitorFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Visitor* create(SelectedRTSLayersPlayerGameInput* selectedRTSLayersPlayerGameInput) = 0;
 

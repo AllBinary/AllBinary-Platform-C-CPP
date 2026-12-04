@@ -67,7 +67,7 @@ class LayerPlacementType;
         
 class LayerPlacementInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int32_t getWidth() = 0;
 

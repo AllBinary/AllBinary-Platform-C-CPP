@@ -5,7 +5,9 @@
 #include "org/allbinary/game/input/InputFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

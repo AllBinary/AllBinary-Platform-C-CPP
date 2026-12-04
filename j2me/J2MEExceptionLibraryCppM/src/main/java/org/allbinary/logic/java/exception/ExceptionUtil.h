@@ -64,7 +64,7 @@
         //ActualPlatform
 /*actual*/ class ExceptionUtil
             : public virtual Object
-         {
+             {
 
     private: static ExceptionUtil* instance_owner();
     private: static ExceptionUtil* instance;

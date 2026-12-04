@@ -2,9 +2,15 @@
 #include "org/allbinary/game/score/HighScoresBase.h"
 #include "org/allbinary/game/GameInfo.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/score/HighScoresFactoryInterface.h")
 #include "org/allbinary/game/score/HighScoresFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresResultsListener.h")
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#endif
 
 
 

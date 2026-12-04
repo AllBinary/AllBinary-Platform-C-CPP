@@ -59,7 +59,7 @@
         
 class OrientationData
             : public virtual Object
-         {
+             {
 
     private: static OrientationData* SINGLETON_owner();
     private: static OrientationData* SINGLETON;

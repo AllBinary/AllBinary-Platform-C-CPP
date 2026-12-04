@@ -45,7 +45,7 @@
         
 class BasicGameInfoFactory
             : public virtual Object
-         {
+             {
 
     private: static BasicGameInfoFactory* SINGLETON_owner();
     private: static BasicGameInfoFactory* SINGLETON;

@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/audio/NoSound.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

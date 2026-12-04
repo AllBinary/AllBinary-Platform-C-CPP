@@ -6,9 +6,15 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/media/audio/Sounds.h")
 #include "org/allbinary/media/audio/Sounds.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SoundsFactoryInterface.h")
 #include "org/allbinary/media/audio/SoundsFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#endif
 #if __has_include("org/allbinary/media/audio/ProgressCanvas.h")
 #include "org/allbinary/media/audio/ProgressCanvas.h"
 #endif
@@ -29,6 +35,9 @@
 #endif
 #if __has_include("org/allbinary/string/ProgressCanvas.h")
 #include "org/allbinary/string/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
 #endif
 #if __has_include("org/allbinary/TsUtil.h")
 #include "org/allbinary/TsUtil.h"

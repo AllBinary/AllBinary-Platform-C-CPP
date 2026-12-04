@@ -28,8 +28,12 @@
 typedef struct CacheableInterface CacheableInterface;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicArrayListCacheable BasicArrayListCacheable;
 struct BasicArrayListCacheable {
@@ -114,5 +118,15 @@ void BasicArrayListCacheable_staticInit(void);
 void BasicArrayListCacheable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_BASICARRAYLISTCACHEABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_CACHE_BASICARRAYLISTCACHEABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_CACHE_BASICARRAYLISTCACHEABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/util/BasicArrayListD.h"
+#include "org/allbinary/logic/util/cache/CacheableInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_BASICARRAYLISTCACHEABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -59,7 +59,7 @@
         
 class OperatingSystems
             : public virtual Object
-         {
+             {
 
     private: static OperatingSystems* instance_owner();
     private: static OperatingSystems* instance;

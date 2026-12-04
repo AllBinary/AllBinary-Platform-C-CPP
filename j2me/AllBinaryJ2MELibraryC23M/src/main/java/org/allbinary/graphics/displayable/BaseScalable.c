@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/displayable/BaseScalable.h"
+#if __has_include("org/allbinary/graphics/displayable/ScalableListener.h")
 #include "org/allbinary/graphics/displayable/ScalableListener.h"
+#endif
 
 
 

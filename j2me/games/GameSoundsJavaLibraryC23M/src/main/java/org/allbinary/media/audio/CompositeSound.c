@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/audio/CompositeSound.h"
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerComposite.h")
 #include "org/allbinary/media/audio/PlayerComposite.h"
+#endif
+#if __has_include("org/allbinary/media/audio/AllBinaryMediaManager.h")
 #include "org/allbinary/media/audio/AllBinaryMediaManager.h"
+#endif
 
 
 

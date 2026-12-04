@@ -66,7 +66,7 @@ class Log;
         //ActualPlatform
 /*actual*/ class LogFactory
             : public virtual Object
-         {
+             {
 
     /*actual*/ public: static Log* getInstanceD();
 

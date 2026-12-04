@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/health/NullHealthListener.h"
+#if __has_include("org/allbinary/game/health/HealthListenerInterface.h")
 #include "org/allbinary/game/health/HealthListenerInterface.h"
+#endif
 
 
 NullHealthListener* NullHealthListener_NULL_HEALTH_LISTENER;

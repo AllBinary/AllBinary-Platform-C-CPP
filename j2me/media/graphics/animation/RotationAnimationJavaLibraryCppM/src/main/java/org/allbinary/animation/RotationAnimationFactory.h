@@ -82,7 +82,7 @@ class Animation;
         
 class RotationAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
 
     public: static RotationAnimationFactory* createFactory();
 

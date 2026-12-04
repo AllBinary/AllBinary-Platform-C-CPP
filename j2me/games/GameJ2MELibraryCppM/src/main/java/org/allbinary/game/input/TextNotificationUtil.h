@@ -73,7 +73,7 @@ class SelectSound;
         
 class TextNotificationUtil
             : public virtual Object
-         {
+             {
 
     private: static TextNotificationUtil* instance_owner();
     private: static TextNotificationUtil* instance;

@@ -11,7 +11,9 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -120,7 +122,7 @@ void GameConfigurationCentral_load(GameConfigurationCentral* this, AbeClientInfo
                 ABHashtable* hashtable = KeyValuePersistance_get(keyValuePersistance, 0);
                 void* anyType = ((void*) GameConfiguration_getName(this->SCALE));
                 const char* value = ((const char*) Hashtable_get(hashtable, anyType));
-                GameConfiguration_setValue(this->SCALE, SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, ((int32_t) (((int32_t) strtoll(value, nullptr, 10))))));
+                GameConfiguration_setValue(this->SCALE, SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, ((int32_t) (((int32_t) strtol(value, nullptr, 10))))));
             } else {
                 LogUtil_putF(this->logUtil, "No Game Configuration To Load", this, commonStrings->LOAD);
             }

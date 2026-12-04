@@ -29,7 +29,11 @@ typedef struct GroupInterface GroupInterface;
 typedef struct GroupCommonFactory GroupCommonFactory;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/identification/GroupInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Group Group;
 struct Group {
@@ -59,5 +63,14 @@ void Group_staticInit(void);
 void Group_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_IDENTIFICATION_GROUP_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_IDENTIFICATION_GROUP_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_IDENTIFICATION_GROUP_H_AFTER_STRUCT
+
+#include "org/allbinary/game/identification/GroupInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_IDENTIFICATION_GROUP_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -5,7 +5,9 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/combat/weapon/SimpleWeaponProperties.h")
 #include "org/allbinary/game/combat/weapon/SimpleWeaponProperties.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

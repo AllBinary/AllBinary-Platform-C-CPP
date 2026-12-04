@@ -80,7 +80,7 @@ class VectorAnimationUtil;
         
 class VectorExplosionGenerator
             : public virtual Object
-         {
+             {
 
     private: static VectorExplosionGenerator* instance_owner();
     private: static VectorExplosionGenerator* instance;

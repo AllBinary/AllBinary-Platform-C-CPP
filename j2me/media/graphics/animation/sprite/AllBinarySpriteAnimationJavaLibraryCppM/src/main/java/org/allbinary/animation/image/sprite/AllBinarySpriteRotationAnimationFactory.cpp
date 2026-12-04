@@ -196,7 +196,7 @@ AllBinarySpriteRotationAnimationFactory::AllBinarySpriteRotationAnimationFactory
                             //For kotlin this is before the body of the constructor.
                     
 
-                        if(animationBehaviorFactory == AnimationBehaviorFactory::getInstance())
+                        if((dynamic_cast<const void*>(animationBehaviorFactory) == dynamic_cast<const void*>(AnimationBehaviorFactory::getInstance())))
                         
                                     {
                                     ForcedLogUtil::log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this);

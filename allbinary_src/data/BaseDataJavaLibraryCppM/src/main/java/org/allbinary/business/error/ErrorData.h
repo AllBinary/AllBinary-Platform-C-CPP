@@ -59,7 +59,7 @@
         
 class ErrorData
             : public virtual Object
-         {
+             {
 
     private: static ErrorData* instance_owner();
     private: static ErrorData* instance;

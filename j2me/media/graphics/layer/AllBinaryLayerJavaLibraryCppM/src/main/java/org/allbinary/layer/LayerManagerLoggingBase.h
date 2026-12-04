@@ -71,7 +71,7 @@ class LayerManager;
         
 class LayerManagerLoggingBase
             : public virtual Object
-         {
+             {
 
 
             

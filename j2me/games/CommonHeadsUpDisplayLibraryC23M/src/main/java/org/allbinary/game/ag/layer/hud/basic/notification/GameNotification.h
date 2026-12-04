@@ -33,7 +33,11 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameNotification GameNotification;
 struct GameNotification {
@@ -57,6 +61,14 @@ void GameNotification_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameNotification_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATION_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
 #endif
@@ -65,4 +77,5 @@ void GameNotification_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATION_H
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_NOTIFICATION_GAMENOTIFICATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

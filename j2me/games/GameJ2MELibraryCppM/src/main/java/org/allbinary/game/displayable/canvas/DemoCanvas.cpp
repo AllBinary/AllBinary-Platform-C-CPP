@@ -1054,7 +1054,7 @@ this->logUtil->putF("Not Implemented since not a game", this, "setGameOver");
     HighScores* highScores = this->highScoresHelper->getNextHighScores();;
     
 
-                        if(highScores == NullHighScoresSingletonFactory::getInstance())
+                        if((dynamic_cast<const void*>(highScores) == dynamic_cast<const void*>(NullHighScoresSingletonFactory::getInstance())))
                         
                                     {
                                     newState= 0;
@@ -1275,7 +1275,7 @@ this->preDemoProcess();
     DemoGameMidlet* demoGameMidlet = dynamic_cast<DemoGameMidlet*>(this->getCustomCommandListener());;
     
 
-                        if(this->gameCanvas != NullGameCanvas::getInstance() && this->gameCanvas->isGameOver())
+                        if((dynamic_cast<const void*>(this->gameCanvas) != dynamic_cast<const void*>(NullGameCanvas::getInstance())) && this->gameCanvas->isGameOver())
                         
                                     {
                                     this->stopGameDemo();
@@ -1296,7 +1296,7 @@ this->start();
                                     }
                                 
                              else 
-                        if(this->gameCanvas == NullGameCanvas::getInstance() && demoGameMidlet->isReady())
+                        if((dynamic_cast<const void*>(this->gameCanvas) == dynamic_cast<const void*>(NullGameCanvas::getInstance())) && demoGameMidlet->isReady())
                         
                                     {
                                     
@@ -1338,7 +1338,7 @@ DemoCanvasProgressUtil::showProgress(this);
             
     auto DemoCanvas::stopGameDemo() -> void{
 
-                        if(this->gameCanvas != NullGameCanvas::getInstance())
+                        if((dynamic_cast<const void*>(this->gameCanvas) != dynamic_cast<const void*>(NullGameCanvas::getInstance())))
                         
                                     {
                                     this->logUtil->putF("Set Running False", this, "stopGameDemo");
@@ -1363,7 +1363,7 @@ PreLogUtil::put(this->commonStrings->START, this, METHOD_NAME);
     bool isDefault = J2MEUtil::isHTML();;
     
 
-                        if(this->gameCanvas != NullGameCanvas::getInstance() && (this->gameCanvas->isRunning() || isDefault || SWTUtil::isSWT) && !(this->gameCanvas->getType() == NullGameCanvas::TYPE))
+                        if((dynamic_cast<const void*>(this->gameCanvas) != dynamic_cast<const void*>(NullGameCanvas::getInstance())) && (this->gameCanvas->isRunning() || isDefault || SWTUtil::isSWT) && !(this->gameCanvas->getType() == NullGameCanvas::TYPE))
                         
                                     {
                                     this->gameRunnable= this->gameCanvas->gameRunnable;
@@ -1479,7 +1479,7 @@ this->updateDemoState();
                         
                                     {
                                     
-        while(this->gameCanvas == NullGameCanvas::getInstance() || !this->gameCanvas->isInitialized())
+        while((dynamic_cast<const void*>(this->gameCanvas) == dynamic_cast<const void*>(NullGameCanvas::getInstance())) || !this->gameCanvas->isInitialized())
         {
 this->loopTimeHelper->setStartTimeTNT();
     
@@ -1670,7 +1670,7 @@ this->stopGameDemo();
     AllBinaryGameCanvas* gameCanvas = this->gameCanvas;;
     
 
-                        if(gameCanvas == NullGameCanvas::getInstance())
+                        if((dynamic_cast<const void*>(gameCanvas) == dynamic_cast<const void*>(NullGameCanvas::getInstance())))
                         
                                     {
                                     

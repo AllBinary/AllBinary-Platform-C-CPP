@@ -73,7 +73,7 @@ class AnimationBehavior;
         
 class VectorAnimationFactory
             : public virtual Object
-        , public virtual VectorAnimationFactoryInterface {
+            , public virtual VectorAnimationFactoryInterface {
 
 
             

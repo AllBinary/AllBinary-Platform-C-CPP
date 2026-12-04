@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/allbinary/logic/util/visitor/VisitorInterface.h")
 #include "org/allbinary/logic/util/visitor/VisitorInterface.h"
+#endif
 
 
 static Visitor* Visitor_instance;

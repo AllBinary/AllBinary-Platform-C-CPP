@@ -70,7 +70,7 @@ class ViewPositionBase;
         
 class ViewPositionFactory
             : public virtual Object
-        , public virtual ViewPositionFactoryInterface {
+            , public virtual ViewPositionFactoryInterface {
 
 
             

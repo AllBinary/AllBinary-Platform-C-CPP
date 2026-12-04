@@ -45,8 +45,12 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/game/paint/help/HelpPaintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InputMappingHelpPaintable InputMappingHelpPaintable;
 struct InputMappingHelpPaintable {
@@ -93,6 +97,15 @@ void InputMappingHelpPaintable_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputMappingHelpPaintable_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_PAINT_HELP_INPUTMAPPINGHELPPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PAINT_HELP_INPUTMAPPINGHELPPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PAINT_HELP_INPUTMAPPINGHELPPAINTABLE_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/NullUtil.h"
+#include "org/allbinary/game/paint/help/HelpPaintable.h"
+
 #if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"
 #endif
@@ -125,4 +138,5 @@ void InputMappingHelpPaintable_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_PAINT_HELP_INPUTMAPPINGHELPPAINTABLE_H
+#endif // ORG_ALLBINARY_GAME_PAINT_HELP_INPUTMAPPINGHELPPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

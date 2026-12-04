@@ -2,7 +2,9 @@
 #include "org/allbinary/init/crypt/jcehelper/BasicCryptUtil.h"
 #include "org/allbinary/TsUtil.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/init/crypt/jcehelper/CryptInterface.h")
 #include "org/allbinary/init/crypt/jcehelper/CryptInterface.h"
+#endif
 
 
 static BasicCryptUtil* BasicCryptUtil_instance;

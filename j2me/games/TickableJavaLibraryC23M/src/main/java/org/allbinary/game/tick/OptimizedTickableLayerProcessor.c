@@ -3,7 +3,9 @@
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/tick/OptimizedTickableLayerManager.h")
 #include "org/allbinary/game/tick/OptimizedTickableLayerManager.h"
+#endif
 
 
 

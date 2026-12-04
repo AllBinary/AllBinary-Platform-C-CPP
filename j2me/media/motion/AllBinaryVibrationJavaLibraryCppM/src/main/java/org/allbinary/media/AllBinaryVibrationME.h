@@ -59,7 +59,7 @@
         
 class AllBinaryVibrationME
             : public virtual Object
-         {
+             {
 
 
             

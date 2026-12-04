@@ -61,7 +61,7 @@ class BasicArrayList;
         
 class MotionGestureToMotionGestureActionAssociation
             : public virtual Object
-         {
+             {
 
     private: BasicArrayList* list;
 

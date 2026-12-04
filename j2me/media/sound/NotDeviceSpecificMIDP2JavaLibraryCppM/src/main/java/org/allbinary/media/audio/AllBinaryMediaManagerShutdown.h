@@ -73,7 +73,7 @@ class SoundsFactoryInterface;
         
 class AllBinaryMediaManagerShutdown
             : public virtual Object
-         {
+             {
 
     private: static AllBinaryMediaManagerShutdown* instance_owner();
     private: static AllBinaryMediaManagerShutdown* instance;

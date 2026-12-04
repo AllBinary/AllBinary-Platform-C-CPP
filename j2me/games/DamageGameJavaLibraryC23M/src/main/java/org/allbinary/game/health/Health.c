@@ -3,9 +3,15 @@
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/game/health/HealthInterface.h")
 #include "org/allbinary/game/health/HealthInterface.h"
+#endif
+#if __has_include("org/allbinary/game/health/NullHealthListener.h")
 #include "org/allbinary/game/health/NullHealthListener.h"
+#endif
+#if __has_include("org/allbinary/game/health/HealthListenerInterface.h")
 #include "org/allbinary/game/health/HealthListenerInterface.h"
+#endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif

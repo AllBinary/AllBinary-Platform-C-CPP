@@ -38,6 +38,9 @@
 #if __has_include("org/allbinary/util/AngleIncrementInfo.h")
 #include "org/allbinary/util/AngleIncrementInfo.h"
 #endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
 #if __has_include("org/allbinary/DisposalUtil.h")
 #include "org/allbinary/DisposalUtil.h"
 #endif
@@ -109,7 +112,7 @@ int32_t ImageBaseRotationAnimation_getAnimationSize(ImageBaseRotationAnimation* 
 }
 
 
-void ImageBaseRotationAnimation_setSequence(ImageBaseRotationAnimation* this, int32_t* sequence) {
+void (ImageBaseRotationAnimation_setSequence)(ImageBaseRotationAnimation* this, int32_t* sequence) {
 }
 
 

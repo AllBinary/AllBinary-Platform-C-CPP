@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/paint/LocationPaintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/graphics/paint/LocationPaintableInterface.h")
 #include "org/allbinary/graphics/paint/LocationPaintableInterface.h"
+#endif
 
 
 static LocationPaintable* LocationPaintable_instance;

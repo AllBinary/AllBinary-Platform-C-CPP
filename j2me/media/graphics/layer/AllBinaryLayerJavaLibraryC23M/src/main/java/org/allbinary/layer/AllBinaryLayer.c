@@ -15,8 +15,12 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/view/ViewPositionBase.h"
 #include "org/allbinary/view/event/ViewPositionEvent.h"
+#if __has_include("org/allbinary/layer/Layer.h")
 #include "org/allbinary/layer/Layer.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterface.h")
 #include "org/allbinary/layer/LayerInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

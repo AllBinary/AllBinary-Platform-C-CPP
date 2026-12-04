@@ -68,7 +68,7 @@ class StaticTileLayerIntoPositionViewPosition;
         
 class StaticTileLayerViewPositionFactory
             : public virtual Object
-        , public virtual ViewPositionFactoryInterface {
+            , public virtual ViewPositionFactoryInterface {
 
 
             

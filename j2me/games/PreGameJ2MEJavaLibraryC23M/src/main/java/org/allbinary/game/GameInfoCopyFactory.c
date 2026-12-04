@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/GameInfoCopyFactory.h"
+#if __has_include("org/allbinary/game/GameInfo.h")
 #include "org/allbinary/game/GameInfo.h"
+#endif
 
 
 

@@ -63,7 +63,7 @@ class LogFormatUtil;
         
 class Log
             : public virtual Object
-         {
+             {
 
     private: LogFormatUtil* logFormatUtil;
 

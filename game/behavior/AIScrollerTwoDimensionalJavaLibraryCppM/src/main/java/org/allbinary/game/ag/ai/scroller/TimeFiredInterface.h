@@ -57,7 +57,7 @@
         
 class TimeFiredInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int64_t getLastFireTime() = 0;
 

@@ -56,7 +56,7 @@ class TerrainEvent;
         
 class TerrainEventListener
             : public virtual Object
-        , public virtual TerrainEventListenerInterface {
+            , public virtual TerrainEventListenerInterface {
 
 
             

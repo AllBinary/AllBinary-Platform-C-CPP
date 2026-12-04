@@ -6,7 +6,9 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/input/event/RawKeyEventListener.h")
 #include "org/allbinary/game/input/event/RawKeyEventListener.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

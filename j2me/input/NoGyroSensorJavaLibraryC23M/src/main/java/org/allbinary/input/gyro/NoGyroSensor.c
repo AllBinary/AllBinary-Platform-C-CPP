@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/gyro/NoGyroSensor.h"
 #include "org/allbinary/logic/math/Orientation.h"
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
 
 
 

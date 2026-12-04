@@ -59,7 +59,7 @@
         
 class SoundStrings
             : public virtual Object
-         {
+             {
 
     private: static SoundStrings* instance_owner();
     private: static SoundStrings* instance;

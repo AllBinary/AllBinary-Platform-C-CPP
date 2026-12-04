@@ -4,8 +4,12 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/ai/BasicAI.h")
 #include "org/allbinary/game/ai/BasicAI.h"
+#endif
+#if __has_include("org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h")
 #include "org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif
@@ -66,7 +70,7 @@ ArtificialIntelligenceInterfaceFactoryInterfaceFactory* ArtificialIntelligenceIn
 
 
 ArtificialIntelligenceInterfaceFactoryInterface* ArtificialIntelligenceInterfaceFactoryInterfaceFactory_getInstanceFromCollection(ArtificialIntelligenceInterfaceFactoryInterfaceFactory* this, ABHashtable* hashtable) {
-        int32_t typeInteger = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, ((void*) (BasicAI_staticInit(), BasicAI_ID)))));
+        int32_t typeInteger = ((int32_t) java_unbox_int64_nullable(Hashtable_get(hashtable, ((void*) (BasicAI_staticInit(), BasicAI_ID)))));
         int32_t type = Integer_intValue(typeInteger);
         ArtificialIntelligenceInterfaceFactoryInterface* artificialIntelligenceInterfaceFactoryInterface = ((ArtificialIntelligenceInterfaceFactoryInterface*) this->list->objectArray[type - 1]);
         return artificialIntelligenceInterfaceFactoryInterface;

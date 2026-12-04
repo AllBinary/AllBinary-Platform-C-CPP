@@ -69,7 +69,7 @@ class BasicArrayListD;
         
 class GameNotification
             : public virtual Object
-         {
+             {
 
     private: static GameNotificationEvent* NULL_GAME_NOTIFICATION_EVENT_owner();
     public: static GameNotificationEvent* NULL_GAME_NOTIFICATION_EVENT;

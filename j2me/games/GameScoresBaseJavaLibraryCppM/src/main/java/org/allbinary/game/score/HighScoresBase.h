@@ -74,7 +74,7 @@ class HighScoresHelperBaseInterface;
         
 class HighScoresBase
             : public virtual Object
-        , public virtual HighScoresFactoryInterface {
+            , public virtual HighScoresFactoryInterface {
 
     /*protected*/ public: CommonStrings* commonStrings;
 

@@ -57,7 +57,7 @@
         
 class StateControlledInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setState(int32_t state) = 0;
 

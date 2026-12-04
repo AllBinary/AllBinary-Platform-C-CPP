@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/shader/SimpleShaderInitializer.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderInitializer.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderInitializer.h"
+#endif
 
 
 static SimpleShaderInitializer* SimpleShaderInitializer_instanceC;

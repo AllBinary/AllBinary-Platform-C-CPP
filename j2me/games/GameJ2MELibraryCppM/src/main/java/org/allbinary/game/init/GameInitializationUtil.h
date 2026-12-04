@@ -79,7 +79,7 @@ class BasicBuildGameInitializerFactory;
         
 class GameInitializationUtil
             : public virtual Object
-         {
+             {
 
     private: static GameInitializationUtil* instance_owner();
     private: static GameInitializationUtil* instance;

@@ -5,9 +5,15 @@
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/graphics/font/FontDebugFactory.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/animation/text/TextAnimation.h")
 #include "org/allbinary/animation/text/TextAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextInterface.h")
 #include "org/allbinary/animation/text/TextInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
 #include "org/allbinary/animation/text/TextChangeListener.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

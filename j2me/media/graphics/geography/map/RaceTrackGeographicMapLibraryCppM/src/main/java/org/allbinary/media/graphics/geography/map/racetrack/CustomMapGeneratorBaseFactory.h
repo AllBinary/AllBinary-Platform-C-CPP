@@ -71,7 +71,7 @@ class RaceTrackGeographicMap;
         
 class CustomMapGeneratorBaseFactory
             : public virtual Object
-         {
+             {
 
     private: static CustomMapGeneratorBaseFactory* instance_owner();
     private: static CustomMapGeneratorBaseFactory* instance;

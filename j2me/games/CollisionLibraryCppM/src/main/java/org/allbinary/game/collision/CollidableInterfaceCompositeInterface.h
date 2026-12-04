@@ -62,7 +62,7 @@ class CollidableBaseBehavior;
         
 class CollidableInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual CollidableBaseBehavior* getCollidableInferface() = 0;
 

@@ -105,7 +105,7 @@ int32_t ImageArrayAnimation_getSize(ImageArrayAnimation* this) {
 }
 
 
-void ImageArrayAnimation_setSequence(ImageArrayAnimation* this, int32_t* sequence) {
+void (ImageArrayAnimation_setSequence)(ImageArrayAnimation* this, int32_t* sequence) {
 }
 
 

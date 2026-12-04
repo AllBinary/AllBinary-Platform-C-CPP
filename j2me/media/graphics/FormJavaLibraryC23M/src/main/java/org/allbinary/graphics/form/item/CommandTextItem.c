@@ -2,7 +2,9 @@
 #include "org/allbinary/graphics/form/item/CommandTextItem.h"
 #include "javax/microedition/lcdui/Command.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/graphics/form/item/ABTextItem.h")
 #include "org/allbinary/graphics/form/item/ABTextItem.h"
+#endif
 
 
 

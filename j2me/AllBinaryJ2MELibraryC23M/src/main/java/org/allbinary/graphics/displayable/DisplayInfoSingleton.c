@@ -18,8 +18,12 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/graphics/displayable/BaseScalable.h")
 #include "org/allbinary/graphics/displayable/BaseScalable.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/ScalableListener.h")
 #include "org/allbinary/graphics/displayable/ScalableListener.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

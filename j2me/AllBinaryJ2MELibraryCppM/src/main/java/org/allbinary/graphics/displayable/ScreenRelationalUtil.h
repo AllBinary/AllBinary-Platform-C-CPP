@@ -53,7 +53,7 @@ class DisplayInfoSingleton;
         
 class ScreenRelationalUtil
             : public virtual Object
-         {
+             {
 
     private: static ScreenRelationalUtil* instance_owner();
     private: static ScreenRelationalUtil* instance;

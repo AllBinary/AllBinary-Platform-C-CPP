@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/PlayerTypesFactory.h"
+#if __has_include("org/allbinary/game/PlayerType.h")
 #include "org/allbinary/game/PlayerType.h"
+#endif
 
 
 static PlayerTypesFactory* PlayerTypesFactory_SINGLETON;

@@ -59,7 +59,7 @@ class TimeBase;
         
 class TimeBaseInterface
             : public virtual Object
-         {
+             {
 
     public: virtual TimeBase* getTimeBase() = 0;
 

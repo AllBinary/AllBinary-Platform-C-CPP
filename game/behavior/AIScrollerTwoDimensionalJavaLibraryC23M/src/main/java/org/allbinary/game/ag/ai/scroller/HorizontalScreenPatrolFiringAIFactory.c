@@ -4,7 +4,9 @@
 #include "org/allbinary/game/input/GameInput.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/scroller/HorizontalScreenPatrolAI.h")
 #include "org/allbinary/game/ag/ai/scroller/HorizontalScreenPatrolAI.h"
+#endif
 
 
 

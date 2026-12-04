@@ -29,7 +29,11 @@ typedef struct BasicLayerProcessorInterface BasicLayerProcessorInterface;
 typedef struct LayerManager LayerManager;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/BasicLayerProcessorInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LayerProcessorInterface LayerProcessorInterface;
 struct LayerProcessorInterface {
@@ -55,5 +59,14 @@ static inline bool LayerProcessorInterface_isProcessorLayer(void* this, AllBinar
 #define LayerProcessorInterface_process BasicLayerProcessorInterface_process
 
 
-
 #endif // ORG_ALLBINARY_LAYER_LAYERPROCESSORINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_LAYERPROCESSORINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_LAYERPROCESSORINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/BasicLayerProcessorInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LAYER_LAYERPROCESSORINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

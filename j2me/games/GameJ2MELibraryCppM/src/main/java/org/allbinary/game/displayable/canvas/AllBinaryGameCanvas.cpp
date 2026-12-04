@@ -761,7 +761,7 @@ this->logUtil->put(this->commonStrings->EXCEPTION, this, this->canvasStrings->ON
 this->menuForm->init(rectangle, formType);
     
 
-                        if(this->currentTouchInputFactory != NoButtonsTouchInputFactory::getInstance())
+                        if((dynamic_cast<const void*>(this->currentTouchInputFactory) != dynamic_cast<const void*>(NoButtonsTouchInputFactory::getInstance())))
                         
                                     {
                                     this->touchButtonFactory->toggle(this->isPaused(), this->currentTouchInputFactory->getList());
@@ -811,7 +811,7 @@ RunnableCanvas::processSleep();
             
     auto AllBinaryGameCanvas::initPopupMenu() -> void{
 
-                        if(this->popupMenuInputProcessor == NoMenuInputProcessor::getInstance())
+                        if((dynamic_cast<const void*>(this->popupMenuInputProcessor) == dynamic_cast<const void*>(NoMenuInputProcessor::getInstance())))
                         
                                     {
                                     
@@ -901,7 +901,7 @@ this->setMenuForm(CommandCurrentSelectionFormFactory::getInstance(StringUtil::ge
 this->setMenuInputProcessor(this->getPopupMenuInputProcessor());
     
 
-                        if(scrollSelectionForm != ScrollSelectionFormNoneFactory::getInstance())
+                        if((dynamic_cast<const void*>(scrollSelectionForm) != dynamic_cast<const void*>(ScrollSelectionFormNoneFactory::getInstance())))
                         
                                     {
                                     this->setFormPaintable(new FormPaintable(scrollSelectionForm));

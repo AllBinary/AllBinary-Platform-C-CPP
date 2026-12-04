@@ -286,7 +286,7 @@ customMapArray[endGeographicMapCellPosition->getRow()][endGeographicMapCellPosit
 
                         if(list != 
                                     nullptr
-                                 && list != BasicArrayListUtil::getInstance()->getImmutableInstance())
+                                 && (dynamic_cast<const void*>(list) != dynamic_cast<const void*>(BasicArrayListUtil::getInstance()->getImmutableInstance())))
                         
                                     {
                                     

@@ -48,7 +48,7 @@ class GeographicMapCellPositionTracking;
         
 class GeographicMapCellPositionTrackingCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual GeographicMapCellPositionTracking* getGeographicMapCellPositionTracking() = 0;
 

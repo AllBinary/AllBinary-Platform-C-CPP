@@ -59,7 +59,7 @@
         
 class FinalPositionRaceTrackFactory
             : public virtual Object
-         {
+             {
 
     public: static inline const int32_t FIRST_POSITION = 1;
 

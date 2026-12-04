@@ -71,7 +71,7 @@ class BasicArrayListS;
         
 class BasicTopViewGeographicMapCellType
             : public virtual Object
-         {
+             {
 
     public: static BasicTopViewGeographicMapCellType* createType(std::string name, int32_t type, int32_t cost);
 

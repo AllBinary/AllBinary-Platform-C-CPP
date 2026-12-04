@@ -22,8 +22,12 @@
 #include "org/allbinary/thread/PrimaryThreadPool.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/CommandRunnable.h")
 #include "org/allbinary/game/displayable/canvas/CommandRunnable.h"
+#endif
 #if __has_include("org/allbinary/game/input/event/GameKeyEventFactory.h")
 #include "org/allbinary/game/input/event/GameKeyEventFactory.h"
 #endif
@@ -99,6 +103,9 @@
 #if __has_include("org/allbinary/util/PlayerQueue.h")
 #include "org/allbinary/util/PlayerQueue.h"
 #endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/PlayerQueue.h")
 #include "org/allbinary/game/displayable/canvas/PlayerQueue.h"
 #endif
@@ -167,6 +174,9 @@
 #endif
 #if __has_include("org/allbinary/util/PlayerQueue.h")
 #include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/game/commands/GameCommandsFactory.h")
 #include "org/allbinary/game/commands/GameCommandsFactory.h"
@@ -240,6 +250,9 @@
 #if __has_include("org/allbinary/util/ThreadPool.h")
 #include "org/allbinary/util/ThreadPool.h"
 #endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
+#endif
 #if __has_include("org/allbinary/game/commands/GameCommandsFactory.h")
 #include "org/allbinary/game/commands/GameCommandsFactory.h"
 #endif
@@ -311,6 +324,9 @@
 #endif
 #if __has_include("org/allbinary/util/PlayerQueue.h")
 #include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"

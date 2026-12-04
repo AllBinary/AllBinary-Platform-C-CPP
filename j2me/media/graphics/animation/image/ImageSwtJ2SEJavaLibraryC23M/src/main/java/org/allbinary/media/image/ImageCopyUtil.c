@@ -146,10 +146,10 @@ Image* ImageCopyUtil_createImage(ImageCopyUtil* this, Image* originalImage) {
         Image* image = nullptr;
         if (Image_isMutable(originalImage2)) {
             SwtMutableImage* originalMutableImage = ((SwtMutableImage*) originalImage2);
-            image = SwtMutableImage_new(SwtDeviceComponent_createImage(EclipseImage_getImageData(originalMutableImage->image)));
+            image = SwtMutableImage_new1(SwtDeviceComponent_createImage(EclipseImage_getImageData(originalMutableImage->image)));
         } else {
             SwtImmutableImage* originalImmutableImage = ((SwtImmutableImage*) originalImage2);
-            image = SwtMutableImage_new(SwtDeviceComponent_createImage(EclipseImage_getImageData(originalImmutableImage->image)));
+            image = SwtMutableImage_new1(SwtDeviceComponent_createImage(EclipseImage_getImageData(originalImmutableImage->image)));
         }
         image = SwtOpenGLESImageBridge_addImage(this->openGLUtil, image);
         return image;
@@ -178,7 +178,7 @@ Image* ImageCopyUtil_createImageWH(ImageCopyUtil* this, Image* originalImage, in
             if (SwtMutableImage_getImage(originalMutableImage) != nullptr) {
                 ImageData* imageData2 = EclipseImage_getImageData(originalMutableImage->image);
                 ImageData* imageData = ImageData_scaledTo(imageData2, width, height);
-                image = SwtMutableImage_new(SwtDeviceComponent_createImage(imageData));
+                image = SwtMutableImage_new1(SwtDeviceComponent_createImage(imageData));
             } else {
                 image = SwtMutableImage_new2(Image_getName(originalMutableImage), PostLoadSwtMutableImageProcessor_new(originalMutableImage));
             }
@@ -265,7 +265,7 @@ Image* ImageCopyUtil_createImage2(ImageCopyUtil* this, Image* originalImage, int
                 if (SwtMutableImage_getImage(originalMutableImage) != nullptr) {
                     ImageData* imageData2 = EclipseImage_getImageData(originalMutableImage->image);
                     ImageData* imageData = ImageData_scaledTo(imageData2, width, height);
-                    image = SwtMutableImage_new(SwtDeviceComponent_createImage(imageData));
+                    image = SwtMutableImage_new1(SwtDeviceComponent_createImage(imageData));
                 } else {
                     image = SwtMutableImage_new2(Image_getName(originalMutableImage), PostLoadSwtMutableImageProcessor_new(originalMutableImage));
                 }

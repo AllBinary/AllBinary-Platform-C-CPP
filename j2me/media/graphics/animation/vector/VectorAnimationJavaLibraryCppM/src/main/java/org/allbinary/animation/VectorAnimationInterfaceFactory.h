@@ -82,7 +82,7 @@ class Animation;
         
 class VectorAnimationInterfaceFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
     private: std::vector<std::vector<std::vector<int32_t>>> currentPoints;
 

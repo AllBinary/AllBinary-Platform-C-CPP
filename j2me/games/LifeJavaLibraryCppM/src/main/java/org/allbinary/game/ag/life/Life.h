@@ -64,7 +64,7 @@
         
 class Life
             : public virtual Object
-        , public virtual LifeInterface {
+            , public virtual LifeInterface {
 
     public: static Life* createLife();
 

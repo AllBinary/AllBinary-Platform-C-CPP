@@ -3,8 +3,12 @@
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
+#if __has_include("org/allbinary/game/combat/destroy/event/DestroyEventFactory.h")
 #include "org/allbinary/game/combat/destroy/event/DestroyEventFactory.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEvent.h")
 #include "org/allbinary/game/combat/destroy/event/DestroyedEvent.h"
+#endif
 
 
 static DestroyEventCircularStaticPool* DestroyEventCircularStaticPool_instance;

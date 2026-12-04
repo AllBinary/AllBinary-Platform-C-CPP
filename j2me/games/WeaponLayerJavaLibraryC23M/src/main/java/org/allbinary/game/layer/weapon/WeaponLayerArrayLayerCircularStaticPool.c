@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/weapon/WeaponLayerArrayLayerCircularStaticPool.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
 #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#endif
 
 
 static WeaponLayerArrayLayerCircularStaticPool* WeaponLayerArrayLayerCircularStaticPool_instance;

@@ -9,8 +9,12 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/configuration/persistance/PersistanceStrings.h")
 #include "org/allbinary/game/configuration/persistance/PersistanceStrings.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/persistance/NullRecordStore.h")
 #include "org/allbinary/game/configuration/persistance/NullRecordStore.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -86,7 +90,7 @@ void BasicPersitance_deleteRecoreStore(BasicPersitance* this, AbeClientInformati
 void BasicPersitance_deleteAll(BasicPersitance* this, AbeClientInformationInterface* abeClientInformation) {
         int32_t size = BasicArrayList_size(this->idList);
         for (int32_t index = 0; index < size; index++) {
-            int32_t integer = ((int32_t) java_unbox_int64(this->idList->objectArray[index]));
+            int32_t integer = ((int32_t) java_unbox_int64_nullable(this->idList->objectArray[index]));
             BasicPersitance_delete(this, abeClientInformation, Integer_intValue(integer));
         }
         BasicPersitance_clear(this);

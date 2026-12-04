@@ -2,9 +2,15 @@
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
 #include "org/allbinary/game/layer/pickup/IconLayer.h"
+#endif
 
 
 

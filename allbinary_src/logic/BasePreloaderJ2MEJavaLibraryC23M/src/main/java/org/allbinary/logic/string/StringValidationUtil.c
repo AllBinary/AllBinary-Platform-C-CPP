@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/string/StringValidationUtil.h"
 #include "org/allbinary/TsUtil.h"
+#if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
+#endif
 
 
 static StringValidationUtil* StringValidationUtil_instance;

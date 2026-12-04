@@ -89,7 +89,7 @@ class ThreadPool;
         
 class ThreadFactoryUtil
             : public virtual Object
-         {
+             {
 
     private: static ThreadFactoryUtil* instance_owner();
     private: static ThreadFactoryUtil* instance;

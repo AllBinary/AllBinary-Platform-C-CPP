@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/midlet/LicenseLoadingTypeFactory.h"
+#if __has_include("org/allbinary/game/midlet/LicenseLoadingType.h")
 #include "org/allbinary/game/midlet/LicenseLoadingType.h"
+#endif
 
 
 static LicenseLoadingTypeFactory* LicenseLoadingTypeFactory_instance;

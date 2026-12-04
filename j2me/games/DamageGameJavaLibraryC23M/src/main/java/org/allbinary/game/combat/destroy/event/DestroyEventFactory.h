@@ -29,7 +29,11 @@ typedef struct DestroyedEvent DestroyedEvent;
 typedef struct AllBinaryGameCanvas AllBinaryGameCanvas;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct AllBinaryEventObjectFactoryInterface AllBinaryEventObjectFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DestroyEventFactory DestroyEventFactory;
 struct DestroyEventFactory {
@@ -50,6 +54,14 @@ void DestroyEventFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DestroyEventFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEVENTFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEVENTFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEVENTFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+
 #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
 #endif
@@ -58,4 +70,5 @@ void DestroyEventFactory_register(void);
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEVENTFACTORY_H
+#endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_EVENT_DESTROYEVENTFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

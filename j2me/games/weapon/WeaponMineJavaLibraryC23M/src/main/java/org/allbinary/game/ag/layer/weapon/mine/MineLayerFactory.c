@@ -2,7 +2,9 @@
 #include "org/allbinary/game/ag/layer/weapon/mine/MineLayerFactory.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/view/ViewPositionFactoryInterface.h"
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayer.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineLayer.h"
+#endif
 
 
 

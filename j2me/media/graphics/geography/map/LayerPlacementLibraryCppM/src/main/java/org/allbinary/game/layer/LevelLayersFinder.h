@@ -68,7 +68,7 @@ class EnumerationUtil;
         
 class LevelLayersFinder
             : public virtual Object
-         {
+             {
 
     private: static LevelLayersFinder* instance_owner();
     private: static LevelLayersFinder* instance;

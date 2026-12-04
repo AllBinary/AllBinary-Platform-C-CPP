@@ -59,7 +59,7 @@
         //import org.allbinary.logic.communication.log.PreLogUtil;
 class AppletUtil
             : public virtual Object
-         {
+             {
 
     private: static inline bool applet = false;
 

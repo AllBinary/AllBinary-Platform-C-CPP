@@ -911,7 +911,7 @@ this->logUtil->putF("Not Implemented since not a game", this, "setGameOver");
     HighScores* highScores = this->highScoresHelper->getNextHighScores();;
     
 
-                        if(highScores == NullHighScoresSingletonFactory::getInstance())
+                        if((dynamic_cast<const void*>(highScores) == dynamic_cast<const void*>(NullHighScoresSingletonFactory::getInstance())))
                         
                                     {
                                     newState= 0;

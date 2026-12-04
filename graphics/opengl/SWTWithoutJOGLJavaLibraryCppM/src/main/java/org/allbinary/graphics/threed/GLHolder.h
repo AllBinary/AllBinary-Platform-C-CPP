@@ -59,7 +59,7 @@
         
 class GLHolder
             : public virtual Object
-         {
+             {
 
     public: bool isCreated = true;
 

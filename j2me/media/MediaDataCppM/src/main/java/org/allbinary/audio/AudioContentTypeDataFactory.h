@@ -64,7 +64,7 @@ class AudioContentTypeData;
         
 class AudioContentTypeDataFactory
             : public virtual Object
-         {
+             {
 
     private: static AudioContentTypeDataFactory* instance_owner();
     private: static AudioContentTypeDataFactory* instance;

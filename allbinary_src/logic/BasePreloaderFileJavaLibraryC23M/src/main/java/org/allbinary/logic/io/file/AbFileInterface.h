@@ -25,9 +25,13 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/FilenameFilter.h"
 #include "java/io/IOException.h"
 #include "java/net/URI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbFileInterface AbFileInterface;
 struct AbFileInterface {
@@ -157,5 +161,16 @@ static inline URI* AbFileInterface_toURI(void* this) {
 }
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_FILE_ABFILEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_FILE_ABFILEINTERFACE_H_AFTER_STRUCT
+
+#include "java/io/FilenameFilter.h"
+#include "java/io/IOException.h"
+#include "java/net/URI.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

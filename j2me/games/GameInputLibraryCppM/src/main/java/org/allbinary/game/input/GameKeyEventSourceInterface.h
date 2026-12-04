@@ -57,7 +57,7 @@
         
 class GameKeyEventSourceInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int32_t getSourceId() = 0;
 

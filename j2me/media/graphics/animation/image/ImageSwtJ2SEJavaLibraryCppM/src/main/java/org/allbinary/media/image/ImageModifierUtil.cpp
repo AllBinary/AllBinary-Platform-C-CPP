@@ -99,6 +99,11 @@
 #elif __has_include("ImageCopyUtil.h")
 #include "ImageCopyUtil.h"
 #endif
+#if __has_include("org/allbinary/media/image/EclipseImage.h")
+#include "org/allbinary/media/image/EclipseImage.h"
+#elif __has_include("EclipseImage.h")
+#include "EclipseImage.h"
+#endif
 #if __has_include("org/allbinary/media/image/SwtOpenGLESImageBridge.h")
 #include "org/allbinary/media/image/SwtOpenGLESImageBridge.h"
 #elif __has_include("SwtOpenGLESImageBridge.h")
@@ -128,7 +133,7 @@ ImageModifierUtil* ImageModifierUtil::instance = ImageModifierUtil::instance_own
 
     auto ImageModifierUtil::setColor(Image* unusedOriginalImage, Image* image, int32_t imageIndex, BasicColor* basicColor) -> void{
 
-    Image* newBufferedImage;;
+    EclipseImage* newBufferedImage;;
     
 
                         if(image->isMutable())
@@ -137,7 +142,7 @@ ImageModifierUtil* ImageModifierUtil::instance = ImageModifierUtil::instance_own
                                     
     SwtMutableImage* swtImage = dynamic_cast<SwtMutableImage*>(image);;
     
-newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
+newBufferedImage= dynamic_cast<EclipseImage*>(swtImage->getImage());
     
 
                                     }
@@ -146,7 +151,7 @@ newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
                             
     SwtImmutableImage* swtImage = dynamic_cast<SwtImmutableImage*>(image);;
     
-newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
+newBufferedImage= dynamic_cast<EclipseImage*>(swtImage->getImage());
     
 
                         }
@@ -264,7 +269,7 @@ openGLESImage->openGLESImageProperties->bluef= basicColor->getBlueComponent();
                                     }
                                 
 
-    Image* newBufferedImage;;
+    EclipseImage* newBufferedImage;;
     
 
                         if(image->isMutable())
@@ -273,7 +278,7 @@ openGLESImage->openGLESImageProperties->bluef= basicColor->getBlueComponent();
                                     
     SwtMutableImage* swtImage = dynamic_cast<SwtMutableImage*>(image);;
     
-newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
+newBufferedImage= dynamic_cast<EclipseImage*>(swtImage->getImage());
     
 
                                     }
@@ -282,7 +287,7 @@ newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
                             
     SwtImmutableImage* swtImage = dynamic_cast<SwtImmutableImage*>(image);;
     
-newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
+newBufferedImage= dynamic_cast<EclipseImage*>(swtImage->getImage());
     
 
                         }
@@ -390,7 +395,7 @@ this->setAlphaSWT(image, alphaInt);
     int8_t alpha = static_cast<int8_t>(alphaInt);;
     
 
-    Image* newBufferedImage;;
+    EclipseImage* newBufferedImage;;
     
 
                         if(image->isMutable())
@@ -399,7 +404,7 @@ this->setAlphaSWT(image, alphaInt);
                                     
     SwtMutableImage* swtImage = dynamic_cast<SwtMutableImage*>(image);;
     
-newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
+newBufferedImage= dynamic_cast<EclipseImage*>(swtImage->getImage());
     
 
                                     }
@@ -408,7 +413,7 @@ newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
                             
     SwtImmutableImage* swtImage = dynamic_cast<SwtImmutableImage*>(image);;
     
-newBufferedImage= dynamic_cast<Image*>(swtImage->getImage());
+newBufferedImage= dynamic_cast<EclipseImage*>(swtImage->getImage());
     
 
                         }

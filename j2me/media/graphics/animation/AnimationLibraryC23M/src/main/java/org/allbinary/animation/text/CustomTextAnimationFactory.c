@@ -7,8 +7,12 @@
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/text/CustomTextAnimation.h")
 #include "org/allbinary/animation/text/CustomTextAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/text/AdjustCustomTextAnimation.h")
 #include "org/allbinary/animation/text/AdjustCustomTextAnimation.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

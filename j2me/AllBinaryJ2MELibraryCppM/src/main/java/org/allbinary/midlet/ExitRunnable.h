@@ -72,7 +72,7 @@ class AllBinaryMidlet;
         
 class ExitRunnable
             : public virtual Object
-        , public virtual Runnable {
+            , public virtual Runnable {
 
     /*protected*/ public: LogUtil* logUtil;
 

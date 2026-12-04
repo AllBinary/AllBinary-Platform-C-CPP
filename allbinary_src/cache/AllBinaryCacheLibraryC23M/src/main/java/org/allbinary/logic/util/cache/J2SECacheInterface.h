@@ -26,8 +26,12 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AutomaticCacheInterface AutomaticCacheInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Set.h"
 #include "org/allbinary/logic/util/cache/AutomaticCacheInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct J2SECacheInterface J2SECacheInterface;
 struct J2SECacheInterface {
@@ -43,5 +47,15 @@ static inline Set* J2SECacheInterface_keySet(void* this) {
 #define J2SECacheInterface_get AutomaticCacheInterface_get
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_J2SECACHEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_CACHE_J2SECACHEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_CACHE_J2SECACHEINTERFACE_H_AFTER_STRUCT
+
+#include "java/util/Set.h"
+#include "org/allbinary/logic/util/cache/AutomaticCacheInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_J2SECACHEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

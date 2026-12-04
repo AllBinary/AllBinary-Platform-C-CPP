@@ -35,7 +35,11 @@ typedef struct EventStrings EventStrings;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicEventHandler BasicEventHandler;
 struct BasicEventHandler {
@@ -74,6 +78,14 @@ void BasicEventHandler_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicEventHandler_register(void);
 
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLER_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
@@ -85,4 +97,5 @@ void BasicEventHandler_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLER_H
+#endif // ORG_ALLBINARY_LOGIC_UTIL_EVENT_HANDLER_BASICEVENTHANDLER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

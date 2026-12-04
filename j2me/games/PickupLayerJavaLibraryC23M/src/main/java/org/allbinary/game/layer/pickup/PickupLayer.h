@@ -41,9 +41,13 @@ typedef struct RemoteInfo RemoteInfo;
 typedef struct Rectangle Rectangle;
 typedef struct OpenGLSurfaceChangedInterface OpenGLSurfaceChangedInterface;
 typedef struct ViewPositionBase ViewPositionBase;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
 #include "org/allbinary/game/layer/pickup/PickupableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PickupLayer PickupLayer;
 struct PickupLayer {
@@ -421,6 +425,16 @@ void PickupLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PickupLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/multiplayer/layer/MultiPlayerGameLayer.h"
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterface.h"
+#include "org/allbinary/game/layer/pickup/PickupableInterface.h"
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -429,4 +443,5 @@ void PickupLayer_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPLAYER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKUPLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

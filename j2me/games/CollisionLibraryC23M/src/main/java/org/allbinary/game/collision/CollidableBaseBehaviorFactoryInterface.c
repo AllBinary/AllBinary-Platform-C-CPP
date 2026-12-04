@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/collision/CollidableBaseBehaviorFactoryInterface.h"
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
 
 
 

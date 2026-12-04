@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfigurationFactory.h"
+#if __has_include("org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h")
 #include "org/allbinary/input/motion/gesture/configuration/MotionGestureConfiguration.h"
+#endif
 
 
 static MotionGestureConfiguration* MotionGestureConfigurationFactory_config;

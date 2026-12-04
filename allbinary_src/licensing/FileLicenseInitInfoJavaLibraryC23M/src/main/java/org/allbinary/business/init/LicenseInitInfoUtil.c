@@ -14,7 +14,15 @@
 #include "org/allbinary/logic/system/security/crypt/DatabaseEncoder.h"
 #include "org/allbinary/logic/system/security/crypt/WeakCrypt.h"
 #include "org/allbinary/string/CommonLabels.h"
+#if __has_include("org/allbinary/business/init/LicenseInitInfo.h")
 #include "org/allbinary/business/init/LicenseInitInfo.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
+#include "org/allbinary/globals/URLGLOBALS.h"
+#endif
+#if __has_include("org/allbinary/globals/PATH_GLOBALS.h")
+#include "org/allbinary/globals/PATH_GLOBALS.h"
+#endif
 #if __has_include("org/allbinary/globals/PATH_GLOBALS.h")
 #include "org/allbinary/globals/PATH_GLOBALS.h"
 #endif
@@ -23,6 +31,12 @@
 #endif
 #if __has_include("org/allbinary/logic/io/FileStreamFactory.h")
 #include "org/allbinary/logic/io/FileStreamFactory.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
+#include "org/allbinary/globals/URLGLOBALS.h"
+#endif
+#if __has_include("org/allbinary/globals/PATH_GLOBALS.h")
+#include "org/allbinary/globals/PATH_GLOBALS.h"
 #endif
 #if __has_include("org/allbinary/globals/PATH_GLOBALS.h")
 #include "org/allbinary/globals/PATH_GLOBALS.h"

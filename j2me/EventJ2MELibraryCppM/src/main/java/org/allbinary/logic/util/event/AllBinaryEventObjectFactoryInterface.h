@@ -62,7 +62,7 @@ class AllBinaryEventObject;
         
 class AllBinaryEventObjectFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual AllBinaryEventObject* getInstance() = 0;
 

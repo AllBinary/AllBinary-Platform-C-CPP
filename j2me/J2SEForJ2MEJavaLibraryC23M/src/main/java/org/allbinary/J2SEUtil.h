@@ -25,9 +25,13 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/HashMap.h"
 #include "java/util/Map.h"
 #include "java/util/Set.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //J2SEForJ2ME
 typedef struct J2SEUtil J2SEUtil;
@@ -52,5 +56,16 @@ void J2SEUtil_staticInit(void);
 void J2SEUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_J2SEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_J2SEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_J2SEUTIL_H_AFTER_STRUCT
+
+#include "java/util/HashMap.h"
+#include "java/util/Map.h"
+#include "java/util/Set.h"
+
+
+
+#endif // ORG_ALLBINARY_J2SEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

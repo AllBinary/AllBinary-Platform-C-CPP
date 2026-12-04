@@ -29,7 +29,11 @@ typedef struct BaseSoundsFactory BaseSoundsFactory;
 typedef struct Sound Sound;
 typedef struct SelectSound SelectSound;
 typedef struct ErrorSound ErrorSound;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/media/audio/BaseSoundsFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct EarlySoundsFactory EarlySoundsFactory;
 struct EarlySoundsFactory {
@@ -55,5 +59,14 @@ void EarlySoundsFactory_staticInit(void);
 void EarlySoundsFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_MEDIA_AUDIO_EARLYSOUNDSFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_EARLYSOUNDSFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_EARLYSOUNDSFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/media/audio/BaseSoundsFactory.h"
+
+
+
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_EARLYSOUNDSFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

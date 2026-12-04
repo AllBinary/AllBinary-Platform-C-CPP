@@ -70,7 +70,7 @@ class MultipassState;
         
 class GeographicPathFinderBase
             : public virtual Object
-         {
+             {
 
     private: static GeographicPathFinderBase* NULL_GEOGRAPHIC_PATH_FINDER_BASE_owner();
     public: static GeographicPathFinderBase* NULL_GEOGRAPHIC_PATH_FINDER_BASE;

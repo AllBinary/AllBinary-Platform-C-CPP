@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/graphics/color/BasicColorUtil.h")
 #include "org/allbinary/graphics/color/BasicColorUtil.h"
+#endif
 
 
 

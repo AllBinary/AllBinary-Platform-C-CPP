@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thread/NullPriorityRunnable.h"
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
 #include "org/allbinary/thread/PriorityRunnable.h"
+#endif
 
 
 

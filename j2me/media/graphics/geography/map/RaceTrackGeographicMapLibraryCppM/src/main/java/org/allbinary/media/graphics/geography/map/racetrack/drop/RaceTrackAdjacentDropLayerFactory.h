@@ -63,7 +63,7 @@ class LayerInterfaceFactoryInterface;
         
 class RaceTrackAdjacentDropLayerFactory
             : public virtual Object
-         {
+             {
 
     private: static RaceTrackAdjacentDropLayerFactory* DROP_LAYER_FACTORY_owner();
     private: static RaceTrackAdjacentDropLayerFactory* DROP_LAYER_FACTORY;

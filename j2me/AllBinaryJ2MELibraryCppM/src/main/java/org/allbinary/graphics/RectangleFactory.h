@@ -71,7 +71,7 @@ class PointFactory;
         
 class RectangleFactory
             : public virtual Object
-         {
+             {
 
     private: static Rectangle* SINGLETON_owner();
     public: static Rectangle* SINGLETON;

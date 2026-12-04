@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/io/file/AbFileNativeUtil.h"
+#if __has_include("org/allbinary/logic/io/file/AbFile.h")
 #include "org/allbinary/logic/io/file/AbFile.h"
+#endif
 
 
 

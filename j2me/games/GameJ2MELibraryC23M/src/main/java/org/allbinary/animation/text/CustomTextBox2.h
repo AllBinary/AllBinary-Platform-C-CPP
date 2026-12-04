@@ -29,7 +29,11 @@ typedef struct CommandListener CommandListener;
 typedef struct Font Font;
 typedef struct BasicColor BasicColor;
 typedef struct CustomTextBox CustomTextBox;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/form/item/CustomTextBox.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CustomTextBox2 CustomTextBox2;
 struct CustomTextBox2 {
@@ -384,5 +388,14 @@ void CustomTextBox2_staticInit(void);
 void CustomTextBox2_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOX2_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOX2_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOX2_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/form/item/CustomTextBox.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_TEXT_CUSTOMTEXTBOX2_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

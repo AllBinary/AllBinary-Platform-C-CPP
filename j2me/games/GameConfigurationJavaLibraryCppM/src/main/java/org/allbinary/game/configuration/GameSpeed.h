@@ -69,7 +69,7 @@ class GameConfiguration;
         
 class GameSpeed
             : public virtual Object
-         {
+             {
 
     private: static GameSpeed* instance_owner();
     private: static GameSpeed* instance;

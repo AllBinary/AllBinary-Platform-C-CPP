@@ -49,11 +49,15 @@ typedef struct CommonStrings CommonStrings;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/DataInputStream.h"
 #include "java/io/EOFException.h"
 #include "java/io/IOException.h"
 #include "org/allbinary/game/score/HighScores.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RecordStoreHighScores RecordStoreHighScores;
 struct RecordStoreHighScores {
@@ -113,6 +117,18 @@ void RecordStoreHighScores_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void RecordStoreHighScores_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_SCORE_RECORDSTOREHIGHSCORES_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_RECORDSTOREHIGHSCORES_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_RECORDSTOREHIGHSCORES_H_AFTER_STRUCT
+
+#include "java/io/ByteArrayInputStream.h"
+#include "java/io/DataInputStream.h"
+#include "java/io/EOFException.h"
+#include "java/io/IOException.h"
+#include "org/allbinary/game/score/HighScores.h"
+
 #if __has_include("javax/microedition/rms/RecordComparator.h")
 #include "javax/microedition/rms/RecordComparator.h"
 #endif
@@ -139,4 +155,5 @@ void RecordStoreHighScores_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_SCORE_RECORDSTOREHIGHSCORES_H
+#endif // ORG_ALLBINARY_GAME_SCORE_RECORDSTOREHIGHSCORES_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

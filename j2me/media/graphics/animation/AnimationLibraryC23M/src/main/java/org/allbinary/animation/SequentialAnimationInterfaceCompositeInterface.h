@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct IndexedAnimationInterfaceCompositeInterface IndexedAnimationInterfaceCompositeInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimationInterfaceCompositeInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SequentialAnimationInterfaceCompositeInterface SequentialAnimationInterfaceCompositeInterface;
 struct SequentialAnimationInterfaceCompositeInterface {
@@ -37,5 +41,14 @@ struct SequentialAnimationInterfaceCompositeInterface {
 void SequentialAnimationInterfaceCompositeInterface_staticInit(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_SEQUENTIALANIMATIONINTERFACECOMPOSITEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_SEQUENTIALANIMATIONINTERFACECOMPOSITEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_SEQUENTIALANIMATIONINTERFACECOMPOSITEINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimationInterfaceCompositeInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_SEQUENTIALANIMATIONINTERFACECOMPOSITEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

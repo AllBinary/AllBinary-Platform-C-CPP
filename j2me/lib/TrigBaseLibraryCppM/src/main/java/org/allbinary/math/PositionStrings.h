@@ -62,7 +62,7 @@ class JsProperty;
         
 class PositionStrings
             : public virtual Object
-         {
+             {
 
     private: static PositionStrings* instance_owner();
     private: static PositionStrings* instance;

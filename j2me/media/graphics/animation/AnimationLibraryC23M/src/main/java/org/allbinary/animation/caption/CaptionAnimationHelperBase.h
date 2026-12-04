@@ -28,7 +28,11 @@
 typedef struct Graphics Graphics;
 typedef struct Animation Animation;
 typedef struct BasicColor BasicColor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/Animation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CaptionAnimationHelperBase CaptionAnimationHelperBase;
 struct CaptionAnimationHelperBase {
@@ -107,5 +111,14 @@ void CaptionAnimationHelperBase_staticInit(void);
 void CaptionAnimationHelperBase_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONANIMATIONHELPERBASE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONANIMATIONHELPERBASE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONANIMATIONHELPERBASE_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/Animation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONANIMATIONHELPERBASE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

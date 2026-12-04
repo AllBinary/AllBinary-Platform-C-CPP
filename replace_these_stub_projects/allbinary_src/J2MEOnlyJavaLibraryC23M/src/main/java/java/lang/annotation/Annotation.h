@@ -11,6 +11,10 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Annotation Annotation;
 struct Annotation {
@@ -25,5 +29,13 @@ static inline const char* Annotation_annotationType(void* this) {
 }
 
 
-
 #endif // JAVA_LANG_ANNOTATION_ANNOTATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVA_LANG_ANNOTATION_ANNOTATION_H_AFTER_STRUCT
+#define JAVA_LANG_ANNOTATION_ANNOTATION_H_AFTER_STRUCT
+
+
+
+
+#endif // JAVA_LANG_ANNOTATION_ANNOTATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

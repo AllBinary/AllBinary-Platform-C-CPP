@@ -64,7 +64,7 @@ class GeologicalResourceInfoHudPaintable;
         
 class GeologicalResourceInfoHudPaintableSingleton
             : public virtual Object
-         {
+             {
 
     private: static GeologicalResourceInfoHudPaintable* instance_owner();
     private: static GeologicalResourceInfoHudPaintable* instance;

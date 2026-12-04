@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/audio/EarlySoundsFactory.h"
+#if __has_include("org/allbinary/media/audio/BaseSoundsFactory.h")
 #include "org/allbinary/media/audio/BaseSoundsFactory.h"
+#endif
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/SelectSound.h")
 #include "org/allbinary/media/audio/SelectSound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/ErrorSound.h")
 #include "org/allbinary/media/audio/ErrorSound.h"
+#endif
 
 
 static EarlySoundsFactory* EarlySoundsFactory_instance;

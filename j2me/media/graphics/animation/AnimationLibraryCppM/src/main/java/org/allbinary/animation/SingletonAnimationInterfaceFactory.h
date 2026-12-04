@@ -69,7 +69,7 @@ class Animation;
         
 class SingletonAnimationInterfaceFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
 
     private: Animation* animationInterface;
 

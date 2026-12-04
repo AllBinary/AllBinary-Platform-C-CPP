@@ -60,7 +60,7 @@ class Graphics;
         
 class ItemPaintable
             : public virtual Object
-         {
+             {
 
 
             

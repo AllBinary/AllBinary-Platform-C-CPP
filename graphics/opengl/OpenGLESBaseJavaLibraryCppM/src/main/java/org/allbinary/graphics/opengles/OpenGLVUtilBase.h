@@ -60,7 +60,7 @@ class GL10;
         
 class OpenGLVUtilBase
             : public virtual Object
-         {
+             {
 
 
             

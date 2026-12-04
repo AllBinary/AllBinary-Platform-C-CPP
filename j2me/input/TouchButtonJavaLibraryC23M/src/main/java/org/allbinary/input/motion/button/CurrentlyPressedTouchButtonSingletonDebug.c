@@ -4,8 +4,12 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h")
 #include "org/allbinary/input/motion/button/CurrentlyPressedTouchButtonSingleton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

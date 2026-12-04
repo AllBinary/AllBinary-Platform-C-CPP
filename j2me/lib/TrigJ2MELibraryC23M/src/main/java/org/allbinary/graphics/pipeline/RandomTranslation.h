@@ -28,6 +28,10 @@
 typedef struct BasicGraphicsPipeline BasicGraphicsPipeline;
 typedef struct MyRandomFactory MyRandomFactory;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RandomTranslation RandomTranslation;
 struct RandomTranslation {
@@ -45,8 +49,16 @@ void RandomTranslation_staticInit(void);
 void RandomTranslation_register(void);
 
 
+#endif // ORG_ALLBINARY_GRAPHICS_PIPELINE_RANDOMTRANSLATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_PIPELINE_RANDOMTRANSLATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_PIPELINE_RANDOMTRANSLATION_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GRAPHICS_PIPELINE_RANDOMTRANSLATION_H
+#endif // ORG_ALLBINARY_GRAPHICS_PIPELINE_RANDOMTRANSLATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

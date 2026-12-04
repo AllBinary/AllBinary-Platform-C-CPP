@@ -71,7 +71,7 @@ class GPoint;
         
 class RelativeRelationship
             : public virtual Object
-         {
+             {
 
     private: static RelativeRelationship* NULL_RELATIVE_RELATIONSHIP_owner();
     public: static RelativeRelationship* NULL_RELATIVE_RELATIONSHIP;

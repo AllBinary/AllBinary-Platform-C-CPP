@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/score/NoScoreable.h"
+#if __has_include("org/allbinary/game/score/Scoreable.h")
 #include "org/allbinary/game/score/Scoreable.h"
+#endif
 
 
 static NoScoreable* NoScoreable_SINGLETON;

@@ -66,7 +66,7 @@ class BasicUserRoleFactory;
         
 class AdminRoleFactory
             : public virtual Object
-         {
+             {
 
     private: static AdminRoleFactory* instance_owner();
     private: static AdminRoleFactory* instance;

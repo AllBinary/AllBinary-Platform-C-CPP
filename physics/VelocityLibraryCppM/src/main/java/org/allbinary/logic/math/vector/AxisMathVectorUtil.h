@@ -60,7 +60,7 @@ class NoDecimalTrigTable;
         
 class AxisMathVectorUtil
             : public virtual Object
-         {
+             {
 
     private: static AxisMathVectorUtil* instance_owner();
     private: static AxisMathVectorUtil* instance;

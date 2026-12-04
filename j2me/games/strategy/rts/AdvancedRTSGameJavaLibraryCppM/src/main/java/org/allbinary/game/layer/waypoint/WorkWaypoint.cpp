@@ -175,7 +175,7 @@ unitLayer->setLoad(maxResourceLoad);
     WaypointInfoHudPaintable* waypointInfoHudPaintable = dynamic_cast<WaypointInfoHudPaintable*>(this->ownerLayer->getHudPaintable());;
     
 
-                        if(this->ownerLayer == waypointInfoHudPaintable->getRtsLayer())
+                        if((dynamic_cast<const void*>(this->ownerLayer) == dynamic_cast<const void*>(waypointInfoHudPaintable->getRtsLayer())))
                         
                                     {
                                     waypointInfoHudPaintable->updateSelectionInfo();

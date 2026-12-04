@@ -69,7 +69,7 @@ class MineLayer;
         
 class MineLayerFactory
             : public virtual Object
-        , public virtual AllBinaryLayerFactoryInterface {
+            , public virtual AllBinaryLayerFactoryInterface {
 
     private: ViewPositionFactoryInterface* viewPositionFactoryInterface;
 

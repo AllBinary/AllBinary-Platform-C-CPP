@@ -64,7 +64,7 @@ class AbPath;
         
 class AbPathUtil
             : public virtual Object
-         {
+             {
 
     private: static AbPathUtil* instance_owner();
     private: static AbPathUtil* instance;

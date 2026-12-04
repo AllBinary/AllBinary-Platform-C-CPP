@@ -62,7 +62,7 @@ class NullUtil;
         
 class OrientationMotionGestureFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

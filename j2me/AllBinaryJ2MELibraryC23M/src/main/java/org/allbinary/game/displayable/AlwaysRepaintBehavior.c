@@ -4,8 +4,12 @@
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#if __has_include("org/allbinary/game/displayable/RepaintBehavior.h")
 #include "org/allbinary/game/displayable/RepaintBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/RepaintRunnable.h")
 #include "org/allbinary/game/displayable/RepaintRunnable.h"
+#endif
 #if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #endif

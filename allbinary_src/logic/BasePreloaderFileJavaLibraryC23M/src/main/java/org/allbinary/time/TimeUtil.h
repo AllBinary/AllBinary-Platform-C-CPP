@@ -25,8 +25,12 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Calendar.h"
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TimeUtil TimeUtil;
 struct TimeUtil {
@@ -52,5 +56,15 @@ void TimeUtil_staticInit(void);
 void TimeUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_TIME_TIMEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_TIME_TIMEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_TIME_TIMEUTIL_H_AFTER_STRUCT
+
+#include "java/util/Calendar.h"
+#include "java/lang/Integer.h"
+
+
+
+#endif // ORG_ALLBINARY_TIME_TIMEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

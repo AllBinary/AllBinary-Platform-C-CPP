@@ -11,8 +11,12 @@
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/BoundBounceAI.h")
 #include "org/allbinary/game/ag/ai/BoundBounceAI.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/ReverseVelocityBoundsVisitor.h")
 #include "org/allbinary/game/ag/ai/ReverseVelocityBoundsVisitor.h"
+#endif
 #if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
 #include "org/allbinary/game/ag/ai/BasicDecimal.h"
 #endif
@@ -51,6 +55,9 @@
 #endif
 #if __has_include("org/allbinary/util/BasicDecimal.h")
 #include "org/allbinary/util/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 #if __has_include("org/allbinary/graphics/PointFactory.h")
 #include "org/allbinary/graphics/PointFactory.h"

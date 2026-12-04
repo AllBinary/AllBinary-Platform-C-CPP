@@ -15,7 +15,11 @@ typedef struct IndexedAnimation IndexedAnimation;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct Graphics Graphics;
 typedef struct BasicColor BasicColor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FillAnimation FillAnimation;
 struct FillAnimation {
@@ -131,5 +135,14 @@ void FillAnimation_staticInit(void);
 void FillAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_FILLANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_FILLANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_FILLANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_FILLANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

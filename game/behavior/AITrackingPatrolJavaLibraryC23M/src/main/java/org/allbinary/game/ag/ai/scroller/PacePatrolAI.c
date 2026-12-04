@@ -16,7 +16,9 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/ag/ai/scroller/BasePatrolAI.h")
 #include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+#endif
 #if __has_include("org/allbinary/game/tracking/TrackingEventHandler.h")
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
 #endif

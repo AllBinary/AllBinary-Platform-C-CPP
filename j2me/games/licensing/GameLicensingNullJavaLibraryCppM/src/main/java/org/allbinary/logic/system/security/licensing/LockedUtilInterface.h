@@ -62,7 +62,7 @@ class LockableFeature;
         
 class LockedUtilInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool isLocked() = 0;
 

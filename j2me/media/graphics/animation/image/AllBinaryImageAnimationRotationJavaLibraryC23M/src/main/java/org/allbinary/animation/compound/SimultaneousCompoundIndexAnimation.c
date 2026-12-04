@@ -135,7 +135,7 @@ void SimultaneousCompoundIndexAnimation_nextFrame(SimultaneousCompoundIndexAnima
 }
 
 
-void SimultaneousCompoundIndexAnimation_setSequence(SimultaneousCompoundIndexAnimation* this, int32_t* sequence) {
+void (SimultaneousCompoundIndexAnimation_setSequence)(SimultaneousCompoundIndexAnimation* this, int32_t* sequence) {
 }
 
 

@@ -83,7 +83,7 @@ template<typename T1, typename T2> class ABHashtable;
         
 class RTSFormInput
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

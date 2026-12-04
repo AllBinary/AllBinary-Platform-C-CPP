@@ -64,7 +64,7 @@ class CollisionType;
         
 class CollisionTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static CollisionTypeFactory* SINGLETON_owner();
     private: static CollisionTypeFactory* SINGLETON;

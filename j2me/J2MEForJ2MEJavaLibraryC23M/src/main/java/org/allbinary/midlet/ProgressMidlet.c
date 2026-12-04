@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/system/security/licensing/ClientInformationFactory.h"
 #include "org/allbinary/thread/PrimaryThreadPool.h"
 #include "org/allbinary/thread/ThreadPool.h"
+#if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
 #include "org/allbinary/midlet/AllBinaryMidlet.h"
+#endif
+#if __has_include("org/allbinary/midlet/MidletExitProcessorFactory.h")
 #include "org/allbinary/midlet/MidletExitProcessorFactory.h"
+#endif
+#if __has_include("org/allbinary/midlet/ExitRunnable.h")
 #include "org/allbinary/midlet/ExitRunnable.h"
+#endif
 
 
 

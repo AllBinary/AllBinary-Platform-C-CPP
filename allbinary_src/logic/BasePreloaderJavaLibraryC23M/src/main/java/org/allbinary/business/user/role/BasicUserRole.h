@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicUserRoles BasicUserRoles;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/Serializable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicUserRole BasicUserRole;
 struct BasicUserRole {
@@ -62,5 +66,14 @@ void BasicUserRole_staticInit(void);
 void BasicUserRole_register(void);
 
 
-
 #endif // ORG_ALLBINARY_BUSINESS_USER_ROLE_BASICUSERROLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_BUSINESS_USER_ROLE_BASICUSERROLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_BUSINESS_USER_ROLE_BASICUSERROLE_H_AFTER_STRUCT
+
+#include "java/io/Serializable.h"
+
+
+
+#endif // ORG_ALLBINARY_BUSINESS_USER_ROLE_BASICUSERROLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

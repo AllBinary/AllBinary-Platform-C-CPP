@@ -67,7 +67,7 @@ class CollidableBaseBehavior;
         
 class CollidableBaseBehaviorFactory
             : public virtual Object
-        , public virtual CollidableBaseBehaviorFactoryInterface {
+            , public virtual CollidableBaseBehaviorFactoryInterface {
 
 
             

@@ -3,8 +3,12 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/io/file/AbFile.h"
 #include "org/allbinary/logic/io/path/AbPath.h"
+#if __has_include("org/allbinary/logic/io/AbFileInputStream.h")
 #include "org/allbinary/logic/io/AbFileInputStream.h"
+#endif
+#if __has_include("org/allbinary/logic/io/AbFileOutputStream.h")
 #include "org/allbinary/logic/io/AbFileOutputStream.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

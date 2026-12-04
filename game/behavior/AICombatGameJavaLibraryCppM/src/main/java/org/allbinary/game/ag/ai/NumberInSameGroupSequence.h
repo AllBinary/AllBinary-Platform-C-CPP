@@ -64,7 +64,7 @@ class SmallIntegerSingletonFactory;
         
 class NumberInSameGroupSequence
             : public virtual Object
-         {
+             {
 
     public: static NumberInSameGroupSequence* getInstance();
 

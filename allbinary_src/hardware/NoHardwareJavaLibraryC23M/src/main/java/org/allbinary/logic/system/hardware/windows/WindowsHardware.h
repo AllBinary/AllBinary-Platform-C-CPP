@@ -41,7 +41,11 @@ typedef struct MonitorInterface MonitorInterface;
 typedef struct UsbInterface UsbInterface;
 typedef struct VideoInterface VideoInterface;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WindowsHardware WindowsHardware;
 struct WindowsHardware {
@@ -90,6 +94,14 @@ void WindowsHardware_staticInit(void);
 void WindowsHardware_register(void);
 
 
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_WINDOWS_WINDOWSHARDWARE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_WINDOWS_WINDOWSHARDWARE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_WINDOWS_WINDOWSHARDWARE_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+
+
 #if __has_include("org/allbinary/logic/system/hardware/components/interfaces/BridgeInterface.h")
 #include "org/allbinary/logic/system/hardware/components/interfaces/BridgeInterface.h"
 #endif
@@ -130,4 +142,5 @@ void WindowsHardware_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_WINDOWS_WINDOWSHARDWARE_H
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_WINDOWS_WINDOWSHARDWARE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

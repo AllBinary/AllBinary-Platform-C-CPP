@@ -58,7 +58,7 @@ class Command;
         
 class MyCommandInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void addCommand(Command* command) = 0;
 

@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct AllBinaryGameLayerManager AllBinaryGameLayerManager;
 typedef struct DisplayableInterface DisplayableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryGameCanvasInterface AllBinaryGameCanvasInterface;
 struct AllBinaryGameCanvasInterface {
@@ -47,8 +51,17 @@ static inline AllBinaryGameLayerManager* AllBinaryGameCanvasInterface_getLayerMa
 #define AllBinaryGameCanvasInterface_setCommandListener DisplayableInterface_setCommandListener
 
 
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVASINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVASINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVASINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+
+
 #if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVASINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVASINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

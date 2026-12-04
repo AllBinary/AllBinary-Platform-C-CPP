@@ -2,8 +2,12 @@
 #include "org/allbinary/game/ag/layer/weapon/mine/MineLayerCircularStaticPool.h"
 #include "org/allbinary/game/layer/weapon/WeaponLayerCircularPool.h"
 #include "org/allbinary/view/ViewPositionFactoryInterface.h"
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineCountedPickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineCountedPickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayerFactory.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineLayerFactory.h"
+#endif
 
 
 static WeaponLayerCircularPool* MineLayerCircularStaticPool_WEAPON_LAYER_CIRCULAR_STATIC_POOL;

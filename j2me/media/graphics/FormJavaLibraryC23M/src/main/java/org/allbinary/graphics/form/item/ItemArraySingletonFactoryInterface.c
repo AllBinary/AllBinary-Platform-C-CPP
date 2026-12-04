@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/item/ItemArraySingletonFactoryInterface.h"
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#endif
 
 
 

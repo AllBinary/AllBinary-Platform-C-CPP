@@ -45,7 +45,7 @@
         
 class OpenGLStrings
             : public virtual Object
-         {
+             {
 
     private: static OpenGLStrings* instance_owner();
     private: static OpenGLStrings* instance;

@@ -62,7 +62,7 @@ class PickupBehavior;
         
 class PickupCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual PickupBehavior* getPickupBehavior() = 0;
 

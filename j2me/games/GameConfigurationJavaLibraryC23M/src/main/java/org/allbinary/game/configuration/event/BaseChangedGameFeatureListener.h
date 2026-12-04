@@ -38,7 +38,11 @@ typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BaseChangedGameFeatureListener BaseChangedGameFeatureListener;
 struct BaseChangedGameFeatureListener {
@@ -71,6 +75,14 @@ void BaseChangedGameFeatureListener_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BaseChangedGameFeatureListener_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_BASECHANGEDGAMEFEATURELISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_BASECHANGEDGAMEFEATURELISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_BASECHANGEDGAMEFEATURELISTENER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+
 #if __has_include("org/allbinary/game/configuration/feature/GameFeatureUtil.h")
 #include "org/allbinary/game/configuration/feature/GameFeatureUtil.h"
 #endif
@@ -82,4 +94,5 @@ void BaseChangedGameFeatureListener_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_BASECHANGEDGAMEFEATURELISTENER_H
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_EVENT_BASECHANGEDGAMEFEATURELISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

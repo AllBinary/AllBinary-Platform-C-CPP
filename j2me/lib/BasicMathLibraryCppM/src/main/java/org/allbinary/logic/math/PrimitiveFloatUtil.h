@@ -61,7 +61,7 @@
         
 class PrimitiveFloatUtil
             : public virtual Object
-         {
+             {
 
     public: static std::vector<float> getArrayInstance();
 

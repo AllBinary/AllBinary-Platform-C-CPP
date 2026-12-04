@@ -82,7 +82,7 @@ class CustomTextBoxIndexedAnimation;
         
 class CustomTextBoxIndexedAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
     /*protected*/ public: LogUtil* logUtil;
 

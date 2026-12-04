@@ -34,6 +34,9 @@
 #if __has_include("org/allbinary/util/AngleIncrementInfo.h")
 #include "org/allbinary/util/AngleIncrementInfo.h"
 #endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
 
 
 
@@ -111,7 +114,7 @@ void HackRotationSpriteIndexedAnimation_paintFrame(HackRotationSpriteIndexedAnim
 
 
 void HackRotationSpriteIndexedAnimation_paintXY(HackRotationSpriteIndexedAnimation* this, Graphics* g, int32_t x, int32_t y) {
-        Layer_setPosition(this->sprite, x, y);
+        GameLayer_setPosition(this->sprite, x, y);
         HackRotationSpriteIndexedAnimation_paint(this, g);
 }
 
@@ -146,7 +149,7 @@ int32_t HackRotationSpriteIndexedAnimation_getFrame(HackRotationSpriteIndexedAni
 }
 
 
-void HackRotationSpriteIndexedAnimation_setSequence(HackRotationSpriteIndexedAnimation* this, int32_t* sequence) {
+void (HackRotationSpriteIndexedAnimation_setSequence)(HackRotationSpriteIndexedAnimation* this, int32_t* sequence) {
 }
 
 

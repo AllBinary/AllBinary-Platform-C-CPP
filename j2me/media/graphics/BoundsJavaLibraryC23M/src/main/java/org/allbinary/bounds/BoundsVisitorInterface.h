@@ -25,6 +25,10 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BoundsVisitorInterface BoundsVisitorInterface;
 struct BoundsVisitorInterface {
@@ -64,5 +68,13 @@ static inline void BoundsVisitorInterface_minY(void* this) {
 }
 
 
-
 #endif // ORG_ALLBINARY_BOUNDS_BOUNDSVISITORINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_BOUNDS_BOUNDSVISITORINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_BOUNDS_BOUNDSVISITORINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_BOUNDS_BOUNDSVISITORINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

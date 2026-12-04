@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct Canvas Canvas;
 typedef struct CommonPhoneStrings CommonPhoneStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CanvasUtil CanvasUtil;
 struct CanvasUtil {
@@ -47,5 +51,13 @@ void CanvasUtil_staticInit(void);
 void CanvasUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_CANVASUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_CANVASUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_CANVASUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_CANVASUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

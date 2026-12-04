@@ -5,10 +5,18 @@
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionFormNoneFactory.h")
 #include "org/allbinary/graphics/form/ScrollSelectionFormNoneFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/CommandCurrentSelectionForm.h")
 #include "org/allbinary/graphics/form/CommandCurrentSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/FormType.h")
 #include "org/allbinary/graphics/form/FormType.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif

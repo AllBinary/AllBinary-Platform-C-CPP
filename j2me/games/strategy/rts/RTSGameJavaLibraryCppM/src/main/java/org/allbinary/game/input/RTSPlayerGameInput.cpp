@@ -256,7 +256,7 @@ this->layerPositionFinderInterface= layerPositionFinderInterface;
 this->selectedRTSLayerPlayerGameInput->setAllBinaryGameLayerManager(allBinaryGameLayerManager);
     
 
-                        if(this->selectedRtsFormInput != NullRTSFormInputFactory::getInstance())
+                        if((dynamic_cast<const void*>(this->selectedRtsFormInput) != dynamic_cast<const void*>(NullRTSFormInputFactory::getInstance())))
                         
                                     {
                                     this->selectedRtsFormInput->setAllBinaryGameLayerManager(allBinaryGameLayerManager);

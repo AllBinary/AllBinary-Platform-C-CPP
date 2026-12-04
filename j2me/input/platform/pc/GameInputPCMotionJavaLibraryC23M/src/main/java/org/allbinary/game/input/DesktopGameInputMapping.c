@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/DesktopGameInputMapping.h"
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#if __has_include("org/allbinary/game/input/PCGameInputMapping.h")
 #include "org/allbinary/game/input/PCGameInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/DesktopDefaultGameInputMapping.h")
 #include "org/allbinary/game/input/DesktopDefaultGameInputMapping.h"
+#endif
 
 
 

@@ -38,8 +38,12 @@ typedef struct MyFontProcessor MyFontProcessor;
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 typedef struct UpdateMyFontProcessor UpdateMyFontProcessor;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoresCanvasLevelChangeInputProcessor HighScoresCanvasLevelChangeInputProcessor;
 struct HighScoresCanvasLevelChangeInputProcessor {
@@ -130,6 +134,15 @@ void HighScoresCanvasLevelChangeInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoresCanvasLevelChangeInputProcessor_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASLEVELCHANGEINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASLEVELCHANGEINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASLEVELCHANGEINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+
 #if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #endif
@@ -138,4 +151,5 @@ void HighScoresCanvasLevelChangeInputProcessor_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASLEVELCHANGEINPUTPROCESSOR_H
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASLEVELCHANGEINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

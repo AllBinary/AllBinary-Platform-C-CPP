@@ -25,9 +25,13 @@ typedef struct FileFactory FileFactory;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/Closeable.h"
 #include "java/io/InputStream.h"
 #include "java/io/OutputStream.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ApplicationConfiguration ApplicationConfiguration;
 struct ApplicationConfiguration {
@@ -70,9 +74,20 @@ void ApplicationConfiguration_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ApplicationConfiguration_register(void);
 
+
+#endif // ORG_ALLBINARY_CONFIGURATION_APPLICATIONCONFIGURATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_CONFIGURATION_APPLICATIONCONFIGURATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_CONFIGURATION_APPLICATIONCONFIGURATION_H_AFTER_STRUCT
+
+#include "java/io/Closeable.h"
+#include "java/io/InputStream.h"
+#include "java/io/OutputStream.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_CONFIGURATION_APPLICATIONCONFIGURATION_H
+#endif // ORG_ALLBINARY_CONFIGURATION_APPLICATIONCONFIGURATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

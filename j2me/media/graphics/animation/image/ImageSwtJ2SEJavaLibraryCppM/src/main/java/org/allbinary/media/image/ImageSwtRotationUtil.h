@@ -74,7 +74,7 @@ class ImageUtil;
         
 class ImageSwtRotationUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageSwtRotationUtil* instance_owner();
     private: static ImageSwtRotationUtil* instance;

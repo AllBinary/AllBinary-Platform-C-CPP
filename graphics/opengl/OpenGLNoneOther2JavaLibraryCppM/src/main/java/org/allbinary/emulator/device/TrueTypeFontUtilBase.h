@@ -59,7 +59,7 @@
         
 class TrueTypeFontUtilBase
             : public virtual Object
-         {
+             {
 
 public: TrueTypeFontUtilBase(int32_t scale);
 

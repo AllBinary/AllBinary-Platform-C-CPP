@@ -6,10 +6,18 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
 #include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletStateFactory.h")
 #include "org/allbinary/game/midlet/DemoGameMidletStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEventHandler.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEventHandler.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

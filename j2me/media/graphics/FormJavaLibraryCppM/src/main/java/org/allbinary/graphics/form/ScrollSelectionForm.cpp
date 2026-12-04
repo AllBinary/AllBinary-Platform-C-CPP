@@ -174,7 +174,7 @@
 
         try {
             
-                        if(formPaintableFactory == ItemPaintableFactory::getInstance())
+                        if((dynamic_cast<const void*>(formPaintableFactory) == dynamic_cast<const void*>(ItemPaintableFactory::getInstance())))
                         
                                     {
                                     

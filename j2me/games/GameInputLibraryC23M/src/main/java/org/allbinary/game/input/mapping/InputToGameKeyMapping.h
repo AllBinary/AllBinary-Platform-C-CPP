@@ -39,7 +39,11 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/mapping/InputMapping.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 struct InputToGameKeyMapping {
@@ -104,6 +108,14 @@ void InputToGameKeyMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputToGameKeyMapping_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTTOGAMEKEYMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTTOGAMEKEYMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTTOGAMEKEYMAPPING_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/mapping/InputMapping.h"
+
 #if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"
 #endif
@@ -118,4 +130,5 @@ void InputToGameKeyMapping_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTTOGAMEKEYMAPPING_H
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTTOGAMEKEYMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

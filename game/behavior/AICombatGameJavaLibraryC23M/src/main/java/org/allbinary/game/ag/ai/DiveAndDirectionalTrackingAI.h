@@ -56,9 +56,13 @@ typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/BasicAI.h"
 #include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
 #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DiveAndDirectionalTrackingAI DiveAndDirectionalTrackingAI;
 struct DiveAndDirectionalTrackingAI {
@@ -147,6 +151,16 @@ void DiveAndDirectionalTrackingAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void DiveAndDirectionalTrackingAI_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_DIVEANDDIRECTIONALTRACKINGAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_DIVEANDDIRECTIONALTRACKINGAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_DIVEANDDIRECTIONALTRACKINGAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/BasicAI.h"
+#include "org/allbinary/game/combat/destroy/event/DestroyedEventListenerInterface.h"
+#include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
@@ -185,4 +199,5 @@ void DiveAndDirectionalTrackingAI_register(void);
 #include "org/allbinary/direction/Direction.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_DIVEANDDIRECTIONALTRACKINGAI_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_DIVEANDDIRECTIONALTRACKINGAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

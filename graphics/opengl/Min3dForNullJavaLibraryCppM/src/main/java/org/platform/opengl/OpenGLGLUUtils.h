@@ -51,7 +51,7 @@ class OpenGLESImage;
         
 class OpenGLGLUUtils
             : public virtual Object
-         {
+             {
 
     private: static OpenGLGLUUtils* instance_owner();
     private: static OpenGLGLUUtils* instance;

@@ -64,7 +64,7 @@ class NullUtil;
         
 class BaseSecretComposite
             : public virtual Object
-         {
+             {
 
     private: static BaseSecretComposite* NULL_SECRET_COMPOSITE_owner();
     public: static BaseSecretComposite* NULL_SECRET_COMPOSITE;

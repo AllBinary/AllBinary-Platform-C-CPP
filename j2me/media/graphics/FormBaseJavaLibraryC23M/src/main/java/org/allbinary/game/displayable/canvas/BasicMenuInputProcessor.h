@@ -33,8 +33,12 @@ typedef struct BaseMotionGestureEventListener BaseMotionGestureEventListener;
 typedef struct MotionGestureEvent MotionGestureEvent;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/PlayerGameInput.h"
 #include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicMenuInputProcessor BasicMenuInputProcessor;
 struct BasicMenuInputProcessor {
@@ -112,6 +116,15 @@ void BasicMenuInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicMenuInputProcessor_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASICMENUINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASICMENUINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASICMENUINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+
 #if __has_include("javax/microedition/lcdui/Canvas.h")
 #include "javax/microedition/lcdui/Canvas.h"
 #endif
@@ -123,4 +136,5 @@ void BasicMenuInputProcessor_register(void);
 #include "org/allbinary/graphics/displayable/MyCanvas.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASICMENUINPUTPROCESSOR_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_BASICMENUINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

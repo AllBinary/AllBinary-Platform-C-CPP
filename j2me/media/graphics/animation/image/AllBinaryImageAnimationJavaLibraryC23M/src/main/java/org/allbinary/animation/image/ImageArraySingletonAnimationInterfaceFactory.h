@@ -29,10 +29,14 @@ typedef struct ImageArrayAnimation ImageArrayAnimation;
 typedef struct Image Image;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct SingletonAnimationInterfaceFactory SingletonAnimationInterfaceFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/animation/Animation.h"
 // #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/animation/SingletonAnimationInterfaceFactory.h"
 // #include "org/allbinary/image/IndexedAnimationToImageArrayUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageArraySingletonAnimationInterfaceFactory ImageArraySingletonAnimationInterfaceFactory;
 struct ImageArraySingletonAnimationInterfaceFactory {
@@ -60,5 +64,17 @@ void ImageArraySingletonAnimationInterfaceFactory_staticInit(void);
 void ImageArraySingletonAnimationInterfaceFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYSINGLETONANIMATIONINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYSINGLETONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYSINGLETONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+
+// #include "org/allbinary/animation/Animation.h"
+// #include "org/allbinary/animation/IndexedAnimation.h"
+#include "org/allbinary/animation/SingletonAnimationInterfaceFactory.h"
+// #include "org/allbinary/image/IndexedAnimationToImageArrayUtil.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYSINGLETONANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

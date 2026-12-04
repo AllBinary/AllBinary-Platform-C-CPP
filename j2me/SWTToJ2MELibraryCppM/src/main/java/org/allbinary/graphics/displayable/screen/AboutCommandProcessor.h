@@ -62,7 +62,7 @@ class CommandListener;
         
 class AboutCommandProcessor
             : public virtual Object
-         {
+             {
 
     private: static AboutCommandProcessor* instance_owner();
     private: static AboutCommandProcessor* instance;

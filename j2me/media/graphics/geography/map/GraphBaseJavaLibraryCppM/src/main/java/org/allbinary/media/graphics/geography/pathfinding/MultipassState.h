@@ -59,7 +59,7 @@
         
 class MultipassState
             : public virtual Object
-         {
+             {
 
 
             

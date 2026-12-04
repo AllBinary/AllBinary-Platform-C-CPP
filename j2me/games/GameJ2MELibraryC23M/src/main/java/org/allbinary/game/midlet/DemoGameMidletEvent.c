@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletState.h")
 #include "org/allbinary/game/midlet/DemoGameMidletState.h"
+#endif
 
 
 

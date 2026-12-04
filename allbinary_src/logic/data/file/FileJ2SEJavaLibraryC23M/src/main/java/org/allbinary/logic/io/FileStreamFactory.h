@@ -30,6 +30,10 @@ typedef struct AbFileOutputStream AbFileOutputStream;
 typedef struct NullUtil NullUtil;
 typedef struct AbFile AbFile;
 typedef struct AbPath AbPath;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FileStreamFactory FileStreamFactory;
 struct FileStreamFactory {
@@ -56,5 +60,13 @@ void FileStreamFactory_staticInit(void);
 void FileStreamFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_FILESTREAMFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_FILESTREAMFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_FILESTREAMFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_FILESTREAMFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

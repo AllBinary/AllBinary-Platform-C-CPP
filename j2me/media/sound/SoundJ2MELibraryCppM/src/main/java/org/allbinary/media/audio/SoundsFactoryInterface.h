@@ -66,7 +66,7 @@ class Sound;
         
 class SoundsFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void init() = 0;
 

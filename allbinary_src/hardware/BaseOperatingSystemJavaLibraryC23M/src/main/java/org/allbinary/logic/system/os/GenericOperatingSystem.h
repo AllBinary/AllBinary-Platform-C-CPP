@@ -32,7 +32,11 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct StringValidationUtil StringValidationUtil;
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GenericOperatingSystem GenericOperatingSystem;
 struct GenericOperatingSystem {
@@ -75,12 +79,21 @@ void GenericOperatingSystem_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GenericOperatingSystem_register(void);
 
-#if __has_include("org/allbinary/logic/java/character/CharacterSet.h")
-#include "org/allbinary/logic/java/character/CharacterSet.h"
-#endif
-
-#if __has_include("org/allbinary/logic/java/character/CharacterSet.h")
-#include "org/allbinary/logic/java/character/CharacterSet.h"
-#endif
 
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_OS_GENERICOPERATINGSYSTEM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_OS_GENERICOPERATINGSYSTEM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_OS_GENERICOPERATINGSYSTEM_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
+
+#if __has_include("org/allbinary/logic/java/character/CharacterSet.h")
+#include "org/allbinary/logic/java/character/CharacterSet.h"
+#endif
+
+#if __has_include("org/allbinary/logic/java/character/CharacterSet.h")
+#include "org/allbinary/logic/java/character/CharacterSet.h"
+#endif
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_OS_GENERICOPERATINGSYSTEM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

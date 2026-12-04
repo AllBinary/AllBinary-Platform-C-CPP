@@ -32,7 +32,11 @@ typedef struct LurchAI LurchAI;
 typedef struct GameInput GameInput;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AngleIncrementInfo AngleIncrementInfo;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ag/ai/tactical/LurchAI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LurchRotationAI LurchRotationAI;
 struct LurchRotationAI {
@@ -99,9 +103,18 @@ void LurchRotationAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LurchRotationAI_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_LURCHROTATIONAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_LURCHROTATIONAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_LURCHROTATIONAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ag/ai/tactical/LurchAI.h"
+
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_LURCHROTATIONAI_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_LURCHROTATIONAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

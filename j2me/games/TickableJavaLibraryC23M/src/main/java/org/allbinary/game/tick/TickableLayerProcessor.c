@@ -2,8 +2,12 @@
 #include "org/allbinary/game/tick/TickableLayerProcessor.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/tick/TickableLayerManager.h")
 #include "org/allbinary/game/tick/TickableLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/tick/TickableInterface.h")
 #include "org/allbinary/game/tick/TickableInterface.h"
+#endif
 
 
 

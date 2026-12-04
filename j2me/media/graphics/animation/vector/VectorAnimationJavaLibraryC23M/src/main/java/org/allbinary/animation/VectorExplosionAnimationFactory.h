@@ -33,7 +33,11 @@ typedef struct VectorRotationAnimation VectorRotationAnimation;
 typedef struct Animation Animation;
 typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VectorExplosionAnimationFactory VectorExplosionAnimationFactory;
 struct VectorExplosionAnimationFactory {
@@ -58,6 +62,14 @@ void VectorExplosionAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void VectorExplosionAnimationFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_VECTOREXPLOSIONANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTOREXPLOSIONANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTOREXPLOSIONANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
@@ -69,4 +81,5 @@ void VectorExplosionAnimationFactory_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_VECTOREXPLOSIONANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_VECTOREXPLOSIONANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

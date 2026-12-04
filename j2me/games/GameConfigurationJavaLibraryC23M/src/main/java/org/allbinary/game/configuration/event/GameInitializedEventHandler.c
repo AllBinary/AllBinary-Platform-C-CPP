@@ -2,8 +2,12 @@
 #include "org/allbinary/game/configuration/event/GameInitializedEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/configuration/event/GameInitializedListenerInterface.h")
 #include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h")
 #include "org/allbinary/game/configuration/event/GameInitializedEvent.h"
+#endif
 
 
 static GameInitializedEventHandler* GameInitializedEventHandler_gameKeyEventHandler;

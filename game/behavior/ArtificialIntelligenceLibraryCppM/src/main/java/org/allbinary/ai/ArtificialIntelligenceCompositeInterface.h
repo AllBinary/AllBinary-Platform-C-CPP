@@ -64,7 +64,7 @@ class ArtificialIntelligenceInterface;
         
 class ArtificialIntelligenceCompositeInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

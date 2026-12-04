@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/security/licensing/StoreAppClientInformation.h"
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformation.h")
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformation.h"
+#endif
 
 
 

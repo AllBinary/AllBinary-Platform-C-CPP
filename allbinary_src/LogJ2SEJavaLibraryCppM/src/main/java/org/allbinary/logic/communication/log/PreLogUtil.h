@@ -68,7 +68,7 @@ class LogFormatUtil;
         //ActualPlatform
 /*actual*/ class PreLogUtil
             : public virtual Object
-         {
+             {
 
     /*actual*/ public: static void put(std::string specialMessage, Object* anyType, std::string functionName);
     public: static void put(std::string specialMessage, const std::string& anyType, std::string functionName) { return put(specialMessage, JavaString::box(anyType), functionName); }

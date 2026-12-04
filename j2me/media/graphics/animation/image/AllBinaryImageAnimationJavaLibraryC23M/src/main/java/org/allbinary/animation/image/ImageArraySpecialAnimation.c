@@ -6,7 +6,9 @@
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/animation/image/ImageArrayAnimation.h")
 #include "org/allbinary/animation/image/ImageArrayAnimation.h"
+#endif
 #if __has_include("org/allbinary/animation/image/GameTickTimeDelayHelper.h")
 #include "org/allbinary/animation/image/GameTickTimeDelayHelper.h"
 #endif
@@ -24,6 +26,9 @@
 #endif
 #if __has_include("org/allbinary/graphics/displayable/GameTickTimeDelayHelper.h")
 #include "org/allbinary/graphics/displayable/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"

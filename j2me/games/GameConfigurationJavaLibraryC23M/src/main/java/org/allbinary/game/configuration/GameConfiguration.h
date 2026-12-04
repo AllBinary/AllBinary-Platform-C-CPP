@@ -32,8 +32,12 @@ typedef struct BooleanFactory BooleanFactory;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "java/lang/Boolean.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameConfiguration GameConfiguration;
 struct GameConfiguration {
@@ -85,5 +89,15 @@ void GameConfiguration_staticInit(void);
 void GameConfiguration_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATION_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "java/lang/Boolean.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_GAMECONFIGURATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

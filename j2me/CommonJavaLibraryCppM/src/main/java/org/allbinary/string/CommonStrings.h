@@ -64,7 +64,7 @@ class JsProperty;
         
 class CommonStrings
             : public virtual Object
-         {
+             {
 
     private: static CommonStrings* instance_owner();
     private: static CommonStrings* instance;

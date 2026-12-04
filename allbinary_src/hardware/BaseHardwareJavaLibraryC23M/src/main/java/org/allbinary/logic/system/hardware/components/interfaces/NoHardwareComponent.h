@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct HardwareComponentInterface HardwareComponentInterface;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoHardwareComponent NoHardwareComponent;
 struct NoHardwareComponent {
@@ -49,5 +53,14 @@ void NoHardwareComponent_staticInit(void);
 void NoHardwareComponent_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_NOHARDWARECOMPONENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_NOHARDWARECOMPONENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_NOHARDWARECOMPONENT_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_COMPONENTS_INTERFACES_NOHARDWARECOMPONENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

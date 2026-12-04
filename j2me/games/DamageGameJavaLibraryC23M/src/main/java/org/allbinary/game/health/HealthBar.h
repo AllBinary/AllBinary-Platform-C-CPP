@@ -32,8 +32,12 @@ typedef struct Health Health;
 typedef struct Graphics Graphics;
 typedef struct Paintable Paintable;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/Paintable.h"
 #include "org/allbinary/game/health/HealthListenerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HealthBar HealthBar;
 struct HealthBar {
@@ -64,6 +68,15 @@ void HealthBar_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HealthBar_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBAR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_HEALTH_HEALTHBAR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_HEALTH_HEALTHBAR_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/Paintable.h"
+#include "org/allbinary/game/health/HealthListenerInterface.h"
+
 #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
@@ -75,4 +88,5 @@ void HealthBar_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBAR_H
+#endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHBAR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

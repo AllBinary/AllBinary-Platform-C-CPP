@@ -59,7 +59,7 @@
         
 class PlayersSingletonFactory
             : public virtual Object
-         {
+             {
 
     public: static inline int32_t total= 0;
 

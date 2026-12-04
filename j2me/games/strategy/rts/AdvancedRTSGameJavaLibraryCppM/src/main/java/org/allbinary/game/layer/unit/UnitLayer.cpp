@@ -525,10 +525,10 @@ this->setWaypointBehavior(new UnitWaypointBehavior2(this, dynamic_cast<AdvancedR
 
     WaypointBase* waypoint = J2MEUtil::isHTML()
                         ?
-                                new MultipassNoCacheWaypoint(this, AttackSound::getInstance())
+                                static_cast<WaypointBase*>(new MultipassNoCacheWaypoint(this, AttackSound::getInstance()))
                                 :
 
-                            new NoCacheWaypoint(this, AttackSound::getInstance());;
+                            static_cast<WaypointBase*>(new NoCacheWaypoint(this, AttackSound::getInstance()));;
     
 this->getWaypointBehavior()->setWaypoint(waypoint);
     

@@ -60,7 +60,7 @@ class Graphics;
         
 class Anchor
             : public virtual Object
-         {
+             {
 
     public: static int32_t TOP_LEFT;
 

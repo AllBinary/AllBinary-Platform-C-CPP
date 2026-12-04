@@ -67,7 +67,7 @@ class CapitalEventHandler;
         
 class CapitalEventHandlerFactory
             : public virtual Object
-         {
+             {
 
     private: static std::vector<CapitalEventHandler*> capitalEventHandlerArray;
 

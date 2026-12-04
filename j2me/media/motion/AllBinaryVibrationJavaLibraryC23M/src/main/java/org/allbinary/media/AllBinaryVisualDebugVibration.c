@@ -7,7 +7,9 @@
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/media/AllBinaryVibrationME.h")
 #include "org/allbinary/media/AllBinaryVibrationME.h"
+#endif
 
 
 

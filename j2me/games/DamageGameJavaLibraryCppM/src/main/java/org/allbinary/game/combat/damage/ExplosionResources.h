@@ -59,7 +59,7 @@
         
 class ExplosionResources
             : public virtual Object
-         {
+             {
 
     private: static ExplosionResources* instance_owner();
     private: static ExplosionResources* instance;

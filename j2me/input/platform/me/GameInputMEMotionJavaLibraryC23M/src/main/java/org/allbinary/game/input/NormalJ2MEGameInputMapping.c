@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/NormalJ2MEGameInputMapping.h"
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#if __has_include("org/allbinary/game/input/J2MEGameInputMapping.h")
 #include "org/allbinary/game/input/J2MEGameInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/NormalJ2MEDefaultGameInputMapping.h")
 #include "org/allbinary/game/input/NormalJ2MEDefaultGameInputMapping.h"
+#endif
 
 
 

@@ -62,7 +62,7 @@ class MathUtil;
         
 class LayerDistanceUtil
             : public virtual Object
-         {
+             {
 
     private: static LayerDistanceUtil* instance_owner();
     private: static LayerDistanceUtil* instance;

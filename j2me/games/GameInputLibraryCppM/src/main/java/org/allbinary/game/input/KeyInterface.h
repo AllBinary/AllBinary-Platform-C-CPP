@@ -57,7 +57,7 @@
         
 class KeyInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void keyPressed(int32_t keyCode) = 0;
 

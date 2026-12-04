@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/io/file/FileWrapperUtil.h"
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
+#if __has_include("org/allbinary/logic/io/file/AbFile.h")
 #include "org/allbinary/logic/io/file/AbFile.h"
+#endif
 
 
 

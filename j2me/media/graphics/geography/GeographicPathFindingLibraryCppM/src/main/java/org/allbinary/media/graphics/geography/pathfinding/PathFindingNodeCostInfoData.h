@@ -61,7 +61,7 @@
         
 class PathFindingNodeCostInfoData
             : public virtual Object
-         {
+             {
 
     private: static PathFindingNodeCostInfoData* instance_owner();
     private: static PathFindingNodeCostInfoData* instance;

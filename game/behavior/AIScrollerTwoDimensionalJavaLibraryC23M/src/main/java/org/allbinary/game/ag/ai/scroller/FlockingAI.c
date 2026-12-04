@@ -10,7 +10,9 @@
 #include "org/allbinary/logic/math/MathUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/ag/ai/scroller/BasePatrolAI.h")
 #include "org/allbinary/game/ag/ai/scroller/BasePatrolAI.h"
+#endif
 #if __has_include("org/allbinary/game/identification/BasicGroupFactory.h")
 #include "org/allbinary/game/identification/BasicGroupFactory.h"
 #endif
@@ -49,7 +51,7 @@ void FlockingAI_init(FlockingAI* this, ABHashtable* hashtable, AllBinaryLayer* o
     FlockingAI_register();
         BasicAI_init(&this->base, ownerLayerInterface, gameInput);
         FlockingAI_initFields(this);
-        int32_t allowedDistance = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE))));
+        int32_t allowedDistance = ((int32_t) java_unbox_int64_nullable(Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE))));
         this->allowedDistance = Integer_intValue(allowedDistance);
 }
 

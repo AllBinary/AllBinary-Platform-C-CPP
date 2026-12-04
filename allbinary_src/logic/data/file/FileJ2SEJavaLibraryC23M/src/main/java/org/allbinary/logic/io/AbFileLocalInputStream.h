@@ -28,8 +28,12 @@
 typedef struct AbFileInputStream AbFileInputStream;
 typedef struct AbFile AbFile;
 typedef struct AbFileNativeUtil AbFileNativeUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/FileNotFoundException.h"
 #include "org/allbinary/logic/io/AbFileInputStream.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbFileLocalInputStream AbFileLocalInputStream;
 struct AbFileLocalInputStream {
@@ -54,5 +58,15 @@ void AbFileLocalInputStream_staticInit(void);
 void AbFileLocalInputStream_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_ABFILELOCALINPUTSTREAM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_ABFILELOCALINPUTSTREAM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_ABFILELOCALINPUTSTREAM_H_AFTER_STRUCT
+
+#include "java/io/FileNotFoundException.h"
+#include "org/allbinary/logic/io/AbFileInputStream.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_ABFILELOCALINPUTSTREAM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -5,8 +5,12 @@
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/physics/movement/Movement.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
 #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior.h")
 #include "org/allbinary/game/layer/weapon/CollidableDamageWeaponBehavior.h"
+#endif
 
 
 

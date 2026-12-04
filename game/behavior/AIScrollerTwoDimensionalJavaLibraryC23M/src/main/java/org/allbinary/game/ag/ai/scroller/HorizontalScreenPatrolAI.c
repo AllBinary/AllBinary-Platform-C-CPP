@@ -67,6 +67,9 @@
 #if __has_include("org/allbinary/util/GameInfo.h")
 #include "org/allbinary/util/GameInfo.h"
 #endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
 
 
 int32_t HorizontalScreenPatrolAI_SOUND;

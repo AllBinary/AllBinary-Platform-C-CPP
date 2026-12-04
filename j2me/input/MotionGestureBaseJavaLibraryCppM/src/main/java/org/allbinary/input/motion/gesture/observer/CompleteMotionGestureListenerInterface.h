@@ -60,7 +60,7 @@ class BasicArrayList;
         
 class CompleteMotionGestureListenerInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -33,8 +33,12 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct AnimationBehaviorFactory AnimationBehaviorFactory;
 typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
 typedef struct ScaleProperties ScaleProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 // #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageArrayAnimationFactory ImageArrayAnimationFactory;
 struct ImageArrayAnimationFactory {
@@ -60,6 +64,15 @@ void ImageArrayAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageArrayAnimationFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+// #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
@@ -71,4 +84,5 @@ void ImageArrayAnimationFactory_register(void);
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -69,7 +69,7 @@ class CommonStrings;
         
 class StreamUtil
             : public virtual Object
-         {
+             {
 
     private: static StreamUtil* instance_owner();
     private: static StreamUtil* instance;

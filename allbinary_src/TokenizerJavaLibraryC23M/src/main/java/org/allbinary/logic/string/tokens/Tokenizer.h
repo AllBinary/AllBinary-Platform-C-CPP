@@ -31,6 +31,10 @@ typedef struct StringUtil StringUtil;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Tokenizer Tokenizer;
 struct Tokenizer {
@@ -60,6 +64,13 @@ void Tokenizer_staticInit(void);
 void Tokenizer_register(void);
 
 
+#endif // ORG_ALLBINARY_LOGIC_STRING_TOKENS_TOKENIZER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_STRING_TOKENS_TOKENIZER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_STRING_TOKENS_TOKENIZER_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif
@@ -67,4 +78,5 @@ void Tokenizer_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_STRING_TOKENS_TOKENIZER_H
+#endif // ORG_ALLBINARY_LOGIC_STRING_TOKENS_TOKENIZER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

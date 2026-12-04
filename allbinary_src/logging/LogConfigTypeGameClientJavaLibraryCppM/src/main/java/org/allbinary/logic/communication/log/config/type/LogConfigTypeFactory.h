@@ -69,7 +69,7 @@ class LogConfigTypes;
         
 class LogConfigTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static LogConfigTypeFactory* instance_owner();
     private: static LogConfigTypeFactory* instance;

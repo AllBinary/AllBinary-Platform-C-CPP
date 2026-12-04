@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Graphics Graphics;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct UpdateMyFontInterface UpdateMyFontInterface;
 struct UpdateMyFontInterface {
@@ -40,5 +44,13 @@ static inline void UpdateMyFontInterface_updateMeasurement(void* this, Graphics*
 }
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_FONT_UPDATEMYFONTINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FONT_UPDATEMYFONTINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FONT_UPDATEMYFONTINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_FONT_UPDATEMYFONTINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

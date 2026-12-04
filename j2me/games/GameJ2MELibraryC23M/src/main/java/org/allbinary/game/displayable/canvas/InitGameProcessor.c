@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/displayable/canvas/InitGameProcessor.h"
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvasFactory.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/ProgressCanvas.h")
 #include "org/allbinary/game/displayable/canvas/ProgressCanvas.h"
 #endif
@@ -16,6 +18,9 @@
 #endif
 #if __has_include("org/allbinary/string/ProgressCanvas.h")
 #include "org/allbinary/string/ProgressCanvas.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
+#include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
 #endif
 
 

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/ScrollSelectionFormNoneFactory.h"
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
 
 
 

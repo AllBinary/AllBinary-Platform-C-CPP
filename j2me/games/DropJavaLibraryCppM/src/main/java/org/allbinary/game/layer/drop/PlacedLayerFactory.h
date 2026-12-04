@@ -49,7 +49,7 @@ class BasicArrayListUtil;
         
 class PlacedLayerFactory
             : public virtual Object
-         {
+             {
 
     private: static PlacedLayerFactory* instance_owner();
     private: static PlacedLayerFactory* instance;

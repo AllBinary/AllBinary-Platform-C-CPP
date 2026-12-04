@@ -61,7 +61,7 @@ class StringUtil;
         
 class HighScoreCommands
             : public virtual Object
-         {
+             {
 
     private: static HighScoreCommands* instance_owner();
     private: static HighScoreCommands* instance;

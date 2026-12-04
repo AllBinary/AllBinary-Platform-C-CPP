@@ -69,7 +69,7 @@ class NoAccelerometerSensor;
         
 class AccelerometerSensorFactory
             : public virtual Object
-         {
+             {
 
     private: static AllBinaryOrientationSensor* allBinaryAccelerometerSensor;
 

@@ -586,7 +586,7 @@ modified= true;
                         
                                     {
                                     
-                        if(gameFeature != this->getType())
+                        if((dynamic_cast<const void*>(gameFeature) != dynamic_cast<const void*>(this->getType())))
                         
                                     {
                                     this->setType(dynamic_cast<OpenGLFeature*>(gameFeature));

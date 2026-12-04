@@ -130,7 +130,7 @@ void HighScoreNamePersistanceSingleton_clear(HighScoreNamePersistanceSingleton* 
 void HighScoreNamePersistanceSingleton_deleteAll(HighScoreNamePersistanceSingleton* this, AbeClientInformationInterface* abeClientInformation, GameInfo* gameInfo) {
         int32_t size = BasicArrayList_size(this->nameBasicArrayList);
         for (int32_t index = 0; index < size; index++) {
-            int32_t integer = ((int32_t) java_unbox_int64(this->nameBasicArrayList->objectArray[index]));
+            int32_t integer = ((int32_t) java_unbox_int64_nullable(this->nameBasicArrayList->objectArray[index]));
             HighScoreNamePersistanceSingleton_delete(this, abeClientInformation, gameInfo, Integer_intValue(integer));
         }
         HighScoreNamePersistanceSingleton_clear(this);

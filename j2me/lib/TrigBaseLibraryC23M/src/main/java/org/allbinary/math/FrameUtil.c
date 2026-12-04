@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/math/FrameUtil.h"
+#if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
+#endif
 
 
 static FrameUtil* FrameUtil_instance;

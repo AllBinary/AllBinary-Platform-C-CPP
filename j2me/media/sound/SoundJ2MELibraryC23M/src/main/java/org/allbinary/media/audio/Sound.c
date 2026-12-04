@@ -3,8 +3,12 @@
 #include "javax/microedition/media/Player.h"
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/media/audio/SoundInterface.h")
 #include "org/allbinary/media/audio/SoundInterface.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoPlayer.h")
 #include "org/allbinary/media/audio/NoPlayer.h"
+#endif
 
 
 

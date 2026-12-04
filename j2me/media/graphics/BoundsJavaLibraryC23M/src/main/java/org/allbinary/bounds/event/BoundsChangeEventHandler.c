@@ -2,8 +2,12 @@
 #include "org/allbinary/bounds/event/BoundsChangeEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/bounds/event/BoundsChangeEventListener.h")
 #include "org/allbinary/bounds/event/BoundsChangeEventListener.h"
+#endif
+#if __has_include("org/allbinary/bounds/event/BoundsChangeEvent.h")
 #include "org/allbinary/bounds/event/BoundsChangeEvent.h"
+#endif
 
 
 static BasicEventHandler* BoundsChangeEventHandler_SINGLETON;

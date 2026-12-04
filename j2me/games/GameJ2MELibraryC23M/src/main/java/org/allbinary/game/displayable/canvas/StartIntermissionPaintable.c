@@ -13,7 +13,9 @@
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -74,6 +76,18 @@
 #if __has_include("org/allbinary/logic/string/GameInfo.h")
 #include "org/allbinary/logic/string/GameInfo.h"
 #endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
+#endif
+#if __has_include("java/util/GameInfo.h")
+#include "java/util/GameInfo.h"
+#elif __has_include("java/io/GameInfo.h")
+#include "java/io/GameInfo.h"
+#elif __has_include("java/lang/reflect/GameInfo.h")
+#include "java/lang/reflect/GameInfo.h"
+#elif __has_include("java/net/GameInfo.h")
+#include "java/net/GameInfo.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameLayerManager.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameLayerManager.h"
 #endif
@@ -121,6 +135,9 @@
 #endif
 #if __has_include("org/allbinary/logic/string/AllBinaryGameLayerManager.h")
 #include "org/allbinary/logic/string/AllBinaryGameLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayerManager.h")
+#include "org/allbinary/game/layer/AllBinaryGameLayerManager.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"

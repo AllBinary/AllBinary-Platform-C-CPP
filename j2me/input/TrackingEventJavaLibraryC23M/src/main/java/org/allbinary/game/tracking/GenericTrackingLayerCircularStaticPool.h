@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AllBinaryLayerCircularPool AllBinaryLayerCircularPool;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GenericTrackingLayerCircularStaticPool GenericTrackingLayerCircularStaticPool;
 struct GenericTrackingLayerCircularStaticPool {
@@ -53,5 +57,14 @@ void GenericTrackingLayerCircularStaticPool_staticInit(void);
 void GenericTrackingLayerCircularStaticPool_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_TRACKING_GENERICTRACKINGLAYERCIRCULARSTATICPOOL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_TRACKING_GENERICTRACKINGLAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_TRACKING_GENERICTRACKINGLAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_TRACKING_GENERICTRACKINGLAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

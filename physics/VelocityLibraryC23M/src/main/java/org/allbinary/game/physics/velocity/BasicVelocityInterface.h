@@ -28,6 +28,10 @@
 typedef struct Direction Direction;
 typedef struct BasicDecimal BasicDecimal;
 typedef struct Angle Angle;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicVelocityInterface BasicVelocityInterface;
 struct BasicVelocityInterface {
@@ -97,8 +101,16 @@ static inline void BasicVelocityInterface_addVelocityi(void* this, int64_t magni
 }
 
 
+#endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_BASICVELOCITYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_BASICVELOCITYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_BASICVELOCITYINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_BASICVELOCITYINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_BASICVELOCITYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -12,11 +12,15 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct GL GL;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/nio/Buffer.h"
 #include "java/nio/FloatBuffer.h"
 #include "java/nio/IntBuffer.h"
 #include "java/nio/ShortBuffer.h"
 #include "javax/microedition/khronos/opengles/GL.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GL11Ext GL11Ext;
 struct GL11Ext {
@@ -156,7 +160,7 @@ static inline void GL11Ext_glMatrixIndexPointerOES5_1(void* this, int32_t size, 
     ((void (*)(void* this, int32_t size, int32_t type, int32_t stride, Buffer* pointer)) java_method_of(this, "glMatrixIndexPointerOES@5_1"))(this, size, type, stride, pointer);
 }
 #define GL11Ext_glMatrixIndexPointerOES(...) JAVA_OVERLOADED(GL11Ext_glMatrixIndexPointerOES, __VA_ARGS__)
-#define GL11Ext_glMatrixIndexPointerOES5(a1, a2, a3, a4, a5) _Generic((a5), Buffer*: GL11Ext_glMatrixIndexPointerOES5_1, int32_t: GL11Ext_glMatrixIndexPointerOES5_2, default: GL11Ext_glMatrixIndexPointerOES5_2)(a1, a2, a3, a4, a5)
+#define GL11Ext_glMatrixIndexPointerOES5(a1, a2, a3, a4, a5) _Generic((a5), Buffer*: GL11Ext_glMatrixIndexPointerOES5_1, default: GL11Ext_glMatrixIndexPointerOES5_1, nullptr_t: GL11Ext_glMatrixIndexPointerOES5_1, int32_t: GL11Ext_glMatrixIndexPointerOES5_2, int8_t: GL11Ext_glMatrixIndexPointerOES5_2, int16_t: GL11Ext_glMatrixIndexPointerOES5_2, int64_t: GL11Ext_glMatrixIndexPointerOES5_2, uint16_t: GL11Ext_glMatrixIndexPointerOES5_2, bool: GL11Ext_glMatrixIndexPointerOES5_2, float: GL11Ext_glMatrixIndexPointerOES5_2, double: GL11Ext_glMatrixIndexPointerOES5_2, long long: GL11Ext_glMatrixIndexPointerOES5_2)(a1, a2, a3, a4, a5)
 
 static inline void GL11Ext_glMatrixIndexPointerOES5_2(void* this, int32_t size, int32_t type, int32_t stride, int32_t offset) {
     ((void (*)(void* this, int32_t size, int32_t type, int32_t stride, int32_t offset)) java_method_of(this, "glMatrixIndexPointerOES@5_2"))(this, size, type, stride, offset);
@@ -166,12 +170,25 @@ static inline void GL11Ext_glWeightPointerOES5_1(void* this, int32_t size, int32
     ((void (*)(void* this, int32_t size, int32_t type, int32_t stride, Buffer* pointer)) java_method_of(this, "glWeightPointerOES@5_1"))(this, size, type, stride, pointer);
 }
 #define GL11Ext_glWeightPointerOES(...) JAVA_OVERLOADED(GL11Ext_glWeightPointerOES, __VA_ARGS__)
-#define GL11Ext_glWeightPointerOES5(a1, a2, a3, a4, a5) _Generic((a5), Buffer*: GL11Ext_glWeightPointerOES5_1, int32_t: GL11Ext_glWeightPointerOES5_2, default: GL11Ext_glWeightPointerOES5_2)(a1, a2, a3, a4, a5)
+#define GL11Ext_glWeightPointerOES5(a1, a2, a3, a4, a5) _Generic((a5), Buffer*: GL11Ext_glWeightPointerOES5_1, default: GL11Ext_glWeightPointerOES5_1, nullptr_t: GL11Ext_glWeightPointerOES5_1, int32_t: GL11Ext_glWeightPointerOES5_2, int8_t: GL11Ext_glWeightPointerOES5_2, int16_t: GL11Ext_glWeightPointerOES5_2, int64_t: GL11Ext_glWeightPointerOES5_2, uint16_t: GL11Ext_glWeightPointerOES5_2, bool: GL11Ext_glWeightPointerOES5_2, float: GL11Ext_glWeightPointerOES5_2, double: GL11Ext_glWeightPointerOES5_2, long long: GL11Ext_glWeightPointerOES5_2)(a1, a2, a3, a4, a5)
 
 static inline void GL11Ext_glWeightPointerOES5_2(void* this, int32_t size, int32_t type, int32_t stride, int32_t offset) {
     ((void (*)(void* this, int32_t size, int32_t type, int32_t stride, int32_t offset)) java_method_of(this, "glWeightPointerOES@5_2"))(this, size, type, stride, offset);
 }
 
 
-
 #endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H_AFTER_STRUCT
+#define JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H_AFTER_STRUCT
+
+#include "java/nio/Buffer.h"
+#include "java/nio/FloatBuffer.h"
+#include "java/nio/IntBuffer.h"
+#include "java/nio/ShortBuffer.h"
+#include "javax/microedition/khronos/opengles/GL.h"
+
+
+
+#endif // JAVAX_MICROEDITION_KHRONOS_OPENGLES_GL11EXT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

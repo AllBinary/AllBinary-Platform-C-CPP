@@ -4,7 +4,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
+#if __has_include("org/allbinary/graphics/draw/DrawStringUtil.h")
 #include "org/allbinary/graphics/draw/DrawStringUtil.h"
+#endif
 
 
 CanvasDrawLineString* CanvasDrawLineString_NULL_CANVAS_DRAW_LINE_STRING;

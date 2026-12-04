@@ -66,7 +66,7 @@ class ResizableListenerInterface;
         
 class ResizableListenerHandler
             : public virtual Object
-         {
+             {
 
     private: static ResizableListenerHandler* instance_owner();
     private: static ResizableListenerHandler* instance;

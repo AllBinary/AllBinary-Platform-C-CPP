@@ -2,8 +2,12 @@
 #include "org/allbinary/graphics/threed/SWTJOGLProcessor.h"
 #include "javax/microedition/lcdui/Font.h"
 #include "javax/microedition/midlet/MIDlet.h"
+#if __has_include("org/allbinary/graphics/threed/GLHolder.h")
 #include "org/allbinary/graphics/threed/GLHolder.h"
+#endif
+#if __has_include("org/allbinary/graphics/threed/RatioProcessor.h")
 #include "org/allbinary/graphics/threed/RatioProcessor.h"
+#endif
 
 // Java anonymous class new GLHolder() { ... }
 typedef struct SWTJOGLProcessor_Anon1 SWTJOGLProcessor_Anon1;

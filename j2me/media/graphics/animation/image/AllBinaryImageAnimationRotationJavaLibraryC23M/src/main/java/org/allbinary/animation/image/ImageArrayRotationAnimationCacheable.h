@@ -31,8 +31,12 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct NullUtil NullUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CacheableInterface CacheableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
 #include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageArrayRotationAnimationCacheable ImageArrayRotationAnimationCacheable;
 struct ImageArrayRotationAnimationCacheable {
@@ -257,5 +261,15 @@ void ImageArrayRotationAnimationCacheable_staticInit(void);
 void ImageArrayRotationAnimationCacheable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#include "org/allbinary/animation/image/AdjustedImageArrayRotationAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATIONCACHEABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

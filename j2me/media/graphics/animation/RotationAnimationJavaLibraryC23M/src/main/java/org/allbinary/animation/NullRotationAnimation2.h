@@ -31,7 +31,11 @@ typedef struct Graphics Graphics;
 typedef struct AngleFactory AngleFactory;
 typedef struct AngleInfo AngleInfo;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/NullRotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullRotationAnimation2 NullRotationAnimation2;
 struct NullRotationAnimation2 {
@@ -199,5 +203,14 @@ void NullRotationAnimation2_staticInit(void);
 void NullRotationAnimation2_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATION2_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATION2_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATION2_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/NullRotationAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_NULLROTATIONANIMATION2_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

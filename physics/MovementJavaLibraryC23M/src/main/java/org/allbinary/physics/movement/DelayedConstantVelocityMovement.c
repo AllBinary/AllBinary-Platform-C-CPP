@@ -5,7 +5,9 @@
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/physics/movement/BasicConstantVelocityMovement.h")
 #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
+#endif
 #if __has_include("org/allbinary/physics/movement/GameTickTimeDelayHelper.h")
 #include "org/allbinary/physics/movement/GameTickTimeDelayHelper.h"
 #endif
@@ -17,6 +19,9 @@
 #endif
 #if __has_include("org/allbinary/logic/math/GameTickTimeDelayHelper.h")
 #include "org/allbinary/logic/math/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"

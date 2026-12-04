@@ -82,7 +82,7 @@ class NullRecordStore;
         
 class BasicPersitance
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

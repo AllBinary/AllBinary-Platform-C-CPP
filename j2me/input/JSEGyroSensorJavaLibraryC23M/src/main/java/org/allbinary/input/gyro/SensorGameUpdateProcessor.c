@@ -4,7 +4,27 @@
 #include "org/allbinary/input/AllBinarySensor.h"
 #include "org/allbinary/input/NoAllBinarySensor.h"
 #include "org/allbinary/input/accelerometer/AccelerometerSensorFactory.h"
+#if __has_include("org/allbinary/input/gyro/GyroSensorFactory.h")
 #include "org/allbinary/input/gyro/GyroSensorFactory.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/game/input/motion/action/AllBinaryOrientationSensor.h")
+#include "org/allbinary/game/input/motion/action/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/input/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/input/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/input/accelerometer/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/accelerometer/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
+#include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
 #if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
 #endif
@@ -22,18 +42,6 @@
 #endif
 #if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
-#endif
-#if __has_include("org/allbinary/game/input/motion/action/AllBinaryOrientationSensor.h")
-#include "org/allbinary/game/input/motion/action/AllBinaryOrientationSensor.h"
-#endif
-#if __has_include("org/allbinary/input/AllBinaryOrientationSensor.h")
-#include "org/allbinary/input/AllBinaryOrientationSensor.h"
-#endif
-#if __has_include("org/allbinary/input/AllBinaryOrientationSensor.h")
-#include "org/allbinary/input/AllBinaryOrientationSensor.h"
-#endif
-#if __has_include("org/allbinary/input/accelerometer/AllBinaryOrientationSensor.h")
-#include "org/allbinary/input/accelerometer/AllBinaryOrientationSensor.h"
 #endif
 
 

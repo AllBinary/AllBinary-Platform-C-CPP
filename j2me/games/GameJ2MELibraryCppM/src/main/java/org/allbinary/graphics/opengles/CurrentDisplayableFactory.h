@@ -87,7 +87,7 @@ class OpenGLFeatureFactory;
         
 class CurrentDisplayableFactory
             : public virtual Object
-         {
+             {
 
     private: static CurrentDisplayableFactory* instance_owner();
     private: static CurrentDisplayableFactory* instance;

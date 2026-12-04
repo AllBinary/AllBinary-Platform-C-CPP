@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/gyro/SingleSensorGameUpdateProcessor.h"
 #include "org/allbinary/canvas/Processor.h"
+#if __has_include("org/allbinary/input/gyro/SensorGameUpdateProcessor.h")
 #include "org/allbinary/input/gyro/SensorGameUpdateProcessor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/AccelerometerSensorUpdateProcessor.h")
 #include "org/allbinary/input/gyro/AccelerometerSensorUpdateProcessor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/GyroSensorUpdateProcessor.h")
 #include "org/allbinary/input/gyro/GyroSensorUpdateProcessor.h"
+#endif
 
 
 

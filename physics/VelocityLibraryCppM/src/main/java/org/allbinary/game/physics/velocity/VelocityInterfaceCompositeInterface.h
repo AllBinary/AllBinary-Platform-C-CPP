@@ -62,7 +62,7 @@ class BasicVelocityProperties;
         
 class VelocityInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual BasicVelocityProperties* getVelocityProperties() = 0;
 

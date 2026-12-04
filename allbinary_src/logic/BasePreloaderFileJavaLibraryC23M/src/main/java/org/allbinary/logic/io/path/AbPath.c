@@ -6,8 +6,12 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/logic/string/StringValidationUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/logic/io/path/AbPathData.h")
 #include "org/allbinary/logic/io/path/AbPathData.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/PathUtil.h")
 #include "org/allbinary/logic/io/path/PathUtil.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

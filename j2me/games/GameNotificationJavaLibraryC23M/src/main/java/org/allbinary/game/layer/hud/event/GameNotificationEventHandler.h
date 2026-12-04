@@ -32,7 +32,11 @@ typedef struct EventListenerInterface EventListenerInterface;
 typedef struct NullEventListener NullEventListener;
 typedef struct BasicEventHandler BasicEventHandler;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameNotificationEventHandler GameNotificationEventHandler;
 struct GameNotificationEventHandler {
@@ -85,5 +89,14 @@ void GameNotificationEventHandler_staticInit(void);
 void GameNotificationEventHandler_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_HUD_EVENT_GAMENOTIFICATIONEVENTHANDLER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_HUD_EVENT_GAMENOTIFICATIONEVENTHANDLER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_HUD_EVENT_GAMENOTIFICATIONEVENTHANDLER_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_HUD_EVENT_GAMENOTIFICATIONEVENTHANDLER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

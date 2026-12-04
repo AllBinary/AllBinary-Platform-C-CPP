@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/io/path/AbFilePath.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/logic/io/path/AbPath.h")
 #include "org/allbinary/logic/io/path/AbPath.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/AbPathData.h")
 #include "org/allbinary/logic/io/path/AbPathData.h"
+#endif
+#if __has_include("org/allbinary/logic/io/path/PathUtil.h")
 #include "org/allbinary/logic/io/path/PathUtil.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

@@ -47,7 +47,7 @@ class GameCommandsFactory;
         
 class MultiPlayerGameFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static MultiPlayerGameFeatureFactory* instance_owner();
     private: static MultiPlayerGameFeatureFactory* instance;

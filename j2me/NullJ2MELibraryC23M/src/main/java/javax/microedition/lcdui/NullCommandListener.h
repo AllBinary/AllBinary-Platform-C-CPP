@@ -14,7 +14,11 @@
 typedef struct CommandListener CommandListener;
 typedef struct Command Command;
 typedef struct Displayable Displayable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/CommandListener.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullCommandListener NullCommandListener;
 struct NullCommandListener {
@@ -33,5 +37,14 @@ void NullCommandListener_staticInit(void);
 void NullCommandListener_register(void);
 
 
-
 #endif // JAVAX_MICROEDITION_LCDUI_NULLCOMMANDLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVAX_MICROEDITION_LCDUI_NULLCOMMANDLISTENER_H_AFTER_STRUCT
+#define JAVAX_MICROEDITION_LCDUI_NULLCOMMANDLISTENER_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/CommandListener.h"
+
+
+
+#endif // JAVAX_MICROEDITION_LCDUI_NULLCOMMANDLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

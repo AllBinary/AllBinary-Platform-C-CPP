@@ -5,7 +5,9 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h")
 #include "org/allbinary/game/combat/destroy/event/DestroyedEventHandler.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

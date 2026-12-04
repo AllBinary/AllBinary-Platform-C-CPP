@@ -59,7 +59,7 @@
         
 class InitEmulatorFactory
             : public virtual Object
-         {
+             {
 
     private: static InitEmulatorFactory* instance_owner();
     private: static InitEmulatorFactory* instance;

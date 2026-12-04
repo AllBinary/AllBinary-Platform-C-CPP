@@ -62,7 +62,7 @@
         
 class AbFileInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool canRead() = 0;
 

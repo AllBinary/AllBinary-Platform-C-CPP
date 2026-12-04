@@ -1,5 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graph/E.h"
+#if __has_include("org/allbinary/graph/E.h")
+#include "org/allbinary/graph/E.h"
+#endif
 
 
 static E* E_e;

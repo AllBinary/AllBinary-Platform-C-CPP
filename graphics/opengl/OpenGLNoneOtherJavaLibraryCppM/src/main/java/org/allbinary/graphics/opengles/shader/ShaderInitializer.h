@@ -68,7 +68,7 @@ class Shader;
         
 class ShaderInitializer
             : public virtual Object
-         {
+             {
 
     private: static ShaderInitializer* instance_owner();
     private: static ShaderInitializer* instance;

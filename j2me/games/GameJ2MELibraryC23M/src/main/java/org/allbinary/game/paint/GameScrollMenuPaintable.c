@@ -8,8 +8,12 @@
 #include "org/allbinary/graphics/form/item/ABTextItem.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#if __has_include("org/allbinary/game/paint/BasicGameDemoPaintable.h")
 #include "org/allbinary/game/paint/BasicGameDemoPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/paint/MainGameDemoStatePaintable.h")
 #include "org/allbinary/game/paint/MainGameDemoStatePaintable.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/ColorChangeEventHandler.h")
 #include "org/allbinary/graphics/color/ColorChangeEventHandler.h"
 #endif

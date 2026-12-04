@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/transition/shake/NoShakeAnimationListener.h"
+#if __has_include("org/allbinary/animation/transition/shake/ShakeAnimationListener.h")
 #include "org/allbinary/animation/transition/shake/ShakeAnimationListener.h"
+#endif
 
 
 ShakeAnimationListener* NoShakeAnimationListener_NO_SHAKE_ANIMATION_LISTENER;

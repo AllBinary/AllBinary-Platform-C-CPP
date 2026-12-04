@@ -62,7 +62,7 @@ class CommonStrings;
         
 class PropertyInitUtil
             : public virtual Object
-         {
+             {
 
     private: static PropertyInitUtil* instance_owner();
     private: static PropertyInitUtil* instance;

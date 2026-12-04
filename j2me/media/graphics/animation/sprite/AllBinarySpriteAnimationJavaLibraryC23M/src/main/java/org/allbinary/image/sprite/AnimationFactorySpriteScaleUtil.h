@@ -34,10 +34,14 @@ typedef struct ImageCacheFactory ImageCacheFactory;
 typedef struct OpenGLESImageExclusionUtil OpenGLESImageExclusionUtil;
 typedef struct J2SEMath J2SEMath;
 typedef struct ImageScaleUtil ImageScaleUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
 // #include "org/allbinary/logic/string/StringMaker.h"
 // #include "org/allbinary/string/CommonLabels.h"
 // #include "org/allbinary/string/CommonStrings.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AnimationFactorySpriteScaleUtil AnimationFactorySpriteScaleUtil;
 struct AnimationFactorySpriteScaleUtil {
@@ -60,6 +64,17 @@ void AnimationFactorySpriteScaleUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AnimationFactorySpriteScaleUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_IMAGE_SPRITE_ANIMATIONFACTORYSPRITESCALEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_SPRITE_ANIMATIONFACTORYSPRITESCALEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_SPRITE_ANIMATIONFACTORYSPRITESCALEUTIL_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/communication/log/LogUtil.h"
+// #include "org/allbinary/logic/string/StringMaker.h"
+// #include "org/allbinary/string/CommonLabels.h"
+// #include "org/allbinary/string/CommonStrings.h"
+
 #if __has_include("org/allbinary/graphics/opengles/OpenGLUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLUtil.h"
 #endif
@@ -80,4 +95,5 @@ void AnimationFactorySpriteScaleUtil_register(void);
 #include "javax/microedition/lcdui/game/Sprite.h"
 #endif
 
-#endif // ORG_ALLBINARY_IMAGE_SPRITE_ANIMATIONFACTORYSPRITESCALEUTIL_H
+#endif // ORG_ALLBINARY_IMAGE_SPRITE_ANIMATIONFACTORYSPRITESCALEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

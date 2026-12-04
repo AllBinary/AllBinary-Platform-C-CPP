@@ -28,7 +28,11 @@
 typedef struct J2MEGameInputMapping J2MEGameInputMapping;
 typedef struct NormalJ2MEDefaultGameInputMapping NormalJ2MEDefaultGameInputMapping;
 typedef struct InputToGameKeyMapping InputToGameKeyMapping;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/J2MEGameInputMapping.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NormalJ2MEGameInputMapping NormalJ2MEGameInputMapping;
 struct NormalJ2MEGameInputMapping {
@@ -85,8 +89,17 @@ void NormalJ2MEGameInputMapping_staticInit(void);
 void NormalJ2MEGameInputMapping_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEGAMEINPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEGAMEINPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEGAMEINPUTMAPPING_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/J2MEGameInputMapping.h"
+
+
 #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEGAMEINPUTMAPPING_H
+#endif // ORG_ALLBINARY_GAME_INPUT_NORMALJ2MEGAMEINPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

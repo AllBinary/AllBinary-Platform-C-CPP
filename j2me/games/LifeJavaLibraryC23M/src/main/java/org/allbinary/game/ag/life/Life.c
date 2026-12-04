@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/life/Life.h"
+#if __has_include("org/allbinary/game/ag/life/LifeInterface.h")
 #include "org/allbinary/game/ag/life/LifeInterface.h"
+#endif
 
 
 Life* Life_NO_LIFE;

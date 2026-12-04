@@ -74,7 +74,7 @@ class ImageScaleUtil;
         
 class AnimationFactorySpriteScaleUtil
             : public virtual Object
-         {
+             {
 
     private: static AnimationFactorySpriteScaleUtil* instance_owner();
     private: static AnimationFactorySpriteScaleUtil* instance;

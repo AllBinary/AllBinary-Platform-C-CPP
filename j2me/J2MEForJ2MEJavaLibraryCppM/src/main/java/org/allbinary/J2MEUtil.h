@@ -59,7 +59,7 @@
         
 class J2MEUtil
             : public virtual Object
-         {
+             {
 
     public: static bool isJ2ME();
 

@@ -3,8 +3,12 @@
 #include "org/allbinary/math/PositionStrings.h"
 #include "org/allbinary/string/CommonPhoneStrings.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/game/input/PCGameKey.h")
 #include "org/allbinary/game/input/PCGameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#endif
 #if __has_include("org/allbinary/math/PositionStrings.h")
 #include "org/allbinary/math/PositionStrings.h"
 #endif

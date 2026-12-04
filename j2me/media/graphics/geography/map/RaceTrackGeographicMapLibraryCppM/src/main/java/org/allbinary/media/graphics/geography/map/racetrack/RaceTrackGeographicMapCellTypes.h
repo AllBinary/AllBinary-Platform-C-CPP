@@ -64,7 +64,7 @@ class RaceTrackGeographicMapCellType;
         
 class RaceTrackGeographicMapCellTypes
             : public virtual Object
-         {
+             {
 
     private: static RaceTrackGeographicMapCellTypes* instance_owner();
     private: static RaceTrackGeographicMapCellTypes* instance;

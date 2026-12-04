@@ -71,7 +71,7 @@ class IntermissionEnableListenerInterface;
         
 class Intermission
             : public virtual Object
-        , public virtual IntermissionInterface {
+            , public virtual IntermissionInterface {
 
     private: bool enabled= false;
 

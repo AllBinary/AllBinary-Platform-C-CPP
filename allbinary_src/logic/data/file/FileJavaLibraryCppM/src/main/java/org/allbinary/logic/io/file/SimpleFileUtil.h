@@ -78,7 +78,7 @@ class BasicArrayListD;
         
 class SimpleFileUtil
             : public virtual Object
-         {
+             {
 
     private: static SimpleFileUtil* instance_owner();
     private: static SimpleFileUtil* instance;

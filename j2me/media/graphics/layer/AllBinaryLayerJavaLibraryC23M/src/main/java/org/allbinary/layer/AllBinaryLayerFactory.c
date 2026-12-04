@@ -3,8 +3,12 @@
 #include "org/allbinary/graphics/Rectangle.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/view/ViewPosition.h"
+#if __has_include("org/allbinary/layer/AllBinaryLayerFactoryInterface.h")
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

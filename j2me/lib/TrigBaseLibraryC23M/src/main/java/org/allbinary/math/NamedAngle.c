@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/math/NamedAngle.h"
+#if __has_include("org/allbinary/math/Angle.h")
 #include "org/allbinary/math/Angle.h"
+#endif
 
 
 

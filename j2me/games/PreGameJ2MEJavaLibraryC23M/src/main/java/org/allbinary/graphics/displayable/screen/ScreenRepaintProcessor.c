@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor.h"
 #include "javax/microedition/lcdui/Displayable.h"
+#if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintUtil.h")
 #include "org/allbinary/graphics/displayable/screen/ScreenRepaintUtil.h"
+#endif
 
 
 

@@ -68,7 +68,7 @@ class CommonButtons;
         
 class TouchButtonLocationHelper
             : public virtual Object
-         {
+             {
 
     private: int32_t totalColumns;
 

@@ -63,7 +63,7 @@ class CommonSeps;
         
 class Vertex
             : public virtual Object
-         {
+             {
 
     public: BasicDecimal* x;
 

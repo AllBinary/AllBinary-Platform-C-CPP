@@ -74,7 +74,7 @@ class SimultaneousCompoundIndexAnimation;
         
 class SimultaneousCompoundIndexAnimationInterfaceFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
     private: std::vector<AnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray;
 

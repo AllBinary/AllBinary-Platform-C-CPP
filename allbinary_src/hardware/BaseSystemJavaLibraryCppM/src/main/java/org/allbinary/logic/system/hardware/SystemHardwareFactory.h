@@ -81,7 +81,7 @@ class HardwareFactory;
         
 class SystemHardwareFactory
             : public virtual Object
-         {
+             {
 
     private: static SystemHardwareFactory* instance_owner();
     private: static SystemHardwareFactory* instance;

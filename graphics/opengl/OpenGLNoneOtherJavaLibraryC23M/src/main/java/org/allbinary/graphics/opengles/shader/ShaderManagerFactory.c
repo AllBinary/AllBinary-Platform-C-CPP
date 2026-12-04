@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/shader/ShaderManagerFactory.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/ShaderManager.h")
 #include "org/allbinary/graphics/opengles/shader/ShaderManager.h"
+#endif
 
 
 static ShaderManagerFactory* ShaderManagerFactory_instance;

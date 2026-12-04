@@ -2,7 +2,9 @@
 #include "org/allbinary/animation/text/AdjustCustomTextAnimation.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
+#if __has_include("org/allbinary/animation/text/CustomTextAnimation.h")
 #include "org/allbinary/animation/text/CustomTextAnimation.h"
+#endif
 
 
 

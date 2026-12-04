@@ -45,7 +45,7 @@
         
 class JsPackage
             : public virtual Object
-         {
+             {
 
     public: std::string GLOBAL = "<global>";
 

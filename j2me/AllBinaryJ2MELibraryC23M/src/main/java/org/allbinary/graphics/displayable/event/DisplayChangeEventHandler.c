@@ -2,8 +2,12 @@
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h")
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/event/DisplayChangeEvent.h")
 #include "org/allbinary/graphics/displayable/event/DisplayChangeEvent.h"
+#endif
 
 
 static DisplayChangeEventHandler* DisplayChangeEventHandler_SINGLETON;

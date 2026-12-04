@@ -65,7 +65,7 @@ class OpenGLESImage;
         
 class OpenGLESImageTranslate
             : public virtual Object
-         {
+             {
 
     private: static OpenGLESImageTranslate* instance_owner();
     private: static OpenGLESImageTranslate* instance;

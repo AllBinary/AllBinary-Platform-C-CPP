@@ -35,6 +35,10 @@ typedef struct MainFeatureFactory MainFeatureFactory;
 typedef struct ResourceLoadingLevelFactory ResourceLoadingLevelFactory;
 typedef struct MyCanvas MyCanvas;
 typedef struct AbeClientInformationInterface AbeClientInformationInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameInitializationUtil GameInitializationUtil;
 struct GameInitializationUtil {
@@ -55,9 +59,17 @@ void GameInitializationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameInitializationUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONUTIL_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/game/configuration/event/GameInitializedEvent.h")
 #include "org/allbinary/game/configuration/event/GameInitializedEvent.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONUTIL_H
+#endif // ORG_ALLBINARY_GAME_INIT_GAMEINITIALIZATIONUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

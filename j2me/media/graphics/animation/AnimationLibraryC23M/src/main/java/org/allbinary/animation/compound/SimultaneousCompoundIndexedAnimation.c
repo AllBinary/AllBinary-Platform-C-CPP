@@ -105,7 +105,7 @@ void SimultaneousCompoundIndexedAnimation_previousFrame(SimultaneousCompoundInde
 }
 
 
-void SimultaneousCompoundIndexedAnimation_setSequence(SimultaneousCompoundIndexedAnimation* this, int32_t* sequence) {
+void (SimultaneousCompoundIndexedAnimation_setSequence)(SimultaneousCompoundIndexedAnimation* this, int32_t* sequence) {
 }
 
 

@@ -69,7 +69,7 @@ class FallingPickupLayer;
         
 class FallingPickupLayerFactory
             : public virtual Object
-        , public virtual AllBinaryLayerFactoryInterface {
+            , public virtual AllBinaryLayerFactoryInterface {
 
 
             

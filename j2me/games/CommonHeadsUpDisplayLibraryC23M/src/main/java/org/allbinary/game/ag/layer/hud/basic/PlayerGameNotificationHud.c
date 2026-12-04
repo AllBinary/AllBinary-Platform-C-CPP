@@ -19,8 +19,12 @@
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h")
 #include "org/allbinary/game/ag/layer/hud/basic/SetAndRemoveProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h")
 #include "org/allbinary/game/ag/layer/hud/basic/NextUnremoveableProcessor.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -184,7 +188,7 @@ void PlayerGameNotificationHud_setAndRemoveProcess(PlayerGameNotificationHud* th
         BasicHud_setX((void*) this, (DisplayInfoSingleton_getLastWidth(this->displayInfo) - this->width) >> 1);
         CustomGPoint_setX(this->point, BasicHud_getX((void*) this));
         CustomGPoint_setY(this->point, BasicHud_getY((void*) this));
-        int32_t time = ((int32_t) java_unbox_int64(BasicArrayList_removeAt(this->gameNotification->timeList, 0)));
+        int32_t time = ((int32_t) java_unbox_int64_nullable(BasicArrayList_removeAt(this->gameNotification->timeList, 0)));
         int32_t iTime = Integer_intValue(time) * 1000;
         if (iTime == 0) {
             iTime = 500;
@@ -208,7 +212,7 @@ void PlayerGameNotificationHud_setNextUnremoveableProcess(PlayerGameNotification
         BasicHud_setX((void*) this, (DisplayInfoSingleton_getLastWidth(this->displayInfo) - this->width) >> 1);
         CustomGPoint_setX(this->point, BasicHud_getX((void*) this));
         CustomGPoint_setY(this->point, BasicHud_getY((void*) this));
-        int32_t time = ((int32_t) java_unbox_int64(this->permanentGameNotification->timeList->objectArray[index]));
+        int32_t time = ((int32_t) java_unbox_int64_nullable(this->permanentGameNotification->timeList->objectArray[index]));
         this->timeDelayHelper->delay = Integer_intValue(time) * 1000;
         BasicHud_setBasicColorP((void*) this, ((BasicColor*) this->permanentGameNotification->colorList->objectArray[index]));
         CircularIndexUtil_next(this->circularIndexUtil);

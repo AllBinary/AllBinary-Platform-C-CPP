@@ -60,7 +60,7 @@ class GameCanvasRunnableInterface;
         
 class DemoGameMidletJs
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

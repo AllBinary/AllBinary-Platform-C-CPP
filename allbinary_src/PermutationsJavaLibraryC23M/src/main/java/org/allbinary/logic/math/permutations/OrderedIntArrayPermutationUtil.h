@@ -28,7 +28,11 @@
 typedef struct IntPermutationVisitor IntPermutationVisitor;
 typedef struct Visitor Visitor;
 typedef struct StringMaker StringMaker;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/System.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OrderedIntArrayPermutationUtil OrderedIntArrayPermutationUtil;
 struct OrderedIntArrayPermutationUtil {
@@ -60,5 +64,14 @@ void OrderedIntArrayPermutationUtil_staticInit(void);
 void OrderedIntArrayPermutationUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_MATH_PERMUTATIONS_ORDEREDINTARRAYPERMUTATIONUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_MATH_PERMUTATIONS_ORDEREDINTARRAYPERMUTATIONUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_MATH_PERMUTATIONS_ORDEREDINTARRAYPERMUTATIONUTIL_H_AFTER_STRUCT
+
+#include "java/lang/System.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_MATH_PERMUTATIONS_ORDEREDINTARRAYPERMUTATIONUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

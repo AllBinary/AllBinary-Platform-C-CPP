@@ -30,6 +30,10 @@ typedef struct ProgressCanvas ProgressCanvas;
 typedef struct ProgressCanvasFactory ProgressCanvasFactory;
 typedef struct PaintableComposite PaintableComposite;
 typedef struct PaintableInterface PaintableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DemoCanvasProgressUtil DemoCanvasProgressUtil;
 struct DemoCanvasProgressUtil {
@@ -49,5 +53,13 @@ void DemoCanvasProgressUtil_staticInit(void);
 void DemoCanvasProgressUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOCANVASPROGRESSUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOCANVASPROGRESSUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOCANVASPROGRESSUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_DEMOCANVASPROGRESSUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

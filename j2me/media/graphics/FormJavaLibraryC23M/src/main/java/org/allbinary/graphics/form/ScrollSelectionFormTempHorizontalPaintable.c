@@ -2,8 +2,12 @@
 #include "org/allbinary/graphics/form/ScrollSelectionFormTempHorizontalPaintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#if __has_include("org/allbinary/graphics/form/ItemIndexPaintable.h")
 #include "org/allbinary/graphics/form/ItemIndexPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ScrollSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
+#endif
 
 
 

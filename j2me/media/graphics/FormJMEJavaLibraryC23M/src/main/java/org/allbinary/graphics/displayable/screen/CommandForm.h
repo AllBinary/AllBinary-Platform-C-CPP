@@ -41,9 +41,13 @@ typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
 typedef struct StdUtil StdUtil;
 typedef struct ABStack ABStack;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/Form.h"
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
 #include "org/allbinary/graphics/displayable/command/MyCommandInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CommandForm CommandForm;
 struct CommandForm {
@@ -275,6 +279,16 @@ void CommandForm_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandForm_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_COMMANDFORM_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_COMMANDFORM_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_COMMANDFORM_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/Form.h"
+#include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#include "org/allbinary/graphics/displayable/command/MyCommandInterface.h"
+
 #if __has_include("org/allbinary/canvas/Processor.h")
 #include "org/allbinary/canvas/Processor.h"
 #endif
@@ -289,4 +303,5 @@ void CommandForm_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_COMMANDFORM_H
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_COMMANDFORM_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

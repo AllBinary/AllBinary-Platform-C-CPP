@@ -59,7 +59,7 @@
         
 class ThreedResources
             : public virtual Object
-         {
+             {
 
     private: static ThreedResources* threedResources_owner();
     private: static ThreedResources* threedResources;

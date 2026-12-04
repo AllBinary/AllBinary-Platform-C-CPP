@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "javax/microedition/lcdui/NullCanvas.h"
+#if __has_include("javax/microedition/lcdui/Canvas.h")
 #include "javax/microedition/lcdui/Canvas.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("javax/microedition/lcdui/CommandListener.h")
 #include "javax/microedition/lcdui/CommandListener.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Graphics.h")
 #include "javax/microedition/lcdui/Graphics.h"
+#endif
 
 
 NullCanvas* NullCanvas_NULL_CANVAS;

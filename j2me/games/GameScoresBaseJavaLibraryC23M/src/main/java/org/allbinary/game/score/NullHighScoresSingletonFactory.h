@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct HighScores HighScores;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullHighScoresSingletonFactory NullHighScoresSingletonFactory;
 struct NullHighScoresSingletonFactory {
@@ -43,9 +47,17 @@ void NullHighScoresSingletonFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NullHighScoresSingletonFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_SCORE_NULLHIGHSCORESSINGLETONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_NULLHIGHSCORESSINGLETONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_NULLHIGHSCORESSINGLETONFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_SCORE_NULLHIGHSCORESSINGLETONFACTORY_H
+#endif // ORG_ALLBINARY_GAME_SCORE_NULLHIGHSCORESSINGLETONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

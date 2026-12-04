@@ -71,7 +71,7 @@ class HighScoresCanvasInputProcessor;
         
 class HighScoresCanvasChangeLevelInputProcessorFactory
             : public virtual Object
-        , public virtual HighScoresCanvasInputProcessorFactoryInterface {
+            , public virtual HighScoresCanvasInputProcessorFactoryInterface {
 
 
             

@@ -46,7 +46,7 @@ class StringUtil;
         
 class KotlinUtil
             : public virtual Object
-         {
+             {
 
     public: static bool isKotlin();
 

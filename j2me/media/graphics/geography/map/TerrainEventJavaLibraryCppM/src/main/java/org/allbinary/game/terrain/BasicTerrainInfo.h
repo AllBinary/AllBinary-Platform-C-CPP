@@ -61,7 +61,7 @@ class AngleFactory;
         
 class BasicTerrainInfo
             : public virtual Object
-         {
+             {
 
     private: static BasicTerrainInfo* NULL_BASIC_TERRAIN_INFO_owner();
     public: static BasicTerrainInfo* NULL_BASIC_TERRAIN_INFO;

@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/communication/log/config/type/LogConfigTypeFactory.h"
+#if __has_include("org/allbinary/logic/communication/log/config/type/LogConfigType.h")
 #include "org/allbinary/logic/communication/log/config/type/LogConfigType.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/config/type/LogConfigTypes.h")
 #include "org/allbinary/logic/communication/log/config/type/LogConfigTypes.h"
+#endif
 
 
 static LogConfigTypeFactory* LogConfigTypeFactory_instance;

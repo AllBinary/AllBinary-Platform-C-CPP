@@ -60,7 +60,7 @@ class StringUtil;
         
 class ImageCacheable
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

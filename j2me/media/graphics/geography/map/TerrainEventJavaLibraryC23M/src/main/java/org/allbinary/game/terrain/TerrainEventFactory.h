@@ -29,7 +29,11 @@ typedef struct TerrainEvent TerrainEvent;
 typedef struct NullUtil NullUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct AllBinaryEventObjectFactoryInterface AllBinaryEventObjectFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TerrainEventFactory TerrainEventFactory;
 struct TerrainEventFactory {
@@ -50,8 +54,17 @@ void TerrainEventFactory_staticInit(void);
 void TerrainEventFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+
+
 #if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTFACTORY_H
+#endif // ORG_ALLBINARY_GAME_TERRAIN_TERRAINEVENTFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

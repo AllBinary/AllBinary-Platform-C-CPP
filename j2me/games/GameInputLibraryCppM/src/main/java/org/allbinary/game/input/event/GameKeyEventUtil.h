@@ -64,7 +64,7 @@ class GameKeyEvent;
         
 class GameKeyEventUtil
             : public virtual Object
-         {
+             {
 
     public: static int32_t getKey(Object* anyType);
     public: static int32_t getKey(const std::string& anyType) { return getKey(JavaString::box(anyType)); }

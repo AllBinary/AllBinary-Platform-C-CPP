@@ -70,7 +70,7 @@ class MotionGestureEvent;
         
 class MotionEventFactory
             : public virtual Object
-        , public virtual AllBinaryEventObjectFactoryInterface {
+            , public virtual AllBinaryEventObjectFactoryInterface {
 
     private: static inline int32_t index = 0;
 

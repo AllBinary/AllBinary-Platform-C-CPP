@@ -2,7 +2,9 @@
 #include "org/allbinary/game/input/event/UpGameKeyEventHandler.h"
 #include "org/allbinary/game/input/LocalPlayerInputIdFactory.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
+#endif
 
 
 static UpGameKeyEventHandler* UpGameKeyEventHandler_instance;

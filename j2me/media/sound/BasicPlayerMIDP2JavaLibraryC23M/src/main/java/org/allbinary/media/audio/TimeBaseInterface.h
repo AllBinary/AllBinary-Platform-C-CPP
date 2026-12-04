@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct MediaException MediaException;
 typedef struct TimeBase TimeBase;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TimeBaseInterface TimeBaseInterface;
 struct TimeBaseInterface {
@@ -46,8 +50,16 @@ static inline void TimeBaseInterface_setTimeBase(void* this, TimeBase* timeBase)
 }
 
 
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_TIMEBASEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_TIMEBASEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_TIMEBASEINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("javax/microedition/media/TimeBase.h")
 #include "javax/microedition/media/TimeBase.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_AUDIO_TIMEBASEINTERFACE_H
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_TIMEBASEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

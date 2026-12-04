@@ -64,7 +64,7 @@ class PickedUpLayerType;
         
 class PickedUpLayerInterfaceFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual PickedUpLayerType* getPickedUpLayerType() = 0;
 

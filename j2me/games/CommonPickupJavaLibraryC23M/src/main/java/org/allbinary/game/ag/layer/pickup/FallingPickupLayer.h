@@ -34,8 +34,12 @@ typedef struct PointFactory PointFactory;
 typedef struct Rectangle Rectangle;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct ViewPosition ViewPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/pickup/PickupLayer.h"
 #include "org/allbinary/game/tick/TickableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FallingPickupLayer FallingPickupLayer;
 struct FallingPickupLayer {
@@ -440,5 +444,15 @@ void FallingPickupLayer_staticInit(void);
 void FallingPickupLayer_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/pickup/PickupLayer.h"
+#include "org/allbinary/game/tick/TickableInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

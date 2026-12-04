@@ -68,7 +68,7 @@ class AllBinaryLayer;
         
 class AllBinaryLayerFactory
             : public virtual Object
-        , public virtual AllBinaryLayerFactoryInterface {
+            , public virtual AllBinaryLayerFactoryInterface {
 
     private: Rectangle* rectangle;
 

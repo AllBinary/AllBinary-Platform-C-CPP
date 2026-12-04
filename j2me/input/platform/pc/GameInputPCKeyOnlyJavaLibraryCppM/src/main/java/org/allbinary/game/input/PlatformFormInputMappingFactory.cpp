@@ -108,7 +108,7 @@ PlatformFormInputMappingFactory::PlatformFormInputMappingFactory() : logUtil(Log
 
         try {
             
-                        if(this->inputToGameKeyMapping == InputToGameKeyMapping::getNullInstance())
+                        if((dynamic_cast<const void*>(this->inputToGameKeyMapping) == dynamic_cast<const void*>(InputToGameKeyMapping::getNullInstance())))
                         
                                     {
                                     

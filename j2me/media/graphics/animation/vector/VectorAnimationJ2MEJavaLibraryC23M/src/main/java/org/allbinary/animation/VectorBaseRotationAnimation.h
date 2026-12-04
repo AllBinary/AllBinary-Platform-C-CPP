@@ -34,8 +34,12 @@ typedef struct NullUtil NullUtil;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct AngleInfo AngleInfo;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/RotationAnimation.h"
 #include "org/allbinary/animation/VectorAnimationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct VectorBaseRotationAnimation VectorBaseRotationAnimation;
 struct VectorBaseRotationAnimation {
@@ -61,7 +65,7 @@ void VectorBaseRotationAnimation_previousFrame(VectorBaseRotationAnimation* this
 
 int32_t VectorBaseRotationAnimation_getSize(VectorBaseRotationAnimation* this);
 
-void VectorBaseRotationAnimation_setSequence(VectorBaseRotationAnimation* this, int32_t* sequence);
+void (VectorBaseRotationAnimation_setSequence)(VectorBaseRotationAnimation* this, int32_t* sequence);
 
 int32_t* VectorBaseRotationAnimation_getSequence(VectorBaseRotationAnimation* this);
 
@@ -74,6 +78,7 @@ void VectorBaseRotationAnimation_setPoints(VectorBaseRotationAnimation* this, in
 BasicColor* VectorBaseRotationAnimation_getBasicColorP(VectorBaseRotationAnimation* this);
 
 void VectorBaseRotationAnimation_setBasicColorP(VectorBaseRotationAnimation* this, BasicColor* basicColor);
+#define VectorBaseRotationAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (VectorBaseRotationAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define VectorBaseRotationAnimation_new4 VectorBaseRotationAnimation_new
 #define VectorBaseRotationAnimation_init4 VectorBaseRotationAnimation_init
 #ifndef VectorBaseRotationAnimation_nextRotationX
@@ -181,8 +186,18 @@ void VectorBaseRotationAnimation_staticInit(void);
 void VectorBaseRotationAnimation_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_VECTORBASEROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_VECTORBASEROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_VECTORBASEROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/RotationAnimation.h"
+#include "org/allbinary/animation/VectorAnimationInterface.h"
+
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_VECTORBASEROTATIONANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_VECTORBASEROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

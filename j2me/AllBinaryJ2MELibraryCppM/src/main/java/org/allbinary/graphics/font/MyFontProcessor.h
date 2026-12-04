@@ -61,7 +61,7 @@ class Graphics;
         
 class MyFontProcessor
             : public virtual Object
-         {
+             {
 
     public: static int32_t defaultCharWidth(Font* font);
 

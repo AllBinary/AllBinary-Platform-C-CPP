@@ -6,11 +6,21 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/thread/NullRunnable.h")
 #include "org/allbinary/thread/NullRunnable.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPoolStrings.h")
 #include "org/allbinary/thread/ThreadPoolStrings.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadObjectUtil.h")
 #include "org/allbinary/thread/ThreadObjectUtil.h"
+#endif
+#if __has_include("org/allbinary/thread/PooledThread.h")
 #include "org/allbinary/thread/PooledThread.h"
+#endif
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
 #include "org/allbinary/thread/PriorityRunnable.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

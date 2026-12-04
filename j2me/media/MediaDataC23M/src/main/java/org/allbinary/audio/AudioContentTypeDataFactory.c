@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/audio/AudioContentTypeDataFactory.h"
+#if __has_include("org/allbinary/audio/AudioContentTypeData.h")
 #include "org/allbinary/audio/AudioContentTypeData.h"
+#endif
 
 
 static AudioContentTypeDataFactory* AudioContentTypeDataFactory_instance;

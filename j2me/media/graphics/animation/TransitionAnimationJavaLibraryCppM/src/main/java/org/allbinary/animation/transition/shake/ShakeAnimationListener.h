@@ -64,7 +64,7 @@ class ShakeEvent;
         
 class ShakeAnimationListener
             : public virtual Object
-         {
+             {
 
 
             

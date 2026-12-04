@@ -12,8 +12,12 @@
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h")
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/licensing/AbeClientInformationData.h")
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationData.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

@@ -74,7 +74,7 @@ class LinuxOS;
         
 class LinuxOperatingSystemFactory
             : public virtual Object
-         {
+             {
 
     private: static LinuxOperatingSystemFactory* instance_owner();
     private: static LinuxOperatingSystemFactory* instance;

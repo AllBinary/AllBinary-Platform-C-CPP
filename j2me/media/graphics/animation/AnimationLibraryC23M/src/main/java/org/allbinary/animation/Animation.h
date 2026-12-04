@@ -32,8 +32,12 @@ typedef struct BasicColor BasicColor;
 typedef struct BasicColorFactory BasicColorFactory;
 typedef struct BasicColorSetUtil BasicColorSetUtil;
 typedef struct OpenGLSurfaceChangedInterface OpenGLSurfaceChangedInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
 #include "org/allbinary/animation/AnimationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Animation Animation;
 struct Animation {
@@ -96,6 +100,15 @@ void Animation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Animation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_ANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_ANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_ANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#include "org/allbinary/animation/AnimationInterface.h"
+
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
@@ -107,4 +120,5 @@ void Animation_register(void);
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_ANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_ANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

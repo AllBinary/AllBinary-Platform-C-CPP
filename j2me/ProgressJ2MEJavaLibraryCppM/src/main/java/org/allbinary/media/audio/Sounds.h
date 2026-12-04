@@ -88,7 +88,7 @@ class Sound;
         
 class Sounds
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

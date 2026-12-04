@@ -29,7 +29,11 @@ typedef struct FallingPickupLayer FallingPickupLayer;
 typedef struct RemoteInfo RemoteInfo;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerFactoryInterface AllBinaryLayerFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FallingPickupLayerFactory FallingPickupLayerFactory;
 struct FallingPickupLayerFactory {
@@ -47,8 +51,17 @@ void FallingPickupLayerFactory_staticInit(void);
 void FallingPickupLayerFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYERFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYERFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYERFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+
+
 #if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYERFACTORY_H
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_FALLINGPICKUPLAYERFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

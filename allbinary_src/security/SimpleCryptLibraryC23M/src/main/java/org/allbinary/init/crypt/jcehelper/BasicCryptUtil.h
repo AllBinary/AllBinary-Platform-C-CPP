@@ -28,9 +28,13 @@
 typedef struct CryptInterface CryptInterface;
 typedef struct TsUtil TsUtil;
 typedef struct LogUtil LogUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/ByteArrayInputStream.h"
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/InputStream.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicCryptUtil BasicCryptUtil;
 struct BasicCryptUtil {
@@ -51,6 +55,16 @@ void BasicCryptUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BasicCryptUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_BASICCRYPTUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_BASICCRYPTUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_BASICCRYPTUTIL_H_AFTER_STRUCT
+
+#include "java/io/ByteArrayInputStream.h"
+#include "java/io/ByteArrayOutputStream.h"
+#include "java/io/InputStream.h"
+
 #if __has_include("org/allbinary/TsUtil.h")
 #include "org/allbinary/TsUtil.h"
 #endif
@@ -59,4 +73,5 @@ void BasicCryptUtil_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_BASICCRYPTUTIL_H
+#endif // ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_BASICCRYPTUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

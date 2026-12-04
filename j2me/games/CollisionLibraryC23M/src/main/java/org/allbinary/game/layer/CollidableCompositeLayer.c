@@ -13,7 +13,9 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/view/ViewPositionBase.h"
 #include "org/allbinary/logic/NullUtil.h"
+#if __has_include("org/allbinary/game/layer/AllBinaryGameLayer.h")
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

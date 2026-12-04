@@ -2,7 +2,9 @@
 #include "org/allbinary/game/midlet/GameMidletEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/midlet/GameMidletEventListener.h")
 #include "org/allbinary/game/midlet/GameMidletEventListener.h"
+#endif
 
 
 static GameMidletEventHandler* GameMidletEventHandler_gameKeyEventHandler;

@@ -62,7 +62,7 @@ template<typename T1> class ABVector;
         //ActualPlatform
 /*actual*/ class StdUtil
             : public virtual Object
-         {
+             {
 
     private: static StdUtil* instance_owner();
     private: static StdUtil* instance;

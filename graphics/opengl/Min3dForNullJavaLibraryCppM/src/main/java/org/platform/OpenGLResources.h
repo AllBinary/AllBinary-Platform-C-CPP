@@ -50,7 +50,7 @@
         
 class OpenGLResources
             : public virtual Object
-         {
+             {
 
     private: static OpenGLResources* instance_owner();
     private: static OpenGLResources* instance;

@@ -57,7 +57,7 @@
         
 class HardDriveControllerInterface
             : public virtual Object
-         {
+             {
 
 };
 

@@ -61,7 +61,7 @@
         //ActualPlatform
 /*actual*/ class SystemProperties
             : public virtual Object
-         {
+             {
 
     private: static SystemProperties* instance_owner();
     private: static SystemProperties* instance;

@@ -28,7 +28,11 @@
 typedef struct OpenGLESImageTranslate OpenGLESImageTranslate;
 typedef struct OpenGLESImage OpenGLESImage;
 typedef struct GL10 GL10;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/image/opengles/OpenGLESImageTranslate.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLESDeviceImageTranslate OpenGLESDeviceImageTranslate;
 struct OpenGLESDeviceImageTranslate {
@@ -55,5 +59,14 @@ void OpenGLESDeviceImageTranslate_staticInit(void);
 void OpenGLESDeviceImageTranslate_register(void);
 
 
-
 #endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESDEVICEIMAGETRANSLATE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESDEVICEIMAGETRANSLATE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESDEVICEIMAGETRANSLATE_H_AFTER_STRUCT
+
+#include "org/allbinary/image/opengles/OpenGLESImageTranslate.h"
+
+
+
+#endif // ORG_ALLBINARY_IMAGE_OPENGLES_OPENGLESDEVICEIMAGETRANSLATE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -47,7 +47,7 @@ class BasicColorFactory;
         
 class ABStringComponent
             : public virtual Object
-         {
+             {
 
     private: static ABStringComponent* NULL_STRING_COMPONENT_owner();
     public: static ABStringComponent* NULL_STRING_COMPONENT;

@@ -4,8 +4,12 @@
 #include "org/allbinary/game/score/ScoreableInterface.h"
 #include "org/allbinary/graphics/RelativeRelationship.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#endif
+#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPartFactoryInterface.h")
 #include "org/allbinary/game/part/weapon/BasicWeaponPartFactoryInterface.h"
+#endif
 
 
 BasicWeaponPartCircularPool* BasicWeaponPartCircularPool_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL;

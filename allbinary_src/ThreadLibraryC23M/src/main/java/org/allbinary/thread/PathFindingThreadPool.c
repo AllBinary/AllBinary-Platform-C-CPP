@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thread/PathFindingThreadPool.h"
+#if __has_include("org/allbinary/thread/ThreadPool.h")
 #include "org/allbinary/thread/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
 #include "org/allbinary/thread/PriorityRunnable.h"
+#endif
 
 
 static ThreadPool* PathFindingThreadPool_instance;

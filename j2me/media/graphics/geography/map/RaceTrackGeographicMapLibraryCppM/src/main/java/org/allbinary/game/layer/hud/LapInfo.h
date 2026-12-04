@@ -60,7 +60,7 @@ class StringMaker;
         
 class LapInfo
             : public virtual Object
-         {
+             {
 
     private: static LapInfo* NULL_LAP_INFO_owner();
     public: static LapInfo* NULL_LAP_INFO;

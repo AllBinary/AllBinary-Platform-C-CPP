@@ -3,7 +3,9 @@
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/image/AnimationFrameToImageUtil.h"
+#if __has_include("org/allbinary/animation/image/ImageAnimation.h")
 #include "org/allbinary/animation/image/ImageAnimation.h"
+#endif
 #if __has_include("org/allbinary/image/AnimationFrameToImageUtil.h")
 #include "org/allbinary/image/AnimationFrameToImageUtil.h"
 #endif

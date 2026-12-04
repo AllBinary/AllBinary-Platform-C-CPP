@@ -60,7 +60,7 @@ class Command;
         
 class NotificationUtil
             : public virtual Object
-         {
+             {
 
     private: static NotificationUtil* SINGLETON_owner();
     private: static NotificationUtil* SINGLETON;

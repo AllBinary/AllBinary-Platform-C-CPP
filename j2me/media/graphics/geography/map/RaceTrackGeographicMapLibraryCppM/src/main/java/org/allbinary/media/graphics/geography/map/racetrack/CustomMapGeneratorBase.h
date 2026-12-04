@@ -64,7 +64,7 @@ class NullUtil;
         
 class CustomMapGeneratorBase
             : public virtual Object
-         {
+             {
 
 
             

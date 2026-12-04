@@ -11,7 +11,9 @@
 #include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/combat/damage/DamageFloaters.h")
 #include "org/allbinary/game/combat/damage/DamageFloaters.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/view/ViewPositionFactory.h"
+#if __has_include("org/allbinary/view/ViewPositionFactoryInterface.h")
 #include "org/allbinary/view/ViewPositionFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPosition.h")
 #include "org/allbinary/view/ViewPosition.h"
+#endif
+#if __has_include("org/allbinary/view/ViewPositionBase.h")
 #include "org/allbinary/view/ViewPositionBase.h"
+#endif
 
 
 

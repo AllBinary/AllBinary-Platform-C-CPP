@@ -64,7 +64,7 @@ class BasicArrayListD;
         
 class LicenseInitInfo
             : public virtual Object
-         {
+             {
 
     private: std::string id;
 

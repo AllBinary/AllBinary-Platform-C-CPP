@@ -68,7 +68,7 @@ class AdvertisementProcessorInterface;
         
 class Advertisements
             : public virtual Object
-         {
+             {
 
 
             

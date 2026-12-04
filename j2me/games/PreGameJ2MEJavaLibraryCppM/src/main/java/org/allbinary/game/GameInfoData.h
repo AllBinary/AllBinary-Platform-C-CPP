@@ -59,7 +59,7 @@
         
 class GameInfoData
             : public virtual Object
-         {
+             {
 
     private: static GameInfoData* instance_owner();
     private: static GameInfoData* instance;

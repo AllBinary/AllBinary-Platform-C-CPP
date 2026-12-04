@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/ai/LastKeyAIVisitorFactory.h"
+#if __has_include("org/allbinary/game/ag/ai/LastKeyAIVisitor.h")
 #include "org/allbinary/game/ag/ai/LastKeyAIVisitor.h"
+#endif
 
 
 static LastKeyAIVisitor* LastKeyAIVisitorFactory_instance;

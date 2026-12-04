@@ -61,7 +61,7 @@ class BasicArrayListD;
         
 class ImageTypeUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageTypeUtil* SINGLETON_owner();
     private: static ImageTypeUtil* SINGLETON;

@@ -62,7 +62,7 @@ class AllBinaryGameLayerManager;
         
 class ABToGBUtil
             : public virtual Object
-         {
+             {
 
     private: static ABToGBUtil* instance_owner();
     private: static ABToGBUtil* instance;

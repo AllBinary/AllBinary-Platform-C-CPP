@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Displayable.h"
 #include "org/allbinary/J2MEUtil.h"
 #include "org/allbinary/canvas/Processor.h"
+#if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor.h")
 #include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessor.h"
+#endif
 
 
 static ScreenRepaintProcessorFactory* ScreenRepaintProcessorFactory_instance;

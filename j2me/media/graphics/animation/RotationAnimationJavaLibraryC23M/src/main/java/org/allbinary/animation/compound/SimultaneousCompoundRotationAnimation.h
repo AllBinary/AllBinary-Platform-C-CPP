@@ -35,7 +35,11 @@ typedef struct Angle Angle;
 typedef struct AngleFactory AngleFactory;
 typedef struct AngleInfo AngleInfo;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/RotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimultaneousCompoundRotationAnimation SimultaneousCompoundRotationAnimation;
 struct SimultaneousCompoundRotationAnimation {
@@ -64,7 +68,7 @@ void SimultaneousCompoundRotationAnimation_previousRotation(SimultaneousCompound
 
 void SimultaneousCompoundRotationAnimation_nextRotation(SimultaneousCompoundRotationAnimation* this);
 
-void SimultaneousCompoundRotationAnimation_setSequence(SimultaneousCompoundRotationAnimation* this, int32_t* sequence);
+void (SimultaneousCompoundRotationAnimation_setSequence)(SimultaneousCompoundRotationAnimation* this, int32_t* sequence);
 
 int32_t* SimultaneousCompoundRotationAnimation_getSequence(SimultaneousCompoundRotationAnimation* this);
 
@@ -87,6 +91,7 @@ RotationAnimation** SimultaneousCompoundRotationAnimation_getAnimationInterfaceA
 void SimultaneousCompoundRotationAnimation_setAnimationInterfaceArray(SimultaneousCompoundRotationAnimation* this, RotationAnimation** animationInterfaceArray);
 
 void SimultaneousCompoundRotationAnimation_set(SimultaneousCompoundRotationAnimation* this, GL* gl);
+#define SimultaneousCompoundRotationAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (SimultaneousCompoundRotationAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define SimultaneousCompoundRotationAnimation_new2 SimultaneousCompoundRotationAnimation_new
 #define SimultaneousCompoundRotationAnimation_init2 SimultaneousCompoundRotationAnimation_init
 #ifndef SimultaneousCompoundRotationAnimation_nextRotationX
@@ -173,8 +178,17 @@ void SimultaneousCompoundRotationAnimation_staticInit(void);
 void SimultaneousCompoundRotationAnimation_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/RotationAnimation.h"
+
+
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

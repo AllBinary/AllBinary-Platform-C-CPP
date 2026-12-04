@@ -64,7 +64,7 @@ class AllBinaryEventObject;
         
 class EventListenerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void onEvent(AllBinaryEventObject* eventObject) = 0;
 

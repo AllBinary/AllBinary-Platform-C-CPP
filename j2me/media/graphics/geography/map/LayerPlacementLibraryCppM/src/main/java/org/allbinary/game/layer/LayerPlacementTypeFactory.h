@@ -67,7 +67,7 @@ class LayerPlacementType;
         
 class LayerPlacementTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static LayerPlacementTypeFactory* instance_owner();
     private: static LayerPlacementTypeFactory* instance;

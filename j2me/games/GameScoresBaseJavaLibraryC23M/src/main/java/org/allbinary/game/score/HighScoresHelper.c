@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/score/HighScoresHelper.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/game/score/HighScoresHelperBase.h")
 #include "org/allbinary/game/score/HighScoresHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#endif
 
 
 
@@ -48,7 +52,7 @@ HighScoresHelper* HighScoresHelper_new(void) {
 }
 
 
-void HighScoresHelper_setHighScoresArray(HighScoresHelper* this, HighScores** highScoresArrayP) {
+void (HighScoresHelper_setHighScoresArray)(HighScoresHelper* this, HighScores** highScoresArrayP) {
         HighScoresHelperBase_setHighScoresArray((&this->base), highScoresArrayP);
         CircularIndexUtil_setSize(this->circularIndexUtil, java_array_length(this->base.highScoresArrayP));
 }

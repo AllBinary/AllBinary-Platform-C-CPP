@@ -29,6 +29,10 @@ typedef struct Canvas Canvas;
 typedef struct CommandListener CommandListener;
 typedef struct Features Features;
 typedef struct MainFeatureFactory MainFeatureFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FullScreenUtil FullScreenUtil;
 struct FullScreenUtil {
@@ -54,5 +58,13 @@ void FullScreenUtil_staticInit(void);
 void FullScreenUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_CANVAS_FULLSCREENUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_CANVAS_FULLSCREENUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_CANVAS_FULLSCREENUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_CANVAS_FULLSCREENUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

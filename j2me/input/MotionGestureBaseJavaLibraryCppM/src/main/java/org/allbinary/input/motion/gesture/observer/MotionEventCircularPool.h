@@ -75,7 +75,7 @@ class MotionGestureEvent;
         
 class MotionEventCircularPool
             : public virtual Object
-         {
+             {
 
     public: static MotionEventCircularPool* createPool(int32_t id);
 

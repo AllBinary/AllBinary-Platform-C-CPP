@@ -72,7 +72,7 @@ class PreResourceImageUtil;
         
 class ChoiceGroupImageUtil
             : public virtual Object
-         {
+             {
 
     private: static ChoiceGroupImageUtil* instance_owner();
     private: static ChoiceGroupImageUtil* instance;

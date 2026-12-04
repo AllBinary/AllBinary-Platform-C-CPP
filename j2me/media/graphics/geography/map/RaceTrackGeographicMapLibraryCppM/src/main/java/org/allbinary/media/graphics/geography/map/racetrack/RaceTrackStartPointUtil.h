@@ -68,7 +68,7 @@ class PathFindingNode;
         
 class RaceTrackStartPointUtil
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/item/validation/UsernameValidator.h"
 #include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#if __has_include("org/allbinary/graphics/form/item/validation/TextFieldItemValidator.h")
 #include "org/allbinary/graphics/form/item/validation/TextFieldItemValidator.h"
+#endif
 
 
 

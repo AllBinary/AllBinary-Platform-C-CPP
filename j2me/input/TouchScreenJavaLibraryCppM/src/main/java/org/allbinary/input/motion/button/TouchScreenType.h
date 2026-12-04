@@ -59,7 +59,7 @@
         
 class TouchScreenType
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

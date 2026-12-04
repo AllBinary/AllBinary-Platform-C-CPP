@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thread/SoundThreadPool.h"
+#if __has_include("org/allbinary/thread/ThreadPool.h")
 #include "org/allbinary/thread/ThreadPool.h"
+#endif
 
 
 static ThreadPool* SoundThreadPool_instance;

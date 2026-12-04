@@ -2,7 +2,9 @@
 #include "org/allbinary/logic/communication/log/LogFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/logic/communication/log/Log.h")
 #include "org/allbinary/logic/communication/log/Log.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

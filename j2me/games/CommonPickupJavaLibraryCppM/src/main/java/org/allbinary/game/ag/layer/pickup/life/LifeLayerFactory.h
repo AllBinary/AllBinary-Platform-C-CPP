@@ -68,7 +68,7 @@ class LifeLayer;
         
 class LifeLayerFactory
             : public virtual Object
-        , public virtual AllBinaryLayerFactoryInterface {
+            , public virtual AllBinaryLayerFactoryInterface {
 
 
             

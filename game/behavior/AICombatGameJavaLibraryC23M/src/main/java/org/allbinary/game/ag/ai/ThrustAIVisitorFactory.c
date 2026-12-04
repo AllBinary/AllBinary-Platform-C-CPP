@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/ai/ThrustAIVisitorFactory.h"
+#if __has_include("org/allbinary/game/ag/ai/ThrustAIVisitor.h")
 #include "org/allbinary/game/ag/ai/ThrustAIVisitor.h"
+#endif
 
 
 static ThrustAIVisitor* ThrustAIVisitorFactory_instance;

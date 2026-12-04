@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/button/NoButtonsTouchInputFactory.h"
+#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#endif
 
 
 static BaseTouchInput* NoButtonsTouchInputFactory_instance;

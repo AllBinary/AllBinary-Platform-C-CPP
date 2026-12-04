@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/AllBinaryVibration.h"
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+#if __has_include("org/allbinary/media/AllBinaryVibrationME.h")
 #include "org/allbinary/media/AllBinaryVibrationME.h"
+#endif
+#if __has_include("org/allbinary/media/AllBinaryNoVibration.h")
 #include "org/allbinary/media/AllBinaryNoVibration.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
 #endif

@@ -9,7 +9,9 @@
 #include "org/allbinary/media/ScaleProperties.h"
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h")
 #include "org/allbinary/animation/image/AnimationFactoryInitializationVisitor.h"
+#endif
 #if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
 #endif

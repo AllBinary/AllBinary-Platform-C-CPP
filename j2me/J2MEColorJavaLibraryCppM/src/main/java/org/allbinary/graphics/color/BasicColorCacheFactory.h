@@ -73,7 +73,7 @@ class BasicColorFactory;
         
 class BasicColorCacheFactory
             : public virtual Object
-         {
+             {
 
     private: static BasicColorCacheFactory* instance_owner();
     private: static BasicColorCacheFactory* instance;

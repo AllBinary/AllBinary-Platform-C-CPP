@@ -36,7 +36,11 @@ typedef struct CommonStrings CommonStrings;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NumberOnOwnGroupSequenceAIFactory NumberOnOwnGroupSequenceAIFactory;
 struct NumberOnOwnGroupSequenceAIFactory {
@@ -53,6 +57,14 @@ void NumberOnOwnGroupSequenceAIFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void NumberOnOwnGroupSequenceAIFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_NUMBERONOWNGROUPSEQUENCEAIFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_NUMBERONOWNGROUPSEQUENCEAIFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_NUMBERONOWNGROUPSEQUENCEAIFACTORY_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
@@ -61,4 +73,5 @@ void NumberOnOwnGroupSequenceAIFactory_register(void);
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_NUMBERONOWNGROUPSEQUENCEAIFACTORY_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_NUMBERONOWNGROUPSEQUENCEAIFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

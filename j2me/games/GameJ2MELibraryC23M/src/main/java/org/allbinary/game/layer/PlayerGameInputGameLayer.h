@@ -36,8 +36,12 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct StringUtil StringUtil;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct StaticViewPosition StaticViewPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PlayerGameInputGameLayer PlayerGameInputGameLayer;
 struct PlayerGameInputGameLayer {
@@ -254,12 +258,22 @@ void PlayerGameInputGameLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PlayerGameInputGameLayer_register(void);
 
-#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
-#include "org/allbinary/game/input/PlayerGameInput.h"
-#endif
-
-#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
-#include "org/allbinary/game/input/PlayerGameInput.h"
-#endif
 
 #endif // ORG_ALLBINARY_GAME_LAYER_PLAYERGAMEINPUTGAMELAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PLAYERGAMEINPUTGAMELAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PLAYERGAMEINPUTGAMELAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/PlayerGameInputCompositeInterface.h"
+#include "org/allbinary/game/layer/AllBinaryGameLayer.h"
+
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
+
+#if __has_include("org/allbinary/game/input/PlayerGameInput.h")
+#include "org/allbinary/game/input/PlayerGameInput.h"
+#endif
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PLAYERGAMEINPUTGAMELAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

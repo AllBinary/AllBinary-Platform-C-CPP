@@ -8,7 +8,9 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -48,6 +50,9 @@
 #if __has_include("org/allbinary/util/CommandListener.h")
 #include "org/allbinary/util/CommandListener.h"
 #endif
+#if __has_include("javax/microedition/lcdui/CommandListener.h")
+#include "javax/microedition/lcdui/CommandListener.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/MyCanvas.h")
 #include "org/allbinary/game/displayable/canvas/MyCanvas.h"
 #endif
@@ -74,6 +79,9 @@
 #endif
 #if __has_include("org/allbinary/util/MyCanvas.h")
 #include "org/allbinary/util/MyCanvas.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/MyCanvas.h")
+#include "org/allbinary/graphics/displayable/MyCanvas.h"
 #endif
 #if __has_include("org/allbinary/game/commands/GameCommandsFactory.h")
 #include "org/allbinary/game/commands/GameCommandsFactory.h"

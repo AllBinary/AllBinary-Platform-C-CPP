@@ -42,9 +42,13 @@ typedef struct CommonLabels CommonLabels;
 typedef struct CommonSeps CommonSeps;
 typedef struct ViewPositionBase ViewPositionBase;
 typedef struct ViewPositionEvent ViewPositionEvent;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "org/allbinary/layer/Layer.h"
 #include "org/allbinary/layer/LayerInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryLayer AllBinaryLayer;
 struct AllBinaryLayer {
@@ -147,6 +151,16 @@ void AllBinaryLayer_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryLayer_register(void);
 
+
+#endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_ALLBINARYLAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_ALLBINARYLAYER_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "org/allbinary/layer/Layer.h"
+#include "org/allbinary/layer/LayerInterface.h"
+
 #if __has_include("org/allbinary/view/ViewPositionBase.h")
 #include "org/allbinary/view/ViewPositionBase.h"
 #endif
@@ -158,4 +172,5 @@ void AllBinaryLayer_register(void);
 #include "org/allbinary/view/ViewPositionBase.h"
 #endif
 
-#endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYER_H
+#endif // ORG_ALLBINARY_LAYER_ALLBINARYLAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

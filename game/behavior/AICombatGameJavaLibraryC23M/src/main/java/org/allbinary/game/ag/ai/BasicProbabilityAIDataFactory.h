@@ -30,7 +30,11 @@ typedef struct Canvas Canvas;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct NoTimeDelayHelper NoTimeDelayHelper;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicProbabilityAIDataFactory BasicProbabilityAIDataFactory;
 struct BasicProbabilityAIDataFactory {
@@ -48,8 +52,17 @@ void BasicProbabilityAIDataFactory_staticInit(void);
 void BasicProbabilityAIDataFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_AG_AI_BASICPROBABILITYAIDATAFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_BASICPROBABILITYAIDATAFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_BASICPROBABILITYAIDATAFACTORY_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_BASICPROBABILITYAIDATAFACTORY_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_BASICPROBABILITYAIDATAFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

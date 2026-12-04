@@ -81,7 +81,7 @@ class RaceTrackRoadsGeographicMapCellHistoryFactory;
         
 class BasePathFindingInfoFactory
             : public virtual Object
-         {
+             {
 
 
             

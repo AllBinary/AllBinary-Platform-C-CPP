@@ -57,7 +57,7 @@
         
 class ArtificialIntelligenceTransitionInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void transition() = 0;
 

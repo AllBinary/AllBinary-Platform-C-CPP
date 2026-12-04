@@ -69,7 +69,7 @@ class BasicGeographicMap;
         
 class GeographicMapCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::vector<GeographicMapCellType*> geographicMapCellTypeArray() = 0;
 

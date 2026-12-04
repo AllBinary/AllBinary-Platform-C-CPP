@@ -28,6 +28,10 @@
 typedef struct SpecialDemoGameMidlet SpecialDemoGameMidlet;
 typedef struct ABRunnable ABRunnable;
 typedef struct NullABRunnable NullABRunnable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LicenseCheckRunnableFactory LicenseCheckRunnableFactory;
 struct LicenseCheckRunnableFactory {
@@ -45,8 +49,16 @@ void LicenseCheckRunnableFactory_staticInit(void);
 void LicenseCheckRunnableFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_MIDLET_LICENSECHECKRUNNABLEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_MIDLET_LICENSECHECKRUNNABLEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_MIDLET_LICENSECHECKRUNNABLEFACTORY_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/thread/ABRunnable.h")
 #include "org/allbinary/thread/ABRunnable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_MIDLET_LICENSECHECKRUNNABLEFACTORY_H
+#endif // ORG_ALLBINARY_GAME_MIDLET_LICENSECHECKRUNNABLEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -5,7 +5,9 @@
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
 #include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+#endif
 #if __has_include("org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h")
 #include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
 #endif

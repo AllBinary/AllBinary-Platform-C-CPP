@@ -61,7 +61,7 @@
         
 class BooleanFactory
             : public virtual Object
-         {
+             {
 
     private: static BooleanFactory* instance_owner();
     private: static BooleanFactory* instance;

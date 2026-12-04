@@ -61,7 +61,7 @@
         
 class StringValidationJSEUtil
             : public virtual Object
-         {
+             {
 
     public: static bool isBlank(std::string string);
 

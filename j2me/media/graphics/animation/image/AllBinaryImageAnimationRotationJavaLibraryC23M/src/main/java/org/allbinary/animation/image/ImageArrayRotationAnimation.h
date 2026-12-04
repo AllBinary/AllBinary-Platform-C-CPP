@@ -30,7 +30,11 @@ typedef struct ImageArrayRotationAnimationInfo ImageArrayRotationAnimationInfo;
 typedef struct Image Image;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct AngleInfo AngleInfo;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageArrayRotationAnimation ImageArrayRotationAnimation;
 struct ImageArrayRotationAnimation {
@@ -46,7 +50,8 @@ ImageArrayRotationAnimation* ImageArrayRotationAnimation_createAnimation(void* a
 void ImageArrayRotationAnimation_init(ImageArrayRotationAnimation* this, Image** imageArray, AngleInfo* angleInfo, int32_t totalAngle, AnimationBehavior* animationBehavior);
 
 
-void ImageArrayRotationAnimation_setImageArray(ImageArrayRotationAnimation* this, Image** imageArray);
+void (ImageArrayRotationAnimation_setImageArray)(ImageArrayRotationAnimation* this, Image** imageArray);
+#define ImageArrayRotationAnimation_setImageArray(java_this, a1) _Generic((a1), Image**: (ImageArrayRotationAnimation_setImageArray)((java_this), _Generic((a1), Image**: (a1), default: (Image**) 0)), default: ImageArrayBaseRotationAnimation_setImageArray((void*) (java_this), _Generic((a1), Image**: 0, default: (a1))))
 #define ImageArrayRotationAnimation_new4 ImageArrayRotationAnimation_new
 #define ImageArrayRotationAnimation_init4 ImageArrayRotationAnimation_init
 #ifndef ImageArrayRotationAnimation_getAnimationSize
@@ -226,5 +231,14 @@ void ImageArrayRotationAnimation_staticInit(void);
 void ImageArrayRotationAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEARRAYROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

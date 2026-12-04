@@ -8,7 +8,9 @@
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/media/audio/ErrorSound.h"
 #include "org/allbinary/media/audio/PrimaryPlayerQueueFactory.h"
+#if __has_include("org/allbinary/logic/system/security/licensing/LicenseStrings.h")
 #include "org/allbinary/logic/system/security/licensing/LicenseStrings.h"
+#endif
 #if __has_include("org/allbinary/logic/math/SmallIntegerSingletonFactory.h")
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #endif
@@ -45,6 +47,9 @@
 #if __has_include("org/allbinary/media/audio/PlayerQueue.h")
 #include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
 #endif
@@ -68,6 +73,9 @@
 #endif
 #if __has_include("org/allbinary/logic/math/PlayerQueue.h")
 #include "org/allbinary/logic/math/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/media/audio/PlayerQueue.h")
 #include "org/allbinary/media/audio/PlayerQueue.h"

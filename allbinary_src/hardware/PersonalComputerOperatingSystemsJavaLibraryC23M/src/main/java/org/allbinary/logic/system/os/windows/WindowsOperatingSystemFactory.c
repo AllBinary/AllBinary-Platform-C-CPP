@@ -8,7 +8,9 @@
 #include "org/allbinary/logic/system/os/OperatingSystems.h"
 #include "org/allbinary/logic/system/os/SystemProperties.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/system/os/windows/WindowsOS.h")
 #include "org/allbinary/logic/system/os/windows/WindowsOS.h"
+#endif
 #if __has_include("org/allbinary/logic/system/os/SystemProperties.h")
 #include "org/allbinary/logic/system/os/SystemProperties.h"
 #endif

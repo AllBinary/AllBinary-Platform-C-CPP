@@ -64,7 +64,7 @@ class StringMaker;
         
 class PrimitiveLongSingleton
             : public virtual Object
-         {
+             {
 
     private: static PrimitiveLongSingleton* instance_owner();
     private: static PrimitiveLongSingleton* instance;

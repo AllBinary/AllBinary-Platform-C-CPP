@@ -6,9 +6,15 @@
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/math/AngleInfo.h"
+#if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageBaseRotationAnimation.h")
 #include "org/allbinary/animation/image/ImageBaseRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedImageBaseRotationAnimation.h")
 #include "org/allbinary/animation/image/AdjustedImageBaseRotationAnimation.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif

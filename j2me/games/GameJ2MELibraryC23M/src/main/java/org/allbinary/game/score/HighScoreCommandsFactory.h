@@ -28,7 +28,11 @@
 typedef struct HighScoreCommandsBaseFactory HighScoreCommandsBaseFactory;
 typedef struct HighScoreCommands HighScoreCommands;
 typedef struct Command Command;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/score/HighScoreCommandsBaseFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoreCommandsFactory HighScoreCommandsFactory;
 struct HighScoreCommandsFactory {
@@ -55,5 +59,14 @@ void HighScoreCommandsFactory_staticInit(void);
 void HighScoreCommandsFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/score/HighScoreCommandsBaseFactory.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

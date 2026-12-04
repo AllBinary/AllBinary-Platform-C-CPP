@@ -29,8 +29,12 @@ typedef struct EnumerationUtil EnumerationUtil;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayListS BasicArrayListS;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Enumeration.h"
 // #include "jsinterop/annotations/JsType.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HashtableUtil HashtableUtil;
 struct HashtableUtil {
@@ -53,9 +57,19 @@ void HashtableUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HashtableUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_UTIL_HASHTABLEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_UTIL_HASHTABLEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_UTIL_HASHTABLEUTIL_H_AFTER_STRUCT
+
+#include "java/util/Enumeration.h"
+// #include "jsinterop/annotations/JsType.h"
+
 #if __has_include("org/allbinary/util/EnumerationUtil.h")
 #include "org/allbinary/util/EnumerationUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_UTIL_HASHTABLEUTIL_H
+#endif // ORG_ALLBINARY_UTIL_HASHTABLEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

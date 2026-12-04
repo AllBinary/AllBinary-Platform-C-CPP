@@ -59,7 +59,7 @@
         
 class CaptionResources
             : public virtual Object
-         {
+             {
 
     public: static inline const std::string RESOURCE = "/character_message_bubbled_box.png";
 

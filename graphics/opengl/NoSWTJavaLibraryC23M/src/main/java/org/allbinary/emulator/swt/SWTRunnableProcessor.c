@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/emulator/swt/SWTRunnableProcessor.h"
-#include "org/eclipse/swt/widgets/Display.h"
+#include "org/eclipse/swt/widgets/EclipseDisplay.h"
+#if __has_include("org/allbinary/emulator/swt/SWTProcessor.h")
 #include "org/allbinary/emulator/swt/SWTProcessor.h"
+#endif
 
 
 static SWTRunnableProcessor* SWTRunnableProcessor_instanceR;
@@ -45,6 +47,6 @@ SWTRunnableProcessor* SWTRunnableProcessor_getInstance(void) {
 }
 
 
-void SWTRunnableProcessor_process(SWTRunnableProcessor* this, Display* display) {
+void SWTRunnableProcessor_process(SWTRunnableProcessor* this, EclipseDisplay* display) {
 }
 

@@ -2,7 +2,9 @@
 #include "org/allbinary/business/user/role/StoreRoleFactory.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/business/user/role/BasicUserRoleFactory.h")
 #include "org/allbinary/business/user/role/BasicUserRoleFactory.h"
+#endif
 
 
 static StoreRoleFactory* StoreRoleFactory_instance;

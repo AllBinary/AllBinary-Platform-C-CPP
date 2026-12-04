@@ -65,7 +65,7 @@ class BasicArrayList;
         
 class GameInput
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

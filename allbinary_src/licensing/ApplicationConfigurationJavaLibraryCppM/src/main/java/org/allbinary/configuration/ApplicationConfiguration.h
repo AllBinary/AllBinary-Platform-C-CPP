@@ -64,7 +64,7 @@ class CommonStrings;
         
 class ApplicationConfiguration
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

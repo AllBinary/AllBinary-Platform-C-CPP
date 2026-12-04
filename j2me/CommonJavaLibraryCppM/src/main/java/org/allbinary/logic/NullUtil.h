@@ -64,7 +64,7 @@ class JsType;
         //ActualPlatform
 /*actual*/ class NullUtil
             : public virtual Object
-         {
+             {
 
     private: static NullUtil* instance_owner();
     private: static NullUtil* instance;

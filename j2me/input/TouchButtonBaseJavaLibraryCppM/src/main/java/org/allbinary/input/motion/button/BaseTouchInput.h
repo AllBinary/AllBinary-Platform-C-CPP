@@ -62,7 +62,7 @@ class BasicArrayListUtil;
         
 class BaseTouchInput
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: CommonStrings* commonStrings;
 

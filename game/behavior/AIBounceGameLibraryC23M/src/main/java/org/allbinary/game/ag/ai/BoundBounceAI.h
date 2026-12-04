@@ -33,7 +33,11 @@ typedef struct GameInput GameInput;
 typedef struct Rectangle Rectangle;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/BasicAI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BoundBounceAI BoundBounceAI;
 struct BoundBounceAI {
@@ -88,6 +92,14 @@ void BoundBounceAI_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void BoundBounceAI_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_BOUNDBOUNCEAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_BOUNDBOUNCEAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_BOUNDBOUNCEAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/BasicAI.h"
+
 #if __has_include("org/allbinary/bounds/BoundsVisitorInterface.h")
 #include "org/allbinary/bounds/BoundsVisitorInterface.h"
 #endif
@@ -96,4 +108,5 @@ void BoundBounceAI_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_BOUNDBOUNCEAI_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_BOUNDBOUNCEAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

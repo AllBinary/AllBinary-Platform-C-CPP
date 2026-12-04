@@ -33,8 +33,12 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct IndexedAnimation IndexedAnimation;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CompoundIndexedAnimation CompoundIndexedAnimation;
 struct CompoundIndexedAnimation {
@@ -57,7 +61,7 @@ int32_t CompoundIndexedAnimation_getSize(CompoundIndexedAnimation* this);
 
 void CompoundIndexedAnimation_previousFrame(CompoundIndexedAnimation* this);
 
-void CompoundIndexedAnimation_setSequence(CompoundIndexedAnimation* this, int32_t* sequence);
+void (CompoundIndexedAnimation_setSequence)(CompoundIndexedAnimation* this, int32_t* sequence);
 
 int32_t* CompoundIndexedAnimation_getSequence(CompoundIndexedAnimation* this);
 
@@ -80,6 +84,7 @@ Animation** CompoundIndexedAnimation_getAnimationInterfaceArray(CompoundIndexedA
 void CompoundIndexedAnimation_setAnimationInterfaceArray(CompoundIndexedAnimation* this, Animation** animationInterfaceArray);
 
 void CompoundIndexedAnimation_set(CompoundIndexedAnimation* this, GL* gl);
+#define CompoundIndexedAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (CompoundIndexedAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define CompoundIndexedAnimation_new2 CompoundIndexedAnimation_new
 #define CompoundIndexedAnimation_init2 CompoundIndexedAnimation_init
 #ifndef CompoundIndexedAnimation_getAnimationBehavior
@@ -153,6 +158,15 @@ void CompoundIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompoundIndexedAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDINDEXEDANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDINDEXEDANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDINDEXEDANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimation.h"
+#include "org/allbinary/animation/compound/CompoundAnimationInterface.h"
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -164,4 +178,5 @@ void CompoundIndexedAnimation_register(void);
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDINDEXEDANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_COMPOUNDINDEXEDANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

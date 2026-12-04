@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thread/ThreadObjectUtil.h"
 #include "org/allbinary/TsUtil.h"
+#if __has_include("org/allbinary/thread/NullPriorityRunnable.h")
 #include "org/allbinary/thread/NullPriorityRunnable.h"
+#endif
+#if __has_include("org/allbinary/thread/PriorityRunnable.h")
 #include "org/allbinary/thread/PriorityRunnable.h"
+#endif
 #if __has_include("org/allbinary/TsUtil.h")
 #include "org/allbinary/TsUtil.h"
 #endif

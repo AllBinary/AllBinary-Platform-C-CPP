@@ -180,6 +180,9 @@ typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct BasicArrayListUtil BasicArrayListUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/RunnableCanvas.h"
 #include "org/allbinary/game/IntermissionCompositeInterface.h"
 #include "org/allbinary/game/IntermissionEnableListenerInterface.h"
@@ -194,6 +197,7 @@ typedef struct BasicArrayListUtil BasicArrayListUtil;
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
 #include "org/allbinary/game/displayable/canvas/PopupMenuInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryGameCanvas AllBinaryGameCanvas;
 struct AllBinaryGameCanvas {
@@ -846,6 +850,27 @@ void AllBinaryGameCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryGameCanvas_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVAS_H_AFTER_STRUCT
+
+#include "org/allbinary/canvas/RunnableCanvas.h"
+#include "org/allbinary/game/IntermissionCompositeInterface.h"
+#include "org/allbinary/game/IntermissionEnableListenerInterface.h"
+#include "org/allbinary/graphics/displayable/event/DisplayChangeEventListener.h"
+#include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+// #include "org/allbinary/logic/ABSystemWrapper.h"
+// #include "org/allbinary/logic/communication/log/LogUtil.h"
+// #include "org/allbinary/string/CommonStrings.h"
+#include "java/lang/Integer.h"
+#include "java/lang/Thread.h"
+#include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
+#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#include "org/allbinary/game/displayable/canvas/PopupMenuInterface.h"
+
 #if __has_include("org/allbinary/business/advertisement/GameAdStateFactory.h")
 #include "org/allbinary/business/advertisement/GameAdStateFactory.h"
 #endif
@@ -1028,4 +1053,5 @@ void AllBinaryGameCanvas_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVAS_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_ALLBINARYGAMECANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -2,7 +2,9 @@
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationCacheableInterfaceFactory.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationCacheable.h"
+#endif
 
 
 

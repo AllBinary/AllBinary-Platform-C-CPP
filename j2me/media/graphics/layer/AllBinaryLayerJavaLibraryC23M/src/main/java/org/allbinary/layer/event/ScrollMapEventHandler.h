@@ -30,7 +30,11 @@ typedef struct ScrollMapEvent ScrollMapEvent;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct EventListenerInterface EventListenerInterface;
 typedef struct BasicEventHandler BasicEventHandler;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ScrollMapEventHandler ScrollMapEventHandler;
 struct ScrollMapEventHandler {
@@ -83,5 +87,14 @@ void ScrollMapEventHandler_staticInit(void);
 void ScrollMapEventHandler_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LAYER_EVENT_SCROLLMAPEVENTHANDLER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_EVENT_SCROLLMAPEVENTHANDLER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_EVENT_SCROLLMAPEVENTHANDLER_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/handler/BasicEventHandler.h"
+
+
+
+#endif // ORG_ALLBINARY_LAYER_EVENT_SCROLLMAPEVENTHANDLER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

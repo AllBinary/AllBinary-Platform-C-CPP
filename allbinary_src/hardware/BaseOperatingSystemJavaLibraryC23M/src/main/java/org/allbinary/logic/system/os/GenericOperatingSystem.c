@@ -5,8 +5,12 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/logic/string/StringValidationUtil.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/logic/system/os/OperatingSystemInterface.h")
 #include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/SystemProperties.h")
 #include "org/allbinary/logic/system/os/SystemProperties.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

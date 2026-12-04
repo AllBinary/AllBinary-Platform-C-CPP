@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/image/GameFeatureImageCacheFactory.h"
+#if __has_include("org/allbinary/image/ImageCacheFactory.h")
 #include "org/allbinary/image/ImageCacheFactory.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"
+#endif
 
 
 

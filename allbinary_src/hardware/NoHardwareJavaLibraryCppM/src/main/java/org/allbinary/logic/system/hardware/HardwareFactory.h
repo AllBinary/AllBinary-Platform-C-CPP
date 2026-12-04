@@ -72,7 +72,7 @@ class HardwareInterface;
         
 class HardwareFactory
             : public virtual Object
-         {
+             {
 
     private: static HardwareFactory* instance_owner();
     private: static HardwareFactory* instance;

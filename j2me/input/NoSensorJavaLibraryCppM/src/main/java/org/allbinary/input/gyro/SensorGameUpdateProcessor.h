@@ -63,7 +63,7 @@ class NoAllBinarySensor;
         
 class SensorGameUpdateProcessor
             : public virtual Object
-         {
+             {
 
 
             

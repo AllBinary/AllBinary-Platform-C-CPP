@@ -62,7 +62,7 @@ class WaypointLayer;
         
 class PrimaryWaypointHelper
             : public virtual Object
-         {
+             {
 
     private: static PrimaryWaypointHelper* instance_owner();
     private: static PrimaryWaypointHelper* instance;

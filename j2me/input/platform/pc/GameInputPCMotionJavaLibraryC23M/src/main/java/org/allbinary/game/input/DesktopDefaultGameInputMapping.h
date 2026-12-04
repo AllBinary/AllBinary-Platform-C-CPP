@@ -32,7 +32,11 @@ typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct PersistentInputMapping PersistentInputMapping;
 typedef struct BasicTouchInputFactory BasicTouchInputFactory;
 typedef struct TouchMotionGestureFactory TouchMotionGestureFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DesktopDefaultGameInputMapping DesktopDefaultGameInputMapping;
 struct DesktopDefaultGameInputMapping {
@@ -87,5 +91,14 @@ void DesktopDefaultGameInputMapping_staticInit(void);
 void DesktopDefaultGameInputMapping_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_DESKTOPDEFAULTGAMEINPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_DESKTOPDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_DESKTOPDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_DESKTOPDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

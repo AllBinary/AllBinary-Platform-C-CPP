@@ -63,7 +63,7 @@ class BasicArrayList;
         
 class ValidatorBaseInterface
             : public virtual Object
-         {
+             {
 
     public: virtual bool isValid() = 0;
 

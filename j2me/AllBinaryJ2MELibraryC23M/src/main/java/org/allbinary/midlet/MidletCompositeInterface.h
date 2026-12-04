@@ -28,6 +28,10 @@
 typedef struct AllBinaryMidlet AllBinaryMidlet;
 typedef struct Displayable Displayable;
 typedef struct MIDlet MIDlet;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MidletCompositeInterface MidletCompositeInterface;
 struct MidletCompositeInterface {
@@ -52,8 +56,16 @@ static inline Displayable* MidletCompositeInterface_getDisplayable(void* this) {
 }
 
 
+#endif // ORG_ALLBINARY_MIDLET_MIDLETCOMPOSITEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MIDLET_MIDLETCOMPOSITEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MIDLET_MIDLETCOMPOSITEINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("javax/microedition/lcdui/Displayable.h")
 #include "javax/microedition/lcdui/Displayable.h"
 #endif
 
-#endif // ORG_ALLBINARY_MIDLET_MIDLETCOMPOSITEINTERFACE_H
+#endif // ORG_ALLBINARY_MIDLET_MIDLETCOMPOSITEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

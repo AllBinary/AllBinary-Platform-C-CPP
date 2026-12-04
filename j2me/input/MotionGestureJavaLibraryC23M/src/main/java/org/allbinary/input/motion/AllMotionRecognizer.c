@@ -5,7 +5,9 @@
 #include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
 #include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/input/motion/MotionRecognizer.h")
 #include "org/allbinary/input/motion/MotionRecognizer.h"
+#endif
 
 
 static int32_t AllMotionRecognizer_index = 0;

@@ -14,7 +14,9 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/PersistentInputMapping.h")
 #include "org/allbinary/game/displayable/canvas/PersistentInputMapping.h"
 #endif
@@ -62,6 +64,9 @@
 #endif
 #if __has_include("org/allbinary/logic/string/PersistentInputMapping.h")
 #include "org/allbinary/logic/string/PersistentInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
 #endif
 #if __has_include("org/allbinary/game/input/PlatformInputMappingFactory.h")
 #include "org/allbinary/game/input/PlatformInputMappingFactory.h"
@@ -123,6 +128,9 @@
 #if __has_include("org/allbinary/logic/string/DownGameKeyEventHandlerBase.h")
 #include "org/allbinary/logic/string/DownGameKeyEventHandlerBase.h"
 #endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/DownKeyEventHandlerBase.h")
 #include "org/allbinary/game/displayable/canvas/DownKeyEventHandlerBase.h"
 #endif
@@ -170,6 +178,9 @@
 #endif
 #if __has_include("org/allbinary/logic/string/DownKeyEventHandlerBase.h")
 #include "org/allbinary/logic/string/DownKeyEventHandlerBase.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/DownKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/DownKeyEventHandlerBase.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
@@ -224,6 +235,9 @@
 #endif
 #if __has_include("org/allbinary/logic/string/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/logic/string/UpGameKeyEventHandlerBase.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
 #endif
 
 
@@ -291,7 +305,7 @@ void GameCanvasInputProcessor_keyPressedByDevice(GameCanvasInputProcessor* this,
             } else {
                 LogUtil_putF(this->logUtil, java_string_of(StringMaker_appendint(StringMaker_append(StringMaker_new(), this->base.gameInputStrings->NO_KEY), keyCode)), this, this->base.gameInputStrings->ADD_KEY_EVENT);
             }
-            int32_t keyCodeAsInteger = SmallIntegerSingletonFactory_getAtNoThrow(this->smallIntegerSingletonFactory, keyCode);
+            int32_t keyCodeAsInteger = ((int32_t) java_unbox_int64_nullable(SmallIntegerSingletonFactory_getAtNoThrow(this->smallIntegerSingletonFactory, keyCode)));
             DownKeyEventHandlerBase_fireEventI(this->downKeyEventHandler, keyCodeAsInteger);
             DownKeyEventHandlerBase_fireEventI(DownKeyEventHandler_getInstanceForDevice(this->downKeyEventHandler, deviceId), keyCodeAsInteger);
         } JAVA_CATCH(Exception, e) {

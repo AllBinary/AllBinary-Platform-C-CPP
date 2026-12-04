@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/io/file/FileFactory.h"
+#if __has_include("org/allbinary/logic/io/file/AbFile.h")
 #include "org/allbinary/logic/io/file/AbFile.h"
+#endif
 
 
 static FileFactory* FileFactory_instance;

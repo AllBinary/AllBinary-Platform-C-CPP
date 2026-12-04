@@ -63,7 +63,7 @@ class Direction;
         
 class DirectionalInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setFrameByDirection(Direction* direction) = 0;
 

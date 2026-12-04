@@ -62,7 +62,7 @@ class Health;
         
 class HealthInterfaceCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Health* getHealthInterface() = 0;
 

@@ -64,7 +64,7 @@ class ScreenCapture;
         
 class ScreenCaptureNoneFactory
             : public virtual Object
-         {
+             {
 
     private: static ScreenCapture* instance_owner();
     private: static ScreenCapture* instance;

@@ -7,7 +7,9 @@
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
 #endif

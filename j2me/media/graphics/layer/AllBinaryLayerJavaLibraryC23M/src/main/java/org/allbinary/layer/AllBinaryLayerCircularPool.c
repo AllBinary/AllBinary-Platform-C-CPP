@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/layer/AllBinaryLayerFactoryInterface.h")
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#endif
 
 
 

@@ -33,7 +33,11 @@ typedef struct Direction Direction;
 typedef struct Angle Angle;
 typedef struct AngleFactory AngleFactory;
 typedef struct AngleInfo AngleInfo;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinarySpriteRotationAnimation AllBinarySpriteRotationAnimation;
 struct AllBinarySpriteRotationAnimation {
@@ -207,5 +211,14 @@ void AllBinarySpriteRotationAnimation_staticInit(void);
 void AllBinarySpriteRotationAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ALLBINARYSPRITEROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ALLBINARYSPRITEROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ALLBINARYSPRITEROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ALLBINARYSPRITEROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

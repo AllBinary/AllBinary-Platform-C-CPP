@@ -68,7 +68,7 @@ class HighScoresHelperBaseInterface;
         
 class HighScoresFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void fetchHighScores(GameInfo* gameInfo, HighScoresResultsListener* highScoresResultsListener) = 0;
 

@@ -68,7 +68,7 @@ class CommonStrings;
         //J2MEForJ2ME
 class AbFileSystem
             : public virtual Object
-         {
+             {
 
     private: static AbFileSystem* instance_owner();
     private: static AbFileSystem* instance;

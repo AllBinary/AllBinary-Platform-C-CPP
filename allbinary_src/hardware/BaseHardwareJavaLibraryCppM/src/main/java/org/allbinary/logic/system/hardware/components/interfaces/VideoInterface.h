@@ -57,7 +57,7 @@
         
 class VideoInterface
             : public virtual Object
-         {
+             {
 
 };
 

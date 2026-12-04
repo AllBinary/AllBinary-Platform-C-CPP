@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/NullIndexedAnimationInner.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/animation/NullIndexedAnimation.h")
 #include "org/allbinary/animation/NullIndexedAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/IndexedAnimationBehavior.h")
 #include "org/allbinary/animation/IndexedAnimationBehavior.h"
+#endif
 
 
 

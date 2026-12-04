@@ -63,7 +63,7 @@ class GameFeatureImageCacheFactory;
         
 class ImageCreationUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageCreationUtil* instance_owner();
     private: static ImageCreationUtil* instance;

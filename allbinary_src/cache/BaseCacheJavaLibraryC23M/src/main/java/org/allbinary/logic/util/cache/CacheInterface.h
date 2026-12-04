@@ -26,8 +26,12 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct CacheableInterface CacheableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CacheInterface CacheInterface;
 struct CacheInterface {
@@ -52,5 +56,15 @@ static inline void CacheInterface_clear(void* this) {
 }
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEINTERFACE_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsMethod.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_CACHEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

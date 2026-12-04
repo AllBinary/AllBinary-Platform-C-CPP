@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/shader/SimpleCompositeShaderUpdater.h"
+#if __has_include("org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h")
 #include "org/allbinary/graphics/opengles/shader/CompositeShaderUpdater.h"
+#endif
 
 
 

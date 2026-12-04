@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/MotionLaptopGameInputMapping.h"
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#if __has_include("org/allbinary/game/input/PCGameInputMapping.h")
 #include "org/allbinary/game/input/PCGameInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/MotionLaptopDefaultGameInputMapping.h")
 #include "org/allbinary/game/input/MotionLaptopDefaultGameInputMapping.h"
+#endif
 
 
 

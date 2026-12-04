@@ -59,7 +59,7 @@
         
 class UnitTechnologySingletonFactory
             : public virtual Object
-         {
+             {
 
     private: static UnitTechnologySingletonFactory* instance_owner();
     private: static UnitTechnologySingletonFactory* instance;

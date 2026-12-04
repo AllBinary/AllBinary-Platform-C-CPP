@@ -63,7 +63,7 @@
         //NoPlatform
 class TimeStampUtil
             : public virtual Object
-         {
+             {
 
     private: static inline TimeStampUtil* instance;
 

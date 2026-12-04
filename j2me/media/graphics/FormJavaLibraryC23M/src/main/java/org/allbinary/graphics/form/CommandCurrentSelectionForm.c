@@ -11,8 +11,12 @@
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #include "org/allbinary/graphics/form/item/CommandTextItem.h"
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#if __has_include("org/allbinary/graphics/form/ScrollCurrentSelectionForm.h")
 #include "org/allbinary/graphics/form/ScrollCurrentSelectionForm.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#endif
 #if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
 #endif
@@ -170,11 +174,11 @@ static void CommandCurrentSelectionForm_updateAt(CommandCurrentSelectionForm* th
         int32_t rectHeight = height + this->base.base.border - adjustedBorder;
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
             RectangleAdjustedAnimation* rectangleAdjustedAnimation = ((RectangleAdjustedAnimation*) this->selectedAnimationArray[index]);
-            RectangleFilledAnimation_setWidth(rectangleAdjustedAnimation, rectWidth);
-            RectangleFilledAnimation_setHeight(rectangleAdjustedAnimation, rectHeight);
-            RectangleFilledAdjustedAnimation_setOffsetX(rectangleAdjustedAnimation, offset);
-            RectangleFilledAdjustedAnimation_setOffsetY(rectangleAdjustedAnimation, offset);
-            RectangleFilledAdjustedAnimation_setBasicColorP(rectangleAdjustedAnimation, selectedButtonColor);
+            RectangleAdjustedAnimation_setWidth(rectangleAdjustedAnimation, rectWidth);
+            RectangleAdjustedAnimation_setHeight(rectangleAdjustedAnimation, rectHeight);
+            RectangleAdjustedAnimation_setOffsetX(rectangleAdjustedAnimation, offset);
+            RectangleAdjustedAnimation_setOffsetY(rectangleAdjustedAnimation, offset);
+            RectangleAdjustedAnimation_setBasicColorP(rectangleAdjustedAnimation, selectedButtonColor);
         } else {
             RectangleFilledAdjustedAnimation* rectangleAdjustedAnimation = ((RectangleFilledAdjustedAnimation*) this->selectedAnimationArray[index]);
             RectangleFilledAnimation_setWidth(rectangleAdjustedAnimation, rectWidth);
@@ -186,11 +190,11 @@ static void CommandCurrentSelectionForm_updateAt(CommandCurrentSelectionForm* th
         adjustedBorder = 4;
         if (J2MEUtil_isJ2ME() || J2MEUtil_isHTML()) {
             RectangleAdjustedAnimation* rectangleAdjustedAnimation = ((RectangleAdjustedAnimation*) this->unSelectedAnimationArray[index]);
-            RectangleFilledAnimation_setWidth(rectangleAdjustedAnimation, rectWidth);
-            RectangleFilledAnimation_setHeight(rectangleAdjustedAnimation, rectHeight);
-            RectangleFilledAdjustedAnimation_setOffsetX(rectangleAdjustedAnimation, offset);
-            RectangleFilledAdjustedAnimation_setOffsetY(rectangleAdjustedAnimation, offset);
-            RectangleFilledAdjustedAnimation_setBasicColorP(rectangleAdjustedAnimation, buttonColor);
+            RectangleAdjustedAnimation_setWidth(rectangleAdjustedAnimation, rectWidth);
+            RectangleAdjustedAnimation_setHeight(rectangleAdjustedAnimation, rectHeight);
+            RectangleAdjustedAnimation_setOffsetX(rectangleAdjustedAnimation, offset);
+            RectangleAdjustedAnimation_setOffsetY(rectangleAdjustedAnimation, offset);
+            RectangleAdjustedAnimation_setBasicColorP(rectangleAdjustedAnimation, buttonColor);
         } else {
             RectangleFilledAdjustedAnimation* rectangleAdjustedAnimation = ((RectangleFilledAdjustedAnimation*) this->unSelectedAnimationArray[index]);
             RectangleFilledAnimation_setWidth(rectangleAdjustedAnimation, rectWidth);

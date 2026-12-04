@@ -26,8 +26,12 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct RunnableInterface RunnableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Thread.h"
 #include "org/allbinary/thread/RunnableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABRunnable ABRunnable;
 struct ABRunnable {
@@ -54,5 +58,15 @@ void ABRunnable_staticInit(void);
 void ABRunnable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_THREAD_ABRUNNABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_THREAD_ABRUNNABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_THREAD_ABRUNNABLE_H_AFTER_STRUCT
+
+#include "java/lang/Thread.h"
+#include "org/allbinary/thread/RunnableInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_THREAD_ABRUNNABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

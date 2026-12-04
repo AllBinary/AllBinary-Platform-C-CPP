@@ -3,7 +3,9 @@
 #include "org/allbinary/game/input/mapping/InputMappingInterface.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/paint/ProcessPaintable.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonsPaintableComposite.h")
 #include "org/allbinary/input/motion/button/TouchButtonsPaintableComposite.h"
+#endif
 
 
 

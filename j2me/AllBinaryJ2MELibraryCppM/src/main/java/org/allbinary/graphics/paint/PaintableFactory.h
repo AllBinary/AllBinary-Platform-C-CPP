@@ -69,7 +69,7 @@ class Paintable;
         
 class PaintableFactory
             : public virtual Object
-         {
+             {
 
 
             

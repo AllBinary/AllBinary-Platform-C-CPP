@@ -31,8 +31,12 @@ typedef struct Item Item;
 typedef struct Manager Manager;
 typedef struct MediaException MediaException;
 typedef struct Player Player;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/IOException.h"
 #include "java/io/InputStream.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //like microemu-playn, so the languages without overloading can be generated. J2ME uses the MIDP overloads.
 typedef struct MIDPUtil MIDPUtil;
@@ -61,6 +65,15 @@ void MIDPUtil_staticInit(void);
 void MIDPUtil_register(void);
 
 
+#endif // ORG_ALLBINARY_MIDPUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MIDPUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MIDPUTIL_H_AFTER_STRUCT
+
+#include "java/io/IOException.h"
+#include "java/io/InputStream.h"
+
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
@@ -68,4 +81,5 @@ void MIDPUtil_register(void);
 #include "javax/microedition/media/Player.h"
 #endif
 
-#endif // ORG_ALLBINARY_MIDPUTIL_H
+#endif // ORG_ALLBINARY_MIDPUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -2,11 +2,21 @@
 #include "org/allbinary/game/score/NoHighScoresFactory.h"
 #include "org/allbinary/game/GameInfo.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/game/score/HighScoresBase.h")
 #include "org/allbinary/game/score/HighScoresBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresResultsListener.h")
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBase.h")
 #include "org/allbinary/game/score/HighScoresHelperBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#endif
 
 
 static NoHighScoresFactory* NoHighScoresFactory_instance;

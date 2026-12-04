@@ -67,7 +67,7 @@ class IconLayer;
         
 class IconLayerFactory
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

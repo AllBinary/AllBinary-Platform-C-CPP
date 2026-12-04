@@ -63,7 +63,7 @@
         
 class SmallLongFactory
             : public virtual Object
-         {
+             {
 
     private: static SmallLongFactory* instance_owner();
     private: static SmallLongFactory* instance;

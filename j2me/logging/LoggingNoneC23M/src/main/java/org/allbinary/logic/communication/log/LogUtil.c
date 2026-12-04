@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/communication/log/LogUtil.h"
+#if __has_include("org/allbinary/logic/communication/log/Log.h")
 #include "org/allbinary/logic/communication/log/Log.h"
+#endif
 
 
 static LogUtil* LogUtil_instance;

@@ -23,7 +23,9 @@
 #include "org/allbinary/graphics/paint/SimpleTextPaintable.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/thread/SecondaryThreadPool.h"
+#if __has_include("org/allbinary/game/score/displayable/HighScoreRunnable.h")
 #include "org/allbinary/game/score/displayable/HighScoreRunnable.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif
@@ -116,6 +118,9 @@
 #endif
 #if __has_include("org/allbinary/string/ThreadPool.h")
 #include "org/allbinary/string/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
 #endif
 #if __has_include("org/allbinary/thread/ThreadPool.h")
 #include "org/allbinary/thread/ThreadPool.h"

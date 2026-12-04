@@ -58,7 +58,7 @@ class ScrollSelectionForm;
         
 class BuildMenuCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual ScrollSelectionForm* getCurrentScrollSelectionForm() = 0;
 

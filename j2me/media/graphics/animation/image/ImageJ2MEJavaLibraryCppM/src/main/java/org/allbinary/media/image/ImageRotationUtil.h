@@ -63,7 +63,7 @@ class Anchor;
         
 class ImageRotationUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageRotationUtil* instance_owner();
     private: static ImageRotationUtil* instance;

@@ -68,7 +68,7 @@ class OpenGLFeatureFactory;
         
 class OpenGLOptions
             : public virtual Object
-         {
+             {
 
 
             

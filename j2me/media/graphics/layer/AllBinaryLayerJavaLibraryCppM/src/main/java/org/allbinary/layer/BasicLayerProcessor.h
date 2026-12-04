@@ -75,7 +75,7 @@ class AllBinaryLayerManager;
         
 class BasicLayerProcessor
             : public virtual Object
-         {
+             {
 
     private: static BasicLayerProcessor* NULL_LAYER_PROCESSOR_owner();
     public: static BasicLayerProcessor* NULL_LAYER_PROCESSOR;

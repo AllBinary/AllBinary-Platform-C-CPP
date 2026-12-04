@@ -87,7 +87,7 @@ class GeographicMapCellPositionFactoryInitVisitorInterface;
         
 class BasicGeographicMapCellPositionFactory
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

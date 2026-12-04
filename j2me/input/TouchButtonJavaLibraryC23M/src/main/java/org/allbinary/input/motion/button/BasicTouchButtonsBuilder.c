@@ -4,16 +4,36 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/input/motion/button/BaseTouchInput.h")
 #include "org/allbinary/input/motion/button/BaseTouchInput.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
 #include "org/allbinary/input/motion/button/CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchButtonCellPositionFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonUpResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonUpResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonDownResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonDownResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonTurnLeftResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonTurnLeftResource.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonTurnRightResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonTurnRightResource.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

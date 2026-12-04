@@ -61,7 +61,7 @@ class JsMethod;
         
 class AllBinaryObjectFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Object* getInstance() = 0;
 

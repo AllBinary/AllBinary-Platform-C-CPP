@@ -6,8 +6,12 @@
 #include "org/allbinary/logic/system/loader/WebappClassLoaderInfo.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/globals/AppUrlGlobals.h")
 #include "org/allbinary/globals/AppUrlGlobals.h"
+#endif
+#if __has_include("org/allbinary/globals/URLGLOBALS.h")
 #include "org/allbinary/globals/URLGLOBALS.h"
+#endif
 #if __has_include("org/allbinary/globals/URLGLOBALS.h")
 #include "org/allbinary/globals/URLGLOBALS.h"
 #endif

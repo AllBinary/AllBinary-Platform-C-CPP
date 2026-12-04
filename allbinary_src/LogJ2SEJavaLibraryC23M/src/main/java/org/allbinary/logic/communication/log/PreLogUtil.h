@@ -28,7 +28,11 @@
 typedef struct LogFormatUtil LogFormatUtil;
 typedef struct NullUtil NullUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/System.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //ActualPlatform
 typedef struct PreLogUtil PreLogUtil;
@@ -56,5 +60,14 @@ void PreLogUtil_staticInit(void);
 void PreLogUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_PRELOGUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_PRELOGUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_PRELOGUTIL_H_AFTER_STRUCT
+
+#include "java/lang/System.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_PRELOGUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

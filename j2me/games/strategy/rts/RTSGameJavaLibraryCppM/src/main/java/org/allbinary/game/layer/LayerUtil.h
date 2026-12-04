@@ -64,7 +64,7 @@ template<typename T1, typename T2> class ABHashtable;
         
 class LayerUtil
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string HASHTABLE = "Hashtable: ";
 

@@ -3,7 +3,9 @@
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/ai/OptimizedArtificialIntelligenceLayerManager.h")
 #include "org/allbinary/ai/OptimizedArtificialIntelligenceLayerManager.h"
+#endif
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
@@ -18,6 +20,9 @@
 #endif
 #if __has_include("org/allbinary/layer/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/layer/ArtificialIntelligenceInterface.h"
+#endif
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
+#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
 
 

@@ -27,6 +27,9 @@
 #if __has_include("org/allbinary/logic/PersistentInputMapping.h")
 #include "org/allbinary/logic/PersistentInputMapping.h"
 #endif
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#endif
 #if __has_include("org/allbinary/game/input/PlatformInputMappingFactory.h")
 #include "org/allbinary/game/input/PlatformInputMappingFactory.h"
 #endif

@@ -59,7 +59,7 @@
         
 class RatioProcessor
             : public virtual Object
-         {
+             {
 
 
             

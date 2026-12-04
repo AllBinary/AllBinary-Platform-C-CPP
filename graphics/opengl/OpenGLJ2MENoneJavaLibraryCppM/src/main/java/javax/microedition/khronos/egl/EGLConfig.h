@@ -47,7 +47,7 @@
         
 class EGLConfig
             : public virtual Object
-         {
+             {
 
 public: EGLConfig();
 

@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/util/HashtableUtil.h"
+#if __has_include("org/allbinary/util/EnumerationUtil.h")
 #include "org/allbinary/util/EnumerationUtil.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayListS.h")
 #include "org/allbinary/util/BasicArrayListS.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 static HashtableUtil* HashtableUtil_instance;
@@ -75,7 +83,7 @@ void** HashtableUtil_getKeysAsArray(HashtableUtil* this, ABHashtable* hashtable)
         int32_t index = 0;
         Enumeration* enumeration = Hashtable_keys(hashtable);
         while (EnumerationUtil_hasMoreElements(this->enumerationUtil, enumeration)) {
-            objectArray[index++] = EnumerationUtil_nextElement(this->enumerationUtil, enumeration);
+            objectArray[index++] = JAVA_BOX(EnumerationUtil_nextElement(this->enumerationUtil, enumeration));
         }
         return objectArray;
 }

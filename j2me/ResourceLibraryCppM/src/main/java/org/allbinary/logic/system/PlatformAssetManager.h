@@ -63,7 +63,7 @@ class ResourceUtil;
         
 class PlatformAssetManager
             : public virtual Object
-         {
+             {
 
     private: static PlatformAssetManager* instance_owner();
     private: static PlatformAssetManager* instance;

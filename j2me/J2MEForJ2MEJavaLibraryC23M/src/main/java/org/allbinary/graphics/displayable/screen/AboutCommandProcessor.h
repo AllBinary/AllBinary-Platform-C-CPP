@@ -28,6 +28,10 @@
 typedef struct Canvas Canvas;
 typedef struct Command Command;
 typedef struct CommandListener CommandListener;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AboutCommandProcessor AboutCommandProcessor;
 struct AboutCommandProcessor {
@@ -47,5 +51,13 @@ void AboutCommandProcessor_staticInit(void);
 void AboutCommandProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_ABOUTCOMMANDPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_ABOUTCOMMANDPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_ABOUTCOMMANDPROCESSOR_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_SCREEN_ABOUTCOMMANDPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

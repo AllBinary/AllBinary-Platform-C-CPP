@@ -64,7 +64,7 @@ class TouchScreenFactory;
         
 class TouchScreenTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static TouchScreenTypeFactory* instance_owner();
     private: static TouchScreenTypeFactory* instance;

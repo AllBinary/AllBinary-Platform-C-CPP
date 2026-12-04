@@ -62,7 +62,7 @@ class TsUtil;
         
 class ComparableObject
             : public virtual Object
-        , public virtual Comparable<Object*> {
+            , public virtual Comparable<Object*> {
 
 
             

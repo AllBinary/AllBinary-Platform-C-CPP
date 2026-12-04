@@ -3,8 +3,12 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
+#if __has_include("org/allbinary/graphics/OpenGLBitmapConfig.h")
 #include "org/allbinary/graphics/OpenGLBitmapConfig.h"
+#endif
+#if __has_include("org/allbinary/graphics/OpenGLBitmap.h")
 #include "org/allbinary/graphics/OpenGLBitmap.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

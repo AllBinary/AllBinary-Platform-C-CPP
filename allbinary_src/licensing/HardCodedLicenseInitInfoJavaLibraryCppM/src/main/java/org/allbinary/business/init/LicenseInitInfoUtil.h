@@ -66,7 +66,7 @@ class LicenseInitInfo;
         
 class LicenseInitInfoUtil
             : public virtual Object
-         {
+             {
 
     private: static LicenseInitInfoUtil* instance_owner();
     private: static LicenseInitInfoUtil* instance;

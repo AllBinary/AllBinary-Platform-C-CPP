@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Command Command;
 typedef struct LogUtil LogUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/J2MEUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoreCommandsBaseFactory HighScoreCommandsBaseFactory;
 struct HighScoreCommandsBaseFactory {
@@ -50,6 +54,14 @@ void HighScoreCommandsBaseFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoreCommandsBaseFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSBASEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSBASEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSBASEFACTORY_H_AFTER_STRUCT
+
+// #include "org/allbinary/J2MEUtil.h"
+
 #if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"
 #endif
@@ -58,4 +70,5 @@ void HighScoreCommandsBaseFactory_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSBASEFACTORY_H
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORECOMMANDSBASEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

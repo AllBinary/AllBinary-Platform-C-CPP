@@ -43,13 +43,13 @@ NullOutputStream* NullOutputStream_new(void) {
 
 
 // throws IOException
-void NullOutputStream_write2(NullOutputStream* this, int32_t b) {
+void (NullOutputStream_write2)(NullOutputStream* this, int32_t b) {
 }
 
 
 // throws IOException
 // Java overloaded method: C needs a different name
-void NullOutputStream_write4(NullOutputStream* this, int8_t* b, int32_t off, int32_t len) {
+void (NullOutputStream_write4)(NullOutputStream* this, int8_t* b, int32_t off, int32_t len) {
 }
 
 

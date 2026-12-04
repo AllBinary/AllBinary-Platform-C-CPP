@@ -1,10 +1,18 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/TimedVectorAnimationFactory.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/animation/VectorAnimationFactoryInterface.h")
 #include "org/allbinary/animation/VectorAnimationFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/TimedVectorAnimation.h")
 #include "org/allbinary/animation/TimedVectorAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
+#if __has_include("org/allbinary/animation/VectorAnimation.h")
 #include "org/allbinary/animation/VectorAnimation.h"
+#endif
 
 
 

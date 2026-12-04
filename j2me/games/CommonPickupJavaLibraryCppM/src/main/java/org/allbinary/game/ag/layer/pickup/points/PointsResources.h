@@ -59,7 +59,7 @@
         
 class PointsResources
             : public virtual Object
-         {
+             {
 
     private: static PointsResources* SINGLETON_owner();
     private: static PointsResources* SINGLETON;

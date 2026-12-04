@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/bouncycastle/jce/provider/BouncyCastleProvider.h"
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h")
 #include "org/allbinary/logic/system/security/crypt/jcehelper/BaseSecretComposite.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h")
 #include "org/allbinary/logic/system/security/crypt/jcehelper/KeySpecFactory.h"
+#endif
+#if __has_include("org/allbinary/logic/system/security/crypt/jcehelper/SecretComposite.h")
 #include "org/allbinary/logic/system/security/crypt/jcehelper/SecretComposite.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

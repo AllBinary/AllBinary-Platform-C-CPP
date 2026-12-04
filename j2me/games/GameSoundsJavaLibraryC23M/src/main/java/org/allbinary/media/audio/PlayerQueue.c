@@ -6,8 +6,12 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/media/audio/Sound.h")
 #include "org/allbinary/media/audio/Sound.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NoSound.h")
 #include "org/allbinary/media/audio/NoSound.h"
+#endif
 #if __has_include("org/allbinary/media/audio/Player.h")
 #include "org/allbinary/media/audio/Player.h"
 #endif
@@ -28,6 +32,9 @@
 #endif
 #if __has_include("org/allbinary/util/Player.h")
 #include "org/allbinary/util/Player.h"
+#endif
+#if __has_include("javax/microedition/media/Player.h")
+#include "javax/microedition/media/Player.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"

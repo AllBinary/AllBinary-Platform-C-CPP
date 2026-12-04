@@ -64,7 +64,7 @@ class MotionGestureConfiguration;
         
 class MotionGestureConfigurationFactory
             : public virtual Object
-         {
+             {
 
     private: static MotionGestureConfiguration* config_owner();
     private: static MotionGestureConfiguration* config;

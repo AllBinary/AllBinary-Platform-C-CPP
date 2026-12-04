@@ -34,6 +34,10 @@ typedef struct TouchFeatureFactory TouchFeatureFactory;
 typedef struct Rectangle Rectangle;
 typedef struct BasicColor BasicColor;
 typedef struct ABCustomItem ABCustomItem;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CommandCurrentSelectionFormFactory CommandCurrentSelectionFormFactory;
 struct CommandCurrentSelectionFormFactory {
@@ -51,5 +55,13 @@ void CommandCurrentSelectionFormFactory_staticInit(void);
 void CommandCurrentSelectionFormFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_COMMANDCURRENTSELECTIONFORMFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_COMMANDCURRENTSELECTIONFORMFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_COMMANDCURRENTSELECTIONFORMFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_COMMANDCURRENTSELECTIONFORMFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

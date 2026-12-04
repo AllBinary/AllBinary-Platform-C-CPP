@@ -3,13 +3,20 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
+#if __has_include("org/allbinary/animation/VectorAnimation.h")
 #include "org/allbinary/animation/VectorAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 #if __has_include("org/allbinary/animation/GameTickTimeDelayHelper.h")
 #include "org/allbinary/animation/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/graphics/color/GameTickTimeDelayHelper.h")
 #include "org/allbinary/graphics/color/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"

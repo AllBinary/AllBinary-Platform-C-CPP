@@ -61,7 +61,7 @@ class PointFactory;
         
 class HudGraphicsPosition
             : public virtual Object
-         {
+             {
 
     private: static HudGraphicsPosition* NULL_HUD_GRAPHICS_POSITION_owner();
     public: static HudGraphicsPosition* NULL_HUD_GRAPHICS_POSITION;

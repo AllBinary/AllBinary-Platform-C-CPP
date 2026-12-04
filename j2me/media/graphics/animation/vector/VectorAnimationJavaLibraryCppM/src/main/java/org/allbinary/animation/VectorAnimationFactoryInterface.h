@@ -65,7 +65,7 @@ class VectorAnimation;
         
 class VectorAnimationFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual VectorAnimation* getInstance(std::vector<std::vector<std::vector<int32_t>>> points, BasicColor* basicColor) = 0;
 

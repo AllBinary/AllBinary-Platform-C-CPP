@@ -74,7 +74,7 @@ class NoGyroSensor;
         
 class OrientationToGameKeyEvent
             : public virtual Object
-         {
+             {
 
     private: AllBinaryOrientationSensor* allBinaryGyroSensor;
 

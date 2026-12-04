@@ -4,9 +4,15 @@
 #include "org/allbinary/game/configuration/feature/GameFeatureFactory.h"
 #include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/collision/CollisionProcessor.h")
 #include "org/allbinary/game/collision/CollisionProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/collision/Collision2DProcessor.h")
 #include "org/allbinary/game/collision/Collision2DProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionThreedProcessor.h")
 #include "org/allbinary/game/collision/CollisionThreedProcessor.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
 #endif

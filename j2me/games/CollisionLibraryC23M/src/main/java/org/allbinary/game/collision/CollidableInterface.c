@@ -2,7 +2,9 @@
 #include "org/allbinary/game/collision/CollidableInterface.h"
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/collision/CollisionType.h")
 #include "org/allbinary/game/collision/CollisionType.h"
+#endif
 
 
 

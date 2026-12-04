@@ -4,8 +4,12 @@
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
 #include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionEventFactory.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionEventFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h")
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
+#endif
 #if __has_include("org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h")
 #include "org/allbinary/input/motion/gesture/TouchMotionGestureFactory.h"
 #endif

@@ -67,7 +67,7 @@ class MotionGestureEvent;
         
 class MirrorMotionGestureEventUtil
             : public virtual Object
-         {
+             {
 
     private: static MirrorMotionGestureEventUtil* instance_owner();
     private: static MirrorMotionGestureEventUtil* instance;

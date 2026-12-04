@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/NullIntermissionEnableListener.h"
+#if __has_include("org/allbinary/game/IntermissionEnableListenerInterface.h")
 #include "org/allbinary/game/IntermissionEnableListenerInterface.h"
+#endif
 
 
 static IntermissionEnableListenerInterface* NullIntermissionEnableListener_SINGLETON;

@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AbFile AbFile;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/File.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AbFileNativeUtil AbFileNativeUtil;
 struct AbFileNativeUtil {
@@ -44,5 +48,14 @@ void AbFileNativeUtil_staticInit(void);
 void AbFileNativeUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILENATIVEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_FILE_ABFILENATIVEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_FILE_ABFILENATIVEUTIL_H_AFTER_STRUCT
+
+#include "java/io/File.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_FILE_ABFILENATIVEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

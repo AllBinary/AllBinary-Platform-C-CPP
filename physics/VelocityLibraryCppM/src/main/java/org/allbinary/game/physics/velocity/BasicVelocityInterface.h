@@ -60,7 +60,7 @@ class Angle;
         
 class BasicVelocityInterface
             : public virtual Object
-         {
+             {
 
     public: virtual BasicDecimal* getVelocityXBasicDecimalP() = 0;
 

@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct Graphics Graphics;
 typedef struct ABCustomItem ABCustomItem;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ItemIndexPaintable ItemIndexPaintable;
 struct ItemIndexPaintable {
@@ -46,5 +50,13 @@ void ItemIndexPaintable_staticInit(void);
 void ItemIndexPaintable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEMINDEXPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_ITEMINDEXPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_ITEMINDEXPAINTABLE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEMINDEXPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

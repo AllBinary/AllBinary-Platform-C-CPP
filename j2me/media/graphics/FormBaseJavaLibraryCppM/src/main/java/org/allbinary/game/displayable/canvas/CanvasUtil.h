@@ -61,7 +61,7 @@ class CommonPhoneStrings;
         
 class CanvasUtil
             : public virtual Object
-         {
+             {
 
     public: static std::string getKeyName(int32_t key);
 

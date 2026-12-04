@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/item/CustomItemUtil.h"
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#endif
 
 
 static CustomItemUtil* CustomItemUtil_instance;

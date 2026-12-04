@@ -57,7 +57,7 @@
         
 class GroupInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::string getGroupName() = 0;
 

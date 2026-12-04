@@ -72,7 +72,7 @@ class HighScore;
         
 class HighScores
             : public virtual Object
-        , public virtual HighScoresInterface {
+            , public virtual HighScoresInterface {
 
     private: BasicArrayList* orderedHighScoresList;
 

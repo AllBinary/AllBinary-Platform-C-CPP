@@ -67,7 +67,7 @@ class TouchButtonsPaintableComposite;
         
 class TouchButtonsPaintableCompositeFactory
             : public virtual Object
-         {
+             {
 
     public: static ProcessPaintable* getInstance(InputMappingInterface* inputMappingInterface, BasicColor* basicColor);
 

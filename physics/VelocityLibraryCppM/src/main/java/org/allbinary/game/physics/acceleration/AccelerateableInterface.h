@@ -58,7 +58,7 @@ class BasicDecimal;
         
 class AccelerateableInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void accelerate(BasicDecimal* accelerate) = 0;
 

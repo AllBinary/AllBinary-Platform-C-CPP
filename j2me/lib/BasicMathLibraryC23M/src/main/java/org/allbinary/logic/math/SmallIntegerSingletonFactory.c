@@ -168,7 +168,7 @@ int32_t SmallIntegerSingletonFactory_getAtNoThrow(SmallIntegerSingletonFactory* 
 
 
 int32_t SmallIntegerSingletonFactory_createInstance(SmallIntegerSingletonFactory* this, int32_t index) {
-        int32_t integer = SmallIntegerSingletonFactory_getAt(this, index);
+        int32_t integer = ((int32_t) java_unbox_int64_nullable(SmallIntegerSingletonFactory_getAt(this, index)));
         if (integer == 0) {
             integer = index;
         }

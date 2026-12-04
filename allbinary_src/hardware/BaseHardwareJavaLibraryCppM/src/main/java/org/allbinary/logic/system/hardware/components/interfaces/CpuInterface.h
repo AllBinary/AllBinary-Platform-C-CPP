@@ -57,7 +57,7 @@
         
 class CpuInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::string getProcessor() = 0;
 

@@ -2,7 +2,9 @@
 #include "org/allbinary/game/terrain/TerrainEventFactory.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#if __has_include("org/allbinary/game/terrain/TerrainEvent.h")
 #include "org/allbinary/game/terrain/TerrainEvent.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

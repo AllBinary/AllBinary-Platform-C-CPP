@@ -69,7 +69,7 @@ class LurchRotationAI;
         
 class LurchRotationAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/combat/damage/DamageableBaseBehavior.h"
+#if __has_include("org/allbinary/game/combat/damage/DamageableInterface.h")
 #include "org/allbinary/game/combat/damage/DamageableInterface.h"
+#endif
 
 
 static DamageableBaseBehavior* DamageableBaseBehavior_instance;

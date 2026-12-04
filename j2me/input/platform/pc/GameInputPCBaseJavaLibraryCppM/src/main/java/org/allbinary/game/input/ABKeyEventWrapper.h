@@ -61,7 +61,7 @@ class JsType;
         
 class ABKeyEventWrapper
             : public virtual Object
-         {
+             {
 
     private: static ABKeyEventWrapper* instance_owner();
     private: static ABKeyEventWrapper* instance;

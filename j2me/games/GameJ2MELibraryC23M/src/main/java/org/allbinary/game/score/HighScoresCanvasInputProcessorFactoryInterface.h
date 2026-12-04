@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct HighScoresCanvasInputProcessor HighScoresCanvasInputProcessor;
 typedef struct HighScoresCanvas HighScoresCanvas;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoresCanvasInputProcessorFactoryInterface HighScoresCanvasInputProcessorFactoryInterface;
 struct HighScoresCanvasInputProcessorFactoryInterface {
@@ -41,5 +45,13 @@ static inline HighScoresCanvasInputProcessor* HighScoresCanvasInputProcessorFact
 }
 
 
-
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASINPUTPROCESSORFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASINPUTPROCESSORFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASINPUTPROCESSORFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASINPUTPROCESSORFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

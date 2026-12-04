@@ -3,21 +3,8 @@
 #include "org/allbinary/game/layer/AllBinaryGameLayer.h"
 #include "org/allbinary/game/physics/velocity/VelocityProperties.h"
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#if __has_include("org/allbinary/physics/movement/BasicConstantVelocityMovement.h")
 #include "org/allbinary/physics/movement/BasicConstantVelocityMovement.h"
-#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
-#include "org/allbinary/logic/math/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/physics/movement/BasicVelocityProperties.h")
-#include "org/allbinary/physics/movement/BasicVelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/layer/BasicVelocityProperties.h")
-#include "org/allbinary/game/layer/BasicVelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
-#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
-#endif
-#if __has_include("org/allbinary/logic/math/BasicVelocityProperties.h")
-#include "org/allbinary/logic/math/BasicVelocityProperties.h"
 #endif
 #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"
@@ -33,6 +20,27 @@
 #endif
 #if __has_include("org/allbinary/logic/math/BasicVelocityProperties.h")
 #include "org/allbinary/logic/math/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/physics/movement/BasicVelocityProperties.h")
+#include "org/allbinary/physics/movement/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/layer/BasicVelocityProperties.h")
+#include "org/allbinary/game/layer/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicVelocityProperties.h")
+#include "org/allbinary/logic/math/BasicVelocityProperties.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
+#include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
 #endif
 
 

@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Processor Processor;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/canvas/Processor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GyroSensorUpdateProcessor GyroSensorUpdateProcessor;
 struct GyroSensorUpdateProcessor {
@@ -50,5 +54,14 @@ void GyroSensorUpdateProcessor_staticInit(void);
 void GyroSensorUpdateProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_GYRO_GYROSENSORUPDATEPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_GYRO_GYROSENSORUPDATEPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_GYRO_GYROSENSORUPDATEPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/canvas/Processor.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_GYRO_GYROSENSORUPDATEPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

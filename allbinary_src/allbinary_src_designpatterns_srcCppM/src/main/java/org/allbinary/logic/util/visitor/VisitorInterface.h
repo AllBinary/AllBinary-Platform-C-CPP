@@ -59,7 +59,7 @@
         
 class VisitorInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Object* visit(Object* anyType) = 0;
     public: Object* visit(const std::string& anyType) { return visit(JavaString::box(anyType)); }

@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BasicLayerProcessorInterface BasicLayerProcessorInterface;
 struct BasicLayerProcessorInterface {
@@ -40,5 +44,13 @@ static inline void BasicLayerProcessorInterface_process(void* this, AllBinaryLay
 }
 
 
-
 #endif // ORG_ALLBINARY_LAYER_BASICLAYERPROCESSORINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LAYER_BASICLAYERPROCESSORINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LAYER_BASICLAYERPROCESSORINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LAYER_BASICLAYERPROCESSORINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

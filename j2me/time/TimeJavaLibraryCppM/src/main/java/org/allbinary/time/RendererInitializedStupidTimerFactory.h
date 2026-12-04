@@ -64,7 +64,7 @@ class StupidTimer;
         
 class RendererInitializedStupidTimerFactory
             : public virtual Object
-         {
+             {
 
     private: static StupidTimer* instance_owner();
     private: static StupidTimer* instance;

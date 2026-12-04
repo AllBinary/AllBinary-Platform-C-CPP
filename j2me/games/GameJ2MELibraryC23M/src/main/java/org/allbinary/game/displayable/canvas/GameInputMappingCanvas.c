@@ -20,8 +20,12 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameInputMappingInstructionsCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameInputMappingInstructionsCanvas.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -118,6 +122,9 @@
 #if __has_include("org/allbinary/util/InputToGameKeyMapping.h")
 #include "org/allbinary/util/InputToGameKeyMapping.h"
 #endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -190,6 +197,9 @@
 #if __has_include("org/allbinary/util/InputToGameKeyMapping.h")
 #include "org/allbinary/util/InputToGameKeyMapping.h"
 #endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/InputToGameKeyMapping.h")
 #include "org/allbinary/game/displayable/canvas/InputToGameKeyMapping.h"
 #endif
@@ -256,6 +266,9 @@
 #if __has_include("org/allbinary/util/InputToGameKeyMapping.h")
 #include "org/allbinary/util/InputToGameKeyMapping.h"
 #endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/InputToGameKeyMapping.h")
 #include "org/allbinary/game/displayable/canvas/InputToGameKeyMapping.h"
 #endif
@@ -322,6 +335,9 @@
 #if __has_include("org/allbinary/util/InputToGameKeyMapping.h")
 #include "org/allbinary/util/InputToGameKeyMapping.h"
 #endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/InputToGameKeyMapping.h")
 #include "org/allbinary/game/displayable/canvas/InputToGameKeyMapping.h"
 #endif
@@ -387,6 +403,9 @@
 #endif
 #if __has_include("org/allbinary/util/InputToGameKeyMapping.h")
 #include "org/allbinary/util/InputToGameKeyMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
 
 

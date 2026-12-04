@@ -7,12 +7,24 @@
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/GameTypeFactory.h")
 #include "org/allbinary/game/GameTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/GameMode.h")
 #include "org/allbinary/game/GameMode.h"
+#endif
+#if __has_include("org/allbinary/game/PlayerTypesFactory.h")
 #include "org/allbinary/game/PlayerTypesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfoData.h")
 #include "org/allbinary/game/GameInfoData.h"
+#endif
+#if __has_include("org/allbinary/game/GameType.h")
 #include "org/allbinary/game/GameType.h"
+#endif
+#if __has_include("org/allbinary/game/PlayerType.h")
 #include "org/allbinary/game/PlayerType.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

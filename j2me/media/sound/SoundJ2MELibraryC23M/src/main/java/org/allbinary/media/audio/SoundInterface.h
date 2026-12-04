@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Player Player;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SoundInterface SoundInterface;
 struct SoundInterface {
@@ -50,8 +54,16 @@ static inline void SoundInterface_initMethod(void* this) {
 }
 
 
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_SOUNDINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MEDIA_AUDIO_SOUNDINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MEDIA_AUDIO_SOUNDINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("javax/microedition/media/Player.h")
 #include "javax/microedition/media/Player.h"
 #endif
 
-#endif // ORG_ALLBINARY_MEDIA_AUDIO_SOUNDINTERFACE_H
+#endif // ORG_ALLBINARY_MEDIA_AUDIO_SOUNDINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

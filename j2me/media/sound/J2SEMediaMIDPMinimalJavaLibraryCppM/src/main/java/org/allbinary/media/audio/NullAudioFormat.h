@@ -60,7 +60,7 @@ class AudioFormat;
         
 class NullAudioFormat
             : public virtual Object
-         {
+             {
 
     private: static AudioFormat* NULL_AUDIO_FORMAT_owner();
     public: static AudioFormat* NULL_AUDIO_FORMAT;

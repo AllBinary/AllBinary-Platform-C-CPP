@@ -5,8 +5,12 @@
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventStrings.h"
+#if __has_include("org/allbinary/business/advertisement/AdConfiguration.h")
 #include "org/allbinary/business/advertisement/AdConfiguration.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
 #include "org/allbinary/business/advertisement/Advertisements.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

@@ -57,7 +57,7 @@
         
 class DemoPaintableInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void showGamePaintable() = 0;
 

@@ -61,7 +61,7 @@ class CommonLabels;
         
 class ScaleProperties
             : public virtual Object
-         {
+             {
 
     private: static ScaleProperties* instance_owner();
     public: static ScaleProperties* instance;

@@ -73,7 +73,7 @@ class BasicTouchInputFactory;
         
 class CancelTouchButtonInputFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

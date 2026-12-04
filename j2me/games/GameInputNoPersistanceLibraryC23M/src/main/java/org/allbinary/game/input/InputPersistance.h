@@ -40,7 +40,11 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct HashtableUtil HashtableUtil;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //GameInputNoPersistanceLibrary
 typedef struct InputPersistance InputPersistance;
@@ -85,9 +89,18 @@ void InputPersistance_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputPersistance_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_INPUTPERSISTANCE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_INPUTPERSISTANCE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_INPUTPERSISTANCE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/configuration/persistance/BasicPersitance.h"
+
 #if __has_include("org/allbinary/util/HashtableUtil.h")
 #include "org/allbinary/util/HashtableUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INPUT_INPUTPERSISTANCE_H
+#endif // ORG_ALLBINARY_GAME_INPUT_INPUTPERSISTANCE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -57,7 +57,7 @@
         
 class IntermissionEnableListenerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void notifyIntermission(bool enable) = 0;
 

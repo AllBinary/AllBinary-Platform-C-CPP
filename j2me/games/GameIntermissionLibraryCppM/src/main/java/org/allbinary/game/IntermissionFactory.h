@@ -61,7 +61,7 @@ class GameStateFactory;
         
 class IntermissionFactory
             : public virtual Object
-         {
+             {
 
     private: static IntermissionFactory* instance_owner();
     private: static IntermissionFactory* instance;

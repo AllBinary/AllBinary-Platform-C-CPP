@@ -75,7 +75,7 @@ class Input;
         
 class PlatformKeyFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct InitUpdatePaintable InitUpdatePaintable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullInitUpdatePaintable NullInitUpdatePaintable;
 struct NullInitUpdatePaintable {
@@ -59,5 +63,14 @@ void NullInitUpdatePaintable_staticInit(void);
 void NullInitUpdatePaintable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_NULLINITUPDATEPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_PAINT_NULLINITUPDATEPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_PAINT_NULLINITUPDATEPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/InitUpdatePaintable.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_PAINT_NULLINITUPDATEPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

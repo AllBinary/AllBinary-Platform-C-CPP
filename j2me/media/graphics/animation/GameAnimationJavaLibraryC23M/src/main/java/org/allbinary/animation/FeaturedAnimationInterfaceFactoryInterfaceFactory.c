@@ -10,10 +10,18 @@
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/ProceduralAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
 #endif
@@ -83,6 +91,15 @@
 #if __has_include("org/allbinary/util/Any.h")
 #include "org/allbinary/util/Any.h"
 #endif
+#if __has_include("java/util/Any.h")
+#include "java/util/Any.h"
+#elif __has_include("java/io/Any.h")
+#include "java/io/Any.h"
+#elif __has_include("java/lang/reflect/Any.h")
+#include "java/lang/reflect/Any.h"
+#elif __has_include("java/net/Any.h")
+#include "java/net/Any.h"
+#endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif
@@ -121,6 +138,9 @@
 #endif
 #if __has_include("org/allbinary/string/ABHashtable.h")
 #include "org/allbinary/string/ABHashtable.h"
+#endif
+#if __has_include("org/allbinary/util/ABHashtable.h")
+#include "org/allbinary/util/ABHashtable.h"
 #endif
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"

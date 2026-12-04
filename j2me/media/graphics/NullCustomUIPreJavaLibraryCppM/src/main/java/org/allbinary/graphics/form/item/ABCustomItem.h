@@ -51,7 +51,7 @@ class StringUtil;
         
 class ABCustomItem
             : public virtual Object
-         {
+             {
 
     public: static Object* NULL_CUSTOM_ITEM;
 

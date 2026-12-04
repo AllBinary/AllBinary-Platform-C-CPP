@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/layer/NullLayer.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/layer/Layer.h")
 #include "org/allbinary/layer/Layer.h"
+#endif
 
 
 static NullLayer* NullLayer_instance;

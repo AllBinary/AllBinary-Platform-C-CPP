@@ -76,7 +76,7 @@ class GameFeatureEvent;
         
 class BaseChangedGameFeatureListener
             : public virtual Object
-        , public virtual GameFeatureListenerInterface {
+            , public virtual GameFeatureListenerInterface {
 
 
             

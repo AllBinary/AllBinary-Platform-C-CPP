@@ -79,7 +79,7 @@ class BuildingLayer;
         
 class BuildingPropertiesFactory
             : public virtual Object
-         {
+             {
 
     private: static BuildingPropertiesFactory* instance_owner();
     private: static BuildingPropertiesFactory* instance;

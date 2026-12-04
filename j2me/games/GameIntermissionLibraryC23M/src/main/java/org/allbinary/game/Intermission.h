@@ -29,7 +29,11 @@ typedef struct IntermissionInterface IntermissionInterface;
 typedef struct NullIntermissionEnableListener NullIntermissionEnableListener;
 typedef struct IntermissionEnableListenerInterface IntermissionEnableListenerInterface;
 typedef struct TimeDelayHelper TimeDelayHelper;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/IntermissionInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Intermission Intermission;
 struct Intermission {
@@ -58,6 +62,14 @@ void Intermission_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void Intermission_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INTERMISSION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INTERMISSION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INTERMISSION_H_AFTER_STRUCT
+
+#include "org/allbinary/game/IntermissionInterface.h"
+
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"
 #endif
@@ -69,4 +81,5 @@ void Intermission_register(void);
 #include "org/allbinary/time/TimeDelayHelper.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INTERMISSION_H
+#endif // ORG_ALLBINARY_GAME_INTERMISSION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

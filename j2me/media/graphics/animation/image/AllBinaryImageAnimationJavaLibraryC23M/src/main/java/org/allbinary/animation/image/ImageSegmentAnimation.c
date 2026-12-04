@@ -4,7 +4,9 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/animation/image/ImageAnimation.h")
 #include "org/allbinary/animation/image/ImageAnimation.h"
+#endif
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
@@ -118,7 +120,7 @@ int32_t ImageSegmentAnimation_getSize(ImageSegmentAnimation* this) {
 }
 
 
-void ImageSegmentAnimation_setSequence(ImageSegmentAnimation* this, int32_t* sequenceArray) {
+void (ImageSegmentAnimation_setSequence)(ImageSegmentAnimation* this, int32_t* sequenceArray) {
         this->sequenceArray = sequenceArray;
 }
 

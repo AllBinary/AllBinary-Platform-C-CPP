@@ -65,7 +65,7 @@ class AnalogLocationInputProcessor;
         
 class AnalogControllerVisitor
             : public virtual Object
-         {
+             {
 
 
             

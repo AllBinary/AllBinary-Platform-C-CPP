@@ -77,7 +77,7 @@ class ResourceLoadingLevelFactory;
         
 class FeaturedResourceFactory
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

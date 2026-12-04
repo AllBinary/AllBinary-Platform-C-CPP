@@ -5,11 +5,21 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonLocationHelper.h")
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
 #include "org/allbinary/input/motion/button/CommonButtons.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButton.h")
 #include "org/allbinary/input/motion/button/TouchButton.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/BasicTouchInputFactory.h")
 #include "org/allbinary/input/motion/button/BasicTouchInputFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonBlankResource.h")
 #include "org/allbinary/input/motion/button/TouchButtonBlankResource.h"
+#endif
 #if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"
 #endif

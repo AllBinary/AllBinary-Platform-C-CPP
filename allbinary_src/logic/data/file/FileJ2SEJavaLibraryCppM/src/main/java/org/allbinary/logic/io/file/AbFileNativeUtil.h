@@ -65,7 +65,7 @@ class AbFile;
         
 class AbFileNativeUtil
             : public virtual Object
-         {
+             {
 
     public: static File* get(AbFile* file);
 

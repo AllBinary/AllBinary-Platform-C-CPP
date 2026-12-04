@@ -75,7 +75,7 @@ class TouchScreenType;
         
 class TouchScreenFactory
             : public virtual Object
-         {
+             {
 
     private: static TouchScreenFactory* SINGLETON_owner();
     private: static TouchScreenFactory* SINGLETON;

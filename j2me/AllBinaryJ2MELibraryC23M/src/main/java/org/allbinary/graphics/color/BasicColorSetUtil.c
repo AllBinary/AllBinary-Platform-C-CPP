@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/color/BasicColorSetUtil.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/graphics/color/BasicColor.h")
 #include "org/allbinary/graphics/color/BasicColor.h"
+#endif
 
 
 static BasicColorSetUtil* BasicColorSetUtil_instance;

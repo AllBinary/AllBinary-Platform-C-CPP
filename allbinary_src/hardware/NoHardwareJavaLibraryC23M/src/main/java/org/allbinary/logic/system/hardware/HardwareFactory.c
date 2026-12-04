@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/system/hardware/HardwareFactory.h"
 #include "org/allbinary/logic/system/os/OperatingSystemInterface.h"
+#if __has_include("org/allbinary/logic/system/hardware/NoHardware.h")
 #include "org/allbinary/logic/system/hardware/NoHardware.h"
+#endif
+#if __has_include("org/allbinary/logic/system/hardware/HardwareInterface.h")
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#endif
 
 
 static HardwareFactory* HardwareFactory_instance;

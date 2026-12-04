@@ -81,7 +81,7 @@ class Animation;
         
 class NullRotationAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
 
     private: static NullRotationAnimationFactory* NULL_ROTATION_ANIMATION_FACTORY_owner();
     private: static NullRotationAnimationFactory* NULL_ROTATION_ANIMATION_FACTORY;

@@ -11,9 +11,15 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/thread/ABRunnable.h")
 #include "org/allbinary/thread/ABRunnable.h"
+#endif
+#if __has_include("org/allbinary/thread/PrimaryThreadPool.h")
 #include "org/allbinary/thread/PrimaryThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
 #include "org/allbinary/thread/ThreadPool.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

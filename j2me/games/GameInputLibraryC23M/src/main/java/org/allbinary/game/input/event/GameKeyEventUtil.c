@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/event/GameKeyEventUtil.h"
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
 
 
 

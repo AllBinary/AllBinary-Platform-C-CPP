@@ -45,7 +45,7 @@
         
 class ScreenInfo
             : public virtual Object
-         {
+             {
 
     private: static ScreenInfo* instance_owner();
     private: static ScreenInfo* instance;

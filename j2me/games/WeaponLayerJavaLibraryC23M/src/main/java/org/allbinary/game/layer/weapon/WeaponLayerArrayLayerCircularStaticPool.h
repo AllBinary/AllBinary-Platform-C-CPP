@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct WeaponLayer WeaponLayer;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WeaponLayerArrayLayerCircularStaticPool WeaponLayerArrayLayerCircularStaticPool;
 struct WeaponLayerArrayLayerCircularStaticPool {
@@ -52,6 +56,13 @@ void WeaponLayerArrayLayerCircularStaticPool_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void WeaponLayerArrayLayerCircularStaticPool_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERARRAYLAYERCIRCULARSTATICPOOL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERARRAYLAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERARRAYLAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/util/CircularIndexUtil.h")
 #include "org/allbinary/util/CircularIndexUtil.h"
 #endif
@@ -60,4 +71,5 @@ void WeaponLayerArrayLayerCircularStaticPool_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERARRAYLAYERCIRCULARSTATICPOOL_H
+#endif // ORG_ALLBINARY_GAME_LAYER_WEAPON_WEAPONLAYERARRAYLAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

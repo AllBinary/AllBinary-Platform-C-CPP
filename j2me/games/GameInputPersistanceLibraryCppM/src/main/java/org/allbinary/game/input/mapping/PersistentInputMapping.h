@@ -82,7 +82,7 @@ class InputToGameKeyMapping;
         //GameInputPersistanceLibrary
 class PersistentInputMapping
             : public virtual Object
-         {
+             {
 
     public: static Object* instance;
 

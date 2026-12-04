@@ -61,7 +61,7 @@ class LimitCommandsVisitor;
         
 class GameLimitedCommandTextItemArrayFactory
             : public virtual Object
-         {
+             {
 
     private: static GameLimitedCommandTextItemArrayFactory* instance_owner();
     private: static GameLimitedCommandTextItemArrayFactory* instance;

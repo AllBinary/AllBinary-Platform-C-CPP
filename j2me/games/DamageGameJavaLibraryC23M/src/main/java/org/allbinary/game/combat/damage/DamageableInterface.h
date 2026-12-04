@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct NamedInterface NamedInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/NamedInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DamageableInterface DamageableInterface;
 struct DamageableInterface {
@@ -47,5 +51,14 @@ static inline int32_t DamageableInterface_getDamage(void* this, int32_t damageTy
 #define DamageableInterface_getName NamedInterface_getName
 
 
-
 #endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/NamedInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_COMBAT_DAMAGE_DAMAGEABLEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

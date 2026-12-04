@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/layer/hud/basic/score/ScoreableAddOnlyForHud.h"
+#if __has_include("org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h")
 #include "org/allbinary/game/ag/layer/hud/basic/score/ScoreHudWidget.h"
+#endif
 
 
 

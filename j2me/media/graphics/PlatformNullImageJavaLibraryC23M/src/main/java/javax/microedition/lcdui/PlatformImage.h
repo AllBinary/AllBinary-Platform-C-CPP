@@ -29,6 +29,10 @@ typedef struct NullImage NullImage;
 typedef struct Image Image;
 typedef struct Graphics Graphics;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //PlatformNullImageJavaLibrary
 typedef struct PlatformImage PlatformImage;
@@ -67,5 +71,13 @@ void PlatformImage_staticInit(void);
 void PlatformImage_register(void);
 
 
-
 #endif // JAVAX_MICROEDITION_LCDUI_PLATFORMIMAGE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVAX_MICROEDITION_LCDUI_PLATFORMIMAGE_H_AFTER_STRUCT
+#define JAVAX_MICROEDITION_LCDUI_PLATFORMIMAGE_H_AFTER_STRUCT
+
+
+
+
+#endif // JAVAX_MICROEDITION_LCDUI_PLATFORMIMAGE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

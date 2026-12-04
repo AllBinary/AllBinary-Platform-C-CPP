@@ -78,7 +78,7 @@ class AllBinaryLayer;
         
 class LayerProcessor
             : public virtual Object
-        , public virtual LayerProcessorInterface {
+            , public virtual LayerProcessorInterface {
 
     /*protected*/ public: CommonStrings* commonStrings;
 

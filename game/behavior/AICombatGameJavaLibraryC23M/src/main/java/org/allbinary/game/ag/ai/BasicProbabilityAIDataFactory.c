@@ -4,7 +4,9 @@
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/time/NoTimeDelayHelper.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/InputProbability.h")
 #include "org/allbinary/game/ag/ai/InputProbability.h"
+#endif
 
 
 

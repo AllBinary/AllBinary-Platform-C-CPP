@@ -66,7 +66,7 @@ class RectangleCollisionUtil;
         
 class RectangleCollisionPointUtil
             : public virtual Object
-         {
+             {
 
     public: static bool allPointsInside(int32_t rectX1, int32_t rectY1, int32_t rectX2, int32_t rectY2, BasicArrayList* list);
 

@@ -6,12 +6,24 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/IconLayer.h")
 #include "org/allbinary/game/layer/pickup/IconLayer.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryPool.h")
 #include "org/allbinary/game/layer/pickup/CountedPickedUpLayerInterfaceFactoryPool.h"
+#endif
+#if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerType.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerType.h"
+#endif
 #if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
 #endif

@@ -82,7 +82,7 @@ class AllBinaryTiledLayerFactoryInterface;
         
 class BasicGeographicMapFactory
             : public virtual Object
-         {
+             {
 
 
             

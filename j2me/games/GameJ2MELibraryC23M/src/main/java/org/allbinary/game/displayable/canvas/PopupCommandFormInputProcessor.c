@@ -4,8 +4,12 @@
 #include "org/allbinary/graphics/form/ScrollSelectionForm.h"
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PopupMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/PopupMenuInputProcessor.h"
+#endif
 
 
 

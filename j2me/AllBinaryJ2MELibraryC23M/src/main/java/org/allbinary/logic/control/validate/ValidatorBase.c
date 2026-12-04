@@ -6,7 +6,9 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/logic/control/validate/ValidatorBaseInterface.h")
 #include "org/allbinary/logic/control/validate/ValidatorBaseInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/java/bool/BooleanFactory.h")
 #include "org/allbinary/logic/java/bool/BooleanFactory.h"
 #endif

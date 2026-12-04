@@ -28,12 +28,16 @@
 typedef struct MathUtil MathUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Random.h"
 // #include "jsinterop/annotations/JsType.h"
 // #include "jsinterop/annotations/JsMethod.h"
 // #include "jsinterop/annotations/JsConstructor.h"
 #include "java/lang/System.h"
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //Do not use in client code for money related things.
 typedef struct MyRandomFactory MyRandomFactory;
@@ -73,9 +77,23 @@ void MyRandomFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MyRandomFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_RAND_MYRANDOMFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_RAND_MYRANDOMFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_RAND_MYRANDOMFACTORY_H_AFTER_STRUCT
+
+#include "java/util/Random.h"
+// #include "jsinterop/annotations/JsType.h"
+// #include "jsinterop/annotations/JsMethod.h"
+// #include "jsinterop/annotations/JsConstructor.h"
+#include "java/lang/System.h"
+#include "java/lang/Integer.h"
+
 #if __has_include("org/allbinary/logic/math/MathUtil.h")
 #include "org/allbinary/logic/math/MathUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_RAND_MYRANDOMFACTORY_H
+#endif // ORG_ALLBINARY_GAME_RAND_MYRANDOMFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

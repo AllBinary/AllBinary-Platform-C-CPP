@@ -57,7 +57,7 @@
         
 class PingInfoCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setPingInfo(bool show) = 0;
 

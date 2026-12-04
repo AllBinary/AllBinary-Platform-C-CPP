@@ -44,8 +44,12 @@ typedef struct CommonStrings CommonStrings;
 typedef struct Memory Memory;
 typedef struct NullUtil NullUtil;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/CommandListener.h"
 #include "javax/microedition/midlet/MIDlet.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryMidlet AllBinaryMidlet;
 struct AllBinaryMidlet {
@@ -118,6 +122,15 @@ void AllBinaryMidlet_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinaryMidlet_register(void);
 
+
+#endif // ORG_ALLBINARY_MIDLET_ALLBINARYMIDLET_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_MIDLET_ALLBINARYMIDLET_H_AFTER_STRUCT
+#define ORG_ALLBINARY_MIDLET_ALLBINARYMIDLET_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/CommandListener.h"
+#include "javax/microedition/midlet/MIDlet.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
@@ -138,4 +151,5 @@ void AllBinaryMidlet_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_MIDLET_ALLBINARYMIDLET_H
+#endif // ORG_ALLBINARY_MIDLET_ALLBINARYMIDLET_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

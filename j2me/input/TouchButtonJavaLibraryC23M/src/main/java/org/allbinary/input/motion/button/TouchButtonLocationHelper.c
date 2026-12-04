@@ -2,7 +2,9 @@
 #include "org/allbinary/input/motion/button/TouchButtonLocationHelper.h"
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/input/motion/button/CommonButtons.h")
 #include "org/allbinary/input/motion/button/CommonButtons.h"
+#endif
 
 
 

@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct CacheInterface CacheInterface;
 typedef struct CacheableInterface CacheableInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/cache/CacheInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AutomaticCacheInterface AutomaticCacheInterface;
 struct AutomaticCacheInterface {
@@ -45,5 +49,14 @@ static inline CacheableInterface* AutomaticCacheInterface_get(void* this, void* 
 #define AutomaticCacheInterface_clear CacheInterface_clear
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_AUTOMATICCACHEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_UTIL_CACHE_AUTOMATICCACHEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_UTIL_CACHE_AUTOMATICCACHEINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/cache/CacheInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_UTIL_CACHE_AUTOMATICCACHEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -86,10 +86,18 @@
 #include "org/allbinary/util/EnumerationUtil.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/midlet/GameMidletStateFactory.h")
 #include "org/allbinary/game/midlet/GameMidletStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/GameMidletEventHandler.h")
 #include "org/allbinary/game/midlet/GameMidletEventHandler.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletStateFactory.h")
 #include "org/allbinary/game/midlet/DemoGameMidletStateFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -372,6 +380,9 @@
 #if __has_include("org/allbinary/util/Advertisements.h")
 #include "org/allbinary/util/Advertisements.h"
 #endif
+#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
+#include "org/allbinary/business/advertisement/Advertisements.h"
+#endif
 #if __has_include("org/allbinary/input/AllBinarySensorManager.h")
 #include "org/allbinary/input/AllBinarySensorManager.h"
 #endif
@@ -641,6 +652,9 @@
 #endif
 #if __has_include("org/allbinary/util/Advertisements.h")
 #include "org/allbinary/util/Advertisements.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
+#include "org/allbinary/business/advertisement/Advertisements.h"
 #endif
 #if __has_include("org/allbinary/input/AllBinarySensorManager.h")
 #include "org/allbinary/input/AllBinarySensorManager.h"
@@ -915,6 +929,9 @@
 #if __has_include("org/allbinary/util/Advertisements.h")
 #include "org/allbinary/util/Advertisements.h"
 #endif
+#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
+#include "org/allbinary/business/advertisement/Advertisements.h"
+#endif
 #if __has_include("org/allbinary/game/midlet/Advertisements.h")
 #include "org/allbinary/game/midlet/Advertisements.h"
 #endif
@@ -1181,6 +1198,9 @@
 #endif
 #if __has_include("org/allbinary/util/Advertisements.h")
 #include "org/allbinary/util/Advertisements.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/Advertisements.h")
+#include "org/allbinary/business/advertisement/Advertisements.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"

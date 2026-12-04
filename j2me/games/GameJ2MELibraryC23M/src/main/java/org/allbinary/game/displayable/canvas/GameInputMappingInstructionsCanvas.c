@@ -9,7 +9,9 @@
 #include "org/allbinary/graphics/Anchor.h"
 #include "org/allbinary/graphics/draw/DrawStringUtil.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -51,6 +53,9 @@
 #endif
 #if __has_include("org/allbinary/logic/string/Font.h")
 #include "org/allbinary/logic/string/Font.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Font.h")
+#include "javax/microedition/lcdui/Font.h"
 #endif
 
 

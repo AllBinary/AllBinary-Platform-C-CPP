@@ -2,7 +2,9 @@
 #include "org/allbinary/logic/io/file/FilePathUtil.h"
 #include "org/allbinary/logic/io/path/AbPathData.h"
 #include "org/allbinary/logic/string/StringValidationUtil.h"
+#if __has_include("org/allbinary/logic/io/file/FilePathData.h")
 #include "org/allbinary/logic/io/file/FilePathData.h"
+#endif
 
 
 

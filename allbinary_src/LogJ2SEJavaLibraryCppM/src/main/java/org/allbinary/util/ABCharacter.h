@@ -61,7 +61,7 @@
         
 class ABCharacter
             : public virtual Object
-         {
+             {
 
     public: static std::string toString(char ch);
 

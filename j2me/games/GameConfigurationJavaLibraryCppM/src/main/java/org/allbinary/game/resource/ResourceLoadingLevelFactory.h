@@ -68,7 +68,7 @@ class ResourceLoadingLevel;
         
 class ResourceLoadingLevelFactory
             : public virtual Object
-         {
+             {
 
     private: static ResourceLoadingLevelFactory* instance_owner();
     private: static ResourceLoadingLevelFactory* instance;

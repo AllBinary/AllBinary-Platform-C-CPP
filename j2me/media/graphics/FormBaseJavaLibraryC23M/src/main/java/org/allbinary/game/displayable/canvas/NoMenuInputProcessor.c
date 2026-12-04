@@ -4,7 +4,9 @@
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif

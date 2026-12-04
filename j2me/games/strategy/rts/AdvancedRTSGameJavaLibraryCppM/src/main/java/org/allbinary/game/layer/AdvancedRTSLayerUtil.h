@@ -67,7 +67,7 @@ class RTSLayerUtil;
         
 class AdvancedRTSLayerUtil
             : public virtual Object
-         {
+             {
 
     private: static AdvancedRTSLayerUtil* instance_owner();
     private: static AdvancedRTSLayerUtil* instance;

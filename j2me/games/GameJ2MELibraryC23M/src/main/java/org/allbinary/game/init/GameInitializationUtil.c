@@ -8,8 +8,12 @@
 #include "org/allbinary/game/resource/ResourceLoadingLevelFactory.h"
 #include "org/allbinary/graphics/displayable/MyCanvas.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
 #include "org/allbinary/game/init/GameInitializationInterface.h"
+#endif
+#if __has_include("org/allbinary/game/init/BasicBuildGameInitializerFactory.h")
 #include "org/allbinary/game/init/BasicBuildGameInitializerFactory.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/event/ChangedGameFeatureListener.h")
 #include "org/allbinary/game/configuration/event/ChangedGameFeatureListener.h"
 #endif

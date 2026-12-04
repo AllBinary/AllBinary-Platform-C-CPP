@@ -47,7 +47,7 @@ class StringMaker;
         //OpenGLESBaseJ2MEJavaLibrary
 class FontDebugBase
             : public virtual Object
-         {
+             {
 
     private: static FontDebugBase* instanceBase_owner();
     private: static FontDebugBase* instanceBase;

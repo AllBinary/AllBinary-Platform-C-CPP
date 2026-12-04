@@ -12,7 +12,9 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABStack.h"
+#if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h")
 #include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

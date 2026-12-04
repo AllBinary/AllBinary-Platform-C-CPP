@@ -81,7 +81,7 @@ class NullAudioFormat;
         
 class NullClip
             : public virtual Object
-        , public virtual Clip {
+            , public virtual Clip {
 
     private: static NullJ2SEControl* NULL_CONTROL_owner();
     public: static NullJ2SEControl* NULL_CONTROL;
@@ -184,11 +184,11 @@ class NullClip
 #if __has_include(<javax/sound/sampled/SampledControl.h>)
 #include <javax/sound/sampled/SampledControl.h>
 #endif
-#if __has_include(<javax/sound/sampled/SampledControl/Type.h>)
-#include <javax/sound/sampled/SampledControl/Type.h>
+#if __has_include(<javax/sound/sampled/SampledControl.h>)
+#include <javax/sound/sampled/SampledControl.h>
 #endif
-#if __has_include(<javax/sound/sampled/DataLine/Info.h>)
-#include <javax/sound/sampled/DataLine/Info.h>
+#if __has_include(<javax/sound/sampled/DataLine.h>)
+#include <javax/sound/sampled/DataLine.h>
 #endif
 #if __has_include(<javax/sound/sampled/LineListener.h>)
 #include <javax/sound/sampled/LineListener.h>

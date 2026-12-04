@@ -4,8 +4,12 @@
 #include "org/allbinary/game/input/analog/AnalogLocationInputFactory.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/android/input/motion/AnalogControllerVisitor.h")
 #include "org/allbinary/android/input/motion/AnalogControllerVisitor.h"
+#endif
+#if __has_include("org/allbinary/android/input/motion/AnalogLocationInputProcessor.h")
 #include "org/allbinary/android/input/motion/AnalogLocationInputProcessor.h"
+#endif
 #if __has_include("org/allbinary/game/input/analog/AnalogLocationInputFactory.h")
 #include "org/allbinary/game/input/analog/AnalogLocationInputFactory.h"
 #endif

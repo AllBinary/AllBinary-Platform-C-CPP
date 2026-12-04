@@ -71,7 +71,7 @@ class BasicGeographicMap;
         
 class GeographicMapCellPositionBaseFactory
             : public virtual Object
-         {
+             {
 
 
             

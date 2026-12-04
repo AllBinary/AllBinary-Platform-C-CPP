@@ -9,7 +9,9 @@
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/weapon/SimpleWeaponLayer.h")
 #include "org/allbinary/game/layer/weapon/SimpleWeaponLayer.h"
+#endif
 #if __has_include("org/allbinary/game/layer/weapon/GameTickTimeDelayHelper.h")
 #include "org/allbinary/game/layer/weapon/GameTickTimeDelayHelper.h"
 #endif
@@ -40,6 +42,9 @@
 #if __has_include("org/allbinary/view/GameTickTimeDelayHelper.h")
 #include "org/allbinary/view/GameTickTimeDelayHelper.h"
 #endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
+#endif
 #if __has_include("org/allbinary/game/layer/weapon/CollidableBaseBehavior.h")
 #include "org/allbinary/game/layer/weapon/CollidableBaseBehavior.h"
 #endif
@@ -69,6 +74,9 @@
 #endif
 #if __has_include("org/allbinary/view/CollidableBaseBehavior.h")
 #include "org/allbinary/view/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
 #endif
 
 

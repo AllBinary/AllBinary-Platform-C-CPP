@@ -57,7 +57,7 @@
         
 class LifeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int16_t get() = 0;
 

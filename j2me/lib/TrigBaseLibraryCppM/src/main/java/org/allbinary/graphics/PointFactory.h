@@ -68,7 +68,7 @@ class GPoint;
         
 class PointFactory
             : public virtual Object
-         {
+             {
 
     private: static PointFactory* instance_owner();
     private: static PointFactory* instance;

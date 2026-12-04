@@ -62,7 +62,7 @@ class BasicArrayList;
         
 class GeographicMapCellPositionAreaInterface
             : public virtual Object
-         {
+             {
 
     public: virtual GeographicMapCellPosition* getNextSurroundingGeographicMapCellPosition() = 0;
 

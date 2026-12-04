@@ -5,8 +5,12 @@
 #include "org/allbinary/input/motion/gesture/observer/MotionGestureEvent.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#endif
 
 
 

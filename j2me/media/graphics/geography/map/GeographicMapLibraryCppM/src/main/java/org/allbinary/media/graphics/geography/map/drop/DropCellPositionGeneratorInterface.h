@@ -63,7 +63,7 @@ class GeographicMapCellPosition;
         
 class DropCellPositionGeneratorInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::string getName() = 0;
 

@@ -45,7 +45,7 @@
         
 class EclipseResource
             : public virtual Object
-         {
+             {
 
 
             

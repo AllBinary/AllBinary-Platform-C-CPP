@@ -65,7 +65,7 @@ class CommonSeps;
         
 class GPoint
             : public virtual Object
-         {
+             {
 
     public: static GPoint* getInstance(GPoint* point);
 

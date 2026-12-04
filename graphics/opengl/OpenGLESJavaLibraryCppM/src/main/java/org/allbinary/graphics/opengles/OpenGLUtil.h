@@ -79,7 +79,7 @@ class OpenGLLogUtil;
         
 class OpenGLUtil
             : public virtual Object
-         {
+             {
 
     private: static OpenGLUtil* instance_owner();
     private: static OpenGLUtil* instance;

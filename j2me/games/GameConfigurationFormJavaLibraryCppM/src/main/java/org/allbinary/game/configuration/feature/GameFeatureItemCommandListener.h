@@ -72,7 +72,7 @@ class CommonStrings;
         
 class GameFeatureItemCommandListener
             : public virtual Object
-        , public virtual ItemCommandListener {
+            , public virtual ItemCommandListener {
 
     /*protected*/ public: LogUtil* logUtil;
 

@@ -73,7 +73,7 @@ class TimeDelayHelper;
         
 class BaseGameStatistics
             : public virtual Object
-         {
+             {
 
     private: TimeDelayHelper* timeDelayHelper;
 

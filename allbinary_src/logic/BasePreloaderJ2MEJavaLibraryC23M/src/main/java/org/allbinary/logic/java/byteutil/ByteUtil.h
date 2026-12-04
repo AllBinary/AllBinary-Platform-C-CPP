@@ -25,6 +25,10 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ByteUtil ByteUtil;
 struct ByteUtil {
@@ -55,5 +59,13 @@ void ByteUtil_staticInit(void);
 void ByteUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_JAVA_BYTEUTIL_BYTEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_JAVA_BYTEUTIL_BYTEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_JAVA_BYTEUTIL_BYTEUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_JAVA_BYTEUTIL_BYTEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

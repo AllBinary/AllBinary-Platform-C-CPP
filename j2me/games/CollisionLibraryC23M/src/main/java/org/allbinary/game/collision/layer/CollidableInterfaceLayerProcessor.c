@@ -4,8 +4,12 @@
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/collision/layer/CollidableInterfaceLayerManager.h")
 #include "org/allbinary/game/collision/layer/CollidableInterfaceLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/collision/layer/AllBinaryCollisionManager.h")
 #include "org/allbinary/game/collision/layer/AllBinaryCollisionManager.h"
+#endif
 #if __has_include("org/allbinary/game/collision/layer/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/layer/CollidableBaseBehavior.h"
 #endif
@@ -23,6 +27,9 @@
 #endif
 #if __has_include("org/allbinary/layer/CollidableBaseBehavior.h")
 #include "org/allbinary/layer/CollidableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
+#include "org/allbinary/game/collision/CollidableBaseBehavior.h"
 #endif
 
 

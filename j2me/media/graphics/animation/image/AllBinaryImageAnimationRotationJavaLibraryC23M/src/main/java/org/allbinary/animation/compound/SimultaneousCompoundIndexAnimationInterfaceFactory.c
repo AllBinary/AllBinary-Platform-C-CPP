@@ -4,7 +4,9 @@
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
 #include "org/allbinary/animation/IndexedAnimation.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/compound/SimultaneousCompoundIndexAnimation.h")
 #include "org/allbinary/animation/compound/SimultaneousCompoundIndexAnimation.h"
+#endif
 #if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #endif

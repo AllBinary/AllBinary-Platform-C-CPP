@@ -61,7 +61,7 @@ class DestroyableBaseBehavior;
         
 class CombatBaseBehavior
             : public virtual Object
-         {
+             {
 
     private: static CombatBaseBehavior* NULL_COMBAT_BEHAVIOR_owner();
     public: static CombatBaseBehavior* NULL_COMBAT_BEHAVIOR;

@@ -70,7 +70,7 @@ class DamageableInterface;
         
 class DamageUtil
             : public virtual Object
-         {
+             {
 
     private: static DamageUtil* instance_owner();
     private: static DamageUtil* instance;

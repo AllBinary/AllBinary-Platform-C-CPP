@@ -48,10 +48,18 @@
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/displayable/canvas/MenuListener.h")
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/ImmediateCommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/ImmediateCommandFormInputProcessor.h"
+#endif
 #if __has_include("org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h")
 #include "org/allbinary/graphics/displayable/screen/ScreenRepaintProcessorFactory.h"
 #endif
@@ -210,6 +218,9 @@
 #endif
 #if __has_include("org/allbinary/util/PersistentInputMapping.h")
 #include "org/allbinary/util/PersistentInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
 #endif
 #if __has_include("org/allbinary/game/input/PlatformInputMappingFactory.h")
 #include "org/allbinary/game/input/PlatformInputMappingFactory.h"
@@ -451,6 +462,9 @@
 #if __has_include("org/allbinary/util/DownGameKeyEventHandlerBase.h")
 #include "org/allbinary/util/DownGameKeyEventHandlerBase.h"
 #endif
+#if __has_include("org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/DownGameKeyEventHandlerBase.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif
@@ -612,6 +626,9 @@
 #endif
 #if __has_include("org/allbinary/util/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/util/UpGameKeyEventHandlerBase.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
 #endif
 
 

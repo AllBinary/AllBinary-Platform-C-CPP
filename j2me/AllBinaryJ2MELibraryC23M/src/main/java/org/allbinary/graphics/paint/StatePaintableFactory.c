@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/paint/StatePaintableFactory.h"
+#if __has_include("org/allbinary/graphics/paint/StatePaintable.h")
 #include "org/allbinary/graphics/paint/StatePaintable.h"
+#endif
 
 
 static StatePaintable* StatePaintableFactory_instance;

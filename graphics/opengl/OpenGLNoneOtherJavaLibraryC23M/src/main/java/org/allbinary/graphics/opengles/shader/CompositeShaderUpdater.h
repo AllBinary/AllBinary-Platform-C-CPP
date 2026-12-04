@@ -31,7 +31,11 @@ typedef struct GL10 GL10;
 typedef struct NullUtil NullUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CommonSeps CommonSeps;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CompositeShaderUpdater CompositeShaderUpdater;
 struct CompositeShaderUpdater {
@@ -56,9 +60,18 @@ void CompositeShaderUpdater_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CompositeShaderUpdater_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_COMPOSITESHADERUPDATER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_COMPOSITESHADERUPDATER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_COMPOSITESHADERUPDATER_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/opengles/shader/ShaderUpdater.h"
+
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_COMPOSITESHADERUPDATER_H
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_COMPOSITESHADERUPDATER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

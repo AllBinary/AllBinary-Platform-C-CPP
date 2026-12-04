@@ -75,7 +75,7 @@ class BasicWeaponPartFactoryInterface;
         
 class BasicWeaponPartCircularPool
             : public virtual Object
-         {
+             {
 
     private: static BasicWeaponPartCircularPool* NULL_BASIC_WEAPON_PART_CIRCULAR_POOL_owner();
     public: static BasicWeaponPartCircularPool* NULL_BASIC_WEAPON_PART_CIRCULAR_POOL;

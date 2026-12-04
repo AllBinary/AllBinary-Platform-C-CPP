@@ -69,7 +69,7 @@ class GameStatisticsFactory;
         
 class SpecialMessageUtil
             : public virtual Object
-         {
+             {
 
     private: static SpecialMessageUtil* SINGLETON_owner();
     private: static SpecialMessageUtil* SINGLETON;

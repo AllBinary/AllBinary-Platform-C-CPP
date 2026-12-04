@@ -77,7 +77,7 @@ class KeyPressesAI;
         
 class KeyPressesAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

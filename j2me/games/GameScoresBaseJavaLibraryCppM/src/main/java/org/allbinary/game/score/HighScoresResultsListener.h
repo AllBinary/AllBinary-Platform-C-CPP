@@ -64,7 +64,7 @@ class HighScores;
         
 class HighScoresResultsListener
             : public virtual Object
-         {
+             {
 
     public: virtual void setHighScoresArray(std::vector<HighScores*> highScoresArrayP) = 0;
 

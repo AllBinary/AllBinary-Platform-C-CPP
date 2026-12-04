@@ -6,7 +6,9 @@
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/graphics/Anchor.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
+#if __has_include("org/allbinary/animation/image/ImageSegmentAnimation.h")
 #include "org/allbinary/animation/image/ImageSegmentAnimation.h"
+#endif
 
 
 

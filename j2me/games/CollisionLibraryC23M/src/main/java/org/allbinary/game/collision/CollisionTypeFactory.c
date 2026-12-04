@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/collision/CollisionTypeFactory.h"
+#if __has_include("org/allbinary/game/collision/CollisionType.h")
 #include "org/allbinary/game/collision/CollisionType.h"
+#endif
 
 
 static CollisionTypeFactory* CollisionTypeFactory_SINGLETON;

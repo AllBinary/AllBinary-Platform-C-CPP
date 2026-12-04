@@ -72,7 +72,7 @@ class TouchButtonInput;
         
 class BasicTouchInputFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

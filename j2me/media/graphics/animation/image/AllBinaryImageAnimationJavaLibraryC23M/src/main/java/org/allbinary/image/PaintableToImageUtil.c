@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#if __has_include("org/allbinary/image/GameFeatureImageCacheFactory.h")
 #include "org/allbinary/image/GameFeatureImageCacheFactory.h"
+#endif
 #if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"
 #endif
@@ -15,6 +17,9 @@
 #endif
 #if __has_include("org/allbinary/graphics/paint/ImageCache.h")
 #include "org/allbinary/graphics/paint/ImageCache.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
 #endif
 
 

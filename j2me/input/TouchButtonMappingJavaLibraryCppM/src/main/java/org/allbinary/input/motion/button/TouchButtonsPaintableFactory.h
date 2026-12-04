@@ -66,7 +66,7 @@ class TouchButtonsPaintable;
         
 class TouchButtonsPaintableFactory
             : public virtual Object
-         {
+             {
 
     public: static Paintable* getInstance(BasicColor* basicColor);
 

@@ -75,7 +75,7 @@ class GroupCommonFactory;
         
 class CompositeGroup
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

@@ -73,7 +73,7 @@ class GameGraphicsResourceUtil;
         
 class BasicGameResources
             : public virtual Object
-         {
+             {
 
     private: static StringMaker* stringBuffer_owner();
     /*protected*/ public: static StringMaker* stringBuffer;

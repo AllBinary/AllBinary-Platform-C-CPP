@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "javax/microedition/lcdui/ChoiceGroupImageFactory.h"
 #include "org/allbinary/MIDPUtil.h"
+#if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
+#endif
 
 
 static ChoiceGroupImageFactory* ChoiceGroupImageFactory_instance;

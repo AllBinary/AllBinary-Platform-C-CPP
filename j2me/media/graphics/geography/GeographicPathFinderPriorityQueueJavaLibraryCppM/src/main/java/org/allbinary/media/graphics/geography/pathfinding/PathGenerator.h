@@ -82,7 +82,7 @@ class MultipassState;
         
 class PathGenerator
             : public virtual Object
-        , public virtual PathGeneratorInterface {
+            , public virtual PathGeneratorInterface {
 
     private: static PathGenerator* SINGLETON_owner();
     private: static PathGenerator* SINGLETON;

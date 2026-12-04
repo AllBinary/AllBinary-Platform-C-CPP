@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/time/NoTimeDelayHelper.h"
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 
 
 NoTimeDelayHelper* NoTimeDelayHelper_SINGLETON;

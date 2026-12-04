@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ABRunnable ABRunnable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/thread/ABRunnable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullABRunnable NullABRunnable;
 struct NullABRunnable {
@@ -58,5 +62,14 @@ void NullABRunnable_staticInit(void);
 void NullABRunnable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_THREAD_NULLABRUNNABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_THREAD_NULLABRUNNABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_THREAD_NULLABRUNNABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/thread/ABRunnable.h"
+
+
+
+#endif // ORG_ALLBINARY_THREAD_NULLABRUNNABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

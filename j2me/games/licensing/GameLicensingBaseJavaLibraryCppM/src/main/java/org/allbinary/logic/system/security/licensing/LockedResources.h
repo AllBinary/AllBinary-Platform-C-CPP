@@ -59,7 +59,7 @@
         
 class LockedResources
             : public virtual Object
-         {
+             {
 
     private: static LockedResources* instance_owner();
     private: static LockedResources* instance;

@@ -31,8 +31,12 @@ typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct EnumerationUtil EnumerationUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Enumeration.h"
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LevelLayersFinder LevelLayersFinder;
 struct LevelLayersFinder {
@@ -51,6 +55,15 @@ void LevelLayersFinder_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LevelLayersFinder_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_LEVELLAYERSFINDER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_LEVELLAYERSFINDER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_LEVELLAYERSFINDER_H_AFTER_STRUCT
+
+#include "java/util/Enumeration.h"
+#include "java/lang/Integer.h"
+
 #if __has_include("org/allbinary/util/EnumerationUtil.h")
 #include "org/allbinary/util/EnumerationUtil.h"
 #endif
@@ -59,4 +72,5 @@ void LevelLayersFinder_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_LEVELLAYERSFINDER_H
+#endif // ORG_ALLBINARY_GAME_LAYER_LEVELLAYERSFINDER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

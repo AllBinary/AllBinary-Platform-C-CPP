@@ -62,7 +62,7 @@ class TextChangeListener;
         
 class TextInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setTextWithOnMeasure(std::string text, TextChangeListener* textChangeListener) = 0;
 

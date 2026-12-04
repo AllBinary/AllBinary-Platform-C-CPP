@@ -11,7 +11,9 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/paint/help/HelpPaintable.h")
 #include "org/allbinary/game/paint/help/HelpPaintable.h"
+#endif
 #if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
 #endif
@@ -56,6 +58,9 @@
 #endif
 #if __has_include("org/allbinary/util/InputToGameKeyMapping.h")
 #include "org/allbinary/util/InputToGameKeyMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"

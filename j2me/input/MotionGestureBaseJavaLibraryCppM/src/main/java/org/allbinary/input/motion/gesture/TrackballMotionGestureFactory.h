@@ -66,7 +66,7 @@ class MotionGestureInput;
         
 class TrackballMotionGestureFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

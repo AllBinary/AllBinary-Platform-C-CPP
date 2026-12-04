@@ -73,7 +73,7 @@ class CryptInterface;
         
 class BasicCryptUtil
             : public virtual Object
-         {
+             {
 
     private: static BasicCryptUtil* instance_owner();
     private: static BasicCryptUtil* instance;

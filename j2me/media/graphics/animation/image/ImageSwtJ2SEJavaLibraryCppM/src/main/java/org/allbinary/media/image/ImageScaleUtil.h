@@ -74,7 +74,7 @@ class ImageCopyUtil;
         
 class ImageScaleUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageScaleUtil* instance_owner();
     private: static ImageScaleUtil* instance;

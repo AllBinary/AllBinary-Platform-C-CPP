@@ -62,7 +62,7 @@ class JsType;
         
 class ABSystemWrapper
             : public virtual Object
-         {
+             {
 
     private: static ABSystemWrapper* instance_owner();
     private: static ABSystemWrapper* instance;

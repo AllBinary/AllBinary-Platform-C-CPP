@@ -69,7 +69,7 @@ class BasicGraphicsPipeline;
         
 class RandomRotationFactory
             : public virtual Object
-         {
+             {
 
     private: static RandomRotationFactory* instance_owner();
     private: static RandomRotationFactory* instance;

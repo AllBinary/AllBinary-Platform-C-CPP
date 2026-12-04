@@ -60,7 +60,7 @@ class Player;
         
 class SoundInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::string getResource() = 0;
 

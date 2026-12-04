@@ -6,8 +6,12 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/graphics/form/item/CustomTextBox.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/animation/text/TextInterface.h")
 #include "org/allbinary/animation/text/TextInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/text/TextChangeListener.h")
 #include "org/allbinary/animation/text/TextChangeListener.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif
@@ -41,65 +45,8 @@
 #if __has_include("org/allbinary/logic/string/ABTextFieldItem.h")
 #include "org/allbinary/logic/string/ABTextFieldItem.h"
 #endif
-#if __has_include("org/allbinary/animation/text/ABTextFieldItem.h")
-#include "org/allbinary/animation/text/ABTextFieldItem.h"
-#endif
-#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
-#include "javax/microedition/lcdui/ABTextFieldItem.h"
-#endif
-#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
-#include "javax/microedition/lcdui/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
-#include "org/allbinary/animation/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
-#include "org/allbinary/animation/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/ABTextFieldItem.h")
-#include "org/allbinary/game/input/event/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/ABTextFieldItem.h")
-#include "org/allbinary/graphics/color/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/ABTextFieldItem.h")
-#include "org/allbinary/graphics/font/ABTextFieldItem.h"
-#endif
 #if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
 #include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/logic/string/ABTextFieldItem.h")
-#include "org/allbinary/logic/string/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/animation/text/ABTextFieldItem.h")
-#include "org/allbinary/animation/text/ABTextFieldItem.h"
-#endif
-#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
-#include "javax/microedition/lcdui/ABTextFieldItem.h"
-#endif
-#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
-#include "javax/microedition/lcdui/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
-#include "org/allbinary/animation/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
-#include "org/allbinary/animation/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/game/input/event/ABTextFieldItem.h")
-#include "org/allbinary/game/input/event/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/ABTextFieldItem.h")
-#include "org/allbinary/graphics/color/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/graphics/font/ABTextFieldItem.h")
-#include "org/allbinary/graphics/font/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
-#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
-#endif
-#if __has_include("org/allbinary/logic/string/ABTextFieldItem.h")
-#include "org/allbinary/logic/string/ABTextFieldItem.h"
 #endif
 #if __has_include("org/allbinary/animation/text/ABTextFieldItem.h")
 #include "org/allbinary/animation/text/ABTextFieldItem.h"
@@ -131,6 +78,9 @@
 #if __has_include("org/allbinary/logic/string/ABTextFieldItem.h")
 #include "org/allbinary/logic/string/ABTextFieldItem.h"
 #endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
 #if __has_include("org/allbinary/animation/text/ABTextFieldItem.h")
 #include "org/allbinary/animation/text/ABTextFieldItem.h"
 #endif
@@ -160,6 +110,75 @@
 #endif
 #if __has_include("org/allbinary/logic/string/ABTextFieldItem.h")
 #include "org/allbinary/logic/string/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/animation/text/ABTextFieldItem.h")
+#include "org/allbinary/animation/text/ABTextFieldItem.h"
+#endif
+#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
+#include "javax/microedition/lcdui/ABTextFieldItem.h"
+#endif
+#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
+#include "javax/microedition/lcdui/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
+#include "org/allbinary/animation/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
+#include "org/allbinary/animation/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/ABTextFieldItem.h")
+#include "org/allbinary/game/input/event/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/ABTextFieldItem.h")
+#include "org/allbinary/graphics/color/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/ABTextFieldItem.h")
+#include "org/allbinary/graphics/font/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ABTextFieldItem.h")
+#include "org/allbinary/logic/string/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/animation/text/ABTextFieldItem.h")
+#include "org/allbinary/animation/text/ABTextFieldItem.h"
+#endif
+#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
+#include "javax/microedition/lcdui/ABTextFieldItem.h"
+#endif
+#if __has_include("javax/microedition/lcdui/ABTextFieldItem.h")
+#include "javax/microedition/lcdui/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
+#include "org/allbinary/animation/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/animation/ABTextFieldItem.h")
+#include "org/allbinary/animation/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/ABTextFieldItem.h")
+#include "org/allbinary/game/input/event/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/ABTextFieldItem.h")
+#include "org/allbinary/graphics/color/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/ABTextFieldItem.h")
+#include "org/allbinary/graphics/font/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/logic/string/ABTextFieldItem.h")
+#include "org/allbinary/logic/string/ABTextFieldItem.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/item/ABTextFieldItem.h")
+#include "org/allbinary/graphics/form/item/ABTextFieldItem.h"
 #endif
 
 

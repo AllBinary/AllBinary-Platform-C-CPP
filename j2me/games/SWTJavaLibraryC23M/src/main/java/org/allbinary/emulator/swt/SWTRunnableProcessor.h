@@ -26,8 +26,12 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct SWTProcessor SWTProcessor;
-typedef struct Display Display;
+typedef struct EclipseDisplay EclipseDisplay;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/emulator/swt/SWTProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SWTRunnableProcessor SWTRunnableProcessor;
 struct SWTRunnableProcessor {
@@ -41,7 +45,7 @@ SWTRunnableProcessor* SWTRunnableProcessor_getInstance(void);
 
 void SWTRunnableProcessor_init(SWTRunnableProcessor* this);
 
-void SWTRunnableProcessor_process(SWTRunnableProcessor* this, Display* display);
+void SWTRunnableProcessor_process(SWTRunnableProcessor* this, EclipseDisplay* display);
 #define SWTRunnableProcessor_new0 SWTRunnableProcessor_new
 #define SWTRunnableProcessor_init0 SWTRunnableProcessor_init
 // Runs the Java static initialization of the class once. Reads of its static fields call it first.
@@ -50,5 +54,14 @@ void SWTRunnableProcessor_staticInit(void);
 void SWTRunnableProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_EMULATOR_SWT_SWTRUNNABLEPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_EMULATOR_SWT_SWTRUNNABLEPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_EMULATOR_SWT_SWTRUNNABLEPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/emulator/swt/SWTProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_EMULATOR_SWT_SWTRUNNABLEPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -61,7 +61,7 @@ class UpGameKeyEventHandler;
         
 class GameEventHandlerUtil
             : public virtual Object
-         {
+             {
 
     public: static void removeAllListeners();
 

@@ -59,7 +59,7 @@
         
 class BasicTopViewGeographicMapStrings
             : public virtual Object
-         {
+             {
 
     private: static BasicTopViewGeographicMapStrings* instance_owner();
     private: static BasicTopViewGeographicMapStrings* instance;

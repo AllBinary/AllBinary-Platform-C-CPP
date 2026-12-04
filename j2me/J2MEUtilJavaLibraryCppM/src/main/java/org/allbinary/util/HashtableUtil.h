@@ -83,7 +83,7 @@ class BasicArrayList;
         
 class HashtableUtil
             : public virtual Object
-         {
+             {
 
     private: static HashtableUtil* instance_owner();
     private: static HashtableUtil* instance;

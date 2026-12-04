@@ -88,7 +88,7 @@ class GameFeatureUtil;
         
 class GameFeatureItemStateListener
             : public virtual Object
-        , public virtual ItemStateListener {
+            , public virtual ItemStateListener {
 
     private: static BasicArrayList* toggleList;
 

@@ -61,7 +61,7 @@ class CommonStrings;
         
 class CompleteMotionGestureInputToGameMotionGestureInput
             : public virtual Object
-         {
+             {
 
     private: static CompleteMotionGestureInputToGameMotionGestureInput* instance_owner();
     private: static CompleteMotionGestureInputToGameMotionGestureInput* instance;

@@ -43,9 +43,13 @@ typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct StdUtil StdUtil;
 typedef struct ABStack ABStack;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/Canvas.h"
 #include "org/allbinary/graphics/displayable/command/MyCommandInterface.h"
 #include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MyCanvas MyCanvas;
 struct MyCanvas {
@@ -237,6 +241,16 @@ void MyCanvas_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MyCanvas_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_MYCANVAS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_MYCANVAS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_MYCANVAS_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/Canvas.h"
+#include "org/allbinary/graphics/displayable/command/MyCommandInterface.h"
+#include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+
 #if __has_include("javax/microedition/lcdui/CommandListener.h")
 #include "javax/microedition/lcdui/CommandListener.h"
 #endif
@@ -272,4 +286,5 @@ void MyCanvas_register(void);
 #include "org/allbinary/util/ABStack.h"
 #endif
 
-#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_MYCANVAS_H
+#endif // ORG_ALLBINARY_GRAPHICS_DISPLAYABLE_MYCANVAS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

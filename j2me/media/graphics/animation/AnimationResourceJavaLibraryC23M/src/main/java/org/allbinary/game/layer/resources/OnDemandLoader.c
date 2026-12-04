@@ -10,8 +10,12 @@
 #include "org/allbinary/logic/communication/log/PreLogUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/layer/resources/OnDemandResourcesFactory.h")
 #include "org/allbinary/game/layer/resources/OnDemandResourcesFactory.h"
+#endif
+#if __has_include("org/allbinary/game/layer/resources/OnDemandResources.h")
 #include "org/allbinary/game/layer/resources/OnDemandResources.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif

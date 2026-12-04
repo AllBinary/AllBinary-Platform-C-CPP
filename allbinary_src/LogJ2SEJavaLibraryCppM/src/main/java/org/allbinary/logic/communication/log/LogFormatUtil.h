@@ -68,7 +68,7 @@ class TimeStampUtil;
         //ActualPlatform
 /*actual*/ class LogFormatUtil
             : public virtual Object
-         {
+             {
 
     private: static LogFormatUtil* instance_owner();
     private: static LogFormatUtil* instance;

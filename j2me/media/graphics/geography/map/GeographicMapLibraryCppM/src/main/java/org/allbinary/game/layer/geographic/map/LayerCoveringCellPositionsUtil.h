@@ -66,7 +66,7 @@ class GeographicMapCellPosition;
         
 class LayerCoveringCellPositionsUtil
             : public virtual Object
-         {
+             {
 
     private: static LayerCoveringCellPositionsUtil* instance_owner();
     private: static LayerCoveringCellPositionsUtil* instance;

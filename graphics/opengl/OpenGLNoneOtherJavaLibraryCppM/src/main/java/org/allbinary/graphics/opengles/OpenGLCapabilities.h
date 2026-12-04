@@ -60,7 +60,7 @@ class StringUtil;
         
 class OpenGLCapabilities
             : public virtual Object
-         {
+             {
 
     private: static OpenGLCapabilities* instance_owner();
     private: static OpenGLCapabilities* instance;

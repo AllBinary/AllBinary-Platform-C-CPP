@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct ShakeAnimationListener ShakeAnimationListener;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/transition/shake/ShakeAnimationListener.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NoShakeAnimationListener NoShakeAnimationListener;
 struct NoShakeAnimationListener {
@@ -58,5 +62,14 @@ void NoShakeAnimationListener_staticInit(void);
 void NoShakeAnimationListener_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_NOSHAKEANIMATIONLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_NOSHAKEANIMATIONLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_NOSHAKEANIMATIONLISTENER_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/transition/shake/ShakeAnimationListener.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_TRANSITION_SHAKE_NOSHAKEANIMATIONLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

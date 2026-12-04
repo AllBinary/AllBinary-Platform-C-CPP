@@ -32,7 +32,11 @@ typedef struct AnimationBehavior AnimationBehavior;
 typedef struct IndexedAnimation IndexedAnimation;
 typedef struct Anchor Anchor;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageAnimation ImageAnimation;
 struct ImageAnimation {
@@ -58,7 +62,7 @@ int32_t ImageAnimation_getFrame(ImageAnimation* this);
 
 int32_t ImageAnimation_getSize(ImageAnimation* this);
 
-void ImageAnimation_setSequence(ImageAnimation* this, int32_t* sequence);
+void (ImageAnimation_setSequence)(ImageAnimation* this, int32_t* sequence);
 
 int32_t* ImageAnimation_getSequence(ImageAnimation* this);
 
@@ -69,6 +73,7 @@ Image* ImageAnimation_getImage(ImageAnimation* this);
 void ImageAnimation_close(ImageAnimation* this);
 
 void ImageAnimation_finalize(ImageAnimation* this);
+#define ImageAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (ImageAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define ImageAnimation_new2 ImageAnimation_new
 #define ImageAnimation_init2 ImageAnimation_init
 #ifndef ImageAnimation_getAnimationBehavior
@@ -145,12 +150,21 @@ void ImageAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageAnimation_register(void);
 
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimation.h"
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

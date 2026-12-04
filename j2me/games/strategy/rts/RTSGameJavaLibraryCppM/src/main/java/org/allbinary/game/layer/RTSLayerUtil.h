@@ -94,7 +94,7 @@ class AllBinaryGameLayerManager;
         
 class RTSLayerUtil
             : public virtual Object
-         {
+             {
 
     private: static RTSLayerUtil* instance_owner();
     private: static RTSLayerUtil* instance;

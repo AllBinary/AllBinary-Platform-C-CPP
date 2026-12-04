@@ -161,6 +161,14 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- session 7: javax/microedition/media/Player.h (org.allbinary.media.audio.BasicPlayer of a dependency): transitive in Java, optional C++ dependencies are not (RTSGame precedent) -->
+        <dependency>
+            <groupId>org.microemu</groupId>
+            <artifactId>microemu-jsr-135-no-javaxCpp</artifactId>
+            <version>3.0.0-SNAPSHOT</version>
+            <optional>true</optional>
+        </dependency>
+
 <!--
         <dependency>
             <groupId>org.microemu</groupId>

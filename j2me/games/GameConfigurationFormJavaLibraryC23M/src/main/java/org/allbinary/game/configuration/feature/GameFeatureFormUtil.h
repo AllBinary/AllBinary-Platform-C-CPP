@@ -41,6 +41,10 @@ typedef struct StringUtil StringUtil;
 typedef struct ABHashtable ABHashtable;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct HashtableUtil HashtableUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameFeatureFormUtil GameFeatureFormUtil;
 struct GameFeatureFormUtil {
@@ -64,6 +68,13 @@ void GameFeatureFormUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void GameFeatureFormUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATUREFORMUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATUREFORMUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATUREFORMUTIL_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/MIDPUtil.h")
 #include "org/allbinary/MIDPUtil.h"
 #endif
@@ -75,4 +86,5 @@ void GameFeatureFormUtil_register(void);
 #include "javax/microedition/lcdui/ChoiceGroup.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATUREFORMUTIL_H
+#endif // ORG_ALLBINARY_GAME_CONFIGURATION_FEATURE_GAMEFEATUREFORMUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

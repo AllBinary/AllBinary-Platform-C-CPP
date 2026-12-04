@@ -1,13 +1,20 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/combat/destroy/DestroyableSimpleBehavior.h"
 #include "org/allbinary/game/layer/CollidableCompositeLayer.h"
+#if __has_include("org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h")
 #include "org/allbinary/game/combat/destroy/DestroyableBaseBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h")
 #include "org/allbinary/game/combat/destroy/DestroyedLayerProcessor.h"
+#endif
 #if __has_include("org/allbinary/game/combat/destroy/BasicLayerProcessor.h")
 #include "org/allbinary/game/combat/destroy/BasicLayerProcessor.h"
 #endif
 #if __has_include("org/allbinary/game/layer/BasicLayerProcessor.h")
 #include "org/allbinary/game/layer/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
+#include "org/allbinary/layer/BasicLayerProcessor.h"
 #endif
 
 

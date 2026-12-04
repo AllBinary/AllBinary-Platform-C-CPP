@@ -64,7 +64,7 @@ class AllBinaryLayer;
         
 class LayerInterfaceVisitor
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

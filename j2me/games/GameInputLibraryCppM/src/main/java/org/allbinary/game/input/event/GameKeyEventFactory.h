@@ -73,7 +73,7 @@ class GameKeyEvent;
         
 class GameKeyEventFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

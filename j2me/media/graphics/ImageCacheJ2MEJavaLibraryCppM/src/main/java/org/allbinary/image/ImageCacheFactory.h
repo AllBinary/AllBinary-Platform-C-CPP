@@ -64,7 +64,7 @@ class ImageCache;
         
 class ImageCacheFactory
             : public virtual Object
-         {
+             {
 
     private: static ImageCache* IMAGE_CACHE_owner();
     private: static ImageCache* IMAGE_CACHE;

@@ -29,6 +29,10 @@ typedef struct GameKeyFactory GameKeyFactory;
 typedef struct GameKey GameKey;
 typedef struct InputFactory InputFactory;
 typedef struct Input Input;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct J2MEKeyFactory J2MEKeyFactory;
 struct J2MEKeyFactory {
@@ -66,9 +70,17 @@ void J2MEKeyFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void J2MEKeyFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_J2MEKEYFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_J2MEKEYFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_J2MEKEYFACTORY_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/game/input/GameKeyFactory.h")
 #include "org/allbinary/game/input/GameKeyFactory.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INPUT_J2MEKEYFACTORY_H
+#endif // ORG_ALLBINARY_GAME_INPUT_J2MEKEYFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

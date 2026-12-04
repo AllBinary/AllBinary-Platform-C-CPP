@@ -61,7 +61,7 @@
         
 class VectorInfo
             : public virtual Object
-         {
+             {
 
     private: int32_t width;
 

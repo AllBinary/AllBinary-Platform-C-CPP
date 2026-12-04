@@ -29,6 +29,10 @@ typedef struct ClientInformation ClientInformation;
 typedef struct LogUtil LogUtil;
 typedef struct StringUtil StringUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ClientInformationFactory ClientInformationFactory;
 struct ClientInformationFactory {
@@ -46,5 +50,13 @@ void ClientInformationFactory_staticInit(void);
 void ClientInformationFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATIONFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_CLIENTINFORMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

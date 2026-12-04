@@ -2,7 +2,9 @@
 #include "org/allbinary/view/NullEmulatorView.h"
 #include "javax/microedition/lcdui/Displayable.h"
 #include "javax/microedition/midlet/MIDlet.h"
+#if __has_include("org/allbinary/view/EmulatorViewInterface.h")
 #include "org/allbinary/view/EmulatorViewInterface.h"
+#endif
 
 
 NullEmulatorView* NullEmulatorView_NULL_EMULATOR_VIEW;

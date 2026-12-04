@@ -64,7 +64,7 @@ class GameInfo;
         
 class GameInfoCopyFactory
             : public virtual Object
-         {
+             {
 
     public: static GameInfo* getInstanceMaxLevel(GameInfo* gameInfo, int32_t maxLevel);
 

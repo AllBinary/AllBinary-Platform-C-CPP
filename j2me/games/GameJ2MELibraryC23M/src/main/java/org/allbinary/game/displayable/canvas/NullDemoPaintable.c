@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/displayable/canvas/NullDemoPaintable.h"
+#if __has_include("org/allbinary/game/displayable/canvas/DemoPaintableInterface.h")
 #include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+#endif
 
 
 NullDemoPaintable* NullDemoPaintable_NULL_DEMO_PAINTABLE;

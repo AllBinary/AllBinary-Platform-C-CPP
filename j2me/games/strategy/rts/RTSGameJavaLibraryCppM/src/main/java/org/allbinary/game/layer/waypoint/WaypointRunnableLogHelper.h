@@ -60,7 +60,7 @@ class PathFindingLayerInterface;
         
 class WaypointRunnableLogHelper
             : public virtual Object
-         {
+             {
 
     private: static WaypointRunnableLogHelper* instance_owner();
     private: static WaypointRunnableLogHelper* instance;

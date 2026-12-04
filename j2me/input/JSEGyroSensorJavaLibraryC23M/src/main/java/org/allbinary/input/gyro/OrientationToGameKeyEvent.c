@@ -3,8 +3,12 @@
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/game/configuration/feature/SensorFeatureFactory.h"
 #include "org/allbinary/logic/math/Orientation.h"
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/NoGyroSensor.h")
 #include "org/allbinary/input/gyro/NoGyroSensor.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/feature/Features.h")
 #include "org/allbinary/game/configuration/feature/Features.h"
 #endif

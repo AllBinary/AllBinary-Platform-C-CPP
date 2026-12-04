@@ -63,7 +63,7 @@ class CommonStrings;
         
 class ShaderUpdater
             : public virtual Object
-         {
+             {
 
     private: static ShaderUpdater* instance_owner();
     private: static ShaderUpdater* instance;

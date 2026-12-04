@@ -59,7 +59,7 @@
         
 class UpdateInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

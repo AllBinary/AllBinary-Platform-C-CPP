@@ -62,7 +62,7 @@
         
 class OpenGLImageSpecificFactory
             : public virtual Object
-         {
+             {
 
     private: static OpenGLImageSpecificFactory* instance_owner();
     private: static OpenGLImageSpecificFactory* instance;

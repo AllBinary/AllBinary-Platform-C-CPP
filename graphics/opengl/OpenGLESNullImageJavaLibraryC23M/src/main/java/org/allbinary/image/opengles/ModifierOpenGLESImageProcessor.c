@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/image/opengles/ModifierOpenGLESImageProcessor.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageProcessor.h")
 #include "org/allbinary/image/opengles/OpenGLESImageProcessor.h"
+#endif
 
 
 static ModifierOpenGLESImageProcessor* ModifierOpenGLESImageProcessor_instanceC;

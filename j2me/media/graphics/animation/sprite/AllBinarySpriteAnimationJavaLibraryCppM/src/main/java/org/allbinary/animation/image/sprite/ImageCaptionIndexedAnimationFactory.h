@@ -81,7 +81,7 @@ class SpriteIndexedAnimation;
         
 class ImageCaptionIndexedAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
     /*protected*/ public: AnimationFactoryImageScaleUtil* animationFactoryImageScaleUtil;
 

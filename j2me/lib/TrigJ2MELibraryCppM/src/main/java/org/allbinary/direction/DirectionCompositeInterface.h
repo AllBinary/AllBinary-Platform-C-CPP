@@ -62,7 +62,7 @@ class Direction;
         
 class DirectionCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Direction* getDirection() = 0;
 

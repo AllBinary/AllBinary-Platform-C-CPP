@@ -88,7 +88,7 @@ class GameFeatureChoiceGroups;
         
 class GameFeatureUtil
             : public virtual Object
-         {
+             {
 
     private: static GameFeatureUtil* instance_owner();
     private: static GameFeatureUtil* instance;

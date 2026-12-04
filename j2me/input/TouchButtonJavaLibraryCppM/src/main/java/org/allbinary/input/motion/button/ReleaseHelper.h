@@ -72,7 +72,7 @@ class TouchButtonInput;
         
 class ReleaseHelper
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: TouchButtonRecognizer* touchButtonRecognizer;
 

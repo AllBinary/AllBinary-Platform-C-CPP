@@ -2,9 +2,15 @@
 #include "org/allbinary/business/advertisement/GameAdStateFactory.h"
 #include "org/allbinary/game/GameAdState.h"
 #include "org/allbinary/logic/system/SoftwareInformation.h"
+#if __has_include("org/allbinary/business/advertisement/GameAdStateFactoryInterface.h")
 #include "org/allbinary/business/advertisement/GameAdStateFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/AppNameLicensingAdConfiguration.h")
 #include "org/allbinary/business/advertisement/AppNameLicensingAdConfiguration.h"
+#endif
+#if __has_include("org/allbinary/business/advertisement/GameAdStateBase.h")
 #include "org/allbinary/business/advertisement/GameAdStateBase.h"
+#endif
 
 
 static GameAdStateFactory* GameAdStateFactory_instance;

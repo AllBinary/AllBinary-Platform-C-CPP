@@ -70,7 +70,7 @@ class GyroSensorFactory;
         
 class SensorGameUpdateProcessor
             : public virtual Object
-         {
+             {
 
 
             

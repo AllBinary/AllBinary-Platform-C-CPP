@@ -60,7 +60,7 @@ class BasicArrayList;
         
 class LayerPlacementInterfaceBasicArrayListFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual BasicArrayList* getInstance() = 0;
 

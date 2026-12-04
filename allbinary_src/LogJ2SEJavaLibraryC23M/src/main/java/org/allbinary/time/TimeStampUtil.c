@@ -52,6 +52,6 @@ TimeStampUtil* TimeStampUtil_new(void) {
 const char* TimeStampUtil_getAsString(TimeStampUtil* this) {
         Calendar* calendar = Calendar_getInstance();
         Date* date = Calendar_getTime(calendar);
-        return SimpleDateFormat_format(this->simpleDataFormat, date);
+        return DateFormat_format((void*) this->simpleDataFormat, date);
 }
 

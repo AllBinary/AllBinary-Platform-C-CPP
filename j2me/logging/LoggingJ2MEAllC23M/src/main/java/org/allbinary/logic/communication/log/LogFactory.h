@@ -28,6 +28,10 @@
 typedef struct Log Log;
 typedef struct NullUtil NullUtil;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //ActualPlatform
 typedef struct LogFactory LogFactory;
@@ -52,5 +56,13 @@ void LogFactory_staticInit(void);
 void LogFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_COMMUNICATION_LOG_LOGFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

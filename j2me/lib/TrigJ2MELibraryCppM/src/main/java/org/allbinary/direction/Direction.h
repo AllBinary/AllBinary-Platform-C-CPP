@@ -62,7 +62,7 @@ class StringMaker;
         
 class Direction
             : public virtual Object
-         {
+             {
 
     private: static std::vector<Direction*> directionArray;
 

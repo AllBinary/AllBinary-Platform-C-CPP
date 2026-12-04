@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/init/GameInitializationInterfaceFactoryInterface.h"
+#if __has_include("org/allbinary/game/init/GameInitializationInterface.h")
 #include "org/allbinary/game/init/GameInitializationInterface.h"
+#endif
 
 
 

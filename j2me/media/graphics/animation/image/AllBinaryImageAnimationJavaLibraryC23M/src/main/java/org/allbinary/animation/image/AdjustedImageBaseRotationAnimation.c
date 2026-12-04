@@ -4,7 +4,9 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/math/AngleInfo.h"
+#if __has_include("org/allbinary/animation/image/ImageBaseRotationAnimation.h")
 #include "org/allbinary/animation/image/ImageBaseRotationAnimation.h"
+#endif
 
 
 

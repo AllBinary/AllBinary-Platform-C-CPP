@@ -66,7 +66,7 @@ class TouchButtonInput;
         
 class CurrentlyPressedTouchButtonSingleton
             : public virtual Object
-         {
+             {
 
     private: static CurrentlyPressedTouchButtonSingleton* instance_owner();
     private: static CurrentlyPressedTouchButtonSingleton* instance;

@@ -67,7 +67,7 @@ class ScreenRepaintProcessor;
         
 class ScreenRepaintProcessorFactory
             : public virtual Object
-         {
+             {
 
     private: static ScreenRepaintProcessorFactory* instance_owner();
     private: static ScreenRepaintProcessorFactory* instance;

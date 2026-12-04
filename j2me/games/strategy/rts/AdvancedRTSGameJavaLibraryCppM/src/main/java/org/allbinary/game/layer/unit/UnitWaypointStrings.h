@@ -60,7 +60,7 @@ class CommonLabels;
         
 class UnitWaypointStrings
             : public virtual Object
-         {
+             {
 
     private: static UnitWaypointStrings* instance_owner();
     private: static UnitWaypointStrings* instance;

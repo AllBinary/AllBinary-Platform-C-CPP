@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/util/EnumerationUtil.h"
+#if __has_include("org/allbinary/util/BasicArrayListD.h")
 #include "org/allbinary/util/BasicArrayListD.h"
+#endif
+#if __has_include("org/allbinary/util/BasicArrayList.h")
 #include "org/allbinary/util/BasicArrayList.h"
+#endif
 
 
 static EnumerationUtil* EnumerationUtil_instance;

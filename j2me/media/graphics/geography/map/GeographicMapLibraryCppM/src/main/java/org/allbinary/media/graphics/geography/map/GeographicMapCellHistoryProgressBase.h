@@ -61,7 +61,7 @@
         
 class GeographicMapCellHistoryProgressBase
             : public virtual Object
-         {
+             {
 
     private: static GeographicMapCellHistoryProgressBase* instance_owner();
     private: static GeographicMapCellHistoryProgressBase* instance;

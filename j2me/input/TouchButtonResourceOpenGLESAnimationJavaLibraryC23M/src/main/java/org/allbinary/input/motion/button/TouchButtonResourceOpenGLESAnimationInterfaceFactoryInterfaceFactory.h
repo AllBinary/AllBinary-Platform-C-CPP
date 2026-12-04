@@ -29,7 +29,11 @@ typedef struct TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory Touc
 typedef struct Features Features;
 typedef struct OpenGLFeatureFactory OpenGLFeatureFactory;
 typedef struct OpenGLImageCacheFactory OpenGLImageCacheFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory;
 struct TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory {
@@ -106,5 +110,14 @@ void TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_static
 void TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONRESOURCEOPENGLESANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONRESOURCEOPENGLESANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONRESOURCEOPENGLESANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/input/motion/button/TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONRESOURCEOPENGLESANIMATIONINTERFACEFACTORYINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

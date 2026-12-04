@@ -74,7 +74,7 @@ class FeaturedResourceRelativeRelationshipFactory;
         
 class FeatureResourceInitializationUtil
             : public virtual Object
-         {
+             {
 
     private: static FeatureResourceInitializationUtil* instance_owner();
     private: static FeatureResourceInitializationUtil* instance;

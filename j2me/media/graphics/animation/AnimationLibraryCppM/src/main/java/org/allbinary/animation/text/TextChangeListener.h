@@ -59,7 +59,7 @@
         
 class TextChangeListener
             : public virtual Object
-         {
+             {
 
     private: static TextChangeListener* instance_owner();
     private: static TextChangeListener* instance;

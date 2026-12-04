@@ -59,7 +59,7 @@
         
 class BasicHudFactory
             : public virtual Object
-         {
+             {
 
     private: static BasicHudFactory* instance_owner();
     private: static BasicHudFactory* instance;

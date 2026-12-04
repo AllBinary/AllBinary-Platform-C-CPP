@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/event/handler/BasicCompositeEventHandlerInterface.h"
+#if __has_include("org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h")
 #include "org/allbinary/logic/util/event/handler/BasicEventHandlerInterface.h"
+#endif
 
 
 

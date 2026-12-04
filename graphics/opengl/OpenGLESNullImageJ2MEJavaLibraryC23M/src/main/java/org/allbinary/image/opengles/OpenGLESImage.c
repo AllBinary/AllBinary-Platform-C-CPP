@@ -10,8 +10,12 @@
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h")
 #include "org/allbinary/image/opengles/OpenGLSurfaceChangedInterface.h"
+#endif
+#if __has_include("org/allbinary/image/opengles/OpenGLESImageProperties.h")
 #include "org/allbinary/image/opengles/OpenGLESImageProperties.h"
+#endif
 
 
 OpenGLESImage* OpenGLESImage_NULL_OPENGL_IMAGE;

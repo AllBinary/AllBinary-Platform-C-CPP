@@ -35,6 +35,10 @@ typedef struct GL10 GL10;
 typedef struct NullOpenGLProcessorFactory NullOpenGLProcessorFactory;
 typedef struct OpenGLProcessor OpenGLProcessor;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ShaderComposite ShaderComposite;
 struct ShaderComposite {
@@ -76,6 +80,13 @@ void ShaderComposite_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ShaderComposite_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/graphics/opengles/OpenGLProcessor.h")
 #include "org/allbinary/graphics/opengles/OpenGLProcessor.h"
 #endif
@@ -96,4 +107,5 @@ void ShaderComposite_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_SHADER_SHADERCOMPOSITE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

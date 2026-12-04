@@ -92,7 +92,7 @@ PlatformInputMappingFactory* PlatformInputMappingFactory::instance = PlatformInp
 
         try {
             
-                        if(this->inputToGameKeyMapping == PersistentInputMapping::getNullInstance())
+                        if((dynamic_cast<const void*>(this->inputToGameKeyMapping) == dynamic_cast<const void*>(PersistentInputMapping::getNullInstance())))
                         
                                     {
                                     this->inputToGameKeyMapping= new NormalJ2MEGameInputMapping();

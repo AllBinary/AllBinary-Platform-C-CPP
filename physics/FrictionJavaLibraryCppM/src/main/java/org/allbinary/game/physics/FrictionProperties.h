@@ -62,7 +62,7 @@ class VelocityProperties;
         
 class FrictionProperties
             : public virtual Object
-         {
+             {
 
 public: FrictionProperties();
 

@@ -65,7 +65,7 @@ class LockableFeature;
         
 class InApplicationPurchaseFactory
             : public virtual Object
-         {
+             {
 
     private: static InApplicationPurchaseFactory* instance_owner();
     private: static InApplicationPurchaseFactory* instance;

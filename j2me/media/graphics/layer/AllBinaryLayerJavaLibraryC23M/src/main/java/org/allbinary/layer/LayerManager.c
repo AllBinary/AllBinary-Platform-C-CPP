@@ -8,9 +8,15 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/logic/ABSystemWrapper.h"
+#if __has_include("org/allbinary/layer/LayerManagerLoggingBase.h")
 #include "org/allbinary/layer/LayerManagerLoggingBase.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
+#if __has_include("org/allbinary/layer/Layer.h")
 #include "org/allbinary/layer/Layer.h"
+#endif
 
 
 

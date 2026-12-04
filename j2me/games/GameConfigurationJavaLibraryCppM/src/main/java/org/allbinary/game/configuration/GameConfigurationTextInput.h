@@ -63,7 +63,7 @@ template<typename T1, typename T2> class ABHashtable;
         
 class GameConfigurationTextInput
             : public virtual Object
-         {
+             {
 
     private: static ABHashtable<Object*, Object*>* hashtable;
 

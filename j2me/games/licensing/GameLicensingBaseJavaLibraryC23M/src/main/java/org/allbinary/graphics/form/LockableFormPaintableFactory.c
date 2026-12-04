@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/form/LockableFormPaintableFactory.h"
+#if __has_include("org/allbinary/graphics/form/ItemPaintableFactory.h")
 #include "org/allbinary/graphics/form/ItemPaintableFactory.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/LockablePaintable.h")
 #include "org/allbinary/graphics/form/LockablePaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
 #include "org/allbinary/graphics/form/ItemPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/form/PaintableForm.h")
 #include "org/allbinary/graphics/form/PaintableForm.h"
+#endif
 
 
 

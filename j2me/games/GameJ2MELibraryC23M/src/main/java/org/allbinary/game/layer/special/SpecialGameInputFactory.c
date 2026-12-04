@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/special/SpecialGameInputFactory.h"
+#if __has_include("org/allbinary/game/layer/special/SpecialGameInput.h")
 #include "org/allbinary/game/layer/special/SpecialGameInput.h"
+#endif
 
 
 SpecialGameInput* SpecialGameInputFactory_NO_SPECIAL_GAME_INPUT;

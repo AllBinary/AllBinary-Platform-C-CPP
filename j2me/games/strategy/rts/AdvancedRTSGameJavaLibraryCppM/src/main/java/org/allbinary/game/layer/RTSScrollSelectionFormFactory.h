@@ -73,7 +73,7 @@ class TouchButtonLocationHelper;
         
 class RTSScrollSelectionFormFactory
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

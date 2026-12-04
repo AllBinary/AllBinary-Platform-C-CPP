@@ -2,8 +2,12 @@
 #include "org/allbinary/ai/ArtificialIntelligenceLayerProcessor.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceLayerManager.h")
 #include "org/allbinary/ai/ArtificialIntelligenceLayerManager.h"
+#endif
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceCompositeInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceCompositeInterface.h"
+#endif
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
@@ -15,6 +19,9 @@
 #endif
 #if __has_include("org/allbinary/layer/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/layer/ArtificialIntelligenceInterface.h"
+#endif
+#if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
+#include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
 
 

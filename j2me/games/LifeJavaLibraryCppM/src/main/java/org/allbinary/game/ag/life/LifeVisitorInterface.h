@@ -62,7 +62,7 @@ class Life;
         
 class LifeVisitorInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void visit(Life* lifeInterface) = 0;
 

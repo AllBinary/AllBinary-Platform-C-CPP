@@ -63,7 +63,7 @@ class AllBinaryLayer;
         
 class WaypointCellPositionHistory
             : public virtual Object
-         {
+             {
 
     private: static WaypointCellPositionHistory* SINGLETON_owner();
     private: static WaypointCellPositionHistory* SINGLETON;

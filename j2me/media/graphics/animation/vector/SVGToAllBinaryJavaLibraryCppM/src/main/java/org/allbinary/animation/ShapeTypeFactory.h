@@ -64,7 +64,7 @@ class ShapeType;
         
 class ShapeTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static ShapeTypeFactory* instance_owner();
     private: static ShapeTypeFactory* instance;

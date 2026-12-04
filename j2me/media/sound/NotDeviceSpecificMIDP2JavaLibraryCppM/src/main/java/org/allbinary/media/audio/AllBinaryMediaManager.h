@@ -89,7 +89,7 @@ class NoPlayer;
         //NotDeviceSpecificMIDP2JavaLibrary
 class AllBinaryMediaManager
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string THIS = "AllBinaryMediaManagerNoMIPD2";
 

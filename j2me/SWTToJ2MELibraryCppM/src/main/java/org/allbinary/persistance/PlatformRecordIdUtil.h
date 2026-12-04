@@ -62,7 +62,7 @@ class AbeClientInformationInterface;
         
 class PlatformRecordIdUtil
             : public virtual Object
-         {
+             {
 
     private: static PlatformRecordIdUtil* instance_owner();
     private: static PlatformRecordIdUtil* instance;

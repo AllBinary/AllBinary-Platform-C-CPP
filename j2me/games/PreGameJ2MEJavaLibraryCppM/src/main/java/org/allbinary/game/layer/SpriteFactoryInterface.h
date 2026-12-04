@@ -59,7 +59,7 @@ class Sprite;
         
 class SpriteFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual Sprite* createSprite(Image* image, int32_t frameWidth, int32_t frameHeight) = 0;
 

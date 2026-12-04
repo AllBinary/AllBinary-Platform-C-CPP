@@ -72,7 +72,7 @@ class CacheableInterface;
         
 class BasicArrayListCacheableInterfaceFactory
             : public virtual Object
-        , public virtual CacheableInterfaceFactoryInterface {
+            , public virtual CacheableInterfaceFactoryInterface {
 
 
             

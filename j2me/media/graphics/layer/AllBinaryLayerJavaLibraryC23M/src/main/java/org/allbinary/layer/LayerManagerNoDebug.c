@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/layer/LayerManagerNoDebug.h"
+#if __has_include("org/allbinary/layer/LayerManagerLoggingBase.h")
 #include "org/allbinary/layer/LayerManagerLoggingBase.h"
+#endif
 
 
 static LayerManagerNoDebug* LayerManagerNoDebug_instance;

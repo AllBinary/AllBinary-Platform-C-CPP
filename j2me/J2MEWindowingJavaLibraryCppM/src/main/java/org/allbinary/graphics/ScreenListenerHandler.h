@@ -69,7 +69,7 @@ class ScreenListenerInterface;
         
 class ScreenListenerHandler
             : public virtual Object
-         {
+             {
 
     private: static ScreenListenerHandler* instance_owner();
     private: static ScreenListenerHandler* instance;

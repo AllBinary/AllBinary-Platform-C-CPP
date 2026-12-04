@@ -65,7 +65,7 @@ class PickedUpLayerType;
         
 class PickedUpLayerTypeFactory
             : public virtual Object
-         {
+             {
 
     private: static PickedUpLayerTypeFactory* instance_owner();
     private: static PickedUpLayerTypeFactory* instance;

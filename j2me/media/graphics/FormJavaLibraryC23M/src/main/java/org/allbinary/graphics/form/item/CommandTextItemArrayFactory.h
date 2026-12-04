@@ -37,7 +37,11 @@ typedef struct StringUtil StringUtil;
 typedef struct Visitor Visitor;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Boolean.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CommandTextItemArrayFactory CommandTextItemArrayFactory;
 struct CommandTextItemArrayFactory {
@@ -58,6 +62,14 @@ void CommandTextItemArrayFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CommandTextItemArrayFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_COMMANDTEXTITEMARRAYFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_FORM_ITEM_COMMANDTEXTITEMARRAYFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_FORM_ITEM_COMMANDTEXTITEMARRAYFACTORY_H_AFTER_STRUCT
+
+#include "java/lang/Boolean.h"
+
 #if __has_include("org/allbinary/logic/util/visitor/Visitor.h")
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #endif
@@ -66,4 +78,5 @@ void CommandTextItemArrayFactory_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_COMMANDTEXTITEMARRAYFACTORY_H
+#endif // ORG_ALLBINARY_GRAPHICS_FORM_ITEM_COMMANDTEXTITEMARRAYFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

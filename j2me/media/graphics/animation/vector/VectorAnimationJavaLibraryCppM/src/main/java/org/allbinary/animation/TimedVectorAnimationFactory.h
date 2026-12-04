@@ -78,7 +78,7 @@ class VectorAnimation;
         
 class TimedVectorAnimationFactory
             : public virtual Object
-        , public virtual VectorAnimationFactoryInterface {
+            , public virtual VectorAnimationFactoryInterface {
 
 
             

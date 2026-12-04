@@ -4,7 +4,9 @@
 #include "org/allbinary/game/ag/life/LifeInterfaceCompositeInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#if __has_include("org/allbinary/game/ag/layer/pickup/life/LifeLayer.h")
 #include "org/allbinary/game/ag/layer/pickup/life/LifeLayer.h"
+#endif
 
 
 

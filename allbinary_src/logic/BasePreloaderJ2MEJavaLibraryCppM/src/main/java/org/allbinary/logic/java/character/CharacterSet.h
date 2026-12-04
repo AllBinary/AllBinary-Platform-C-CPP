@@ -59,7 +59,7 @@
         //import java.nio.charset.Charset;
 class CharacterSet
             : public virtual Object
-         {
+             {
 
 public: CharacterSet();
 

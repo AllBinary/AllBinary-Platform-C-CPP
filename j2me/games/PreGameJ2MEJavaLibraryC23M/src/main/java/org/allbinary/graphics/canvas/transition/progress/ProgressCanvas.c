@@ -21,8 +21,12 @@
 #include "org/allbinary/midlet/AllBinaryMidlet.h"
 #include "org/allbinary/thread/PathFindingThreadPool.h"
 #include "org/allbinary/thread/ThreadPool.h"
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h")
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h")
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressEndListener.h"
+#endif
 #if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
 #include "org/allbinary/graphics/displayable/CanvasStrings.h"
 #endif

@@ -60,7 +60,7 @@ class FrictionData;
         
 class RaceTrackFrictionProperties
             : public virtual Object
-         {
+             {
 
     private: int32_t ROAD_FRICTION_NOMINATOR;
 

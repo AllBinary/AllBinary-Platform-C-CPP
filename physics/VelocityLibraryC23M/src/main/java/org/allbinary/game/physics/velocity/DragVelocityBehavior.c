@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/physics/velocity/DragVelocityBehavior.h"
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#if __has_include("org/allbinary/game/physics/velocity/VelocityBehaviorBase.h")
 #include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicVelocityProperties.h")
 #include "org/allbinary/game/physics/velocity/BasicVelocityProperties.h"
+#endif
 #if __has_include("org/allbinary/logic/math/BasicDecimal.h")
 #include "org/allbinary/logic/math/BasicDecimal.h"
 #endif

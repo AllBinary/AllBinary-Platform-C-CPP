@@ -85,7 +85,7 @@ class NoPlayer;
         //NotDeviceSpecificNoMediaMIDP1Library
 class AllBinaryMediaManager
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string THIS = "AllBinaryMediaManagerNoMediaMIDP1";
 

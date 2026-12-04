@@ -59,7 +59,7 @@
         
 class OpenGLESImageProperties
             : public virtual Object
-         {
+             {
 
 
             

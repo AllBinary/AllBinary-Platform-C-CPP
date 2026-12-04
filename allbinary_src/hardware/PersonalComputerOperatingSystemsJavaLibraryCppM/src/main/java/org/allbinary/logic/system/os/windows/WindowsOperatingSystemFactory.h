@@ -74,7 +74,7 @@ class WindowsOS;
         
 class WindowsOperatingSystemFactory
             : public virtual Object
-         {
+             {
 
     private: static WindowsOperatingSystemFactory* instance_owner();
     private: static WindowsOperatingSystemFactory* instance;

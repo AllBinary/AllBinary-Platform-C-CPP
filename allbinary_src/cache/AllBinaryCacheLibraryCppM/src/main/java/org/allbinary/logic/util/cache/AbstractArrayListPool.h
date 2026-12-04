@@ -77,7 +77,7 @@ class CacheableInterface;
         
 class AbstractArrayListPool
             : public virtual Object
-        , public virtual PoolInterface {
+            , public virtual PoolInterface {
 
     /*protected*/ public: CommonStrings* commonStrings;
 

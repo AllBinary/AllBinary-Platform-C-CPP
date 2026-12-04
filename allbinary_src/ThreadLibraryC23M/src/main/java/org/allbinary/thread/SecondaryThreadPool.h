@@ -28,10 +28,14 @@
 typedef struct ThreadPool ThreadPool;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "java/lang/System.h"
 #include "java/lang/Runnable.h"
 #include "org/allbinary/thread/ThreadPool.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //This is mainly for network communications.
 typedef struct SecondaryThreadPool SecondaryThreadPool;
@@ -89,5 +93,17 @@ void SecondaryThreadPool_staticInit(void);
 void SecondaryThreadPool_register(void);
 
 
-
 #endif // ORG_ALLBINARY_THREAD_SECONDARYTHREADPOOL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_THREAD_SECONDARYTHREADPOOL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_THREAD_SECONDARYTHREADPOOL_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/communication/log/LogUtil.h"
+#include "java/lang/System.h"
+#include "java/lang/Runnable.h"
+#include "org/allbinary/thread/ThreadPool.h"
+
+
+
+#endif // ORG_ALLBINARY_THREAD_SECONDARYTHREADPOOL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

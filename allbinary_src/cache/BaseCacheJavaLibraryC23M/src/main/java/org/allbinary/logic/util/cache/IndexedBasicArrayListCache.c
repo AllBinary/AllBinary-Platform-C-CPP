@@ -1,9 +1,15 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/cache/IndexedBasicArrayListCache.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/util/cache/BaseBasicArrayListCache.h")
 #include "org/allbinary/logic/util/cache/BaseBasicArrayListCache.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheInterface.h")
 #include "org/allbinary/logic/util/cache/CacheInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/cache/CacheableInterface.h")
 #include "org/allbinary/logic/util/cache/CacheableInterface.h"
+#endif
 
 
 

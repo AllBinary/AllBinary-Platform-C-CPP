@@ -25,6 +25,10 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CryptInterface CryptInterface;
 struct CryptInterface {
@@ -44,5 +48,13 @@ static inline int8_t* CryptInterface_decrypt(void* this, int8_t* array) {
 }
 
 
-
 #endif // ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_CRYPTINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_CRYPTINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_CRYPTINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_INIT_CRYPT_JCEHELPER_CRYPTINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

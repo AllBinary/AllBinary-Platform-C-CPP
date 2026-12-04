@@ -64,7 +64,7 @@ class OpenGLObject3dProcessor;
         
 class NullOpenGLTextureProcessor
             : public virtual Object
-         {
+             {
 
     private: static OpenGLObject3dProcessor* instance_owner();
     private: static OpenGLObject3dProcessor* instance;

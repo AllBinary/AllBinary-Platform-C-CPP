@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/mapping/event/NullInputMappingEventListener.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h")
 #include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h")
 #include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
+#endif
 
 
 NullInputMappingEventListener* NullInputMappingEventListener_NULL_INPUT_MAPPING_EVENT_LISTENER;

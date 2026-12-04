@@ -60,7 +60,7 @@ class AllBinaryLayer;
         
 class PickupProcessorInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

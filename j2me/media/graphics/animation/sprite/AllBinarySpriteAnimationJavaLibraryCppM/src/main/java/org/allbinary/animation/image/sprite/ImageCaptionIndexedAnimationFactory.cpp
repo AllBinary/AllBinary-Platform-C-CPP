@@ -110,7 +110,7 @@
 
 ImageCaptionIndexedAnimationFactory::ImageCaptionIndexedAnimationFactory(Image* captionImage, Image* spriteMovieImage, Sound* soundInterface, int32_t frameWidth, int32_t frameHeight, int32_t captionDx, int32_t captionDy, int32_t dx, int32_t dy, int32_t time, AnimationBehaviorFactory* animationBehaviorFactory) : animationFactoryImageScaleUtil(AnimationFactoryImageScaleUtil::getInstance()), animationFactorySpriteScaleUtil(AnimationFactorySpriteScaleUtil::getInstance()), scaleProperties(ScaleProperties::instance){
 
-                        if(animationBehaviorFactory == AnimationBehaviorFactory::getInstance())
+                        if((dynamic_cast<const void*>(animationBehaviorFactory) == dynamic_cast<const void*>(AnimationBehaviorFactory::getInstance())))
                         
                                     {
                                     ForcedLogUtil::log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this);

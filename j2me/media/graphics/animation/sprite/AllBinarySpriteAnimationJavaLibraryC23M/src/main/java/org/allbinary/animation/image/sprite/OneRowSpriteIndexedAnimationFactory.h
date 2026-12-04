@@ -35,7 +35,11 @@ typedef struct BaseImageAnimationFactory BaseImageAnimationFactory;
 typedef struct BasicColorUtil BasicColorUtil;
 typedef struct AnimationFactorySpriteScaleUtil AnimationFactorySpriteScaleUtil;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OneRowSpriteIndexedAnimationFactory OneRowSpriteIndexedAnimationFactory;
 struct OneRowSpriteIndexedAnimationFactory {
@@ -89,6 +93,14 @@ void OneRowSpriteIndexedAnimationFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void OneRowSpriteIndexedAnimationFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ONEROWSPRITEINDEXEDANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ONEROWSPRITEINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ONEROWSPRITEINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+
 #if __has_include("org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h")
 #include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
 #endif
@@ -97,4 +109,5 @@ void OneRowSpriteIndexedAnimationFactory_register(void);
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ONEROWSPRITEINDEXEDANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_SPRITE_ONEROWSPRITEINDEXEDANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

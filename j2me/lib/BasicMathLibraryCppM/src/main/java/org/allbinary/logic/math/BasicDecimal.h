@@ -66,7 +66,7 @@ class ScaleFactorFactory;
         
 class BasicDecimal
             : public virtual Object
-         {
+             {
 
     private: static BasicDecimal* ZERO_BIGDECIMAL_owner();
     public: static BasicDecimal* ZERO_BIGDECIMAL;

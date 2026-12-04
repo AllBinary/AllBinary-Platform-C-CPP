@@ -3,7 +3,9 @@
 #include "org/allbinary/TsUtil.h"
 #include "org/allbinary/logic/io/path/AbPath.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/logic/io/file/AbFileInterface.h")
 #include "org/allbinary/logic/io/file/AbFileInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

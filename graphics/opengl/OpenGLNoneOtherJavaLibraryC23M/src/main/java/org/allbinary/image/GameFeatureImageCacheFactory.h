@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct ImageCacheFactory ImageCacheFactory;
 typedef struct ImageCache ImageCache;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameFeatureImageCacheFactory GameFeatureImageCacheFactory;
 struct GameFeatureImageCacheFactory {
@@ -48,5 +52,13 @@ void GameFeatureImageCacheFactory_staticInit(void);
 void GameFeatureImageCacheFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_IMAGE_GAMEFEATUREIMAGECACHEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_IMAGE_GAMEFEATUREIMAGECACHEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_IMAGE_GAMEFEATUREIMAGECACHEFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_IMAGE_GAMEFEATUREIMAGECACHEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

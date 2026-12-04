@@ -49,7 +49,7 @@
         
 class ChallengerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void setWinner(bool isWinner) = 0;
 

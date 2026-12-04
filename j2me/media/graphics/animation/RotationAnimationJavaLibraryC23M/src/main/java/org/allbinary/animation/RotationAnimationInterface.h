@@ -28,8 +28,12 @@
 typedef struct IndexedAnimationInterface IndexedAnimationInterface;
 typedef struct DirectionalInterface DirectionalInterface;
 typedef struct AngleInfo AngleInfo;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/direction/DirectionalInterface.h"
 #include "org/allbinary/animation/IndexedAnimationInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RotationAnimationInterface RotationAnimationInterface;
 struct RotationAnimationInterface {
@@ -61,8 +65,18 @@ static inline void RotationAnimationInterface_previousRotation(void* this) {
 #define RotationAnimationInterface_adjustFrame DirectionalInterface_adjustFrame
 
 
+#endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/direction/DirectionalInterface.h"
+#include "org/allbinary/animation/IndexedAnimationInterface.h"
+
+
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACE_H
+#endif // ORG_ALLBINARY_ANIMATION_ROTATIONANIMATIONINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

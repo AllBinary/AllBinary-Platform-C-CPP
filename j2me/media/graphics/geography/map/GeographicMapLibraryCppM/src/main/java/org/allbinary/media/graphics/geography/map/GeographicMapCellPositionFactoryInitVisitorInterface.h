@@ -65,7 +65,7 @@ class GeographicMapCellPosition;
         
 class GeographicMapCellPositionFactoryInitVisitorInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

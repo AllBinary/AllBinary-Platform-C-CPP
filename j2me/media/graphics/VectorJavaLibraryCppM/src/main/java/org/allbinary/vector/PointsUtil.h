@@ -61,7 +61,7 @@
         
 class PointsUtil
             : public virtual Object
-         {
+             {
 
     private: static PointsUtil* instance_owner();
     private: static PointsUtil* instance;

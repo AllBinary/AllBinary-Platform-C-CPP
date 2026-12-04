@@ -1,9 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/BasicHighScoresGameInfoFactory.h"
+#if __has_include("org/allbinary/game/GameInfo.h")
 #include "org/allbinary/game/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/GameTypeFactory.h")
 #include "org/allbinary/game/GameTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/GameMode.h")
 #include "org/allbinary/game/GameMode.h"
+#endif
+#if __has_include("org/allbinary/game/PlayerTypesFactory.h")
 #include "org/allbinary/game/PlayerTypesFactory.h"
+#endif
 
 
 static BasicHighScoresGameInfoFactory* BasicHighScoresGameInfoFactory_SINGLETON;

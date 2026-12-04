@@ -2,8 +2,12 @@
 #include "org/allbinary/game/input/PCGameInputMapping.h"
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if __has_include("org/allbinary/game/input/PCKeyFactory.h")
 #include "org/allbinary/game/input/PCKeyFactory.h"
+#endif
+#if __has_include("org/allbinary/game/input/Input.h")
 #include "org/allbinary/game/input/Input.h"
+#endif
 #if __has_include("org/allbinary/game/configuration/persistance/GamePersistanceStrings.h")
 #include "org/allbinary/game/configuration/persistance/GamePersistanceStrings.h"
 #endif
@@ -18,6 +22,9 @@
 #endif
 #if __has_include("org/allbinary/logic/system/security/licensing/InputToGameKeyMapping.h")
 #include "org/allbinary/logic/system/security/licensing/InputToGameKeyMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
+#include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
 
 

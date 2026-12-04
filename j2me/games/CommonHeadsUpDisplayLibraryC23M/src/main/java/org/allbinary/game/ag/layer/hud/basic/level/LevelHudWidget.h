@@ -32,8 +32,12 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct PaintableInterface PaintableInterface;
 typedef struct NullUtil NullUtil;
 typedef struct PrimitiveLongUtil PrimitiveLongUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/graphics/hud/BasicHud.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LevelHudWidget LevelHudWidget;
 struct LevelHudWidget {
@@ -148,9 +152,19 @@ void LevelHudWidget_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void LevelHudWidget_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_LEVEL_LEVELHUDWIDGET_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_LEVEL_LEVELHUDWIDGET_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_LEVEL_LEVELHUDWIDGET_H_AFTER_STRUCT
+
+#include "org/allbinary/game/graphics/hud/BasicHud.h"
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+
 #if __has_include("org/allbinary/logic/math/PrimitiveLongUtil.h")
 #include "org/allbinary/logic/math/PrimitiveLongUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_LEVEL_LEVELHUDWIDGET_H
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_HUD_BASIC_LEVEL_LEVELHUDWIDGET_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

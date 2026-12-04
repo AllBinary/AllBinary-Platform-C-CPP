@@ -35,11 +35,15 @@ typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/ByteArrayOutputStream.h"
 #include "java/io/InputStream.h"
 #include "java/io/OutputStream.h"
 #include "java/io/Reader.h"
 #include "java/io/Writer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimpleFileUtil SimpleFileUtil;
 struct SimpleFileUtil {
@@ -73,6 +77,18 @@ void SimpleFileUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void SimpleFileUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_LOGIC_IO_FILE_SIMPLEFILEUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_FILE_SIMPLEFILEUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_FILE_SIMPLEFILEUTIL_H_AFTER_STRUCT
+
+#include "java/io/ByteArrayOutputStream.h"
+#include "java/io/InputStream.h"
+#include "java/io/OutputStream.h"
+#include "java/io/Reader.h"
+#include "java/io/Writer.h"
+
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif
@@ -90,4 +106,5 @@ void SimpleFileUtil_register(void);
 #include "org/allbinary/util/BasicArrayList.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_IO_FILE_SIMPLEFILEUTIL_H
+#endif // ORG_ALLBINARY_LOGIC_IO_FILE_SIMPLEFILEUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

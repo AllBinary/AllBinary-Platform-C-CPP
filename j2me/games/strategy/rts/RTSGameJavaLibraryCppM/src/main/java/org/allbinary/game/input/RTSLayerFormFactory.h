@@ -64,7 +64,7 @@ class ScrollSelectionForm;
         
 class RTSLayerFormFactory
             : public virtual Object
-        , public virtual RTSLayerFormFactoryInterface {
+            , public virtual RTSLayerFormFactoryInterface {
 
 
             

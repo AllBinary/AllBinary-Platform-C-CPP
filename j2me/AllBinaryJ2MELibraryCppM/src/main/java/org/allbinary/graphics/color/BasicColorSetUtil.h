@@ -65,7 +65,7 @@ class BasicColor;
         
 class BasicColorSetUtil
             : public virtual Object
-         {
+             {
 
     private: static BasicColorSetUtil* instance_owner();
     private: static BasicColorSetUtil* instance;

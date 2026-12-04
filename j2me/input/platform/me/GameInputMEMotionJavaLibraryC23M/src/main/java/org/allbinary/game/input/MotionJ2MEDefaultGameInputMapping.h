@@ -31,7 +31,11 @@ typedef struct InputToGameKeyMapping InputToGameKeyMapping;
 typedef struct PersistentInputMapping PersistentInputMapping;
 typedef struct BasicTouchInputFactory BasicTouchInputFactory;
 typedef struct TouchMotionGestureFactory TouchMotionGestureFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MotionJ2MEDefaultGameInputMapping MotionJ2MEDefaultGameInputMapping;
 struct MotionJ2MEDefaultGameInputMapping {
@@ -86,5 +90,14 @@ void MotionJ2MEDefaultGameInputMapping_staticInit(void);
 void MotionJ2MEDefaultGameInputMapping_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_MOTIONJ2MEDEFAULTGAMEINPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MOTIONJ2MEDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MOTIONJ2MEDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MOTIONJ2MEDEFAULTGAMEINPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -64,7 +64,7 @@ class PlayerType;
         
 class PlayerTypesFactory
             : public virtual Object
-         {
+             {
 
     private: static PlayerTypesFactory* SINGLETON_owner();
     private: static PlayerTypesFactory* SINGLETON;

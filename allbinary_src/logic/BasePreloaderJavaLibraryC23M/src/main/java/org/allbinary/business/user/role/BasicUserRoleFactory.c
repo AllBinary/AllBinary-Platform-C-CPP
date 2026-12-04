@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/business/user/role/BasicUserRoleFactory.h"
+#if __has_include("org/allbinary/business/user/role/BasicUserRole.h")
 #include "org/allbinary/business/user/role/BasicUserRole.h"
+#endif
 
 
 static BasicUserRoleFactory* BasicUserRoleFactory_instance;

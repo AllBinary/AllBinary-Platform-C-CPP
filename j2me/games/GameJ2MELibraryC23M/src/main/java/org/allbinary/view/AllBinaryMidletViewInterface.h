@@ -15,10 +15,14 @@ typedef struct EmulatorViewInterface EmulatorViewInterface;
 typedef struct GameInitializedListenerInterface GameInitializedListenerInterface;
 typedef struct DemoGameMidletEventListener DemoGameMidletEventListener;
 typedef struct MidletCompositeInterface MidletCompositeInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
 #include "org/allbinary/game/midlet/DemoGameMidletEventListener.h"
 #include "org/allbinary/midlet/MidletCompositeInterface.h"
 #include "org/allbinary/view/EmulatorViewInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinaryMidletViewInterface AllBinaryMidletViewInterface;
 struct AllBinaryMidletViewInterface {
@@ -53,5 +57,17 @@ static inline void AllBinaryMidletViewInterface_onDestroy(void* this) {
 #define AllBinaryMidletViewInterface_onGameInitialized GameInitializedListenerInterface_onGameInitialized
 
 
-
 #endif // ORG_ALLBINARY_VIEW_ALLBINARYMIDLETVIEWINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_VIEW_ALLBINARYMIDLETVIEWINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_VIEW_ALLBINARYMIDLETVIEWINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/configuration/event/GameInitializedListenerInterface.h"
+#include "org/allbinary/game/midlet/DemoGameMidletEventListener.h"
+#include "org/allbinary/midlet/MidletCompositeInterface.h"
+#include "org/allbinary/view/EmulatorViewInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_VIEW_ALLBINARYMIDLETVIEWINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

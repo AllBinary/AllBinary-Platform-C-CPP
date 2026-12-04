@@ -60,7 +60,7 @@ class StringUtil;
         
 class MultiplayerBehavior
             : public virtual Object
-         {
+             {
 
     private: static MultiplayerBehavior* NULL_MULTIPLAYER_BEHAVIOR_owner();
     public: static MultiplayerBehavior* NULL_MULTIPLAYER_BEHAVIOR;

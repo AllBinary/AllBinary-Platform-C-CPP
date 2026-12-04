@@ -9,7 +9,9 @@
 #include "org/allbinary/graphics/RelativeRelationship.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#endif
 
 
 

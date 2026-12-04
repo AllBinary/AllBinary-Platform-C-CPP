@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct HardwareComponentInterface HardwareComponentInterface;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HardwareInterface HardwareInterface;
 struct HardwareInterface {
@@ -56,6 +60,13 @@ static inline ABHashtable* HardwareInterface_difference(void* this, HardwareInte
 }
 
 
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h")
 #include "org/allbinary/logic/system/hardware/components/interfaces/HardwareComponentInterface.h"
 #endif
@@ -63,4 +74,5 @@ static inline ABHashtable* HardwareInterface_difference(void* this, HardwareInte
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREINTERFACE_H
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_HARDWARE_HARDWAREINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

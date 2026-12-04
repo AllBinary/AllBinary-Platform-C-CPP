@@ -59,7 +59,7 @@
         
 class EventStrings
             : public virtual Object
-         {
+             {
 
     private: static EventStrings* instance_owner();
     private: static EventStrings* instance;

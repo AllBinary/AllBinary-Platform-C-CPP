@@ -18,7 +18,9 @@
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
 #include "org/allbinary/physics/movement/Movement.h"
 #include "org/allbinary/view/ViewPositionBase.h"
+#if __has_include("org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h")
 #include "org/allbinary/game/layer/weapon/CollidableWeaponBehavior.h"
+#endif
 #if __has_include("org/allbinary/animation/NullAnimationFactory.h")
 #include "org/allbinary/animation/NullAnimationFactory.h"
 #endif
@@ -96,6 +98,9 @@
 #endif
 #if __has_include("org/allbinary/view/BasicLayerProcessor.h")
 #include "org/allbinary/view/BasicLayerProcessor.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
+#include "org/allbinary/layer/BasicLayerProcessor.h"
 #endif
 
 

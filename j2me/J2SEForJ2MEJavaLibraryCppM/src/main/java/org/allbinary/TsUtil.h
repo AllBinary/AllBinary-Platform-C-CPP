@@ -78,7 +78,7 @@ class NullUtil;
         //J2SE
 class TsUtil
             : public virtual Object
-         {
+             {
 
     private: static TsUtil* instance_owner();
     private: static TsUtil* instance;

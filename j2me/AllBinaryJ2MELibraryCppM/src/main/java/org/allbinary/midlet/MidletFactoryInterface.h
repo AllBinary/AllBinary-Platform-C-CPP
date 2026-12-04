@@ -65,7 +65,7 @@ class AllBinaryMidlet;
         
 class MidletFactoryInterface
             : public virtual Object
-         {
+             {
 
 
             

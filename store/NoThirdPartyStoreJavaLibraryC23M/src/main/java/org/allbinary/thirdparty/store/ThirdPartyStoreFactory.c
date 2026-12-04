@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thirdparty/store/ThirdPartyStoreFactory.h"
+#if __has_include("org/allbinary/thirdparty/store/NoThirdPartyStore.h")
 #include "org/allbinary/thirdparty/store/NoThirdPartyStore.h"
+#endif
+#if __has_include("org/allbinary/thirdparty/store/ThirdPartyStore.h")
 #include "org/allbinary/thirdparty/store/ThirdPartyStore.h"
+#endif
 
 
 static NoThirdPartyStore* ThirdPartyStoreFactory_instance;

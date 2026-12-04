@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/view/StaticViewPosition.h"
+#if __has_include("org/allbinary/view/ViewPosition.h")
 #include "org/allbinary/view/ViewPosition.h"
+#endif
 
 
 

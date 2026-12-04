@@ -81,7 +81,7 @@ class Input;
         
 class J2MEKeyFactory
             : public virtual Object
-         {
+             {
 
     private: static J2MEKeyFactory* instance_owner();
     private: static J2MEKeyFactory* instance;

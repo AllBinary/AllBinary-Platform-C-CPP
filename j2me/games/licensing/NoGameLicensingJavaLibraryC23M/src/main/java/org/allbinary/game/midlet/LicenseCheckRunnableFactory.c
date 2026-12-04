@@ -2,7 +2,9 @@
 #include "org/allbinary/game/midlet/LicenseCheckRunnableFactory.h"
 #include "org/allbinary/thread/ABRunnable.h"
 #include "org/allbinary/thread/NullABRunnable.h"
+#if __has_include("org/allbinary/game/midlet/SpecialDemoGameMidlet.h")
 #include "org/allbinary/game/midlet/SpecialDemoGameMidlet.h"
+#endif
 
 
 

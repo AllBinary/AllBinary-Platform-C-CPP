@@ -57,7 +57,7 @@
         
 class BoundsVisitorInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int32_t getX() = 0;
 

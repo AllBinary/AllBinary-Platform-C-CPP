@@ -98,7 +98,7 @@ class PlayerType;
         
 class GameInfo
             : public virtual Object
-         {
+             {
 
     private: static GameInfo* NONE_owner();
     public: static GameInfo* NONE;

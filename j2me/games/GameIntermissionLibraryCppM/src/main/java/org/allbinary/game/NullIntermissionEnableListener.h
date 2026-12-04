@@ -60,7 +60,7 @@
         
 class NullIntermissionEnableListener
             : public virtual Object
-        , public virtual IntermissionEnableListenerInterface {
+            , public virtual IntermissionEnableListenerInterface {
 
     private: static IntermissionEnableListenerInterface* SINGLETON;
 

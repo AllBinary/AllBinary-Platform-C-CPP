@@ -59,7 +59,7 @@
         
 class DomData
             : public virtual Object
-         {
+             {
 
     public: static inline const std::string ID = "id";
 

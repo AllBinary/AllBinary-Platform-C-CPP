@@ -74,7 +74,7 @@ class BasicArrayListD;
         
 class DatabaseEncoder
             : public virtual Object
-         {
+             {
 
     public: static std::string encode(std::vector<int8_t> value);
 

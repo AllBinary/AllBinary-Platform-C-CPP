@@ -66,7 +66,7 @@ class TouchButtonInput;
         
 class TouchButtonVisitor
             : public virtual Object
-         {
+             {
 
 
             

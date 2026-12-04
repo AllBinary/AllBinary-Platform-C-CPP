@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Input Input;
 typedef struct InputFactory InputFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/Input.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MotionGestureInput MotionGestureInput;
 struct MotionGestureInput {
@@ -61,5 +65,14 @@ void MotionGestureInput_staticInit(void);
 void MotionGestureInput_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTUREINPUT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTUREINPUT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTUREINPUT_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/Input.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_MOTIONGESTUREINPUT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -30,7 +30,11 @@ typedef struct GameInput GameInput;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerManager AllBinaryLayerManager;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/BasicAI.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ScrollOverAtEndAI ScrollOverAtEndAI;
 struct ScrollOverAtEndAI {
@@ -81,5 +85,14 @@ void ScrollOverAtEndAI_staticInit(void);
 void ScrollOverAtEndAI_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLOVERATENDAI_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_SCROLLOVERATENDAI_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_SCROLLOVERATENDAI_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/BasicAI.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_SCROLLOVERATENDAI_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

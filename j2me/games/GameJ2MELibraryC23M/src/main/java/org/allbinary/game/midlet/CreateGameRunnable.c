@@ -6,10 +6,18 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/string/CommonStrings.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/midlet/DemoGameMidlet.h")
 #include "org/allbinary/game/midlet/DemoGameMidlet.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEvent.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEvent.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletStateFactory.h")
 #include "org/allbinary/game/midlet/DemoGameMidletStateFactory.h"
+#endif
+#if __has_include("org/allbinary/game/midlet/DemoGameMidletEventHandler.h")
 #include "org/allbinary/game/midlet/DemoGameMidletEventHandler.h"
+#endif
 #if __has_include("org/allbinary/graphics/displayable/command/MyCommandsFactory.h")
 #include "org/allbinary/graphics/displayable/command/MyCommandsFactory.h"
 #endif
@@ -33,6 +41,9 @@
 #endif
 #if __has_include("org/allbinary/util/GameCanvasRunnableInterface.h")
 #include "org/allbinary/util/GameCanvasRunnableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
+#include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
 #endif
 
 

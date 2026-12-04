@@ -28,7 +28,11 @@
 typedef struct PCGameInputMapping PCGameInputMapping;
 typedef struct LaptopDefaultGameInputMapping LaptopDefaultGameInputMapping;
 typedef struct InputToGameKeyMapping InputToGameKeyMapping;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/PCGameInputMapping.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LaptopGameInputMapping LaptopGameInputMapping;
 struct LaptopGameInputMapping {
@@ -85,8 +89,17 @@ void LaptopGameInputMapping_staticInit(void);
 void LaptopGameInputMapping_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_INPUT_LAPTOPGAMEINPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_LAPTOPGAMEINPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_LAPTOPGAMEINPUTMAPPING_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/PCGameInputMapping.h"
+
+
 #if __has_include("org/allbinary/game/input/mapping/InputToGameKeyMapping.h")
 #include "org/allbinary/game/input/mapping/InputToGameKeyMapping.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_LAPTOPGAMEINPUTMAPPING_H
+#endif // ORG_ALLBINARY_GAME_INPUT_LAPTOPGAMEINPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

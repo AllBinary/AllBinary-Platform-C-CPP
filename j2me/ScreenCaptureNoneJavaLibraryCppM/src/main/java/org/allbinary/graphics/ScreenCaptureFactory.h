@@ -69,7 +69,7 @@ class ScreenCapture;
         
 class ScreenCaptureFactory
             : public virtual Object
-         {
+             {
 
     private: static ScreenCapture* instance;
 

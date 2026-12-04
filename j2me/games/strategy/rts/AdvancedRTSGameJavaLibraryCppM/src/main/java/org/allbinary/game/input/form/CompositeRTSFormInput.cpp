@@ -174,7 +174,7 @@ this->rtsFormInputArray[index]->setAllBinaryGameLayerManager(allBinaryGameLayerM
     int32_t index = scrollSelectionForm->getSelectedIndexForPoint(point);;
     
 
-                        if(this->isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer::getNullInstance())
+                        if(this->isStickyItemSelected() && (dynamic_cast<const void*>(associatedRtsLayer) == dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     
@@ -210,7 +210,7 @@ this->rtsFormInputArray[index]->setAllBinaryGameLayerManager(allBinaryGameLayerM
 this->logUtil->putF(JavaString::valueOf(JavaString::valueOf(CommonLabels::getInstance()->INDEX_LABEL +index) +JavaString::valueOf(" > ")) +JavaString::valueOf(this->itemIndex[0]), this, commonStrings->PROCESS);
     
 
-                        if(this->isStickyItemSelected() && associatedRtsLayer == CollidableDestroyableDamageableLayer::getNullInstance())
+                        if(this->isStickyItemSelected() && (dynamic_cast<const void*>(associatedRtsLayer) == dynamic_cast<const void*>(CollidableDestroyableDamageableLayer::getNullInstance())))
                         
                                     {
                                     

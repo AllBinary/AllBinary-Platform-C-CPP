@@ -6,7 +6,9 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventStrings.h"
+#if __has_include("org/allbinary/bounds/BoundsVisitorInterface.h")
 #include "org/allbinary/bounds/BoundsVisitorInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

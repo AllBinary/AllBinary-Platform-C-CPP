@@ -27,10 +27,14 @@
 #include "allbinary_java.h"
 typedef struct GL10 GL10;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/khronos/opengles/GL10.h"
 #include "java/nio/Buffer.h"
 #include "java/nio/FloatBuffer.h"
 #include "java/nio/IntBuffer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullGL10 NullGL10;
 struct NullGL10 {
@@ -245,5 +249,17 @@ void NullGL10_staticInit(void);
 void NullGL10_register(void);
 
 
-
 #endif // ORG_ALLBINARY_DEVICE_NULLGL10_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_DEVICE_NULLGL10_H_AFTER_STRUCT
+#define ORG_ALLBINARY_DEVICE_NULLGL10_H_AFTER_STRUCT
+
+#include "javax/microedition/khronos/opengles/GL10.h"
+#include "java/nio/Buffer.h"
+#include "java/nio/FloatBuffer.h"
+#include "java/nio/IntBuffer.h"
+
+
+
+#endif // ORG_ALLBINARY_DEVICE_NULLGL10_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

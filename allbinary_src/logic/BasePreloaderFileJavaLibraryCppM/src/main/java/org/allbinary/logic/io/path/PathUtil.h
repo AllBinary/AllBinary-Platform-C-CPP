@@ -79,7 +79,7 @@ class AbPath;
         //Used to correct user input for paths
 class PathUtil
             : public virtual Object
-         {
+             {
 
     private: static PathUtil* instance_owner();
     private: static PathUtil* instance;

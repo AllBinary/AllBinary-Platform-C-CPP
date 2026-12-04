@@ -60,7 +60,7 @@ class BasicVelocityProperties;
         
 class GravityUtil
             : public virtual Object
-         {
+             {
 
     private: static GravityUtil* instance_owner();
     private: static GravityUtil* instance;

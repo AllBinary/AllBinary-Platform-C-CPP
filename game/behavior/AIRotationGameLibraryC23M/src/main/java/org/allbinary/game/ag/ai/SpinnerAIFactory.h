@@ -32,7 +32,11 @@ typedef struct ArtificialIntelligenceInterfaceFactoryInterface ArtificialIntelli
 typedef struct GameInput GameInput;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SpinnerAIFactory SpinnerAIFactory;
 struct SpinnerAIFactory {
@@ -50,8 +54,17 @@ void SpinnerAIFactory_staticInit(void);
 void SpinnerAIFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_AG_AI_SPINNERAIFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_SPINNERAIFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_SPINNERAIFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ai/ArtificialIntelligenceInterfaceFactoryInterface.h"
+
+
 #if __has_include("org/allbinary/ai/ArtificialIntelligenceInterface.h")
 #include "org/allbinary/ai/ArtificialIntelligenceInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_SPINNERAIFACTORY_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_SPINNERAIFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

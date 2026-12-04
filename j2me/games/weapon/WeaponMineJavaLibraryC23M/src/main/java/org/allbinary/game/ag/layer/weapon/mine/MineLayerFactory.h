@@ -29,7 +29,11 @@ typedef struct MineLayer MineLayer;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerFactoryInterface AllBinaryLayerFactoryInterface;
 typedef struct ViewPositionFactoryInterface ViewPositionFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MineLayerFactory MineLayerFactory;
 struct MineLayerFactory {
@@ -50,6 +54,14 @@ void MineLayerFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MineLayerFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINELAYERFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINELAYERFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINELAYERFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+
 #if __has_include("org/allbinary/view/ViewPositionFactoryInterface.h")
 #include "org/allbinary/view/ViewPositionFactoryInterface.h"
 #endif
@@ -58,4 +70,5 @@ void MineLayerFactory_register(void);
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINELAYERFACTORY_H
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_WEAPON_MINE_MINELAYERFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

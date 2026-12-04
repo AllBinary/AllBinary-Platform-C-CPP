@@ -51,7 +51,7 @@
         
 class TouchButtonResource
             : public virtual Object
-         {
+             {
 
     public: std::string RESOURCE;
 

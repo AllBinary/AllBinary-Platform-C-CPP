@@ -66,7 +66,7 @@ class CommonLabels;
         
 class TimeDelayHelper
             : public virtual Object
-         {
+             {
 
     private: int64_t startTime =  -1;
 

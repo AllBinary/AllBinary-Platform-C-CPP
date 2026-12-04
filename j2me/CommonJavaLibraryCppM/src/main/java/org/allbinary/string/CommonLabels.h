@@ -62,7 +62,7 @@ class JsProperty;
         
 class CommonLabels
             : public virtual Object
-         {
+             {
 
     private: static CommonLabels* instance_owner();
     private: static CommonLabels* instance;

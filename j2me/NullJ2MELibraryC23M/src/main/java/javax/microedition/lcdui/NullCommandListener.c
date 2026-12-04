@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "javax/microedition/lcdui/NullCommandListener.h"
+#if __has_include("javax/microedition/lcdui/CommandListener.h")
 #include "javax/microedition/lcdui/CommandListener.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Command.h")
 #include "javax/microedition/lcdui/Command.h"
+#endif
+#if __has_include("javax/microedition/lcdui/Displayable.h")
 #include "javax/microedition/lcdui/Displayable.h"
+#endif
 
 
 NullCommandListener* NullCommandListener_NULL_COMMAND_LISTENER;

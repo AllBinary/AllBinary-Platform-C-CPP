@@ -74,7 +74,7 @@ class LicenseStrings;
         
 class LockedFeatureNotificationUtil
             : public virtual Object
-         {
+             {
 
     private: static LockedFeatureNotificationUtil* instance_owner();
     private: static LockedFeatureNotificationUtil* instance;

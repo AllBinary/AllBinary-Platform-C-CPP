@@ -6,7 +6,9 @@
 #include "org/allbinary/game/paint/ColorFillBasePaintable.h"
 #include "org/allbinary/game/paint/ColorFillPaintableFactory.h"
 #include "org/allbinary/graphics/paint/Paintable.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameCommandCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameCommandCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/paint/ColorFillPaintableFactory.h")
 #include "org/allbinary/game/paint/ColorFillPaintableFactory.h"
 #endif

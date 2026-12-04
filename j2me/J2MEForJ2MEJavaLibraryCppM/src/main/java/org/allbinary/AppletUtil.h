@@ -59,7 +59,7 @@
         
 class AppletUtil
             : public virtual Object
-         {
+             {
 
     public: static bool isAppletLoader(Object* anyType);
     public: static bool isAppletLoader(const std::string& anyType) { return isAppletLoader(JavaString::box(anyType)); }

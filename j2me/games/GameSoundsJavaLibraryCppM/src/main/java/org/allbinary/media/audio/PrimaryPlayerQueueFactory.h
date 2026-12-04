@@ -64,7 +64,7 @@ class PlayerQueue;
         
 class PrimaryPlayerQueueFactory
             : public virtual Object
-         {
+             {
 
     private: static PlayerQueue* SINGLETON_owner();
     private: static PlayerQueue* SINGLETON;

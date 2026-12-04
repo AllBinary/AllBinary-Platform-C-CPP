@@ -69,7 +69,7 @@ class PointFactory;
         
 class Line
             : public virtual Object
-         {
+             {
 
     private: GPoint* p1;
 

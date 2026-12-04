@@ -64,7 +64,7 @@ class OpenGLFeature;
         
 class OpenGLFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static OpenGLFeatureFactory* instance_owner();
     private: static OpenGLFeatureFactory* instance;

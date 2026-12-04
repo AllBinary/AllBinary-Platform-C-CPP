@@ -62,7 +62,7 @@ class GameInitializationInterface;
         
 class GameInitializationInterfaceFactoryInterface
             : public virtual Object
-         {
+             {
 
     public: virtual GameInitializationInterface* getInstance() = 0;
 

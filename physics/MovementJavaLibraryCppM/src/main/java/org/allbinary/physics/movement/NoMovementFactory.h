@@ -64,7 +64,7 @@ class Movement;
         
 class NoMovementFactory
             : public virtual Object
-         {
+             {
 
     private: static NoMovementFactory* instance_owner();
     private: static NoMovementFactory* instance;

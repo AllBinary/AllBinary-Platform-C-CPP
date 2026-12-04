@@ -11,9 +11,15 @@
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/score/NullHighScoresSingletonFactory.h")
 #include "org/allbinary/game/score/NullHighScoresSingletonFactory.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScore.h")
 #include "org/allbinary/game/score/HighScore.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorFactory.h")
 #include "org/allbinary/graphics/color/BasicColorFactory.h"
 #endif

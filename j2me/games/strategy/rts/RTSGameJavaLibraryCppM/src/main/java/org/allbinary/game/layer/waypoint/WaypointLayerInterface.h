@@ -81,7 +81,7 @@ class WaypointRunnableLogHelper;
         
 class WaypointLayerInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

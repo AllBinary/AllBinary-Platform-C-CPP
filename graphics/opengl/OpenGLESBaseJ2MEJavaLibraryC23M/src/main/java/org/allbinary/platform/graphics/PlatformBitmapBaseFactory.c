@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/platform/graphics/PlatformBitmapBaseFactory.h"
 #include "javax/microedition/lcdui/Image.h"
+#if __has_include("org/allbinary/platform/graphics/PlatformBitmapBase.h")
 #include "org/allbinary/platform/graphics/PlatformBitmapBase.h"
+#endif
 
 
 PlatformBitmapBaseFactory* PlatformBitmapBaseFactory_NULL_PLATFORM_BITMAP_BASE_FACTORY;

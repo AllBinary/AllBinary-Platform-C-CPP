@@ -69,7 +69,7 @@ class BasicColorUtil;
         
 class BasicColor
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

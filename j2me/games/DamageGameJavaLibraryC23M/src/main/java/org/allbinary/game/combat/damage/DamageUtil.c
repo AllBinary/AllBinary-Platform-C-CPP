@@ -4,7 +4,9 @@
 #include "org/allbinary/game/layer/special/CollidableDestroyableDamageableLayer.h"
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/game/combat/damage/DamageableInterface.h")
 #include "org/allbinary/game/combat/damage/DamageableInterface.h"
+#endif
 
 
 static DamageUtil* DamageUtil_instance;

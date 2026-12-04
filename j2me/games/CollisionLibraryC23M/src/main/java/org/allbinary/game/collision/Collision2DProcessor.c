@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/collision/Collision2DProcessor.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/collision/CollisionProcessor.h")
 #include "org/allbinary/game/collision/CollisionProcessor.h"
+#endif
 
 
 

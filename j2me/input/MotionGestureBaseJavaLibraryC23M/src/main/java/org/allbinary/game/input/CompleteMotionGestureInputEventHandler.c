@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListener.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListener.h"
+#endif
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEvent.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h")
 #include "org/allbinary/game/input/CompleteMotionGestureInputEventListenerInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

@@ -80,7 +80,7 @@ class AdjustedImageArrayAnimation;
         
 class ImageArrayAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
     private: int32_t dx = 0;
 

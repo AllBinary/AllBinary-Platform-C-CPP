@@ -4,13 +4,27 @@
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #include "org/allbinary/logic/system/SoftwareInformation.h"
 #include "org/allbinary/logic/system/security/licensing/AbeClientInformationInterface.h"
+#if __has_include("org/allbinary/game/score/HighScoresBase.h")
 #include "org/allbinary/game/score/HighScoresBase.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScores.h")
 #include "org/allbinary/game/score/HighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresResultsListener.h")
 #include "org/allbinary/game/score/HighScoresResultsListener.h"
+#endif
+#if __has_include("org/allbinary/game/score/RecordStoreHighScores.h")
 #include "org/allbinary/game/score/RecordStoreHighScores.h"
+#endif
+#if __has_include("org/allbinary/game/score/ScoreComparator.h")
 #include "org/allbinary/game/score/ScoreComparator.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelper2.h")
 #include "org/allbinary/game/score/HighScoresHelper2.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresHelperBaseInterface.h")
 #include "org/allbinary/game/score/HighScoresHelperBaseInterface.h"
+#endif
 
 
 

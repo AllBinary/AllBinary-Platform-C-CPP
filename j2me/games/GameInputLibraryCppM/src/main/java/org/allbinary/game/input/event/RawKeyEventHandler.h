@@ -72,7 +72,7 @@ class RawKeyEventListener;
         
 class RawKeyEventHandler
             : public virtual Object
-         {
+             {
 
     private: static RawKeyEventHandler* instance_owner();
     private: static RawKeyEventHandler* instance;

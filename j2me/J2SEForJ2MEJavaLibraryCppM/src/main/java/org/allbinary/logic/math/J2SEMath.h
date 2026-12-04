@@ -61,7 +61,7 @@
         
 class J2SEMath
             : public virtual Object
-         {
+             {
 
     private: static J2SEMath* instance_owner();
     private: static J2SEMath* instance;

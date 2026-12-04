@@ -326,7 +326,7 @@ default: {
     int32_t index = 0;index < 4; index++)
         {
 
-                        if(newGeographicMapCellPosition == this->getCellPositionNoThrow(index, oldGeographicMapCellPosition))
+                        if((dynamic_cast<const void*>(newGeographicMapCellPosition) == dynamic_cast<const void*>(this->getCellPositionNoThrow(index, oldGeographicMapCellPosition))))
                         
                                     {
                                     

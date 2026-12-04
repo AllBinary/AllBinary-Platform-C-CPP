@@ -72,7 +72,7 @@ class GeographicMapCellTypeFactory;
         
 class GeographicMapCellType
             : public virtual Object
-         {
+             {
 
     public: static std::vector<GeographicMapCellType*> NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY;
 

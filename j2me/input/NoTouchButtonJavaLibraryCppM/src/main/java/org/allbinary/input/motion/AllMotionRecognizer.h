@@ -61,7 +61,7 @@
         
 class AllMotionRecognizer
             : public virtual Object
-         {
+             {
 
     private: static inline int32_t index = 0;
 

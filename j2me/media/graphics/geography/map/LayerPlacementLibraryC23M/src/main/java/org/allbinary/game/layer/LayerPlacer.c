@@ -8,9 +8,15 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/EnumerationUtil.h"
+#if __has_include("org/allbinary/game/layer/LayerPlacementInterface.h")
 #include "org/allbinary/game/layer/LayerPlacementInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
 #include "org/allbinary/game/layer/LayerPlacementType.h"
+#endif
+#if __has_include("org/allbinary/game/layer/LayerPlacementTypeFactory.h")
 #include "org/allbinary/game/layer/LayerPlacementTypeFactory.h"
+#endif
 
 
 

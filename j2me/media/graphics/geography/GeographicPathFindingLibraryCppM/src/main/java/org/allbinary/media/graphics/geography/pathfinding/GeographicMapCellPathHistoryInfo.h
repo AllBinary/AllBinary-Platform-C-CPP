@@ -61,7 +61,7 @@ class SimpleGeographicMapCellPositionFactory;
         
 class GeographicMapCellPathHistoryInfo
             : public virtual Object
-         {
+             {
 
 
             

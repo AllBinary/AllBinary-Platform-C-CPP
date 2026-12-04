@@ -30,7 +30,11 @@ typedef struct PickedUpLayerType PickedUpLayerType;
 typedef struct IconLayer IconLayer;
 typedef struct Animation Animation;
 typedef struct AllBinaryLayer AllBinaryLayer;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PickedUpLayerInterfaceFactory PickedUpLayerInterfaceFactory;
 struct PickedUpLayerInterfaceFactory {
@@ -57,6 +61,14 @@ void PickedUpLayerInterfaceFactory_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void PickedUpLayerInterfaceFactory_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/layer/pickup/PickedUpLayerInterfaceFactoryBase.h"
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
@@ -74,4 +86,5 @@ void PickedUpLayerInterfaceFactory_register(void);
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORY_H
+#endif // ORG_ALLBINARY_GAME_LAYER_PICKUP_PICKEDUPLAYERINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

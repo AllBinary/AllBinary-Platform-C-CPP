@@ -4,8 +4,12 @@
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
 #include "org/allbinary/logic/util/event/NullEventListener.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEvent.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEvent.h"
+#endif
 
 
 static GameNotificationEventHandler* GameNotificationEventHandler_instance;

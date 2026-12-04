@@ -74,7 +74,7 @@ class DatabaseEncoder;
         
 class WeakCrypt
             : public virtual Object
-         {
+             {
 
     private: static std::vector<std::string> keys;
 

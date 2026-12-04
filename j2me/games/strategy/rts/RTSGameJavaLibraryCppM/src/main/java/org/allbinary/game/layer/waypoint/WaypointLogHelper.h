@@ -64,7 +64,7 @@ class BasicArrayList;
         
 class WaypointLogHelper
             : public virtual Object
-         {
+             {
 
     private: static WaypointLogHelper* instance_owner();
     private: static WaypointLogHelper* instance;

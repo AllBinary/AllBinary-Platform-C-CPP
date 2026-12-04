@@ -28,7 +28,11 @@
 typedef struct ThirdPartyInApplicationPurchaseInterface ThirdPartyInApplicationPurchaseInterface;
 typedef struct LockableFeature LockableFeature;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchaseInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ThirdPartyInApplicationPurchase ThirdPartyInApplicationPurchase;
 struct ThirdPartyInApplicationPurchase {
@@ -70,5 +74,14 @@ void ThirdPartyInApplicationPurchase_staticInit(void);
 void ThirdPartyInApplicationPurchase_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_THIRDPARTYINAPPLICATIONPURCHASE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_THIRDPARTYINAPPLICATIONPURCHASE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_THIRDPARTYINAPPLICATIONPURCHASE_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/system/security/licensing/ThirdPartyInApplicationPurchaseInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_SECURITY_LICENSING_THIRDPARTYINAPPLICATIONPURCHASE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

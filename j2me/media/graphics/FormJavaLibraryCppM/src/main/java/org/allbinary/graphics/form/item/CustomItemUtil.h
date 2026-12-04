@@ -66,7 +66,7 @@ class ABCustomItem;
         
 class CustomItemUtil
             : public virtual Object
-         {
+             {
 
     private: static CustomItemUtil* instance_owner();
     private: static CustomItemUtil* instance;

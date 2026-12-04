@@ -60,7 +60,7 @@ class StringUtil;
         
 class GameMode
             : public virtual Object
-         {
+             {
 
     private: static GameMode* NONE_owner();
     public: static GameMode* NONE;

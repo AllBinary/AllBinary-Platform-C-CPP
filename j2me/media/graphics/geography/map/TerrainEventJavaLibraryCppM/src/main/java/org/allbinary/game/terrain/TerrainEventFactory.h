@@ -67,7 +67,7 @@ class TerrainEvent;
         
 class TerrainEventFactory
             : public virtual Object
-        , public virtual AllBinaryEventObjectFactoryInterface {
+            , public virtual AllBinaryEventObjectFactoryInterface {
 
 public: TerrainEventFactory();
 

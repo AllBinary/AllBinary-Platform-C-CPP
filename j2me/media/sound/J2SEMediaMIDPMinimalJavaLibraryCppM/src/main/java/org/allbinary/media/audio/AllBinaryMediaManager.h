@@ -97,7 +97,7 @@ class PCClipWavPlayer;
         //J2SEMediaMIDPMinimalJavaLibrary
 class AllBinaryMediaManager
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string THIS = "AllBinaryMediaManagerPC";
 

@@ -59,7 +59,7 @@
         
 class VectorInterface
             : public virtual Object
-         {
+             {
 
     public: virtual std::vector<std::vector<int32_t>> getPoints(int32_t frame) = 0;
 

@@ -66,7 +66,7 @@ class CacheableInterface;
         
 class CacheableInterfaceFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -70,7 +70,7 @@ class DemoCanvas;
         
 class DemoCanvasProgressUtil
             : public virtual Object
-         {
+             {
 
     public: static void showProgress(DemoCanvas* demoCanvas);
 

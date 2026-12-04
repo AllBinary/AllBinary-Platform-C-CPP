@@ -25,7 +25,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/util/Hashtable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ABHashtable ABHashtable;
 struct ABHashtable {
@@ -159,5 +163,14 @@ void ABHashtable_staticInit(void);
 void ABHashtable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_UTIL_ABHASHTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_UTIL_ABHASHTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_UTIL_ABHASHTABLE_H_AFTER_STRUCT
+
+#include "java/util/Hashtable.h"
+
+
+
+#endif // ORG_ALLBINARY_UTIL_ABHASHTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

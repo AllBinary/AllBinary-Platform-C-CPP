@@ -70,7 +70,7 @@ class AbFile;
         
 class FileWrapperUtil
             : public virtual Object
-         {
+             {
 
     public: static std::vector<AbFile*> wrapFiles(std::vector<Object*> files);
 

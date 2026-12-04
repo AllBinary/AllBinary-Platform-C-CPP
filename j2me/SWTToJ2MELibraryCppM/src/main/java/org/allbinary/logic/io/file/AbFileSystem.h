@@ -70,7 +70,7 @@ class CommonStrings;
         //SWTToJ2ME
 class AbFileSystem
             : public virtual Object
-         {
+             {
 
     private: static AbFileSystem* instance_owner();
     private: static AbFileSystem* instance;

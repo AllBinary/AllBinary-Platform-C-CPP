@@ -61,7 +61,7 @@ class GeographicMapCellPosition;
         
 class PathFindingNodeCostInfoFactoryBaseInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

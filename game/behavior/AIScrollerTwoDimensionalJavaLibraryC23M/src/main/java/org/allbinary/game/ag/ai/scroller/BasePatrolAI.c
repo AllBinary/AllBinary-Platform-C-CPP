@@ -50,6 +50,9 @@
 #if __has_include("org/allbinary/util/BasicDecimal.h")
 #include "org/allbinary/util/BasicDecimal.h"
 #endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 
 
 int32_t BasePatrolAI_MAX_DISTANCE;
@@ -104,7 +107,7 @@ void BasePatrolAI_init(BasePatrolAI* this, ABHashtable* hashtable, AllBinaryLaye
     BasePatrolAI_register();
         BasicAI_init(&this->base, ownerLayerInterface, gameInput);
         BasePatrolAI_initFields(this);
-        this->maxDistance = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE))));
+        this->maxDistance = ((int32_t) java_unbox_int64_nullable(Hashtable_get(hashtable, (BasePatrolAI_staticInit(), BasePatrolAI_MAX_DISTANCE))));
         this->currentDistance = Integer_intValue(this->maxDistance);
 }
 

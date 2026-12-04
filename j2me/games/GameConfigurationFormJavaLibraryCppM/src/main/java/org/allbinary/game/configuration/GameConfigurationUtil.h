@@ -93,7 +93,7 @@ class GameConfigurationCentral;
         
 class GameConfigurationUtil
             : public virtual Object
-         {
+             {
 
     private: static GameConfigurationUtil* instance_owner();
     private: static GameConfigurationUtil* instance;

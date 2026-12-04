@@ -67,7 +67,7 @@ class CacheableInterface;
         
 class NoCacheableFactory
             : public virtual Object
-        , public virtual CacheableInterfaceFactoryInterface {
+            , public virtual CacheableInterfaceFactoryInterface {
 
 public: NoCacheableFactory();
 

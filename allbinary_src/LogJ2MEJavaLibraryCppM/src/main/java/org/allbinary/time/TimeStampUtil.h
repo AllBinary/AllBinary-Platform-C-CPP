@@ -61,7 +61,7 @@
         //ActualPlatform
 /*actual*/ class TimeStampUtil
             : public virtual Object
-         {
+             {
 
     private: static TimeStampUtil* instance_owner();
     private: static TimeStampUtil* instance;

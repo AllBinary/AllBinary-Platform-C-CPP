@@ -69,7 +69,7 @@ class GameFeatureImageCacheFactory;
         
 class AnimationFrameToImageUtil
             : public virtual Object
-         {
+             {
 
     private: static AnimationFrameToImageUtil* instance_owner();
     private: static AnimationFrameToImageUtil* instance;

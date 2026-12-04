@@ -62,7 +62,7 @@ class Layer;
         
 class LinePathAnimation
             : public virtual Object
-         {
+             {
 
     private: static LinePathAnimation* instance_owner();
     private: static LinePathAnimation* instance;

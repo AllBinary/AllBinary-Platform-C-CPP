@@ -59,7 +59,7 @@
         
 class OpenGLFeatureUtil
             : public virtual Object
-         {
+             {
 
     private: static OpenGLFeatureUtil* instance_owner();
     private: static OpenGLFeatureUtil* instance;

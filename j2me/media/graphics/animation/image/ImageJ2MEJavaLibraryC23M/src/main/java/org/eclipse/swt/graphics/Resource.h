@@ -11,6 +11,10 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct Resource Resource;
 struct Resource {
@@ -30,5 +34,13 @@ void Resource_staticInit(void);
 void Resource_register(void);
 
 
-
 #endif // ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H_AFTER_STRUCT
+#define ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ECLIPSE_SWT_GRAPHICS_RESOURCE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

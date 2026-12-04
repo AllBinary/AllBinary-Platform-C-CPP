@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct BasicAnimationInterfaceFactoryInterface BasicAnimationInterfaceFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ResourceAnimationInterfaceFactoryInterface ResourceAnimationInterfaceFactoryInterface;
 struct ResourceAnimationInterfaceFactoryInterface {
@@ -40,8 +44,16 @@ static inline BasicAnimationInterfaceFactoryInterface* ResourceAnimationInterfac
 }
 
 
+#endif // ORG_ALLBINARY_ANIMATION_RESOURCE_RESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_RESOURCE_RESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_RESOURCE_RESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+
+
+
 #if __has_include("org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/animation/BasicAnimationInterfaceFactoryInterface.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_RESOURCE_RESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H
+#endif // ORG_ALLBINARY_ANIMATION_RESOURCE_RESOURCEANIMATIONINTERFACEFACTORYINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

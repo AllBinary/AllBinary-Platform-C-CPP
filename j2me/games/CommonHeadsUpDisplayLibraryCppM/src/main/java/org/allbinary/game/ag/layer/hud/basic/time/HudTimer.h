@@ -65,7 +65,7 @@ class GameTickTimeDelayHelperFactory;
         
 class HudTimer
             : public virtual Object
-         {
+             {
 
     private: int64_t startTime =  -1;
 

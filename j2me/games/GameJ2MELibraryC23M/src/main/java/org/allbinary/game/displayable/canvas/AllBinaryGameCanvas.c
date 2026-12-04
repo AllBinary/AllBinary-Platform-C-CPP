@@ -120,36 +120,96 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvasInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/MenuListener.h")
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PopupMenuInterface.h")
 #include "org/allbinary/game/displayable/canvas/PopupMenuInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasPauseRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasPauseRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/FormUtil.h")
 #include "org/allbinary/game/displayable/canvas/FormUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/MyFormUtil.h")
 #include "org/allbinary/game/displayable/canvas/MyFormUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/EndGameInfo.h")
 #include "org/allbinary/game/displayable/canvas/EndGameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoGameBehavior.h")
 #include "org/allbinary/game/displayable/canvas/DemoGameBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BaseMenuBehavior.h")
 #include "org/allbinary/game/displayable/canvas/BaseMenuBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BaseGameBehavior.h")
 #include "org/allbinary/game/displayable/canvas/BaseGameBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicPopupMenuPaintable.h")
 #include "org/allbinary/game/displayable/canvas/BasicPopupMenuPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PopupMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/PopupMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/InGameMenuBehavior.h")
 #include "org/allbinary/game/displayable/canvas/InGameMenuBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameLimitedCommandTextItemArrayFactory.h")
 #include "org/allbinary/game/displayable/canvas/GameLimitedCommandTextItemArrayFactory.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/PopupCommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/PopupCommandFormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameProcessor.h")
 #include "org/allbinary/game/displayable/canvas/GameProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/CheatGameInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/CheatGameInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/EndGameProcessor.h")
 #include "org/allbinary/game/displayable/canvas/EndGameProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/StartIntermissionProcessor.h")
 #include "org/allbinary/game/displayable/canvas/StartIntermissionProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/EndGamePaintable.h")
 #include "org/allbinary/game/displayable/canvas/EndGamePaintable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullDemoPaintable.h")
 #include "org/allbinary/game/displayable/canvas/NullDemoPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoPaintableInterface.h")
 #include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/FormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/FormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/SaveHighScoreRunnable.h")
 #include "org/allbinary/game/displayable/canvas/SaveHighScoreRunnable.h"
+#endif
 #if __has_include("org/allbinary/game/paint/ColorFillPaintableFactory.h")
 #include "org/allbinary/game/paint/ColorFillPaintableFactory.h"
 #endif
@@ -623,6 +683,9 @@
 #endif
 #if __has_include("org/allbinary/util/GenericOperatingSystem.h")
 #include "org/allbinary/util/GenericOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #endif
 #if __has_include("org/allbinary/logic/system/os/OperatingSystemFactory.h")
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
@@ -1107,6 +1170,9 @@
 #if __has_include("org/allbinary/util/AllBinarySensor.h")
 #include "org/allbinary/util/AllBinarySensor.h"
 #endif
+#if __has_include("org/allbinary/input/AllBinarySensor.h")
+#include "org/allbinary/input/AllBinarySensor.h"
+#endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLThreadUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLThreadUtil.h"
 #endif
@@ -1529,6 +1595,9 @@
 #endif
 #if __has_include("org/allbinary/util/ThreadPool.h")
 #include "org/allbinary/util/ThreadPool.h"
+#endif
+#if __has_include("org/allbinary/thread/ThreadPool.h")
+#include "org/allbinary/thread/ThreadPool.h"
 #endif
 #if __has_include("org/allbinary/graphics/opengles/OpenGLFeatureUtil.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
@@ -2680,7 +2749,7 @@ void AllBinaryGameCanvas_loadState(AllBinaryGameCanvas* this) {
         ABHashtable* hashtable = AllBinaryGameCanvas_getLoadStateHashtable(this);
         if (hashtable != nullptr && Hashtable_size(hashtable) > 0) {
             const char* levelAsString = ((const char*) Hashtable_get(hashtable, ((void*) (GameInfo_staticInit(), GameInfo_LEVEL_NAME))));
-            int32_t level = ((int32_t) (((int32_t) strtoll(levelAsString, nullptr, 10))));
+            int32_t level = ((int32_t) (((int32_t) strtol(levelAsString, nullptr, 10))));
             GameInfo* gameInfo = AllBinaryGameLayerManager_getGameInfo(this->gameLayerManager);
             GameInfo_setCurrentLevel(gameInfo, level);
         }

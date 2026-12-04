@@ -92,7 +92,7 @@ class Animation;
         
 class IndependentVectorExplosionRotationAnimationFactory
             : public virtual Object
-        , public virtual ProceduralAnimationInterfaceFactoryInterface {
+            , public virtual ProceduralAnimationInterfaceFactoryInterface {
 
     private: std::vector<std::vector<std::vector<int32_t>>> framePoints;
 

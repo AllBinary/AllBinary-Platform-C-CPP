@@ -14,7 +14,9 @@
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
 #include "org/allbinary/media/ScaleProperties.h"
 #include "org/allbinary/media/audio/Sound.h"
+#if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
 #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#endif
 #if __has_include("org/allbinary/graphics/color/BasicColorUtil.h")
 #include "org/allbinary/graphics/color/BasicColorUtil.h"
 #endif

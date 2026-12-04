@@ -71,7 +71,7 @@ class AllBinaryGameCanvas;
         
 class DemoGameBehavior
             : public virtual Object
-         {
+             {
 
     private: static DemoGameBehavior* instance_owner();
     private: static DemoGameBehavior* instance;

@@ -73,7 +73,7 @@ class RepaintRunnable;
         
 class RepaintBehavior
             : public virtual Object
-         {
+             {
 
     private: static RepaintBehavior* instance_owner();
     private: static RepaintBehavior* instance;

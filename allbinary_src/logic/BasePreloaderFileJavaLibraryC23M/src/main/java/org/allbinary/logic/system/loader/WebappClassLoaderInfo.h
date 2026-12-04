@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/ClassLoader.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct WebappClassLoaderInfo WebappClassLoaderInfo;
 struct WebappClassLoaderInfo {
@@ -49,5 +53,14 @@ void WebappClassLoaderInfo_staticInit(void);
 void WebappClassLoaderInfo_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_SYSTEM_LOADER_WEBAPPCLASSLOADERINFO_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_SYSTEM_LOADER_WEBAPPCLASSLOADERINFO_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_SYSTEM_LOADER_WEBAPPCLASSLOADERINFO_H_AFTER_STRUCT
+
+#include "java/lang/ClassLoader.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_SYSTEM_LOADER_WEBAPPCLASSLOADERINFO_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

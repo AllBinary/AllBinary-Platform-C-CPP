@@ -57,7 +57,7 @@
         
 class PickupableInterface
             : public virtual Object
-         {
+             {
 
 };
 

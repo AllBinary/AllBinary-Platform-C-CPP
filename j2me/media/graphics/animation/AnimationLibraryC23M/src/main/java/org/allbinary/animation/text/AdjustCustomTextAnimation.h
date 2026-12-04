@@ -28,7 +28,11 @@
 typedef struct CustomTextAnimation CustomTextAnimation;
 typedef struct Graphics Graphics;
 typedef struct AnimationBehavior AnimationBehavior;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/text/CustomTextAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AdjustCustomTextAnimation AdjustCustomTextAnimation;
 struct AdjustCustomTextAnimation {
@@ -179,5 +183,14 @@ void AdjustCustomTextAnimation_staticInit(void);
 void AdjustCustomTextAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_TEXT_ADJUSTCUSTOMTEXTANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_TEXT_ADJUSTCUSTOMTEXTANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_TEXT_ADJUSTCUSTOMTEXTANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/text/CustomTextAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_TEXT_ADJUSTCUSTOMTEXTANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

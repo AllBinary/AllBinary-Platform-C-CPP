@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/midlet/MidletFactoryInterface.h"
 #include "javax/microedition/midlet/MIDlet.h"
+#if __has_include("org/allbinary/midlet/AllBinaryMidlet.h")
 #include "org/allbinary/midlet/AllBinaryMidlet.h"
+#endif
 
 
 

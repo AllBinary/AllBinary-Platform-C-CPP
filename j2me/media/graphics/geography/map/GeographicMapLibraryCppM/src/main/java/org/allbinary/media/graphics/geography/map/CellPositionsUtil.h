@@ -81,7 +81,7 @@ class BasicGeographicMap;
         
 class CellPositionsUtil
             : public virtual Object
-         {
+             {
 
     private: static CellPositionsUtil* instance_owner();
     private: static CellPositionsUtil* instance;

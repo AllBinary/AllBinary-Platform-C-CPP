@@ -59,7 +59,7 @@
         
 class AnimationBehavior
             : public virtual Object
-         {
+             {
 
     private: static AnimationBehavior* instance_owner();
     private: static AnimationBehavior* instance;

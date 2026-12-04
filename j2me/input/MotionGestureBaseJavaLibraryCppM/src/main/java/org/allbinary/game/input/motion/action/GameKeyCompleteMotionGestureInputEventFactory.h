@@ -69,7 +69,7 @@ class GameKeyCompleteMotionGestureInputEvent;
         
 class GameKeyCompleteMotionGestureInputEventFactory
             : public virtual Object
-         {
+             {
 
     private: static GameKeyCompleteMotionGestureInputEventFactory* SINGLETON_owner();
     private: static GameKeyCompleteMotionGestureInputEventFactory* SINGLETON;

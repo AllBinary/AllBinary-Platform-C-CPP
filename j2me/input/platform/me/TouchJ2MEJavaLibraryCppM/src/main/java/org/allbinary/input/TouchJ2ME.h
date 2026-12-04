@@ -67,7 +67,7 @@ class CommonStrings;
         //TouchJ2ME
 class TouchJ2ME
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

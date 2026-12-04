@@ -5,9 +5,15 @@
 #include "org/allbinary/string/CommonPhoneStrings.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/math/Angle.h")
 #include "org/allbinary/math/Angle.h"
+#endif
+#if __has_include("org/allbinary/math/NamedAngle.h")
 #include "org/allbinary/math/NamedAngle.h"
+#endif
+#if __has_include("org/allbinary/math/FrameUtil.h")
 #include "org/allbinary/math/FrameUtil.h"
+#endif
 #if __has_include("org/allbinary/string/CommonStrings.h")
 #include "org/allbinary/string/CommonStrings.h"
 #endif

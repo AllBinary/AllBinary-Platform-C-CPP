@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct TouchButtonResource TouchButtonResource;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/motion/button/TouchButtonResource.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TouchButtonUpResource TouchButtonUpResource;
 struct TouchButtonUpResource {
@@ -47,5 +51,14 @@ void TouchButtonUpResource_staticInit(void);
 void TouchButtonUpResource_register(void);
 
 
-
 #endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONUPRESOURCE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONUPRESOURCE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONUPRESOURCE_H_AFTER_STRUCT
+
+#include "org/allbinary/input/motion/button/TouchButtonResource.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_BUTTON_TOUCHBUTTONUPRESOURCE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

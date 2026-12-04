@@ -135,13 +135,13 @@ BasicColor* SpriteIndexedAnimation_getBasicColorP(SpriteIndexedAnimation* this) 
 
 void SpriteIndexedAnimation_paintFrame(SpriteIndexedAnimation* this, Graphics* graphics, int32_t frame, int32_t x, int32_t y) {
         SpriteIndexedAnimation_setFrame(this, frame);
-        Layer_setPosition(this->sprite, x, y);
+        GameLayer_setPosition(this->sprite, x, y);
         Sprite_paint(this->sprite, graphics);
 }
 
 
 void SpriteIndexedAnimation_paintXY(SpriteIndexedAnimation* this, Graphics* graphics, int32_t x, int32_t y) {
-        Layer_setPosition(this->sprite, x, y);
+        GameLayer_setPosition(this->sprite, x, y);
         Sprite_paint(this->sprite, graphics);
 }
 
@@ -190,7 +190,7 @@ int32_t SpriteIndexedAnimation_getLastFrame(SpriteIndexedAnimation* this) {
 }
 
 
-void SpriteIndexedAnimation_setSequence(SpriteIndexedAnimation* this, int32_t* sequence) {
+void (SpriteIndexedAnimation_setSequence)(SpriteIndexedAnimation* this, int32_t* sequence) {
 }
 
 

@@ -29,7 +29,11 @@ typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInter
 typedef struct NullAnimationFactory NullAnimationFactory;
 typedef struct Animation Animation;
 typedef struct ScaleProperties ScaleProperties;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AnimationInterfaceFactoryInterfaceComposite AnimationInterfaceFactoryInterfaceComposite;
 struct AnimationInterfaceFactoryInterfaceComposite {
@@ -55,5 +59,14 @@ void AnimationInterfaceFactoryInterfaceComposite_staticInit(void);
 void AnimationInterfaceFactoryInterfaceComposite_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACEFACTORYINTERFACECOMPOSITE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACEFACTORYINTERFACECOMPOSITE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACEFACTORYINTERFACECOMPOSITE_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_ANIMATIONINTERFACEFACTORYINTERFACECOMPOSITE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

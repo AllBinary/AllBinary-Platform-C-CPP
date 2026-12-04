@@ -3,7 +3,9 @@
 #include "org/allbinary/game/score/ScoreableInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerFactoryInterface.h"
+#if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayer.h")
 #include "org/allbinary/game/ag/layer/pickup/points/PointsLayer.h"
+#endif
 
 
 

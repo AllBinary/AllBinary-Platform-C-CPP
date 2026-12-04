@@ -60,7 +60,7 @@ class StringUtil;
         
 class PlayerType
             : public virtual Object
-         {
+             {
 
     private: int32_t id;
 

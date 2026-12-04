@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/tick/NullTickable.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/tick/TickableInterface.h")
 #include "org/allbinary/game/tick/TickableInterface.h"
+#endif
 
 
 static NullTickable* NullTickable_SINGLETON;

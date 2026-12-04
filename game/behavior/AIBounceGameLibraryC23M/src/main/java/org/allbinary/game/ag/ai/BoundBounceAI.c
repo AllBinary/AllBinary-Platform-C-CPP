@@ -34,6 +34,9 @@
 #if __has_include("org/allbinary/layer/GPoint.h")
 #include "org/allbinary/layer/GPoint.h"
 #endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
+#endif
 #if __has_include("org/allbinary/game/ag/ai/GPoint.h")
 #include "org/allbinary/game/ag/ai/GPoint.h"
 #endif
@@ -60,6 +63,9 @@
 #endif
 #if __has_include("org/allbinary/layer/GPoint.h")
 #include "org/allbinary/layer/GPoint.h"
+#endif
+#if __has_include("org/allbinary/graphics/GPoint.h")
+#include "org/allbinary/graphics/GPoint.h"
 #endif
 
 

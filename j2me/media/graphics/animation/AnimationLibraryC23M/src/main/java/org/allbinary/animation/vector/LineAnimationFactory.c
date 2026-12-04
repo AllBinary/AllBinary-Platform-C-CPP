@@ -3,7 +3,9 @@
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/media/ScaleProperties.h"
+#if __has_include("org/allbinary/animation/vector/LineAnimation.h")
 #include "org/allbinary/animation/vector/LineAnimation.h"
+#endif
 
 
 

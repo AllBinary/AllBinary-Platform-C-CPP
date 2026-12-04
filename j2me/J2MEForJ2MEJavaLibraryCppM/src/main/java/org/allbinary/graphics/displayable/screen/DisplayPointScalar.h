@@ -60,7 +60,7 @@ class GPoint;
         
 class DisplayPointScalar
             : public virtual Object
-         {
+             {
 
     private: static DisplayPointScalar* instance_owner();
     private: static DisplayPointScalar* instance;

@@ -66,7 +66,7 @@ class Log;
         //ActualPlatform
 /*actual*/ class LogFactory
             : public virtual Object
-         {
+             {
 
     private: static Log* LOG_owner();
     public: static Log* LOG;

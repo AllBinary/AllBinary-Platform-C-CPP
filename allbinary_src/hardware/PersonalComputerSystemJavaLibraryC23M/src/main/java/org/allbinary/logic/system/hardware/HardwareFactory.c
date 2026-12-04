@@ -4,7 +4,9 @@
 #include "org/allbinary/logic/system/os/OperatingSystems.h"
 #include "org/allbinary/logic/system/hardware/linux/LinuxHardware.h"
 #include "org/allbinary/logic/system/hardware/windows/WindowsHardware.h"
+#if __has_include("org/allbinary/logic/system/hardware/HardwareInterface.h")
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#endif
 
 
 static HardwareFactory* HardwareFactory_instance;

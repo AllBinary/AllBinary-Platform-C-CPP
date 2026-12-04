@@ -59,7 +59,7 @@
         
 class EclipseDisplay
             : public virtual Object
-         {
+             {
 
 
             

@@ -62,7 +62,7 @@ class SmallIntegerSingletonFactory;
         
 class Aggression
             : public virtual Object
-         {
+             {
 
     private: int32_t ram;
 

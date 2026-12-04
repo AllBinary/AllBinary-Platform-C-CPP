@@ -33,9 +33,13 @@ typedef struct AllBinaryLayerManager AllBinaryLayerManager;
 typedef struct BasicLayerProcessor BasicLayerProcessor;
 typedef struct CommonStrings CommonStrings;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/BasicLayerProcessor.h"
 // #include "org/allbinary/logic/string/StringMaker.h"
 // #include "org/allbinary/logic/string/StringUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DestroyedLayerProcessor DestroyedLayerProcessor;
 struct DestroyedLayerProcessor {
@@ -66,8 +70,19 @@ void DestroyedLayerProcessor_staticInit(void);
 void DestroyedLayerProcessor_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYEDLAYERPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYEDLAYERPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYEDLAYERPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/BasicLayerProcessor.h"
+// #include "org/allbinary/logic/string/StringMaker.h"
+// #include "org/allbinary/logic/string/StringUtil.h"
+
+
 #if __has_include("org/allbinary/layer/BasicLayerProcessor.h")
 #include "org/allbinary/layer/BasicLayerProcessor.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYEDLAYERPROCESSOR_H
+#endif // ORG_ALLBINARY_GAME_COMBAT_DESTROY_DESTROYEDLAYERPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

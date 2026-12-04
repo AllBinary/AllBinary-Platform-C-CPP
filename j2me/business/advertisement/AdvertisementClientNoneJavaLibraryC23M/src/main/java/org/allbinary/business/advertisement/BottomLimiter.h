@@ -28,6 +28,10 @@
 typedef struct GameAdStateFactory GameAdStateFactory;
 typedef struct GameAdState GameAdState;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BottomLimiter BottomLimiter;
 struct BottomLimiter {
@@ -59,5 +63,13 @@ void BottomLimiter_staticInit(void);
 void BottomLimiter_register(void);
 
 
-
 #endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_BOTTOMLIMITER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_BOTTOMLIMITER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_BOTTOMLIMITER_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_BUSINESS_ADVERTISEMENT_BOTTOMLIMITER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

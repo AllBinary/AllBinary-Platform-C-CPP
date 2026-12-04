@@ -64,7 +64,7 @@ class StringMaker;
         
 class LocalPlayerInputIdFactory
             : public virtual Object
-         {
+             {
 
     private: static LocalPlayerInputIdFactory* instance_owner();
     private: static LocalPlayerInputIdFactory* instance;

@@ -7,7 +7,9 @@
 #include "org/allbinary/graphics/color/BasicColor.h"
 #include "org/allbinary/image/sprite/AnimationFactorySpriteScaleUtil.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
+#if __has_include("org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h")
 #include "org/allbinary/animation/image/sprite/SpriteIndexedAnimation.h"
+#endif
 
 
 

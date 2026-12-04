@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
 #include "org/allbinary/game/tracking/TrackingEvent.h"
+#endif
 
 
 

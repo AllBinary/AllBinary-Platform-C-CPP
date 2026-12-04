@@ -76,7 +76,7 @@ class ObjectPermutationVisitor;
         
 class OrderedObjectArrayPermutationUtil
             : public virtual Object
-         {
+             {
 
     private: static OrderedObjectArrayPermutationUtil* instance_owner();
     private: static OrderedObjectArrayPermutationUtil* instance;

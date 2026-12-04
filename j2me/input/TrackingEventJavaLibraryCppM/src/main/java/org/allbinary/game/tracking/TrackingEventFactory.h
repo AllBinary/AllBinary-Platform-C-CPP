@@ -71,7 +71,7 @@ class TrackingEventHandler;
         
 class TrackingEventFactory
             : public virtual Object
-        , public virtual AllBinaryEventObjectFactoryInterface {
+            , public virtual AllBinaryEventObjectFactoryInterface {
 
 public: TrackingEventFactory();
 

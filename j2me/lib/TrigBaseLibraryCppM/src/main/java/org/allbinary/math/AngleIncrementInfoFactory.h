@@ -71,7 +71,7 @@ class AngleIncrementInfo;
         
 class AngleIncrementInfoFactory
             : public virtual Object
-         {
+             {
 
     private: static AngleIncrementInfoFactory* instance_owner();
     private: static AngleIncrementInfoFactory* instance;

@@ -95,7 +95,7 @@ class OpenGLObject3dProcessor;
         
 class ShaderComposite
             : public virtual Object
-         {
+             {
 
     public: OpenGLProcessor* disableProgramShaderOpenGLProcessor;
 

@@ -77,7 +77,7 @@ class NoSound;
         
 class PlayerQueue
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string TOTAL = "Sounds In Queue: ";
 

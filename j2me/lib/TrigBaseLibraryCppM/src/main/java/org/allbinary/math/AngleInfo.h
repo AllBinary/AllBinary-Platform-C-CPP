@@ -80,7 +80,7 @@ class FrameUtil;
         
 class AngleInfo
             : public virtual Object
-         {
+             {
 
     public: static AngleInfo* getInstance(int16_t angleIncrement);
 

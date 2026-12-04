@@ -4,7 +4,9 @@
 #include "org/allbinary/AppletUtil.h"
 #include "org/allbinary/J2MEUtil.h"
 #include "org/allbinary/canvas/Processor.h"
+#if __has_include("org/allbinary/midlet/MidletExitProcessor.h")
 #include "org/allbinary/midlet/MidletExitProcessor.h"
+#endif
 
 
 static MidletExitProcessorFactory* MidletExitProcessorFactory_instance;

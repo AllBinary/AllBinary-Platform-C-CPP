@@ -58,7 +58,7 @@ class AllBinaryLayer;
         
 class TrackListenerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void finished(AllBinaryLayer* layerInterface) = 0;
 

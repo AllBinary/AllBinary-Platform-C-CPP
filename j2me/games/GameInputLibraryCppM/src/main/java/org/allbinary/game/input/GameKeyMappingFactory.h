@@ -77,7 +77,7 @@ class GameKeyFactory;
         
 class GameKeyMappingFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

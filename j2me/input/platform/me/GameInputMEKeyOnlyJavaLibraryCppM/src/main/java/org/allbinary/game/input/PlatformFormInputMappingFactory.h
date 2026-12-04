@@ -70,7 +70,7 @@ class GameKeyFactory;
         
 class PlatformFormInputMappingFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "javax/microedition/lcdui/NullImage.h"
 #include "org/allbinary/graphics/color/BasicColor.h"
+#if __has_include("org/allbinary/graphics/form/item/ABCustomItem.h")
 #include "org/allbinary/graphics/form/item/ABCustomItem.h"
+#endif
 
 
 

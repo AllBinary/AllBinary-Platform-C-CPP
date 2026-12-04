@@ -71,7 +71,7 @@ class InputFactory;
         
 class GameInputProcessorUtil
             : public virtual Object
-         {
+             {
 
     public: static void init(std::vector<GameInputProcessor*> inputProcessorArray);
 

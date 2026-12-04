@@ -79,7 +79,7 @@ class PathUtil;
         
 class AbPath
             : public virtual Object
-         {
+             {
 
     public: static AbPath* createAbPath();
 

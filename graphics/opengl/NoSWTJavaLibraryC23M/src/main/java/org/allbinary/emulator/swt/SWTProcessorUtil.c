@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/emulator/swt/SWTProcessorUtil.h"
+#if __has_include("org/allbinary/emulator/swt/SWTProcessor.h")
 #include "org/allbinary/emulator/swt/SWTProcessor.h"
+#endif
 
 
 static SWTProcessorUtil* SWTProcessorUtil_instance;

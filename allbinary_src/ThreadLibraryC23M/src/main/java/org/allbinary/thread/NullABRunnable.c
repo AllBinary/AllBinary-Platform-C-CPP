@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/thread/NullABRunnable.h"
+#if __has_include("org/allbinary/thread/ABRunnable.h")
 #include "org/allbinary/thread/ABRunnable.h"
+#endif
 
 
 static NullABRunnable* NullABRunnable_instance;

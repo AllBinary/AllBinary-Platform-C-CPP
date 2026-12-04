@@ -59,7 +59,7 @@
         
 class PathData
             : public virtual Object
-         {
+             {
 
     private: static PathData* instance_owner();
     private: static PathData* instance;

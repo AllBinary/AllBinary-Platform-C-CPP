@@ -7,11 +7,21 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/collision/CollidableInterface.h")
 #include "org/allbinary/game/collision/CollidableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/collision/LayerCollisionUtil.h")
 #include "org/allbinary/game/collision/LayerCollisionUtil.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h")
 #include "org/allbinary/game/collision/CollidableInterfaceCompositeInterface.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionTypeFactory.h")
 #include "org/allbinary/game/collision/CollisionTypeFactory.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollisionType.h")
 #include "org/allbinary/game/collision/CollisionType.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringMaker.h")
 #include "org/allbinary/logic/string/StringMaker.h"
 #endif

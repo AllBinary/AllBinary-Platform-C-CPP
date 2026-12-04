@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/terrain/TerrainEvent.h"
 #include "org/allbinary/logic/string/StringMaker.h"
+#if __has_include("org/allbinary/game/terrain/BasicTerrainInfo.h")
 #include "org/allbinary/game/terrain/BasicTerrainInfo.h"
+#endif
 
 
 

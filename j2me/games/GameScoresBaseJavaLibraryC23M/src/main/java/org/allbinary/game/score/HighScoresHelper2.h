@@ -29,7 +29,11 @@ typedef struct HighScoresHelperBase HighScoresHelperBase;
 typedef struct NullHighScoresSingletonFactory NullHighScoresSingletonFactory;
 typedef struct HighScores HighScores;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/score/HighScoresHelperBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoresHelper2 HighScoresHelper2;
 struct HighScoresHelper2 {
@@ -46,9 +50,10 @@ void HighScoresHelper2_setSelectedHighScores(HighScoresHelper2* this, HighScores
 
 HighScores* HighScoresHelper2_getSelectedHighScores(HighScoresHelper2* this);
 
-void HighScoresHelper2_setHighScoresArray(HighScoresHelper2* this, HighScores** highScoresArrayP);
+void (HighScoresHelper2_setHighScoresArray)(HighScoresHelper2* this, HighScores** highScoresArrayP);
 
 void HighScoresHelper2_selectHighScores(HighScoresHelper2* this);
+#define HighScoresHelper2_setHighScoresArray(java_this, a1) _Generic((a1), HighScores**: (HighScoresHelper2_setHighScoresArray)((java_this), _Generic((a1), HighScores**: (a1), default: (HighScores**) 0)), default: HighScoresHelperBase_setHighScoresArray((void*) (java_this), _Generic((a1), HighScores**: 0, default: (a1))))
 #ifndef HighScoresHelper2_getNextHighScores
 #define HighScoresHelper2_getNextHighScores HighScoresHelperBase_getNextHighScores
 #endif
@@ -63,6 +68,14 @@ void HighScoresHelper2_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void HighScoresHelper2_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPER2_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPER2_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPER2_H_AFTER_STRUCT
+
+#include "org/allbinary/game/score/HighScoresHelperBase.h"
+
 #if __has_include("org/allbinary/util/CircularIndexUtil.h")
 #include "org/allbinary/util/CircularIndexUtil.h"
 #endif
@@ -71,4 +84,5 @@ void HighScoresHelper2_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPER2_H
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESHELPER2_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

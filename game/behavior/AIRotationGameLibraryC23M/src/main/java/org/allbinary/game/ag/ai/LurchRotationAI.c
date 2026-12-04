@@ -30,6 +30,9 @@
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"
 #endif
+#if __has_include("org/allbinary/math/AngleInfo.h")
+#include "org/allbinary/math/AngleInfo.h"
+#endif
 #if __has_include("org/allbinary/game/ag/ai/AngleInfo.h")
 #include "org/allbinary/game/ag/ai/AngleInfo.h"
 #endif
@@ -50,6 +53,9 @@
 #endif
 #if __has_include("org/allbinary/layer/AngleInfo.h")
 #include "org/allbinary/layer/AngleInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleInfo.h")
+#include "org/allbinary/math/AngleInfo.h"
 #endif
 #if __has_include("org/allbinary/math/AngleInfo.h")
 #include "org/allbinary/math/AngleInfo.h"

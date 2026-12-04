@@ -8,9 +8,15 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/allbinary/util/BasicArrayListUtil.h"
+#if __has_include("org/allbinary/layer/Layer.h")
 #include "org/allbinary/layer/Layer.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerInterfaceFactoryInterface.h")
 #include "org/allbinary/layer/LayerInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/layer/AllBinaryLayer.h")
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#endif
 #if __has_include("org/allbinary/util/BasicArrayListUtil.h")
 #include "org/allbinary/util/BasicArrayListUtil.h"
 #endif
@@ -85,7 +91,7 @@ void LayerInterfaceFactory_initMethod(LayerInterfaceFactory* this) {
 AllBinaryLayer* LayerInterfaceFactory_getNexInstance(LayerInterfaceFactory* this, ABHashtable* hashtable, int32_t x, int32_t y, int32_t z) {
         CommonStrings* commonStrings = CommonStrings_getInstance();
         LogUtil_putF(this->logUtil, java_string_of(StringMaker_append(StringMaker_append(StringMaker_new(), this->HASHTABLE_LABEL), StringUtil_toString(StringUtil_getInstance(), hashtable))), this, commonStrings->GET_INSTANCE);
-        int32_t typeInteger = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, ((void*) (Layer_staticInit(), Layer_ID)))));
+        int32_t typeInteger = ((int32_t) java_unbox_int64_nullable(Hashtable_get(hashtable, ((void*) (Layer_staticInit(), Layer_ID)))));
         LayerInterfaceFactoryInterface* layerInterfaceFactoryInterface = ((LayerInterfaceFactoryInterface*) this->list->objectArray[Integer_intValue(typeInteger) - 1]);
         return LayerInterfaceFactoryInterface_getNextInstance(layerInterfaceFactoryInterface, hashtable, x, y, z);
 }

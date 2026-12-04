@@ -28,9 +28,13 @@
 typedef struct PaintableInterface PaintableInterface;
 typedef struct InitInterface InitInterface;
 typedef struct UpdateInterface UpdateInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/init/InitInterface.h"
 #include "org/allbinary/init/UpdateInterface.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InitUpdatePaintableInterface InitUpdatePaintableInterface;
 struct InitUpdatePaintableInterface {
@@ -45,5 +49,16 @@ void InitUpdatePaintableInterface_staticInit(void);
 #define InitUpdatePaintableInterface_paintThreed PaintableInterface_paintThreed
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_INITUPDATEPAINTABLEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_PAINT_INITUPDATEPAINTABLEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_PAINT_INITUPDATEPAINTABLEINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/init/InitInterface.h"
+#include "org/allbinary/init/UpdateInterface.h"
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_PAINT_INITUPDATEPAINTABLEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

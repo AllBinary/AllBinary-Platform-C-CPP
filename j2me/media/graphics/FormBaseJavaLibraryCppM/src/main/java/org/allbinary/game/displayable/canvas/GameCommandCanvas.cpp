@@ -342,7 +342,7 @@ this->setCommandListener(cmdListener);
 this->menuForm= form;
     
 
-                        if(form != ScrollSelectionFormNoneFactory::getInstance())
+                        if((dynamic_cast<const void*>(form) != dynamic_cast<const void*>(ScrollSelectionFormNoneFactory::getInstance())))
                         
                                     {
                                     this->setMenuInputProcessor(new ImmediateCommandFormInputProcessor(new BasicArrayListD(),  -1, this, form));

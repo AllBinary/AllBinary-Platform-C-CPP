@@ -1,8 +1,14 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/collision/CollidableAlwaysPickupNeverCollideBehaviorFactory.h"
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehaviorFactory.h")
 #include "org/allbinary/game/collision/CollidableBaseBehaviorFactory.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableAlwaysPickupNeverCollideBehavior.h")
 #include "org/allbinary/game/collision/CollidableAlwaysPickupNeverCollideBehavior.h"
+#endif
+#if __has_include("org/allbinary/game/collision/CollidableBaseBehavior.h")
 #include "org/allbinary/game/collision/CollidableBaseBehavior.h"
+#endif
 
 
 static CollidableAlwaysPickupNeverCollideBehaviorFactory* CollidableAlwaysPickupNeverCollideBehaviorFactory_instanceC;

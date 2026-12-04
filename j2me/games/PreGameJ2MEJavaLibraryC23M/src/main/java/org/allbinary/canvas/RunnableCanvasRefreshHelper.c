@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/canvas/RunnableCanvasRefreshHelper.h"
 #include "org/allbinary/graphics/displayable/MyCanvas.h"
+#if __has_include("org/allbinary/canvas/Processor.h")
 #include "org/allbinary/canvas/Processor.h"
+#endif
 
 
 

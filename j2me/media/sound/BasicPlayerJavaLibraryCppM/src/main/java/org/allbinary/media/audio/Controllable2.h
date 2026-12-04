@@ -57,7 +57,7 @@
         
 class Controllable2
             : public virtual Object
-         {
+             {
 
     public: virtual void setVolume(int32_t leftVolume, int32_t rightVolume) = 0;
 

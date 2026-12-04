@@ -66,7 +66,7 @@ class PartInterface;
         
 class PartFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -64,7 +64,7 @@ class PlatformTextureBaseFactory;
         
 class OpenGLImageFactory
             : public virtual Object
-         {
+             {
 
     private: static OpenGLImageFactory* NULL_OPENGL_IMAGE_FACTORY_owner();
     public: static OpenGLImageFactory* NULL_OPENGL_IMAGE_FACTORY;

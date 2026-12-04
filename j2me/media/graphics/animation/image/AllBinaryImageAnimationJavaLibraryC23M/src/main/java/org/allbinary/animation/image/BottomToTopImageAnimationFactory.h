@@ -31,7 +31,11 @@ typedef struct Image Image;
 typedef struct Animation Animation;
 typedef struct AnimationBehaviorFactory AnimationBehaviorFactory;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BottomToTopImageAnimationFactory BottomToTopImageAnimationFactory;
 struct BottomToTopImageAnimationFactory {
@@ -73,8 +77,17 @@ void BottomToTopImageAnimationFactory_staticInit(void);
 void BottomToTopImageAnimationFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_BOTTOMTOTOPIMAGEANIMATIONFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_BOTTOMTOTOPIMAGEANIMATIONFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_BOTTOMTOTOPIMAGEANIMATIONFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_BOTTOMTOTOPIMAGEANIMATIONFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_BOTTOMTOTOPIMAGEANIMATIONFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

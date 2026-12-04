@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct HealthListenerInterface HealthListenerInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HealthInterface HealthInterface;
 struct HealthInterface {
@@ -75,5 +79,13 @@ static inline void HealthInterface_addListener(void* this, HealthListenerInterfa
 }
 
 
-
 #endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_HEALTH_HEALTHINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_HEALTH_HEALTHINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_HEALTH_HEALTHINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

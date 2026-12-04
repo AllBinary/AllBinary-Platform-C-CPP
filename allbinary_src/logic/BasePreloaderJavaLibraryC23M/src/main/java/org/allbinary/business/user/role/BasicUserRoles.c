@@ -2,7 +2,9 @@
 #include "org/allbinary/business/user/role/BasicUserRoles.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/business/user/role/BasicUserRole.h")
 #include "org/allbinary/business/user/role/BasicUserRole.h"
+#endif
 
 
 static BasicUserRoles* BasicUserRoles_instance;

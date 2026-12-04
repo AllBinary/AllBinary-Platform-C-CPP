@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/string/StringUtil.h"
 #include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/logic/system/hardware/NoHardware.h")
 #include "org/allbinary/logic/system/hardware/NoHardware.h"
+#endif
+#if __has_include("org/allbinary/logic/system/hardware/HardwareInterface.h")
 #include "org/allbinary/logic/system/hardware/HardwareInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/system/hardware/HardwareFactory.h")
 #include "org/allbinary/logic/system/hardware/HardwareFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

@@ -3,7 +3,9 @@
 #include "org/allbinary/graphics/CustomGPoint.h"
 #include "org/allbinary/graphics/GPointCircularPool.h"
 #include "org/allbinary/input/motion/gesture/MotionGestureRecognizer.h"
+#if __has_include("org/allbinary/input/motion/MotionRecognizer.h")
 #include "org/allbinary/input/motion/MotionRecognizer.h"
+#endif
 
 
 static int32_t GestureOnlyMotionRecognizer_index = 0;

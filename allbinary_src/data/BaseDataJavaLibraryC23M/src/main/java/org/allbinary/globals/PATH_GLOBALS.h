@@ -28,6 +28,10 @@
 typedef struct AbPathData AbPathData;
 typedef struct StringMaker StringMaker;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PATH_GLOBALS PATH_GLOBALS;
 struct PATH_GLOBALS {
@@ -52,5 +56,13 @@ void PATH_GLOBALS_staticInit(void);
 void PATH_GLOBALS_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GLOBALS_PATH_GLOBALS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GLOBALS_PATH_GLOBALS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GLOBALS_PATH_GLOBALS_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GLOBALS_PATH_GLOBALS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

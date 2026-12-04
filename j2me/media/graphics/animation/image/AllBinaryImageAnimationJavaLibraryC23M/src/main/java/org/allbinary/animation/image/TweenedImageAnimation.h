@@ -33,7 +33,11 @@ typedef struct IndexedAnimation IndexedAnimation;
 typedef struct Anchor Anchor;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TweenedImageAnimation TweenedImageAnimation;
 struct TweenedImageAnimation {
@@ -63,7 +67,7 @@ int32_t TweenedImageAnimation_getFrame(TweenedImageAnimation* this);
 
 int32_t TweenedImageAnimation_getSize(TweenedImageAnimation* this);
 
-void TweenedImageAnimation_setSequence(TweenedImageAnimation* this, int32_t* sequence);
+void (TweenedImageAnimation_setSequence)(TweenedImageAnimation* this, int32_t* sequence);
 
 int32_t* TweenedImageAnimation_getSequence(TweenedImageAnimation* this);
 
@@ -72,6 +76,7 @@ void TweenedImageAnimation_paintXY(TweenedImageAnimation* this, Graphics* graphi
 void TweenedImageAnimation_close(TweenedImageAnimation* this);
 
 void TweenedImageAnimation_finalize(TweenedImageAnimation* this);
+#define TweenedImageAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (TweenedImageAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define TweenedImageAnimation_new5 TweenedImageAnimation_new
 #define TweenedImageAnimation_init5 TweenedImageAnimation_init
 #ifndef TweenedImageAnimation_getAnimationBehavior
@@ -148,6 +153,14 @@ void TweenedImageAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TweenedImageAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_TWEENEDIMAGEANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_TWEENEDIMAGEANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_TWEENEDIMAGEANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimation.h"
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
@@ -156,4 +169,5 @@ void TweenedImageAnimation_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_TWEENEDIMAGEANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_TWEENEDIMAGEANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

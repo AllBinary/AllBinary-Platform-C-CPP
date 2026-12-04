@@ -51,7 +51,7 @@ class CommonLabels;
         
 class GameMidletStateFactory
             : public virtual Object
-         {
+             {
 
     private: static GameMidletStateFactory* INSTANCE_owner();
     private: static GameMidletStateFactory* INSTANCE;

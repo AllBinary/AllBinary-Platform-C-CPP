@@ -91,7 +91,7 @@ class Animation;
         
 class VectorExplosionAnimationFactory
             : public virtual Object
-        , public virtual ProceduralAnimationInterfaceFactoryInterface {
+            , public virtual ProceduralAnimationInterfaceFactoryInterface {
 
     private: VectorExplosionGenerator* vectorExplosionGenerator;
 

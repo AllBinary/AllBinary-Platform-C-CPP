@@ -66,7 +66,7 @@ class MotionGestureInput;
         
 class TouchMotionGestureFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

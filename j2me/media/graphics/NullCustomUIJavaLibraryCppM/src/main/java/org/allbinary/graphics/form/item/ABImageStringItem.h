@@ -45,7 +45,7 @@
         
 class ABImageStringItem
             : public virtual Object
-         {
+             {
 
 
             

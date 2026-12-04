@@ -72,7 +72,7 @@ class InputFactory;
         
 class GameKeyFactory
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

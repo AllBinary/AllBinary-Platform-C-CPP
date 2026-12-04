@@ -1,10 +1,17 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/button/ReleaseHelper.h"
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
+#if __has_include("org/allbinary/input/motion/button/TouchButtonRecognizer.h")
 #include "org/allbinary/input/motion/button/TouchButtonRecognizer.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchButtonInput.h")
 #include "org/allbinary/input/motion/button/TouchButtonInput.h"
+#endif
 #if __has_include("org/allbinary/input/motion/button/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/input/motion/button/UpGameKeyEventHandlerBase.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
+#include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"
 #endif
 #if __has_include("org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h")
 #include "org/allbinary/game/input/event/UpGameKeyEventHandlerBase.h"

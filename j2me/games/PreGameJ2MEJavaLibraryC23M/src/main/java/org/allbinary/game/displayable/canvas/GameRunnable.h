@@ -26,8 +26,12 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Thread.h"
 #include "java/lang/Runnable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameRunnable GameRunnable;
 struct GameRunnable {
@@ -53,5 +57,15 @@ void GameRunnable_staticInit(void);
 void GameRunnable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMERUNNABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMERUNNABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMERUNNABLE_H_AFTER_STRUCT
+
+#include "java/lang/Thread.h"
+#include "java/lang/Runnable.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMERUNNABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -3,9 +3,15 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/animation/Animation.h"
 #include "org/allbinary/animation/AnimationBehaviorFactory.h"
+#if __has_include("org/allbinary/animation/image/BaseImageAnimationFactory.h")
 #include "org/allbinary/animation/image/BaseImageAnimationFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/image/LeftToRightImageAnimation.h")
 #include "org/allbinary/animation/image/LeftToRightImageAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/AdjustedLeftToRightImageAnimation.h")
 #include "org/allbinary/animation/image/AdjustedLeftToRightImageAnimation.h"
+#endif
 
 
 

@@ -59,7 +59,7 @@
         
 class RTSGameStrings
             : public virtual Object
-         {
+             {
 
     private: static RTSGameStrings* instance_owner();
     private: static RTSGameStrings* instance;

@@ -13,9 +13,15 @@
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/logic/StdUtil.h"
 #include "org/allbinary/util/ABStack.h"
+#if __has_include("org/allbinary/graphics/displayable/DisplayableInterface.h")
 #include "org/allbinary/graphics/displayable/DisplayableInterface.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/CanvasStrings.h")
 #include "org/allbinary/graphics/displayable/CanvasStrings.h"
+#endif
+#if __has_include("org/allbinary/graphics/displayable/DisplayInfoSingleton.h")
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
+#endif
 #if __has_include("org/allbinary/logic/StdUtil.h")
 #include "org/allbinary/logic/StdUtil.h"
 #endif

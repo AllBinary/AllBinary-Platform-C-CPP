@@ -61,7 +61,7 @@ class AllBinaryLayerManager;
         
 class AnalogLocationInputProcessor
             : public virtual Object
-         {
+             {
 
 
             

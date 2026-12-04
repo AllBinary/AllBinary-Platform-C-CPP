@@ -59,7 +59,7 @@
         
 class LogConfigType
             : public virtual Object
-         {
+             {
 
     private: std::string name;
 

@@ -79,7 +79,7 @@ class EclipseImage;
         
 class ImageUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageUtil* instance_owner();
     private: static ImageUtil* instance;

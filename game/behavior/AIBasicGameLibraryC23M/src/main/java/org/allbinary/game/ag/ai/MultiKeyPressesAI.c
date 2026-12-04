@@ -7,7 +7,9 @@
 #include "org/allbinary/time/GameTickTimeDelayHelperFactory.h"
 #include "org/allbinary/time/TimeDelayHelper.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/KeyPressesAI.h")
 #include "org/allbinary/game/ag/ai/KeyPressesAI.h"
+#endif
 
 
 

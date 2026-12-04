@@ -3,8 +3,12 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/math/AngleInfo.h"
+#if __has_include("org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h")
 #include "org/allbinary/animation/image/ImageArrayBaseRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h")
 #include "org/allbinary/animation/image/ImageArrayRotationAnimationInfo.h"
+#endif
 #if __has_include("org/allbinary/animation/image/AngleIncrementInfo.h")
 #include "org/allbinary/animation/image/AngleIncrementInfo.h"
 #endif
@@ -13,6 +17,9 @@
 #endif
 #if __has_include("org/allbinary/animation/AngleIncrementInfo.h")
 #include "org/allbinary/animation/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
 #endif
 #if __has_include("org/allbinary/math/AngleIncrementInfo.h")
 #include "org/allbinary/math/AngleIncrementInfo.h"
@@ -80,7 +87,7 @@ static void ImageArrayRotationAnimation_initImageArray(ImageArrayRotationAnimati
 }
 
 
-void ImageArrayRotationAnimation_setImageArray(ImageArrayRotationAnimation* this, Image** imageArray) {
+void (ImageArrayRotationAnimation_setImageArray)(ImageArrayRotationAnimation* this, Image** imageArray) {
         ImageArrayBaseRotationAnimation_setImageArray((&this->base), imageArray);
         AngleInfo_adjustAngle(this->base.base.angleInfo, 0);
 }

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/math/BasicDecimal.h"
+#if __has_include("org/allbinary/logic/math/ScaleFactorFactory.h")
 #include "org/allbinary/logic/math/ScaleFactorFactory.h"
+#endif
 
 
 BasicDecimal* BasicDecimal_ZERO_BIGDECIMAL;

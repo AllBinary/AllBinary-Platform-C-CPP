@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/media/audio/PrimaryPlayerQueueFactory.h"
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
 #include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
 
 
 static PlayerQueue* PrimaryPlayerQueueFactory_SINGLETON;

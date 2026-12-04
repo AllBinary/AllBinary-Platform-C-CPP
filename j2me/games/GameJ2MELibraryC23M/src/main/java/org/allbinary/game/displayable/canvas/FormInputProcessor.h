@@ -43,7 +43,11 @@ typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct CommonSeps CommonSeps;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/InputProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct FormInputProcessor FormInputProcessor;
 struct FormInputProcessor {
@@ -73,6 +77,14 @@ void FormInputProcessor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void FormInputProcessor_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/InputProcessor.h"
+
 #if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
 #endif
@@ -99,4 +111,5 @@ void FormInputProcessor_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMINPUTPROCESSOR_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_FORMINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

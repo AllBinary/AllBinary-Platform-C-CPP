@@ -29,7 +29,11 @@ typedef struct StdUtil StdUtil;
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InputProbability InputProbability;
 struct InputProbability {
@@ -61,6 +65,14 @@ void InputProbability_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputProbability_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_INPUTPROBABILITY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_INPUTPROBABILITY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_INPUTPROBABILITY_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"
 #endif
@@ -72,4 +84,5 @@ void InputProbability_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_AG_AI_INPUTPROBABILITY_H
+#endif // ORG_ALLBINARY_GAME_AG_AI_INPUTPROBABILITY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

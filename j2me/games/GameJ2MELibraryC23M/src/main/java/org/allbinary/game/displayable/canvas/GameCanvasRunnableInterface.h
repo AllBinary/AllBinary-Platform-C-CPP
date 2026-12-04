@@ -31,10 +31,14 @@ typedef struct GameStateCompositeInterface GameStateCompositeInterface;
 typedef struct PaintableInterface PaintableInterface;
 typedef struct RunnableInterface RunnableInterface;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/ItemStateListener.h"
 #include "org/allbinary/game/state/GameStateCompositeInterface.h"
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
 #include "org/allbinary/thread/RunnableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct GameCanvasRunnableInterface GameCanvasRunnableInterface;
 struct GameCanvasRunnableInterface {
@@ -122,8 +126,20 @@ static inline int32_t GameCanvasRunnableInterface_getType(void* this) {
 #define GameCanvasRunnableInterface_getGameState GameStateCompositeInterface_getGameState
 
 
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASRUNNABLEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASRUNNABLEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASRUNNABLEINTERFACE_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/ItemStateListener.h"
+#include "org/allbinary/game/state/GameStateCompositeInterface.h"
+#include "org/allbinary/graphics/paint/PaintableInterface.h"
+#include "org/allbinary/thread/RunnableInterface.h"
+
+
 #if __has_include("org/allbinary/util/ABHashtable.h")
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASRUNNABLEINTERFACE_H
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_GAMECANVASRUNNABLEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

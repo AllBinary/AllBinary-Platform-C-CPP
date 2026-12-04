@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct NullPaintable NullPaintable;
 typedef struct Paintable Paintable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PaintableFactory PaintableFactory;
 struct PaintableFactory {
@@ -44,5 +48,13 @@ void PaintableFactory_staticInit(void);
 void PaintableFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLEFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_PAINT_PAINTABLEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

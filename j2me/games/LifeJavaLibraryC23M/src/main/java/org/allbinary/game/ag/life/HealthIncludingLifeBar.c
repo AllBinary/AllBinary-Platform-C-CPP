@@ -6,7 +6,9 @@
 #include "org/allbinary/game/health/HealthBarTwodAnimation.h"
 #include "org/allbinary/game/health/HealthInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/ag/life/Life.h")
 #include "org/allbinary/game/ag/life/Life.h"
+#endif
 
 
 

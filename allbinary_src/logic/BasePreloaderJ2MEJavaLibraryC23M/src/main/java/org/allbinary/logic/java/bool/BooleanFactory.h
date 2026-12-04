@@ -25,7 +25,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Boolean.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BooleanFactory BooleanFactory;
 struct BooleanFactory {
@@ -50,5 +54,14 @@ void BooleanFactory_staticInit(void);
 void BooleanFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_JAVA_BOOL_BOOLEANFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_JAVA_BOOL_BOOLEANFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_JAVA_BOOL_BOOLEANFACTORY_H_AFTER_STRUCT
+
+#include "java/lang/Boolean.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_JAVA_BOOL_BOOLEANFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

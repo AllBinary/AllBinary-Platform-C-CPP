@@ -22,23 +22,8 @@
 #if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
 #include "org/allbinary/logic/communication/log/BasicDecimal.h"
 #endif
-#if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
-#include "org/allbinary/game/ag/ai/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/bounds/BasicDecimal.h")
-#include "org/allbinary/bounds/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
-#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
-#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/layer/BasicDecimal.h")
-#include "org/allbinary/layer/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
-#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 #if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
 #include "org/allbinary/game/ag/ai/BasicDecimal.h"
@@ -58,23 +43,8 @@
 #if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
 #include "org/allbinary/logic/communication/log/BasicDecimal.h"
 #endif
-#if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
-#include "org/allbinary/game/ag/ai/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/bounds/BasicDecimal.h")
-#include "org/allbinary/bounds/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
-#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
-#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/layer/BasicDecimal.h")
-#include "org/allbinary/layer/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
-#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 #if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
 #include "org/allbinary/game/ag/ai/BasicDecimal.h"
@@ -94,23 +64,8 @@
 #if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
 #include "org/allbinary/logic/communication/log/BasicDecimal.h"
 #endif
-#if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
-#include "org/allbinary/game/ag/ai/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/bounds/BasicDecimal.h")
-#include "org/allbinary/bounds/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
-#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
-#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/layer/BasicDecimal.h")
-#include "org/allbinary/layer/BasicDecimal.h"
-#endif
-#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
-#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 #if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
 #include "org/allbinary/game/ag/ai/BasicDecimal.h"
@@ -130,6 +85,9 @@
 #if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
 #include "org/allbinary/logic/communication/log/BasicDecimal.h"
 #endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 #if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
 #include "org/allbinary/game/ag/ai/BasicDecimal.h"
 #endif
@@ -147,6 +105,72 @@
 #endif
 #if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
 #include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
+#include "org/allbinary/game/ag/ai/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/bounds/BasicDecimal.h")
+#include "org/allbinary/bounds/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicDecimal.h")
+#include "org/allbinary/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
+#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
+#include "org/allbinary/game/ag/ai/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/bounds/BasicDecimal.h")
+#include "org/allbinary/bounds/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicDecimal.h")
+#include "org/allbinary/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
+#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/ag/ai/BasicDecimal.h")
+#include "org/allbinary/game/ag/ai/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/bounds/BasicDecimal.h")
+#include "org/allbinary/bounds/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
+#include "org/allbinary/game/physics/velocity/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/layer/BasicDecimal.h")
+#include "org/allbinary/layer/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/communication/log/BasicDecimal.h")
+#include "org/allbinary/logic/communication/log/BasicDecimal.h"
+#endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
 #endif
 
 

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/part/weapon/BasicWeaponPartFactoryInterface.h"
+#if __has_include("org/allbinary/game/part/weapon/BasicWeaponPart.h")
 #include "org/allbinary/game/part/weapon/BasicWeaponPart.h"
+#endif
 
 
 

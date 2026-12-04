@@ -3,7 +3,9 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
+#if __has_include("org/allbinary/animation/image/ImageArrayAnimation.h")
 #include "org/allbinary/animation/image/ImageArrayAnimation.h"
+#endif
 
 
 

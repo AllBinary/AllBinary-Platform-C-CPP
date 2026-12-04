@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/graphics/font/MyFontProcessor.h")
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
+#endif
+#if __has_include("org/allbinary/graphics/font/UpdateMyFontInterface.h")
 #include "org/allbinary/graphics/font/UpdateMyFontInterface.h"
+#endif
 
 
 

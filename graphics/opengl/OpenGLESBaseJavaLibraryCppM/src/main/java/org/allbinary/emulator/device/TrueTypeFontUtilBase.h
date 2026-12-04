@@ -64,7 +64,7 @@ class StringUtil;
         
 class TrueTypeFontUtilBase
             : public virtual Object
-         {
+             {
 
     public: std::string shortPattern;
 

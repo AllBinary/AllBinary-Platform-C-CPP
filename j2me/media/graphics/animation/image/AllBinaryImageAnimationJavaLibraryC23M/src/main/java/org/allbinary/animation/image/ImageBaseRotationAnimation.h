@@ -34,7 +34,11 @@ typedef struct Anchor Anchor;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct AngleInfo AngleInfo;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/RotationAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageBaseRotationAnimation ImageBaseRotationAnimation;
 struct ImageBaseRotationAnimation {
@@ -50,7 +54,7 @@ void ImageBaseRotationAnimation_init(ImageBaseRotationAnimation* this, Image* im
 
 int32_t ImageBaseRotationAnimation_getAnimationSize(ImageBaseRotationAnimation* this);
 
-void ImageBaseRotationAnimation_setSequence(ImageBaseRotationAnimation* this, int32_t* sequence);
+void (ImageBaseRotationAnimation_setSequence)(ImageBaseRotationAnimation* this, int32_t* sequence);
 
 int32_t* ImageBaseRotationAnimation_getSequence(ImageBaseRotationAnimation* this);
 
@@ -65,6 +69,7 @@ int32_t ImageBaseRotationAnimation_getHeight(ImageBaseRotationAnimation* this);
 void ImageBaseRotationAnimation_close(ImageBaseRotationAnimation* this);
 
 void ImageBaseRotationAnimation_finalize(ImageBaseRotationAnimation* this);
+#define ImageBaseRotationAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (ImageBaseRotationAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define ImageBaseRotationAnimation_new4 ImageBaseRotationAnimation_new
 #define ImageBaseRotationAnimation_init4 ImageBaseRotationAnimation_init
 #ifndef ImageBaseRotationAnimation_nextRotationX
@@ -195,12 +200,21 @@ void ImageBaseRotationAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageBaseRotationAnimation_register(void);
 
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
-
-#if __has_include("javax/microedition/lcdui/Image.h")
-#include "javax/microedition/lcdui/Image.h"
-#endif
 
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEBASEROTATIONANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEBASEROTATIONANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEBASEROTATIONANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/RotationAnimation.h"
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+
+#if __has_include("javax/microedition/lcdui/Image.h")
+#include "javax/microedition/lcdui/Image.h"
+#endif
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGEBASEROTATIONANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

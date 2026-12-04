@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/event/NullEventListener.h"
+#if __has_include("org/allbinary/logic/util/event/EventListenerInterface.h")
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/logic/util/event/AllBinaryEventObject.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#endif
 
 
 NullEventListener* NullEventListener_NULL_EVENT_LISTENER;

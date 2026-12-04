@@ -60,7 +60,7 @@ class CommonSeps;
         
 class HttpData
             : public virtual Object
-         {
+             {
 
     private: static HttpData* instance_owner();
     private: static HttpData* instance;

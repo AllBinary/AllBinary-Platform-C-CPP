@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressPaintable.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h")
 #include "org/allbinary/graphics/canvas/transition/progress/ProgressCanvas.h"
+#endif
 
 
 

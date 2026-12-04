@@ -73,7 +73,7 @@ class GeographicMapCellPositionEventHandler;
         
 class GeographicMapCellPositionEventUtil
             : public virtual Object
-         {
+             {
 
     private: GeographicMapCellPositionEvent* geographicMapCellPositionEvent;
 

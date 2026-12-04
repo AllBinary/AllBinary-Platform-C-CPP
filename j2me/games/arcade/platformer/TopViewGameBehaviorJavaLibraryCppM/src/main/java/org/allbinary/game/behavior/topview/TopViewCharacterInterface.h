@@ -64,7 +64,7 @@ class GeographicMapCellType;
         
 class TopViewCharacterInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void terrainMove(std::vector<BasicGeographicMap*> geographicMapInterfaceArray, std::vector<GeographicMapCellType*> geographicMapCellTypeArray, int32_t x, int32_t y) = 0;
 

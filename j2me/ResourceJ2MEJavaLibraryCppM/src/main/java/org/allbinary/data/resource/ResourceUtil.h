@@ -68,7 +68,7 @@ class CommonStrings;
         //J2ME
 class ResourceUtil
             : public virtual Object
-         {
+             {
 
     private: static ResourceUtil* instance_owner();
     private: static ResourceUtil* instance;

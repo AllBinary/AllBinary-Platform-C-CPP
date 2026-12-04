@@ -83,7 +83,7 @@ class OnDemandResources;
         
 class OnDemandLoader
             : public virtual Object
-         {
+             {
 
     private: OnDemandResourcesFactory* onDemandResourcesFactory;
 

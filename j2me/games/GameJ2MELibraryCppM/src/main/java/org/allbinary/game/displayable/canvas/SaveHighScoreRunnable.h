@@ -68,7 +68,7 @@ class CommonStrings;
         
 class SaveHighScoreRunnable
             : public virtual Object
-        , public virtual Runnable {
+            , public virtual Runnable {
 
     private: ProgressCanvas* progressCanvas;
 

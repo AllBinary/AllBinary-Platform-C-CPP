@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/layer/BasicLayerPlacement.h"
+#if __has_include("org/allbinary/game/layer/LayerPlacementType.h")
 #include "org/allbinary/game/layer/LayerPlacementType.h"
+#endif
 
 
 

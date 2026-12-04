@@ -59,7 +59,7 @@
         
 class CommonDataFileStrings
             : public virtual Object
-         {
+             {
 
     private: static CommonDataFileStrings* instance_owner();
     private: static CommonDataFileStrings* instance;

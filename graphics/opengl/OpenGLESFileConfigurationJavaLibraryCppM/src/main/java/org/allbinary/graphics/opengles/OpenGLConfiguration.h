@@ -91,7 +91,7 @@ class OpenGLFeature;
         
 class OpenGLConfiguration
             : public virtual Object
-         {
+             {
 
     private: static Object* instance;
 

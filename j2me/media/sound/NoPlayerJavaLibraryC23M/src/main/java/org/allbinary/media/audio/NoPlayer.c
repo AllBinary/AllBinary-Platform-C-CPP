@@ -2,8 +2,12 @@
 #include "org/allbinary/media/audio/NoPlayer.h"
 #include "javax/microedition/media/Control.h"
 #include "org/allbinary/logic/string/StringUtil.h"
+#if __has_include("org/allbinary/media/audio/BasicPlayer.h")
 #include "org/allbinary/media/audio/BasicPlayer.h"
+#endif
+#if __has_include("org/allbinary/media/audio/NullControl.h")
 #include "org/allbinary/media/audio/NullControl.h"
+#endif
 #if __has_include("org/allbinary/logic/string/StringUtil.h")
 #include "org/allbinary/logic/string/StringUtil.h"
 #endif

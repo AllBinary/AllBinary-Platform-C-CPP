@@ -71,7 +71,7 @@ class CellPosition;
         
 class CellPositionFactory
             : public virtual Object
-         {
+             {
 
     private: static CellPositionFactory* SINGLETON_owner();
     private: static CellPositionFactory* SINGLETON;

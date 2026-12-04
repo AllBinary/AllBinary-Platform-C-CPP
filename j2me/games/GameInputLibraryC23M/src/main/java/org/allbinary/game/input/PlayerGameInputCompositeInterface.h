@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct GameInputInterface GameInputInterface;
 typedef struct PlayerGameInput PlayerGameInput;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/input/GameInputInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PlayerGameInputCompositeInterface PlayerGameInputCompositeInterface;
 struct PlayerGameInputCompositeInterface {
@@ -44,5 +48,14 @@ static inline PlayerGameInput* PlayerGameInputCompositeInterface_getPlayerGameIn
 #define PlayerGameInputCompositeInterface_initInputProcessors GameInputInterface_initInputProcessors
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_PLAYERGAMEINPUTCOMPOSITEINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_PLAYERGAMEINPUTCOMPOSITEINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_PLAYERGAMEINPUTCOMPOSITEINTERFACE_H_AFTER_STRUCT
+
+#include "org/allbinary/game/input/GameInputInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_PLAYERGAMEINPUTCOMPOSITEINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

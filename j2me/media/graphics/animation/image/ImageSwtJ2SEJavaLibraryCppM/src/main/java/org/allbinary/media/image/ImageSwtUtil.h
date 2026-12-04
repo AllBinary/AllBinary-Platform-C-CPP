@@ -62,7 +62,7 @@
         
 class ImageSwtUtil
             : public virtual Object
-         {
+             {
 
     private: static ImageSwtUtil* instance_owner();
     private: static ImageSwtUtil* instance;

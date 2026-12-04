@@ -5,7 +5,9 @@
 #include "javax/microedition/lcdui/game/Sprite.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
 #include "org/allbinary/graphics/Anchor.h"
+#if __has_include("org/allbinary/animation/image/ImageSegmentAnimation.h")
 #include "org/allbinary/animation/image/ImageSegmentAnimation.h"
+#endif
 
 
 

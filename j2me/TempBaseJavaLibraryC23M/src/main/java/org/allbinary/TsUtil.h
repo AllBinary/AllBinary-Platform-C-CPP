@@ -25,8 +25,12 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Float.h"
 #include "java/lang/Double.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //TempBase
 typedef struct TsUtil TsUtil;
@@ -55,5 +59,15 @@ void TsUtil_staticInit(void);
 void TsUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_TSUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_TSUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_TSUTIL_H_AFTER_STRUCT
+
+#include "java/lang/Float.h"
+#include "java/lang/Double.h"
+
+
+
+#endif // ORG_ALLBINARY_TSUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

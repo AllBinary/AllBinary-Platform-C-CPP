@@ -32,7 +32,11 @@ typedef struct Sprite Sprite;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct Anchor Anchor;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/ImageSegmentAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct RightToLeftImageAnimation RightToLeftImageAnimation;
 struct RightToLeftImageAnimation {
@@ -207,5 +211,14 @@ void RightToLeftImageAnimation_staticInit(void);
 void RightToLeftImageAnimation_register(void);
 
 
-
 #endif // ORG_ALLBINARY_ANIMATION_IMAGE_RIGHTTOLEFTIMAGEANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_RIGHTTOLEFTIMAGEANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_RIGHTTOLEFTIMAGEANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/ImageSegmentAnimation.h"
+
+
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_RIGHTTOLEFTIMAGEANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

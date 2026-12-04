@@ -97,22 +97,54 @@
 #include "org/allbinary/util/ABHashtable.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h")
 #include "org/allbinary/game/displayable/canvas/GameCanvasRunnableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/MenuListener.h")
 #include "org/allbinary/game/displayable/canvas/MenuListener.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoPaintableInterface.h")
 #include "org/allbinary/game/displayable/canvas/DemoPaintableInterface.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/FormUtil.h")
 #include "org/allbinary/game/displayable/canvas/FormUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/NullGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/NoMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/BasicMenuInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoGameStartupRunnable.h")
 #include "org/allbinary/game/displayable/canvas/DemoGameStartupRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/NullWaitGameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/GameRunnable.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/GameInputMappingCanvas.h")
 #include "org/allbinary/game/displayable/canvas/GameInputMappingCanvas.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoLimitedCommandTextItemArrayFactory.h")
 #include "org/allbinary/game/displayable/canvas/DemoLimitedCommandTextItemArrayFactory.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h")
 #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoCanvasProgressUtil.h")
 #include "org/allbinary/game/displayable/canvas/DemoCanvasProgressUtil.h"
+#endif
+#if __has_include("org/allbinary/game/displayable/canvas/DemoGameRunnable.h")
 #include "org/allbinary/game/displayable/canvas/DemoGameRunnable.h"
+#endif
 #if __has_include("org/allbinary/graphics/displayable/screen/FullScreenPaintableFactory.h")
 #include "org/allbinary/graphics/displayable/screen/FullScreenPaintableFactory.h"
 #endif
@@ -415,6 +447,9 @@
 #endif
 #if __has_include("org/allbinary/util/PersistentInputMapping.h")
 #include "org/allbinary/util/PersistentInputMapping.h"
+#endif
+#if __has_include("org/allbinary/game/input/mapping/PersistentInputMapping.h")
+#include "org/allbinary/game/input/mapping/PersistentInputMapping.h"
 #endif
 #if __has_include("org/allbinary/game/input/PlatformInputMappingFactory.h")
 #include "org/allbinary/game/input/PlatformInputMappingFactory.h"
@@ -757,6 +792,9 @@
 #endif
 #if __has_include("org/allbinary/util/GenericOperatingSystem.h")
 #include "org/allbinary/util/GenericOperatingSystem.h"
+#endif
+#if __has_include("org/allbinary/logic/system/os/GenericOperatingSystem.h")
+#include "org/allbinary/logic/system/os/GenericOperatingSystem.h"
 #endif
 #if __has_include("org/allbinary/logic/system/os/OperatingSystemFactory.h")
 #include "org/allbinary/logic/system/os/OperatingSystemFactory.h"
@@ -1160,6 +1198,9 @@
 #if __has_include("org/allbinary/util/PlayerQueue.h")
 #include "org/allbinary/util/PlayerQueue.h"
 #endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/PlayerQueue.h")
 #include "org/allbinary/game/displayable/canvas/PlayerQueue.h"
 #endif
@@ -1459,6 +1500,9 @@
 #endif
 #if __has_include("org/allbinary/util/PlayerQueue.h")
 #include "org/allbinary/util/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/animation/special/SpecialAnimation.h")
 #include "org/allbinary/animation/special/SpecialAnimation.h"
@@ -1778,7 +1822,7 @@ void DemoCanvas_onDisplayChangeEvent(DemoCanvas* this, DisplayChangeEvent* displ
 void** DemoCanvas_getCustomCommands(DemoCanvas* this) {
         GameCommandsFactory* gameCommandsFactory = GameCommandsFactory_getInstance();
         if (J2MEUtil_isHTML()) {
-            void** commandArray = ((void**) java_array_from(sizeof(void*), sizeof((void*[]){ gameCommandsFactory->START_COMMAND, HighScoreCommands_getInstance()->DISPLAY, (GameInputMappingCanvas_staticInit(), GameInputMappingCanvas_DISPLAY), gameCommandsFactory->DISPLAY_ABOUT }) / sizeof(void*), (void*[]){ gameCommandsFactory->START_COMMAND, HighScoreCommands_getInstance()->DISPLAY, (GameInputMappingCanvas_staticInit(), GameInputMappingCanvas_DISPLAY), gameCommandsFactory->DISPLAY_ABOUT }));
+            void** commandArray = ((void**) java_array_from(sizeof(void*), sizeof((void*[]){ JAVA_BOX(gameCommandsFactory->START_COMMAND), JAVA_BOX(HighScoreCommands_getInstance()->DISPLAY), JAVA_BOX((GameInputMappingCanvas_staticInit(), GameInputMappingCanvas_DISPLAY)), JAVA_BOX(gameCommandsFactory->DISPLAY_ABOUT) }) / sizeof(void*), (void*[]){ JAVA_BOX(gameCommandsFactory->START_COMMAND), JAVA_BOX(HighScoreCommands_getInstance()->DISPLAY), JAVA_BOX((GameInputMappingCanvas_staticInit(), GameInputMappingCanvas_DISPLAY)), JAVA_BOX(gameCommandsFactory->DISPLAY_ABOUT) }));
             return commandArray;
         } else {
             BasicArrayList* commandList = BasicArrayListD_new();

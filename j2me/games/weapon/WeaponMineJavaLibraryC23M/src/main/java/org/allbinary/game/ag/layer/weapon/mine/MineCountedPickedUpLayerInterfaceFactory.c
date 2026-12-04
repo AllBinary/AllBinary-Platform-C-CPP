@@ -10,8 +10,12 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineLayerCircularStaticPool.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineLayerCircularStaticPool.h"
+#endif
+#if __has_include("org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h")
 #include "org/allbinary/game/ag/layer/weapon/mine/MineWeaponResources.h"
+#endif
 #if __has_include("org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h")
 #include "org/allbinary/game/layer/pickup/PickedUpLayerTypeFactory.h"
 #endif
@@ -51,6 +55,9 @@
 #if __has_include("org/allbinary/util/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/util/AnimationInterfaceFactoryInterface.h"
 #endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
+#endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
 #endif
@@ -89,6 +96,9 @@
 #endif
 #if __has_include("org/allbinary/util/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/util/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
@@ -162,7 +172,7 @@ int32_t MineCountedPickedUpLayerInterfaceFactory_getTotal(MineCountedPickedUpLay
 // throws Exception
 AllBinaryLayer* MineCountedPickedUpLayerInterfaceFactory_getNextInstance(MineCountedPickedUpLayerInterfaceFactory* this, ABHashtable* hashtable, int32_t x, int32_t y, int32_t z) {
         AllBinaryLayer* sourceLayerInterface = ((AllBinaryLayer*) Hashtable_get(hashtable, ((void*) SmallIntegerSingletonFactory_getAt(this->smallIntegerSingletonFactory, 0))));
-        int32_t angle = ((int32_t) java_unbox_int64(Hashtable_get(hashtable, ((void*) SmallIntegerSingletonFactory_getAt(this->smallIntegerSingletonFactory, 1)))));
+        int32_t angle = ((int32_t) java_unbox_int64_nullable(Hashtable_get(hashtable, ((void*) SmallIntegerSingletonFactory_getAt(this->smallIntegerSingletonFactory, 1)))));
         ScoreableInterface* scoreableInterface = ((ScoreableInterface*) sourceLayerInterface);
         return WeaponLayerCircularPool_getInstanceWeaponLayer(this->weaponLayerCircularStaticPool, sourceLayerInterface, x, y, z, Integer_intValue(angle), 0, this->weaponProperties, scoreableInterface);
 }

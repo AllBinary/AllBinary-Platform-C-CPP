@@ -64,7 +64,7 @@ class LastKeyAIVisitor;
         
 class LastKeyAIVisitorFactory
             : public virtual Object
-         {
+             {
 
     private: static LastKeyAIVisitor* instance_owner();
     private: static LastKeyAIVisitor* instance;

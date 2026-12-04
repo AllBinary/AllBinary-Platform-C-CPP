@@ -28,7 +28,11 @@
 typedef struct VelocityBehaviorBase VelocityBehaviorBase;
 typedef struct BasicVelocityProperties BasicVelocityProperties;
 typedef struct BasicDecimal BasicDecimal;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DragVelocityBehavior DragVelocityBehavior;
 struct DragVelocityBehavior {
@@ -51,5 +55,14 @@ void DragVelocityBehavior_staticInit(void);
 void DragVelocityBehavior_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_DRAGVELOCITYBEHAVIOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_DRAGVELOCITYBEHAVIOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_DRAGVELOCITYBEHAVIOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/physics/velocity/VelocityBehaviorBase.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_PHYSICS_VELOCITY_DRAGVELOCITYBEHAVIOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

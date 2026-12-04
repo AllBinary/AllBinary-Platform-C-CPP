@@ -33,8 +33,12 @@ typedef struct Rectangle Rectangle;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct StringUtil StringUtil;
 typedef struct ViewPosition ViewPosition;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/ag/life/LifeVisitorInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LifeLayer LifeLayer;
 struct LifeLayer {
@@ -211,5 +215,15 @@ void LifeLayer_staticInit(void);
 void LifeLayer_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYER_H_AFTER_STRUCT
+
+#include "org/allbinary/game/ag/life/LifeVisitorInterface.h"
+#include "org/allbinary/layer/AllBinaryLayer.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

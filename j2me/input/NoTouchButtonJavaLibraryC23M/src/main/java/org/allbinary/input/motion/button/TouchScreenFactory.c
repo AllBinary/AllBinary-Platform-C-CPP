@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/motion/button/TouchScreenFactory.h"
+#if __has_include("org/allbinary/input/motion/button/TouchScreenTypesFactory.h")
 #include "org/allbinary/input/motion/button/TouchScreenTypesFactory.h"
+#endif
+#if __has_include("org/allbinary/input/motion/button/TouchScreenType.h")
 #include "org/allbinary/input/motion/button/TouchScreenType.h"
+#endif
 
 
 static TouchScreenFactory* TouchScreenFactory_SINGLETON;

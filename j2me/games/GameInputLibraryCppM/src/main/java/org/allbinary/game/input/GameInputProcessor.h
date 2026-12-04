@@ -65,7 +65,7 @@ class AllBinaryLayerManager;
         
 class GameInputProcessor
             : public virtual Object
-         {
+             {
 
     private: static GameInputProcessor* instance_owner();
     private: static GameInputProcessor* instance;

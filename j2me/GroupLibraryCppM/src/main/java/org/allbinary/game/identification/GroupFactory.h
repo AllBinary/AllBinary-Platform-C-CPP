@@ -71,7 +71,7 @@ class Group;
         
 class GroupFactory
             : public virtual Object
-         {
+             {
 
     private: static GroupFactory* instance_owner();
     private: static GroupFactory* instance;

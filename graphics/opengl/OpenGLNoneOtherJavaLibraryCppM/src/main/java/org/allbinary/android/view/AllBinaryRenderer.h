@@ -61,7 +61,7 @@
         
 class AllBinaryRenderer
             : public virtual Object
-         {
+             {
 
     private: static AllBinaryRenderer* instance_owner();
     private: static AllBinaryRenderer* instance;

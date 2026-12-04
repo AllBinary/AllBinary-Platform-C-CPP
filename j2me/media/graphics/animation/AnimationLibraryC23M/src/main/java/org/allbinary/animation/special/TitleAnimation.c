@@ -9,7 +9,9 @@
 #include "org/allbinary/graphics/displayable/DisplayInfoSingleton.h"
 #include "org/allbinary/logic/ABSystemWrapper.h"
 #include "org/allbinary/logic/math/PrimitiveIntUtil.h"
+#if __has_include("org/allbinary/animation/special/SpecialAnimation.h")
 #include "org/allbinary/animation/special/SpecialAnimation.h"
+#endif
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif
@@ -146,7 +148,7 @@ bool TitleAnimation_isComplete(TitleAnimation* this) {
 }
 
 
-void TitleAnimation_setSequence(TitleAnimation* this, int32_t* sequence) {
+void (TitleAnimation_setSequence)(TitleAnimation* this, int32_t* sequence) {
 }
 
 

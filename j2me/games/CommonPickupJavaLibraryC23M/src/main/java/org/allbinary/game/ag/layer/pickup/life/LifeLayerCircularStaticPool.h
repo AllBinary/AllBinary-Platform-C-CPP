@@ -31,7 +31,11 @@ typedef struct LifeInterfaceCompositeInterface LifeInterfaceCompositeInterface;
 typedef struct AllBinaryLayer AllBinaryLayer;
 typedef struct AllBinaryLayerCircularPool AllBinaryLayerCircularPool;
 typedef struct AllBinaryLayerFactoryInterface AllBinaryLayerFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LifeLayerCircularStaticPool LifeLayerCircularStaticPool;
 struct LifeLayerCircularStaticPool {
@@ -61,5 +65,14 @@ void LifeLayerCircularStaticPool_staticInit(void);
 void LifeLayerCircularStaticPool_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERCIRCULARSTATICPOOL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+
+#include "org/allbinary/layer/AllBinaryLayerCircularPool.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_LAYER_PICKUP_LIFE_LIFELAYERCIRCULARSTATICPOOL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

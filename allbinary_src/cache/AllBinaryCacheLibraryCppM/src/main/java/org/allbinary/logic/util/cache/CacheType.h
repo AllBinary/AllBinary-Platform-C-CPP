@@ -60,7 +60,7 @@ class StringMaker;
         
 class CacheType
             : public virtual Object
-         {
+             {
 
     private: std::string vendor;
 

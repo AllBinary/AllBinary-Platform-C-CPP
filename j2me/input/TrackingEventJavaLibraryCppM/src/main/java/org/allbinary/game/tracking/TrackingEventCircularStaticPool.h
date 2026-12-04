@@ -73,7 +73,7 @@ class TrackingEvent;
         
 class TrackingEventCircularStaticPool
             : public virtual Object
-         {
+             {
 
     private: static TrackingEventCircularStaticPool* instance_owner();
     private: static TrackingEventCircularStaticPool* instance;

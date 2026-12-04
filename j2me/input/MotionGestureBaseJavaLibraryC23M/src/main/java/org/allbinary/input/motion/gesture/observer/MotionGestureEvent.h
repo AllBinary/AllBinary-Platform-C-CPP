@@ -34,7 +34,11 @@ typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct CommonLabels CommonLabels;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MotionGestureEvent MotionGestureEvent;
 struct MotionGestureEvent {
@@ -79,6 +83,14 @@ void MotionGestureEvent_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void MotionGestureEvent_register(void);
 
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENT_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+
 #if __has_include("org/allbinary/graphics/GPoint.h")
 #include "org/allbinary/graphics/GPoint.h"
 #endif
@@ -96,4 +108,5 @@ void MotionGestureEvent_register(void);
 #include "org/allbinary/input/motion/gesture/MotionGestureInput.h"
 #endif
 
-#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENT_H
+#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

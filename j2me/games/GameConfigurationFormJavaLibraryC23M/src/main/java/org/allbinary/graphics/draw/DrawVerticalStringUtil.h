@@ -35,6 +35,10 @@ typedef struct NullUtil NullUtil;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DrawVerticalStringUtil DrawVerticalStringUtil;
 struct DrawVerticalStringUtil {
@@ -64,5 +68,13 @@ void DrawVerticalStringUtil_staticInit(void);
 void DrawVerticalStringUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_DRAW_DRAWVERTICALSTRINGUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DRAW_DRAWVERTICALSTRINGUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DRAW_DRAWVERTICALSTRINGUTIL_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_DRAW_DRAWVERTICALSTRINGUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

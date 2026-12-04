@@ -2,8 +2,12 @@
 #include "org/allbinary/game/input/GameInputLayerProcessor.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/layer/AllBinaryLayerManager.h"
+#if __has_include("org/allbinary/game/input/GameInputLayerManager.h")
 #include "org/allbinary/game/input/GameInputLayerManager.h"
+#endif
+#if __has_include("org/allbinary/game/input/GameInputInterface.h")
 #include "org/allbinary/game/input/GameInputInterface.h"
+#endif
 
 
 

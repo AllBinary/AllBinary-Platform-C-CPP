@@ -70,7 +70,7 @@ class CommonStrings;
         
 class BufferedWriterUtil
             : public virtual Object
-         {
+             {
 
     private: static BufferedWriterUtil* instance_owner();
     private: static BufferedWriterUtil* instance;

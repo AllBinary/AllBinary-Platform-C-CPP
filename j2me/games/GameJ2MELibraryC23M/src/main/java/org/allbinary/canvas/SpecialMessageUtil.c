@@ -5,7 +5,9 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonSeps.h"
 #include "org/allbinary/system/Memory.h"
+#if __has_include("org/allbinary/canvas/GameStatisticsFactory.h")
 #include "org/allbinary/canvas/GameStatisticsFactory.h"
+#endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif

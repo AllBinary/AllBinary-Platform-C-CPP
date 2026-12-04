@@ -30,8 +30,12 @@ typedef struct SimultaneousCompoundIndexedAnimation SimultaneousCompoundIndexedA
 typedef struct Animation Animation;
 typedef struct AnimationBehaviorFactory AnimationBehaviorFactory;
 typedef struct AnimationInterfaceFactoryInterface AnimationInterfaceFactoryInterface;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
 #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct SimultaneousCompoundIndexedAnimationInterfaceFactory SimultaneousCompoundIndexedAnimationInterfaceFactory;
 struct SimultaneousCompoundIndexedAnimationInterfaceFactory {
@@ -45,7 +49,8 @@ void SimultaneousCompoundIndexedAnimationInterfaceFactory_init(SimultaneousCompo
 
 Animation** SimultaneousCompoundIndexedAnimationInterfaceFactory_createArray(SimultaneousCompoundIndexedAnimationInterfaceFactory* this, int32_t size);
 
-Animation* SimultaneousCompoundIndexedAnimationInterfaceFactory_createAnimation(SimultaneousCompoundIndexedAnimationInterfaceFactory* this, Animation** animationArray);
+Animation* (SimultaneousCompoundIndexedAnimationInterfaceFactory_createAnimation)(SimultaneousCompoundIndexedAnimationInterfaceFactory* this, Animation** animationArray);
+#define SimultaneousCompoundIndexedAnimationInterfaceFactory_createAnimation(java_this, a1) _Generic((a1), Animation**: (SimultaneousCompoundIndexedAnimationInterfaceFactory_createAnimation)((java_this), _Generic((a1), Animation**: (a1), default: (Animation**) 0)), default: CompoundAnimationInterfaceFactory_createAnimation((void*) (java_this), _Generic((a1), Animation**: 0, default: (a1))))
 #define SimultaneousCompoundIndexedAnimationInterfaceFactory_new2 SimultaneousCompoundIndexedAnimationInterfaceFactory_new
 #define SimultaneousCompoundIndexedAnimationInterfaceFactory_init2 SimultaneousCompoundIndexedAnimationInterfaceFactory_init
 #ifndef SimultaneousCompoundIndexedAnimationInterfaceFactory_getInstance
@@ -63,8 +68,18 @@ void SimultaneousCompoundIndexedAnimationInterfaceFactory_staticInit(void);
 void SimultaneousCompoundIndexedAnimationInterfaceFactory_register(void);
 
 
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXEDANIMATIONINTERFACEFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXEDANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXEDANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+
+// #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
+#include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+
+
 #if __has_include("org/allbinary/animation/Animation.h")
 #include "org/allbinary/animation/Animation.h"
 #endif
 
-#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXEDANIMATIONINTERFACEFACTORY_H
+#endif // ORG_ALLBINARY_ANIMATION_COMPOUND_SIMULTANEOUSCOMPOUNDINDEXEDANIMATIONINTERFACEFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

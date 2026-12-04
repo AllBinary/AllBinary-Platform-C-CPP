@@ -64,7 +64,7 @@
         //J2SEForJ2ME
 class J2SEUtil
             : public virtual Object
-         {
+             {
 
     private: static J2SEUtil* instance_owner();
     private: static J2SEUtil* instance;

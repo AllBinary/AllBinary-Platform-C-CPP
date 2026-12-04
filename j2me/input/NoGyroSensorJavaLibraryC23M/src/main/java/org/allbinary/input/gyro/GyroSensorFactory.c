@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/input/gyro/GyroSensorFactory.h"
+#if __has_include("org/allbinary/input/gyro/AllBinaryOrientationSensor.h")
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#endif
+#if __has_include("org/allbinary/input/gyro/NoGyroSensor.h")
 #include "org/allbinary/input/gyro/NoGyroSensor.h"
+#endif
 
 
 static AllBinaryOrientationSensor* GyroSensorFactory_allBinaryGyroSensor;

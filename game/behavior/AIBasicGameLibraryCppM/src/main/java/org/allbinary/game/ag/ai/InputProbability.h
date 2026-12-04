@@ -67,7 +67,7 @@ template<typename T1, typename T2> class ABHashtable;
         
 class InputProbability
             : public virtual Object
-         {
+             {
 
     public: static int32_t INPUT_PROBABILITY;
 

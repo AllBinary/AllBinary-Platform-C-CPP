@@ -33,8 +33,12 @@ typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
 typedef struct ErrorSound ErrorSound;
 typedef struct PrimaryPlayerQueueFactory PrimaryPlayerQueueFactory;
 typedef struct SelectSound SelectSound;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "java/lang/Boolean.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TextNotificationUtil TextNotificationUtil;
 struct TextNotificationUtil {
@@ -61,9 +65,19 @@ void TextNotificationUtil_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TextNotificationUtil_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_TEXTNOTIFICATIONUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_TEXTNOTIFICATIONUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_TEXTNOTIFICATIONUTIL_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "java/lang/Boolean.h"
+
 #if __has_include("org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h")
 #include "org/allbinary/game/layer/hud/event/GameNotificationEventHandler.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_GAME_INPUT_TEXTNOTIFICATIONUTIL_H
+#endif // ORG_ALLBINARY_GAME_INPUT_TEXTNOTIFICATIONUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

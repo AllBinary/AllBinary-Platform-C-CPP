@@ -69,7 +69,7 @@ class PickedUpLayerInterface;
         
 class PickupBehaviorInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -65,7 +65,7 @@ class HighScore;
         
 class HighScoresInterface
             : public virtual Object
-         {
+             {
 
     public: virtual BasicArrayList* getList() = 0;
 

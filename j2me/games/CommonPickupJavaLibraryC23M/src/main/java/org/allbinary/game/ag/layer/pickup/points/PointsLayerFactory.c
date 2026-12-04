@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/ag/layer/pickup/points/PointsLayerFactory.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/ag/layer/pickup/points/PointsLayer.h")
 #include "org/allbinary/game/ag/layer/pickup/points/PointsLayer.h"
+#endif
 
 
 

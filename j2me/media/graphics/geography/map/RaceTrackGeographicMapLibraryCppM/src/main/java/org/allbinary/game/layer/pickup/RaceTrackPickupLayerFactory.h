@@ -68,7 +68,7 @@ class RaceTrackPickupLayer;
         
 class RaceTrackPickupLayerFactory
             : public virtual Object
-        , public virtual AllBinaryLayerFactoryInterface {
+            , public virtual AllBinaryLayerFactoryInterface {
 
 
             

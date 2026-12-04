@@ -5,8 +5,12 @@
 #include "org/allbinary/math/Angle.h"
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/math/AngleInfo.h"
+#if __has_include("org/allbinary/animation/VectorBaseRotationAnimation.h")
 #include "org/allbinary/animation/VectorBaseRotationAnimation.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationBehavior.h")
 #include "org/allbinary/animation/AnimationBehavior.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif
@@ -18,6 +22,9 @@
 #endif
 #if __has_include("org/allbinary/graphics/color/AngleIncrementInfo.h")
 #include "org/allbinary/graphics/color/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
 #endif
 #if __has_include("org/allbinary/math/AngleIncrementInfo.h")
 #include "org/allbinary/math/AngleIncrementInfo.h"

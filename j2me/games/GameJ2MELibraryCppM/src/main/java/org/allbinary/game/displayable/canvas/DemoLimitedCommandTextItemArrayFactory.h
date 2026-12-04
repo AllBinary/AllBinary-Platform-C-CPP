@@ -61,7 +61,7 @@ class LimitCommandsVisitor;
         
 class DemoLimitedCommandTextItemArrayFactory
             : public virtual Object
-         {
+             {
 
     private: static DemoLimitedCommandTextItemArrayFactory* instance_owner();
     private: static DemoLimitedCommandTextItemArrayFactory* instance;

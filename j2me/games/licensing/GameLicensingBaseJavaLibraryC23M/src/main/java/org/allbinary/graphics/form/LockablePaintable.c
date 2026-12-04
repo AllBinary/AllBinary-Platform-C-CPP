@@ -5,7 +5,9 @@
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"
 #include "org/allbinary/logic/system/security/licensing/LockedResources.h"
 #include "org/allbinary/logic/system/security/licensing/LockedUtil.h"
+#if __has_include("org/allbinary/graphics/form/ItemPaintable.h")
 #include "org/allbinary/graphics/form/ItemPaintable.h"
+#endif
 #if __has_include("org/allbinary/graphics/form/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/graphics/form/AnimationInterfaceFactoryInterface.h"
 #endif
@@ -23,6 +25,9 @@
 #endif
 #if __has_include("org/allbinary/logic/system/security/licensing/AnimationInterfaceFactoryInterface.h")
 #include "org/allbinary/logic/system/security/licensing/AnimationInterfaceFactoryInterface.h"
+#endif
+#if __has_include("org/allbinary/animation/AnimationInterfaceFactoryInterface.h")
+#include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #endif
 #if __has_include("org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h")
 #include "org/allbinary/animation/FeaturedAnimationInterfaceFactoryInterfaceFactory.h"

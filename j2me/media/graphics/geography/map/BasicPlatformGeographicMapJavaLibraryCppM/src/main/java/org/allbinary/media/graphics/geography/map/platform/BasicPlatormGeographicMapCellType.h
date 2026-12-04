@@ -67,7 +67,7 @@ class BasicArrayListS;
         
 class BasicPlatormGeographicMapCellType
             : public virtual Object
-         {
+             {
 
     public: static BasicPlatormGeographicMapCellType* createType(int32_t type);
 

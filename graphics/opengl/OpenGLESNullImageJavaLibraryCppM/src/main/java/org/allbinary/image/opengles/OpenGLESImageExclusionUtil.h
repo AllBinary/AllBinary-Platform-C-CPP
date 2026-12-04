@@ -62,7 +62,7 @@ class BasicArrayListD;
         
 class OpenGLESImageExclusionUtil
             : public virtual Object
-         {
+             {
 
     private: static OpenGLESImageExclusionUtil* instance_owner();
     private: static OpenGLESImageExclusionUtil* instance;

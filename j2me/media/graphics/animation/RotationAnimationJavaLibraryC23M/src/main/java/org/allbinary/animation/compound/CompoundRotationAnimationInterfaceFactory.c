@@ -5,8 +5,12 @@
 #include "org/allbinary/animation/AnimationInterfaceFactoryInterface.h"
 #include "org/allbinary/animation/RotationAnimation.h"
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
+#if __has_include("org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h")
 #include "org/allbinary/animation/compound/CompoundAnimationInterfaceFactory.h"
+#endif
+#if __has_include("org/allbinary/animation/compound/CompoundRotationAnimation.h")
 #include "org/allbinary/animation/compound/CompoundRotationAnimation.h"
+#endif
 
 
 
@@ -53,7 +57,7 @@ Animation** CompoundRotationAnimationInterfaceFactory_createArray(CompoundRotati
 }
 
 
-Animation* CompoundRotationAnimationInterfaceFactory_createAnimation(CompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray) {
+Animation* (CompoundRotationAnimationInterfaceFactory_createAnimation)(CompoundRotationAnimationInterfaceFactory* this, Animation** animationInterfaceArray) {
         return CompoundRotationAnimation_new(((RotationAnimation**) animationInterfaceArray), AnimationBehaviorFactory_getOrCreateInstance(this->base.animationBehaviorFactory));
 }
 

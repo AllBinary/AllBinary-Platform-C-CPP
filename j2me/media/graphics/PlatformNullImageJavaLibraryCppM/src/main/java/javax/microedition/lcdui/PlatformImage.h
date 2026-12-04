@@ -79,7 +79,7 @@ class Graphics;
         //PlatformNullImageJavaLibrary
 class PlatformImage
             : public virtual Object
-         {
+             {
 
 
             

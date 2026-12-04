@@ -62,7 +62,7 @@ class NullUtil;
         
 class ModelViewProjection
             : public virtual Object
-         {
+             {
 
     private: static ModelViewProjection* instance_owner();
     private: static ModelViewProjection* instance;

@@ -45,7 +45,7 @@
         
 class ImageItem
             : public virtual Object
-         {
+             {
 
 
             

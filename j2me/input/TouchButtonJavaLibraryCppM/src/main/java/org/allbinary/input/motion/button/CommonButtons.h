@@ -62,7 +62,7 @@ class DisplayInfoSingleton;
         
 class CommonButtons
             : public virtual Object
-         {
+             {
 
     private: static CommonButtons* instance_owner();
     private: static CommonButtons* instance;

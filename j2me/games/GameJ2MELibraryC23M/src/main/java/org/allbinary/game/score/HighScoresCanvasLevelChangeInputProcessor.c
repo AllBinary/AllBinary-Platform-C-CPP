@@ -11,7 +11,9 @@
 #include "org/allbinary/graphics/font/MyFontProcessor.h"
 #include "org/allbinary/graphics/font/UpdateMyFontProcessor.h"
 #include "org/allbinary/util/BasicArrayList.h"
+#if __has_include("org/allbinary/game/score/HighScoresCanvasInputProcessor.h")
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessor.h"
+#endif
 #if __has_include("org/allbinary/game/input/event/GameKeyEventHandler.h")
 #include "org/allbinary/game/input/event/GameKeyEventHandler.h"
 #endif
@@ -56,6 +58,9 @@
 #endif
 #if __has_include("org/allbinary/util/GameInfo.h")
 #include "org/allbinary/util/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
 #endif
 #if __has_include("org/allbinary/game/score/displayable/HighScoresCanvas.h")
 #include "org/allbinary/game/score/displayable/HighScoresCanvas.h"
@@ -98,6 +103,9 @@
 #endif
 #if __has_include("org/allbinary/util/GameInfo.h")
 #include "org/allbinary/util/GameInfo.h"
+#endif
+#if __has_include("org/allbinary/game/GameInfo.h")
+#include "org/allbinary/game/GameInfo.h"
 #endif
 #if __has_include("org/allbinary/game/score/displayable/HighScoresCanvas.h")
 #include "org/allbinary/game/score/displayable/HighScoresCanvas.h"

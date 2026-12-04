@@ -69,7 +69,7 @@ class Features;
         
 class InputFeatureFactory
             : public virtual Object
-         {
+             {
 
     private: static InputFeatureFactory* instance_owner();
     private: static InputFeatureFactory* instance;

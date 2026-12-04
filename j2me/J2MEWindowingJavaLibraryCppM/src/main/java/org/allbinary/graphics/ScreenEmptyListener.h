@@ -60,7 +60,7 @@
         
 class ScreenEmptyListener
             : public virtual Object
-        , public virtual ScreenListenerInterface {
+            , public virtual ScreenListenerInterface {
 
 
             

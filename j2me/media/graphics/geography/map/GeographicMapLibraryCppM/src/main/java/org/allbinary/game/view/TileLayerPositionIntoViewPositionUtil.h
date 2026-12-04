@@ -64,7 +64,7 @@ class GeographicMapCompositeInterface;
         
 class TileLayerPositionIntoViewPositionUtil
             : public virtual Object
-         {
+             {
 
     public: static void init(AllBinaryGameCanvas* gameCanvasInterface, TileLayerPositionIntoViewPosition* viewPosition);
 

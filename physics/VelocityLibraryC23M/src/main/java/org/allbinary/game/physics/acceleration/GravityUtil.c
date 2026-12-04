@@ -7,6 +7,9 @@
 #if __has_include("org/allbinary/game/physics/velocity/BasicDecimal.h")
 #include "org/allbinary/game/physics/velocity/BasicDecimal.h"
 #endif
+#if __has_include("org/allbinary/logic/math/BasicDecimal.h")
+#include "org/allbinary/logic/math/BasicDecimal.h"
+#endif
 
 
 static GravityUtil* GravityUtil_instance;

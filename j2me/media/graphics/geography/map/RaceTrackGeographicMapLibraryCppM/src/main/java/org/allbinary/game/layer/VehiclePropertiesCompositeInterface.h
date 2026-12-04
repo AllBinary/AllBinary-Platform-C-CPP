@@ -62,7 +62,7 @@ class VehicleProperties;
         
 class VehiclePropertiesCompositeInterface
             : public virtual Object
-         {
+             {
 
     public: virtual VehicleProperties* getVehicleProperties() = 0;
 

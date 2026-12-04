@@ -30,11 +30,15 @@ typedef struct Anchor Anchor;
 typedef struct PreLogUtil PreLogUtil;
 typedef struct StringMaker StringMaker;
 typedef struct StringUtil StringUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "javax/microedition/lcdui/Font.h"
 // #include "org/allbinary/AndroidUtil.h"
 // #include "org/allbinary/J2MEUtil.h"
 // #include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
 // #include "org/allbinary/logic/NullUtil.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct DrawStringUtil DrawStringUtil;
 struct DrawStringUtil {
@@ -57,5 +61,18 @@ void DrawStringUtil_staticInit(void);
 void DrawStringUtil_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_DRAW_DRAWSTRINGUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_DRAW_DRAWSTRINGUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_DRAW_DRAWSTRINGUTIL_H_AFTER_STRUCT
+
+// #include "javax/microedition/lcdui/Font.h"
+// #include "org/allbinary/AndroidUtil.h"
+// #include "org/allbinary/J2MEUtil.h"
+// #include "org/allbinary/graphics/opengles/OpenGLFeatureUtil.h"
+// #include "org/allbinary/logic/NullUtil.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_DRAW_DRAWSTRINGUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -72,7 +72,7 @@ class Input;
         
 class PCKeyFactory
             : public virtual Object
-         {
+             {
 
     private: static PCKeyFactory* SINGLETON_owner();
     private: static PCKeyFactory* SINGLETON;

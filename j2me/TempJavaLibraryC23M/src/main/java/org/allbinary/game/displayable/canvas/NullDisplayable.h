@@ -13,7 +13,11 @@
 #include "allbinary_java.h"
 typedef struct Canvas Canvas;
 typedef struct Graphics Graphics;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/Canvas.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //Temp should not be in any build
 typedef struct NullDisplayable NullDisplayable;
@@ -187,5 +191,14 @@ void NullDisplayable_staticInit(void);
 void NullDisplayable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/Canvas.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_NULLDISPLAYABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

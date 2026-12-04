@@ -29,7 +29,11 @@ typedef struct AllBinarySensorListener AllBinarySensorListener;
 typedef struct ForcedLogUtil ForcedLogUtil;
 typedef struct LogUtil LogUtil;
 typedef struct CommonStrings CommonStrings;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/AllBinarySensorListener.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct AllBinarySensor AllBinarySensor;
 struct AllBinarySensor {
@@ -64,6 +68,14 @@ void AllBinarySensor_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void AllBinarySensor_register(void);
 
+
+#endif // ORG_ALLBINARY_INPUT_ALLBINARYSENSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_ALLBINARYSENSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_ALLBINARYSENSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/input/AllBinarySensorListener.h"
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
@@ -72,4 +84,5 @@ void AllBinarySensor_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_INPUT_ALLBINARYSENSOR_H
+#endif // ORG_ALLBINARY_INPUT_ALLBINARYSENSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

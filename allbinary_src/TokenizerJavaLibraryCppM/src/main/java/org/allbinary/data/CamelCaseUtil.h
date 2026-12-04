@@ -70,7 +70,7 @@ class BasicArrayListD;
         
 class CamelCaseUtil
             : public virtual Object
-         {
+             {
 
     private: static CamelCaseUtil* instance_owner();
     private: static CamelCaseUtil* instance;

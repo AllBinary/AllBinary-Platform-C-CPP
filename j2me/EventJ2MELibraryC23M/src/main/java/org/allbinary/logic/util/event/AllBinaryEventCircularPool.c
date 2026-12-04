@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/event/AllBinaryEventCircularPool.h"
 #include "org/allbinary/util/CircularIndexUtil.h"
+#if __has_include("org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h")
 #include "org/allbinary/logic/util/event/AllBinaryEventObjectFactoryInterface.h"
+#endif
 
 
 

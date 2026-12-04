@@ -31,7 +31,11 @@ typedef struct MyCanvas MyCanvas;
 typedef struct ScrollSelectionForm ScrollSelectionForm;
 typedef struct MotionGestureEvent MotionGestureEvent;
 typedef struct BasicArrayList BasicArrayList;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct PopupCommandFormInputProcessor PopupCommandFormInputProcessor;
 struct PopupCommandFormInputProcessor {
@@ -129,5 +133,14 @@ void PopupCommandFormInputProcessor_staticInit(void);
 void PopupCommandFormInputProcessor_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPCOMMANDFORMINPUTPROCESSOR_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPCOMMANDFORMINPUTPROCESSOR_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPCOMMANDFORMINPUTPROCESSOR_H_AFTER_STRUCT
+
+#include "org/allbinary/game/displayable/canvas/CommandFormInputProcessor.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_DISPLAYABLE_CANVAS_POPUPCOMMANDFORMINPUTPROCESSOR_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

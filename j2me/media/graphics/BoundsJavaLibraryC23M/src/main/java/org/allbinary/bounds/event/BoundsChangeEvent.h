@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Rectangle Rectangle;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct BoundsChangeEvent BoundsChangeEvent;
 struct BoundsChangeEvent {
@@ -54,8 +58,17 @@ void BoundsChangeEvent_staticInit(void);
 void BoundsChangeEvent_register(void);
 
 
+#endif // ORG_ALLBINARY_BOUNDS_EVENT_BOUNDSCHANGEEVENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_BOUNDS_EVENT_BOUNDSCHANGEEVENT_H_AFTER_STRUCT
+#define ORG_ALLBINARY_BOUNDS_EVENT_BOUNDSCHANGEEVENT_H_AFTER_STRUCT
+
+#include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
+
+
 #if __has_include("org/allbinary/graphics/Rectangle.h")
 #include "org/allbinary/graphics/Rectangle.h"
 #endif
 
-#endif // ORG_ALLBINARY_BOUNDS_EVENT_BOUNDSCHANGEEVENT_H
+#endif // ORG_ALLBINARY_BOUNDS_EVENT_BOUNDSCHANGEEVENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

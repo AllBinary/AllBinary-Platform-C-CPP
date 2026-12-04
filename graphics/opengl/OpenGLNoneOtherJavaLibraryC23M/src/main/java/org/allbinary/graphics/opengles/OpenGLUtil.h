@@ -12,7 +12,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct Image Image;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Runnable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OpenGLUtil OpenGLUtil;
 struct OpenGLUtil {
@@ -36,8 +40,17 @@ void OpenGLUtil_staticInit(void);
 void OpenGLUtil_register(void);
 
 
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLUTIL_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLUTIL_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLUTIL_H_AFTER_STRUCT
+
+#include "java/lang/Runnable.h"
+
+
 #if __has_include("javax/microedition/lcdui/Image.h")
 #include "javax/microedition/lcdui/Image.h"
 #endif
 
-#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLUTIL_H
+#endif // ORG_ALLBINARY_GRAPHICS_OPENGLES_OPENGLUTIL_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

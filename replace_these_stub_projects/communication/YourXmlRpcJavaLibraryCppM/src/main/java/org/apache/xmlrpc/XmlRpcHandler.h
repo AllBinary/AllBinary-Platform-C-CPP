@@ -49,7 +49,7 @@ class BasicArrayList;
         
 class XmlRpcHandler
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

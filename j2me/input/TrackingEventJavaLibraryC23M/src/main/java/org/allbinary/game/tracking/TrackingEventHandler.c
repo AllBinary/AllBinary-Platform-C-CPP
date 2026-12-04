@@ -2,8 +2,12 @@
 #include "org/allbinary/game/tracking/TrackingEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/tracking/TrackingEventListenerInterface.h")
 #include "org/allbinary/game/tracking/TrackingEventListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/tracking/TrackingEvent.h")
 #include "org/allbinary/game/tracking/TrackingEvent.h"
+#endif
 
 
 static TrackingEventHandler* TrackingEventHandler_instance;

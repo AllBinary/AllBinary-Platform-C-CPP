@@ -63,7 +63,7 @@ class ABCustomItem;
         
 class GroupItemArrayFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

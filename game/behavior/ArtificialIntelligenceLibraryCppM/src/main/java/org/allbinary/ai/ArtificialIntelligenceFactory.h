@@ -69,7 +69,7 @@ class ArtificialIntelligence;
         
 class ArtificialIntelligenceFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceFactoryInterface {
+            , public virtual ArtificialIntelligenceFactoryInterface {
 
 
             

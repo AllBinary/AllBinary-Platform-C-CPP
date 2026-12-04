@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/animation/IndexedAnimationInterface.h"
+#if __has_include("org/allbinary/animation/SequentialAnimationInterface.h")
 #include "org/allbinary/animation/SequentialAnimationInterface.h"
+#endif
 
 
 

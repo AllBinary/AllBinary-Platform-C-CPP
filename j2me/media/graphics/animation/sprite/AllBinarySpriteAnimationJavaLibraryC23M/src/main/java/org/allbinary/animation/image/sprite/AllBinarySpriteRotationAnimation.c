@@ -7,7 +7,9 @@
 #include "org/allbinary/math/Angle.h"
 #include "org/allbinary/math/AngleFactory.h"
 #include "org/allbinary/math/AngleInfo.h"
+#if __has_include("org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h")
 #include "org/allbinary/animation/image/sprite/HackRotationSpriteIndexedAnimation.h"
+#endif
 #if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
 #endif
@@ -25,6 +27,9 @@
 #endif
 #if __has_include("org/allbinary/direction/AngleIncrementInfo.h")
 #include "org/allbinary/direction/AngleIncrementInfo.h"
+#endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
 #endif
 #if __has_include("org/allbinary/math/AngleIncrementInfo.h")
 #include "org/allbinary/math/AngleIncrementInfo.h"

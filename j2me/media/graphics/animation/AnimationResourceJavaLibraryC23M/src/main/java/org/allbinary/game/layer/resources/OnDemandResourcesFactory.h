@@ -26,6 +26,10 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct OnDemandResources OnDemandResources;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct OnDemandResourcesFactory OnDemandResourcesFactory;
 struct OnDemandResourcesFactory {
@@ -45,5 +49,13 @@ void OnDemandResourcesFactory_staticInit(void);
 void OnDemandResourcesFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDRESOURCESFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDRESOURCESFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDRESOURCESFACTORY_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_LAYER_RESOURCES_ONDEMANDRESOURCESFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

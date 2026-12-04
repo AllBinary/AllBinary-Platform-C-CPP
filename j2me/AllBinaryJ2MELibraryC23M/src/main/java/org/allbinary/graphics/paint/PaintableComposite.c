@@ -1,8 +1,12 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/paint/PaintableComposite.h"
 #include "javax/microedition/lcdui/Graphics.h"
+#if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"
+#endif
+#if __has_include("org/allbinary/graphics/paint/PaintableInterface.h")
 #include "org/allbinary/graphics/paint/PaintableInterface.h"
+#endif
 
 
 

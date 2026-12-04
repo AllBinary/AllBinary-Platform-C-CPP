@@ -64,7 +64,7 @@ class OpenGLESGraphicsFactory;
         
 class OpenGLESGraphicsCompositeFactory
             : public virtual Object
-         {
+             {
 
     private: static OpenGLESGraphicsCompositeFactory* instance_owner();
     private: static OpenGLESGraphicsCompositeFactory* instance;

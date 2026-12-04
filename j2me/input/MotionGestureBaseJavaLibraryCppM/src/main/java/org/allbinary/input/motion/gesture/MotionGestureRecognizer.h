@@ -87,7 +87,7 @@ class MotionGestureInput;
         
 class MotionGestureRecognizer
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

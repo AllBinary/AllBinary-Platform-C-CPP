@@ -64,7 +64,7 @@ class GameState;
         
 class GameStateCompositeInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

@@ -58,10 +58,10 @@
 #include <javax/sound/sampled/SampledControl.h>
 
       
-#include <javax/sound/sampled/SampledControl/Type.h>
+#include <javax/sound/sampled/SampledControl.h>
 
       
-#include <javax/sound/sampled/DataLine/Info.h>
+#include <javax/sound/sampled/DataLine.h>
 
       
 #include <javax/sound/sampled/LineListener.h>

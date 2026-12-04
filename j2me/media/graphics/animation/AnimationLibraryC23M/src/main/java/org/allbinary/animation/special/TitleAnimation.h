@@ -35,8 +35,12 @@ typedef struct BasicColorFactory BasicColorFactory;
 typedef struct DisplayInfoSingleton DisplayInfoSingleton;
 typedef struct ABSystemWrapper ABSystemWrapper;
 typedef struct PrimitiveIntUtil PrimitiveIntUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
 #include "org/allbinary/animation/special/SpecialAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct TitleAnimation TitleAnimation;
 struct TitleAnimation {
@@ -68,7 +72,7 @@ void TitleAnimation_nextFrame(TitleAnimation* this);
 
 bool TitleAnimation_isComplete(TitleAnimation* this);
 
-void TitleAnimation_setSequence(TitleAnimation* this, int32_t* sequence);
+void (TitleAnimation_setSequence)(TitleAnimation* this, int32_t* sequence);
 
 int32_t* TitleAnimation_getSequence(TitleAnimation* this);
 
@@ -87,6 +91,7 @@ void TitleAnimation_previousFrame(TitleAnimation* this);
 void TitleAnimation_paintFrameXY(TitleAnimation* this, Graphics* graphics, int32_t frame, int32_t x, int32_t y);
 
 void TitleAnimation_paintXY(TitleAnimation* this, Graphics* graphics, int32_t ax, int32_t ay);
+#define TitleAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (TitleAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define TitleAnimation_new7 TitleAnimation_new
 #define TitleAnimation_init7 TitleAnimation_init
 #ifndef TitleAnimation_getInstance
@@ -175,6 +180,15 @@ void TitleAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void TitleAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_SPECIAL_TITLEANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_SPECIAL_TITLEANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_SPECIAL_TITLEANIMATION_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+#include "org/allbinary/animation/special/SpecialAnimation.h"
+
 #if __has_include("org/allbinary/animation/IndexedAnimation.h")
 #include "org/allbinary/animation/IndexedAnimation.h"
 #endif
@@ -189,4 +203,5 @@ void TitleAnimation_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_SPECIAL_TITLEANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_SPECIAL_TITLEANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

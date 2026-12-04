@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/layer/SingleLayerLayerManager.h"
+#if __has_include("org/allbinary/layer/LayerManager.h")
 #include "org/allbinary/layer/LayerManager.h"
+#endif
+#if __has_include("org/allbinary/layer/LayerManagerNoDebug.h")
 #include "org/allbinary/layer/LayerManagerNoDebug.h"
+#endif
 
 
 

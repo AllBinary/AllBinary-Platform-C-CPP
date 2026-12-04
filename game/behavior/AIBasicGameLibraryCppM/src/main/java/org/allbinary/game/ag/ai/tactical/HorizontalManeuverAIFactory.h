@@ -69,7 +69,7 @@ class HorizontalManeuverAI;
         
 class HorizontalManeuverAIFactory
             : public virtual Object
-        , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
+            , public virtual ArtificialIntelligenceInterfaceFactoryInterface {
 
 
             

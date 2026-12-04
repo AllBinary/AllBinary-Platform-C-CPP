@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct PlatformImage PlatformImage;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "javax/microedition/lcdui/PlatformImage.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 //PlatformNullImageJavaLibrary
 typedef struct PostLoadPlatformImage PostLoadPlatformImage;
@@ -78,5 +82,14 @@ void PostLoadPlatformImage_staticInit(void);
 void PostLoadPlatformImage_register(void);
 
 
-
 #endif // JAVAX_MICROEDITION_LCDUI_POSTLOADPLATFORMIMAGE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef JAVAX_MICROEDITION_LCDUI_POSTLOADPLATFORMIMAGE_H_AFTER_STRUCT
+#define JAVAX_MICROEDITION_LCDUI_POSTLOADPLATFORMIMAGE_H_AFTER_STRUCT
+
+#include "javax/microedition/lcdui/PlatformImage.h"
+
+
+
+#endif // JAVAX_MICROEDITION_LCDUI_POSTLOADPLATFORMIMAGE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

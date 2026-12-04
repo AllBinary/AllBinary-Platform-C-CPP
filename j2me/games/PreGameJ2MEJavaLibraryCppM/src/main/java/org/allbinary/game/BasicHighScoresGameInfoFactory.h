@@ -79,7 +79,7 @@ class PlayerTypesFactory;
         
 class BasicHighScoresGameInfoFactory
             : public virtual Object
-         {
+             {
 
     private: static BasicHighScoresGameInfoFactory* SINGLETON_owner();
     private: static BasicHighScoresGameInfoFactory* SINGLETON;

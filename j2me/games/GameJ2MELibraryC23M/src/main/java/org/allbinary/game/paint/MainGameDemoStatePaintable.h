@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct Graphics Graphics;
 typedef struct Paintable Paintable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/Paintable.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MainGameDemoStatePaintable MainGameDemoStatePaintable;
 struct MainGameDemoStatePaintable {
@@ -60,8 +64,17 @@ void MainGameDemoStatePaintable_staticInit(void);
 void MainGameDemoStatePaintable_register(void);
 
 
+#endif // ORG_ALLBINARY_GAME_PAINT_MAINGAMEDEMOSTATEPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_PAINT_MAINGAMEDEMOSTATEPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_PAINT_MAINGAMEDEMOSTATEPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/Paintable.h"
+
+
 #if __has_include("org/allbinary/graphics/paint/Paintable.h")
 #include "org/allbinary/graphics/paint/Paintable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_PAINT_MAINGAMEDEMOSTATEPAINTABLE_H
+#endif // ORG_ALLBINARY_GAME_PAINT_MAINGAMEDEMOSTATEPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

@@ -25,8 +25,12 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/IOException.h"
 #include "java/io/Writer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullWriter NullWriter;
 struct NullWriter {
@@ -50,8 +54,8 @@ void NullWriter_flush(NullWriter* this);
 
 void NullWriter_close(NullWriter* this);
 #define NullWriter_write(...) JAVA_OVERLOADED(NullWriter_write, __VA_ARGS__)
-#define NullWriter_write2(a1, a2) _Generic((a2), int32_t: NullWriter_write2_1, default: NullWriter_write2_1, const char*: NullWriter_write2_2, char*: NullWriter_write2_2)(a1, a2)
-#define NullWriter_write4(a1, a2, a3, a4) _Generic((a2), uint16_t*: NullWriter_write4_1, const char*: NullWriter_write4_2, char*: NullWriter_write4_2, default: NullWriter_write4_2)(a1, a2, a3, a4)
+#define NullWriter_write2(a1, a2) _Generic((a2), int32_t: NullWriter_write2_1, default: NullWriter_write2_1, const char*: NullWriter_write2_2, char*: NullWriter_write2_2, nullptr_t: NullWriter_write2_2)(a1, a2)
+#define NullWriter_write4(a1, a2, a3, a4) _Generic((a2), uint16_t*: NullWriter_write4_1, nullptr_t: NullWriter_write4_1, const char*: NullWriter_write4_2, char*: NullWriter_write4_2, default: NullWriter_write4_2)(a1, a2, a3, a4)
 #ifndef NullWriter_append
 #define NullWriter_append Writer_append
 #endif
@@ -70,5 +74,15 @@ void NullWriter_staticInit(void);
 void NullWriter_register(void);
 
 
-
 #endif // ORG_ALLBINARY_LOGIC_IO_NULLWRITER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_LOGIC_IO_NULLWRITER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_LOGIC_IO_NULLWRITER_H_AFTER_STRUCT
+
+#include "java/io/IOException.h"
+#include "java/io/Writer.h"
+
+
+
+#endif // ORG_ALLBINARY_LOGIC_IO_NULLWRITER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

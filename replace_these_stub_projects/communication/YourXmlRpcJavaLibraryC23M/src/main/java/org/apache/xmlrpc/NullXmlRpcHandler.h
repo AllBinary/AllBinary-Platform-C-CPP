@@ -28,8 +28,12 @@
 typedef struct XmlRpcHandler XmlRpcHandler;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/apache/xmlrpc/XmlRpcHandler.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NullXmlRpcHandler NullXmlRpcHandler;
 struct NullXmlRpcHandler {
@@ -48,5 +52,15 @@ void NullXmlRpcHandler_staticInit(void);
 void NullXmlRpcHandler_register(void);
 
 
-
 #endif // ORG_APACHE_XMLRPC_NULLXMLRPCHANDLER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_APACHE_XMLRPC_NULLXMLRPCHANDLER_H_AFTER_STRUCT
+#define ORG_APACHE_XMLRPC_NULLXMLRPCHANDLER_H_AFTER_STRUCT
+
+// #include "org/allbinary/util/BasicArrayListD.h"
+#include "org/apache/xmlrpc/XmlRpcHandler.h"
+
+
+
+#endif // ORG_APACHE_XMLRPC_NULLXMLRPCHANDLER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

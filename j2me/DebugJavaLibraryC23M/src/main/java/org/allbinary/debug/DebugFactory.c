@@ -1,7 +1,11 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/debug/DebugFactory.h"
+#if __has_include("org/allbinary/debug/NoDebug.h")
 #include "org/allbinary/debug/NoDebug.h"
+#endif
+#if __has_include("org/allbinary/debug/DebugInterface.h")
 #include "org/allbinary/debug/DebugInterface.h"
+#endif
 
 
 

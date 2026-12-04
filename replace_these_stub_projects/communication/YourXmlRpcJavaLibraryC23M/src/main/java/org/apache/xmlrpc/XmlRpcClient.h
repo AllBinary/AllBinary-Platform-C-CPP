@@ -16,11 +16,15 @@ typedef struct XmlRpcException XmlRpcException;
 typedef struct BasicArrayList BasicArrayList;
 typedef struct CryptInterface CryptInterface;
 typedef struct NullUtil NullUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/io/IOException.h"
 #include "java/net/MalformedURLException.h"
 #include "java/net/URL.h"
 // #include "org/allbinary/util/BasicArrayListD.h"
 #include "org/apache/xmlrpc/XmlRpcHandler.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct XmlRpcClient XmlRpcClient;
 struct XmlRpcClient {
@@ -48,5 +52,18 @@ void XmlRpcClient_staticInit(void);
 void XmlRpcClient_register(void);
 
 
-
 #endif // ORG_APACHE_XMLRPC_XMLRPCCLIENT_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_APACHE_XMLRPC_XMLRPCCLIENT_H_AFTER_STRUCT
+#define ORG_APACHE_XMLRPC_XMLRPCCLIENT_H_AFTER_STRUCT
+
+#include "java/io/IOException.h"
+#include "java/net/MalformedURLException.h"
+#include "java/net/URL.h"
+// #include "org/allbinary/util/BasicArrayListD.h"
+#include "org/apache/xmlrpc/XmlRpcHandler.h"
+
+
+
+#endif // ORG_APACHE_XMLRPC_XMLRPCCLIENT_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

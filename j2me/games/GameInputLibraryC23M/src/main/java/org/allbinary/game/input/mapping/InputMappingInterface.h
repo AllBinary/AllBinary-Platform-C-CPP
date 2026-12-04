@@ -27,6 +27,10 @@
 #include "allbinary_java.h"
 typedef struct GameKey GameKey;
 typedef struct Input Input;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InputMappingInterface InputMappingInterface;
 struct InputMappingInterface {
@@ -41,5 +45,13 @@ static inline void InputMappingInterface_processInputMapping(void* this, GameKey
 }
 
 
-
 #endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPINGINTERFACE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPINGINTERFACE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPINGINTERFACE_H_AFTER_STRUCT
+
+
+
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPINGINTERFACE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

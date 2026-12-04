@@ -28,7 +28,11 @@
 typedef struct HighScoresCanvasInputProcessorFactoryInterface HighScoresCanvasInputProcessorFactoryInterface;
 typedef struct HighScoresCanvasInputProcessor HighScoresCanvasInputProcessor;
 typedef struct HighScoresCanvas HighScoresCanvas;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct HighScoresCanvasNoInputProcessorFactory HighScoresCanvasNoInputProcessorFactory;
 struct HighScoresCanvasNoInputProcessorFactory {
@@ -46,5 +50,14 @@ void HighScoresCanvasNoInputProcessorFactory_staticInit(void);
 void HighScoresCanvasNoInputProcessorFactory_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASNOINPUTPROCESSORFACTORY_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASNOINPUTPROCESSORFACTORY_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASNOINPUTPROCESSORFACTORY_H_AFTER_STRUCT
+
+#include "org/allbinary/game/score/HighScoresCanvasInputProcessorFactoryInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_SCORE_HIGHSCORESCANVASNOINPUTPROCESSORFACTORY_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

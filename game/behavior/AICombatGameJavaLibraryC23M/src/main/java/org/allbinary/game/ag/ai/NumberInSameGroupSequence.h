@@ -26,7 +26,11 @@
 #include <strings.h>
 #include "allbinary_java.h"
 typedef struct SmallIntegerSingletonFactory SmallIntegerSingletonFactory;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "java/lang/Integer.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct NumberInSameGroupSequence NumberInSameGroupSequence;
 struct NumberInSameGroupSequence {
@@ -57,5 +61,14 @@ void NumberInSameGroupSequence_staticInit(void);
 void NumberInSameGroupSequence_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GAME_AG_AI_NUMBERINSAMEGROUPSEQUENCE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_AG_AI_NUMBERINSAMEGROUPSEQUENCE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_AG_AI_NUMBERINSAMEGROUPSEQUENCE_H_AFTER_STRUCT
+
+#include "java/lang/Integer.h"
+
+
+
+#endif // ORG_ALLBINARY_GAME_AG_AI_NUMBERINSAMEGROUPSEQUENCE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

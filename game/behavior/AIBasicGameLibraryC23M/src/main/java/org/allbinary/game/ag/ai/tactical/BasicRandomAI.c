@@ -38,6 +38,9 @@
 #if __has_include("org/allbinary/time/TimeDelayHelper.h")
 #include "org/allbinary/time/TimeDelayHelper.h"
 #endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 #if __has_include("org/allbinary/game/ag/ai/tactical/GameTickTimeDelayHelper.h")
 #include "org/allbinary/game/ag/ai/tactical/GameTickTimeDelayHelper.h"
 #endif
@@ -64,6 +67,9 @@
 #endif
 #if __has_include("org/allbinary/logic/util/visitor/GameTickTimeDelayHelper.h")
 #include "org/allbinary/logic/util/visitor/GameTickTimeDelayHelper.h"
+#endif
+#if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
+#include "org/allbinary/time/GameTickTimeDelayHelper.h"
 #endif
 #if __has_include("org/allbinary/time/GameTickTimeDelayHelper.h")
 #include "org/allbinary/time/GameTickTimeDelayHelper.h"

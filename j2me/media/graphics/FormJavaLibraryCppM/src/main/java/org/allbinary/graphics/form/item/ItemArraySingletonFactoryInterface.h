@@ -66,7 +66,7 @@ class ABCustomItem;
         
 class ItemArraySingletonFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

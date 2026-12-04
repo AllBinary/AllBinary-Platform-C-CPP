@@ -46,6 +46,9 @@
 #if __has_include("org/allbinary/util/AngleIncrementInfo.h")
 #include "org/allbinary/util/AngleIncrementInfo.h"
 #endif
+#if __has_include("org/allbinary/math/AngleIncrementInfo.h")
+#include "org/allbinary/math/AngleIncrementInfo.h"
+#endif
 
 
 
@@ -155,7 +158,7 @@ void ImageArrayBaseRotationAnimation_setFrame(ImageArrayBaseRotationAnimation* t
 }
 
 
-void ImageArrayBaseRotationAnimation_setSequence(ImageArrayBaseRotationAnimation* this, int32_t* sequence) {
+void (ImageArrayBaseRotationAnimation_setSequence)(ImageArrayBaseRotationAnimation* this, int32_t* sequence) {
 }
 
 

@@ -61,7 +61,7 @@ class Displayable;
         
 class ScreenRepaintUtil
             : public virtual Object
-         {
+             {
 
     public: static void repaint(Displayable* displayable);
 

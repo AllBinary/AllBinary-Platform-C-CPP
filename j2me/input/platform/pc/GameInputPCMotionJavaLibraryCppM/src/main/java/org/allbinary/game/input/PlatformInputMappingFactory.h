@@ -69,7 +69,7 @@ class MotionLaptopGameInputMapping;
         
 class PlatformInputMappingFactory
             : public virtual Object
-         {
+             {
 
     private: static PlatformInputMappingFactory* instance_owner();
     private: static PlatformInputMappingFactory* instance;

@@ -5,9 +5,15 @@
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonLabels.h"
 #include "org/allbinary/string/CommonSeps.h"
+#if __has_include("org/allbinary/math/AngleFactory.h")
 #include "org/allbinary/math/AngleFactory.h"
+#endif
+#if __has_include("org/allbinary/math/PositionStrings.h")
 #include "org/allbinary/math/PositionStrings.h"
+#endif
+#if __has_include("org/allbinary/math/Angle.h")
 #include "org/allbinary/math/Angle.h"
+#endif
 #if __has_include("org/allbinary/string/CommonSeps.h")
 #include "org/allbinary/string/CommonSeps.h"
 #endif

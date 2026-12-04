@@ -3,7 +3,9 @@
 #include "org/allbinary/game/combat/weapon/WeaponProperties.h"
 #include "org/allbinary/game/score/ScoreableInterface.h"
 #include "org/allbinary/layer/AllBinaryLayer.h"
+#if __has_include("org/allbinary/game/layer/weapon/WeaponLayer.h")
 #include "org/allbinary/game/layer/weapon/WeaponLayer.h"
+#endif
 
 
 

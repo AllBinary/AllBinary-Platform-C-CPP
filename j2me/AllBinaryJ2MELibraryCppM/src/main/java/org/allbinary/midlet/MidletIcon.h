@@ -59,7 +59,7 @@
         
 class MidletIcon
             : public virtual Object
-         {
+             {
 
     public: static inline std::string RESOURCE = "icon";
 

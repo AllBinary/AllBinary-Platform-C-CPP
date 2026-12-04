@@ -69,7 +69,7 @@ class GeologicalGeographicMapCellPosition;
         
 class GeologicalGeographicMapCellPositionFactoryInitVisitor
             : public virtual Object
-        , public virtual GeographicMapCellPositionFactoryInitVisitorInterface {
+            , public virtual GeographicMapCellPositionFactoryInitVisitorInterface {
 
 
             

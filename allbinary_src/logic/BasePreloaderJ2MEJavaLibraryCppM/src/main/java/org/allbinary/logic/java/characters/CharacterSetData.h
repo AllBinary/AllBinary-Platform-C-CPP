@@ -59,7 +59,7 @@
         
 class CharacterSetData
             : public virtual Object
-         {
+             {
 
     private: static CharacterSetData* instance_owner();
     private: static CharacterSetData* instance;

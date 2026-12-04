@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/ScreenEmptyListener.h"
+#if __has_include("org/allbinary/graphics/ScreenListenerInterface.h")
 #include "org/allbinary/graphics/ScreenListenerInterface.h"
+#endif
 
 
 

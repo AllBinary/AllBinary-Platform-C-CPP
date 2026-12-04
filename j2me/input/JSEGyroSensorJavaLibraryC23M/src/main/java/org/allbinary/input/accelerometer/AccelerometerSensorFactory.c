@@ -3,7 +3,9 @@
 #include "org/allbinary/game/configuration/feature/Features.h"
 #include "org/allbinary/game/configuration/feature/SensorFeatureFactory.h"
 #include "org/allbinary/input/gyro/AllBinaryOrientationSensor.h"
+#if __has_include("org/allbinary/input/accelerometer/NoAccelerometerSensor.h")
 #include "org/allbinary/input/accelerometer/NoAccelerometerSensor.h"
+#endif
 
 
 static AllBinaryOrientationSensor* AccelerometerSensorFactory_allBinaryAccelerometerSensor = nullptr;

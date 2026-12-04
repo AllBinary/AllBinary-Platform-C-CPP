@@ -3,7 +3,24 @@
 #include "javax/microedition/lcdui/Graphics.h"
 #include "javax/microedition/lcdui/Image.h"
 #include "org/allbinary/animation/Animation.h"
+#if __has_include("org/allbinary/image/GameFeatureImageCacheFactory.h")
 #include "org/allbinary/image/GameFeatureImageCacheFactory.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#endif
+#if __has_include("javax/microedition/lcdui/ImageCache.h")
+#include "javax/microedition/lcdui/ImageCache.h"
+#endif
+#if __has_include("javax/microedition/lcdui/ImageCache.h")
+#include "javax/microedition/lcdui/ImageCache.h"
+#endif
+#if __has_include("org/allbinary/animation/ImageCache.h")
+#include "org/allbinary/animation/ImageCache.h"
+#endif
+#if __has_include("org/allbinary/image/ImageCache.h")
+#include "org/allbinary/image/ImageCache.h"
+#endif
 #if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"
 #endif
@@ -18,15 +35,6 @@
 #endif
 #if __has_include("org/allbinary/image/ImageCache.h")
 #include "org/allbinary/image/ImageCache.h"
-#endif
-#if __has_include("javax/microedition/lcdui/ImageCache.h")
-#include "javax/microedition/lcdui/ImageCache.h"
-#endif
-#if __has_include("javax/microedition/lcdui/ImageCache.h")
-#include "javax/microedition/lcdui/ImageCache.h"
-#endif
-#if __has_include("org/allbinary/animation/ImageCache.h")
-#include "org/allbinary/animation/ImageCache.h"
 #endif
 
 

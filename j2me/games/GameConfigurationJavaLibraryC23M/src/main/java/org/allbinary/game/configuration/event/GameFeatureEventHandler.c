@@ -2,8 +2,12 @@
 #include "org/allbinary/game/configuration/event/GameFeatureEventHandler.h"
 #include "org/allbinary/logic/util/event/AllBinaryEventObject.h"
 #include "org/allbinary/logic/util/event/EventListenerInterface.h"
+#if __has_include("org/allbinary/game/configuration/event/GameFeatureListenerInterface.h")
 #include "org/allbinary/game/configuration/event/GameFeatureListenerInterface.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/event/GameFeatureEvent.h")
 #include "org/allbinary/game/configuration/event/GameFeatureEvent.h"
+#endif
 
 
 static GameFeatureEventHandler* GameFeatureEventHandler_gameKeyEventHandler;

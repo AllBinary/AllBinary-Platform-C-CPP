@@ -63,7 +63,7 @@ class EventStrings;
         
 class VirtualKeyboard
             : public virtual Object
-         {
+             {
 
     private: static VirtualKeyboard* NULL_VIRTUAL_KEYBOARD_owner();
     public: static VirtualKeyboard* NULL_VIRTUAL_KEYBOARD;

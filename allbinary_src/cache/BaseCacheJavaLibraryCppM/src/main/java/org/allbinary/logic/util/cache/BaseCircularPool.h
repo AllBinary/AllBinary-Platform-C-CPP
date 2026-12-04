@@ -73,7 +73,7 @@ class AllBinaryObjectFactoryInterface;
         
 class BaseCircularPool
             : public virtual Object
-         {
+             {
 
 
             

@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/health/HealthVisitorInterface.h"
+#if __has_include("org/allbinary/game/health/HealthInterface.h")
 #include "org/allbinary/game/health/HealthInterface.h"
+#endif
 
 
 

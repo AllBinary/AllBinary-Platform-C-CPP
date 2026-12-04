@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/graphics/opengles/OpenGLFeatureFactory.h"
+#if __has_include("org/allbinary/graphics/opengles/OpenGLFeature.h")
 #include "org/allbinary/graphics/opengles/OpenGLFeature.h"
+#endif
 
 
 static OpenGLFeatureFactory* OpenGLFeatureFactory_instance;

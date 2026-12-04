@@ -80,7 +80,7 @@ class Animation;
         
 class BaseAnimationInterfaceFactoryInterfaceComposite
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface {
 
     private: std::vector<BasicAnimationInterfaceFactoryInterface*> basicAnimationInterfaceFactoryInterfaceArray;
 

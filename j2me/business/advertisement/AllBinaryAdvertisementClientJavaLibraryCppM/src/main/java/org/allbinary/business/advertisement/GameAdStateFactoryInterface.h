@@ -65,7 +65,7 @@ class GameAdStateBase;
         
 class GameAdStateFactoryInterface
             : public virtual Object
-         {
+             {
 
                 //@Throws(Exception.constructor)
             

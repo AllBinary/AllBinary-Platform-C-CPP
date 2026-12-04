@@ -7,7 +7,9 @@
 #include "org/allbinary/layer/AllBinaryLayer.h"
 #include "org/allbinary/logic/util/visitor/Visitor.h"
 #include "org/allbinary/util/ABHashtable.h"
+#if __has_include("org/allbinary/game/ag/ai/tactical/BasicRandomAI.h")
 #include "org/allbinary/game/ag/ai/tactical/BasicRandomAI.h"
+#endif
 
 
 

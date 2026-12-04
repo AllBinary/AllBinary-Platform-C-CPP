@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/game/input/mapping/event/InputMappingEventListenerInterface.h"
+#if __has_include("org/allbinary/game/input/mapping/event/InputMappingEvent.h")
 #include "org/allbinary/game/input/mapping/event/InputMappingEvent.h"
+#endif
 
 
 

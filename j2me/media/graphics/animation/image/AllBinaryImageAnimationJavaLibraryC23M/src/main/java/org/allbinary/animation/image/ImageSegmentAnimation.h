@@ -30,7 +30,11 @@ typedef struct Graphics Graphics;
 typedef struct Image Image;
 typedef struct AnimationBehavior AnimationBehavior;
 typedef struct CircularIndexUtil CircularIndexUtil;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/image/ImageAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct ImageSegmentAnimation ImageSegmentAnimation;
 struct ImageSegmentAnimation {
@@ -58,7 +62,7 @@ int32_t ImageSegmentAnimation_getFrame(ImageSegmentAnimation* this);
 
 int32_t ImageSegmentAnimation_getSize(ImageSegmentAnimation* this);
 
-void ImageSegmentAnimation_setSequence(ImageSegmentAnimation* this, int32_t* sequenceArray);
+void (ImageSegmentAnimation_setSequence)(ImageSegmentAnimation* this, int32_t* sequenceArray);
 
 int32_t* ImageSegmentAnimation_getSequence(ImageSegmentAnimation* this);
 
@@ -79,6 +83,7 @@ void ImageSegmentAnimation_setDrawWidth(ImageSegmentAnimation* this, int32_t dra
 int32_t ImageSegmentAnimation_getDrawHeight(ImageSegmentAnimation* this);
 
 void ImageSegmentAnimation_setDrawHeight(ImageSegmentAnimation* this, int32_t drawHeight);
+#define ImageSegmentAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (ImageSegmentAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: ImageAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define ImageSegmentAnimation_new3 ImageSegmentAnimation_new
 #define ImageSegmentAnimation_init3 ImageSegmentAnimation_init
 #ifndef ImageSegmentAnimation_getAnimationSize
@@ -170,9 +175,18 @@ void ImageSegmentAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void ImageSegmentAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGESEGMENTANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_IMAGE_IMAGESEGMENTANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_IMAGE_IMAGESEGMENTANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/image/ImageAnimation.h"
+
 #if __has_include("org/allbinary/util/CircularIndexUtil.h")
 #include "org/allbinary/util/CircularIndexUtil.h"
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGESEGMENTANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_IMAGE_IMAGESEGMENTANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

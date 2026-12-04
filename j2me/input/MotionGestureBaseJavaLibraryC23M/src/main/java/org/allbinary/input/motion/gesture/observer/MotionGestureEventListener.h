@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct BaseMotionGestureEventListener BaseMotionGestureEventListener;
 typedef struct MotionGestureEvent MotionGestureEvent;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct MotionGestureEventListener MotionGestureEventListener;
 struct MotionGestureEventListener {
@@ -89,5 +93,14 @@ static inline void MotionGestureEventListener_released(void* this, MotionGesture
 #define MotionGestureEventListener_onScrolledMotionGestureEvent BaseMotionGestureEventListener_onScrolledMotionGestureEvent
 
 
-
 #endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENTLISTENER_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENTLISTENER_H_AFTER_STRUCT
+#define ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENTLISTENER_H_AFTER_STRUCT
+
+#include "org/allbinary/input/motion/gesture/observer/BaseMotionGestureEventListener.h"
+
+
+
+#endif // ORG_ALLBINARY_INPUT_MOTION_GESTURE_OBSERVER_MOTIONGESTUREEVENTLISTENER_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

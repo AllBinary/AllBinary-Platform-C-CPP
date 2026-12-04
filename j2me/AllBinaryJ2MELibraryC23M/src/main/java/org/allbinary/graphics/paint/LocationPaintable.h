@@ -27,7 +27,11 @@
 #include "allbinary_java.h"
 typedef struct LocationPaintableInterface LocationPaintableInterface;
 typedef struct Graphics Graphics;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/graphics/paint/LocationPaintableInterface.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct LocationPaintable LocationPaintable;
 struct LocationPaintable {
@@ -47,5 +51,14 @@ void LocationPaintable_staticInit(void);
 void LocationPaintable_register(void);
 
 
-
 #endif // ORG_ALLBINARY_GRAPHICS_PAINT_LOCATIONPAINTABLE_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GRAPHICS_PAINT_LOCATIONPAINTABLE_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GRAPHICS_PAINT_LOCATIONPAINTABLE_H_AFTER_STRUCT
+
+#include "org/allbinary/graphics/paint/LocationPaintableInterface.h"
+
+
+
+#endif // ORG_ALLBINARY_GRAPHICS_PAINT_LOCATIONPAINTABLE_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

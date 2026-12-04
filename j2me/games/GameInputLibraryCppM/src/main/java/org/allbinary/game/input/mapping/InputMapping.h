@@ -76,7 +76,7 @@ class InputToGameKeyMapping;
         
 class InputMapping
             : public virtual Object
-         {
+             {
 
     /*protected*/ public: LogUtil* logUtil;
 

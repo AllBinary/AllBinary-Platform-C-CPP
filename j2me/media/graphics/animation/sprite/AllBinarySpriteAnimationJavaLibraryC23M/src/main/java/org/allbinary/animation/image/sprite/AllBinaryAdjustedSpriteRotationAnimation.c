@@ -4,7 +4,9 @@
 #include "javax/microedition/lcdui/Image.h"
 #include "javax/microedition/lcdui/game/Sprite.h"
 #include "org/allbinary/animation/AnimationBehavior.h"
+#if __has_include("org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h")
 #include "org/allbinary/animation/image/sprite/AllBinarySpriteRotationAnimation.h"
+#endif
 
 
 
@@ -50,7 +52,7 @@ AllBinaryAdjustedSpriteRotationAnimation* AllBinaryAdjustedSpriteRotationAnimati
 
 
 void AllBinaryAdjustedSpriteRotationAnimation_paintXY(AllBinaryAdjustedSpriteRotationAnimation* this, Graphics* g, int32_t x, int32_t y) {
-        Layer_setPosition(this->base.base.sprite, x + this->dx, y + this->dy);
+        GameLayer_setPosition(this->base.base.sprite, x + this->dx, y + this->dy);
         HackRotationSpriteIndexedAnimation_paint((void*) this, g);
 }
 

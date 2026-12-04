@@ -64,7 +64,7 @@ class JsMethod;
         
 class BasicEventHandlerInterface
             : public virtual Object
-         {
+             {
 
     public: virtual void addListenerInterface(EventListenerInterface* eventListenerInterface) = 0;
 

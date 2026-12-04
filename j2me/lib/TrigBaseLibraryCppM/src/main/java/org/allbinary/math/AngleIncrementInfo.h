@@ -77,7 +77,7 @@ class FrameUtil;
         
 class AngleIncrementInfo
             : public virtual Object
-         {
+             {
 
     private: static inline const std::string INCREMENT = "Inc: ";
 

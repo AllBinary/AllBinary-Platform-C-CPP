@@ -35,30 +35,6 @@
 #if __has_include("org/allbinary/media/audio/PlayerQueue.h")
 #include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
-#if __has_include("org/allbinary/game/input/PlayerQueue.h")
-#include "org/allbinary/game/input/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/game/layer/hud/event/PlayerQueue.h")
-#include "org/allbinary/game/layer/hud/event/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/game/layer/hud/event/PlayerQueue.h")
-#include "org/allbinary/game/layer/hud/event/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/graphics/color/PlayerQueue.h")
-#include "org/allbinary/graphics/color/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/logic/java/bool/PlayerQueue.h")
-#include "org/allbinary/logic/java/bool/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/logic/math/PlayerQueue.h")
-#include "org/allbinary/logic/math/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
-#include "org/allbinary/media/audio/PlayerQueue.h"
-#endif
-#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
-#include "org/allbinary/media/audio/PlayerQueue.h"
-#endif
 #if __has_include("org/allbinary/media/audio/PlayerQueue.h")
 #include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
@@ -79,6 +55,39 @@
 #endif
 #if __has_include("org/allbinary/logic/math/PlayerQueue.h")
 #include "org/allbinary/logic/math/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/input/PlayerQueue.h")
+#include "org/allbinary/game/input/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/PlayerQueue.h")
+#include "org/allbinary/game/layer/hud/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/game/layer/hud/event/PlayerQueue.h")
+#include "org/allbinary/game/layer/hud/event/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/graphics/color/PlayerQueue.h")
+#include "org/allbinary/graphics/color/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/java/bool/PlayerQueue.h")
+#include "org/allbinary/logic/java/bool/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/logic/math/PlayerQueue.h")
+#include "org/allbinary/logic/math/PlayerQueue.h"
+#endif
+#if __has_include("org/allbinary/media/audio/PlayerQueue.h")
+#include "org/allbinary/media/audio/PlayerQueue.h"
 #endif
 #if __has_include("org/allbinary/media/audio/PlayerQueue.h")
 #include "org/allbinary/media/audio/PlayerQueue.h"

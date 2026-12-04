@@ -70,7 +70,7 @@ class PathFindingNodeCostInfoData;
         
 class PathFindingNodeCostInfo
             : public virtual Object
-        , public virtual Comparable<PathFindingNodeCostInfo*> {
+            , public virtual Comparable<PathFindingNodeCostInfo*> {
 
     private: PathFindingNodeCostInfoData* pathFindingNodeCostInfoData;
 

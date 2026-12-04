@@ -81,7 +81,7 @@ class Animation;
         
 class NullIndexedAnimationFactory
             : public virtual Object
-        , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
+            , public virtual AnimationInterfaceFactoryInterface, public virtual ProceduralAnimationInterfaceFactoryInterface {
 
     public: static std::vector<IndexedAnimation*> NULL_INDEXED_ANIMATION_ARRAY;
 

@@ -86,7 +86,7 @@ class AllBinaryLayer;
         
 class LayerInterfaceFactory
             : public virtual Object
-         {
+             {
 
     private: static LayerInterfaceFactory* SINGLETON_owner();
     private: static LayerInterfaceFactory* SINGLETON;

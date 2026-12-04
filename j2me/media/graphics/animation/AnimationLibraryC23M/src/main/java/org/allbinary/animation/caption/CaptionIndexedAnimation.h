@@ -35,7 +35,11 @@ typedef struct PrimitiveIntUtil PrimitiveIntUtil;
 typedef struct AllBinaryEventObject AllBinaryEventObject;
 typedef struct GameTickTimeDelayHelperFactory GameTickTimeDelayHelperFactory;
 typedef struct TimeDelayHelper TimeDelayHelper;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 #include "org/allbinary/animation/IndexedAnimation.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CaptionIndexedAnimation CaptionIndexedAnimation;
 struct CaptionIndexedAnimation {
@@ -69,13 +73,14 @@ int32_t CaptionIndexedAnimation_getFrame(CaptionIndexedAnimation* this);
 
 int32_t CaptionIndexedAnimation_getSize(CaptionIndexedAnimation* this);
 
-void CaptionIndexedAnimation_setSequence(CaptionIndexedAnimation* this, int32_t* sequence);
+void (CaptionIndexedAnimation_setSequence)(CaptionIndexedAnimation* this, int32_t* sequence);
 
 int32_t* CaptionIndexedAnimation_getSequence(CaptionIndexedAnimation* this);
 
 void CaptionIndexedAnimation_paintXY(CaptionIndexedAnimation* this, Graphics* graphics, int32_t x, int32_t y);
 
 void CaptionIndexedAnimation_paintThreedXYZ(CaptionIndexedAnimation* this, Graphics* graphics, int32_t x, int32_t y, int32_t z);
+#define CaptionIndexedAnimation_setSequence(java_this, a1) _Generic((a1), int32_t*: (CaptionIndexedAnimation_setSequence)((java_this), _Generic((a1), int32_t*: (a1), default: (int32_t*) 0)), default: IndexedAnimation_setSequence((void*) (java_this), _Generic((a1), int32_t*: 0, default: (a1))))
 #define CaptionIndexedAnimation_new9 CaptionIndexedAnimation_new
 #define CaptionIndexedAnimation_init9 CaptionIndexedAnimation_init
 #ifndef CaptionIndexedAnimation_getAnimationBehavior
@@ -149,6 +154,14 @@ void CaptionIndexedAnimation_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void CaptionIndexedAnimation_register(void);
 
+
+#endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONINDEXEDANIMATION_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONINDEXEDANIMATION_H_AFTER_STRUCT
+#define ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONINDEXEDANIMATION_H_AFTER_STRUCT
+
+#include "org/allbinary/animation/IndexedAnimation.h"
+
 #if __has_include("javax/microedition/media/Player.h")
 #include "javax/microedition/media/Player.h"
 #endif
@@ -163,4 +176,5 @@ void CaptionIndexedAnimation_register(void);
 #endif
 
 
-#endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONINDEXEDANIMATION_H
+#endif // ORG_ALLBINARY_ANIMATION_CAPTION_CAPTIONINDEXEDANIMATION_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

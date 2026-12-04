@@ -67,7 +67,7 @@ class CommonLabels;
         
 class PathFindingNode
             : public virtual Object
-         {
+             {
 
     public: Object* parent;
 

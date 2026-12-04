@@ -64,7 +64,7 @@ class SensorAction;
         
 class SensorActionFactory
             : public virtual Object
-         {
+             {
 
     private: static SensorActionFactory* instance_owner();
     private: static SensorActionFactory* instance;

@@ -5,7 +5,9 @@
 #include "org/allbinary/game/score/NullHighScoresSingletonFactory.h"
 #include "org/allbinary/game/state/GameStateFactory.h"
 #include "org/allbinary/graphics/paint/NullPaintable.h"
+#if __has_include("org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h")
 #include "org/allbinary/game/displayable/canvas/AllBinaryGameCanvas.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/TimeDelayHelper.h")
 #include "org/allbinary/game/displayable/canvas/TimeDelayHelper.h"
 #endif
@@ -27,6 +29,9 @@
 #if __has_include("org/allbinary/graphics/paint/TimeDelayHelper.h")
 #include "org/allbinary/graphics/paint/TimeDelayHelper.h"
 #endif
+#if __has_include("org/allbinary/time/TimeDelayHelper.h")
+#include "org/allbinary/time/TimeDelayHelper.h"
+#endif
 #if __has_include("org/allbinary/game/displayable/canvas/HighScoresPaintable.h")
 #include "org/allbinary/game/displayable/canvas/HighScoresPaintable.h"
 #endif
@@ -47,6 +52,9 @@
 #endif
 #if __has_include("org/allbinary/graphics/paint/HighScoresPaintable.h")
 #include "org/allbinary/graphics/paint/HighScoresPaintable.h"
+#endif
+#if __has_include("org/allbinary/game/score/HighScoresPaintable.h")
+#include "org/allbinary/game/score/HighScoresPaintable.h"
 #endif
 
 

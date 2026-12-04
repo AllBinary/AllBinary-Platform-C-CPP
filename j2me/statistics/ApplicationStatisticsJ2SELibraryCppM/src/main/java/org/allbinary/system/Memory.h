@@ -62,7 +62,7 @@ class StringMaker;
         //ActualPlatform
 /*actual*/ class Memory
             : public virtual Object
-         {
+             {
 
     /*actual*/ public: static std::string getInfo();
 

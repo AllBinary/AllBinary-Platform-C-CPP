@@ -7,8 +7,12 @@
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #include "org/allbinary/util/BasicArrayList.h"
 #include "org/allbinary/util/BasicArrayListD.h"
+#if __has_include("org/allbinary/game/input/event/GameKeyEvent.h")
 #include "org/allbinary/game/input/event/GameKeyEvent.h"
+#endif
+#if __has_include("org/allbinary/game/input/event/UpGameKeyEventListenerInterface.h")
 #include "org/allbinary/game/input/event/UpGameKeyEventListenerInterface.h"
+#endif
 #if __has_include("org/allbinary/logic/util/event/EventStrings.h")
 #include "org/allbinary/logic/util/event/EventStrings.h"
 #endif

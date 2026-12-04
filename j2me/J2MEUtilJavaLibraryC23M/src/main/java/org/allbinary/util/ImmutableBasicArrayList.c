@@ -1,7 +1,9 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/util/ImmutableBasicArrayList.h"
 #include "org/allbinary/logic/communication/log/ForcedLogUtil.h"
+#if __has_include("org/allbinary/util/BasicArrayListS.h")
 #include "org/allbinary/util/BasicArrayListS.h"
+#endif
 
 
 

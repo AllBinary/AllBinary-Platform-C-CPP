@@ -64,7 +64,7 @@ class BasicColorUtil;
         
 class BasicColorUtilFactory
             : public virtual Object
-         {
+             {
 
     public: static BasicColorUtil* getInstance();
 

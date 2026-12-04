@@ -76,7 +76,7 @@ class GameConfigurationSingleton;
         
 class GameConfiguration
             : public virtual Object
-         {
+             {
 
     private: static int32_t MIN_VALUE;
 

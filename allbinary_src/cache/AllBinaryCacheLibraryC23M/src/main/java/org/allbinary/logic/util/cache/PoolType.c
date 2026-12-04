@@ -1,6 +1,8 @@
 // Generated Code Do Not Modify
 #include "org/allbinary/logic/util/cache/PoolType.h"
+#if __has_include("org/allbinary/logic/util/cache/CacheType.h")
 #include "org/allbinary/logic/util/cache/CacheType.h"
+#endif
 
 
 

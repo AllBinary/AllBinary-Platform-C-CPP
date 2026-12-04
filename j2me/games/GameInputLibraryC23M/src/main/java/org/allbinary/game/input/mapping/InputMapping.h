@@ -36,6 +36,10 @@ typedef struct BasicArrayList BasicArrayList;
 typedef struct BasicArrayListD BasicArrayListD;
 typedef struct StdUtil StdUtil;
 typedef struct ABHashtable ABHashtable;
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct InputMapping InputMapping;
 struct InputMapping {
@@ -76,6 +80,13 @@ void InputMapping_staticInit(void);
 // Registers the class, its superclass, and its methods for the interface calls (java_register_method)
 void InputMapping_register(void);
 
+
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPING_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPING_H_AFTER_STRUCT
+#define ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPING_H_AFTER_STRUCT
+
+
 #if __has_include("org/allbinary/logic/communication/log/LogUtil.h")
 #include "org/allbinary/logic/communication/log/LogUtil.h"
 #endif
@@ -96,4 +107,5 @@ void InputMapping_register(void);
 #include "org/allbinary/util/ABHashtable.h"
 #endif
 
-#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPING_H
+#endif // ORG_ALLBINARY_GAME_INPUT_MAPPING_INPUTMAPPING_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

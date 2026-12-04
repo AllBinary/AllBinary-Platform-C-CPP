@@ -59,7 +59,7 @@
         
 class GraphicsStrings
             : public virtual Object
-         {
+             {
 
     private: static GraphicsStrings* instance_owner();
     private: static GraphicsStrings* instance;

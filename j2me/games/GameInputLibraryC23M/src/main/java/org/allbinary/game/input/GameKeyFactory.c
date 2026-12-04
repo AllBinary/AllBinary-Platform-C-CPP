@@ -3,8 +3,12 @@
 #include "javax/microedition/lcdui/Canvas.h"
 #include "org/allbinary/logic/NullUtil.h"
 #include "org/allbinary/string/CommonPhoneStrings.h"
+#if __has_include("org/allbinary/game/input/GameKey.h")
 #include "org/allbinary/game/input/GameKey.h"
+#endif
+#if __has_include("org/allbinary/game/input/InputFactory.h")
 #include "org/allbinary/game/input/InputFactory.h"
+#endif
 #if __has_include("org/allbinary/logic/NullUtil.h")
 #include "org/allbinary/logic/NullUtil.h"
 #endif

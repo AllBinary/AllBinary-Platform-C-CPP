@@ -25,7 +25,11 @@
 #include <string.h>
 #include <strings.h>
 #include "allbinary_java.h"
+#pragma push_macro("C23_STRUCT_ONLY")
+#undef C23_STRUCT_ONLY
+#define C23_STRUCT_ONLY 1
 // #include "jsinterop/annotations/JsType.h"
+#pragma pop_macro("C23_STRUCT_ONLY")
 
 typedef struct CommonPhoneStrings CommonPhoneStrings;
 struct CommonPhoneStrings {
@@ -59,5 +63,14 @@ void CommonPhoneStrings_staticInit(void);
 void CommonPhoneStrings_register(void);
 
 
-
 #endif // ORG_ALLBINARY_STRING_COMMONPHONESTRINGS_H
+#ifndef C23_STRUCT_ONLY
+#ifndef ORG_ALLBINARY_STRING_COMMONPHONESTRINGS_H_AFTER_STRUCT
+#define ORG_ALLBINARY_STRING_COMMONPHONESTRINGS_H_AFTER_STRUCT
+
+// #include "jsinterop/annotations/JsType.h"
+
+
+
+#endif // ORG_ALLBINARY_STRING_COMMONPHONESTRINGS_H_AFTER_STRUCT
+#endif // C23_STRUCT_ONLY

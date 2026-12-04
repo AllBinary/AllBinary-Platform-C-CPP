@@ -5,11 +5,21 @@
 #include "org/allbinary/logic/math/SmallIntegerSingletonFactory.h"
 #include "org/allbinary/logic/string/StringMaker.h"
 #include "org/allbinary/string/CommonStrings.h"
+#if __has_include("org/allbinary/game/configuration/GameConfigurationSingleton.h")
 #include "org/allbinary/game/configuration/GameConfigurationSingleton.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfiguration.h")
 #include "org/allbinary/game/configuration/GameConfiguration.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameOptionsForm.h")
 #include "org/allbinary/game/configuration/GameOptionsForm.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationGauge.h")
 #include "org/allbinary/game/configuration/GameConfigurationGauge.h"
+#endif
+#if __has_include("org/allbinary/game/configuration/GameConfigurationCentral.h")
 #include "org/allbinary/game/configuration/GameConfigurationCentral.h"
+#endif
 
 
 static GameConfigurationUtil* GameConfigurationUtil_instance;
@@ -86,7 +96,7 @@ void GameConfigurationUtil_update(GameConfigurationUtil* this, GameConfiguration
         GameConfigurationSingleton* gameConfigurationSingleton = GameConfigurationSingleton_getInstance();
         GameConfiguration* gameConfiguration = GameConfigurationSingleton_getInstanceByName(gameConfigurationSingleton, Item_getLabel(gauge));
         SmallIntegerSingletonFactory* smallIntegerSingletonFactory = SmallIntegerSingletonFactory_getInstance();
-        int32_t value = SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, Gauge_getValue(gauge) + Integer_intValue(GameConfiguration_getMinValue(gameConfiguration)));
+        int32_t value = ((int32_t) java_unbox_int64_nullable(SmallIntegerSingletonFactory_getAt(smallIntegerSingletonFactory, Gauge_getValue(gauge) + Integer_intValue(GameConfiguration_getMinValue(gameConfiguration)))));
         StringMaker* stringBuffer = StringMaker_new();
         StringMaker_append(stringBuffer, this->GAUGE_UPDATE);
         StringMaker_append(stringBuffer, GameConfiguration_getName(gameConfiguration));

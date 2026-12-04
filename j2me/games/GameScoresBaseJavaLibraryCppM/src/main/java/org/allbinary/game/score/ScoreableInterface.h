@@ -57,7 +57,7 @@
         
 class ScoreableInterface
             : public virtual Object
-         {
+             {
 
     public: virtual int32_t getPoints() = 0;
 
